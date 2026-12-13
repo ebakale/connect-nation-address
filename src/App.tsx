@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,23 +10,36 @@ import { ThemeProvider } from "next-themes";
 
 import { useUnifiedAuth } from "./hooks/useUnifiedAuth";
 import { OfflineIndicator } from "./components/OfflineIndicator";
-import Index from "./pages/Index";
-import UnifiedAuth from "./pages/UnifiedAuth";
 import NotFound from "./pages/NotFound";
-import Portal from "./pages/Portal";
-import UnifiedDashboard from "./pages/UnifiedDashboard";
-import PoliceDashboard from "./pages/PoliceDashboard";
-import Documentation from "./pages/Documentation";
-import TrackDelivery from "./pages/TrackDelivery";
+import { lazyWithRetry } from "./lib/lazyWithRetry";
 
-import { UnitsAndProfilesPage } from "./pages/UnitsAndProfilesPage";
-import CitizenPortalUnified from "./pages/CitizenPortalUnified";
-import { DemoPresentationPage } from "./pages/DemoPresentationPage";
-import { DemoScriptPage } from "./pages/DemoScriptPage";
-import { ModulePresentationPage } from "./pages/ModulePresentationPage";
-import { BusinessAddressRegistrationForm } from "./components/BusinessAddressRegistrationForm";
-import MyBusinesses from "./pages/MyBusinesses";
-import PostalPage from "./pages/PostalPage";
+// Each page is its own file, downloaded only when someone opens it.
+const Index = lazyWithRetry(() => import("./pages/Index"));
+const UnifiedAuth = lazyWithRetry(() => import("./pages/UnifiedAuth"));
+const Portal = lazyWithRetry(() => import("./pages/Portal"));
+const UnifiedDashboard = lazyWithRetry(() => import("./pages/UnifiedDashboard"));
+const PoliceDashboard = lazyWithRetry(() => import("./pages/PoliceDashboard"));
+const Documentation = lazyWithRetry(() => import("./pages/Documentation"));
+const TrackDelivery = lazyWithRetry(() => import("./pages/TrackDelivery"));
+const UnitsAndProfilesPage = lazyWithRetry(() =>
+  import("./pages/UnitsAndProfilesPage").then((m) => ({ default: m.UnitsAndProfilesPage })));
+const CitizenPortalUnified = lazyWithRetry(() => import("./pages/CitizenPortalUnified"));
+const DemoPresentationPage = lazyWithRetry(() =>
+  import("./pages/DemoPresentationPage").then((m) => ({ default: m.DemoPresentationPage })));
+const DemoScriptPage = lazyWithRetry(() =>
+  import("./pages/DemoScriptPage").then((m) => ({ default: m.DemoScriptPage })));
+const ModulePresentationPage = lazyWithRetry(() =>
+  import("./pages/ModulePresentationPage").then((m) => ({ default: m.ModulePresentationPage })));
+const BusinessAddressRegistrationForm = lazyWithRetry(() =>
+  import("./components/BusinessAddressRegistrationForm").then((m) => ({ default: m.BusinessAddressRegistrationForm })));
+const MyBusinesses = lazyWithRetry(() => import("./pages/MyBusinesses"));
+const PostalPage = lazyWithRetry(() => import("./pages/PostalPage"));
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 const queryClient = new QueryClient();
 
@@ -69,6 +82,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 const AppRoutes = () => {
   return (
     <div className="w-full max-w-full overflow-x-hidden">
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/auth" element={<UnifiedAuth />} />
@@ -89,6 +103,7 @@ const AppRoutes = () => {
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </div>
   );
 };
