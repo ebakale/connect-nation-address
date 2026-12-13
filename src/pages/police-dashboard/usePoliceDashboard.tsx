@@ -1,0 +1,607 @@
+// State, data loading and actions for PoliceDashboard.
+// Part of PoliceDashboard (../PoliceDashboard.tsx).
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useUserRole } from '@/hooks/useUserRole';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
+import { useTranslation } from 'react-i18next';
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+import { toast } from 'sonner';
+import { EmergencyIncident, DashboardStats } from './types';
+
+export const usePoliceDashboard = () => {
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
+  const { role, isPoliceOperator, isPoliceDispatcher, isPoliceSupervisor, isPoliceAdmin, isAdmin, loading, hasPoliceAccess, hasPoliceAdminAccess, isUnitLead } = useUserRole();
+  const { t } = useTranslation('emergency');
+  
+  // Dashboard state
+  const [activeTab, setActiveTab] = useState<string>('');
+  const [showMap, setShowMap] = useState(false);
+  const [showUnitsOverview, setShowUnitsOverview] = useState(false);
+  const [incidents, setIncidents] = useState<EmergencyIncident[]>([]);
+  const [resolvedIncidents, setResolvedIncidents] = useState<EmergencyIncident[]>([]);
+  const [areaIncidents, setAreaIncidents] = useState<EmergencyIncident[]>([]);
+  const [unitIncidents, setUnitIncidents] = useState<EmergencyIncident[]>([]);
+  const [selectedIncident, setSelectedIncident] = useState<EmergencyIncident | null>(null);
+  const [dashboardStats, setDashboardStats] = useState<DashboardStats>({
+    activeIncidents: 0,
+    availableUnits: 0,
+    avgResponseTime: 0,
+    operatorsOnline: 0,
+    totalIncidents: 0,
+    resolvedIncidents: 0
+  });
+  const [operatorSession, setOperatorSession] = useState<any>(null);
+  const [userUnit, setUserUnit] = useState<any>(null);
+  const [userUnits, setUserUnits] = useState<any[]>([]);
+  const [userCity, setUserCity] = useState<string | null>(null);
+  const [isDispatchSupervisor, setIsDispatchSupervisor] = useState<boolean>(false);
+  const [showUnitLeadDashboard, setShowUnitLeadDashboard] = useState(false);
+  const [userProfile, setUserProfile] = useState<{ full_name: string | null } | null>(null);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
+  // Keyboard shortcuts
+  useKeyboardShortcuts([
+    { key: '/', ctrl: true, handler: () => setShortcutsOpen(true), description: 'Show shortcuts', category: 'General' },
+  ]);
+
+  // Fetch user profile for full name
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (!user?.id) return;
+      
+      const { data } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      
+      if (data) {
+        setUserProfile(data);
+      }
+    };
+    
+    fetchProfile();
+  }, [user?.id]);
+  // Set default tab based on user role
+  useEffect(() => {
+    if (!activeTab && role) {
+      if (isPoliceOperator && !hasPoliceAdminAccess && !isPoliceSupervisor) {
+        setActiveTab('field'); // Only field officers see their unit assignments
+      } else if (isPoliceDispatcher) {
+        setActiveTab('dispatch'); // Dispatchers see command center first
+      } else if (isPoliceSupervisor && !hasPoliceAdminAccess) {
+        setActiveTab('coordination'); // Supervisors see coordination first (no unit assignment)
+      } else if (hasPoliceAdminAccess) {
+        setActiveTab('admin'); // Police admins see admin first
+      } else if (isAdmin) {
+        setActiveTab('dispatch'); // Admins see command center first
+      }
+    }
+  }, [role, activeTab, isPoliceOperator, isPoliceDispatcher, isPoliceSupervisor, isPoliceAdmin, isAdmin, hasPoliceAdminAccess]);
+
+  // Initialize operator session
+  useEffect(() => {
+    const initializeSession = async () => {
+      if (!user || !hasPoliceAccess) return;
+
+      try {
+        // Check for existing active session
+        const { data: existingSession } = await supabase
+          .from('emergency_operator_sessions')
+          .select('*')
+          .eq('operator_id', user.id)
+          .is('session_end', null)
+          .maybeSingle();
+
+        if (existingSession) {
+          setOperatorSession(existingSession);
+        } else {
+          // Create new session
+          const { data: newSession, error } = await supabase
+            .from('emergency_operator_sessions')
+            .insert({
+              operator_id: user.id,
+              status: 'active'
+            })
+            .select()
+            .single();
+
+          if (error) throw error;
+          setOperatorSession(newSession);
+        }
+      } catch (error) {
+        console.error('Error initializing operator session:', error);
+        toast.error(t('failedToInitializeOperatorSession'));
+      }
+    };
+
+    initializeSession();
+  }, [user, hasPoliceAccess]);
+
+  // Fetch user's unit and city assignment
+  const fetchUserUnit = async () => {
+    if (!user || !hasPoliceAccess) return;
+
+    try {
+      // Get unit memberships for this user (may belong to multiple units)
+      const { data: unitMemberships, error } = await supabase
+        .from('emergency_unit_members')
+        .select(`
+          unit_id,
+          is_lead,
+          role,
+          emergency_units (
+            id,
+            unit_name,
+            unit_code,
+            unit_type,
+            coverage_region,
+            coverage_city,
+            current_location
+          )
+        `)
+        .eq('officer_id', user.id);
+
+      if (error) throw error;
+
+      const units = (unitMemberships || [])
+        .map((m: any) => m.emergency_units)
+        .filter(Boolean);
+
+      const leadMembership = (unitMemberships || []).find((m: any) => m?.is_lead || m?.role === 'sergeant');
+      const primaryUnit = leadMembership?.emergency_units || units[0] || null;
+
+      // If we have a primary unit, fetch its members
+      if (primaryUnit) {
+        const { data: unitMembers, error: membersError } = await supabase
+          .from('emergency_unit_members')
+          .select(`
+            id,
+            officer_id,
+            role,
+            is_lead,
+            profiles!emergency_unit_members_officer_id_fkey(full_name, email, phone)
+          `)
+          .eq('unit_id', primaryUnit.id);
+
+        if (!membersError && unitMembers) {
+          primaryUnit.emergency_unit_members = unitMembers;
+        } else {
+          console.error('Error fetching unit members:', membersError);
+          primaryUnit.emergency_unit_members = [];
+        }
+      }
+
+      setUserUnits(units);
+      setUserUnit(primaryUnit);
+
+      // Determine if user is a supervisor of a Dispatch unit
+      const dispatchSupervisor = (unitMemberships || []).some((m: any) =>
+        (m?.is_lead || m?.role === 'sergeant') && m?.emergency_units?.unit_type === 'dispatch'
+      );
+      setIsDispatchSupervisor(dispatchSupervisor);
+      // Get user's city assignment from role metadata
+      const { data: roleData, error: roleError } = await supabase
+        .from('user_roles')
+        .select(`
+          role,
+          user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)
+        `)
+        .eq('user_id', user.id);
+
+      if (roleError) throw roleError;
+
+      // Find city assignment
+      const cityMetadata = roleData?.find(role => 
+        role.user_role_metadata?.some(meta => meta.scope_type === 'city')
+      );
+      
+      const assignedCity = cityMetadata?.user_role_metadata?.find(meta => meta.scope_type === 'city')?.scope_value || null;
+      setUserCity(assignedCity);
+    } catch (error) {
+      console.error('Error fetching user unit and city:', error);
+    }
+  };
+
+  // Fetch unit-specific incidents (for "My Unit" tab)
+  const fetchUnitIncidents = async () => {
+    if (!hasPoliceAccess || !userUnits.length) return;
+
+    try {
+      const userUnitCodes = userUnits.map(u => u.unit_code);
+      
+      let query = supabase
+        .from('emergency_incidents')
+        .select('*');
+
+      // Supervisors see all incidents assigned to their units regardless of status
+      if (!isPoliceSupervisor) {
+        query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene']);
+      }
+
+      query = query.order('priority_level', { ascending: false })
+        .order('reported_at', { ascending: false });
+
+      const { data: incidentsData, error } = await query;
+      if (error) throw error;
+
+      const enrichedIncidents = incidentsData?.map(incident => ({
+        ...incident,
+        reporter_name: t('unknown'),
+        reporter_email: ''
+      })) || [];
+
+      // Filter for incidents assigned to user's units
+      const unitSpecificIncidents = enrichedIncidents.filter(incident => {
+        if (!incident.assigned_units || incident.assigned_units.length === 0) {
+          return false; // Unit tab only shows assigned incidents
+        }
+        
+        return incident.assigned_units.some((unit: string) => userUnitCodes.includes(unit));
+      });
+
+      setUnitIncidents(unitSpecificIncidents);
+    } catch (error) {
+      console.error('Error fetching unit incidents:', error);
+    }
+  };
+
+  // Fetch active incidents - filtered by user's city
+  const fetchIncidents = async () => {
+    if (!hasPoliceAccess) return;
+
+    try {
+      let query = supabase
+        .from('emergency_incidents')
+        .select('*');
+
+      // Active incidents only
+      query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
+        .order('priority_level', { ascending: false })
+        .order('reported_at', { ascending: false });
+
+      // Filter by user's assigned city
+      if (userCity) {
+        console.log('🏙️ Dispatcher assigned city:', userCity);
+        query = query.eq('city', userCity);
+      } else {
+        console.log('⚠️ No assigned city found for dispatcher');
+      }
+
+      const { data: incidentsData, error } = await query;
+
+      if (error) throw error;
+
+      const enrichedIncidents = incidentsData?.map(incident => ({
+        ...incident,
+        reporter_name: t('unknown'),
+        reporter_email: ''
+      })) || [];
+
+      // Filter incidents for UI panels
+      const validIncidents = enrichedIncidents.filter(incident => {
+        // Supervisors/Admin: see all active incidents in their city
+        if (isPoliceSupervisor || isAdmin) {
+          return true;
+        }
+        
+        // Dispatchers: see incidents assigned to them or any unassigned incidents
+        if (isPoliceDispatcher) {
+          return incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
+        }
+        
+        // Operators: only incidents assigned to their units
+        if (isPoliceOperator) {
+          const userUnitCodes = userUnits.map(u => u.unit_code);
+          return (incident.assigned_units || []).some((unit: string) => userUnitCodes.includes(unit));
+        }
+        
+        return false;
+      });
+
+      setIncidents(validIncidents);
+      console.log('📊 Active incidents loaded:', {
+        total: enrichedIncidents.length,
+        afterFiltering: validIncidents.length,
+        userCity,
+        userRole: { isPoliceDispatcher, isPoliceSupervisor, isPoliceOperator, isAdmin }
+      });
+    } catch (error) {
+      console.error('Error fetching active incidents:', error);
+    }
+  };
+
+  // Fetch resolved incidents - filtered by user's city
+  const fetchResolvedIncidents = async () => {
+    if (!hasPoliceAccess) return;
+
+    try {
+      let query = supabase
+        .from('emergency_incidents')
+        .select('*');
+
+      // Resolved/closed incidents only
+      query = query.in('status', ['resolved', 'closed'])
+        .order('resolved_at', { ascending: false })
+        .limit(50); // Limit to last 50 resolved incidents
+
+      // Filter by user's assigned city
+      if (userCity) {
+        query = query.eq('city', userCity);
+      }
+
+      const { data: incidentsData, error } = await query;
+
+      if (error) throw error;
+
+      const enrichedIncidents = incidentsData?.map(incident => ({
+        ...incident,
+        reporter_name: t('unknown'),
+        reporter_email: ''
+      })) || [];
+
+      // Filter incidents for UI panels
+      const validResolvedIncidents = enrichedIncidents.filter(incident => {
+        // Supervisors/Admin: see all resolved incidents in their city
+        if (isPoliceSupervisor || isAdmin) {
+          return true;
+        }
+        
+        // Dispatchers: only see incidents assigned to them
+        if (isPoliceDispatcher) {
+          return incident.assigned_operator_id === user?.id;
+        }
+        
+        // Operators: only incidents assigned to their units
+        if (isPoliceOperator) {
+          const userUnitCodes = userUnits.map(u => u.unit_code);
+          return (incident.assigned_units || []).some((unit: string) => userUnitCodes.includes(unit));
+        }
+        
+        return false;
+      });
+
+      setResolvedIncidents(validResolvedIncidents);
+      console.log('📊 Resolved incidents loaded:', {
+        total: enrichedIncidents.length,
+        afterFiltering: validResolvedIncidents.length,
+        userCity,
+        userRole: { isPoliceDispatcher, isPoliceSupervisor, isPoliceOperator, isAdmin }
+      });
+
+      // Calculate stats using both active and resolved incidents
+      const allIncidents = [...incidents, ...validResolvedIncidents];
+      const stats = calculateDashboardStats(allIncidents);
+      setDashboardStats(stats);
+    } catch (error) {
+      console.error('Error fetching resolved incidents:', error);
+    }
+  };
+
+  // Fetch area-specific incidents based on supervisor's role city assignment (priority) or unit coverage
+  const fetchAreaIncidents = async () => {
+    if (!hasPoliceAccess) return;
+
+    // For supervisors, prioritize role metadata city over unit coverage city
+    const filterCity = isPoliceSupervisor 
+      ? (userCity || userUnit?.coverage_city)
+      : (userUnit?.coverage_city || userCity);
+    
+    if (!filterCity) return;
+
+    try {
+      let query = supabase
+        .from('emergency_incidents')
+        .select('*');
+
+      // Area incidents always show only active incidents for all roles
+      query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
+        .order('priority_level', { ascending: false })
+        .order('reported_at', { ascending: false })
+        .eq('city', filterCity);
+
+      const { data: incidentsData, error } = await query;
+      if (error) throw error;
+
+      const enrichedIncidents = incidentsData?.map(incident => ({
+        ...incident,
+        reporter_name: t('unknown'),
+        reporter_email: ''
+      })) || [];
+
+      // Filter area incidents - only assigned incidents for dispatchers
+      const validAreaIncidents = enrichedIncidents.filter(incident => {
+        if (isPoliceSupervisor || isAdmin) {
+          return true;
+        }
+        
+        // Dispatchers: see incidents assigned to them or any unassigned incidents
+        if (isPoliceDispatcher) {
+          return incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
+        }
+        
+        // Operators: only incidents assigned to their units
+        if (isPoliceOperator) {
+          const userUnitCodes = userUnits.map(u => u.unit_code);
+          return (incident.assigned_units || []).some((unit: string) => userUnitCodes.includes(unit));
+        }
+        
+        return false;
+      });
+
+      setAreaIncidents(validAreaIncidents);
+    } catch (error) {
+      console.error('Error fetching area incidents:', error);
+    }
+  };
+  const calculateDashboardStats = (incidents: EmergencyIncident[]): DashboardStats => {
+    // Apply role-specific filtering for stats calculation
+    let relevantIncidents = incidents;
+    
+    // Dispatchers: only count incidents assigned to them
+    if (isPoliceDispatcher && !isPoliceSupervisor) {
+      relevantIncidents = incidents.filter(incident => {
+        return incident.assigned_operator_id === user?.id;
+      });
+    }
+    
+    // Field operators: only count incidents assigned to their units
+    if (isPoliceOperator && !isPoliceSupervisor && !isPoliceDispatcher) {
+      const userUnitCodes = userUnits.map(u => u.unit_code);
+      relevantIncidents = incidents.filter(incident => {
+        return (incident.assigned_units || []).some((unit: string) => userUnitCodes.includes(unit));
+      });
+    }
+    
+    const activeIncidents = relevantIncidents.filter(i => !['resolved', 'closed'].includes(i.status)).length;
+    const totalIncidents = relevantIncidents.length;
+    const resolvedIncidents = relevantIncidents.filter(i => ['resolved', 'closed'].includes(i.status)).length;
+    
+    console.log('📈 Dashboard stats calculation:', {
+      totalRetrieved: incidents.length,
+      afterRoleFiltering: relevantIncidents.length,
+      activeCount: activeIncidents,
+      role: { isPoliceDispatcher, isPoliceSupervisor, isPoliceOperator }
+    });
+    
+    return {
+      activeIncidents,
+      availableUnits: 8, // This would come from units table
+      avgResponseTime: 12, // This would be calculated from response times
+      operatorsOnline: 5, // This would come from active sessions
+      totalIncidents,
+      resolvedIncidents
+    };
+  };
+
+  useEffect(() => {
+    fetchUserUnit();
+  }, [hasPoliceAccess]);
+
+  // Fetch incidents when user city or unit coverage changes
+  useEffect(() => {
+    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0)) {
+      fetchIncidents();
+      fetchResolvedIncidents();
+      fetchAreaIncidents();
+      fetchUnitIncidents();
+    }
+  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor]);
+
+  // Real-time subscription
+  useEffect(() => {
+    if (!hasPoliceAccess) return;
+
+    const channel = supabase
+      .channel('incidents-realtime')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'emergency_incidents'
+        },
+        () => {
+          fetchIncidents();
+          fetchResolvedIncidents();
+          fetchAreaIncidents();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [hasPoliceAccess]);
+
+  const createPoliceUsers = async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke('seed-police-users');
+      
+      if (error) throw error;
+      
+      if (data?.success) {
+        toast.success(t('successfullyCreatedPoliceUsers', { count: data.users?.length || 0 }));
+      } else {
+        throw new Error(data?.error || 'Failed to create users');
+      }
+    } catch (error) {
+      console.error('Error creating police users:', error);
+      toast.error(t('failedToCreatePoliceUsers'));
+    }
+  };
+
+  const handleSignOut = async () => {
+    if (operatorSession) {
+      await supabase
+        .from('emergency_operator_sessions')
+        .update({ session_end: new Date().toISOString(), status: 'offline' })
+        .eq('id', operatorSession.id);
+    }
+    signOut();
+  };
+
+  return {
+    navigate,
+    user,
+    signOut,
+    role,
+    isPoliceOperator,
+    isPoliceDispatcher,
+    isPoliceSupervisor,
+    isPoliceAdmin,
+    isAdmin,
+    loading,
+    hasPoliceAccess,
+    hasPoliceAdminAccess,
+    isUnitLead,
+    t,
+    activeTab,
+    setActiveTab,
+    showMap,
+    setShowMap,
+    showUnitsOverview,
+    setShowUnitsOverview,
+    incidents,
+    setIncidents,
+    resolvedIncidents,
+    setResolvedIncidents,
+    areaIncidents,
+    setAreaIncidents,
+    unitIncidents,
+    setUnitIncidents,
+    selectedIncident,
+    setSelectedIncident,
+    dashboardStats,
+    setDashboardStats,
+    operatorSession,
+    setOperatorSession,
+    userUnit,
+    setUserUnit,
+    userUnits,
+    setUserUnits,
+    userCity,
+    setUserCity,
+    isDispatchSupervisor,
+    setIsDispatchSupervisor,
+    showUnitLeadDashboard,
+    setShowUnitLeadDashboard,
+    userProfile,
+    setUserProfile,
+    shortcutsOpen,
+    setShortcutsOpen,
+    fetchUserUnit,
+    fetchUnitIncidents,
+    fetchIncidents,
+    fetchResolvedIncidents,
+    fetchAreaIncidents,
+    calculateDashboardStats,
+    createPoliceUsers,
+    handleSignOut,
+  };
+};
+
+export type PoliceDashboardContext = ReturnType<typeof usePoliceDashboard>;

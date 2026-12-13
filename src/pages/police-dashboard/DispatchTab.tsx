@@ -1,0 +1,292 @@
+// Dispatch tab: incidents, map, units, communications, metrics and backup.
+// Part of PoliceDashboard (../PoliceDashboard.tsx).
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Shield, AlertTriangle, MapPin, Bell, CheckCircle, Users, TrendingUp, MessageSquare } from 'lucide-react';
+import IncidentMap from '@/components/IncidentMap';
+import IncidentList from '@/components/IncidentList';
+import OperatorStatusPanel from '@/components/OperatorStatusPanel';
+import { UnitStatusManager } from '@/components/UnitStatusManager';
+import { ResponseTimeTracker } from '@/components/ResponseTimeTracker';
+import { BackupRequestsSentPanel } from '@/components/BackupRequestsSentPanel';
+import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel';
+import DispatcherCommunications from '@/components/DispatcherCommunications';
+import { MapErrorBoundary } from '@/components/ErrorBoundary';
+import type { PoliceDashboardContext } from './usePoliceDashboard';
+
+export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
+  const {
+    dashboardStats,
+    fetchIncidents,
+    fetchResolvedIncidents,
+    fetchUserUnit,
+    incidents,
+    isAdmin,
+    isPoliceDispatcher,
+    isPoliceSupervisor,
+    navigate,
+    operatorSession,
+    resolvedIncidents,
+    selectedIncident,
+    setSelectedIncident,
+    setShowUnitsOverview,
+    t,
+    userCity,
+    userUnit,
+  } = police;
+  return (
+    <>
+      {(isPoliceDispatcher || isAdmin) && (
+        <TabsContent value="dispatch" className="space-y-4">
+          {/* Header Section */}
+          <div className="flex items-center justify-between">
+             <p className="text-sm text-muted-foreground">
+               {userCity ? `${t('coverage')}: ${userCity}` : t('allAreas')}
+             </p>
+          </div>
+
+          {/* Compact Key Metrics - Improved styling */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <Card className="p-3 sm:p-4 border-l-4 border-l-destructive">
+              <div className="text-center">
+                <p className="text-lg sm:text-2xl font-bold text-destructive">{dashboardStats.activeIncidents}</p>
+                <p className="text-xs text-muted-foreground">{t('active')}</p>
+              </div>
+            </Card>
+            <Card className="p-3 sm:p-4 border-l-4 border-l-success">
+              <div className="text-center">
+                <p className="text-lg sm:text-2xl font-bold text-success">{dashboardStats.availableUnits}</p>
+                <p className="text-xs text-muted-foreground">{t('units')}</p>
+              </div>
+            </Card>
+            <Card className="p-3 sm:p-4 border-l-4 border-l-blue-500">
+              <div className="text-center">
+                <p className="text-lg sm:text-2xl font-bold text-info">{dashboardStats.avgResponseTime}m</p>
+                <p className="text-xs text-muted-foreground">{t('response')}</p>
+              </div>
+            </Card>
+            <Card className="p-3 sm:p-4 border-l-4 border-l-purple-500">
+              <div className="text-center">
+                <p className="text-lg sm:text-2xl font-bold text-purple-600">{dashboardStats.operatorsOnline}</p>
+                <p className="text-xs text-muted-foreground">{t('online')}</p>
+              </div>
+            </Card>
+          </div>
+
+          {/* Main Content Tabs */}
+          <Tabs defaultValue="incidents" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1">
+              <TabsTrigger value="incidents" className="flex items-center gap-1">
+                <AlertTriangle className="h-3 w-3" />
+                 {t('incidents')}
+              </TabsTrigger>
+              <TabsTrigger value="map" className="flex items-center gap-1">
+                <MapPin className="h-3 w-3" />
+                 {t('map')}
+              </TabsTrigger>
+              <TabsTrigger value="units" className="flex items-center gap-1">
+                <Shield className="h-3 w-3" />
+                 {t('units')}
+              </TabsTrigger>
+              <TabsTrigger value="communications" className="flex items-center gap-1">
+                <MessageSquare className="h-3 w-3" />
+                {t('comms')}
+              </TabsTrigger>
+              <TabsTrigger value="metrics" className="flex items-center gap-1">
+                <TrendingUp className="h-3 w-3" />
+                 {t('metrics')}
+              </TabsTrigger>
+              <TabsTrigger value="backup" className="flex items-center gap-1">
+                <Bell className="h-3 w-3" />
+                 {t('backup')}
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="incidents" className="mt-4">
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center gap-2">
+                      <AlertTriangle className="h-5 w-5" />
+                      {t('emergencyIncidentsTitle')}
+                    </CardTitle>
+                    <Badge variant="secondary" className="whitespace-nowrap">
+                      {incidents.length} {t('active')} • {resolvedIncidents.length} {t('resolved')}
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Tabs defaultValue="active" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                      <TabsTrigger value="active" className="flex items-center gap-2">
+                        <AlertTriangle className="h-4 w-4" />
+                        {t('active')} ({incidents.length})
+                      </TabsTrigger>
+                      <TabsTrigger value="resolved" className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4" />
+                        {t('resolved')} ({resolvedIncidents.length})
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="active" className="mt-4">
+                      <IncidentList 
+                        incidents={incidents}
+                        onUpdate={() => {
+                          fetchIncidents();
+                          fetchResolvedIncidents();
+                        }}
+                        selectedIncident={selectedIncident}
+                        onSelectIncident={(incident) => setSelectedIncident(incident)}
+                        showStatusFilter={true}
+                        showPriorityFilter={true}
+                        isResolvedIncidents={false}
+                      />
+                    </TabsContent>
+
+                    <TabsContent value="resolved" className="mt-4">
+                      <IncidentList 
+                        incidents={resolvedIncidents}
+                        onUpdate={() => {
+                          fetchIncidents();
+                          fetchResolvedIncidents();
+                        }}
+                        selectedIncident={selectedIncident}
+                        onSelectIncident={(incident) => setSelectedIncident(incident)}
+                        showStatusFilter={false}
+                        showPriorityFilter={true}
+                        isResolvedIncidents={true}
+                      />
+                    </TabsContent>
+                  </Tabs>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="map" className="mt-4">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2">
+                    <MapPin className="h-5 w-5" />
+                    {t('liveIncidentMap')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-96 rounded-lg overflow-hidden">
+                    <MapErrorBoundary>
+                      <IncidentMap
+                        incidents={incidents}
+                        selectedIncident={selectedIncident}
+                        onSelectIncident={(incident) => setSelectedIncident(incident)}
+                      />
+                    </MapErrorBoundary>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="units" className="mt-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base">{t('unitsOverview.title')}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Button 
+                      onClick={() => setShowUnitsOverview(true)}
+                      variant="outline" 
+                      className="w-full mb-4"
+                    >
+                      <Shield className="h-4 w-4 mr-2" />
+                      {t('viewAllUnits')}
+                    </Button>
+                    {userUnit && (
+                      <div className="space-y-2">
+                        <h4 className="font-medium">{t('myUnit')}</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {String(userUnit.unit_name || 'Unknown Unit')} ({String(userUnit.unit_code || 'Unknown Code')})
+                        </p>
+                        <UnitStatusManager 
+                          unit={userUnit} 
+                          onUpdate={() => fetchUserUnit()} 
+                        />
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base">{t('emergency:unitManagementLabel')}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {(isPoliceSupervisor || isAdmin) && (
+      <Button 
+        onClick={() => navigate('/units-profiles')}
+        variant="outline" 
+        className="w-full mb-4"
+      >
+        <Users className="h-4 w-4 mr-2" />
+        {t('manageUnitsProfiles')}
+      </Button>
+                    )}
+                    <OperatorStatusPanel 
+                      operatorSession={operatorSession}
+                    />
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="communications" className="mt-4">
+              <DispatcherCommunications />
+            </TabsContent>
+
+            <TabsContent value="metrics" className="mt-4">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2">
+                    <TrendingUp className="h-5 w-5" />
+                    {t('responseMetrics')}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ResponseTimeTracker showRecentOnly={false} />
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="backup" className="mt-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Shield className="h-4 w-4" />
+                      {t('sentRequests')}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <BackupRequestsSentPanel />
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4" />
+                      {t('receivedNotifications')}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <BackupNotificationsPanel />
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </TabsContent>
+      )}
+    </>
+  );
+};

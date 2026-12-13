@@ -1,0 +1,221 @@
+// Status, priority and unit assignment (view and edit).
+// Part of IncidentDetailDialog (../IncidentDetailDialog.tsx).
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Edit, Save, X, Users } from 'lucide-react';
+import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
+
+export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) => {
+  const {
+    addUnit,
+    availableOperators,
+    availableUnits,
+    canAssignUnits,
+    canEdit,
+    editData,
+    handleEdit,
+    handleSave,
+    incident,
+    isEditing,
+    isPoliceDispatcher,
+    logs,
+    newUnit,
+    reassignDispatcher,
+    removeUnit,
+    setEditData,
+    setIsEditing,
+    setNewUnit,
+    t,
+    unitNames,
+    userNames,
+  } = view;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg flex items-center justify-between">
+          {t('incidentDetails.assignmentAndNotes')}
+          <div className="flex gap-2">
+            {!isEditing && canEdit && (
+              <Button onClick={handleEdit} size="sm" variant="outline">
+                <Edit className="h-4 w-4 mr-2" />
+                {t('incidentDetails.edit')}
+              </Button>
+            )}
+            {isEditing && (
+              <>
+                <Button onClick={handleSave} size="sm">
+                  <Save className="h-4 w-4 mr-2" />
+                  {t('save')}
+                </Button>
+                <Button onClick={() => setIsEditing(false)} size="sm" variant="outline">
+                  <X className="h-4 w-4 mr-2" />
+                  {t('cancel')}
+                </Button>
+              </>
+            )}
+          </div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+
+        {/* Dispatcher Reassignment - Only for dispatchers */}
+        {isPoliceDispatcher && (
+          <div>
+            <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <Users className="h-4 w-4" />
+              {t('incidentDetails.reassignDispatcher')}
+            </label>
+            <div className="mt-2 space-y-3">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Select 
+                  value="" 
+                  onValueChange={(operatorId) => {
+                    if (operatorId && operatorId !== incident.assigned_operator_id) {
+                      reassignDispatcher(operatorId);
+                    }
+                  }}
+                >
+                  <SelectTrigger className="flex-1 bg-background border border-input min-w-0">
+                    <SelectValue placeholder={t('incidentDetails.selectDispatcherToReassign')} />
+                  </SelectTrigger>
+                  <SelectContent className="bg-background border border-input z-50">
+                    {availableOperators.length === 0 ? (
+                      <SelectItem value="no-operators" disabled>
+                        {t('incidentDetails.noOtherOperatorsOnline')}
+                      </SelectItem>
+                    ) : (
+                      availableOperators
+                        .filter(op => op.id !== incident.assigned_operator_id)
+                        .map((operator) => (
+                          <SelectItem key={operator.id} value={operator.id}>
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium">{operator.name}</span>
+                              <Badge variant="outline" className="text-xs">
+                                {operator.role.replace('police_', '')}
+                              </Badge>
+                            </div>
+                          </SelectItem>
+                        ))
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {t('incidentDetails.reassignDispatcherHelp')}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div>
+          <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <Users className="h-4 w-4" />
+            {t('incidentDetails.dispatchedUnits')}
+          </label>
+           {isEditing && canAssignUnits ? (
+             <div className="mt-2 space-y-3">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Select value={newUnit} onValueChange={setNewUnit}>
+                    <SelectTrigger className="flex-1 bg-background border border-input min-w-0">
+                      <SelectValue placeholder={t('incidentDetails.selectUnitToAssign')} />
+                    </SelectTrigger>
+                     <SelectContent className="bg-background border border-input z-50">
+                       {availableUnits
+                         .filter(unit => !editData.assigned_units.includes(unit.unit_code))
+                         .map((unit) => (
+                           <SelectItem key={unit.unit_code} value={unit.unit_code}>
+                             <div className="flex items-center gap-2">
+                               <span className="font-medium">{unit.unit_code}</span>
+                               <span className="text-muted-foreground">- {unit.unit_name}</span>
+                               <Badge variant={unit.status === 'available' ? 'default' : 'secondary'} className="text-xs">
+                                 {unit.status}
+                               </Badge>
+                             </div>
+                           </SelectItem>
+                         ))}
+                     </SelectContent>
+                  </Select>
+                  <Button onClick={addUnit} size="sm" disabled={!newUnit} className="whitespace-nowrap w-full sm:w-auto">{t('add')}</Button>
+                </div>
+               <div className="flex flex-wrap gap-2">
+                 {editData.assigned_units.map((unit, index) => (
+                   <Badge key={index} variant="outline" className="cursor-pointer"
+                          onClick={() => removeUnit(unit)}>
+                     {unitNames[unit] || unit} ×
+                   </Badge>
+                 ))}
+               </div>
+             </div>
+            ) : isEditing && !canAssignUnits ? (
+              <div className="mt-1 p-3 bg-yellow-50 border border-yellow-200 rounded">
+                 <p className="text-sm text-yellow-800">
+                   {t('incidentDetails.onlyDispatchersCanAssign')}
+                 </p>
+              </div>
+          ) : (
+            <div className="mt-1 flex flex-wrap gap-2">
+              {(incident.assigned_units?.length ? incident.assigned_units : []).map((unit, index) => (
+                <Badge key={index} variant="secondary">
+                  {unitNames[unit] || unit}
+                </Badge>
+              ))}
+               {(!incident.assigned_units || incident.assigned_units.length === 0) && (
+                 <span className="text-muted-foreground">{t('incidentDetails.noUnitsDispatched')}</span>
+               )}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-muted-foreground">{t('incidentDetails.dispatcherNotes')}</label>
+          {isEditing ? (
+            <Textarea
+              className="mt-1"
+              value={editData.dispatcher_notes}
+              onChange={(e) => setEditData({...editData, dispatcher_notes: e.target.value})}
+              placeholder={t('incidentDetails.addNotesPlaceholder')}
+              rows={4}
+            />
+          ) : (
+            <p className="mt-1 p-3 bg-muted rounded">
+              {incident.dispatcher_notes || t('incidentDetails.noNotesAvailable')}
+            </p>
+          )}
+        </div>
+
+        {/* Field Notes Section */}
+        <div>
+          <label className="text-sm font-medium text-muted-foreground">{t('incidentDetails.fieldNotes')}</label>
+          <div className="mt-1 space-y-2 max-h-48 overflow-y-auto">
+            {logs.filter(log => log.action === 'field_note_added').length > 0 ? (
+              logs
+                .filter(log => log.action === 'field_note_added')
+                .map((log, index) => (
+                  <div key={log.id || index} className="p-3 bg-blue-50 border border-blue-200 rounded">
+                    <div className="flex justify-between items-start mb-1">
+                      <span className="text-xs text-blue-600 font-medium">
+                        {userNames[log.user_id] || t('incidentDetails.unknownOfficer')}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {new Date(log.timestamp).toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-800">
+                      {log.details?.notes || log.details?.message || t('incidentDetails.noNoteContent')}
+                    </p>
+                  </div>
+                ))
+            ) : (
+              <p className="mt-1 p-3 bg-muted rounded text-sm text-muted-foreground">
+                {t('incidentDetails.noFieldNotesAvailable')}
+              </p>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
