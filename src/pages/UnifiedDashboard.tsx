@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -24,32 +24,7 @@ import { DashboardBreadcrumb } from "@/components/DashboardBreadcrumb";
 import { useNavigate } from "react-router-dom";
 
 // Component imports
-import AdminPanel from "@/components/AdminPanel";
-import { GoogleMapsImporter } from "@/components/GoogleMapsImporter";
-import { AddressDataManager } from "@/components/AddressDataManager";
 
-import AddressSearch from "@/components/AddressSearch";
-import AddressMapViewer from "@/components/AddressMapViewer";
-import { AddressRequestForm } from "@/components/AddressRequestForm";
-import { UnifiedAddressRequestFlow } from "@/components/UnifiedAddressRequestFlow";
-import { AddressRequestStatus } from "@/components/AddressRequestStatus";
-import { AddressCaptureForm } from "@/components/AddressCaptureForm";
-import { AddressVerificationQueue } from "@/components/AddressVerificationQueue";
-import { AddressPublishingQueue } from "@/components/AddressPublishingQueue";
-import { AddressUnpublishingQueue } from "@/components/AddressUnpublishingQueue";
-import { ProvinceManagement } from "@/components/ProvinceManagement";
-import { AnalyticsReports } from "@/components/AnalyticsReports";
-import { VerificationTools } from "@/components/VerificationTools";
-import { ProfileEditor } from "@/components/ProfileEditor";
-import { AddressRequestApproval } from "@/components/AddressRequestApproval";
-import DraftManager from "@/components/DraftManager";
-import { UniversalFieldMap } from "@/components/UniversalFieldMap";
-import { SavedLocationsManager } from "@/components/SavedLocationsManager";
-import { RecentSearchesManager } from "@/components/RecentSearchesManager";
-import { RolesDocumentGenerator } from "@/components/RolesDocumentGenerator";
-import { SystemManualPDF } from "@/components/SystemManualPDF";
-import EmergencyContacts from "@/components/EmergencyContacts";
-import { ReporterNotifications } from "@/components/ReporterNotifications";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { OnboardingWalkthrough } from "@/components/OnboardingWalkthrough";
 import { OfflineSyncQueue } from "@/components/OfflineSyncQueue";
@@ -57,29 +32,73 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
-import UniversalDashboardLocationMap from "@/components/UniversalDashboardLocationMap";
-import { ResidencyVerificationManager } from "@/components/ResidencyVerificationManager";
-import { ResidencyVerificationDashboard } from "@/components/ResidencyVerificationDashboard";
-import { UserVerificationRequests } from "@/components/UserVerificationRequests";
-import { CitizenAddressPortal } from "@/components/CitizenAddressPortal";
-import { CARAdministrativeOverview } from '@/components/CARAdministrativeOverview';
-import { CARQualityMetrics } from '@/components/CARQualityMetrics';
-import { CARBulkOperations } from '@/components/CARBulkOperations';
-import { NARAuthorityDashboard } from '@/components/NARAuthorityDashboard';
-import { BusinessDirectory } from '@/components/BusinessDirectory';
-import CitizenDeliveriesView from '@/components/citizen/CitizenDeliveriesView';
-import { PickupRequestForm } from '@/components/postal/PickupRequestForm';
-import { DeliveryPreferencesForm } from '@/components/postal/DeliveryPreferencesForm';
-import { CitizenPickupRequestCard } from '@/components/postal/CitizenPickupRequestCard';
 import { usePickupRequests } from '@/hooks/usePickupRequests';
 import { useCitizenAddresses } from '@/hooks/useCAR';
 import { Truck } from 'lucide-react';
 
-import { NARCARTestPanel } from "@/components/NARCARTestPanel";
 import { MapErrorBoundary } from "@/components/ErrorBoundary";
-import { RegistrarDashboardView } from "@/components/RegistrarDashboardView";
-import { SystemIntegration } from "@/components/SystemIntegration";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
+
+// Sections below are downloaded only when they are opened.
+const SystemIntegration = lazyWithRetry(() =>
+  import("@/components/SystemIntegration").then((m) => ({ default: m.SystemIntegration })));
+const RegistrarDashboardView = lazyWithRetry(() =>
+  import("@/components/RegistrarDashboardView").then((m) => ({ default: m.RegistrarDashboardView })));
+const CitizenPickupRequestCard = lazyWithRetry(() =>
+  import("@/components/postal/CitizenPickupRequestCard").then((m) => ({ default: m.CitizenPickupRequestCard })));
+const DeliveryPreferencesForm = lazyWithRetry(() =>
+  import("@/components/postal/DeliveryPreferencesForm").then((m) => ({ default: m.DeliveryPreferencesForm })));
+const PickupRequestForm = lazyWithRetry(() =>
+  import("@/components/postal/PickupRequestForm").then((m) => ({ default: m.PickupRequestForm })));
+const CitizenDeliveriesView = lazyWithRetry(() => import("@/components/citizen/CitizenDeliveriesView"));
+const BusinessDirectory = lazyWithRetry(() =>
+  import("@/components/BusinessDirectory").then((m) => ({ default: m.BusinessDirectory })));
+const NARAuthorityDashboard = lazyWithRetry(() =>
+  import("@/components/NARAuthorityDashboard").then((m) => ({ default: m.NARAuthorityDashboard })));
+const CARBulkOperations = lazyWithRetry(() =>
+  import("@/components/CARBulkOperations").then((m) => ({ default: m.CARBulkOperations })));
+const CARQualityMetrics = lazyWithRetry(() =>
+  import("@/components/CARQualityMetrics").then((m) => ({ default: m.CARQualityMetrics })));
+const CARAdministrativeOverview = lazyWithRetry(() =>
+  import("@/components/CARAdministrativeOverview").then((m) => ({ default: m.CARAdministrativeOverview })));
+const CitizenAddressPortal = lazyWithRetry(() =>
+  import("@/components/CitizenAddressPortal").then((m) => ({ default: m.CitizenAddressPortal })));
+const UserVerificationRequests = lazyWithRetry(() =>
+  import("@/components/UserVerificationRequests").then((m) => ({ default: m.UserVerificationRequests })));
+const ResidencyVerificationManager = lazyWithRetry(() =>
+  import("@/components/ResidencyVerificationManager").then((m) => ({ default: m.ResidencyVerificationManager })));
+const UniversalDashboardLocationMap = lazyWithRetry(() => import("@/components/UniversalDashboardLocationMap"));
+const EmergencyContacts = lazyWithRetry(() => import("@/components/EmergencyContacts"));
+const RecentSearchesManager = lazyWithRetry(() =>
+  import("@/components/RecentSearchesManager").then((m) => ({ default: m.RecentSearchesManager })));
+const SavedLocationsManager = lazyWithRetry(() =>
+  import("@/components/SavedLocationsManager").then((m) => ({ default: m.SavedLocationsManager })));
+const UniversalFieldMap = lazyWithRetry(() =>
+  import("@/components/UniversalFieldMap").then((m) => ({ default: m.UniversalFieldMap })));
+const DraftManager = lazyWithRetry(() => import("@/components/DraftManager"));
+const ProfileEditor = lazyWithRetry(() =>
+  import("@/components/ProfileEditor").then((m) => ({ default: m.ProfileEditor })));
+const VerificationTools = lazyWithRetry(() =>
+  import("@/components/VerificationTools").then((m) => ({ default: m.VerificationTools })));
+const AnalyticsReports = lazyWithRetry(() =>
+  import("@/components/AnalyticsReports").then((m) => ({ default: m.AnalyticsReports })));
+const ProvinceManagement = lazyWithRetry(() =>
+  import("@/components/ProvinceManagement").then((m) => ({ default: m.ProvinceManagement })));
+const AddressVerificationQueue = lazyWithRetry(() =>
+  import("@/components/AddressVerificationQueue").then((m) => ({ default: m.AddressVerificationQueue })));
+const AddressCaptureForm = lazyWithRetry(() =>
+  import("@/components/AddressCaptureForm").then((m) => ({ default: m.AddressCaptureForm })));
+const AddressRequestStatus = lazyWithRetry(() =>
+  import("@/components/AddressRequestStatus").then((m) => ({ default: m.AddressRequestStatus })));
+const UnifiedAddressRequestFlow = lazyWithRetry(() =>
+  import("@/components/UnifiedAddressRequestFlow").then((m) => ({ default: m.UnifiedAddressRequestFlow })));
+const AddressMapViewer = lazyWithRetry(() => import("@/components/AddressMapViewer"));
+const AddressSearch = lazyWithRetry(() => import("@/components/AddressSearch"));
+const AddressDataManager = lazyWithRetry(() =>
+  import("@/components/AddressDataManager").then((m) => ({ default: m.AddressDataManager })));
+const AdminPanel = lazyWithRetry(() => import("@/components/AdminPanel"));
+
 interface SearchResult {
   uac: string;
   readable: string;
@@ -90,6 +109,12 @@ interface SearchResult {
   type: string;
   verified: boolean;
 }
+
+const SectionLoader = () => (
+  <div className="flex items-center justify-center py-16" role="status" aria-label="Loading">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 interface DashboardStats {
   totalUsers: number;
@@ -444,13 +469,15 @@ const UnifiedDashboard = () => {
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
         <div className="container mx-auto px-4 py-8">
           <MapErrorBoundary>
-            <AddressMapViewer
-              address={selectedAddress}
-              onBack={() => {
-                setShowMapView(false);
-                setSelectedAddress(null);
-              }}
-            />
+            <Suspense fallback={<SectionLoader />}>
+              <AddressMapViewer
+                address={selectedAddress}
+                onBack={() => {
+                  setShowMapView(false);
+                  setSelectedAddress(null);
+                }}
+              />
+            </Suspense>
           </MapErrorBoundary>
         </div>
       </div>
@@ -1469,26 +1496,36 @@ const UnifiedDashboard = () => {
           {/* Main Content */}
           <main className="flex-1 overflow-x-hidden overflow-y-auto">
             <div className="p-4 sm:p-6 max-w-full animate-fade-in">
-              {renderActiveView()}
+              <Suspense fallback={<SectionLoader />}>
+                {renderActiveView()}
+              </Suspense>
             </div>
           </main>
         </div>
 
-        {/* Pickup Request Dialog */}
-        <PickupRequestForm 
-          open={pickupRequestOpen} 
-          onClose={() => {
-            setPickupRequestOpen(false);
-            fetchPickupRequests();
-          }}
-        />
+        {/* Pickup Request Dialog (code is downloaded the first time it opens) */}
+        {pickupRequestOpen && (
+          <Suspense fallback={null}>
+            <PickupRequestForm 
+              open={pickupRequestOpen} 
+              onClose={() => {
+                setPickupRequestOpen(false);
+                fetchPickupRequests();
+              }}
+            />
+          </Suspense>
+        )}
 
-        {/* Delivery Preferences Dialog */}
-        <DeliveryPreferencesForm 
-          open={deliveryPreferencesOpen} 
-          onClose={() => setDeliveryPreferencesOpen(false)}
-          addressUac={selectedAddressForPrefs}
-        />
+        {/* Delivery Preferences Dialog (code is downloaded the first time it opens) */}
+        {deliveryPreferencesOpen && (
+          <Suspense fallback={null}>
+            <DeliveryPreferencesForm 
+              open={deliveryPreferencesOpen} 
+              onClose={() => setDeliveryPreferencesOpen(false)}
+              addressUac={selectedAddressForPrefs}
+            />
+          </Suspense>
+        )}
 
         {/* Onboarding Walkthrough */}
         <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />
