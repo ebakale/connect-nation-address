@@ -26,6 +26,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           address_id?: string | null
@@ -101,6 +102,7 @@ export type Database = {
           verification_analysis: Json | null
           verification_recommendations: string[] | null
         }
+        ComputedFields: never
         Insert: {
           address_type?: string
           approved_address_id?: string | null
@@ -232,6 +234,7 @@ export type Database = {
           session_id: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           accessed_person_ids?: string[] | null
           accessed_uacs?: string[] | null
@@ -303,6 +306,7 @@ export type Database = {
           verification_recommendations: string[] | null
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           address_type?: string
           authority_type?: string | null
@@ -394,6 +398,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -436,6 +441,7 @@ export type Database = {
           user_id: string
           verification_scope: string[]
         }
+        ComputedFields: never
         Insert: {
           authority_name: string
           authority_type: string
@@ -481,6 +487,7 @@ export type Database = {
           notification_id: string | null
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by: string
@@ -541,6 +548,7 @@ export type Database = {
           tables_included: string[]
           timestamp: string | null
         }
+        ComputedFields: never
         Insert: {
           backup_id: string
           created_at?: string | null
@@ -582,6 +590,7 @@ export type Database = {
           total_rows: number
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -623,17 +632,18 @@ export type Database = {
           import_job_id: string
           order_id: string | null
           processed_at: string | null
-          raw_data: Json
+          raw_data: NonNullable<Json>
           row_number: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           error_message?: string | null
           id?: string
           import_job_id: string
           order_id?: string | null
           processed_at?: string | null
-          raw_data: Json
+          raw_data: NonNullable<Json>
           row_number: number
           status?: string
         }
@@ -643,7 +653,7 @@ export type Database = {
           import_job_id?: string
           order_id?: string | null
           processed_at?: string | null
-          raw_data?: Json
+          raw_data?: NonNullable<Json>
           row_number?: number
           status?: string
         }
@@ -680,6 +690,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           can_access_address_history?: boolean | null
           can_manage_person_records?: boolean | null
@@ -726,6 +737,7 @@ export type Database = {
           rejected_addresses: number | null
           total_citizen_addresses: number | null
         }
+        ComputedFields: never
         Insert: {
           address_coverage_by_region?: Json | null
           average_verification_time_hours?: number | null
@@ -761,6 +773,7 @@ export type Database = {
           name: string
           province_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -809,6 +822,7 @@ export type Database = {
           unit_uac: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address_kind?: Database["public"]["Enums"]["address_kind"]
           created_at?: string | null
@@ -914,6 +928,7 @@ export type Database = {
           payload: Json | null
           person_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           at?: string | null
@@ -988,6 +1003,7 @@ export type Database = {
           records_archived: number | null
           records_deleted: number | null
         }
+        ComputedFields: never
         Insert: {
           cleanup_type: string
           details?: Json | null
@@ -1028,6 +1044,7 @@ export type Database = {
           remitted_to: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           collected_at?: string | null
@@ -1088,6 +1105,7 @@ export type Database = {
           updated_at: string | null
           verification_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           addresses_published?: number | null
           addresses_registered?: number | null
@@ -1133,6 +1151,7 @@ export type Database = {
           route_sequence: number | null
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           agent_id: string
@@ -1208,6 +1227,7 @@ export type Database = {
           updated_at: string
           weight_grams: number | null
         }
+        ComputedFields: never
         Insert: {
           alternate_recipient_name?: string | null
           alternate_recipient_phone?: string | null
@@ -1312,6 +1332,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address_uac: string
           allow_neighbor_delivery?: boolean | null
@@ -1373,6 +1394,7 @@ export type Database = {
           relationship_to_recipient: string | null
           signature_data: string | null
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           captured_by: string
@@ -1429,6 +1451,7 @@ export type Database = {
           previous_status: Database["public"]["Enums"]["delivery_status"] | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by: string
@@ -1480,6 +1503,7 @@ export type Database = {
           timestamp: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           dependent_id: string
@@ -1522,6 +1546,7 @@ export type Database = {
           verification_id: string | null
           verification_method: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           document_hash: string
@@ -1563,6 +1588,7 @@ export type Database = {
           timestamp: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           details?: Json | null
@@ -1638,6 +1664,7 @@ export type Database = {
           street: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_operator_id?: string | null
           assigned_units?: string[] | null
@@ -1751,6 +1778,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -1792,6 +1820,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_incidents?: string[] | null
           created_at?: string
@@ -1823,6 +1852,7 @@ export type Database = {
           role: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_lead?: boolean
@@ -1883,6 +1913,7 @@ export type Database = {
           updated_at: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           coverage_city?: string | null
           coverage_region?: string | null
@@ -1938,6 +1969,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           authentication: string
           configuration?: Json | null
@@ -1977,6 +2009,7 @@ export type Database = {
           performed_by: string
           timestamp: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           details?: Json | null
@@ -2031,6 +2064,7 @@ export type Database = {
           university_name: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           birth_certificate_number?: string | null
           claimed_account_user_id?: string | null
@@ -2122,6 +2156,7 @@ export type Database = {
           verified_by: string | null
           verified_by_car: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -2204,6 +2239,7 @@ export type Database = {
           relationship_to_head: Database["public"]["Enums"]["household_member_role"]
           residence_percentage: number | null
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           added_by: string
@@ -2286,6 +2322,7 @@ export type Database = {
           location_longitude: number | null
           officer_id: string
         }
+        ComputedFields: never
         Insert: {
           captured_at?: string
           created_at?: string
@@ -2334,6 +2371,7 @@ export type Database = {
           permissions: Json | null
           rate_limit: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -2374,6 +2412,7 @@ export type Database = {
           status: string
           uptime_percentage: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_response_time_ms?: number | null
           created_at?: string | null
@@ -2414,6 +2453,7 @@ export type Database = {
           privacy_regulations: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applicable_laws?: string[]
           consent_requirements?: string[]
@@ -2461,6 +2501,7 @@ export type Database = {
           jurisdiction_region: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           authority_level: string
           authorized_at?: string | null
@@ -2502,6 +2543,7 @@ export type Database = {
           source_data: Json | null
           validation_results: Json | null
         }
+        ComputedFields: never
         Insert: {
           address_id: string
           approved_by?: string | null
@@ -2574,6 +2616,7 @@ export type Database = {
           website_url: string | null
           wheelchair_accessible: boolean | null
         }
+        ComputedFields: never
         Insert: {
           address_id?: string | null
           appointment_required?: boolean | null
@@ -2683,6 +2726,7 @@ export type Database = {
           protection_reason: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
           created_at?: string | null
@@ -2729,6 +2773,7 @@ export type Database = {
           status: Database["public"]["Enums"]["pickup_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_agent_id?: string | null
           assigned_at?: string | null
@@ -2799,6 +2844,7 @@ export type Database = {
           voided_at: string | null
           voided_by: string | null
         }
+        ComputedFields: never
         Insert: {
           barcode_data: string
           generated_at?: string
@@ -2867,6 +2913,7 @@ export type Database = {
           sent_at: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           channel: Database["public"]["Enums"]["notification_channel"]
           created_at?: string
@@ -2923,6 +2970,7 @@ export type Database = {
           user_id: string
           verification_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consent_details?: Json | null
           consent_given: boolean
@@ -2976,6 +3024,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_of_birth?: string | null
@@ -3021,6 +3070,7 @@ export type Database = {
           region: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           area?: number | null
           code: string
@@ -3054,6 +3104,7 @@ export type Database = {
           metric_value: number
           region: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -3086,6 +3137,7 @@ export type Database = {
           searched_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           metadata?: Json | null
@@ -3121,6 +3173,7 @@ export type Database = {
           uac: string | null
           unit_uac: string | null
         }
+        ComputedFields: never
         Insert: {
           address_kind?: Database["public"]["Enums"]["address_kind"] | null
           anonymized_at?: string | null
@@ -3174,6 +3227,7 @@ export type Database = {
           retention_metadata: Json | null
           street: string | null
         }
+        ComputedFields: never
         Insert: {
           address_type?: string | null
           anonymized_at?: string | null
@@ -3235,6 +3289,7 @@ export type Database = {
           verification_type: string | null
           verifier_notes: string | null
         }
+        ComputedFields: never
         Insert: {
           anonymized_at?: string | null
           archived_at?: string | null
@@ -3297,6 +3352,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           address_request_id?: string | null
           citizen_address_id?: string | null
@@ -3417,6 +3473,7 @@ export type Database = {
           status: Database["public"]["Enums"]["return_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3488,6 +3545,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address_components?: Json | null
           contact_name?: string | null
@@ -3534,6 +3592,7 @@ export type Database = {
           provider_response: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           created_at?: string
@@ -3573,6 +3632,7 @@ export type Database = {
           is_encrypted: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           config_key: string
@@ -3607,6 +3667,7 @@ export type Database = {
           translation_es: string
           translation_fr: string
         }
+        ComputedFields: never
         Insert: {
           fixed_at?: string
           fixed_by?: string | null
@@ -3639,6 +3700,7 @@ export type Database = {
           region_code: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city_code: string
           country_code: string
@@ -3672,6 +3734,7 @@ export type Database = {
           radio_code: string | null
           to_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           acknowledged_at?: string | null
@@ -3745,6 +3808,7 @@ export type Database = {
           sender_id: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3782,6 +3846,7 @@ export type Database = {
           updated_at: string | null
           user_role_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -3822,6 +3887,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3858,6 +3924,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -3896,10 +3963,11 @@ export type Database = {
           last_error: string | null
           max_attempts: number | null
           next_retry_at: string | null
-          payload: Json
+          payload: NonNullable<Json>
           status: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number | null
           created_at?: string | null
@@ -3909,7 +3977,7 @@ export type Database = {
           last_error?: string | null
           max_attempts?: number | null
           next_retry_at?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           status?: string | null
           url: string
         }
@@ -3922,7 +3990,7 @@ export type Database = {
           last_error?: string | null
           max_attempts?: number | null
           next_retry_at?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string | null
           url?: string
         }
@@ -3960,6 +4028,7 @@ export type Database = {
           updated_at: string | null
           verification_status: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "citizen_address_person_id_fkey"
@@ -4006,6 +4075,7 @@ export type Database = {
           unit_uac: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "citizen_address_person_id_fkey"
@@ -4041,6 +4111,7 @@ export type Database = {
           unit_uac: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address_kind?: Database["public"]["Enums"]["address_kind"] | null
           created_at?: string | null
@@ -4100,6 +4171,7 @@ export type Database = {
           national_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
           created_at?: string | null
@@ -4128,7 +4200,10 @@ export type Database = {
         }
         Returns: string
       }
-      anonymize_archived_records: { Args: never; Returns: Json }
+      anonymize_archived_records: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       approve_address_request: {
         Args: { p_approved_by?: string; p_request_id: string }
         Returns: string
@@ -4154,11 +4229,20 @@ export type Database = {
             }
             Returns: Json
           }
-      archive_old_rejected_citizen_addresses: { Args: never; Returns: Json }
-      archive_old_rejected_requests: { Args: never; Returns: Json }
-      archive_old_rejected_verifications: { Args: never; Returns: Json }
+      archive_old_rejected_citizen_addresses: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      archive_old_rejected_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      archive_old_rejected_verifications: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       auto_approve_verified_citizen_addresses: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
       calculate_completeness_score: {
@@ -4175,7 +4259,10 @@ export type Database = {
         }
         Returns: number
       }
-      calculate_coverage_analytics: { Args: never; Returns: undefined }
+      calculate_coverage_analytics: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       can_view_citizen_address: {
         Args: {
           p_privacy_level: Database["public"]["Enums"]["address_privacy_level"]
@@ -4200,7 +4287,10 @@ export type Database = {
       close_current_primary:
         | { Args: { p_person_id: string; p_until: string }; Returns: undefined }
         | { Args: { p_person_id: string; p_until: string }; Returns: undefined }
-      debug_verification_access: { Args: never; Returns: Json }
+      debug_verification_access: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       delete_business_record: {
         Args: { p_organization_id: string; p_user_id?: string }
         Returns: Json
@@ -4218,9 +4308,18 @@ export type Database = {
         Args: { p_flagged_by?: string; p_reason: string; p_request_id: string }
         Returns: boolean
       }
-      generate_delivery_order_number: { Args: never; Returns: string }
-      generate_import_job_number: { Args: never; Returns: string }
-      generate_incident_number: { Args: never; Returns: string }
+      generate_delivery_order_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_import_job_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_incident_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       generate_incident_uac: {
         Args: {
           p_city: string
@@ -4230,9 +4329,18 @@ export type Database = {
         }
         Returns: string
       }
-      generate_pickup_request_number: { Args: never; Returns: string }
-      generate_return_order_number: { Args: never; Returns: string }
-      generate_s10_tracking_number: { Args: never; Returns: string }
+      generate_pickup_request_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_return_order_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_s10_tracking_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       generate_uac: {
         Args: {
           p_city: string
@@ -4253,7 +4361,7 @@ export type Database = {
         Returns: string
       }
       get_available_officers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assignment_status: string
           current_unit: string
@@ -4263,7 +4371,7 @@ export type Database = {
         }[]
       }
       get_flagged_addresses_queue: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address_type: string
           building: string
@@ -4301,7 +4409,10 @@ export type Database = {
         }
         Returns: string
       }
-      get_pending_verifications_count: { Args: never; Returns: number }
+      get_pending_verifications_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       get_registrar_scope: {
         Args: { _user_id: string }
         Returns: {
@@ -4310,7 +4421,7 @@ export type Database = {
         }[]
       }
       get_rejected_addresses_queue: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address_type: string
           building: string
@@ -4346,7 +4457,7 @@ export type Database = {
         }[]
       }
       get_review_queue: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address_type: string
           building: string
@@ -4406,7 +4517,7 @@ export type Database = {
         Returns: boolean
       }
       import_google_maps_addresses: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           details: Json
           error_count: number
@@ -4523,7 +4634,10 @@ export type Database = {
         Args: { p_address_id: string; p_unflagged_by?: string }
         Returns: boolean
       }
-      update_car_quality_metrics: { Args: never; Returns: undefined }
+      update_car_quality_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       address_kind: "PRIMARY" | "SECONDARY" | "OTHER"
@@ -4735,12 +4849,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -4764,11 +4878,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -4789,11 +4903,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -4814,11 +4928,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -4831,11 +4945,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
