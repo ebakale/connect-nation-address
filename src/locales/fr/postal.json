@@ -296,6 +296,7 @@
     "phoneOptional": "Numéro de Téléphone (optionnel)",
     "phonePlaceholder": "Entrez les 4 derniers chiffres pour vérification",
     "phoneHint": "Pour plus de sécurité, entrez le téléphone du destinataire",
+    "detailsLocked": "Les informations sur l'expéditeur, le destinataire et la livraison sont masquées. Recherchez à nouveau avec les 4 derniers chiffres du téléphone du destinataire pour les voir.",
     "trackButton": "Suivre le Colis",
     "searching": "Recherche",
     "notFound": "Commande non trouvée",

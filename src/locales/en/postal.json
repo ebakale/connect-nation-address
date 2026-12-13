@@ -296,6 +296,7 @@
     "phoneOptional": "Phone Number (optional)",
     "phonePlaceholder": "Enter last 4 digits for verification",
     "phoneHint": "For additional security, enter the recipient phone number",
+    "detailsLocked": "Sender, recipient and delivery details are hidden. Search again with the last 4 digits of the recipient's phone number to see them.",
     "trackButton": "Track Package",
     "searching": "Searching",
     "notFound": "Order not found",

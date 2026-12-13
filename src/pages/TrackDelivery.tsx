@@ -14,13 +14,13 @@ import { toast } from 'sonner';
 interface TrackingData {
   order_number: string;
   status: string;
-  recipient_name: string;
-  recipient_address_uac: string;
+  recipient_name?: string;
+  recipient_address_uac?: string;
   package_type: string;
   created_at: string;
   scheduled_date: string | null;
   completed_at: string | null;
-  sender_name: string;
+  sender_name?: string;
   sender_address_uac?: string | null;
   weight_grams?: number | null;
   dimensions_cm?: string | null;
@@ -32,6 +32,8 @@ interface TrackingData {
   special_instructions?: string | null;
   cod_required?: boolean;
   cod_amount?: number | null;
+  // True when no matching phone was given: personal details are withheld
+  details_locked?: boolean;
   status_logs: Array<{
     status: string;
     changed_at: string;

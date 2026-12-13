@@ -55,6 +55,9 @@ serve(async (req) => {
   }
 
   try {
+    const caller = await requireCaller(req, ['admin', 'ndaa_admin', 'moderator', 'field_agent', 'verifier', 'registrar', 'auditor', 'data_steward', 'support', 'car_admin', 'car_verifier', 'residency_verifier', 'police_operator', 'police_dispatcher', 'police_supervisor', 'police_admin', 'postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor'], { allowInternal: true });
+    if (caller instanceof Response) return caller;
+
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
@@ -288,3 +291,45 @@ serve(async (req) => {
     )
   }
 })
+
+// --- Caller check -----------------------------------------------------------
+// Verifies the caller's login (and role, when allowedRoles is given) before the
+// function does any work. With allowInternal, other edge functions calling with
+// the service-role key are accepted too. Kept inside this file because each
+// edge function is deployed on its own.
+async function requireCaller(
+  req: Request,
+  allowedRoles: string[] | null,
+  options: { allowInternal?: boolean } = {},
+): Promise<{ userId: string | null; internal: boolean } | Response> {
+  const deny = (status: number, error: string) =>
+    new Response(JSON.stringify({ error }), {
+      status,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+  if (!token) return deny(401, 'Unauthorized');
+  if (options.allowInternal && serviceKey && token === serviceKey) {
+    return { userId: null, internal: true };
+  }
+
+  const admin = createClient(Deno.env.get('SUPABASE_URL') ?? '', serviceKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const { data: { user }, error } = await admin.auth.getUser(token);
+  if (error || !user) return deny(401, 'Unauthorized');
+
+  if (allowedRoles) {
+    const { data: roles, error: rolesError } = await admin
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id);
+    if (rolesError) return deny(500, 'Could not verify permissions');
+    if (!roles?.some((r: { role: string }) => allowedRoles.includes(r.role))) {
+      return deny(403, 'Insufficient permissions');
+    }
+  }
+  return { userId: user.id, internal: false };
+}
