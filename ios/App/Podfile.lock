@@ -1,10 +1,10 @@
 PODS:
-  - Capacitor (7.4.2):
+  - Capacitor (7.6.11):
     - CapacitorCordova
-  - CapacitorCamera (7.0.2):
+  - CapacitorCamera (7.0.5):
     - Capacitor
-  - CapacitorCordova (7.4.2)
-  - CapacitorGeolocation (7.1.5):
+  - CapacitorCordova (7.6.11)
+  - CapacitorGeolocation (7.1.8):
     - Capacitor
     - IONGeolocationLib (= 1.0.1)
   - IONGeolocationLib (1.0.1)
@@ -30,10 +30,10 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/geolocation"
 
 SPEC CHECKSUMS:
-  Capacitor: 9d9e481b79ffaeacaf7a85d6a11adec32bd33b59
-  CapacitorCamera: f9e54db0a18bb218a8dc360907d63aaefe9209ff
-  CapacitorCordova: 5e58d04631bc5094894ac106e2bf1da18a9e6151
-  CapacitorGeolocation: 84f868bea4c2499aebc3bb3a88fd0a508f87ab87
+  Capacitor: 250655b65c8096215ac00b830c54cfb191c6d863
+  CapacitorCamera: 9e952270be355797f769aa835bb7643a96c871fe
+  CapacitorCordova: 80bf3c6082e7a03b1dbbef63ffe2b33534a07581
+  CapacitorGeolocation: ab54d708e2fcf99a7bafe0219eaa6f7a932f001a
   IONGeolocationLib: 20f9d0248a0b5264511fb57a37e25dd2badf797a
 
 PODFILE CHECKSUM: 5941b61d11967b41d8ada404b6d693811ec58fcb
