@@ -14,7 +14,7 @@ export interface SelectedAddress {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   latitude: number;
   longitude: number;
   address_type: string;

@@ -114,7 +114,7 @@ export function HouseholdAddressSync({ household, members, onSync }: HouseholdAd
         p_person_id: member.person_id,
         p_scope: household.primary_unit_uac ? 'UNIT' : 'BUILDING',
         p_uac: household.primary_uac,
-        p_unit_uac: household.primary_unit_uac || null,
+        p_unit_uac: household.primary_unit_uac || undefined,
         p_effective_from: new Date().toISOString().split('T')[0],
         p_source: 'HOUSEHOLD_SYNC'
       });

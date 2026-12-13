@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { getErrorMessage } from '@/lib/utils';
 
 interface ImportResult {
   success: boolean;
@@ -63,7 +64,7 @@ export function GoogleMapsImporter() {
 
     } catch (error) {
       console.error('Import error:', error);
-      const errorMessage = error.message || t('failedToExport');
+      const errorMessage = getErrorMessage(error, t('failedToExport'));
       
       setImportResult({
         success: false,

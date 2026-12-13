@@ -19,12 +19,12 @@ interface DraftAddress {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   address_type: string;
   latitude: number;
   longitude: number;
-  description?: string;
-  photo_url?: string;
+  description?: string | null;
+  photo_url?: string | null;
   verified: boolean;
   public: boolean;
   created_at: string;
@@ -37,12 +37,12 @@ interface AddressRequest {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   address_type: string;
   latitude: number | null;
   longitude: number | null;
-  description?: string;
-  photo_url?: string;
+  description?: string | null;
+  photo_url?: string | null;
   status: string;
   created_at: string;
   updated_at: string;
@@ -135,12 +135,13 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
         setSubmitting(null);
         return;
       }
+      if (!user) throw new Error('You must be signed in');
 
       // Create an address request from the draft and remove the draft from addresses
       const { error: insertError } = await supabase
         .from('address_requests')
         .insert({
-          requester_id: user?.id,
+          requester_id: user.id,
           latitude: draft.latitude,
           longitude: draft.longitude,
           street: draft.street,

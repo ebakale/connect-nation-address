@@ -6,14 +6,14 @@ export interface SavedLocation {
   id: string;
   user_id: string;
   name: string;
-  description?: string;
+  description?: string | null;
   latitude: number;
   longitude: number;
   address_components: any;
-  uac?: string;
-  tags: string[];
-  contact_name?: string;
-  contact_phone?: string;
+  uac?: string | null;
+  tags: string[] | null;
+  contact_name?: string | null;
+  contact_phone?: string | null;
   created_at: string;
   updated_at: string;
 }

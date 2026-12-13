@@ -34,10 +34,10 @@ interface IncidentAssignment {
   emergency_type: string;
   priority_level: number;
   status: string;
-  location_address?: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  dispatched_at?: string;
+  location_address?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  dispatched_at?: string | null;
 }
 
 interface UnitStatus {
@@ -287,7 +287,7 @@ export const UnitStatusManager: React.FC<UnitStatusManagerProps> = ({ unit, onUp
     }
   };
 
-  const calculateResponseTime = (dispatchedAt?: string): string | null => {
+  const calculateResponseTime = (dispatchedAt?: string | null): string | null => {
     if (!dispatchedAt) return null;
     
     const dispatched = new Date(dispatchedAt);

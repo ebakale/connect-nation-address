@@ -132,7 +132,7 @@ interface PendingRequest {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   justification: string;
   status: string;
   profiles: {
@@ -214,7 +214,7 @@ const UnifiedDashboard = () => {
   // Pending requests state
   const [pendingRequests, setPendingRequests] = useState<PendingRequest[]>([]);
   const [showPendingRequests, setShowPendingRequests] = useState(false);
-  const [userProfile, setUserProfile] = useState<{full_name: string; email: string} | null>(null);
+  const [userProfile, setUserProfile] = useState<{full_name: string | null; email: string | null} | null>(null);
 
   // Active view state
   const [activeView, setActiveView] = useState('overview');
@@ -485,7 +485,7 @@ const UnifiedDashboard = () => {
   }
 
   const scopeFromMetadata = getGeographicScope();
-  const userRoles = [];
+  const userRoles: string[] = [];
   if (isAdmin) userRoles.push(t('dashboard:admin'));
   if (isVerifier) userRoles.push(t('dashboard:verifier'));
   if (isRegistrar) userRoles.push(t('dashboard:registrar'));

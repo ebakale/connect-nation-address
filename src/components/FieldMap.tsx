@@ -19,7 +19,7 @@ interface FieldAddress {
   latitude: number;
   longitude: number;
   street: string;
-  building?: string;
+  building?: string | null;
   city: string;
   region: string;
   verified: boolean;

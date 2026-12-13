@@ -16,25 +16,25 @@ import { useTranslation } from 'react-i18next';
 interface CARPermission {
   id: string;
   user_id: string;
-  can_review_citizen_addresses: boolean;
-  can_verify_residency: boolean;
-  can_manage_person_records: boolean;
-  can_access_address_history: boolean;
-  can_update_address_status: boolean;
-  can_merge_duplicate_persons: boolean;
-  jurisdiction_scope?: string;
-  geographic_scope?: string[];
-  created_at: string;
-  updated_at: string;
+  can_review_citizen_addresses: boolean | null;
+  can_verify_residency: boolean | null;
+  can_manage_person_records: boolean | null;
+  can_access_address_history: boolean | null;
+  can_update_address_status: boolean | null;
+  can_merge_duplicate_persons: boolean | null;
+  jurisdiction_scope?: string | null;
+  geographic_scope?: string[] | null;
+  created_at: string | null;
+  updated_at: string | null;
   // Profile data
-  full_name?: string;
-  email?: string;
+  full_name?: string | null;
+  email?: string | null;
 }
 
 interface UserProfile {
   user_id: string;
-  full_name: string;
-  email: string;
+  full_name: string | null;
+  email: string | null;
 }
 
 export function CARPermissionsManager() {

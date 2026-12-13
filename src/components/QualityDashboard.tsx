@@ -148,7 +148,7 @@ export function QualityDashboard() {
       allAddresses?.forEach((address, index) => {
         if (processed.has(address.id)) return;
 
-        const duplicates = [];
+        const duplicates: typeof address[] = [];
         
         // Check against remaining addresses
         for (let i = index + 1; i < allAddresses.length; i++) {
@@ -217,12 +217,12 @@ export function QualityDashboard() {
 
       if (data) {
         setCARMetrics({
-          totalCitizenAddresses: data.total_citizen_addresses,
-          pendingVerificationAddresses: data.pending_verification_addresses,
-          confirmedAddresses: data.confirmed_addresses,
-          rejectedAddresses: data.rejected_addresses,
-          duplicatePersonRecords: data.duplicate_person_records,
-          averageVerificationTimeHours: data.average_verification_time_hours
+          totalCitizenAddresses: data.total_citizen_addresses ?? 0,
+          pendingVerificationAddresses: data.pending_verification_addresses ?? 0,
+          confirmedAddresses: data.confirmed_addresses ?? 0,
+          rejectedAddresses: data.rejected_addresses ?? 0,
+          duplicatePersonRecords: data.duplicate_person_records ?? 0,
+          averageVerificationTimeHours: data.average_verification_time_hours ?? 0
         });
       }
     } catch (error) {

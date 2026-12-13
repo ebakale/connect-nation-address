@@ -125,7 +125,7 @@ export const useCitizenAddresses = () => {
         p_person_id: person.id,
         p_scope: input.scope,
         p_uac: input.uac,
-        p_unit_uac: input.unit_uac || null,
+        p_unit_uac: input.unit_uac || undefined,
         p_effective_from: input.effective_from || new Date().toISOString().split('T')[0],
         p_source: 'SELF_SERVICE'
       });
@@ -159,7 +159,7 @@ export const useCitizenAddresses = () => {
         p_person_id: person.id,
         p_scope: input.scope,
         p_uac: input.uac,
-        p_unit_uac: input.unit_uac || null,
+        p_unit_uac: input.unit_uac || undefined,
         p_source: 'SELF_SERVICE'
       });
 
@@ -189,7 +189,7 @@ export const useCitizenAddresses = () => {
       const { error } = await supabase.rpc('retire_address', {
         p_address_id: addressId,
         p_when: new Date().toISOString().split('T')[0],
-        p_reason: reason || null
+        p_reason: reason || undefined
       });
 
       if (error) throw error;

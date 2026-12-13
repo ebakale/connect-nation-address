@@ -58,8 +58,8 @@ interface PendingRequest {
   city: string;
   region: string;
   country: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   created_at: string;
   justification: string;
 }

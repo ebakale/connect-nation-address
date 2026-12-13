@@ -11,12 +11,12 @@ interface ResponseMetrics {
   incident_number: string;
   emergency_type: string;
   priority_level: number;
-  dispatched_at: string;
-  responded_at?: string;
-  resolved_at?: string;
+  dispatched_at: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
   response_time_minutes?: number;
   resolution_time_minutes?: number;
-  assigned_units: string[];
+  assigned_units: string[] | null;
 }
 
 interface ResponseTimeTrackerProps {
@@ -95,7 +95,7 @@ export const ResponseTimeTracker: React.FC<ResponseTimeTrackerProps> = ({
       if (error) throw error;
 
       const processedMetrics = data?.map(incident => {
-        const dispatched = new Date(incident.dispatched_at);
+        const dispatched = new Date(incident.dispatched_at!); // query excludes null
         const responded = incident.responded_at ? new Date(incident.responded_at) : null;
         const resolved = incident.resolved_at ? new Date(incident.resolved_at) : null;
 
@@ -280,7 +280,7 @@ export const ResponseTimeTracker: React.FC<ResponseTimeTrackerProps> = ({
                     
                     <div className="flex justify-between items-center text-sm text-muted-foreground">
                       <span>
-                        {t('emergency:responseTimeTracker.dispatched')}: {new Date(metric.dispatched_at).toLocaleString()}
+                        {t('emergency:responseTimeTracker.dispatched')}: {metric.dispatched_at ? new Date(metric.dispatched_at).toLocaleString() : '—'}
                       </span>
                       {metric.assigned_units && metric.assigned_units.length > 0 && (
                         <span>

@@ -80,7 +80,7 @@ const AddressList: React.FC<AddressListProps> = ({ onEditAddress, onViewAddress,
   };
 
   const getStatusBadges = (address: Address) => {
-    const badges = [];
+    const badges: JSX.Element[] = [];
     
     if (address.verified) {
       badges.push(

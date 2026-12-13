@@ -283,16 +283,18 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
     const shareMessage = `Address: ${addressText}\nUAC: ${address.uac}\nCoordinates: ${address.latitude}, ${address.longitude}\nVerified: ${address.verified ? 'Yes' : 'No'}`;
     
     switch (method) {
-      case 'whatsapp':
+      case 'whatsapp': {
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
         window.open(whatsappUrl, '_blank');
         break;
-      case 'email':
+      }
+      case 'email': {
         const emailSubject = `Address Information - ${addressText}`;
         const emailBody = shareMessage + '\n\nShared from Equatorial Guinea Address Portal';
         const emailUrl = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
         window.open(emailUrl);
         break;
+      }
       case 'copy':
         navigator.clipboard.writeText(shareMessage);
         toast({

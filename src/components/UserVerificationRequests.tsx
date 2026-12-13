@@ -24,17 +24,17 @@ import { useTranslation } from 'react-i18next';
 
 interface VerificationRequest {
   id: string;
-  citizen_address_id: string;
+  citizen_address_id: string | null;
   address_request_id: string | null; // For backward compatibility
   verification_type: string;
   claimant_relationship: string;
   primary_document_type: string;
-  primary_document_url?: string;
+  primary_document_url?: string | null;
   status: string;
   consent_given: boolean;
-  verification_notes?: string;
+  verification_notes?: string | null;
   created_at: string;
-  verified_at?: string;
+  verified_at?: string | null;
 }
 
 export const UserVerificationRequests = () => {

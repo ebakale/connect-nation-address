@@ -33,22 +33,22 @@ interface IncidentAssignment {
   priority_level: number;
   status: string;
   reported_at: string;
-  location_address?: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  incident_message?: string;
-  dispatched_at?: string;
-  responded_at?: string;
-  resolved_at?: string;
-  assigned_operator_id?: string;
-  assigned_units?: string[];
-  dispatcher_notes?: string;
-  language_code?: string;
-  street?: string;
-  city?: string;
-  region?: string;
-  country?: string;
-  incident_uac?: string;
+  location_address?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  incident_message?: string | null;
+  dispatched_at?: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
+  assigned_operator_id?: string | null;
+  assigned_units?: string[] | null;
+  dispatcher_notes?: string | null;
+  language_code?: string | null;
+  street?: string | null;
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
+  incident_uac?: string | null;
 }
 
 interface UnitInfo {
@@ -327,11 +327,11 @@ export const UnitFieldDashboard: React.FC<UnitFieldDashboardProps> = ({
     
     try {
       // Log shift change
-      await supabase
+      if (user) await supabase
         .from('emergency_incident_logs')
         .insert({
           incident_id: '00000000-0000-0000-0000-000000000000', // System log
-          user_id: user?.id,
+          user_id: user.id,
           action: newStatus === 'on_duty' ? 'shift_start' : 'shift_end',
           details: { 
             unit_code: unitInfo?.unit_code,
@@ -850,7 +850,7 @@ export const UnitFieldDashboard: React.FC<UnitFieldDashboardProps> = ({
     setIsUpdatingLocation(true);
     try {
       // Get GPS coordinates if available
-      let coordinates = null;
+      let coordinates: { lat: number; lng: number } | null = null;
       if ('geolocation' in navigator) {
         try {
           const position = await new Promise<GeolocationPosition>((resolve, reject) => {

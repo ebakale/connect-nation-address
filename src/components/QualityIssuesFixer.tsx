@@ -118,7 +118,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
           type: 'low_quality',
           title: `Low Quality Address - ${address.completeness_score}%`,
           description: `${address.street}, ${address.city}, ${address.region}`,
-          severity: address.completeness_score < 50 ? 'high' : address.completeness_score < 70 ? 'medium' : 'low',
+          severity: (address.completeness_score ?? 0) < 50 ? 'high' : (address.completeness_score ?? 0) < 70 ? 'medium' : 'low',
           data: address
         });
       });
@@ -145,7 +145,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       allAddresses?.forEach((address, index) => {
         if (processed.has(address.id)) return;
 
-        const duplicates = [];
+        const duplicates: (typeof address & { matchReason: string; distance: number })[] = [];
         
         // Check against remaining addresses
         for (let i = index + 1; i < allAddresses.length; i++) {

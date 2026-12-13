@@ -434,21 +434,23 @@ function generateProjections(data: any, analysisType: string, timeframe: string)
         serviceExpansion: ['Mobile service units', 'Digital service portals', 'Community centers']
       }
     
-    case 'infrastructure-planning':
+    case 'infrastructure-planning': {
       const currentGrowth = data.summary?.currentGrowthRate || 0
       return {
         projectedGrowth: `${(currentGrowth * projectionPeriods).toFixed(1)}% over next ${projectionPeriods} ${timeframe.slice(0, -2)}(s)`,
         infrastructureInvestment: `$${((data.summary?.totalAddresses || 0) * 1000 * (currentGrowth / 100)).toFixed(0)} estimated investment needed`,
         capacityPlanning: ['Utility infrastructure', 'Transportation networks', 'Emergency services']
       }
+    }
     
-    case 'economic-impact':
+    case 'economic-impact': {
       const projectedGrowth = 1.15 // 15% growth assumption
       return {
         projectedImpact: `$${((data.economicImpact?.total || 0) * projectedGrowth / 1000000).toFixed(1)}M projected annual impact`,
         qualityImprovement: 'Quality improvements could increase impact by 20-30%',
         investmentReturns: ['$5-10 ROI per $1 invested in address system', 'Reduced service delivery costs', 'Increased business efficiency']
       }
+    }
     
     default:
       return null

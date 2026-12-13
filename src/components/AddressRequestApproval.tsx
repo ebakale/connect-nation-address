@@ -40,7 +40,7 @@ interface AddressRequest {
   verification_recommendations?: string[];
 }
 
-interface EditableRequest extends AddressRequest {}
+type EditableRequest = AddressRequest;
 
 interface AddressRequestApprovalProps {
   requests: AddressRequest[];

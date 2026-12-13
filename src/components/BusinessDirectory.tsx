@@ -20,41 +20,41 @@ interface OrganizationAddress {
   organization_name: string;
   business_category: string;
   business_address_type: string;
-  business_registration_number?: string;
-  tax_identification_number?: string;
-  primary_contact_name?: string;
-  primary_contact_phone?: string;
-  secondary_contact_phone?: string;
-  primary_contact_email?: string;
-  website_url?: string;
-  employee_count?: number;
-  customer_capacity?: number;
-  parking_available: boolean;
-  parking_capacity?: number;
-  wheelchair_accessible: boolean;
-  is_public_service: boolean;
-  appointment_required: boolean;
-  services_offered?: string[];
-  languages_spoken?: string[];
+  business_registration_number?: string | null;
+  tax_identification_number?: string | null;
+  primary_contact_name?: string | null;
+  primary_contact_phone?: string | null;
+  secondary_contact_phone?: string | null;
+  primary_contact_email?: string | null;
+  website_url?: string | null;
+  employee_count?: number | null;
+  customer_capacity?: number | null;
+  parking_available: boolean | null;
+  parking_capacity?: number | null;
+  wheelchair_accessible: boolean | null;
+  is_public_service: boolean | null;
+  appointment_required: boolean | null;
+  services_offered?: string[] | null;
+  languages_spoken?: string[] | null;
   operating_hours?: any;
-  public_transport_access?: string[];
-  seasonal_operation?: boolean;
-  business_status?: string;
-  publicly_visible: boolean;
-  show_contact_info: boolean;
-  verified_at?: string;
-  authority_type?: string;
-  created_at?: string;
+  public_transport_access?: string[] | null;
+  seasonal_operation?: boolean | null;
+  business_status?: string | null;
+  publicly_visible: boolean | null;
+  show_contact_info: boolean | null;
+  verified_at?: string | null;
+  authority_type?: string | null;
+  created_at?: string | null;
   addresses: {
     uac: string;
     street: string;
-    building?: string;
+    building?: string | null;
     city: string;
     region: string;
     country: string;
     latitude: number;
     longitude: number;
-  };
+  } | null;
 }
 
 export function BusinessDirectory() {
@@ -133,7 +133,7 @@ export function BusinessDirectory() {
     return matchesSearch && matchesCategory;
   });
 
-  const formatDate = (dateString?: string) => {
+  const formatDate = (dateString?: string | null) => {
     if (!dateString) return null;
     return new Date(dateString).toLocaleDateString();
   };
@@ -284,7 +284,7 @@ export function BusinessDirectory() {
                               onClick={(e) => {
                                 e.stopPropagation();
                                 window.open(
-                                  `https://www.google.com/maps/search/?api=1&query=${business.addresses.latitude},${business.addresses.longitude}`,
+                                  `https://www.google.com/maps/search/?api=1&query=${business.addresses?.latitude},${business.addresses?.longitude}`,
                                   '_blank'
                                 );
                               }}

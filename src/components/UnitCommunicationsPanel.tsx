@@ -17,18 +17,18 @@ interface UnitMember {
   role: string;
   is_lead: boolean;
   profiles: {
-    full_name: string;
-    email: string;
+    full_name: string | null;
+    email: string | null;
   };
 }
 
 interface UnitMessage {
   id: string;
-  unit_id: string;
+  unit_id: string | null;
   sender_id: string;
   message: string;
-  priority_level: number;
-  read_by: string[];
+  priority_level: number | null;
+  read_by: string[] | null;
   created_at: string;
   sender_name?: string;
 }
@@ -207,7 +207,7 @@ export const UnitCommunicationsPanel: React.FC<UnitCommunicationsPanelProps> = (
                         <div className="flex items-center gap-2 mb-1">
                           <User className="h-3 w-3" />
                           <span className="text-xs font-medium">{msg.sender_name}</span>
-                          {msg.priority_level <= 2 && (
+                          {msg.priority_level != null && msg.priority_level <= 2 && (
                             <Badge className={`${getPriorityColor(msg.priority_level)} text-xs h-4`}>
                               {t('unitLeadershipDashboard.urgent')}
                             </Badge>

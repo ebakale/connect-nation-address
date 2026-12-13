@@ -16,7 +16,7 @@ interface ApiKey {
   name: string;
   service: string;
   status: string;
-  last_used_at?: string;
+  last_used_at?: string | null;
   key_prefix: string;
   created_at: string;
 }
@@ -27,7 +27,7 @@ interface WebhookConfig {
   url: string;
   events: string[];
   status: string;
-  last_triggered_at?: string;
+  last_triggered_at?: string | null;
 }
 
 const ApiWebhookManager: React.FC = () => {

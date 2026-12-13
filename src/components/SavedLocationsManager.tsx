@@ -37,7 +37,7 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
   const filteredLocations = savedLocations.filter(location =>
     location.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     location.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    location.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
+    (location.tags ?? []).some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   const handleEdit = (location: SavedLocation) => {
@@ -209,7 +209,7 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
                   )}
 
                   {/* Tags */}
-                  {location.tags.length > 0 && (
+                  {location.tags && location.tags.length > 0 && (
                     <div className="flex items-start gap-2">
                       <Tag className="h-4 w-4 text-muted-foreground mt-1" />
                       <div className="flex flex-wrap gap-2">
@@ -453,7 +453,7 @@ const EditLocationForm: React.FC<{
     uac: location.uac || '',
     contact_name: location.contact_name || '',
     contact_phone: location.contact_phone || '',
-    tags: location.tags.join(', ')
+    tags: (location.tags ?? []).join(', ')
   });
 
   const handleSubmit = async (e: React.FormEvent) => {

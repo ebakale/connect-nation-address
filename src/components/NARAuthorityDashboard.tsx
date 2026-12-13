@@ -40,7 +40,7 @@ interface NARAddress {
   city: string;
   region: string;
   country: string;
-  building?: string;
+  building?: string | null;
   verified: boolean;
   public: boolean;
   created_at: string;
@@ -125,11 +125,11 @@ export const NARAuthorityDashboard = () => {
       ]);
 
       let total = addressesResult.count || 0;
-      let verified = verifiedResult.count || 0;
+      const verified = verifiedResult.count || 0;
       let publicCount = publicResult.count || 0;
       const pending = pendingResult.count || 0;
       const flagged = flaggedResult.count || 0;
-      let readyToPublish = readyToPublishResult.count || 0;
+      const readyToPublish = readyToPublishResult.count || 0;
 
       // Override with service-side counts when available
       try {

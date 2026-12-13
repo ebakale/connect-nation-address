@@ -57,7 +57,7 @@ serve(async (req) => {
 
     let result
     switch (operation) {
-      case 'createUser':
+      case 'createUser': {
         // Create user in auth
         const { data: newUser, error: signUpError } = await supabaseAdmin.auth.admin.createUser({
           email: userData.email,
@@ -111,8 +111,9 @@ serve(async (req) => {
           user_id: newUser.user.id
         }
         break
+      }
 
-      case 'updateUser':
+      case 'updateUser': {
         // Update user in auth
         if (data.password) {
           const { error: passwordError } = await supabaseAdmin.auth.admin.updateUserById(
@@ -145,13 +146,15 @@ serve(async (req) => {
         
         result = { success: true, message: 'User updated successfully' }
         break
+      }
 
-      case 'deleteUser':
+      case 'deleteUser': {
         const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(userId)
         if (deleteError) throw deleteError
         
         result = { success: true, message: 'User deleted successfully' }
         break
+      }
 
       default:
         throw new Error('Invalid operation')

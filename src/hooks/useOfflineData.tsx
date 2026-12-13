@@ -66,6 +66,8 @@ export const useOfflineAddresses = () => {
       toast.error('Cannot sync while offline');
       return;
     }
+    // Offline drafts are saved under the signed-in user; wait until there is one
+    if (!user) return;
 
     try {
       setSyncErrors([]);
@@ -86,7 +88,7 @@ export const useOfflineAddresses = () => {
             const { error: insertError } = await supabase
               .from('address_requests')
               .insert({
-                requester_id: user?.id,
+                requester_id: user.id,
                 country: address.country || 'Equatorial Guinea',
                 region: address.region || '',
                 city: address.city || '',
@@ -154,12 +156,12 @@ export const useOfflineAddresses = () => {
       toast.error('Failed to sync addresses');
       setSyncErrors([`Sync failed: ${error}`]);
     }
-  }, [isFieldAgent, loadAddresses, user?.id]);
+  }, [isFieldAgent, loadAddresses, user]);
 
   // Auto-sync when connectivity resumes
   useEffect(() => {
     const unsubscribe = registerOfflineSyncHandler(async () => { await syncAddresses(); });
-    return () => { unsubscribe; };
+    return () => { unsubscribe(); };
   }, [syncAddresses]);
 
   const getUnsyncedCount = async () => {
@@ -306,7 +308,7 @@ export const useOfflineIncidents = () => {
   // Auto-sync when connectivity resumes
   useEffect(() => {
     const unsubscribe = registerOfflineSyncHandler(async () => { await syncIncidents(); });
-    return () => { unsubscribe; };
+    return () => { unsubscribe(); };
   }, [syncIncidents]);
 
   const getUnsyncedCount = async () => {

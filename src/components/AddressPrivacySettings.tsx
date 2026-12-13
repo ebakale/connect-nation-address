@@ -15,11 +15,11 @@ import { useTranslation } from 'react-i18next';
 interface AddressPrivacy {
   id: string;
   uac: string;
-  unit_uac?: string;
+  unit_uac?: string | null;
   address_kind: string;
   privacy_level: 'PRIVATE' | 'REGION_ONLY' | 'PUBLIC';
   searchable_by_public: boolean;
-  status: string;
+  status: string | null;
   street?: string;
   city?: string;
   region?: string;

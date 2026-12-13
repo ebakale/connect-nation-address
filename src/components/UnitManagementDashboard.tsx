@@ -25,12 +25,12 @@ interface EmergencyUnit {
   unit_name: string;
   unit_type: string;
   status: string;
-  radio_frequency?: string;
-  vehicle_id?: string;
-  current_location?: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  location_updated_at?: string;
+  radio_frequency?: string | null;
+  vehicle_id?: string | null;
+  current_location?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  location_updated_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -42,9 +42,9 @@ interface UnitMember {
   is_lead: boolean;
   joined_at: string;
   profiles: {
-    full_name: string;
-    email: string;
-    phone?: string;
+    full_name: string | null;
+    email: string | null;
+    phone?: string | null;
   };
 }
 
@@ -54,9 +54,9 @@ interface UnitWithMembers extends EmergencyUnit {
 
 interface Officer {
   user_id: string;
-  full_name: string;
-  email: string;
-  phone?: string;
+  full_name: string | null;
+  email: string | null;
+  phone?: string | null;
 }
 
 interface UnitManagementDashboardProps {
@@ -105,6 +105,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
 
   const fetchUnits = async () => {
     try {
+      if (!user) return;
       // Get current user's city scope
       const { data: roleData, error: roleError } = await supabase
         .from('user_roles')
@@ -112,7 +113,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           role,
           user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)
         `)
-        .eq('user_id', user?.id);
+        .eq('user_id', user.id);
 
       if (roleError) throw roleError;
 
@@ -184,6 +185,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
 
   const createUnit = async () => {
     try {
+      if (!user) throw new Error('You must be signed in');
       // Get current user's city scope to assign to new unit
       const { data: roleData, error: roleError } = await supabase
         .from('user_roles')
@@ -191,7 +193,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           role,
           user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)
         `)
-        .eq('user_id', user?.id);
+        .eq('user_id', user.id);
 
       if (roleError) throw roleError;
 
@@ -336,6 +338,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
   };
 
   const updateUnit = async () => {
+    if (!selectedUnit) return;
     try {
       const { error } = await supabase
         .from('emergency_units')
@@ -346,7 +349,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           radio_frequency: editUnit.radio_frequency || null,
           vehicle_id: editUnit.vehicle_id || null
         })
-        .eq('id', selectedUnit?.id);
+        .eq('id', selectedUnit.id);
 
       if (error) throw error;
 
@@ -844,7 +847,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                                   <div className="flex items-center gap-3 min-w-0 flex-1">
                                     <Avatar className="h-8 w-8 flex-shrink-0">
                                       <AvatarFallback>
-                                        {member.profiles.full_name.split(' ').map(n => n[0]).join('')}
+                                        {(member.profiles.full_name ?? '').split(' ').map(n => n[0]).join('')}
                                       </AvatarFallback>
                                     </Avatar>
                                     <div className="min-w-0 flex-1">

@@ -61,8 +61,8 @@ type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"
     latitude: number;
     longitude: number;
     verified: boolean;
-    building?: string;
-  };
+    building?: string | null;
+  } | null;
 };
 
 export default function MyBusinesses() {
@@ -101,6 +101,7 @@ export default function MyBusinesses() {
   }, [user]);
 
   const loadBusinesses = async () => {
+    if (!user) return;
     try {
       const { data, error } = await supabase
         .from('organization_addresses')
@@ -118,7 +119,7 @@ export default function MyBusinesses() {
             building
           )
         `)
-        .eq('created_by', user?.id)
+        .eq('created_by', user.id)
         .order('created_at', { ascending: false });
 
       if (error) throw error;

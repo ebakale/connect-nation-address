@@ -15,22 +15,22 @@ interface NARAuthority {
   id: string;
   user_id: string;
   authority_level: string;
-  jurisdiction_region?: string;
-  jurisdiction_city?: string;
-  can_create_addresses: boolean;
-  can_verify_addresses: boolean;
-  can_update_addresses: boolean;
-  is_active: boolean;
-  created_at: string;
+  jurisdiction_region?: string | null;
+  jurisdiction_city?: string | null;
+  can_create_addresses: boolean | null;
+  can_verify_addresses: boolean | null;
+  can_update_addresses: boolean | null;
+  is_active: boolean | null;
+  created_at: string | null;
   // Profile data from join
-  full_name?: string;
-  email?: string;
+  full_name?: string | null;
+  email?: string | null;
 }
 
 interface UserProfile {
   user_id: string;
-  full_name: string;
-  email: string;
+  full_name: string | null;
+  email: string | null;
 }
 
 // Equatorial Guinea provinces and cities data

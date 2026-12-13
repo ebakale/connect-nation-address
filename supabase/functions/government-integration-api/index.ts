@@ -176,7 +176,7 @@ serve(async (req) => {
 // Census Operations
 async function handleCensusOperations(supabase: any, operation: string, data: any, filters: any) {
   switch (operation) {
-    case 'lookup':
+    case 'lookup': {
       let query = supabase
         .from('addresses')
         .select(`
@@ -200,8 +200,9 @@ async function handleCensusOperations(supabase: any, operation: string, data: an
           enumeration_priority: addr.completeness_score > 80 ? 'high' : 'medium'
         }))
       }
+    }
 
-    case 'bulk-export':
+    case 'bulk-export': {
       const { data: bulkData, error: bulkError } = await supabase
         .from('addresses')
         .select('*')
@@ -210,6 +211,7 @@ async function handleCensusOperations(supabase: any, operation: string, data: an
 
       if (bulkError) throw bulkError
       return { data: bulkData }
+    }
 
     default:
       throw new Error(`Unsupported census operation: ${operation}`)
@@ -219,7 +221,7 @@ async function handleCensusOperations(supabase: any, operation: string, data: an
 // Postal Operations
 async function handlePostalOperations(supabase: any, operation: string, data: any, filters: any) {
   switch (operation) {
-    case 'lookup':
+    case 'lookup': {
       const { data: postalData, error } = await supabase
         .from('addresses')
         .select(`
@@ -240,8 +242,9 @@ async function handlePostalOperations(supabase: any, operation: string, data: an
           route_optimization_weight: calculateRouteWeight(addr.latitude, addr.longitude)
         }))
       }
+    }
 
-    case 'verify':
+    case 'verify': {
       if (!data?.uac) throw new Error('UAC required for verification')
       
       const { data: verifyData, error: verifyError } = await supabase
@@ -260,6 +263,7 @@ async function handlePostalOperations(supabase: any, operation: string, data: an
           delivery_notes: generateDeliveryNotes(verifyData)
         }
       }
+    }
 
     default:
       throw new Error(`Unsupported postal operation: ${operation}`)
@@ -269,7 +273,7 @@ async function handlePostalOperations(supabase: any, operation: string, data: an
 // Utilities Operations
 async function handleUtilitiesOperations(supabase: any, operation: string, data: any, filters: any) {
   switch (operation) {
-    case 'lookup':
+    case 'lookup': {
       const { data: utilityData, error } = await supabase
         .from('addresses')
         .select(`
@@ -289,6 +293,7 @@ async function handleUtilitiesOperations(supabase: any, operation: string, data:
           estimated_demand: estimateUtilityDemand(addr.address_type)
         }))
       }
+    }
 
     default:
       throw new Error(`Unsupported utilities operation: ${operation}`)
@@ -298,7 +303,7 @@ async function handleUtilitiesOperations(supabase: any, operation: string, data:
 // Emergency Operations
 async function handleEmergencyOperations(supabase: any, operation: string, data: any, filters: any) {
   switch (operation) {
-    case 'lookup':
+    case 'lookup': {
       const { data: emergencyData, error } = await supabase
         .from('addresses')
         .select(`
@@ -318,6 +323,7 @@ async function handleEmergencyOperations(supabase: any, operation: string, data:
           coordinate_accuracy: assessCoordinateAccuracy(addr.latitude, addr.longitude)
         }))
       }
+    }
 
     default:
       throw new Error(`Unsupported emergency operation: ${operation}`)
@@ -327,7 +333,7 @@ async function handleEmergencyOperations(supabase: any, operation: string, data:
 // Planning Operations
 async function handlePlanningOperations(supabase: any, operation: string, data: any, filters: any) {
   switch (operation) {
-    case 'lookup':
+    case 'lookup': {
       const { data: planningData, error } = await supabase.rpc('coverage-analytics-api')
       if (error) throw error
 
@@ -347,6 +353,7 @@ async function handlePlanningOperations(supabase: any, operation: string, data: 
           development_recommendations: generateDevelopmentRecommendations(densityAnalysis)
         }
       }
+    }
 
     default:
       throw new Error(`Unsupported planning operation: ${operation}`)

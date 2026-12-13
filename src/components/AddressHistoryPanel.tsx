@@ -19,7 +19,7 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
     return lastSegment;
   };
  
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: string | null) => {
     const key = getStatusKey(status);
     switch (key) {
       case 'confirmed':
@@ -119,7 +119,7 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
                   <div>
                     <p className="font-medium">{t('scopeAndOccupant')}</p>
                     <p className="text-muted-foreground">
-                      {t(`scopeType.${address.scope.toLowerCase()}`)} - {t(`occupant.${address.occupant.toLowerCase()}`)}
+                      {t(`scopeType.${address.scope.toLowerCase()}`)} - {t(`occupant.${(address.occupant ?? 'other').toLowerCase()}`)}
                     </p>
                   </div>
                 </div>

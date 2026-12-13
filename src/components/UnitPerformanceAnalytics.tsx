@@ -82,11 +82,12 @@ export const UnitPerformanceAnalytics: React.FC = () => {
 
   const fetchManagedUnits = async () => {
     try {
+      if (!user) return;
       // Get units where user is assigned as a lead or if they're a supervisor
       const { data: userRoles } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', user?.id);
+        .eq('user_id', user.id);
 
       const isSupervisor = userRoles?.some(r => ['police_supervisor', 'police_admin', 'admin'].includes(r.role));
 
@@ -97,7 +98,7 @@ export const UnitPerformanceAnalytics: React.FC = () => {
         const { data: leadUnits } = await supabase
           .from('emergency_unit_members')
           .select('unit_id')
-          .eq('officer_id', user?.id)
+          .eq('officer_id', user.id)
           .eq('is_lead', true);
 
         const unitIds = leadUnits?.map(u => u.unit_id) || [];
@@ -123,7 +124,7 @@ export const UnitPerformanceAnalytics: React.FC = () => {
 
     setIsLoading(true);
     try {
-      let query = supabase
+      const query = supabase
         .from('emergency_incidents')
         .select(`
           *,
@@ -220,7 +221,7 @@ export const UnitPerformanceAnalytics: React.FC = () => {
     if (!dateRange?.from || !dateRange?.to) return;
 
     try {
-      let query = supabase
+      const query = supabase
         .from('emergency_incidents')
         .select('created_at, status, assigned_units')
         .gte('created_at', dateRange.from.toISOString())
@@ -267,7 +268,7 @@ export const UnitPerformanceAnalytics: React.FC = () => {
     if (!dateRange?.from || !dateRange?.to) return;
 
     try {
-      let query = supabase
+      const query = supabase
         .from('emergency_incidents')
         .select('dispatched_at, responded_at, priority_level, assigned_units')
         .gte('created_at', dateRange.from.toISOString())

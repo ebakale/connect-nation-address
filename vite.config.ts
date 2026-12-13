@@ -35,6 +35,12 @@ export default defineConfig(({ mode }) => ({
       '@googlemaps/js-api-loader'
     ]
   },
+  esbuild: {
+    // Production bundles drop debug logging: these calls are marked
+    // side-effect free, so the minifier removes them. console.warn and
+    // console.error are kept so real problems still reach the console.
+    pure: mode === 'production' ? ['console.log', 'console.debug', 'console.info'] : [],
+  },
   build: {
     rollupOptions: {
       output: {

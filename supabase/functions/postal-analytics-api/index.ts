@@ -65,7 +65,7 @@ serve(async (req) => {
     };
 
     orders?.forEach((order) => {
-      if (statusCounts.hasOwnProperty(order.status)) {
+      if (Object.prototype.hasOwnProperty.call(statusCounts, order.status)) {
         statusCounts[order.status as keyof typeof statusCounts]++;
       }
     });

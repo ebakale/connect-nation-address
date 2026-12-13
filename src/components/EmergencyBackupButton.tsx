@@ -32,7 +32,7 @@ export const EmergencyBackupButton: React.FC<EmergencyBackupButtonProps> = ({
     setLoading(true);
     try {
       // Get current location
-      let locationData = { latitude: null as number | null, longitude: null as number | null, address: '' };
+      const locationData = { latitude: null as number | null, longitude: null as number | null, address: '' };
       
       if (navigator.geolocation) {
         try {

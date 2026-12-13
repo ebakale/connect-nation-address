@@ -32,10 +32,10 @@ interface RejectedItem {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   address_type: string;
-  rejection_reason?: string;
-  reviewer_notes?: string;
+  rejection_reason?: string | null;
+  reviewer_notes?: string | null;
   rejected_at: string;
   created_at: string;
 }
@@ -76,7 +76,7 @@ export const RejectedItemsManager = () => {
         address_type: req.address_type,
         rejection_reason: req.rejection_reason,
         reviewer_notes: req.rejection_notes,
-        rejected_at: req.rejected_at,
+        rejected_at: req.rejected_at ?? req.created_at,
         created_at: req.created_at,
       }));
 

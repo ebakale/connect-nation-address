@@ -134,8 +134,8 @@ export function UnifiedAddressRequestFlow({
   };
 
   // Handle residential NAR request submission success
-  const handleNARSuccess = (requestId: string, uac?: string) => {
-    setCreatedAddressId(requestId);
+  const handleNARSuccess = (requestId?: string, uac?: string) => {
+    setCreatedAddressId(requestId ?? null);
     if (uac) {
       setSelectedUAC(uac);
       toast({

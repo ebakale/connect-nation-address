@@ -199,11 +199,13 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
       if (updateError) throw updateError;
 
       // Create notification for requesting unit
-      const { data: requestingUsers } = await supabase
-        .from('emergency_unit_members')
-        .select('officer_id')
-        .eq('unit_id', requestingUnit)
-        .eq('is_lead', true);
+      const { data: requestingUsers } = requestingUnit
+        ? await supabase
+            .from('emergency_unit_members')
+            .select('officer_id')
+            .eq('unit_id', requestingUnit)
+            .eq('is_lead', true)
+        : { data: null };
 
       if (requestingUsers && requestingUsers.length > 0) {
         await supabase
@@ -267,11 +269,13 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
       if (updateError) throw updateError;
 
       // Create notification for requesting unit
-      const { data: requestingUsers } = await supabase
-        .from('emergency_unit_members')
-        .select('officer_id')
-        .eq('unit_id', requestingUnit)
-        .eq('is_lead', true);
+      const { data: requestingUsers } = requestingUnit
+        ? await supabase
+            .from('emergency_unit_members')
+            .select('officer_id')
+            .eq('unit_id', requestingUnit)
+            .eq('is_lead', true)
+        : { data: null };
 
       if (requestingUsers && requestingUsers.length > 0) {
         await supabase

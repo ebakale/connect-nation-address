@@ -296,14 +296,14 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
     setLoading(true);
     try {
       // Upload photo if selected
-      let photoUrl = null;
+      let photoUrl: string | null = null;
       if (photo) {
         photoUrl = await uploadPhoto();
         if (!photoUrl) return; // Upload failed
       }
 
       // Upload proof of ownership if selected
-      let proofUrl = null;
+      let proofUrl: string | null = null;
       if (proofOfOwnership) {
         proofUrl = await uploadProofOfOwnership();
         if (!proofUrl) return; // Upload failed

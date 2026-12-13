@@ -5,7 +5,7 @@ import { useUserRole } from './useUserRole';
 export interface PostalAgent {
   id: string;
   full_name: string;
-  phone?: string;
+  phone?: string | null;
   activeAssignments: number;
 }
 
@@ -31,7 +31,7 @@ export const usePostalAgents = () => {
       const geoFilter = getGeographicFilter();
       
       // Get users with postal_agent role and their metadata
-      let agentRolesQuery = supabase
+      const agentRolesQuery = supabase
         .from('user_roles')
         .select(`
           user_id,

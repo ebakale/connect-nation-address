@@ -42,10 +42,9 @@ jobs:
       - name: Build
         run: npm run build
 
-      # The codebase has ~700 existing lint problems, so lint is reported
-      # here without failing the run. Make it blocking once they are fixed.
-      - name: Lint (report only)
-        continue-on-error: true
+      # Lint errors fail the build. The remaining warnings (explicit `any`,
+      # hook dependency lists) are reported but do not block.
+      - name: Lint
         run: npm run lint
 
       - name: Install Playwright browser

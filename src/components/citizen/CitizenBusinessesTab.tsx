@@ -48,8 +48,8 @@ type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"
     latitude: number;
     longitude: number;
     verified: boolean;
-    building?: string;
-  };
+    building?: string | null;
+  } | null;
 };
 
 interface CitizenBusinessesTabProps {

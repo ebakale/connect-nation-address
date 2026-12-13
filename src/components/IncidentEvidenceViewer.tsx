@@ -10,7 +10,7 @@ import { format } from 'date-fns';
 interface Evidence {
   id: string;
   file_path: string;
-  file_type: string;
+  file_type: string | null;
   description: string | null;
   captured_at: string;
   location_latitude: number | null;

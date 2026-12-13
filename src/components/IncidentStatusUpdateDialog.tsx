@@ -16,8 +16,8 @@ interface IncidentStatusUpdateDialogProps {
     emergency_type: string;
     priority_level: number;
     status: string;
-    location_address?: string;
-    incident_message?: string;
+    location_address?: string | null;
+    incident_message?: string | null;
   };
   onUpdate?: () => void;
   children: React.ReactNode;
@@ -95,11 +95,11 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
       if (error) throw error;
 
       // Log the status change with accompanying message
-      await supabase
+      if (user) await supabase
         .from('emergency_incident_logs')
         .insert({
           incident_id: incident.id,
-          user_id: user?.id,
+          user_id: user.id,
           action: 'status_updated_field',
           details: {
             old_status: incident.status,

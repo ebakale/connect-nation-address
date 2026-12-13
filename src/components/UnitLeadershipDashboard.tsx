@@ -26,9 +26,9 @@ interface UnitMember {
   is_lead: boolean;
   joined_at: string;
   profiles: {
-    full_name: string;
-    email: string;
-    phone?: string;
+    full_name: string | null;
+    email: string | null;
+    phone?: string | null;
   };
 }
 
@@ -38,11 +38,11 @@ interface UnitInfo {
   unit_name: string;
   unit_type: string;
   status: string;
-  current_location?: string;
-  coverage_city?: string;
-  coverage_region?: string;
-  location_latitude?: number;
-  location_longitude?: number;
+  current_location?: string | null;
+  coverage_city?: string | null;
+  coverage_region?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
 }
 
 interface IncidentAssignment {
@@ -51,12 +51,12 @@ interface IncidentAssignment {
   emergency_type: string;
   priority_level: number;
   status: string;
-  location_address?: string;
-  incident_message?: string;
-  dispatched_at?: string;
-  responded_at?: string;
-  resolved_at?: string;
-  assigned_units: string[];
+  location_address?: string | null;
+  incident_message?: string | null;
+  dispatched_at?: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
+  assigned_units: string[] | null;
 }
 
 interface PerformanceMetrics {
@@ -106,11 +106,12 @@ export const UnitLeadershipDashboard: React.FC = () => {
 
   const fetchManagedUnits = async () => {
     try {
+      if (!user) return;
       // Get units where user is assigned as a lead or if they're a supervisor
       const { data: userRoles } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', user?.id);
+        .eq('user_id', user.id);
 
       const isSupervisor = userRoles?.some(r => ['police_supervisor', 'police_admin', 'admin'].includes(r.role));
 
@@ -121,7 +122,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
         const { data: leadUnits } = await supabase
           .from('emergency_unit_members')
           .select('unit_id')
-          .eq('officer_id', user?.id)
+          .eq('officer_id', user.id)
           .eq('is_lead', true);
 
         const unitIds = leadUnits?.map(u => u.unit_id) || [];
@@ -269,8 +270,9 @@ export const UnitLeadershipDashboard: React.FC = () => {
       
       if (incidentsWithTimes.length > 0) {
         const totalResponseTime = incidentsWithTimes.reduce((sum, incident) => {
-          const dispatched = new Date(incident.dispatched_at);
-          const responded = new Date(incident.responded_at);
+          // both present: filtered above
+          const dispatched = new Date(incident.dispatched_at!);
+          const responded = new Date(incident.responded_at!);
           return sum + (responded.getTime() - dispatched.getTime());
         }, 0);
         averageResponseTime = totalResponseTime / incidentsWithTimes.length / (1000 * 60); // Convert to minutes

@@ -22,10 +22,10 @@ interface SystemConfig {
   config_key: string;
   config_value: string;
   category: string;
-  description?: string;
-  is_encrypted?: boolean;
-  created_at?: string;
-  updated_at?: string;
+  description?: string | null;
+  is_encrypted?: boolean | null;
+  created_at?: string | null;
+  updated_at?: string | null;
 }
 
 const SystemConfiguration: React.FC = () => {

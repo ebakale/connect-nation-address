@@ -51,19 +51,19 @@ interface EmergencyIncident {
   priority_level: number;
   status: string;
   reported_at: string;
-  dispatched_at?: string;
-  responded_at?: string;
-  resolved_at?: string;
-  assigned_operator_id?: string;
-  assigned_units?: string[];
-  dispatcher_notes?: string;
-  language_code?: string;
-  reporter_id?: string;
+  dispatched_at?: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
+  assigned_operator_id?: string | null;
+  assigned_units?: string[] | null;
+  dispatcher_notes?: string | null;
+  language_code?: string | null;
+  reporter_id?: string | null;
   reporter_name?: string;
   reporter_email?: string;
-  city?: string;
-  region?: string;
-  country?: string;
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
 }
 
 interface DashboardStats {

@@ -11,21 +11,21 @@ export interface Address {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   latitude: number;
   longitude: number;
   address_type: string;
-  description?: string;
+  description?: string | null;
   verified: boolean;
   public: boolean;
   flagged?: boolean;
   flag_reason?: string | null;
-  photo_url?: string;
+  photo_url?: string | null;
   created_at: string;
   updated_at: string;
-  created_by_authority?: string;
-  authority_type?: string;
-  creation_source?: string;
+  created_by_authority?: string | null;
+  authority_type?: string | null;
+  creation_source?: string | null;
 }
 
 export interface CreateAddressData {

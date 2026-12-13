@@ -21,12 +21,12 @@ interface RejectedAddress {
   city: string;
   region: string;
   country: string;
-  building?: string;
+  building?: string | null;
   address_type: string;
-  description?: string;
+  description?: string | null;
   justification: string;
   rejection_reason: string;
-  rejection_notes?: string;
+  rejection_notes?: string | null;
   rejected_by: string;
   rejected_at: string;
   created_at: string;
@@ -130,6 +130,7 @@ export function AddressResubmissionDialog({
 
     setLoading(true);
     try {
+      if (!rejectedAddress.requester_id) throw new Error('Missing requester for this address request');
       const { data, error } = await supabase.rpc('resubmit_address_request', {
         p_original_request_id: rejectedAddress.id,
         p_user_id: rejectedAddress.requester_id,
@@ -139,10 +140,10 @@ export function AddressResubmissionDialog({
         p_city: formData.city,
         p_region: formData.region,
         p_country: formData.country,
-        p_building: formData.building || null,
+        p_building: formData.building || undefined,
         p_address_type: formData.address_type,
-        p_description: formData.description || null,
-        p_photo_url: formData.photo_url || null,
+        p_description: formData.description || undefined,
+        p_photo_url: formData.photo_url || undefined,
         p_justification: formData.justification,
       });
 

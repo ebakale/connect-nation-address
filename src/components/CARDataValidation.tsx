@@ -116,8 +116,8 @@ export function CARDataValidation() {
 
       if (narError) throw narError;
 
-      const narVerified = narStats.filter(addr => addr.nar_verified).length;
-      const narUnverified = narStats.filter(addr => !addr.nar_verified).length;
+      const narVerified = (narStats ?? []).filter(addr => addr.nar_verified).length;
+      const narUnverified = (narStats ?? []).filter(addr => !addr.nar_verified).length;
 
       // Skip flagged addresses query since column doesn't exist
       const flaggedAddresses: any[] = [];

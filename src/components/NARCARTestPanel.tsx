@@ -20,7 +20,7 @@ export function NARCARTestPanel() {
     if (!user || !hasAdminAccess) return;
     
     setLoading(true);
-    const results = [];
+    const results: { test: string; status: string; message: string; data: unknown }[] = [];
 
     try {
       // Test 1: Check NAR Authorities table

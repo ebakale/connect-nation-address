@@ -226,19 +226,22 @@ ${calculatedDistance ? `📏 Distance: ${formatDistance(calculatedDistance)}` : 
 Shared from Equatorial Guinea Address Portal`;
 
     switch (method) {
-      case 'whatsapp':
+      case 'whatsapp': {
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
         window.open(whatsappUrl, '_blank');
         break;
-      case 'email':
+      }
+      case 'email': {
         const emailSubject = `Address Information - ${addressText}`;
         const emailUrl = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(shareMessage)}`;
         window.open(emailUrl);
         break;
-      case 'sms':
+      }
+      case 'sms': {
         const smsUrl = `sms:?body=${encodeURIComponent(shareMessage)}`;
         window.open(smsUrl);
         break;
+      }
       case 'copy':
         copyToClipboard(shareMessage, t('common:addressInformation'));
         break;

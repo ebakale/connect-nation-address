@@ -7,7 +7,7 @@ export interface RecentSearch {
   user_id: string;
   search_query: string;
   search_type: string;
-  results_count: number;
+  results_count: number | null;
   searched_at: string;
   metadata: any;
 }
