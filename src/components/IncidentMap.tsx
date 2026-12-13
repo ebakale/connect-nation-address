@@ -20,11 +20,11 @@ interface EmergencyIncident {
   priority_level: number;
   status: string;
   reported_at: string;
-  language_code?: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  incident_uac?: string;
-  location_address?: string;
+  language_code?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  incident_uac?: string | null;
+  location_address?: string | null;
 }
 
 interface IncidentMapProps {

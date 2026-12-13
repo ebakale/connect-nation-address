@@ -28,8 +28,8 @@ interface FieldAddress {
 
 interface PendingSubmission {
   id: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   street: string;
   city: string;
   region: string;
@@ -136,8 +136,9 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
           if (!pendingError && pendingData) {
             setPendingSubmissions(pendingData);
             // If no addresses but has pending, center on first pending
-            if ((!data || data.length === 0) && pendingData.length > 0) {
-              setMapCenter([pendingData[0].latitude, pendingData[0].longitude]);
+            const first = pendingData[0];
+            if ((!data || data.length === 0) && first?.latitude != null && first.longitude != null) {
+              setMapCenter([first.latitude, first.longitude]);
             }
           }
         }
@@ -347,10 +348,10 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
           ))}
           
           {/* Pending submission markers for field agents */}
-          {isFieldAgent && showPending && pendingSubmissions.map((submission) => (
+          {isFieldAgent && showPending && pendingSubmissions.filter((s) => s.latitude != null && s.longitude != null).map((submission) => (
             <Marker
               key={`pending-${submission.id}`}
-              position={[submission.latitude, submission.longitude]}
+              position={[submission.latitude!, submission.longitude!]}
               icon={createLeafletIcon('#f59e0b', 24)}
             >
               <Popup>

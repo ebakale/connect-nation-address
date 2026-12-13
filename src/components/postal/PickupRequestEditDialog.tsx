@@ -66,7 +66,7 @@ export const PickupRequestEditDialog = ({
       setPreferredDate(parseISO(request.preferred_date));
       setFormData({
         package_description: request.package_description || '',
-        package_count: request.package_count,
+        package_count: request.package_count ?? 1,
         estimated_weight_grams: request.estimated_weight_grams || undefined,
         preferred_time_window: request.preferred_time_window,
         contact_name: request.contact_name,

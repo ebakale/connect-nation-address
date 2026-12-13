@@ -284,7 +284,7 @@ Deno.serve(async (req) => {
           // Respect API rate limits
           await new Promise(resolve => setTimeout(resolve, 100));
         } catch (error) {
-          console.error(`Error searching for \"${query}\":`, error);
+          console.error(`Error searching for "${query}":`, error);
         }
       }
 
@@ -316,7 +316,7 @@ Deno.serve(async (req) => {
           
           await new Promise(resolve => setTimeout(resolve, 100));
         } catch (error) {
-          console.error(`Error resolving Plus Code \"${plusCode}\":`, error);
+          console.error(`Error resolving Plus Code "${plusCode}":`, error);
         }
       }
 

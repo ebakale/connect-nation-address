@@ -98,7 +98,7 @@ export const PoliceAdminDashboard = () => {
       if (respondedIncidents.length > 0) {
         const totalResponseTime = respondedIncidents.reduce((sum, incident) => {
           const reportedTime = new Date(incident.reported_at).getTime();
-          const respondedTime = new Date(incident.responded_at).getTime();
+          const respondedTime = new Date(incident.responded_at!).getTime(); // filtered above
           return sum + (respondedTime - reportedTime);
         }, 0);
         avgResponseTime = Math.round(totalResponseTime / respondedIncidents.length / (1000 * 60)); // in minutes

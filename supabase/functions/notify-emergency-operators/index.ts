@@ -60,7 +60,7 @@ serve(async (req) => {
       .is('session_end', null);
 
     let assignedDispatcher = null;
-    let availableDispatchersList = [];
+    const availableDispatchersList = [];
 
     if (availableDispatchers) {
       for (const session of availableDispatchers) {

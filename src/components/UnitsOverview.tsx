@@ -22,9 +22,9 @@ interface OfficerInfo {
   is_lead: boolean;
   joined_at: string;
   profiles: {
-    full_name: string;
-    email: string;
-    phone?: string;
+    full_name: string | null;
+    email: string | null;
+    phone?: string | null;
   };
 }
 
@@ -34,12 +34,12 @@ interface UnitInfo {
   unit_name: string;
   unit_type: string;
   status: string;
-  radio_frequency?: string;
-  vehicle_id?: string;
-  current_location?: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  location_updated_at?: string;
+  radio_frequency?: string | null;
+  vehicle_id?: string | null;
+  current_location?: string | null;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  location_updated_at?: string | null;
   created_at: string;
   emergency_unit_members: OfficerInfo[];
 }
@@ -195,7 +195,7 @@ export const UnitsOverview: React.FC<UnitsOverviewProps> = ({ onClose }) => {
         unit.unit_name.toLowerCase().includes(query) ||
         unit.unit_type.toLowerCase().includes(query) ||
         unit.emergency_unit_members.some(member =>
-          member.profiles.full_name.toLowerCase().includes(query)
+          (member.profiles.full_name ?? '').toLowerCase().includes(query)
         )
       );
     }

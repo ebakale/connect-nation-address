@@ -20,22 +20,22 @@ interface AddressRequestData {
   region: string;
   city: string;
   street: string;
-  building?: string;
-  latitude?: number;
-  longitude?: number;
+  building?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   address_type: string;
-  description?: string;
+  description?: string | null;
   justification: string;
   status: string;
-  reviewer_notes?: string;
-  rejection_reason?: string;
-  rejection_notes?: string;
-  rejected_by?: string;
-  rejected_at?: string;
-  photo_url?: string;
+  reviewer_notes?: string | null;
+  rejection_reason?: string | null;
+  rejection_notes?: string | null;
+  rejected_by?: string | null;
+  rejected_at?: string | null;
+  photo_url?: string | null;
   created_at: string;
   updated_at: string;
-  approved_address_id?: string;
+  approved_address_id?: string | null;
   approved_uac?: string;
 }
 
@@ -531,7 +531,7 @@ export const AddressRequestStatus = () => {
       )}
 
       {/* Resubmission Dialog */}
-      {resubmissionDialog.address && resubmissionDialog.address.latitude !== undefined && resubmissionDialog.address.longitude !== undefined && (
+      {resubmissionDialog.address && resubmissionDialog.address.latitude != null && resubmissionDialog.address.longitude != null && (
         <AddressResubmissionDialog
           open={resubmissionDialog.open}
           onOpenChange={(open) => setResubmissionDialog({ open, address: open ? resubmissionDialog.address : null })}

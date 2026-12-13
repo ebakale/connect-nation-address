@@ -118,6 +118,7 @@ export const BackupNotificationManager: React.FC<BackupNotificationManagerProps>
   };
 
   const respondToBackupRequest = async (notification: BackupNotification, response: 'acknowledge' | 'assign_units') => {
+    if (!user) return;
     try {
       // Mark notification as read
       await markAsRead(notification.id);

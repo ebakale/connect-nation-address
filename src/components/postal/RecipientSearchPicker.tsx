@@ -264,7 +264,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
   };
 
   const formatAddress = (address: any) => {
-    const parts = [];
+    const parts: string[] = [];
     if (address.building) parts.push(address.building);
     if (address.street) parts.push(address.street);
     if (address.city) parts.push(address.city);

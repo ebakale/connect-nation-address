@@ -39,7 +39,7 @@ serve(async (req) => {
     console.log('Found Josefina profile:', josefinaProfile.user_id);
 
     // Step 2: Check if person record exists, create if not
-    let { data: existingPerson, error: personCheckError } = await supabase
+    const { data: existingPerson, error: personCheckError } = await supabase
       .from('person')
       .select('id')
       .eq('auth_user_id', josefinaProfile.user_id)

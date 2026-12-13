@@ -11,8 +11,10 @@ const RELOAD_FLAG = 'lazy-chunk-reloaded';
  * reload the page once to pick up the new version; if it fails again, the
  * error is real and is passed on.
  */
-export function lazyWithRetry<P extends object>(
-  factory: () => Promise<{ default: ComponentType<P> }>,
+// Same constraint as React.lazy itself, which also accepts any props type.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function lazyWithRetry<T extends ComponentType<any>>(
+  factory: () => Promise<{ default: T }>,
 ) {
   return lazy(async () => {
     try {
@@ -24,7 +26,7 @@ export function lazyWithRetry<P extends object>(
         sessionStorage.setItem(RELOAD_FLAG, '1');
         window.location.reload();
         // Keep React suspended until the reload happens.
-        return new Promise<{ default: ComponentType<P> }>(() => {});
+        return new Promise<{ default: T }>(() => {});
       }
       throw error;
     }

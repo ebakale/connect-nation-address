@@ -23,7 +23,7 @@ interface PersonRecord {
   national_id: string | null;
   is_protected_class: boolean;
   protection_reason: string | null;
-  created_at: string;
+  created_at: string | null;
   full_name?: string;
   email?: string;
   phone?: string;
@@ -31,16 +31,16 @@ interface PersonRecord {
 }
 
 interface CitizenAddress {
-  id: string;
-  uac: string;
-  status: string;
-  address_kind: string;
-  scope: string;
-  effective_from: string;
+  id: string | null;
+  uac: string | null;
+  status: string | null;
+  address_kind: string | null;
+  scope: string | null;
+  effective_from: string | null;
   effective_to: string | null;
-  street?: string;
-  city?: string;
-  region?: string;
+  street?: string | null;
+  city?: string | null;
+  region?: string | null;
 }
 
 export function CARPersonRecordManager() {
@@ -91,7 +91,7 @@ export function CARPersonRecordManager() {
       if (personError) throw personError;
 
       // Enrich with profile data
-      const authUserIds = personData?.map(p => p.auth_user_id).filter(Boolean) || [];
+      const authUserIds = personData?.map(p => p.auth_user_id).filter((id): id is string => !!id) || [];
       
       let profiles: any[] = [];
       if (authUserIds.length > 0) {
@@ -111,6 +111,7 @@ export function CARPersonRecordManager() {
 
       const addressCountMap = new Map<string, number>();
       addressCounts?.forEach(addr => {
+        if (!addr.person_id) return;
         const current = addressCountMap.get(addr.person_id) || 0;
         addressCountMap.set(addr.person_id, current + 1);
       });
@@ -125,6 +126,7 @@ export function CARPersonRecordManager() {
 
         const personIdsInScope = new Set<string>();
         scopedAddresses?.forEach(addr => {
+          if (!addr.person_id) return;
           if (geographicScope.scope_type === 'region' && addr.region?.toLowerCase() === geographicScope.scope_value?.toLowerCase()) {
             personIdsInScope.add(addr.person_id);
           } else if (geographicScope.scope_type === 'city' && addr.city?.toLowerCase() === geographicScope.scope_value?.toLowerCase()) {
@@ -307,7 +309,7 @@ export function CARPersonRecordManager() {
                         <Badge variant="secondary">{person.address_count}</Badge>
                       </TableCell>
                       <TableCell className="hidden md:table-cell">
-                        {new Date(person.created_at).toLocaleDateString()}
+                        {person.created_at ? new Date(person.created_at).toLocaleDateString() : '—'}
                       </TableCell>
                       <TableCell>
                         <Button
@@ -418,7 +420,7 @@ export function CARPersonRecordManager() {
                         <Calendar className="h-5 w-5 text-muted-foreground" />
                         <div>
                           <p className="text-sm text-muted-foreground">{t('personRecordManager.columns.createdAt')}</p>
-                          <p className="font-medium">{new Date(selectedPerson.created_at).toLocaleDateString()}</p>
+                          <p className="font-medium">{selectedPerson.created_at ? new Date(selectedPerson.created_at).toLocaleDateString() : '—'}</p>
                         </div>
                       </div>
                     </div>
@@ -465,7 +467,7 @@ export function CARPersonRecordManager() {
                           <div className="text-sm text-muted-foreground">
                             <p>{address.street}, {address.city}, {address.region}</p>
                             <p className="mt-1">
-                              {t('personRecordManager.personDetails.effectiveFrom')}: {new Date(address.effective_from).toLocaleDateString()}
+                              {t('personRecordManager.personDetails.effectiveFrom')}: {address.effective_from ? new Date(address.effective_from).toLocaleDateString() : '—'}
                               {address.effective_to && ` - ${new Date(address.effective_to).toLocaleDateString()}`}
                             </p>
                           </div>

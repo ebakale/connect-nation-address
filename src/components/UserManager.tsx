@@ -49,7 +49,7 @@ const UserManager: React.FC = () => {
     const verificationDomain = roleData.metadata.find(m => m.scope_type === 'verification_domain');
     const geographicScope = roleData.metadata.filter(m => m.scope_type !== 'verification_domain');
     
-    let displayParts: string[] = [];
+    const displayParts: string[] = [];
     
     // Add verification domain for verifier role
     if (roleData.role === 'verifier' && verificationDomain) {

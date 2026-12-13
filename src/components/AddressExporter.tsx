@@ -19,8 +19,8 @@ interface Address {
   city: string;
   region: string;
   country: string;
-  building?: string;
-  description?: string;
+  building?: string | null;
+  description?: string | null;
   address_type: string;
   verified: boolean;
   public: boolean;

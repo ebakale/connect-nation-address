@@ -130,7 +130,7 @@ export function CARAdministrativeOverview() {
       const sevenDaysAgo = new Date();
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
       const recentAddressActivity = addressStats?.filter(addr => 
-        new Date(addr.created_at) > sevenDaysAgo
+        !!addr.created_at && new Date(addr.created_at) > sevenDaysAgo
       ).length || 0;
       const recentVerificationActivity = verificationStats?.filter(v => 
         new Date(v.created_at) > sevenDaysAgo
@@ -556,7 +556,7 @@ export function CARAdministrativeOverview() {
                         if (carError) throw carError;
                         
                         // Get unique person IDs
-                        const personIds = [...new Set(carData?.map(r => r.person_id))];
+                        const personIds = [...new Set(carData?.map(r => r.person_id).filter((id): id is string => !!id))];
                         
                         // Fetch person and profile data separately
                         const { data: persons, error: personError } = await supabase
@@ -567,7 +567,7 @@ export function CARAdministrativeOverview() {
                         if (personError) throw personError;
                         
                         // Get auth user IDs
-                        const authUserIds = persons?.map(p => p.auth_user_id).filter(Boolean) || [];
+                        const authUserIds = persons?.map(p => p.auth_user_id).filter((id): id is string => !!id) || [];
                         
                         // Fetch profiles
                         const { data: profiles, error: profileError } = await supabase
@@ -581,7 +581,7 @@ export function CARAdministrativeOverview() {
                         const profileMap = new Map(profiles?.map(p => [p.user_id, p]) || []);
                         const personMap = new Map(
                           persons?.map(p => {
-                            const profile = profileMap.get(p.auth_user_id);
+                            const profile = p.auth_user_id ? profileMap.get(p.auth_user_id) : undefined;
                             return [
                               p.id,
                               {
@@ -595,11 +595,13 @@ export function CARAdministrativeOverview() {
                         );
                         
                         // Enrich CAR data with person names
-                        const enrichedData = carData?.map(record => ({
-                          person_name: personMap.get(record.person_id)?.full_name || 'Unknown',
-                          email: personMap.get(record.person_id)?.email || 'N/A',
-                          phone: personMap.get(record.person_id)?.phone || 'N/A',
-                          national_id: personMap.get(record.person_id)?.national_id || 'N/A',
+                        const enrichedData = carData?.map(record => {
+                          const person = record.person_id ? personMap.get(record.person_id) : undefined;
+                          return {
+                          person_name: person?.full_name || 'Unknown',
+                          email: person?.email || 'N/A',
+                          phone: person?.phone || 'N/A',
+                          national_id: person?.national_id || 'N/A',
                           uac: record.uac,
                           unit_uac: record.unit_uac || 'N/A',
                           address_kind: record.address_kind,
@@ -619,8 +621,9 @@ export function CARAdministrativeOverview() {
                           effective_to: record.effective_to || 'Active',
                           source: record.source || 'N/A',
                           notes: record.notes || 'N/A',
-                          created_at: new Date(record.created_at).toLocaleString(),
-                        })) || [];
+                          created_at: record.created_at ? new Date(record.created_at).toLocaleString() : '',
+                          };
+                        }) || [];
                         
                         // Create worksheet from enriched data
                         const worksheet = XLSX.utils.json_to_sheet(enrichedData);

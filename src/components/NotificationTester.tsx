@@ -18,6 +18,7 @@ import {
   Clock,
   Radio
 } from 'lucide-react';
+import { getErrorMessage } from '@/lib/utils';
 
 interface Notification {
   id: string;
@@ -52,11 +53,12 @@ const NotificationTester: React.FC = () => {
   }, [user]);
 
   const fetchNotifications = async () => {
+    if (!user) return;
     try {
       const { data, error } = await supabase
         .from('emergency_notifications')
         .select('*')
-        .eq('user_id', user?.id)
+        .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(10);
 
@@ -102,7 +104,7 @@ const NotificationTester: React.FC = () => {
       const result = {
         test: 'Emergency Alert Processing',
         success: false,
-        error: error.message,
+        error: getErrorMessage(error),
         timestamp: new Date().toISOString()
       };
       setTestResults(prev => [result, ...prev]);
@@ -115,11 +117,12 @@ const NotificationTester: React.FC = () => {
   const testCreateNotification = async () => {
     setLoading(true);
     try {
+      if (!user) throw new Error('You must be signed in');
       // Create a test notification directly
       const { data, error } = await supabase
         .from('emergency_notifications')
         .insert({
-          user_id: user?.id,
+          user_id: user.id,
           title: `Test Notification - ${emergencyType.toUpperCase()}`,
           message: message,
           type: 'test_notification',
@@ -155,7 +158,7 @@ const NotificationTester: React.FC = () => {
       const result = {
         test: 'Create Notification',
         success: false,
-        error: error.message,
+        error: getErrorMessage(error),
         timestamp: new Date().toISOString()
       };
       setTestResults(prev => [result, ...prev]);
@@ -198,7 +201,7 @@ const NotificationTester: React.FC = () => {
       const result = {
         test: 'SMS Fallback Queue',
         success: false,
-        error: error.message,
+        error: getErrorMessage(error),
         timestamp: new Date().toISOString()
       };
       setTestResults(prev => [result, ...prev]);

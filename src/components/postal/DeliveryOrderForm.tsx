@@ -233,9 +233,9 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
           {/* COD Section */}
           <CODSection
             codRequired={formData.cod_required || false}
-            codAmount={formData.cod_amount}
+            codAmount={formData.cod_amount ?? null}
             onCodRequiredChange={(v) => setFormData({ ...formData, cod_required: v, cod_amount: v ? formData.cod_amount : undefined })}
-            onCodAmountChange={(v) => setFormData({ ...formData, cod_amount: v })}
+            onCodAmountChange={(v) => setFormData({ ...formData, cod_amount: v ?? undefined })}
           />
 
           {/* Actions */}

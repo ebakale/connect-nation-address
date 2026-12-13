@@ -40,7 +40,7 @@ interface FlaggedAddress {
   rejection_notes?: string;
 }
 
-interface EditableFlaggedAddress extends FlaggedAddress {}
+type EditableFlaggedAddress = FlaggedAddress;
 
 interface FlaggedAddressManagerProps {
   addresses: FlaggedAddress[];

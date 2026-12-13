@@ -119,13 +119,10 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({
     // Ensure optimal playback settings for iOS
     try {
       videoRef.current.muted = true;
-      // @ts-ignore - property exists on HTMLVideoElement
       videoRef.current.setAttribute('muted', '');
       videoRef.current.playsInline = true;
-      // @ts-ignore - property exists on HTMLVideoElement
       videoRef.current.setAttribute('playsinline', '');
       // Autoplay helps WebKit start the stream without extra taps
-      // @ts-ignore - property exists on HTMLVideoElement
       videoRef.current.autoplay = true;
     } catch {}
 

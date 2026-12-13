@@ -120,7 +120,7 @@ export const ResidencyVerificationManager = () => {
       if ((citizenRes as any).error) console.error('Citizen address fetch error:', (citizenRes as any).error);
 
       // If we have citizen addresses, fetch addresses by UAC to get region/city
-      let uacToCityRegion = new Map<string, { city: string | null; region: string | null }>();
+      const uacToCityRegion = new Map<string, { city: string | null; region: string | null }>();
       const uacs = ((citizenRes as any).data || []).map((c: any) => c.uac).filter(Boolean);
       if (uacs.length) {
         const { data: addrRows, error: addrErr } = await supabase

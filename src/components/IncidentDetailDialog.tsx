@@ -32,29 +32,29 @@ interface EmergencyIncident {
   priority_level: number;
   status: string;
   reported_at: string;
-  dispatched_at?: string;
-  responded_at?: string;
-  resolved_at?: string;
-  assigned_operator_id?: string;
-  assigned_units?: string[];
-  dispatcher_notes?: string;
-  language_code?: string;
-  reporter_id?: string;
+  dispatched_at?: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
+  assigned_operator_id?: string | null;
+  assigned_units?: string[] | null;
+  dispatcher_notes?: string | null;
+  language_code?: string | null;
+  reporter_id?: string | null;
   // Unencrypted fields for immediate police access
-  location_latitude?: number;
-  location_longitude?: number;
-  location_address?: string;
-  incident_uac?: string;
-  incident_message?: string;
+  location_latitude?: number | null;
+  location_longitude?: number | null;
+  location_address?: string | null;
+  incident_uac?: string | null;
+  incident_message?: string | null;
   reporter_contact_info?: string;
   // Reporter profile information
   reporter_name?: string;
   reporter_email?: string;
   // Address fields from emergency_incidents table
-  street?: string;
-  city?: string;
-  region?: string;
-  country?: string;
+  street?: string | null;
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
   building?: string;
 }
 

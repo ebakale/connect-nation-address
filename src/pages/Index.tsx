@@ -1034,7 +1034,8 @@ const Index = () => {
                   key={item.id}
                   onClick={() => {
                     setMobileNavOpen(false);
-                    item.route ? navigate(item.route) : handleSectionChange(item.id);
+                    if (item.route) navigate(item.route);
+                    else handleSectionChange(item.id);
                   }}
                   className={`flex items-center gap-3 px-3 min-h-[44px] rounded-md text-sm font-medium text-left transition-colors ${
                     activeSection === item.id

@@ -48,7 +48,7 @@ interface ActiveIncident {
   priority_level: number;
   status: string;
   reported_at: string;
-  location_address?: string;
+  location_address?: string | null;
 }
 
 interface UnitLeadDashboardProps {
@@ -104,8 +104,9 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
       const respondedIncidents = incidents?.filter(i => i.responded_at && i.dispatched_at) || [];
       const avgResponseTime = respondedIncidents.length > 0 
         ? respondedIncidents.reduce((acc, incident) => {
-            const dispatchTime = new Date(incident.dispatched_at).getTime();
-            const responseTime = new Date(incident.responded_at).getTime();
+            // both present: filtered above
+            const dispatchTime = new Date(incident.dispatched_at!).getTime();
+            const responseTime = new Date(incident.responded_at!).getTime();
             return acc + ((responseTime - dispatchTime) / (1000 * 60)); // minutes
           }, 0) / respondedIncidents.length
         : 0;

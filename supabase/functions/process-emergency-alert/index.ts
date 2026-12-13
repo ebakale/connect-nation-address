@@ -163,7 +163,7 @@ serve(async (req) => {
         .from('user_roles')
         .select(`
           user_id,
-          user_role_metadata(scope_value),
+          user_role_metadata!fk_user_role_metadata_user_role(scope_value),
           profiles(full_name)
         `)
         .eq('role', 'police_dispatcher');

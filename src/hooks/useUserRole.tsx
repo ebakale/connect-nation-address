@@ -29,9 +29,9 @@ export const useUserRole = () => {
   const [isNARAuthority, setIsNARAuthority] = useState(false);
   const [narAuthorityData, setNarAuthorityData] = useState<{
     authority_level: string;
-    can_create_addresses: boolean;
-    can_verify_addresses: boolean;
-    can_update_addresses: boolean;
+    can_create_addresses: boolean | null;
+    can_verify_addresses: boolean | null;
+    can_update_addresses: boolean | null;
   } | null>(null);
   const [isUnitLead, setIsUnitLead] = useState(false);
   const { user } = useAuth();
@@ -78,7 +78,7 @@ export const useUserRole = () => {
         if (roleData && roleData.length > 0) {
           // Get the highest priority role (admin > ndaa_admin > registrar > etc.)
           const roles = roleData.map(r => r.role);
-          const priorityOrder: UserRole[] = [
+          const priorityOrder: NonNullable<UserRole>[] = [
             'admin', 'ndaa_admin', 'police_admin',
             'police_supervisor', 'police_dispatcher', 'police_operator',
             'car_admin',

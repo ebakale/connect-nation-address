@@ -35,8 +35,8 @@ interface AddressDetails {
   country: string;
   latitude: number;
   longitude: number;
-  photo_url?: string;
-  description?: string;
+  photo_url?: string | null;
+  description?: string | null;
   verified: boolean;
   public: boolean;
   created_at: string;

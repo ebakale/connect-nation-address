@@ -238,7 +238,7 @@ export function BulkQualityOperations({ onClose, onOperationComplete }: BulkQual
     for (const address of addresses || []) {
       setOperationStatus(`Enhancing address ${processed + 1} of ${total}...`);
       
-      let updates: any = {};
+      const updates: any = {};
       let hasUpdates = false;
 
       // Auto-fill missing country if empty
@@ -303,7 +303,7 @@ export function BulkQualityOperations({ onClose, onOperationComplete }: BulkQual
       if (processed.has(addresses![i].id)) continue;
 
       const currentAddress = addresses![i];
-      const duplicates = [];
+      const duplicates: NonNullable<typeof addresses>[number][] = [];
 
       for (let j = i + 1; j < addresses!.length; j++) {
         const compareAddress = addresses![j];
@@ -383,7 +383,7 @@ export function BulkQualityOperations({ onClose, onOperationComplete }: BulkQual
       let flagReason = '';
 
       // Check for suspicious patterns
-      if (address.completeness_score < 30) {
+      if ((address.completeness_score ?? 0) < 30) {
         shouldFlag = true;
         flagReason = 'Extremely low completeness score';
       } else if (!address.street || address.street.length < 3) {

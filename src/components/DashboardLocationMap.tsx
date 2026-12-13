@@ -380,7 +380,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
     currentLocationMarker.current = createCurrentLocationMarker(
       map.current,
       { lat, lng },
-      accuracy
+      accuracy ?? undefined
     );
 
     const infoWindow = new google.maps.InfoWindow({

@@ -27,7 +27,7 @@ interface VerificationRequest {
   profiles?: {
     full_name?: string;
     email?: string;
-  };
+  } | null;
 }
 
 interface VerificationReviewDialogProps {

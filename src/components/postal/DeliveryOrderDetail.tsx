@@ -74,7 +74,7 @@ interface DeliveryOrder {
 }
 
 interface AgentProfile {
-  full_name: string;
+  full_name: string | null;
   phone?: string | null;
 }
 

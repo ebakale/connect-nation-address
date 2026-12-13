@@ -87,7 +87,7 @@ serve(async (req) => {
     let result;
     
     switch (action) {
-      case 'updateStatus':
+      case 'updateStatus': {
         // Determine target status (support both "status" and "newStatus" from clients)
         const targetStatus = (data?.status ?? data?.newStatus) as string;
         if (!targetStatus) {
@@ -147,8 +147,9 @@ serve(async (req) => {
 
         result = { success: true, message: 'Incident status updated' };
         break;
+      }
 
-      case 'assignOperator':
+      case 'assignOperator': {
         // Only dispatchers can reassign incidents to other dispatchers in the same city
         const canReassign = ['police_dispatcher', 'police_admin', 'admin'].includes(userRole);
         if (!canReassign) {
@@ -161,7 +162,7 @@ serve(async (req) => {
             .from('user_roles')
             .select(`
               role,
-              user_role_metadata(scope_value)
+              user_role_metadata!fk_user_role_metadata_user_role(scope_value)
             `)
             .eq('user_id', data.operatorId)
             .eq('role', 'police_dispatcher')
@@ -175,7 +176,7 @@ serve(async (req) => {
           if (userRole === 'police_dispatcher') {
             const { data: currentUserRole } = await supabase
               .from('user_roles')
-              .select('user_role_metadata(scope_value)')
+              .select('user_role_metadata!fk_user_role_metadata_user_role(scope_value)')
               .eq('user_id', user.id)
               .eq('role', 'police_dispatcher')
               .single();
@@ -214,8 +215,9 @@ serve(async (req) => {
 
         result = { success: true, message: 'Incident assigned to dispatcher' };
         break;
+      }
 
-      case 'addNote':
+      case 'addNote': {
         // Determine which notes field to update based on user role
         const isDispatcher = userRole === 'police_dispatcher' || userRole === 'police_supervisor';
         const noteField = isDispatcher ? 'dispatcher_notes' : 'field_notes';
@@ -247,8 +249,9 @@ serve(async (req) => {
 
         result = { success: true, message: `${isDispatcher ? 'Dispatcher' : 'Field'} note added to incident` };
         break;
+      }
 
-      case 'assignUnits':
+      case 'assignUnits': {
         const { error: unitsError } = await supabase
           .from('emergency_incidents')
           .update({ 
@@ -276,8 +279,9 @@ serve(async (req) => {
 
         result = { success: true, message: 'Units assigned to incident' };
         break;
+      }
 
-      case 'markComplete':
+      case 'markComplete': {
         const { error: completeError } = await supabase
           .from('emergency_incidents')
           .update({ 
@@ -303,8 +307,9 @@ serve(async (req) => {
 
         result = { success: true, message: 'Incident marked as complete' };
         break;
+      }
 
-      case 'updatePriority':
+      case 'updatePriority': {
         const { error: priorityError } = await supabase
           .from('emergency_incidents')
           .update({ 
@@ -330,6 +335,7 @@ serve(async (req) => {
 
         result = { success: true, message: 'Incident priority updated' };
         break;
+      }
 
       default:
         throw new Error('Invalid action');

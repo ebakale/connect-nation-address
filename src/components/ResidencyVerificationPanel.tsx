@@ -16,6 +16,9 @@ import { VerificationReviewDialog } from './VerificationReviewDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import type { Database } from '@/integrations/supabase/types';
+
+type VerificationStatus = Database['public']['Enums']['verification_status'];
 
 interface ResidencyVerification {
   id: string;
@@ -125,14 +128,15 @@ export function ResidencyVerificationPanel() {
     }
   };
 
-  const updateVerificationStatus = async (verificationId: string, newStatus: 'pending' | 'approved' | 'rejected', notes?: string) => {
+  const updateVerificationStatus = async (verificationId: string, newStatus: string, notes?: string) => {
     try {
       const currentUser = await supabase.auth.getUser();
       
       const { error } = await supabase
         .from('residency_ownership_verifications')
         .update({
-          status: newStatus,
+          // The review dialog passes the value of its status <Select>
+          status: newStatus as VerificationStatus,
           verified_at: new Date().toISOString(),
           verified_by: currentUser.data.user?.id,
           verification_notes: notes || null
@@ -142,11 +146,11 @@ export function ResidencyVerificationPanel() {
       if (error) throw error;
 
       // Create audit log
-      await supabase
+      if (currentUser.data.user) await supabase
         .from('document_verification_audit')
         .insert({
           verification_id: verificationId,
-          performed_by: currentUser.data.user?.id,
+          performed_by: currentUser.data.user.id,
           action: `status_change_to_${newStatus}`,
           notes: notes,
           document_hash: 'manual_review',

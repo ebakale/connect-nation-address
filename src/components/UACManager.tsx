@@ -38,7 +38,7 @@ interface UACRecord {
   region: string;
   city: string;
   street: string;
-  building?: string;
+  building?: string | null;
   address_type: string;
   verified: boolean;
   public: boolean;

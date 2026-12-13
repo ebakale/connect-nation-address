@@ -15,10 +15,10 @@ import {
 
 interface OfficerProfile {
   user_id: string;
-  full_name: string;
-  email: string;
-  phone?: string;
-  organization?: string;
+  full_name: string | null;
+  email: string | null;
+  phone?: string | null;
+  organization?: string | null;
   created_at: string;
   user_roles: Array<{ role: string }>;
   emergency_unit_members?: Array<{
@@ -30,7 +30,7 @@ interface OfficerProfile {
         unit_name: string;
         unit_type: string;
         status: string;
-        coverage_city?: string;
+        coverage_city?: string | null;
       };
   }>;
 }
@@ -62,11 +62,12 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
 
   const fetchOfficers = async () => {
     try {
+      if (!user) return;
       // First check the current user's role and scope
       const { data: currentUserRole, error: currentRoleError } = await supabase
         .from('user_roles')
         .select('role, user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)')
-        .eq('user_id', user?.id);
+        .eq('user_id', user.id);
 
       if (currentRoleError) throw currentRoleError;
 
@@ -140,9 +141,9 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       }
 
       // Get user roles - filter based on supervisor scope if applicable
-      let rolesQuery = supabase
+      const rolesQuery = supabase
         .from('user_roles')
-        .select('user_id, role, user_role_metadata(scope_type, scope_value)')
+        .select('user_id, role, user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)')
         .in('role', ['police_operator', 'police_dispatcher', 'police_supervisor']);
 
       const { data: rolesData, error: rolesError } = await rolesQuery;
@@ -449,7 +450,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
                       <div className="flex items-center gap-3">
                         <Avatar className="h-10 w-10">
                           <AvatarFallback>
-                            {officer.full_name.split(' ').map(n => n[0]).join('')}
+                            {(officer.full_name ?? '').split(' ').map(n => n[0]).join('')}
                           </AvatarFallback>
                         </Avatar>
                         <div>

@@ -52,7 +52,6 @@ export const PostalReports = () => {
     setLoading(true);
     try {
       const { data: response, error } = await supabase.functions.invoke('postal-analytics-api', {
-        body: null,
         method: 'GET',
       });
 

@@ -50,7 +50,7 @@ serve(async (req) => {
     let result;
     
     switch (action) {
-      case 'getActiveOperators':
+      case 'getActiveOperators': {
         const { data: sessions, error: sessionsError } = await supabase
           .from('emergency_operator_sessions')
           .select(`
@@ -65,8 +65,9 @@ serve(async (req) => {
 
         result = { success: true, data: sessions };
         break;
+      }
 
-      case 'getOperatorPerformance':
+      case 'getOperatorPerformance': {
         const startDate = new Date();
         startDate.setDate(startDate.getDate() - 30); // Last 30 days
 
@@ -103,8 +104,9 @@ serve(async (req) => {
 
         result = { success: true, data: Object.values(operatorStats) };
         break;
+      }
 
-      case 'assignShift':
+      case 'assignShift': {
         const { error: shiftError } = await supabase
           .from('emergency_operator_sessions')
           .update({
@@ -118,8 +120,9 @@ serve(async (req) => {
 
         result = { success: true, message: 'Operator shift updated' };
         break;
+      }
 
-      case 'getIncidentStats':
+      case 'getIncidentStats': {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
@@ -145,8 +148,9 @@ serve(async (req) => {
 
         result = { success: true, data: stats };
         break;
+      }
 
-      case 'getDispatchersInScope':
+      case 'getDispatchersInScope': {
         // Get current user's role
         const currentUserRole = userRoles?.find(r => 
           ['police_supervisor', 'police_admin', 'admin', 'police_dispatcher'].includes(r.role)
@@ -259,6 +263,7 @@ serve(async (req) => {
 
         result = { success: true, data: dispatchers };
         break;
+      }
 
       default:
         throw new Error('Invalid action');

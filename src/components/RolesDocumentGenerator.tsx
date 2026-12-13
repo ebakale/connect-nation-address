@@ -23,9 +23,9 @@ export const RolesDocumentGenerator = () => {
       
       doc.setFontSize(fontSize);
       if (isBold) {
-        doc.setFont(undefined, 'bold');
+        doc.setFont(doc.getFont().fontName, 'bold');
       } else {
-        doc.setFont(undefined, 'normal');
+        doc.setFont(doc.getFont().fontName, 'normal');
       }
       
       const lines = doc.splitTextToSize(text, doc.internal.pageSize.width - 2 * margin);

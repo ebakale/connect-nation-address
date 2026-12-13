@@ -49,7 +49,7 @@ export function CurrentAddressesPanel({
     return lastSegment;
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: string | null) => {
     const key = getStatusKey(status);
     switch (key) {
       case 'confirmed':
@@ -63,7 +63,7 @@ export function CurrentAddressesPanel({
     }
   };
 
-  const getOccupantIcon = (occupant: string) => {
+  const getOccupantIcon = (occupant: string | null) => {
     switch (occupant) {
       case 'OWNER':
         return t('occupantIcon.owner');
@@ -110,7 +110,7 @@ export function CurrentAddressesPanel({
               {t(`status.${getStatusKey(address.status)}`)}
             </Badge>
             <Badge variant="outline">
-              {getOccupantIcon(address.occupant)} {t(`occupant.${address.occupant.toLowerCase()}`)}
+              {getOccupantIcon(address.occupant)} {t(`occupant.${(address.occupant ?? 'other').toLowerCase()}`)}
             </Badge>
             {address.nar_verified && (
               <Badge variant="secondary" className="text-xs">
@@ -147,7 +147,11 @@ export function CurrentAddressesPanel({
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
-                {isPrimary ? `${t('effectiveFrom')} ${format(new Date(address.effective_from), 'MMM d, yyyy', { locale: getDateLocale() })}` : `${t('added')} ${format(new Date(address.created_at), 'MMM d, yyyy', { locale: getDateLocale() })}`}
+                {(() => {
+                  const date = isPrimary ? address.effective_from : address.created_at;
+                  const label = isPrimary ? t('effectiveFrom') : t('added');
+                  return date ? `${label} ${format(new Date(date), 'MMM d, yyyy', { locale: getDateLocale() })}` : label;
+                })()}
               </div>
               <div className="flex items-center gap-1">
                 <MapPin className="h-4 w-4" />

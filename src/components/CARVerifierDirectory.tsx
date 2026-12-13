@@ -54,7 +54,7 @@ export function CARVerifierDirectory() {
 
       // Step 2: Get metadata for those roles separately
       const roleIds = verifierRoles?.map(r => r.id) || [];
-      let roleMetadataData: { user_role_id: string; scope_type: string; scope_value: string }[] = [];
+      let roleMetadataData: { user_role_id: string | null; scope_type: string; scope_value: string }[] = [];
 
       if (roleIds.length > 0) {
         const { data: metadataResult, error: metadataError } = await supabase

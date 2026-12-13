@@ -24,7 +24,7 @@ interface AddressDetailModalProps {
   address: {
     uac: string;
     street: string;
-    building?: string;
+    building?: string | null;
     city: string;
     region: string;
     country: string;
@@ -33,7 +33,7 @@ interface AddressDetailModalProps {
     address_type: string;
     verified: boolean;
     public: boolean;
-    description?: string;
+    description?: string | null;
     created_at: string;
     updated_at: string;
   } | null;

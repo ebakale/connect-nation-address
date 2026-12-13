@@ -71,11 +71,11 @@ Notes: ${additionalNotes || 'None'}`;
       if (error) throw error;
 
       // Also log to emergency_incident_logs for audit trail
-      await supabase
+      if (user) await supabase
         .from('emergency_incident_logs')
         .insert({
           incident_id: '00000000-0000-0000-0000-000000000000',
-          user_id: user?.id,
+          user_id: user.id,
           action: 'resource_request',
           details: { 
             unit_code: unitCode,

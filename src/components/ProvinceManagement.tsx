@@ -16,8 +16,8 @@ interface Province {
   name: string;
   code: string;
   region: string;
-  population?: number;
-  area?: number;
+  population?: number | null;
+  area?: number | null;
   created_at: string;
 }
 

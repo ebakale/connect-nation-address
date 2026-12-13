@@ -13,7 +13,7 @@ export interface LegalDocumentType {
 export interface VerificationRequest {
   id: string;
   user_id: string;
-  citizen_address_id: string;
+  citizen_address_id: string | null;
   address_request_id: string | null; // Keep for backward compatibility
   verification_type: string;
   claimant_relationship: string;
@@ -22,7 +22,7 @@ export interface VerificationRequest {
   consent_given: boolean;
   privacy_level: string;
   created_at: string;
-  verification_notes?: string;
+  verification_notes?: string | null;
 }
 
 export const useResidencyVerification = () => {

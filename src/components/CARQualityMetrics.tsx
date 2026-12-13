@@ -22,7 +22,7 @@ interface QualityMetrics {
   addressCoverageByRegion: Record<string, number>;
   averageVerificationTimeHours: number;
   qualityScoreDistribution: Record<string, number>;
-  dateMeasured: string;
+  dateMeasured: string | null;
 }
 
 export function CARQualityMetrics() {
@@ -186,7 +186,7 @@ export function CARQualityMetrics() {
         <div>
           <h3 className="text-lg font-semibold">{t('admin:quality.carQualityMetrics')}</h3>
           <p className="text-sm text-muted-foreground">
-            {t('admin:quality.lastUpdated')}: {new Intl.DateTimeFormat(i18n.language).format(new Date(metrics.dateMeasured))}
+            {t('admin:quality.lastUpdated')}: {metrics.dateMeasured ? new Intl.DateTimeFormat(i18n.language).format(new Date(metrics.dateMeasured)) : '—'}
           </p>
         </div>
         <Button 

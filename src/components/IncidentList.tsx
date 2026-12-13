@@ -22,14 +22,14 @@ interface EmergencyIncident {
   priority_level: number;
   status: string;
   reported_at: string;
-  dispatched_at?: string;
-  responded_at?: string;
-  resolved_at?: string;
-  assigned_operator_id?: string;
-  assigned_units?: string[];
-  dispatcher_notes?: string;
-  language_code?: string;
-  reporter_id?: string;
+  dispatched_at?: string | null;
+  responded_at?: string | null;
+  resolved_at?: string | null;
+  assigned_operator_id?: string | null;
+  assigned_units?: string[] | null;
+  dispatcher_notes?: string | null;
+  language_code?: string | null;
+  reporter_id?: string | null;
   encrypted_message?: string;
   encrypted_address?: string;
   encrypted_latitude?: string;
@@ -43,9 +43,9 @@ interface EmergencyIncident {
   reporter_contact_info?: string;
   // Address fields from emergency processing
   street?: string;
-  city?: string;
-  region?: string;
-  country?: string;
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
   // Reporter profile information
   reporter_name?: string;
   reporter_email?: string;
@@ -66,7 +66,7 @@ const simpleDecrypt = (encrypted: string): string => {
   try {
     // The edge function uses: atob(encrypted + key).slice(0, -(key.length))
     // We'll try a simpler approach first - basic base64 decoding
-    let decoded = atob(encrypted);
+    const decoded = atob(encrypted);
     
     // Check if the decoded text contains readable characters (ASCII printable)
     if (/^[\x20-\x7E\s]*$/.test(decoded)) {

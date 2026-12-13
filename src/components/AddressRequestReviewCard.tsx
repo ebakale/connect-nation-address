@@ -53,7 +53,7 @@ export function AddressRequestReviewCard({
     }
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: string | null) => {
     switch (status) {
       case 'CONFIRMED':
         return 'bg-green-100 text-green-800 border-green-200';
@@ -100,7 +100,7 @@ export function AddressRequestReviewCard({
               {address.address_kind}
             </Badge>
             <Badge className={getStatusColor(address.status)}>
-              {address.status.replace('_', ' ')}
+              {address.status?.replace('_', ' ')}
             </Badge>
           </div>
         </div>
@@ -124,7 +124,7 @@ export function AddressRequestReviewCard({
             <div>
               <p className="font-medium">Submitted</p>
               <p className="text-muted-foreground">
-                {format(new Date(address.created_at), 'MMM d, yyyy HH:mm')}
+                {address.created_at ? format(new Date(address.created_at), 'MMM d, yyyy HH:mm') : '—'}
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export function AddressRequestReviewCard({
                     <div>
                       <label className="font-medium">Status</label>
                       <Badge className={getStatusColor(address.status)}>
-                        {address.status.replace('_', ' ')}
+                        {address.status?.replace('_', ' ')}
                       </Badge>
                     </div>
                   </div>

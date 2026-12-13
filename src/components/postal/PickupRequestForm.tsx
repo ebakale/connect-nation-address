@@ -35,7 +35,7 @@ interface AddressDetail {
   address_type: string;
   verified: boolean;
   public: boolean;
-  building?: string;
+  building?: string | null;
   kind: string;
 }
 

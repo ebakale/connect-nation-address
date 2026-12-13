@@ -16,12 +16,12 @@ import { useTranslation } from 'react-i18next';
 
 interface AuditEvent {
   id: string;
-  citizen_address_id?: string;
+  citizen_address_id?: string | null;
   person_id: string;
   event_type: string;
-  actor_id?: string;
+  actor_id?: string | null;
   payload: any;
-  at: string;
+  at: string | null;
   // Related data
   uac?: string;
   actor_name?: string;
@@ -29,14 +29,14 @@ interface AuditEvent {
 
 interface VerificationAudit {
   id: string;
-  verification_id: string;
+  verification_id: string | null;
   performed_by: string;
   action: string;
   verification_details: any;
   timestamp: string;
   document_hash: string;
-  verification_method?: string;
-  notes?: string;
+  verification_method?: string | null;
+  notes?: string | null;
   // Related data
   performer_name?: string;
 }
@@ -192,7 +192,7 @@ export function CARAuditDocumentation() {
         event.event_type,
         event.person_id,
         event.actor_name || 'System',
-        new Date(event.at).toISOString(),
+        event.at ? new Date(event.at).toISOString() : '',
         event.uac || 'N/A',
         JSON.stringify(event.payload || {})
       ]);
@@ -393,7 +393,7 @@ export function CARAuditDocumentation() {
                         </div>
                         <div>
                           <span className="font-medium">Timestamp:</span> 
-                          <br />{new Date(event.at).toLocaleString()}
+                          <br />{event.at ? new Date(event.at).toLocaleString() : '—'}
                         </div>
                         <div>
                           <span className="font-medium">Person ID:</span> 

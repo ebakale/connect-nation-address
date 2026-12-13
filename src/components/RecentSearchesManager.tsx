@@ -162,7 +162,7 @@ export const RecentSearchesManager: React.FC<RecentSearchesManagerProps> = ({
                         </div>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <span>{formatSearchTime(search.searched_at)}</span>
-                          {search.results_count > 0 && (
+                          {(search.results_count ?? 0) > 0 && (
                             <span>{search.results_count} result{search.results_count !== 1 ? 's' : ''}</span>
                           )}
                         </div>

@@ -81,7 +81,7 @@ const CitizenPortalUnified = () => {
     } else {
       setActiveSection('search');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [isAuthenticated]);
 
   if (roleLoading || carLoading) {

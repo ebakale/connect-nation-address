@@ -43,7 +43,7 @@ const AuditLogViewer = () => {
       
       // Calculate date range
       const now = new Date();
-      let startDate = new Date();
+      const startDate = new Date();
       switch (dateFilter) {
         case '24h':
           startDate.setHours(now.getHours() - 24);
