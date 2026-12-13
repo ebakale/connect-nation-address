@@ -18,7 +18,7 @@ Changes made via Lovable will be committed automatically to this repo.
 
 If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+You need Node.js 22 ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)) and [bun](https://bun.sh), which installs the packages. `bun.lock` is the project's only lockfile, the same one Lovable updates; don't commit a `package-lock.json`.
 
 Follow these steps:
 
@@ -29,11 +29,11 @@ git clone <YOUR_GIT_URL>
 # Step 2: Navigate to the project directory.
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Step 3: Install the dependencies exactly as locked in bun.lock.
+bun install
 
 # Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+bun run dev
 ```
 
 **Edit a file directly in GitHub**

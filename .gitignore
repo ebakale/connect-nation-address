@@ -28,3 +28,8 @@ tests/playwright-report/
 tests/test-results/
 playwright-report/
 test-results/
+
+# bun.lock is the only lockfile (Lovable installs with bun). Ignore the
+# ones npm and older bun versions create so they are not committed again.
+package-lock.json
+bun.lockb

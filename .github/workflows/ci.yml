@@ -1,5 +1,6 @@
 # Checks every push and pull request, including Lovable's commits to main.
-# Each step can also be run locally with the npm script it calls.
+# Each step can also be run locally with the package.json script it calls
+# (for example `bun run typecheck`).
 name: CI
 
 on:
@@ -25,33 +26,38 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Node runs Vite, TypeScript and Playwright; bun installs packages from
+      # bun.lock, the lockfile Lovable maintains.
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
 
+      - uses: oven-sh/setup-bun@v2
+
+      # Fails if package.json and bun.lock disagree, so a missing lockfile
+      # update shows up here instead of as a different install elsewhere.
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Type-check
-        run: npm run typecheck
+        run: bun run typecheck
 
       - name: Check edge functions
-        run: npm run check:functions
+        run: bun run check:functions
 
       - name: Build
-        run: npm run build
+        run: bun run build
 
       # Lint errors fail the build. The remaining warnings (explicit `any`,
       # hook dependency lists) are reported but do not block.
       - name: Lint
-        run: npm run lint
+        run: bun run lint
 
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
 
       - name: Smoke tests
-        run: npm run test:smoke
+        run: bun run test:smoke
 
       - name: Upload test report
         if: failure()
