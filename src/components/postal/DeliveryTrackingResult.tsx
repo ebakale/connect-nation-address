@@ -20,7 +20,8 @@ import {
   AlertTriangle,
   Info,
   CreditCard,
-  Send
+  Send,
+  Lock
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,14 +31,14 @@ import { Separator } from '@/components/ui/separator';
 interface TrackingData {
   order_number: string;
   status: string;
-  recipient_name: string;
-  recipient_address_uac: string;
+  recipient_name?: string;
+  recipient_address_uac?: string;
   package_type: string;
   created_at: string;
   scheduled_date: string | null;
   completed_at: string | null;
   // Sender info
-  sender_name: string;
+  sender_name?: string;
   sender_address_uac?: string | null;
   // Package details
   weight_grams?: number | null;
@@ -52,6 +53,8 @@ interface TrackingData {
   // COD info
   cod_required?: boolean;
   cod_amount?: number | null;
+  // True when no matching phone was given: personal details are withheld
+  details_locked?: boolean;
   status_logs: Array<{
     status: string;
     changed_at: string;
@@ -268,7 +271,20 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
         </CardContent>
       </Card>
 
+      {/* Personal details are withheld until the recipient's phone is verified */}
+      {data.details_locked && (
+        <Card>
+          <CardContent className="py-4 flex items-start gap-3 text-sm">
+            <Lock className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
+            <p className="text-muted-foreground">
+              {t('tracking.detailsLocked', 'Sender, recipient and delivery details are hidden. Search again with the last 4 digits of the recipient\'s phone number to see them.')}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Sender & Recipient Card */}
+      {!data.details_locked && (
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
@@ -319,6 +335,7 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
           )}
         </CardContent>
       </Card>
+      )}
 
       {/* COD Card (if applicable) */}
       {data.cod_required && data.cod_amount && (

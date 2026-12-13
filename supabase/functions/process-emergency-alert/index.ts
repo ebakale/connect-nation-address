@@ -48,10 +48,19 @@ serve(async (req) => {
       latitude, 
       longitude, 
       emergencyType = 'general',
-      reporterId,
       contactInfo,
       language = 'en'
     } = await req.json();
+
+    // Emergencies can be reported without signing in, so this function stays
+    // public. The reporter is taken from the verified login, never from the
+    // request body, so nobody can file an alert in someone else's name.
+    let reporterId: string | null = null;
+    const bearer = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+    if (bearer && bearer !== supabaseServiceKey) {
+      const { data: { user } } = await supabase.auth.getUser(bearer);
+      reporterId = user?.id ?? null;
+    }
 
     console.log('Processing emergency alert:', { emergencyType, latitude, longitude });
 

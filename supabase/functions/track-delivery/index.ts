@@ -67,18 +67,22 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Optional phone verification for additional security
+    // Phone verification. The order number alone only reveals the delivery
+    // status and timeline; names, addresses, value, instructions and the
+    // delivery proof are returned only when the recipient's phone matches.
+    let phoneVerified = false;
     if (phone && order.recipient_phone) {
-      const normalizedInputPhone = phone.replace(/\D/g, '').slice(-4);
+      const normalizedInputPhone = String(phone).replace(/\D/g, '').slice(-4);
       const normalizedOrderPhone = order.recipient_phone.replace(/\D/g, '').slice(-4);
-      
-      if (normalizedInputPhone !== normalizedOrderPhone) {
+
+      if (normalizedInputPhone.length < 4 || normalizedInputPhone !== normalizedOrderPhone) {
         console.log(`Phone verification failed for order: ${order_number}`);
         return new Response(
           JSON.stringify({ success: false, error: 'Phone verification failed' }),
           { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 }
         );
       }
+      phoneVerified = true;
     }
 
     // Fetch status logs for timeline
@@ -88,9 +92,9 @@ Deno.serve(async (req) => {
       .eq('order_id', order.id)
       .order('changed_at', { ascending: true });
 
-    // Fetch delivery proof if delivered
+    // Fetch delivery proof if delivered (only shown to a verified recipient)
     let proof = null;
-    if (order.status === 'delivered') {
+    if (phoneVerified && order.status === 'delivered') {
       const { data: proofData } = await supabase
         .from('delivery_proof')
         .select('proof_type, photo_url, received_by_name, captured_at')
@@ -102,32 +106,38 @@ Deno.serve(async (req) => {
       proof = proofData;
     }
 
-    // Build response with full data for citizen view
-    const trackingData = {
+    // Public part: safe to show to anyone who has the order number
+    const publicData = {
       order_number: order.order_number,
       status: order.status,
-      recipient_name: order.recipient_name,
-      recipient_address_uac: order.recipient_address_uac,
       package_type: order.package_type,
       created_at: order.created_at,
       scheduled_date: order.scheduled_date,
       completed_at: order.completed_at,
-      sender_name: order.sender_name,
-      sender_address_uac: order.sender_address_uac,
       weight_grams: order.weight_grams,
       dimensions_cm: order.dimensions_cm,
-      declared_value: order.declared_value,
       priority_level: order.priority_level,
       requires_signature: order.requires_signature,
       requires_id_verification: order.requires_id_verification,
-      preferred_time_window: order.preferred_time_window,
-      special_instructions: order.special_instructions,
-      cod_required: order.cod_required,
-      cod_amount: order.cod_amount,
       status_logs: (statusLogs || []).map(log => ({
         status: log.new_status,
         changed_at: log.changed_at
       })),
+      details_locked: !phoneVerified,
+    };
+
+    // Personal details: only after the recipient's phone was verified
+    const trackingData = !phoneVerified ? publicData : {
+      ...publicData,
+      recipient_name: order.recipient_name,
+      recipient_address_uac: order.recipient_address_uac,
+      sender_name: order.sender_name,
+      sender_address_uac: order.sender_address_uac,
+      declared_value: order.declared_value,
+      preferred_time_window: order.preferred_time_window,
+      special_instructions: order.special_instructions,
+      cod_required: order.cod_required,
+      cod_amount: order.cod_amount,
       proof: proof ? {
         proof_type: proof.proof_type,
         photo_url: proof.photo_url,
