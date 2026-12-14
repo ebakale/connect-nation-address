@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1D02DEE7E6E2C9A9C5706FA5 /* LaunchScreenStaff.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C1520CD7A1C2F537F45769C2 /* LaunchScreenStaff.storyboard */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -30,6 +31,7 @@
 		62EF7051029A45831A99E4F1 /* Pods-App.debug-staff.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug-staff.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug-staff.xcconfig"; sourceTree = "<group>"; };
 		AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_App.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF51FD2D460BCFE21FA515B2 /* Pods-App.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.release.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.release.xcconfig"; sourceTree = "<group>"; };
+		C1520CD7A1C2F537F45769C2 /* LaunchScreenStaff.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreenStaff.storyboard; sourceTree = "<group>"; };
 		D8FAA67215F6E4A34EC1CA41 /* Pods-App.release-staff.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.release-staff.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.release-staff.xcconfig"; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -83,6 +85,7 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				C1520CD7A1C2F537F45769C2 /* LaunchScreenStaff.storyboard */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -166,6 +169,7 @@
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+				1D02DEE7E6E2C9A9C5706FA5 /* LaunchScreenStaff.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -266,6 +270,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = staff;
 				CONEG_DISPLAY_NAME = "ConEG Staff";
+				CONEG_LAUNCH_SCREEN = LaunchScreenStaff;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DM85MP5XX9;
 				INFOPLIST_FILE = App/Info.plist;
@@ -395,6 +400,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = citizen;
 				CONEG_DISPLAY_NAME = ConEG;
+				CONEG_LAUNCH_SCREEN = LaunchScreen;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DM85MP5XX9;
 				INFOPLIST_FILE = App/Info.plist;
@@ -418,6 +424,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = citizen;
 				CONEG_DISPLAY_NAME = ConEG;
+				CONEG_LAUNCH_SCREEN = LaunchScreen;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DM85MP5XX9;
 				INFOPLIST_FILE = App/Info.plist;
@@ -490,6 +497,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = staff;
 				CONEG_DISPLAY_NAME = "ConEG Staff";
+				CONEG_LAUNCH_SCREEN = LaunchScreenStaff;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = DM85MP5XX9;
 				INFOPLIST_FILE = App/Info.plist;

@@ -1,9 +1,15 @@
 #!/usr/bin/env node
-// Draws the app icons of the two phone apps (docs/phone-apps.md) from one
-// mark, an address pin, and writes every size Android and iOS need:
+// Draws the app icons and splash screens of the two phone apps
+// (docs/phone-apps.md) from one mark, an address pin, and writes every size
+// Android and iOS need:
 //
-//   ConEG        navy pin on white   android/app/src/main/res, iOS AppIcon
-//   ConEG Staff  white pin on navy   android/app/src/staff/res, iOS AppIconStaff
+//   ConEG        navy pin on white   android/app/src/main/res, iOS AppIcon, SplashPin
+//   ConEG Staff  white pin on navy   android/app/src/staff/res, iOS AppIconStaff, SplashPinStaff
+//
+// The splash screens are the background colour with the pin in the middle:
+// on Android the adaptive icon's foreground and ic_launcher_background
+// (res/drawable/splash.xml, the launch theme in res/values/styles.xml), on
+// iOS the SplashPin images in LaunchScreen.storyboard and LaunchScreenStaff.storyboard.
 //
 // Run `npm run icons` after changing the mark or colours below. It renders
 // with the Chromium that Playwright installs (`npx playwright install chromium`).
@@ -15,8 +21,8 @@ const NAVY = '#0A3776'; // --primary in src/index.css
 const WHITE = '#FFFFFF';
 
 const APPS = {
-  citizen: { bg: WHITE, fg: NAVY, android: 'android/app/src/main/res', ios: 'AppIcon' },
-  staff: { bg: NAVY, fg: WHITE, android: 'android/app/src/staff/res', ios: 'AppIconStaff' },
+  citizen: { bg: WHITE, fg: NAVY, android: 'android/app/src/main/res', ios: 'AppIcon', splash: 'SplashPin' },
+  staff: { bg: NAVY, fg: WHITE, android: 'android/app/src/staff/res', ios: 'AppIconStaff', splash: 'SplashPinStaff' },
 };
 
 // The pin on a 1024 square: a round head with a hole, narrowing to a point.
@@ -65,6 +71,16 @@ for (const [name, app] of Object.entries(APPS)) {
     images: [{ filename: 'AppIcon-512@2x.png', idiom: 'universal', platform: 'ios', size: '1024x1024' }],
     info: { author: 'xcode', version: 1 },
   }, null, 2).replace(/": /g, '" : ')}\n`); // as Xcode writes it
+
+  // iOS launch screen: the pin alone, 128pt square, on the storyboard's colour
+  const pin = `ios/App/App/Assets.xcassets/${app.splash}.imageset`;
+  for (const x of [1, 2, 3]) {
+    await render(svg(app, 'none', 1), 128 * x, `${pin}/${app.splash}@${x}x.png`, true);
+  }
+  writeFileSync(`${pin}/Contents.json`, `${JSON.stringify({
+    images: [1, 2, 3].map((x) => ({ filename: `${app.splash}@${x}x.png`, idiom: 'universal', scale: `${x}x` })),
+    info: { author: 'xcode', version: 1 },
+  }, null, 2).replace(/": /g, '" : ')}\n`);
 
   for (const [density, x] of Object.entries(DENSITIES)) {
     const dir = `${app.android}/mipmap-${density}`;

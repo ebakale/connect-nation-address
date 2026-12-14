@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown while the app starts on Android 11 and older: the app's colour with
+     its pin in the middle, as Android 12 and later draw it themselves (the
+     launch theme in values/styles.xml). Both come from the launcher icon, so
+     each app (main and staff flavours) gets its own; see scripts/build-icons.mjs. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/ic_launcher_background" />
+    <item
+        android:width="288dp"
+        android:height="288dp"
+        android:gravity="center"
+        android:drawable="@mipmap/ic_launcher_foreground" />
+</layer-list>
