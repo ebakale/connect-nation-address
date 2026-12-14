@@ -5,7 +5,7 @@
 // This only decides what the menu shows. Pages still check access themselves
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
-  Activity, Award, BarChart3, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox,
+  Activity, BarChart3, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox,
   Map as MapIcon, MapPin, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
@@ -76,7 +76,6 @@ export function buildStaffMenu({
   const policeOperator = has('police_operator');
   const policeDispatcher = has('police_dispatcher');
   const policeSupervisor = has('police_supervisor');
-  const policeAdmin = has('police_admin');
 
   const postalClerk = has('postal_clerk');
   const postalAgent = has('postal_agent');
@@ -133,12 +132,9 @@ export function buildStaffMenu({
       key: 'emergency',
       label: 'common:staffMenu.emergency',
       items: [
-        inPolice && policeOperator && !policeAdmin && !policeSupervisor && item('emergency:field', 'emergency:myUnit', Radio, tab('field')),
+        inPolice && policeOperator && !policeSupervisor && item('emergency:field', 'emergency:myUnit', Radio, tab('field')),
         inPolice && (policeDispatcher || admin) && item('emergency:dispatch', 'emergency:dispatchCenter', Activity, tab('dispatch')),
-        inPolice && policeSupervisor && item('emergency:coordination', 'emergency:coordinationCenter', Users, tab('coordination')),
-        inPolice && (policeSupervisor || admin) && item('emergency:leadership', 'emergency:leadership', Award, tab('leadership')),
-        inPolice && (policeSupervisor || admin) && item('emergency:management', 'emergency:management', Users, tab('management')),
-        inPolice && policeAdmin && item('emergency:admin', 'common:staffMenu.policeAdmin', Settings, tab('admin')),
+        inPolice && (policeSupervisor || admin) && item('emergency:supervision', 'emergency:supervision', Users, tab('supervision')),
         canManageUnits && item('emergency:units', 'dashboard:unitsProfiles.unitManagement', Shield, '/units-profiles?tab=units'),
         canManageUnits && item('emergency:officers', 'dashboard:unitsProfiles.officerProfilesPerformance', User, '/units-profiles?tab=officers'),
       ].filter(Boolean) as StaffMenuItem[],

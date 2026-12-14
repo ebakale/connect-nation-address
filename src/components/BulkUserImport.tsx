@@ -86,7 +86,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
       'citizen', 'property_claimant', 'field_agent', 'verifier', 
       'registrar', 'ndaa_admin', 'partner', 'auditor', 'data_steward', 'support',
       'car_admin',
-      'police_admin', 'police_operator', 'police_supervisor', 'police_dispatcher'
+      'police_operator', 'police_dispatcher', 'police_supervisor'
     ];
 
     users.forEach((user, index) => {

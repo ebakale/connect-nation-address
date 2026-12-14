@@ -9,12 +9,9 @@ import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { usePoliceDashboard } from './police-dashboard/usePoliceDashboard';
 import { FieldOperationsTab } from './police-dashboard/FieldOperationsTab';
 import { DispatchTab } from './police-dashboard/DispatchTab';
-import { CoordinationTab } from './police-dashboard/CoordinationTab';
-import { LeadershipTab } from './police-dashboard/LeadershipTab';
-import { ManagementTab } from './police-dashboard/ManagementTab';
-import { AdminTab } from './police-dashboard/AdminTab';
+import { SupervisionTab } from './police-dashboard/SupervisionTab';
 
-// Police dashboard for operators, dispatchers, supervisors and unit leads, inside the
+// Police dashboard for officers, dispatchers, supervisors and unit leads, inside the
 // ConEG Work layout: the staff menu picks the tab (?tab=...). State and actions live
 // in usePoliceDashboard; each tab is its own file in ./police-dashboard.
 const PoliceDashboard = () => {
@@ -89,10 +86,7 @@ const PoliceDashboard = () => {
             <Tabs value={tab} className="space-y-3">
               <FieldOperationsTab police={police} />
               <DispatchTab police={police} />
-              <CoordinationTab police={police} />
-              <LeadershipTab police={police} />
-              <ManagementTab police={police} />
-              <AdminTab police={police} />
+              <SupervisionTab police={police} />
             </Tabs>
           </>
         )}

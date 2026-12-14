@@ -112,7 +112,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
         .select('role')
         .eq('user_id', user.id);
 
-      const isSupervisor = userRoles?.some(r => ['police_supervisor', 'police_admin', 'admin'].includes(r.role));
+      const isSupervisor = userRoles?.some(r => ['police_supervisor', 'admin'].includes(r.role));
 
       let query = supabase.from('emergency_units').select('*');
 

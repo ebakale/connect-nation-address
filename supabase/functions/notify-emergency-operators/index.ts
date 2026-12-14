@@ -14,7 +14,7 @@ serve(async (req) => {
   }
 
   try {
-    const caller = await requireCaller(req, ['admin', 'police_operator', 'police_dispatcher', 'police_supervisor', 'police_admin'], { allowInternal: true });
+    const caller = await requireCaller(req, ['admin', 'police_operator', 'police_dispatcher', 'police_supervisor'], { allowInternal: true });
     if (caller instanceof Response) return caller;
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -189,7 +189,7 @@ serve(async (req) => {
             .eq('user_id', session.operator_id);
 
           const hasPoliceRole = userRoles?.some(role => 
-            ['police_operator', 'police_dispatcher', 'police_supervisor', 'police_admin'].includes(role.role)
+            ['police_operator', 'police_dispatcher', 'police_supervisor'].includes(role.role)
           );
 
           if (hasPoliceRole) {

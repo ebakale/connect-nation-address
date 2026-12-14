@@ -71,8 +71,11 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
 
       if (currentRoleError) throw currentRoleError;
 
-      const userRole = currentUserRole?.[0]?.role;
-      const userScope = currentUserRole?.[0]?.user_role_metadata;
+      // A supervisor's scope is a city or region, or the whole country (formerly police_admin)
+      const supervisorRole = currentUserRole?.find((r) => r.role === 'police_supervisor');
+      const userRole = supervisorRole?.role ?? currentUserRole?.[0]?.role;
+      const userScope = (supervisorRole ?? currentUserRole?.[0])?.user_role_metadata;
+      const isNationalSupervisor = !!supervisorRole?.user_role_metadata?.some((m) => m.scope_type === 'national');
       const userCityMeta = currentUserRole?.flatMap((r: any) => r.user_role_metadata || []).find((m: any) => m.scope_type === 'city');
       const userCity = userCityMeta?.scope_value;
 
@@ -91,7 +94,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       if (profilesError) throw profilesError;
 
       // Supervisor with city scope: derive visible officers from unit members in that city
-      if (userRole === 'police_supervisor' && userCity) {
+      if (userRole === 'police_supervisor' && userCity && !isNationalSupervisor) {
         const unitsQuery = supabase
           .from('emergency_unit_members')
           .select(`
@@ -153,7 +156,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       // Filter officers based on supervisor's scope
       let filteredRoles = rolesData || [];
       
-      if (userRole === 'police_supervisor') {
+      if (userRole === 'police_supervisor' && !isNationalSupervisor) {
         // If supervisor has scope, only show officers in the same scope
         if (userScope && userScope.length > 0) {
           const supervisorScope = userScope[0];
@@ -176,10 +179,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
           // If no scope defined, show all officers (fallback behavior)
           filteredRoles = rolesData || [];
         }
-      } else if (userRole === 'police_admin') {
-        // Police admins see everyone
-        filteredRoles = rolesData || [];
       } else {
+        // Country-wide supervisors see everyone
         // Regular operators/dispatchers see everyone (for transparency)
         filteredRoles = rolesData || [];
       }
@@ -221,7 +222,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
 
       // Filter by city for supervisors: only operators assigned to units in their city
       let finalOfficers = officersWithRoles;
-      if (userRole === 'police_supervisor' && userCity) {
+      if (userRole === 'police_supervisor' && userCity && !isNationalSupervisor) {
         finalOfficers = officersWithRoles.filter(officer => {
           const isOperator = officer.user_roles.some(r => r.role === 'police_operator');
           if (!isOperator) return true; // keep supervisors/dispatchers in view

@@ -17,7 +17,6 @@ import { CitizenGuide } from '@/components/guides/CitizenGuide';
 import { EmergencyDispatcherGuide } from '@/components/guides/EmergencyDispatcherGuide';
 import { PoliceOperatorGuide } from '@/components/guides/PoliceOperatorGuide';
 import { PoliceSupervisorGuide } from '@/components/guides/PoliceSupervisorGuide';
-import { PoliceAdminGuide } from '@/components/guides/PoliceAdminGuide';
 import { CARAdminGuide } from '@/components/guides/CARAdminGuide';
 import { NDAAdminGuide } from '@/components/guides/NDAAdminGuide';
 import { SystemAdminGuide } from '@/components/guides/SystemAdminGuide';
@@ -550,7 +549,6 @@ const Documentation: React.FC = () => {
                 <TabsTrigger value="field-agent">{t('page.fieldAgent')}</TabsTrigger>
                 <TabsTrigger value="verifier">{t('page.verifier')}</TabsTrigger>
                 <TabsTrigger value="car-admin">{t('page.carAdmin')}</TabsTrigger>
-                <TabsTrigger value="police-admin">{t('page.policeAdmin')}</TabsTrigger>
                 <TabsTrigger value="police-supervisor">{t('page.policeSupervisor')}</TabsTrigger>
               </TabsList>
               <TabsList className="grid w-full grid-cols-4 lg:grid-cols-7 max-w-full mx-auto gap-1">
@@ -585,10 +583,6 @@ const Documentation: React.FC = () => {
               
               <TabsContent value="car-admin" className="mt-6">
                 <CARAdminGuide />
-              </TabsContent>
-              
-              <TabsContent value="police-admin" className="mt-6">
-                <PoliceAdminGuide />
               </TabsContent>
               
               <TabsContent value="police-supervisor" className="mt-6">

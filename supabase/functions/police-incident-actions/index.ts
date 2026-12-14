@@ -43,7 +43,7 @@ serve(async (req) => {
       .eq('user_id', user.id);
     
     const hasPoliceRole = userRoles?.some(r => 
-      ['police_operator', 'police_supervisor', 'police_dispatcher', 'police_admin', 'admin'].includes(r.role)
+      ['police_operator', 'police_supervisor', 'police_dispatcher', 'admin'].includes(r.role)
     );
 
     if (!hasPoliceRole) {
@@ -150,8 +150,10 @@ serve(async (req) => {
       }
 
       case 'assignOperator': {
-        // Only dispatchers can reassign incidents to other dispatchers in the same city
-        const canReassign = ['police_dispatcher', 'police_admin', 'admin'].includes(userRole);
+        // Dispatchers can reassign incidents to other dispatchers in the same city;
+        // country-wide supervisors and system admins can reassign anywhere
+        const canReassign = ['police_dispatcher', 'admin'].includes(userRole) ||
+          (userRole === 'police_supervisor' && await isNationalPoliceSupervisor(supabase, user.id));
         if (!canReassign) {
           throw new Error('Only dispatchers can reassign incidents');
         }
@@ -354,3 +356,11 @@ serve(async (req) => {
     );
   }
 });
+
+// Whether the user is a police supervisor for the whole country (formerly
+// police_admin): see public.is_national_police_supervisor() in the migrations
+async function isNationalPoliceSupervisor(client: any, userId: string): Promise<boolean> {
+  const { data, error } = await client.rpc('is_national_police_supervisor', { _user_id: userId })
+  if (error) console.error('is_national_police_supervisor failed:', error)
+  return data === true
+}

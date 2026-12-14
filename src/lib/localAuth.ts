@@ -94,7 +94,6 @@ class LocalAuthManager {
     switch (supabaseRole) {
       case 'admin':
       case 'ndaa_admin':
-      case 'police_admin':
         return 'admin';
       case 'police_officer':
       case 'police_operator':

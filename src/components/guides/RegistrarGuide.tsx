@@ -152,10 +152,9 @@ export function RegistrarGuide() {
             <div>
               <h4 className="font-medium text-sm text-primary">{t('guides.registrar.emergencyServices')}</h4>
               <ul className="text-sm space-y-1 ml-4 mt-1">
-                <li>• <strong>police_admin:</strong>{' '}{t('guides.registrar.policeAdministration')}</li>
                 <li>• <strong>police_supervisor:</strong>{' '}{t('guides.registrar.unitSupervision')}</li>
                 <li>• <strong>police_operator:</strong>{' '}{t('guides.registrar.fieldOperations')}</li>
-                <li>• <strong>emergency_dispatcher:</strong>{' '}{t('guides.registrar.dispatchManagement')}</li>
+                <li>• <strong>police_dispatcher:</strong>{' '}{t('guides.registrar.dispatchManagement')}</li>
                 <li>• <strong>unit_lead:</strong>{' '}{t('guides.registrar.unitLeadership')}</li>
               </ul>
             </div>

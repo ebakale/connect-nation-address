@@ -324,22 +324,20 @@ The verifier role uses **verification domain scope** to determine capabilities:
   - Modify backup request priority
   - Handle escalated requests from dispatchers
 
-**Geographic Scope**: Regional or departmental
-**Primary Dashboard**: Police Dashboard (`/police`)
+**Geographic Scope**: One city or region, or the whole country (see below)
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): today's incidents and backup requests, the team, and performance
 
-#### 10. Police Admin
-**Purpose**: System administration for police operations
+#### 10. Country-wide Police Supervisor
+**Purpose**: A police supervisor whose scope is the whole country. This replaces the former Police Admin role: the police module now has three roles (officer, dispatcher, supervisor).
 
-**Permissions**:
-- ✅ All police module permissions
-- ✅ Manage police users and roles
-- ✅ Configure operational settings
-- ✅ Access all incident data
-- ✅ System integration management
-- ✅ Full audit access
+**Permissions**: everything a police supervisor can do, in every city, plus:
+- ✅ Manage police staff: give, change and remove the officer, dispatcher and supervisor roles (no other roles)
+- ✅ Configure police settings
+- ✅ View the police audit log
+- ✅ Reassign incidents in any city
 
-**Geographic Scope**: National police operations
-**Primary Dashboard**: Police Admin Dashboard
+**Geographic Scope**: National (role scope `national`)
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`), with the Police staff, Settings and Audit log sections
 
 ### Administrative Roles
 
@@ -862,8 +860,8 @@ This eliminates manual publishing steps while respecting residential privacy.
 3. Assign appropriate role(s):
    - NAR roles: field_agent, verifier, registrar, ndaa_admin
    - CAR roles: citizen (auto-assigned), car_admin
-   - Police roles: police_dispatcher, police_operator, 
-                   police_supervisor, police_admin
+   - Police roles: police_operator, police_dispatcher,
+                   police_supervisor (one city or region, or the whole country)
    - Admin roles: admin, data_steward, support, auditor
 4. Set geographic scope (national/province/city/district)
 5. Set verification domain if verifier (nar/car/both)

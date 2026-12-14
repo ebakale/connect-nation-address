@@ -1021,6 +1021,9 @@
     "saving": "Guardando..."
   },
   "userManagement": {
+    "wholeCountry": "Todo el país",
+    "assignSupervisorScopeDescription": "Elija si este supervisor cubre todo el país o una sola ciudad.",
+    "oneCity": "Una ciudad",
     "userManagement": "Gestión de Usuarios",
     "policeUserManagement": "Gestión de Usuarios de Policía",
     "accessDenied": "Acceso denegado. Se requieren privilegios de administrador.",
@@ -1684,5 +1687,16 @@
   "gpsInactive": "GPS inactivo",
   "addressSet": "Dirección establecida",
   "usingSearchAddress": "Usando la dirección de la búsqueda",
-  "disclaimer": "Al enviar, confirma que se trata de una emergencia real."
+  "disclaimer": "Al enviar, confirma que se trata de una emergencia real.",
+  "supervision": "Supervisión",
+  "supervisionDescription": "Incidentes, solicitudes de refuerzo, su equipo y sus resultados.",
+  "wholeCountry": "Todo el país",
+  "supervisionSections": {
+    "today": "Hoy",
+    "team": "Equipo",
+    "performance": "Rendimiento",
+    "staff": "Personal policial",
+    "settings": "Configuración",
+    "audit": "Registro de auditoría"
+  }
 }

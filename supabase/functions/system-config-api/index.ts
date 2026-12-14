@@ -26,7 +26,7 @@ serve(async (req) => {
       );
     }
 
-    // Verify the user has police_admin or admin role
+    // Verify the user is a system admin or a country-wide police supervisor
     const token = authHeader.replace("Bearer ", "");
     const { data: { user }, error: userError } = await supabase.auth.getUser(token);
     
@@ -49,11 +49,11 @@ serve(async (req) => {
     }
 
     const userRoles = roles?.map(r => r.role) || [];
-    const hasAccess = userRoles.includes("police_admin") || userRoles.includes("admin");
+    const hasAccess = userRoles.includes("admin") || await isNationalPoliceSupervisor(supabase, user.id);
 
     if (!hasAccess) {
       return new Response(
-        JSON.stringify({ error: "Access denied. Police admin or admin role required." }),
+        JSON.stringify({ error: "Access denied. Admin or country-wide police supervisor required." }),
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
@@ -169,4 +169,12 @@ function getCategoryForKey(key: string): string {
     cors_enabled: "api"
   };
   return categoryMap[key] || "general";
+}
+
+// Whether the user is a police supervisor for the whole country (formerly
+// police_admin): see public.is_national_police_supervisor() in the migrations
+async function isNationalPoliceSupervisor(client: any, userId: string): Promise<boolean> {
+  const { data, error } = await client.rpc('is_national_police_supervisor', { _user_id: userId })
+  if (error) console.error('is_national_police_supervisor failed:', error)
+  return data === true
 }

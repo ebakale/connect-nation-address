@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
       const { data: allPoliceStaff } = await supabaseClient
         .from('user_roles')
         .select('user_id, role')
-        .in('role', ['police_operator', 'police_supervisor', 'police_dispatcher', 'police_admin'])
+        .in('role', ['police_operator', 'police_supervisor', 'police_dispatcher'])
 
       allPoliceStaff?.forEach((u: any) => recipientsMap.set(u.user_id, u))
       console.log('Officer Down - notifying ALL police staff:', allPoliceStaff?.length || 0)
@@ -157,13 +157,16 @@ Deno.serve(async (req) => {
       const cityScopedUsers = (supRoles || []).filter((r: any) => cityRoleIds.includes(r.id))
       cityScopedUsers.forEach((u: any) => recipientsMap.set(u.user_id, u))
 
-      // Include police_admins regardless of scope metadata
-      const { data: admins } = await supabaseClient
-        .from('user_roles')
-        .select('user_id, role')
-        .eq('role', 'police_admin')
+      // Include country-wide supervisors (formerly police admins) whatever the city
+      const { data: nationalMeta } = await supabaseClient
+        .from('user_role_metadata')
+        .select('user_role_id')
+        .eq('scope_type', 'national')
 
-      admins?.forEach((u: any) => recipientsMap.set(u.user_id, u))
+      const nationalRoleIds = (nationalMeta || []).map((m: any) => m.user_role_id)
+      ;(supRoles || [])
+        .filter((r: any) => r.role === 'police_supervisor' && nationalRoleIds.includes(r.id))
+        .forEach((u: any) => recipientsMap.set(u.user_id, u))
     }
 
     const supervisors = Array.from(recipientsMap.values())

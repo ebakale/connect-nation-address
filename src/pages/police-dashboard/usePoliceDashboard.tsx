@@ -10,18 +10,19 @@ import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { toast } from 'sonner';
 import { EmergencyIncident, DashboardStats } from './types';
 
+// Tabs that were merged into the Supervision tab
+const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'admin'];
+
 export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { role, roles, loading, hasPoliceAccess, isUnitLead } = useUserRole();
+  const { role, roles, loading, hasPoliceAccess, isUnitLead, isNationalPoliceSupervisor } = useUserRole();
   // Every role counts, so a user with several (e.g. admin + police_supervisor)
   // gets the views of each; the checks below already let the broadest role win.
   const isAdmin = roles.includes('admin');
-  const isPoliceAdmin = roles.includes('police_admin');
   const isPoliceSupervisor = roles.includes('police_supervisor');
   const isPoliceDispatcher = roles.includes('police_dispatcher');
   const isPoliceOperator = roles.includes('police_operator');
-  const hasPoliceAdminAccess = isPoliceAdmin;
   const { t } = useTranslation('emergency');
   
   // Dashboard state
@@ -29,13 +30,14 @@ export const usePoliceDashboard = () => {
   // Without one, each role starts where it works most.
   const [searchParams, setSearchParams] = useSearchParams();
   const defaultTab =
-    isPoliceOperator && !hasPoliceAdminAccess && !isPoliceSupervisor ? 'field'
+    isPoliceOperator && !isPoliceSupervisor ? 'field'
     : isPoliceDispatcher ? 'dispatch'
-    : isPoliceSupervisor && !hasPoliceAdminAccess ? 'coordination'
-    : hasPoliceAdminAccess ? 'admin'
+    : isPoliceSupervisor ? 'supervision'
     : isAdmin ? 'dispatch'
     : '';
-  const activeTab = searchParams.get('tab') || defaultTab;
+  // The four supervisor pages became one; old links still land on it
+  const requestedTab = searchParams.get('tab');
+  const activeTab = (requestedTab && LEGACY_SUPERVISOR_TABS.includes(requestedTab) ? 'supervision' : requestedTab) || defaultTab;
   const setActiveTab = useCallback((tab: string) => setSearchParams({ tab }), [setSearchParams]);
   const [showMap, setShowMap] = useState(false);
   const [showUnitsOverview, setShowUnitsOverview] = useState(false);
@@ -392,8 +394,10 @@ export const usePoliceDashboard = () => {
     const filterCity = isPoliceSupervisor 
       ? (userCity || userUnit?.coverage_city)
       : (userUnit?.coverage_city || userCity);
+    // Country-wide supervisors see the whole country
+    const nationwide = isNationalPoliceSupervisor;
     
-    if (!filterCity) return;
+    if (!filterCity && !nationwide) return;
 
     try {
       let query = supabase
@@ -403,8 +407,8 @@ export const usePoliceDashboard = () => {
       // Area incidents always show only active incidents for all roles
       query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
         .order('priority_level', { ascending: false })
-        .order('reported_at', { ascending: false })
-        .eq('city', filterCity);
+        .order('reported_at', { ascending: false });
+      if (!nationwide && filterCity) query = query.eq('city', filterCity);
 
       const { data: incidentsData, error } = await query;
       if (error) throw error;
@@ -486,13 +490,13 @@ export const usePoliceDashboard = () => {
 
   // Fetch incidents when user city or unit coverage changes
   useEffect(() => {
-    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0)) {
+    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || isNationalPoliceSupervisor) {
       fetchIncidents();
       fetchResolvedIncidents();
       fetchAreaIncidents();
       fetchUnitIncidents();
     }
-  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor]);
+  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, isNationalPoliceSupervisor]);
 
   // Real-time subscription
   useEffect(() => {
@@ -555,11 +559,10 @@ export const usePoliceDashboard = () => {
     isPoliceOperator,
     isPoliceDispatcher,
     isPoliceSupervisor,
-    isPoliceAdmin,
+    isNationalPoliceSupervisor,
     isAdmin,
     loading,
     hasPoliceAccess,
-    hasPoliceAdminAccess,
     isUnitLead,
     t,
     activeTab,

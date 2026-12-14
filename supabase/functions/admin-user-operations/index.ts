@@ -45,14 +45,28 @@ serve(async (req) => {
       .eq('user_id', user.id)
     
     const hasAdminRole = userRoles?.some(r => 
-      ['admin', 'ndaa_admin', 'police_admin', 'postal_supervisor'].includes(r.role)
+      ['admin', 'ndaa_admin', 'postal_supervisor'].includes(r.role)
     )
+    // Country-wide police supervisors (formerly police_admin) may manage police staff only
+    const policeOnly = !hasAdminRole && await isNationalPoliceSupervisor(supabaseAdmin, user.id)
 
-    if (!hasAdminRole) {
+    if (!hasAdminRole && !policeOnly) {
       return new Response(
         JSON.stringify({ error: 'Insufficient permissions' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
+    }
+
+    if (policeOnly) {
+      const allowed = operation === 'createUser'
+        ? POLICE_ROLES.includes(userData?.role)
+        : await isPoliceStaffOnly(supabaseAdmin, userId)
+      if (!allowed) {
+        return new Response(
+          JSON.stringify({ error: 'Police supervisors can only manage police staff' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        )
+      }
     }
 
     let result
@@ -173,3 +187,22 @@ serve(async (req) => {
     )
   }
 })
+
+const POLICE_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor']
+
+// Whether the user is a police supervisor for the whole country (formerly
+// police_admin): see public.is_national_police_supervisor() in the migrations
+async function isNationalPoliceSupervisor(client: any, userId: string): Promise<boolean> {
+  const { data, error } = await client.rpc('is_national_police_supervisor', { _user_id: userId })
+  if (error) console.error('is_national_police_supervisor failed:', error)
+  return data === true
+}
+
+// Whether a user holds a police role and nothing beyond the roles every account has
+async function isPoliceStaffOnly(client: any, userId: string): Promise<boolean> {
+  if (!userId) return false
+  const { data } = await client.from('user_roles').select('role').eq('user_id', userId)
+  const roles: string[] = (data || []).map((r: any) => r.role)
+  return roles.some((r) => POLICE_ROLES.includes(r)) &&
+    roles.every((r) => POLICE_ROLES.includes(r) || r === 'citizen' || r === 'user')
+}

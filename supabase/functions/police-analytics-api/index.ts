@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const caller = await requireCaller(req, ['admin', 'police_admin', 'police_supervisor']);
+    const caller = await requireCaller(req, ['admin', 'police_supervisor']);
     if (caller instanceof Response) return caller;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

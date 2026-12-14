@@ -26,6 +26,7 @@ export const ROLE_GROUPS = {
   police_operator:    { area: 'emergency',      level: 'field' },
   police_dispatcher:  { area: 'emergency',      level: 'desk' },
   police_supervisor:  { area: 'emergency',      level: 'supervisor' },
+  // Retired: now a police_supervisor with a national scope; kept because the database type still lists it
   police_admin:       { area: 'emergency',      level: 'supervisor' },
   postal_agent:       { area: 'postal',         level: 'field' },
   postal_clerk:       { area: 'postal',         level: 'desk' },

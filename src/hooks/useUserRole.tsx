@@ -11,12 +11,14 @@ export type UserRole =
   | 'car_admin'
   // In the database but given no screens of their own (verifiers' domains come from role metadata)
   | 'car_verifier' | 'residency_verifier'
-  | 'police_operator' | 'police_supervisor' | 'police_dispatcher' | 'police_admin'
+  | 'police_operator' | 'police_supervisor' | 'police_dispatcher'
+  // Retired: merged into police_supervisor with a national scope; no one can hold it
+  | 'police_admin'
   | 'postal_clerk' | 'postal_agent' | 'postal_dispatcher' | 'postal_supervisor'
   | null;
 
 export interface RoleMetadata {
-  scope_type: 'geographic' | 'organization' | 'partner_type' | 'city' | 'region' | 'province' | 'verification_domain';
+  scope_type: 'geographic' | 'organization' | 'partner_type' | 'city' | 'region' | 'province' | 'national' | 'verification_domain';
   scope_value: string;
 }
 
@@ -37,6 +39,8 @@ export const useUserRole = () => {
     can_update_addresses: boolean | null;
   } | null>(null);
   const [isUnitLead, setIsUnitLead] = useState(false);
+  // A police supervisor whose scope is the whole country (formerly police_admin)
+  const [isNationalPoliceSupervisor, setIsNationalPoliceSupervisor] = useState(false);
   // Every role the user holds. `role` above is only the highest-priority one.
   const [roles, setRoles] = useState<NonNullable<UserRole>[]>([]);
   // Whose roles are loaded: lets callers tell "no roles" from "not loaded yet"
@@ -52,6 +56,7 @@ export const useUserRole = () => {
           setRoleMetadata([]);
         }
         setRoles([]);
+        setIsNationalPoliceSupervisor(false);
         setRolesLoadedFor(null);
         setLoading(false);
         return;
@@ -88,7 +93,7 @@ export const useUserRole = () => {
           // Get the highest priority role (admin > ndaa_admin > registrar > etc.)
           const roles = roleData.map(r => r.role);
           const priorityOrder: NonNullable<UserRole>[] = [
-            'admin', 'ndaa_admin', 'police_admin',
+            'admin', 'ndaa_admin',
             'police_supervisor', 'police_dispatcher', 'police_operator',
             'car_admin',
             'postal_supervisor', 'postal_dispatcher', 'postal_clerk', 'postal_agent',
@@ -107,12 +112,16 @@ export const useUserRole = () => {
           // Collect all metadata from all roles
           const allMetadata = roleData.flatMap(r => r.user_role_metadata || []);
           setRoleMetadata(allMetadata as RoleMetadata[]);
+          setIsNationalPoliceSupervisor(roleData.some(r =>
+            r.role === 'police_supervisor' && (r.user_role_metadata || []).some(m => m.scope_type === 'national')
+          ));
         } else {
           console.log('No roleData found, setting to citizen');
           // Always set to citizen if we don't get role data back
           setRole('citizen');
           setRoles([]);
           setRoleMetadata([]);
+          setIsNationalPoliceSupervisor(false);
         }
       } catch (error) {
         console.error('Error fetching user role:', error);
@@ -178,8 +187,7 @@ export const useUserRole = () => {
   const isPoliceOperator = holds('police_operator');
   const isPoliceSupervisor = holds('police_supervisor');
   const isPoliceDispatcher = holds('police_dispatcher');
-  const isPoliceAdmin = holds('police_admin');
-  const isPoliceRole = isPoliceOperator || isPoliceSupervisor || isPoliceDispatcher || isPoliceAdmin;
+  const isPoliceRole = isPoliceOperator || isPoliceSupervisor || isPoliceDispatcher;
   
   // Postal role checks
   const isPostalClerk = holds('postal_clerk');
@@ -204,8 +212,7 @@ export const useUserRole = () => {
   // Police access checks - separated from general admin
   // Any police role, not just the highest-priority one (see ROUTE_ROLES)
   const hasPoliceAccess = hasAnyRole(ROUTE_ROLES.police);
-  const hasPoliceManagementAccess = isPoliceSupervisor || isPoliceAdmin;
-  const hasPoliceAdminAccess = isPoliceAdmin;
+  const hasPoliceManagementAccess = isPoliceSupervisor;
   
   // CAR access checks  
   const hasCARAccess = isCARAdmin || canVerifyCAR || isAdmin || hasSystemAdminAccess || hasRegistrarAccess;
@@ -430,7 +437,7 @@ export const useUserRole = () => {
     isPoliceOperator,
     isPoliceSupervisor,
     isPoliceDispatcher,
-    isPoliceAdmin,
+    isNationalPoliceSupervisor,
     isPoliceRole,
     // Postal role checks
     isPostalClerk,
@@ -452,7 +459,6 @@ export const useUserRole = () => {
     // Police access checks
     hasPoliceAccess,
     hasPoliceManagementAccess,
-    hasPoliceAdminAccess,
     // CAR access checks
     hasCARManagementAccess,
     hasCARVerificationAccess,
@@ -503,8 +509,8 @@ export const useUserRole = () => {
 
       // Emergency / Police
       viewIncidents:          isPoliceRole || hasAdminAccess,
-      dispatchUnits:          isPoliceDispatcher || isPoliceAdmin || isPoliceSupervisor,
-      manageUnits:            isPoliceAdmin || isPoliceSupervisor,
+      dispatchUnits:          isPoliceDispatcher || isPoliceSupervisor,
+      manageUnits:            isPoliceSupervisor,
 
       // System
       manageUsers:            isAdmin || hasNDAAAccess,

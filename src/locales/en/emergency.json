@@ -1016,6 +1016,9 @@
     "saving": "Saving..."
   },
   "userManagement": {
+    "wholeCountry": "Whole country",
+    "assignSupervisorScopeDescription": "Choose whether this supervisor covers the whole country or one city.",
+    "oneCity": "One city",
     "userManagement": "User Management",
     "policeUserManagement": "Police User Management",
     "accessDenied": "Access denied. Admin privileges required.",
@@ -1684,5 +1687,16 @@
   "gpsInactive": "GPS Inactive",
   "addressSet": "Address Set",
   "usingSearchAddress": "Using Address from Search",
-  "disclaimer": "By submitting, you confirm this is a genuine emergency."
+  "disclaimer": "By submitting, you confirm this is a genuine emergency.",
+  "supervision": "Supervision",
+  "supervisionDescription": "Incidents, backup requests, your team and their results.",
+  "wholeCountry": "Whole country",
+  "supervisionSections": {
+    "today": "Today",
+    "team": "Team",
+    "performance": "Performance",
+    "staff": "Police staff",
+    "settings": "Settings",
+    "audit": "Audit log"
+  }
 }

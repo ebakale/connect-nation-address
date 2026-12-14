@@ -35,7 +35,7 @@ serve(async (req) => {
       .eq('user_id', user.id);
     
     const hasRequiredRole = userRoles?.some(r => 
-      ['police_supervisor', 'police_admin', 'admin', 'police_dispatcher'].includes(r.role)
+      ['police_supervisor', 'admin', 'police_dispatcher'].includes(r.role)
     );
 
     if (!hasRequiredRole) {
@@ -153,7 +153,7 @@ serve(async (req) => {
       case 'getDispatchersInScope': {
         // Get current user's role
         const currentUserRole = userRoles?.find(r => 
-          ['police_supervisor', 'police_admin', 'admin', 'police_dispatcher'].includes(r.role)
+          ['police_supervisor', 'admin', 'police_dispatcher'].includes(r.role)
         )?.role;
 
         let dispatcherUserIds: string[] = [];

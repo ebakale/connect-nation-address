@@ -30,7 +30,7 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
   onStatusChange
 }) => {
   const { user } = useAuth();
-  const { isPoliceSupervisor, isPoliceAdmin, isAdmin, isPoliceDispatcher } = useUserRole();
+  const { isPoliceSupervisor, isAdmin, isPoliceDispatcher } = useUserRole();
   const { t } = useTranslation('emergency');
   const [loading, setLoading] = useState(false);
   const [denyDialogOpen, setDenyDialogOpen] = useState(false);
@@ -41,8 +41,8 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
   const [escalateNotes, setEscalateNotes] = useState('');
 
   // Role-based permissions
-  const canApprove = isPoliceSupervisor || isPoliceAdmin || isAdmin;
-  const canAcknowledge = isPoliceSupervisor || isPoliceAdmin || isAdmin || isPoliceDispatcher;
+  const canApprove = isPoliceSupervisor || isAdmin;
+  const canAcknowledge = isPoliceSupervisor || isAdmin || isPoliceDispatcher;
   const canEscalate = isPoliceDispatcher && !canApprove;
 
   const handleAcknowledge = async (type: 'receipt' | 'en_route' | 'on_scene') => {

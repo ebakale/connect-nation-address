@@ -13,7 +13,7 @@ serve(async (req) => {
   }
 
   try {
-    const caller = await requireCaller(req, ['admin', 'ndaa_admin', 'moderator', 'field_agent', 'verifier', 'registrar', 'auditor', 'data_steward', 'support', 'car_admin', 'car_verifier', 'residency_verifier', 'police_operator', 'police_dispatcher', 'police_supervisor', 'police_admin', 'postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor']);
+    const caller = await requireCaller(req, ['admin', 'ndaa_admin', 'moderator', 'field_agent', 'verifier', 'registrar', 'auditor', 'data_steward', 'support', 'car_admin', 'car_verifier', 'residency_verifier', 'police_operator', 'police_dispatcher', 'police_supervisor', 'postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor']);
     if (caller instanceof Response) return caller;
 
     const supabase = createClient(

@@ -298,6 +298,21 @@ export function PoliceSupervisorGuide() {
         </div>
       </Card>
 
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Users className="h-5 w-5" />
+          {t('guides.policeSupervisor.supervisionPageTitle')}
+        </h2>
+        <div className="space-y-3">
+          <p>{t('guides.policeSupervisor.supervisionPageIntro')}</p>
+          <p>{t('guides.policeSupervisor.supervisorScope')}</p>
+          <ul className="list-disc list-inside space-y-1 ml-4">
+            <li>{t('guides.policeSupervisor.countryWideStaff')}</li>
+            <li>{t('guides.policeSupervisor.countryWideSettings')}</li>
+          </ul>
+        </div>
+      </Card>
+
       <Card className="p-6 bg-muted">
         <h2 className="text-xl font-semibold mb-3">{t('guides.policeSupervisor.needHelp')}</h2>
         <p>{t('guides.policeSupervisor.contactYourPoliceAdministratorOr')}</p>

@@ -33,15 +33,16 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Check if user has admin or police_admin role
+    // Check if user is a system admin or a country-wide police supervisor
     const { data: roleData, error: roleError } = await supabaseAdmin
       .from('user_roles')
       .select('role')
       .eq('user_id', user.id)
-      .in('role', ['admin', 'police_admin'])
-      .single();
+      .eq('role', 'admin')
+      .maybeSingle();
+    const allowed = !!roleData || await isNationalPoliceSupervisor(supabaseAdmin, user.id);
 
-    if (roleError || !roleData) {
+    if (roleError || !allowed) {
       return new Response(
         JSON.stringify({ error: 'Admin access required' }),
         { 
@@ -185,3 +186,11 @@ Deno.serve(async (req) => {
     );
   }
 });
+
+// Whether the user is a police supervisor for the whole country (formerly
+// police_admin): see public.is_national_police_supervisor() in the migrations
+async function isNationalPoliceSupervisor(client: any, userId: string): Promise<boolean> {
+  const { data, error } = await client.rpc('is_national_police_supervisor', { _user_id: userId })
+  if (error) console.error('is_national_police_supervisor failed:', error)
+  return data === true
+}
