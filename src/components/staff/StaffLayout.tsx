@@ -16,6 +16,7 @@ import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useAuth } from '@/hooks/useAuth';
+import { DetailPanelDockProvider } from '@/components/staff/DetailPanel';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
 
 interface StaffLayoutProps {
@@ -34,7 +35,9 @@ export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayo
       <StaffSidebar activeItemId={activeItemId} badges={badges} />
       <div className="flex min-w-0 flex-1 flex-col">
         <StaffTopBar title={title} />
-        <main data-staff-main className="flex-1 overflow-x-hidden p-4 animate-fade-in transition-[margin] sm:p-6">{children}</main>
+        <main data-staff-main className="flex-1 overflow-x-hidden p-4 animate-fade-in transition-[margin] sm:p-6">
+          <DetailPanelDockProvider>{children}</DetailPanelDockProvider>
+        </main>
       </div>
     </div>
   </SidebarProvider>

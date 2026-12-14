@@ -1,8 +1,9 @@
 // One record's details, in a panel on the right instead of a pop-up.
-// On wide screens it is docked: the page moves over to make room and the list
-// stays usable, so another row can be opened without closing first. On smaller
-// screens it covers the page. Open it from the page address with useDetailParam.
-import { useEffect, type ReactNode } from 'react';
+// In the staff layout on wide screens it is docked: the page moves over to make
+// room and the list stays usable, so another row can be opened without closing
+// first. Elsewhere (smaller screens, the citizen app) it covers the page.
+// Open it from the page address with useDetailParam.
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,12 @@ import { cn } from '@/lib/utils';
 
 /** Wide enough to dock the panel beside the list (Tailwind's xl) */
 const DOCKED_QUERY = '(min-width: 1280px)';
+
+/** Set by the staff layout, whose page makes room for a docked panel */
+const DockContext = createContext(false);
+export const DetailPanelDockProvider = ({ children }: { children: ReactNode }) => (
+  <DockContext.Provider value>{children}</DockContext.Provider>
+);
 
 interface DetailPanelProps {
   open: boolean;
@@ -26,7 +33,8 @@ interface DetailPanelProps {
 
 export const DetailPanel = ({ open, onOpenChange, title, badges, footer, children }: DetailPanelProps) => {
   const { t } = useTranslation();
-  const docked = useMediaQuery(DOCKED_QUERY);
+  const wide = useMediaQuery(DOCKED_QUERY);
+  const docked = useContext(DockContext) && wide;
 
   // Makes room for the docked panel (see "detail panel" in index.css)
   useEffect(() => {
@@ -45,7 +53,8 @@ export const DetailPanel = ({ open, onOpenChange, title, badges, footer, childre
           // Docked, clicks on the page (e.g. another row) must not close the panel
           onInteractOutside={docked ? (event) => event.preventDefault() : undefined}
           className={cn(
-            'fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-border bg-background shadow-xl sm:max-w-xl xl:w-[var(--detail-panel-width)] xl:max-w-none xl:shadow-md',
+            'fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-border bg-background shadow-xl sm:max-w-xl',
+            docked && 'w-[var(--detail-panel-width)] max-w-none shadow-md sm:max-w-none',
             'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
           )}
         >

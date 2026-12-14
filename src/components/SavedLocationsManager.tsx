@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,7 @@ import { MapPin, Edit, Trash2, Plus, Star, Tag, ExternalLink, User, Phone as Pho
 import { useSavedLocations, SavedLocation } from '@/hooks/useSavedLocations';
 import { useTranslation } from 'react-i18next';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
+import { useDetailParam } from '@/hooks/useDetailParam';
 import { EmptyState } from '@/components/ui/empty-state';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -31,7 +32,8 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedAddress, setSelectedAddress] = useState<any>(null);
-  const [showAddressDetail, setShowAddressDetail] = useState(false);
+  // The address shown in detail lives in the page address (?address=<UAC>)
+  const detail = useDetailParam('address');
 
   // Filter locations based on search term
   const filteredLocations = savedLocations.filter(location =>
@@ -50,7 +52,7 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
     }
   };
 
-  const handleViewAddress = async (location: SavedLocation) => {
+  const handleViewAddress = (location: SavedLocation) => {
     if (!location.uac) {
       toast({
         title: t('common:error'),
@@ -59,12 +61,15 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
       });
       return;
     }
+    detail.open(location.uac);
+  };
 
+  const loadAddress = async (uac: string) => {
     try {
       const { data, error } = await supabase
         .from('addresses')
         .select('*')
-        .eq('uac', location.uac)
+        .eq('uac', uac)
         .single();
 
       if (error) throw error;
@@ -75,11 +80,11 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
           description: t('dashboard:addressNotFoundDesc'),
           variant: "destructive",
         });
+        detail.close();
         return;
       }
 
       setSelectedAddress(data);
-      setShowAddressDetail(true);
     } catch (error: any) {
       console.error('Error fetching address:', error);
       toast({
@@ -87,8 +92,17 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
         description: t('dashboard:errorLoadingAddress'),
         variant: "destructive",
       });
+      detail.close();
     }
   };
+
+  // Opening an address, or a link to one, loads it
+  const loadRef = useRef(loadAddress);
+  loadRef.current = loadAddress;
+  const selectedUac = selectedAddress?.uac;
+  useEffect(() => {
+    if (detail.id && selectedUac !== detail.id) void loadRef.current(detail.id);
+  }, [detail.id, selectedUac]);
 
   if (loading) {
     return (
@@ -292,11 +306,8 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
             verified: selectedAddress.verified,
             completenessScore: selectedAddress.completeness_score || 0
           }}
-          open={showAddressDetail}
-          onOpenChange={(open) => {
-            setShowAddressDetail(open);
-            if (!open) setSelectedAddress(null);
-          }}
+          open={selectedAddress.uac === detail.id}
+          onOpenChange={(open) => { if (!open) detail.close(); }}
         />
       )}
     </div>

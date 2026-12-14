@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DetailPanel } from '@/components/staff/DetailPanel';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -284,16 +284,17 @@ Shared from Equatorial Guinea Address Portal`;
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader className="pb-2">
-          <DialogTitle className="flex items-center gap-2 text-base">
-            <MapPin className="h-4 w-4" />
-            {t('common:addressDetails')}
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="grid gap-4 md:grid-cols-2">
+    <DetailPanel
+      open={open}
+      onOpenChange={onOpenChange}
+      title={
+        <span className="flex items-center gap-2">
+          <MapPin className="h-4 w-4" />
+          {t('common:addressDetails')}
+        </span>
+      }
+    >
+        <div className="grid gap-4">
           {/* Address Information */}
           <div className="space-y-3">
             <Card>
@@ -648,7 +649,6 @@ Shared from Equatorial Guinea Address Portal`;
             </Card>
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+    </DetailPanel>
   );
 };

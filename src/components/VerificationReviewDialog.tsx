@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DetailPanel } from '@/components/staff/DetailPanel';
 import { FileText, Eye } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -155,16 +155,27 @@ export function VerificationReviewDialog({
     }
   };
 
+  // Shown in a side panel beside the list (see DetailPanel)
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{t('admin:verificationRequestReview')}</DialogTitle>
-          <DialogDescription>{t('admin:reviewVerificationDetailsAndTakeAction')}</DialogDescription>
-        </DialogHeader>
-        {verification && (
+    <DetailPanel
+      open={isOpen && !!verification}
+      onOpenChange={(open) => { if (!open) onClose(); }}
+      title={t('admin:verificationRequestReview')}
+      footer={
+        verification && (
+          <Button
+            onClick={() => onUpdateStatus(verification.id, reviewStatus, reviewNotes)}
+            disabled={!reviewStatus}
+            className="w-full"
+          >
+            {t('admin:updateStatus')}
+          </Button>
+        )
+      }
+    >
+      {verification && (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <Label>{t('admin:applicant')}</Label>
                 <p className="text-sm">{verification.profiles?.full_name}</p>
@@ -264,19 +275,8 @@ export function VerificationReviewDialog({
                 rows={3}
               />
             </div>
-
-            <div className="flex gap-2">
-              <Button
-                onClick={() => onUpdateStatus(verification.id, reviewStatus, reviewNotes)}
-                disabled={!reviewStatus}
-                className="flex-1"
-              >
-                {t('admin:updateStatus')}
-              </Button>
-            </div>
           </div>
-        )}
-      </DialogContent>
-    </Dialog>
+      )}
+    </DetailPanel>
   );
 }

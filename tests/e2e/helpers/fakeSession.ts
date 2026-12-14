@@ -5,7 +5,8 @@ import type { Page } from '@playwright/test';
  *
  * No real account is used: the browser gets a made-up session and every Supabase
  * request is answered here, so nothing reaches the backend. The roles a user holds
- * come from the faked `user_roles` response; `tables` gives other tables sample rows,
+ * come from the faked `user_roles` response; `tables` gives other tables (or `rpc/<name>`
+ * functions) sample rows,
  * and every other table answers with no rows.
  */
 
@@ -38,8 +39,9 @@ export async function signInAs(page: Page, roles: string[], tables: Record<strin
     else if (url.pathname.startsWith('/auth/v1/token')) body = session;
     else if (url.pathname.startsWith('/rest/v1/') && url.pathname.slice('/rest/v1/'.length) in tables) {
       const rows = tables[url.pathname.slice('/rest/v1/'.length)];
-      // Only reads get the rows; anything else just succeeds
-      if (route.request().method() !== 'GET') body = single ? null : [];
+      // Reads and database functions (rpc/<name>) get the rows; anything else just succeeds
+      const read = route.request().method() === 'GET' || url.pathname.startsWith('/rest/v1/rpc/');
+      if (!read) body = single ? null : [];
       else body = single ? rows[0] ?? null : rows;
     } else if (url.pathname === '/rest/v1/user_roles') {
       const rows = roles.map((role) => ({ id: `role-${role}`, user_id: USER_ID, role, user_role_metadata: [] }));

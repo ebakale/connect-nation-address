@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { VerificationReviewDialog } from './VerificationReviewDialog';
+import { useDetailParam } from '@/hooks/useDetailParam';
+import { cn } from '@/lib/utils';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
@@ -55,13 +57,19 @@ interface VerificationRequest {
 export const ResidencyVerificationManager = () => {
   const { t } = useTranslation(['admin', 'common']);
   const [verifications, setVerifications] = useState<VerificationRequest[]>([]);
-  const [selectedVerification, setSelectedVerification] = useState<VerificationRequest | null>(null);
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [reviewNotes, setReviewNotes] = useState('');
   const [reviewStatus, setReviewStatus] = useState('');
-  const [reviewDialog, setReviewDialog] = useState(false);
+  // The request under review lives in the page address (?verification=<id>)
+  const detail = useDetailParam('verification');
+  const selectedVerification = detail.id ? verifications.find((v) => v.id === detail.id) ?? null : null;
+  // A new request starts with an empty review
+  useEffect(() => {
+    setReviewNotes('');
+    setReviewStatus('');
+  }, [detail.id]);
   
   const { canVerifyAddresses, hasAdminAccess, isResidencyVerifier, roleMetadata, loading: roleLoading } = useUserRole();
   const { toast } = useToast();
@@ -239,9 +247,7 @@ export const ResidencyVerificationManager = () => {
       });
 
       await fetchVerifications();
-      setSelectedVerification(null);
-      setReviewNotes('');
-      setReviewStatus('');
+      detail.close();
     } catch (error: any) {
       console.error('Error updating verification:', error);
       toast({
@@ -383,7 +389,7 @@ export const ResidencyVerificationManager = () => {
           </Card>
         ) : (
           filteredVerifications.map((verification) => (
-            <Card key={verification.id}>
+            <Card key={verification.id} className={cn(detail.id === verification.id && 'border-primary bg-primary/5')}>
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div>
@@ -406,10 +412,7 @@ export const ResidencyVerificationManager = () => {
                     <Button 
                       size="sm" 
                       variant="outline"
-                      onClick={() => {
-                        setSelectedVerification(verification);
-                        setReviewDialog(true);
-                      }}
+                      onClick={() => detail.open(verification.id)}
                     >
                        <Eye className="w-4 h-4 mr-1" />
                        {t('admin:review')}
@@ -455,14 +458,8 @@ export const ResidencyVerificationManager = () => {
 
       {/* Shared Review Dialog */}
       <VerificationReviewDialog
-        isOpen={reviewDialog}
-        onClose={() => {
-          setReviewDialog(false);
-          setSelectedVerification(null);
-          setReviewNotes('');
-          setReviewStatus('');
-          fetchVerifications();
-        }}
+        isOpen={!!selectedVerification}
+        onClose={detail.close}
         verification={selectedVerification}
         reviewStatus={reviewStatus}
         reviewNotes={reviewNotes}

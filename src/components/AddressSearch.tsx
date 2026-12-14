@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ContextualHelp } from '@/components/ContextualHelp';
 import { useTranslation } from 'react-i18next';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,6 +12,7 @@ import { useAddresses } from '@/hooks/useAddresses';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { QRCodeScanner } from '@/components/QRCodeScanner';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
+import { useDetailParam } from '@/hooks/useDetailParam';
 
 interface SearchResult {
   uac: string;
@@ -52,8 +53,11 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
   const [isSearching, setIsSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<AddressData | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const { searchAddresses } = useAddresses();
+  // The address shown in detail lives in the page address (?address=<UAC>)
+  const detail = useDetailParam('address');
+  const searchRef = useRef(searchAddresses);
+  searchRef.current = searchAddresses;
   const { addSearch } = useRecentSearches();
 
   // Convert search result to SearchResult format
@@ -83,6 +87,21 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
     completenessScore: searchResult.completeness_score || 0,
     distance: searchResult.distance || undefined,
   });
+
+  // A link to an address (or reloading the page) finds it the same way a search would
+  const detailId = detail.id;
+  const selectedUac = selectedAddress?.uac;
+  useEffect(() => {
+    if (!detailId || selectedUac === detailId) return;
+    let cancelled = false;
+    searchRef.current(detailId)
+      .then((rows) => {
+        const match = rows.find((row) => row.uac === detailId);
+        if (!cancelled && match) setSelectedAddress(convertToAddressData(match));
+      })
+      .catch(() => { /* not found or offline: the panel stays closed */ });
+    return () => { cancelled = true; };
+  }, [detailId, selectedUac]);
 
   const handleSearch = async () => {
     if (!query.trim()) return;
@@ -171,7 +190,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
     if (rawResult) {
       const addressData = convertToAddressData(rawResult);
       setSelectedAddress(addressData);
-      setIsModalOpen(true);
+      detail.open(addressData.uac);
     }
     
     console.log('AddressSearch: Calling onSelectAddress with:', result);
@@ -338,8 +357,8 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
       {/* Enhanced Address Detail Modal */}
       <EnhancedAddressDetailModal
         address={selectedAddress}
-        open={isModalOpen}
-        onOpenChange={setIsModalOpen}
+        open={!!detail.id && selectedAddress?.uac === detail.id}
+        onOpenChange={(open) => { if (!open) detail.close(); }}
       />
     </div>
   );

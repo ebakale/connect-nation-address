@@ -42,7 +42,11 @@ const panel = (page: Page) => page.getByRole('dialog');
 
 test.describe('Smoke: detail panel', () => {
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => window.localStorage.setItem('i18nextLng', 'en'));
+    await page.addInitScript(() => {
+      window.localStorage.setItem('i18nextLng', 'en');
+      // Skip the first-visit walkthrough, which is a pop-up of its own
+      window.localStorage.setItem('onboarding_completed_00000000-0000-4000-8000-000000000001', 'true');
+    });
   });
 
   test('an order opens beside the list on a wide screen, and the address names it', async ({ page }) => {
@@ -99,4 +103,57 @@ test.describe('Smoke: detail panel', () => {
     await page.goBack();
     await expect(panel(page)).toHaveCount(0);
   });
+
+  test('a residency request is reviewed in the panel', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signInAs(page, ['registrar'], {
+      residency_ownership_verifications: [{
+        id: 'ver-1',
+        user_id: 'user-2',
+        verification_type: 'residency',
+        claimant_relationship: 'owner',
+        status: 'pending',
+        primary_document_type: 'utility_bill',
+        created_at: now,
+        updated_at: now,
+      }],
+      profiles: [{ user_id: 'user-2', full_name: 'Ana Nsue', email: 'ana@example.com' }],
+    });
+    await page.goto('/dashboard?view=residency-verification');
+    await page.getByRole('button', { name: 'Review' }).click();
+    await expect(page).toHaveURL(/verification=ver-1/);
+    await expect(panel(page)).toContainText('Ana Nsue');
+    // Nothing to save until a new status is picked
+    await expect(panel(page).getByRole('button', { name: 'Update Status' })).toBeDisabled();
+    await page.goBack();
+    await expect(panel(page)).toHaveCount(0);
+  });
+
+  test('in the citizen app an address from a link covers the page instead of docking', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const address = {
+      uac: 'GQ-BN-MAL-000001',
+      street: 'Calle de Argelia 12',
+      city: 'Malabo',
+      region: 'Bioko Norte',
+      country: 'Equatorial Guinea',
+      latitude: 3.75,
+      longitude: 8.78,
+      address_type: 'residential',
+      verified: true,
+      completeness_score: 90,
+    };
+    await signInAs(page, ['citizen'], {
+      saved_locations: [{ id: 'saved-1', user_id: 'x', name: 'Home', uac: address.uac, created_at: now, updated_at: now }],
+      addresses: [address],
+    });
+    await page.goto(`/citizen/addresses?show=saved&address=${address.uac}`);
+    await expect(panel(page)).toContainText('Calle de Argelia 12');
+    // Outside the staff layout the page does not make room for the panel
+    await expect(page.locator('body')).not.toHaveAttribute('data-detail-panel', /.*/);
+    await panel(page).getByRole('button', { name: 'Close' }).first().click();
+    await expect(panel(page)).toHaveCount(0);
+    await expect(page).toHaveURL(/show=saved$/);
+  });
 });
+
