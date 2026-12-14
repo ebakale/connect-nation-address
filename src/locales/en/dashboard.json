@@ -1151,5 +1151,7 @@
   "myPickupRequestsDescription": "View, edit, or cancel your pending pickup requests",
   "deliveryPreferencesDescription": "Set your delivery preferences for each of your registered addresses",
   "managePreferences": "Manage Preferences",
-  "noAddressesForPreferences": "You don't have any registered addresses yet. Register an address first to set delivery preferences."
+  "noAddressesForPreferences": "You don't have any registered addresses yet. Register an address first to set delivery preferences.",
+  "addressSearchHelp": "Search by address code or by street and city. Address codes look like {{uac}}: country, region, city, then the address and a check code.",
+  "addressSearchPlaceholder": "Try: {{uac}} or '{{street}}'"
 }

@@ -596,5 +596,7 @@
   "myPickupRequests": "Mes Demandes de Ramassage",
   "deliveryPreferencesDescription": "Définissez vos préférences de livraison pour chacune de vos adresses enregistrées",
   "managePreferences": "Gérer les Préférences",
-  "noAddressesForPreferences": "Vous n'avez pas encore d'adresses enregistrées. Enregistrez d'abord une adresse pour définir les préférences de livraison."
+  "noAddressesForPreferences": "Vous n'avez pas encore d'adresses enregistrées. Enregistrez d'abord une adresse pour définir les préférences de livraison.",
+  "addressSearchHelp": "Recherchez par code d'adresse ou par rue et ville. Les codes d'adresse ont la forme {{uac}} : pays, région, ville, puis l'adresse et un code de contrôle.",
+  "addressSearchPlaceholder": "Essayez : {{uac}} ou « {{street}} »"
 }

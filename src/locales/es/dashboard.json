@@ -596,5 +596,7 @@
   "myPickupRequests": "Mis Solicitudes de Recogida",
   "deliveryPreferencesDescription": "Configura tus preferencias de entrega para cada una de tus direcciones registradas",
   "managePreferences": "Gestionar Preferencias",
-  "noAddressesForPreferences": "Aún no tienes direcciones registradas. Registra una dirección primero para configurar preferencias de entrega."
+  "noAddressesForPreferences": "Aún no tienes direcciones registradas. Registra una dirección primero para configurar preferencias de entrega.",
+  "addressSearchHelp": "Busque por código de dirección o por calle y ciudad. Los códigos de dirección tienen la forma {{uac}}: país, región, ciudad, y después la dirección y un código de control.",
+  "addressSearchPlaceholder": "Pruebe: {{uac}} o '{{street}}'"
 }

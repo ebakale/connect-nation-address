@@ -14,6 +14,10 @@ import { QRCodeScanner } from '@/components/QRCodeScanner';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
 import { useDetailParam } from '@/hooks/useDetailParam';
 
+// Examples in the search box: a code in the national format and a real street in Malabo
+const EXAMPLE_UAC = 'GQ-BN-MAL-8A103R-UK';
+const EXAMPLE_STREET = 'Avenida de la Independencia, Malabo';
+
 interface SearchResult {
   uac: string;
   readable: string;
@@ -211,12 +215,12 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
         <div className="relative flex-1">
           <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10">
             <ContextualHelp 
-              content="UAC format: UAC-[Country]-[Region]-[City]-[Number]. Example: UAC-CM-CE-YDE-001. You can also search by street name or city."
+              content={t('addressSearchHelp', { uac: EXAMPLE_UAC })}
               side="bottom"
             />
           </div>
           <Textarea
-            placeholder="Try: UAC-CM-CE-YDE-001 or 'Rue de la Joie, Yaoundé'"
+            placeholder={t('addressSearchPlaceholder', { uac: EXAMPLE_UAC, street: EXAMPLE_STREET })}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyPress={handleKeyPress}
