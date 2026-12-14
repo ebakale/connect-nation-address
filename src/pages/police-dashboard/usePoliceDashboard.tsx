@@ -13,7 +13,16 @@ import { EmergencyIncident, DashboardStats } from './types';
 export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { role, isPoliceOperator, isPoliceDispatcher, isPoliceSupervisor, isPoliceAdmin, isAdmin, loading, hasPoliceAccess, hasPoliceAdminAccess, isUnitLead } = useUserRole();
+  const { role, roles, loading, hasPoliceAccess, isUnitLead } = useUserRole();
+  // useUserRole's is* flags describe only the highest-priority role. Here every
+  // role counts, so a user with several (e.g. admin + police_supervisor) gets the
+  // views of each; the checks below already let the broadest role win.
+  const isAdmin = roles.includes('admin');
+  const isPoliceAdmin = roles.includes('police_admin');
+  const isPoliceSupervisor = roles.includes('police_supervisor');
+  const isPoliceDispatcher = roles.includes('police_dispatcher');
+  const isPoliceOperator = roles.includes('police_operator');
+  const hasPoliceAdminAccess = isPoliceAdmin;
   const { t } = useTranslation('emergency');
   
   // Dashboard state

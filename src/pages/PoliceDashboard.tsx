@@ -147,17 +147,18 @@ const PoliceDashboard = () => {
                       {t('myUnit')}
                     </TabsTrigger>
                   )}
-                  {(isPoliceDispatcher || isAdmin) ? (
+                  {(isPoliceDispatcher || isAdmin) && (
                     <TabsTrigger value="dispatch" className="text-sm">
                       <Activity className="h-4 w-4 mr-2" />
                       {t('dispatchCenter')}
                     </TabsTrigger>
-                  ) : isPoliceSupervisor ? (
+                  )}
+                  {isPoliceSupervisor && (
                     <TabsTrigger value="coordination" className="text-sm">
                       <Users className="h-4 w-4 mr-2" />
                       {t('coordinationCenter')}
                     </TabsTrigger>
-                  ) : null}
+                  )}
                    {(isPoliceSupervisor || isAdmin) && (
                      <TabsTrigger value="leadership" className="text-sm">
                        <Award className="h-4 w-4 mr-2" />
