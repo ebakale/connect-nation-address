@@ -5,7 +5,7 @@
 // This only decides what the menu shows. Pages still check access themselves
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
-  Activity, Award, BarChart3, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home,
+  Activity, Award, BarChart3, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox,
   MapPin, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
@@ -14,7 +14,7 @@ import { ROUTE_ROLES } from './routeAccess';
 
 type Role = NonNullable<UserRole>;
 
-export type StaffAreaKey = 'registry' | 'administration' | 'emergency' | 'postal' | 'yours';
+export type StaffAreaKey = 'work' | 'registry' | 'administration' | 'emergency' | 'postal' | 'yours';
 
 export interface StaffMenuItem {
   /** Unique across the menu: "<area>:<section>" */
@@ -43,8 +43,11 @@ export interface StaffMenuInput {
 /** Registry roles: anyone holding one may open /dashboard for registry work. */
 export const REGISTRY_ROLES = ['admin', 'ndaa_admin', 'registrar', 'verifier', 'field_agent', 'car_admin'] as const satisfies readonly Role[];
 
-/** Registry dashboard views every staff member may open (their own settings). */
-export const SHARED_DASHBOARD_VIEWS = ['profile', 'saved-addresses'] as const;
+/**
+ * Registry dashboard views every staff member may open: their own settings, and
+ * the public address search, where the staff search box opens addresses.
+ */
+export const SHARED_DASHBOARD_VIEWS = ['profile', 'saved-addresses', 'address-search'] as const;
 
 const item = (id: string, label: string, icon: LucideIcon, to: string): StaffMenuItem => ({ id, label, icon, to });
 
@@ -158,6 +161,15 @@ export function buildStaffMenu({
     });
   }
 
+  // My work: what is waiting for the person, for anyone with work in an area
+  if (areas.some((a) => a.items.length > 0)) {
+    areas.unshift({
+      key: 'work',
+      label: 'common:staffMenu.myWork',
+      items: [item('work:home', 'common:staffMenu.myWork', Inbox, '/work')],
+    });
+  }
+
   // Yours: the person's own things, for every staff member
   areas.push({
     key: 'yours',
@@ -178,4 +190,7 @@ export const hasRegistryWork = (areas: StaffMenuArea[]) =>
 
 /** Where to send someone with no registry work: the first item of their first area. */
 export const firstWorkPlace = (areas: StaffMenuArea[]) =>
-  areas.find((a) => a.key !== 'yours')?.items[0]?.to;
+  areas.find((a) => a.key !== 'work' && a.key !== 'yours')?.items[0]?.to;
+
+/** Whether the person works in any area (pure citizens do not) */
+export const hasStaffWork = (areas: StaffMenuArea[]) => areas.some((a) => a.key === 'work');

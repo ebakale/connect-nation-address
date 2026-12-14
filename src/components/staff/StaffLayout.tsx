@@ -17,6 +17,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useAuth } from '@/hooks/useAuth';
 import { DetailPanelDockProvider } from '@/components/staff/DetailPanel';
+import { StaffSearch } from '@/components/staff/StaffSearch';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
 
 interface StaffLayoutProps {
@@ -66,9 +67,12 @@ const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeIt
       <SidebarContent className="py-2">
         {areas.map((area) => (
           <SidebarGroup key={area.key} className="py-1">
-            <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-widest">
-              {t(area.label)}
-            </SidebarGroupLabel>
+            {/* "My work" stands alone at the top and needs no heading */}
+            {area.key !== 'work' && (
+              <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-widest">
+                {t(area.label)}
+              </SidebarGroupLabel>
+            )}
             <SidebarGroupContent>
               <SidebarMenu>
                 {area.items.map((menuItem) => {
@@ -121,6 +125,7 @@ const StaffTopBar = ({ title }: { title: string }) => {
           <h1 className="truncate text-sm font-bold sm:text-base">{title}</h1>
         </div>
         <div className="flex shrink-0 items-center gap-1">
+          <StaffSearch />
           <NotificationCenter />
           <ThemeToggle />
           <div className="hidden items-center gap-1 md:flex">

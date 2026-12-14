@@ -107,7 +107,6 @@ export const useUnifiedDashboard = () => {
 
   // Keyboard shortcuts
   useKeyboardShortcuts([
-    { key: 'k', ctrl: true, handler: () => setActiveView('address-search'), description: 'Open search', category: 'Navigation' },
     { key: 'n', ctrl: true, handler: () => setActiveView('unified-address-request'), description: 'New request', category: 'Navigation' },
     { key: '/', ctrl: true, handler: () => setShortcutsOpen(true), description: 'Show shortcuts', category: 'General' },
   ]);
