@@ -916,3 +916,18 @@ body[data-bottom-tabs] {
 body[data-bottom-tabs] [data-sonner-toaster][data-y-position="bottom"] {
   bottom: calc(var(--app-bottom-inset) + 1rem) !important;
 }
+
+/* ============================================
+   DETAIL PANEL
+   On wide screens a record's detail panel is docked on the right
+   (src/components/staff/DetailPanel.tsx); the page moves over for it.
+   ============================================ */
+:root {
+  --detail-panel-width: 36rem;
+}
+
+@media (min-width: 1280px) {
+  body[data-detail-panel] [data-staff-main] {
+    margin-right: var(--detail-panel-width);
+  }
+}

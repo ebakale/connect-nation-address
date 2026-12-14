@@ -62,4 +62,6 @@ export interface IncidentDetailDialogProps {
   onUpdate?: () => void;
   isResolvedView?: boolean;
   hideResolvedOption?: boolean;
+  /** One column, for narrow places such as the detail panel */
+  stacked?: boolean;
 }

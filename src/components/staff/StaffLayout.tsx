@@ -34,7 +34,7 @@ export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayo
       <StaffSidebar activeItemId={activeItemId} badges={badges} />
       <div className="flex min-w-0 flex-1 flex-col">
         <StaffTopBar title={title} />
-        <main className="flex-1 overflow-x-hidden p-4 animate-fade-in sm:p-6">{children}</main>
+        <main data-staff-main className="flex-1 overflow-x-hidden p-4 animate-fade-in transition-[margin] sm:p-6">{children}</main>
       </div>
     </div>
   </SidebarProvider>

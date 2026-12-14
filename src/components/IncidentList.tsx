@@ -14,6 +14,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import IncidentDetailDialog from "./IncidentDetailDialog";
+import { DetailPanel } from "@/components/staff/DetailPanel";
+import { useDetailParam } from "@/hooks/useDetailParam";
 import { statusToneClass } from '@/lib/statusTone';
 
 interface EmergencyIncident {
@@ -105,7 +107,9 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
   const [decryptedInfo, setDecryptedInfo] = useState<Record<string, { message: string; address: string; coordinates?: { lat: number; lng: number }; uac?: string }>>({});
-  const [showDetailDialog, setShowDetailDialog] = useState(false);
+  // The open incident lives in the page address (?incident=<id>)
+  const detail = useDetailParam('incident');
+  const openIncident = detail.id ? incidents.find((i) => i.id === detail.id) ?? null : null;
   
   // Pagination constants
   const incidentsPerPage = 5;
@@ -468,7 +472,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
             <div 
               key={incident.id}
               className={`border rounded-lg p-3 hover:bg-muted/50 cursor-pointer transition-colors ${
-                selectedIncident?.id === incident.id ? 'bg-primary/5 border-primary' : ''
+                (openIncident ?? selectedIncident)?.id === incident.id ? 'bg-primary/5 border-primary' : ''
               } ${
                 isUnassigned && !isResolved ? 'border-l-4 border-l-red-500 bg-red-50/50' : ''
               } ${
@@ -476,7 +480,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
               }`}
               onClick={() => {
                 onSelectIncident(incident);
-                setShowDetailDialog(true);
+                detail.open(incident.id);
               }}
             >
             <div className="flex items-start justify-between gap-3">
@@ -618,26 +622,24 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
         </DialogContent>
       </Dialog>
 
-      {/* Single incident detail dialog */}
-      {selectedIncident && showDetailDialog && (
-        <Dialog open={showDetailDialog} onOpenChange={setShowDetailDialog}>
-          <DialogContent className="max-w-5xl max-h-[80vh] overflow-y-auto">
-            <DialogHeader className="text-left">
-              <DialogTitle>{t('emergency:incidentDetailsTitle')}: {selectedIncident.incident_number}</DialogTitle>
-            </DialogHeader>
-            <div className="mt-4">
-              <IncidentDetailDialog 
-                incident={selectedIncident} 
-                onUpdate={() => {
-                  onUpdate?.();
-                  setShowDetailDialog(false);
-                }}
-                isResolvedView={isResolvedIncidents}
-                hideResolvedOption={!isResolvedIncidents}
-              />
-            </div>
-          </DialogContent>
-        </Dialog>
+      {/* The open incident, beside the list */}
+      {openIncident && (
+        <DetailPanel
+          open
+          onOpenChange={(open) => { if (!open) detail.close(); }}
+          title={t('emergency:incidentDetailsTitle')}
+        >
+          <IncidentDetailDialog
+            incident={openIncident}
+            onUpdate={() => {
+              onUpdate?.();
+              detail.close();
+            }}
+            isResolvedView={isResolvedIncidents}
+            hideResolvedOption={!isResolvedIncidents}
+            stacked
+          />
+        </DetailPanel>
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
+import { DetailPanel } from '@/components/staff/DetailPanel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -178,11 +178,13 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
   };
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
-        <SheetHeader className="space-y-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <SheetTitle className="font-mono text-lg">{order.order_number}</SheetTitle>
+    <>
+      <DetailPanel
+        open={open}
+        onOpenChange={onOpenChange}
+        title={<span className="font-mono">{order.order_number}</span>}
+        badges={
+          <>
             <Badge variant={getStatusBadgeVariant(order.status) as any}>
               {t(`status.${order.status}`)}
             </Badge>
@@ -191,10 +193,42 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 {getPriorityLabel(order.priority_level)}
               </Badge>
             )}
-          </div>
-        </SheetHeader>
+          </>
+        }
+        footer={
+          (canPrintLabel || canMarkReady) && (
+            <div className="space-y-2">
+              {canPrintLabel && (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => setLabelPreviewOpen(true)}
+                >
+                  <Printer className="h-4 w-4 mr-2" />
+                  {t('labels.print')}
+                </Button>
+              )}
+              
+              {canMarkReady && (
+                <Button
+                  className="w-full"
+                  onClick={handleMarkReady}
+                  disabled={isUpdating}
+                >
+                  {isUpdating ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4 mr-2" />
+                  )}
+                  {t('actions.markReadyForAssignment')}
+                </Button>
+              )}
+            </div>
+          )
+        }
+      >
 
-        <div className="mt-6 space-y-6">
+        <div className="space-y-6">
           {/* Sender Information */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -537,39 +571,9 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
               )}
             </div>
           </div>
-
-          {/* Action Buttons */}
-          <Separator />
-          <div className="pt-2 space-y-2">
-            {canPrintLabel && (
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => setLabelPreviewOpen(true)}
-              >
-                <Printer className="h-4 w-4 mr-2" />
-                {t('labels.print')}
-              </Button>
-            )}
-            
-            {canMarkReady && (
-              <Button
-                className="w-full"
-                onClick={handleMarkReady}
-                disabled={isUpdating}
-              >
-                {isUpdating ? (
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                ) : (
-                  <ArrowRight className="h-4 w-4 mr-2" />
-                )}
-                {t('actions.markReadyForAssignment')}
-              </Button>
-            )}
-          </div>
         </div>
-      </SheetContent>
-      
+      </DetailPanel>
+
       {/* Label Preview Dialog */}
       {order && (
         <LabelPreview
@@ -578,6 +582,6 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
           order={order as any}
         />
       )}
-    </Sheet>
+    </>
   );
 };

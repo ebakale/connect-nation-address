@@ -5,7 +5,8 @@ import type { Page } from '@playwright/test';
  *
  * No real account is used: the browser gets a made-up session and every Supabase
  * request is answered here, so nothing reaches the backend. The roles a user holds
- * come from the faked `user_roles` response; every other table answers with no rows.
+ * come from the faked `user_roles` response; `tables` gives other tables sample rows,
+ * and every other table answers with no rows.
  */
 
 const SUPABASE_URL = 'https://calegudnfdbeznyiebbh.supabase.co';
@@ -14,7 +15,7 @@ const USER_ID = '00000000-0000-4000-8000-000000000001';
 
 const base64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
-export async function signInAs(page: Page, roles: string[]) {
+export async function signInAs(page: Page, roles: string[], tables: Record<string, object[]> = {}) {
   const expiresAt = Math.floor(Date.now() / 1000) + 3600;
   const user = {
     id: USER_ID,
@@ -35,7 +36,12 @@ export async function signInAs(page: Page, roles: string[]) {
     let body: unknown = single ? null : [];
     if (url.pathname.startsWith('/auth/v1/user')) body = user;
     else if (url.pathname.startsWith('/auth/v1/token')) body = session;
-    else if (url.pathname === '/rest/v1/user_roles') {
+    else if (url.pathname.startsWith('/rest/v1/') && url.pathname.slice('/rest/v1/'.length) in tables) {
+      const rows = tables[url.pathname.slice('/rest/v1/'.length)];
+      // Only reads get the rows; anything else just succeeds
+      if (route.request().method() !== 'GET') body = single ? null : [];
+      else body = single ? rows[0] ?? null : rows;
+    } else if (url.pathname === '/rest/v1/user_roles') {
       const rows = roles.map((role) => ({ id: `role-${role}`, user_id: USER_ID, role, user_role_metadata: [] }));
       body = single ? rows[0] ?? null : rows;
     } else if (url.pathname.startsWith('/functions/v1/')) body = {};

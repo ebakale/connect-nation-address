@@ -7,8 +7,9 @@ import { RequestBackupDialog } from '@/components/RequestBackupDialog';
 import { IncidentStatusUpdateDialog } from '@/components/IncidentStatusUpdateDialog';
 import { getStatusColor, getPriorityColor } from './utils';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
+import { cn } from '@/lib/utils';
 
-export const IncidentHeader = ({ view }: { view: IncidentDetailDialogContext }) => {
+export const IncidentHeader = ({ view, stacked = false }: { view: IncidentDetailDialogContext; stacked?: boolean }) => {
   const {
     canReopenIncident,
     canRequestBackup,
@@ -26,7 +27,7 @@ export const IncidentHeader = ({ view }: { view: IncidentDetailDialogContext }) 
   } = view;
   return (
     <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-3 sm:p-4 md:p-6 rounded-lg border border-primary/20">
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 md:gap-4">
+      <div className={cn('flex flex-col gap-3 md:gap-4', !stacked && 'xl:flex-row xl:items-center xl:justify-between')}>
         <div className="space-y-2">
           <div className="flex items-center gap-1 sm:gap-3 overflow-x-auto pb-1">
             <Badge variant="outline" className="font-mono text-xs sm:text-base px-2 sm:px-3 py-1 whitespace-nowrap shrink-0">
@@ -36,7 +37,7 @@ export const IncidentHeader = ({ view }: { view: IncidentDetailDialogContext }) 
               {t(`statusLabels.${incident.status}`)}
             </Badge>
             <Badge variant="outline" className={`${getPriorityColor(incident.priority_level)} text-xs sm:text-sm whitespace-nowrap shrink-0`}>
-              {t('priorityLevel')} {incident.priority_level}
+              {t('priorityLevel', { level: incident.priority_level })}
             </Badge>
           </div>
           <h3 className="text-xl font-semibold capitalize text-primary">

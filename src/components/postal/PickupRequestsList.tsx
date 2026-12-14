@@ -10,6 +10,8 @@ import { usePostalRole } from '@/hooks/usePostalRole';
 import { usePostalAgents } from '@/hooks/usePostalAgents';
 import { PickupRequest, PickupStatus } from '@/types/postalEnhanced';
 import { PickupRequestDetail } from './PickupRequestDetail';
+import { useDetailParam } from '@/hooks/useDetailParam';
+import { cn } from '@/lib/utils';
 import { Package, MapPin, Calendar, Clock, User, CheckCircle, Truck } from 'lucide-react';
 import { format } from 'date-fns';
 import { statusToneClass } from '@/lib/statusTone';
@@ -22,8 +24,8 @@ export const PickupRequestsList = () => {
   const [statusFilter, setStatusFilter] = useState<PickupStatus | 'all'>('all');
   const [selectedAgent, setSelectedAgent] = useState<string>('');
   const [assigningId, setAssigningId] = useState<string | null>(null);
-  const [selectedRequest, setSelectedRequest] = useState<PickupRequest | null>(null);
-  const [detailOpen, setDetailOpen] = useState(false);
+  // The open request lives in the page address (?pickup=<id>)
+  const detail = useDetailParam('pickup');
 
   const canAssign = isPostalDispatcher || isPostalSupervisor || isAdmin;
 
@@ -44,9 +46,10 @@ export const PickupRequestsList = () => {
     await updateStatus(pickupId, 'completed');
   };
 
+  const selectedRequest = detail.id ? pickupRequests.find((r) => r.id === detail.id) ?? null : null;
+
   const handleRequestClick = (request: PickupRequest) => {
-    setSelectedRequest(request);
-    setDetailOpen(true);
+    detail.open(request.id);
   };
 
   const handleRequestUpdated = () => {
@@ -95,7 +98,10 @@ export const PickupRequestsList = () => {
                 {filteredRequests.map((request) => (
                   <div
                     key={request.id}
-                    className="border rounded-lg p-4 space-y-3 cursor-pointer hover:bg-muted/50 transition-colors"
+                    className={cn(
+                      'border rounded-lg p-4 space-y-3 cursor-pointer hover:bg-muted/50 transition-colors',
+                      detail.id === request.id && 'border-primary bg-primary/5',
+                    )}
                     onClick={() => handleRequestClick(request)}
                   >
                     <div className="flex items-start justify-between">
@@ -204,8 +210,8 @@ export const PickupRequestsList = () => {
 
       <PickupRequestDetail
         request={selectedRequest}
-        open={detailOpen}
-        onOpenChange={setDetailOpen}
+        open={!!selectedRequest}
+        onOpenChange={(open) => { if (!open) detail.close(); }}
         onRequestUpdated={handleRequestUpdated}
       />
     </>

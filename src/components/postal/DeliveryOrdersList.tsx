@@ -9,6 +9,7 @@ import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { DeliveryStatus } from '@/types/postal';
 import { DeliveryOrderDetail } from './DeliveryOrderDetail';
+import { useDetailParam } from '@/hooks/useDetailParam';
 import { OrderAssignmentPanel } from './OrderAssignmentPanel';
 import { OrderStatusFilter } from './OrderStatusFilter';
 import { Package, MapPin, Clock, User, ChevronRight, ArrowRight, Loader2, Users } from 'lucide-react';
@@ -40,8 +41,8 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     showAssignmentPanel ? 'ready_for_assignment' : getRoleDefaultFilter(isPostalClerk, isPostalDispatcher, isPostalAgent)
   );
   
-  const [selectedOrder, setSelectedOrder] = useState<typeof orders[0] | null>(null);
-  const [detailOpen, setDetailOpen] = useState(false);
+  // The open order lives in the page address (?order=<id>)
+  const detail = useDetailParam('order');
   const [selectedOrderIds, setSelectedOrderIds] = useState<string[]>([]);
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
 
@@ -72,10 +73,11 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     return labels[level] || t('priority.level3');
   };
 
+  const selectedOrder = detail.id ? orders.find((o) => o.id === detail.id) ?? null : null;
+
   const handleOrderClick = (order: typeof orders[0]) => {
     if (showAssignmentPanel) return; // Don't open detail in assignment mode
-    setSelectedOrder(order);
-    setDetailOpen(true);
+    detail.open(order.id);
   };
 
   const handleCheckboxChange = (orderId: string, checked: boolean) => {
@@ -176,7 +178,8 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                   showAssignmentPanel 
                     ? 'cursor-default' 
                     : 'hover:shadow-md cursor-pointer',
-                  isSelected && 'ring-2 ring-primary border-primary'
+                  isSelected && 'ring-2 ring-primary border-primary',
+                  detail.id === order.id && 'border-primary bg-primary/5'
                 )}
                 onClick={() => handleOrderClick(order)}
               >
@@ -336,8 +339,8 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
       {ordersList}
       <DeliveryOrderDetail 
         order={selectedOrder}
-        open={detailOpen}
-        onOpenChange={setDetailOpen}
+        open={!!selectedOrder}
+        onOpenChange={(open) => { if (!open) detail.close(); }}
         onOrderUpdated={() => fetchOrders(statusFilter === 'all' ? undefined : statusFilter)}
       />
     </>

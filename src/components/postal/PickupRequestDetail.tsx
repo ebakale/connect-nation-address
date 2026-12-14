@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { DetailPanel } from '@/components/staff/DetailPanel';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { PickupRequest, PickupStatus } from '@/types/postalEnhanced';
@@ -59,18 +59,17 @@ export const PickupRequestDetail = ({ request, open, onOpenChange }: PickupReque
   const showAssignmentSection = hasAssignment && ['assigned', 'en_route', 'completed', 'failed'].includes(request.status);
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
-        <SheetHeader className="space-y-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <SheetTitle className="font-mono text-lg">{request.request_number}</SheetTitle>
-            <Badge variant={getStatusBadgeVariant(request.status) as any}>
-              {t(`pickup.status.${request.status}`)}
-            </Badge>
-          </div>
-        </SheetHeader>
-
-        <div className="mt-6 space-y-6">
+    <DetailPanel
+      open={open}
+      onOpenChange={onOpenChange}
+      title={<span className="font-mono">{request.request_number}</span>}
+      badges={
+        <Badge variant={getStatusBadgeVariant(request.status) as any}>
+          {t(`pickup.status.${request.status}`)}
+        </Badge>
+      }
+    >
+        <div className="space-y-6">
           {/* Pickup Location */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -246,7 +245,6 @@ export const PickupRequestDetail = ({ request, open, onOpenChange }: PickupReque
             </div>
           </div>
         </div>
-      </SheetContent>
-    </Sheet>
+    </DetailPanel>
   );
 };

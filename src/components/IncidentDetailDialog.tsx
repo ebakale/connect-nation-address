@@ -9,6 +9,7 @@ import { EvidenceCard } from './incident-detail-dialog/EvidenceCard';
 import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionButtons';
 import { TimelineCard } from './incident-detail-dialog/TimelineCard';
 import { ActivityLogCard } from './incident-detail-dialog/ActivityLogCard';
+import { cn } from '@/lib/utils';
 
 // Incident details for police staff. State and actions live in useIncidentDetailDialog; each card is its own file in ./incident-detail-dialog.
 const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
@@ -18,7 +19,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
   return (
     <div className="space-y-6">
       {/* Header with Key Information */}
-      <IncidentHeader view={view} />
+      <IncidentHeader view={view} stacked={props.stacked} />
 
       {/* Evidence Capture Dialog */}
       <EvidenceCaptureDialog
@@ -32,9 +33,9 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
       {/* Add Note Section - Available for all incidents including resolved */}
       <AddNoteCard view={view} />
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-3 md:gap-4">
+      <div className={cn('grid grid-cols-1 gap-3 md:gap-4', !props.stacked && 'xl:grid-cols-3')}>
         {/* Column 1: Emergency Information */}
-        <div className="xl:col-span-2 space-y-3 md:space-y-4">
+        <div className={cn('space-y-3 md:space-y-4', !props.stacked && 'xl:col-span-2')}>
           {/* Emergency Information - Now Primary */}
           <EmergencyInfoCard view={view} />
 
