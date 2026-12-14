@@ -1,149 +1,39 @@
-# Test Suite for ConnectNation Address Management System
+# Tests
 
-This directory contains comprehensive tests for the CAR (Citizen Address Registry) module and related functionality.
+## Smoke tests (`e2e/`)
 
-## Test Structure
+Playwright tests that open the app in Chromium and check that the main screens work. CI runs them on every push and pull request (`.github/workflows/ci.yml`).
 
-### Unit Tests (`unit/`)
-SQL-based unit tests for RPC functions using pgTAP framework:
+None of them uses a real account or reaches the database. `e2e/helpers/fakeSession.ts` signs in a made-up user with the roles a test needs, and answers every Supabase request with sample rows.
 
-- `rpc_functions_test.sql` - Tests core RPC functions like UAC generation, completeness scoring
-- `address_management_test.sql` - Tests address approval, rejection, and flagging functions  
-- `verification_privacy_test.sql` - Tests verification workflows and privacy consent functions
+| File | Covers |
+| --- | --- |
+| `smoke.spec.ts` | the public pages |
+| `smoke-citizen-app.spec.ts` | the citizen app at `/citizen` |
+| `smoke-staff-menu.spec.ts` | ConEG Work, the staff menu |
+| `smoke-route-roles.spec.ts` | role checks on `/police`, `/postal` and `/units-profiles` |
+| `smoke-search-my-work.spec.ts` | the staff search box and My work |
+| `smoke-detail-panel.spec.ts` | record details in a side panel |
+| `smoke-shared-map.spec.ts` | the shared map |
+| `smoke-field-mode.spec.ts` | field mode, offline included |
+| `smoke-store-apps.spec.ts` | the ConEG and ConEG Staff phone builds |
 
-### E2E Tests (`e2e/`)
-Playwright-based end-to-end tests covering user workflows:
+To run them, from the project folder:
 
-- `address-management.spec.ts` - Tests address registration, search, and management flows
-- `user-roles.spec.ts` - Tests role-based access and authentication workflows
-- `api-integration.spec.ts` - Tests external API endpoints and webhook functionality
-
-## Running Tests
-
-### Prerequisites
 ```bash
-# Install Playwright
-npm run test:setup
-
-# Ensure Supabase CLI is installed
-npm install -g supabase
+npm run test:smoke
 ```
 
-### Unit Tests
-```bash
-# Run all unit tests
-npm run test:unit
+This starts the dev server unless one is running. To test a production build instead, run `npm run build`, then `npx vite preview --port 4173`, and set `PLAYWRIGHT_TEST_BASE_URL=http://localhost:4173`.
 
-# Run specific test file
-supabase test db --file tests/unit/rpc_functions_test.sql
-```
+The phone app tests run only against their own build: see the comment at the top of `smoke-store-apps.spec.ts`.
 
-### E2E Tests
-```bash
-# Run all E2E tests
-npm run test:e2e
+## Database tests (`unit/`)
 
-# Run with UI for debugging
-npm run test:e2e:ui
+SQL tests for database functions, written with pgTAP:
 
-# Run in headed mode
-npm run test:e2e:headed
+- `rpc_functions_test.sql`: address codes (UAC) and completeness scores
+- `address_management_test.sql`: approving, rejecting and flagging addresses
+- `verification_privacy_test.sql`: residency verification and privacy consent
 
-# Run specific test file
-npx playwright test address-management.spec.ts
-```
-
-### All Tests
-```bash
-# Run complete test suite
-npm run test:all
-```
-
-## Test Configuration
-
-### Environment Variables
-Set these for E2E API testing:
-- `PLAYWRIGHT_TEST_BASE_URL` - Base URL for the application
-- `TEST_API_KEY` - API key for external API testing
-
-### Database Setup
-Unit tests use transaction rollbacks to maintain clean state. They create and clean up test data automatically.
-
-### Browser Configuration
-E2E tests run against:
-- Desktop: Chrome, Firefox, Safari
-- Mobile: Chrome (Pixel 5), Safari (iPhone 12)
-
-## Test Coverage
-
-### Functional Areas Covered
-
-**Address Management:**
-- Address registration and validation
-- UAC generation and lookup
-- Duplicate detection
-- Completeness scoring
-
-**User Authentication & Roles:**
-- Role-based access control
-- Dashboard navigation
-- Authentication flows
-
-**API Integration:**
-- REST endpoint functionality
-- Webhook delivery
-- External system integration
-- Error handling
-
-**Data Quality:**
-- Coordinate validation
-- Address standardization
-- Analytics calculation
-
-### RPC Functions Tested
-- `calculate_completeness_score()`
-- `generate_unified_uac_unique()`
-- `has_role()` / `has_role_with_scope()`
-- `check_address_duplicates()`
-- `approve_address_request()` / `reject_address_request_with_feedback()`
-- `flag_address_for_review()`
-- `set_primary_address()` / `add_secondary_address()`
-- `initiate_residency_verification()` / `record_privacy_consent()`
-
-## Debugging Tests
-
-### Unit Test Debugging
-```sql
--- Add debug output in test files
-SELECT diag('Debug message: ' || variable_name);
-```
-
-### E2E Test Debugging
-```bash
-# Run with debug mode
-DEBUG=pw:api npx playwright test
-
-# Generate trace files
-npx playwright test --trace on
-
-# View test results
-npx playwright show-report
-```
-
-## Maintenance
-
-### Adding New Tests
-1. For RPC functions: Add to appropriate unit test file in `unit/`
-2. For user workflows: Add to appropriate E2E test file in `e2e/`
-3. Follow existing naming conventions and structure
-
-### Test Data Management
-- Unit tests: Use transaction rollbacks, create minimal test data
-- E2E tests: Use page object pattern for reusable components
-- Mock external dependencies when possible
-
-### CI/CD Integration
-Tests are configured for continuous integration with:
-- Parallel execution in CI
-- Retry logic for flaky tests
-- Artifact collection on failure
+They need the Supabase CLI and a local database. Run them with `supabase test db` from this folder (`npm run test:unit` here). Each test rolls back its own data. CI doesn't run them.
