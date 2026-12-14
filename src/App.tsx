@@ -28,6 +28,7 @@ const UnifiedAuth = lazyWithRetry(() => import("./pages/UnifiedAuth"));
 const UnifiedDashboard = lazyWithRetry(() => import("./pages/UnifiedDashboard"));
 const PoliceDashboard = lazyWithRetry(() => import("./pages/PoliceDashboard"));
 const Documentation = lazyWithRetry(() => import("./pages/Documentation"));
+const TechnicalDocument = lazyWithRetry(() => import("./pages/TechnicalDocument"));
 const TrackDelivery = lazyWithRetry(() => import("./pages/TrackDelivery"));
 const UnitsAndProfilesPage = lazyWithRetry(() =>
   import("./pages/UnitsAndProfilesPage").then((m) => ({ default: m.UnitsAndProfilesPage })));
@@ -130,6 +131,7 @@ const AppRoutes = () => {
         <Route path="/demo-script" element={<Navigate to="/documentation" replace />} />
         <Route path="/module-presentation" element={<Navigate to="/documentation" replace />} />
         <Route path="/documentation" element={<Documentation />} />
+        <Route path="/documentation/:name" element={<TechnicalDocument />} />
         <Route path="/track" element={<TrackDelivery />} />
         
         {/* In ConEG the citizen pages have their own profile and address book */}

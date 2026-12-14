@@ -240,8 +240,6 @@
     "comprehensiveArchitectureApiDocumentationAnd": "Architecture, documentation de l'API et spécifications du système (mise à jour déc. 2025)",
     "systemManual": "Manuel du système",
     "portalFunctionalitiesComparison": "Comparaison des fonctions des portails",
-    "securityOverview": "Présentation de la sécurité",
-    "hostingBlueprint": "Plan d'hébergement",
     "businessAddressGuide": "Guide des adresses d'entreprise",
     "dataRetentionPolicy": "Politique de conservation des données",
     "ndaaAdmin": "Admin. NDAA",
@@ -258,7 +256,10 @@
     "postalClerk": "Employé postal",
     "postalDispatcher": "Répartiteur postal",
     "postalAgent": "Agent de livraison",
-    "postalSupervisor": "Superviseur postal"
+    "postalSupervisor": "Superviseur postal",
+    "backToDocumentation": "Retour à la documentation",
+    "documentInEnglishOnly": "Ce document est disponible uniquement en anglais.",
+    "documentLoadFailed": "Impossible de charger le document. Vérifiez votre connexion et réessayez."
   },
   "guides": {
     "fieldAgent": {

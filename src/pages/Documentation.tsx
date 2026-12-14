@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
 import { PDFErrorBoundary } from '@/components/ErrorBoundary';
@@ -39,11 +40,15 @@ const TAB = 'flex items-center gap-2 rounded-none border-b-2 border-transparent 
 
 const Documentation: React.FC = () => {
   const { t } = useTranslation(['docs', 'common']);
+  // ?tab=technical opens that tab, e.g. when returning from a technical document
+  const [searchParams] = useSearchParams();
+  const tab = searchParams.get('tab');
+  const initialTab = tab && ['flows', 'technical', 'guides', 'downloads'].includes(tab) ? tab : 'flows';
   return (
     <SiteLayout>
       <PageHeader eyebrow={t('common:site.docs.eyebrow')} title={t('common:site.docs.title')} lead={t('common:site.docs.lead')} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-6">
-        <Tabs defaultValue="flows" className="w-full">
+        <Tabs defaultValue={initialTab} className="w-full">
           <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-site-line bg-transparent p-0">
             <TabsTrigger value="flows" className={TAB}>
               <Workflow className="h-4 w-4" />
@@ -507,40 +512,28 @@ const Documentation: React.FC = () => {
               <CardContent className="space-y-4">
                 <div className="grid gap-4 md:grid-cols-2">
                   <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/system-manual.md" target="_blank">
+                    <Link to="/documentation/system-manual">
                       <FileText className="h-4 w-4 mr-2" />
                       {t('page.systemManual')}
-                    </a>
+                    </Link>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/portal-functionalities-comparison.md" target="_blank">
+                    <Link to="/documentation/portal-comparison">
                       <FileText className="h-4 w-4 mr-2" />
                       {t('page.portalFunctionalitiesComparison')}
-                    </a>
+                    </Link>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/security-overview.md" target="_blank">
-                      <FileText className="h-4 w-4 mr-2" />
-                      {t('page.securityOverview')}
-                    </a>
-                  </Button>
-                  <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/current-hosting-blueprint.md" target="_blank">
-                      <FileText className="h-4 w-4 mr-2" />
-                      {t('page.hostingBlueprint')}
-                    </a>
-                  </Button>
-                  <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/business-address-guide.md" target="_blank">
+                    <Link to="/documentation/business-address-guide">
                       <FileText className="h-4 w-4 mr-2" />
                       {t('page.businessAddressGuide')}
-                    </a>
+                    </Link>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
-                    <a href="/docs/retention-policy.md" target="_blank">
+                    <Link to="/documentation/retention-policy">
                       <FileText className="h-4 w-4 mr-2" />
                       {t('page.dataRetentionPolicy')}
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </CardContent>
