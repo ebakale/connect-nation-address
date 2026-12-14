@@ -5,12 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { 
   Search, MapPin, CheckCircle, AlertTriangle, Info, 
-  Navigation, Phone, Clock, Shield, Share2, QrCode, Mail, MessageCircle, ChevronDown,
-  Compass, Radio, Layers, Building, Globe, ExternalLink, Copy, Printer
+  Navigation, Phone, Share2, QrCode, Mail, MessageCircle, 
+  Compass, Layers, Building, Globe, ExternalLink, Copy, Printer
 } from 'lucide-react';
 import { 
   Accordion,
@@ -258,13 +257,6 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
     }
   };
 
-  const handleEmergencyCall = () => {
-    // In a real implementation, this would connect to emergency services
-    toast({
-      title: "Emergency Services",
-      description: "Connecting to emergency services...",
-    });
-  };
 
   const formatDistance = (distance?: number) => {
   if (!distance) return '';

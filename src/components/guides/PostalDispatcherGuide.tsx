@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Truck, Users, MapPin, Route, Clock, BarChart3, Package, RotateCcw, Upload } from "lucide-react";
+import { Truck, Users, Route, Clock, BarChart3, Package, RotateCcw, Upload } from "lucide-react";
 
 export function PostalDispatcherGuide() {
   return (

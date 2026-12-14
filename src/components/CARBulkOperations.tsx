@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,9 +6,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  Database, CheckCircle, AlertTriangle, Clock, 
-  Play, Square, RefreshCw, Download, Upload,
-  Users, MapPin, Shield
+  Database, CheckCircle, AlertTriangle, 
+  Play, RefreshCw, Download, 
+  Users, Shield
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -228,14 +228,6 @@ export function CARBulkOperations() {
     }
   };
 
-  const getStatusColor = (status: BulkOperation['status']) => {
-    switch (status) {
-      case 'running': return 'text-blue-600';
-      case 'completed': return 'text-green-600';
-      case 'error': return 'text-red-600';
-      default: return 'text-muted-foreground';
-    }
-  };
 
   const getStatusBadge = (status: BulkOperation['status']) => {
     switch (status) {

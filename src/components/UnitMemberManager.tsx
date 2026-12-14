@@ -8,10 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { 
   Users, Crown, Shield, Award, Star, User, 
-  MessageSquare, Settings, Activity, MapPin,
-  Phone, Mail, Clock
-} from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+  MessageSquare, Settings, Activity, 
+  Phone, Mail} from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { Search, Clock, Trash2, RotateCcw, X, ChevronRight } from 'lucide-react';
+import { Search, Clock, Trash2, X, ChevronRight } from 'lucide-react';
 import { useRecentSearches, RecentSearch } from '@/hooks/useRecentSearches';
 import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from 'date-fns';

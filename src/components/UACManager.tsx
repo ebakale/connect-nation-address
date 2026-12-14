@@ -26,7 +26,6 @@ import {
   Search, 
   Info, 
   Hash, 
-  Globe,
   MapPin,
   Building,
   RefreshCw

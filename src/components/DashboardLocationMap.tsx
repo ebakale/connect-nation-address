@@ -5,12 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  MapPin, 
   Crosshair, 
   Building2, 
-  Landmark, 
-  ShoppingBag,
-  Navigation,
   AlertCircle,
   Map,
   Satellite
@@ -245,9 +241,6 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
     return R * c;
   };
 
-  const getMarkerColor = (type: string): string => {
-    return MAP_CONFIG.markers.colors[type as keyof typeof MAP_CONFIG.markers.colors] || MAP_CONFIG.markers.colors.residential;
-  };
 
   const initializeMap = async () => {
     if (!mapContainer.current || !googleMapsApiKey) {

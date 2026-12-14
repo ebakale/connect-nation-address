@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { StepIndicator } from '@/components/ui/step-indicator';
 import { CheckCircle, Search, Home, Building, ArrowLeft, ArrowRight } from 'lucide-react';
 import { AddressLookupStep } from './AddressLookupStep';
@@ -60,28 +59,6 @@ export function UnifiedAddressRequestFlow({
   const currentProgress = progressSteps[currentState];
 
   // Step titles
-  const getStepTitle = () => {
-    switch (currentState) {
-      case 'lookup':
-        return t('address:unifiedFlow.step1');
-      case 'address-type-selection':
-        return t('address:unifiedFlow.selectAddressType');
-      case 'nar-request':
-        return t('address:unifiedFlow.createResidentialAddress');
-      case 'business-nar-creation':
-        return t('address:unifiedFlow.createBusinessAddress');
-      case 'awaiting-approval':
-        return t('address:unifiedFlow.awaitingApproval');
-      case 'car-declaration':
-        return t('address:unifiedFlow.declareAsCAR');
-      case 'business-declaration':
-        return t('address:unifiedFlow.declareAsBusiness');
-      case 'complete':
-        return t('common:complete');
-      default:
-        return '';
-    }
-  };
 
   const getStepDescription = () => {
     switch (currentState) {

@@ -1,8 +1,6 @@
-import React from 'react';
 import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import { Button } from '@/components/ui/button';
-import { FileDown, Users, MapPin, Phone, Truck, Shield } from 'lucide-react';
+import { FileDown } from 'lucide-react';
 
 const StoryboardsPDF = () => {
   const generatePDF = async () => {

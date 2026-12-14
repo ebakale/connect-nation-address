@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
   MapPin, Navigation, Share2, QrCode, Copy, Check, 
-  Phone, Mail, MessageCircle, ExternalLink, Route,
+  Phone, Mail, MessageCircle, ExternalLink, 
   Clock, Shield, Target, Calculator, Loader2, Map
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -147,66 +147,6 @@ export const EnhancedAddressDetailModal: React.FC<EnhancedAddressDetailModalProp
     });
   };
 
-  const getDirections = async (fromCurrentLocation = true, fromUAC?: string) => {
-    if (!address) return;
-
-    const { latitude, longitude } = address;
-    let url;
-
-    if (fromCurrentLocation) {
-      // Directions from current location
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isAndroid = /Android/.test(navigator.userAgent);
-      
-      if (isIOS) {
-        url = `maps://maps.apple.com/?daddr=${latitude},${longitude}&dirflg=d`;
-        // Fallback to Google Maps
-        setTimeout(() => {
-          window.open(`https://maps.google.com/maps?daddr=${latitude},${longitude}`);
-        }, 25);
-      } else if (isAndroid) {
-        url = `intent://navigate?q=${latitude},${longitude}#Intent;scheme=google.navigation;package=com.google.android.apps.maps;end`;
-        // Fallback to web version
-        setTimeout(() => {
-          window.open(`https://maps.google.com/maps?daddr=${latitude},${longitude}`);
-        }, 25);
-      } else {
-        url = `https://maps.google.com/maps?daddr=${latitude},${longitude}`;
-      }
-    } else if (fromUAC) {
-      // Lookup source UAC coordinates
-      try {
-        const { data: sourceAddress, error } = await supabase
-          .from('addresses')
-          .select('latitude, longitude, street, city')
-          .eq('uac', fromUAC)
-          .single();
-
-        if (error || !sourceAddress?.latitude || !sourceAddress?.longitude) {
-          toast({
-            title: t('common:error'),
-            description: t('common:addressNotFound'),
-            variant: 'destructive',
-          });
-          return;
-        }
-
-        // Open Google Maps with directions from source to destination
-        url = `https://maps.google.com/maps?saddr=${sourceAddress.latitude},${sourceAddress.longitude}&daddr=${latitude},${longitude}`;
-      } catch (err) {
-        toast({
-          title: t('common:error'),
-          description: t('common:addressNotFound'),
-          variant: 'destructive',
-        });
-        return;
-      }
-    }
-
-    if (url) {
-      window.open(url, '_blank');
-    }
-  };
 
   const shareAddress = (method: 'whatsapp' | 'email' | 'sms' | 'copy') => {
     if (!address) return;

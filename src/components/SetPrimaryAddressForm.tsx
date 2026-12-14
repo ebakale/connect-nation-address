@@ -17,7 +17,6 @@ import { CalendarIcon, Loader2 } from 'lucide-react';
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useCitizenAddresses } from '@/hooks/useCAR';
-import type { AddressScope, OccupantType } from '@/types/car';
 import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({

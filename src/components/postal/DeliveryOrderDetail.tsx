@@ -4,7 +4,7 @@ import { DetailPanel } from '@/components/staff/DetailPanel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { DeliveryStatus, DeliveryAssignment } from '@/types/postal';
+import { DeliveryStatus } from '@/types/postal';
 import { supabase } from '@/integrations/supabase/client';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
@@ -12,7 +12,7 @@ import { LabelPreview } from './LabelPreview';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
   Scale, Ruler, DollarSign, FileSignature, ShieldCheck,
-  Calendar, Building2, UserCheck, Truck, CheckCircle2, ArrowRight, Loader2,
+  Building2, UserCheck, Truck, CheckCircle2, ArrowRight, Loader2,
   Printer, Banknote, Camera
 } from 'lucide-react';
 import { format } from 'date-fns';

@@ -3,7 +3,6 @@ import { useMapProvider } from '@/hooks/useMapProvider';
 import { OSMMapView, OSMMapLocation } from '@/components/OSMMapView';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { MapPin, RefreshCw, AlertTriangle, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 

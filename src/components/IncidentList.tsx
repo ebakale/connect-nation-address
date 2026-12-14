@@ -1,14 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useState, useEffect } from "react";
 import { 
-  AlertTriangle, Clock, MapPin, User, Phone, MessageSquare,
-  CheckCircle, XCircle, Eye, ArrowRight, Calendar
-} from "lucide-react";
+  AlertTriangle} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
@@ -239,45 +235,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
     }
   };
 
-  const handleStatusUpdate = async (incidentId: string, newStatus: string) => {
-    try {
-      const updates: any = { status: newStatus };
-      
-      if (newStatus === 'dispatched' && !incidents.find(i => i.id === incidentId)?.dispatched_at) {
-        updates.dispatched_at = new Date().toISOString();
-      } else if (newStatus === 'responding' && !incidents.find(i => i.id === incidentId)?.responded_at) {
-        updates.responded_at = new Date().toISOString();
-      } else if (newStatus === 'resolved' && !incidents.find(i => i.id === incidentId)?.resolved_at) {
-        updates.resolved_at = new Date().toISOString();
-      }
-
-      const { error } = await supabase
-        .from('emergency_incidents')
-        .update(updates)
-        .eq('id', incidentId);
-
-      if (error) throw error;
-
-      // Log the status change without foreign key dependency for now
-      await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: incidentId,
-          user_id: user?.id || 'system',
-          action: 'status_updated',
-          details: { 
-            old_status: incidents.find(i => i.id === incidentId)?.status, 
-            new_status: newStatus,
-            updated_by: user?.email || 'system'
-          }
-        });
-
-      toast.success(t('emergency:incidentStatusUpdated'));
-    } catch (error) {
-      console.error('Error updating status:', error);
-      toast.error(t('emergency:failedToUpdateIncidentStatus'));
-    }
-  };
 
   const handleDispatchIncident = async (incidentId: string) => {
     if (!dispatchingUnit.trim()) {

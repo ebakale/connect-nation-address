@@ -3,7 +3,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { Clock, TrendingDown, TrendingUp, Target, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Clock, TrendingDown, TrendingUp, Target } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface ResponseMetrics {
@@ -175,13 +175,7 @@ export const ResponseTimeTracker: React.FC<ResponseTimeTrackerProps> = ({
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const currentPageMetrics = metrics.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  const handlePreviousPage = () => {
-    setCurrentPage(prev => Math.max(1, prev - 1));
-  };
 
-  const handleNextPage = () => {
-    setCurrentPage(prev => Math.min(totalPages, prev + 1));
-  };
 
   // Reset to first page when data changes
   const resetPagination = () => {

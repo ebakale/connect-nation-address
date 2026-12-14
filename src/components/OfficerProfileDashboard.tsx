@@ -8,9 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { 
-  Shield, Star, Clock, MapPin, Phone, Mail, 
-  Crown, User, Users as UsersIcon, Calendar, Award, TrendingUp,
-  Navigation, Radio, ArrowLeft, ChevronDown, ChevronRight
+  Shield, Star, Phone, Mail, 
+  Crown, User, Users as UsersIcon, Calendar, Award, 
+  Radio, ChevronDown, ChevronRight
 } from 'lucide-react';
 
 interface OfficerProfile {

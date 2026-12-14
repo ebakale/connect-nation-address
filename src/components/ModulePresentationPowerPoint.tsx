@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Download, Presentation, Loader2 } from 'lucide-react';
+import { Presentation, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PptxGenJS from 'pptxgenjs';
 import { toast } from '@/hooks/use-toast';

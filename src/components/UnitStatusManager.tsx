@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -79,38 +78,6 @@ export const UnitStatusManager: React.FC<UnitStatusManagerProps> = ({ unit, onUp
     }
   }, [unit, user]);
 
-  const fetchUserUnit = async () => {
-    if (!user) return;
-
-    try {
-      const { data, error } = await supabase
-        .from('emergency_unit_members')
-        .select(`
-          unit_id,
-          emergency_units(
-            id,
-            unit_code,
-            unit_name,
-            status,
-            current_location,
-            location_latitude,
-            location_longitude,
-            updated_at
-          )
-        `)
-        .eq('officer_id', user.id)
-        .single();
-
-      if (error) throw error;
-      if (data?.emergency_units) {
-        setUnitStatus(data.emergency_units as UnitStatus);
-        setSelectedStatus(data.emergency_units.status);
-        fetchActiveAssignments();
-      }
-    } catch (error) {
-      console.error('Error fetching user unit:', error);
-    }
-  };
 
   // Remove this function as it's not needed anymore
 

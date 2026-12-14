@@ -1,15 +1,13 @@
 import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ResponsiveTabsList } from "@/components/ui/responsive-tabs";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { 
-  Users, Shield, Settings, Database, Activity, 
-  UserCheck, Key, ChartBar, Clock,
-  AlertTriangle, CheckCircle, FileText, Radio, ScrollText
+  Users, Shield, 
+  Clock,
+  AlertTriangle, Radio, ScrollText
 } from "lucide-react";
 import { toast } from "sonner";
 import { useUserRole } from "@/hooks/useUserRole";

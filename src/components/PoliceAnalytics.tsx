@@ -8,9 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import {
-  TrendingUp, TrendingDown, Clock, Users, AlertTriangle,
-  CheckCircle, MapPin, Calendar, Download, RefreshCw,
-  BarChart3, Activity, Target, Zap, Database
+  Clock, Users, AlertTriangle,
+  CheckCircle, RefreshCw,
+  BarChart3, Database
 } from 'lucide-react';
 
 interface AnalyticsData {

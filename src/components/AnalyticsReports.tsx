@@ -12,9 +12,7 @@ import {
   Clock, 
   Users, 
   FileText,
-  Download,
-  Calendar
-} from "lucide-react";
+  Download} from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Address } from "@/hooks/useAddresses";

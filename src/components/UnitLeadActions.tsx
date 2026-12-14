@@ -1,11 +1,9 @@
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { 
-  Crown, Users, MessageSquare, Settings, 
-  Activity, Shield, Radio, Navigation
-} from 'lucide-react';
+  Crown, 
+  Shield} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface UnitLeadActionsProps {

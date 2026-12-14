@@ -141,14 +141,6 @@ export const QRCodeGenerator: React.FC<QRCodeGeneratorProps> = ({
     });
   };
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(uac).then(() => {
-      toast({
-        title: "Copied",
-        description: "UAC copied to clipboard",
-      });
-    });
-  };
 
   const TriggerButton = variant === 'icon' ? (
     <Button variant="ghost" size="icon" className="h-8 w-8">

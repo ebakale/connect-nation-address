@@ -115,10 +115,6 @@ export const CitizenAddressSearch = () => {
     return t(`common:dependentType.${type.toLowerCase()}`, type);
   };
 
-  const getRelationshipLabel = (relationship: string | undefined) => {
-    if (!relationship) return '';
-    return t(`address:relationship${relationship.replace(/_/g, '')}`, relationship);
-  };
 
   return (
     <div className="space-y-6">

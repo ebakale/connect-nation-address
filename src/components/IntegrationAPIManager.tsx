@@ -23,7 +23,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Key, Copy, Eye, EyeOff, Trash2, Plus, Info, Shield, Loader2 } from 'lucide-react';
+import { Key, Copy, Eye, EyeOff, Trash2, Plus, Info, Shield } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -84,71 +84,7 @@ export const IntegrationAPIManager = () => {
     }
   };
 
-  const createApiKey = async () => {
-    if (!newKeyName.trim()) return;
 
-    try {
-      setCreating(true);
-      const keyPrefix = `bk_live_${crypto.randomUUID().slice(0, 20)}`;
-      const keyHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(keyPrefix));
-      const hashArray = Array.from(new Uint8Array(keyHash));
-      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-      const { error } = await supabase
-        .from('api_keys')
-        .insert({
-          name: newKeyName,
-          key_prefix: keyPrefix,
-          key_hash: hashHex,
-          service: 'general',
-          status: 'active'
-        });
-
-      if (error) throw error;
-
-      await fetchApiKeys();
-      setIsCreateDialogOpen(false);
-      setNewKeyName('');
-      
-      toast({
-        title: t('common:success'),
-        description: t('dashboard:apiKeyCreated'),
-      });
-    } catch (error) {
-      console.error('Error creating API key:', error);
-      toast({
-        title: t('common:error'),
-        description: 'Failed to create API key',
-        variant: 'destructive',
-      });
-    } finally {
-      setCreating(false);
-    }
-  };
-
-  const deleteApiKey = async (id: string) => {
-    try {
-      const { error } = await supabase
-        .from('api_keys')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
-
-      await fetchApiKeys();
-      toast({
-        title: t('common:success'),
-        description: 'API key deleted',
-      });
-    } catch (error) {
-      console.error('Error deleting API key:', error);
-      toast({
-        title: t('common:error'),
-        description: 'Failed to delete API key',
-        variant: 'destructive',
-      });
-    }
-  };
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useMapProvider } from '@/hooks/useMapProvider';
 import { OSMFieldMap } from '@/components/OSMFieldMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';

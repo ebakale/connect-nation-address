@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   Users, 
   Shield, 
-  MapPin, 
   FileCheck, 
   AlertTriangle, 
   Search,
@@ -20,14 +19,9 @@ import {
   Navigation,
   Download,
   Radio,
-  Camera,
-  Bell,
-  FileText,
-  Volume2
-} from 'lucide-react';
+  FileText} from 'lucide-react';
 import { toast } from 'sonner';
 import PptxGenJS from 'pptxgenjs';
-import demoImage from '@/assets/demo-presentation-image.png';
 import { GovernmentMonetizationPPT } from '@/components/GovernmentMonetizationPPT';
 import { PresidentialDecreePDF } from '@/components/PresidentialDecreePDF';
 import { BiakamGovernmentContractPDF } from '@/components/BiakamGovernmentContractPDF';

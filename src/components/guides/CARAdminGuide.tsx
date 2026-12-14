@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Shield, Users, Database, Home, BarChart3, Lock, Eye, Info, AlertTriangle } from "lucide-react";
+import { Shield, Users, Database, Home, BarChart3, Lock, Eye, Info } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function CARAdminGuide() {

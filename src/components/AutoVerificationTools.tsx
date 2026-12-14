@@ -7,7 +7,6 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { 
   Zap, 
-  CheckCircle, 
   AlertTriangle, 
   FileText, 
   Clock,
@@ -78,25 +77,6 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
   const [selectedRequests, setSelectedRequests] = useState<string[]>([]);
   const [loadingRequests, setLoadingRequests] = useState(false);
 
-  const handleSingleVerification = async (requestId: string) => {
-    setProcessing(true);
-    try {
-      const { data, error } = await supabase.functions.invoke('auto-verify-address', {
-        body: { requestId, mode: 'single' }
-      });
-
-      if (error) throw error;
-
-      setLastResult(data);
-      toast.success(t('autoVerificationCompleted', { action: data.decision.action }));
-      onUpdate?.();
-    } catch (error) {
-      console.error('Auto-verification failed:', error);
-      toast.error(t('autoVerificationFailed'));
-    } finally {
-      setProcessing(false);
-    }
-  };
 
   const loadPendingRequests = async () => {
     setLoadingRequests(true);

@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
-import { AlertTriangle, Phone, MapPin, Send, Loader2, Flame, Heart, Shield, Car, RefreshCw, Navigation } from 'lucide-react';
+import { MapPin, Send, Loader2, Flame, Heart, Shield, Car, RefreshCw, Navigation } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useGeolocation } from "@/hooks/useGeolocation";

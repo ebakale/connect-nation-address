@@ -16,14 +16,8 @@ const app = process.env.CONEG_APP === 'staff' ? APPS.staff : APPS.citizen;
 const config: CapacitorConfig = {
   ...app,
   webDir: 'dist',
-  // No splash screen plugin: each app's native launch screen shows until the
-  // web app draws (scripts/build-icons.mjs, docs/phone-apps.md).
-  plugins: {
-    StatusBar: {
-      style: 'Dark',
-      overlaysWebView: true
-    }
-  }
+  // No splash screen or status bar plugin: each app's native launch screen
+  // shows until the web app draws (scripts/build-icons.mjs, docs/phone-apps.md).
 };
 
 export default config;

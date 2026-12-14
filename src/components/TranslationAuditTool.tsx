@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Search, AlertTriangle, CheckCircle2, XCircle, FileText, Globe, Wrench, Download, BarChart3 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, XCircle, FileText, Globe, Wrench, Download, BarChart3 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TranslationFixDialog } from './TranslationFixDialog';
 import { supabase } from '@/integrations/supabase/client';

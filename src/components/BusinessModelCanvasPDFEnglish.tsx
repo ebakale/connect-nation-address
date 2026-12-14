@@ -1,4 +1,3 @@
-import React from 'react';
 import jsPDF from 'jspdf';
 import { Button } from './ui/button';
 import { Download, FileText } from 'lucide-react';

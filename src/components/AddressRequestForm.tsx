@@ -18,7 +18,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { MapPin, Camera, Upload, X, Image } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import CameraCapture from '@/components/CameraCapture';
-import { ResidencyVerificationForm } from '@/components/ResidencyVerificationForm';
 interface AddressRequestFormProps {
   mode?: 'standalone' | 'embedded';
   onCancel?: () => void;

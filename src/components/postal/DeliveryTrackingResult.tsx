@@ -17,7 +17,6 @@ import {
   DollarSign,
   FileSignature,
   IdCard,
-  AlertTriangle,
   Info,
   CreditCard,
   Send,

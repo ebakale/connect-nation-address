@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -13,9 +12,9 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { 
-  Users, Shield, Activity, TrendingUp, MapPin,
-  UserPlus, UserMinus, Clock, AlertTriangle, CheckCircle,
-  Target, BarChart3, MessageSquare, Bell, RefreshCw, Settings
+  Users, Shield, TrendingUp, MapPin,
+  UserPlus, UserMinus, AlertTriangle, 
+  Target, RefreshCw, Settings
 } from 'lucide-react';
 import { UnitCommunicationsPanel } from './UnitCommunicationsPanel';
 
@@ -376,41 +375,6 @@ export const UnitLeadershipDashboard: React.FC = () => {
     }
   };
 
-  const sendTeamMessage = async () => {
-    if (!selectedUnit || !teamMessage.trim()) return;
-
-    setIsLoading(true);
-    try {
-      // Send message to all unit members
-      const notifications = unitMembers.map(member => ({
-        user_id: member.officer_id,
-        title: `Team Message from ${selectedUnit.unit_code}`,
-        message: teamMessage,
-        type: 'team_communication',
-        priority_level: 2,
-        metadata: {
-          unit_code: selectedUnit.unit_code,
-          from_user_id: user?.id,
-          message_type: 'team_broadcast'
-        }
-      }));
-
-      const { error } = await supabase
-        .from('emergency_notifications')
-        .insert(notifications);
-
-      if (error) throw error;
-
-      toast({ title: t('common:success'), description: t('messageSentToTeam') });
-      setShowMessageDialog(false);
-      setTeamMessage('');
-    } catch (error) {
-      console.error('Error sending team message:', error);
-      toast({ title: t('common:error'), description: t('failedToSendMessage'), variant: 'destructive' });
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const updateUnitStatus = async (newStatus: string) => {
     if (!selectedUnit) return;

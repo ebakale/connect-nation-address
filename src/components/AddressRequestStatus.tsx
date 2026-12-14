@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,7 +8,7 @@ import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/componen
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { CalendarDays, MapPin, MessageSquare, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, FileText, AlertTriangle, Copy, CheckCircle2, QrCode } from 'lucide-react';
+import { CalendarDays, MapPin, MessageSquare, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, FileText, AlertTriangle, Copy, CheckCircle2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { AddressResubmissionDialog } from '@/components/AddressResubmissionDialog';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Package, Navigation, Camera, CheckCircle, MapPin, Smartphone, Route, DollarSign, Truck } from "lucide-react";
+import { Package, Navigation, Camera, CheckCircle, Smartphone, Route, DollarSign, Truck } from "lucide-react";
 
 export function PostalAgentGuide() {
   return (

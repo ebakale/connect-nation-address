@@ -196,47 +196,6 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({
     });
   };
 
-  const processImageForQR = async (dataUrl: string) => {
-    try {
-      // Create an image element to process with QR scanner
-      const img = new Image();
-      img.onload = async () => {
-        try {
-          const result = await QrScanner.scanImage(img, { returnDetailedScanResult: true });
-          console.log('QR code detected from image:', result.data);
-          
-          if (isValidUAC(result.data)) {
-            onScanResult(result.data.trim().toUpperCase());
-            toast({
-              title: "QR Code Scanned",
-              description: `Found address: ${result.data}`,
-            });
-            setIsOpen(false);
-          } else {
-            toast({
-              title: "Invalid QR Code",
-              description: "This doesn't appear to be an address UAC",
-              variant: "destructive",
-            });
-          }
-        } catch (err) {
-          console.error('No QR code found in image:', err);
-          toast({
-            title: "No QR Code Found",
-            description: "Please try again and make sure the QR code is clearly visible",
-            variant: "destructive",
-          });
-        } finally {
-          setIsScanning(false);
-        }
-      };
-      img.src = dataUrl;
-    } catch (err) {
-      console.error('Error processing image:', err);
-      setError('Failed to process image');
-      setIsScanning(false);
-    }
-  };
 
   const stopScanner = async () => {
     try {

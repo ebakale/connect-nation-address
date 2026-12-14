@@ -878,10 +878,6 @@ export const useUnitFieldDashboard = ({
         locationDescription = `${nearestUAC.street || 'Near'} ${nearestUAC.building || ''} (${nearestUAC.uac})`.trim();
       }
 
-      const sanitizeAddressDisplay = (input?: string) => {
-        if (!input) return '';
-        return input.replace(/^\s*(Emergency Location|Dirección)\s*:\s*/i, '').trim();
-      };
 
       // Set current UAC state for display
       setCurrentUAC(nearestUAC?.uac ?? '');

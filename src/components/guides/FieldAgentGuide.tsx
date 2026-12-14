@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { MapPin, Camera, WifiOff, CheckCircle, Globe, FileText } from "lucide-react";
+import { MapPin, WifiOff, CheckCircle, Globe, FileText } from "lucide-react";
 
 export function FieldAgentGuide() {
   return (

@@ -5,8 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   Crown, Users, MapPin, Radio, Activity, Clock, 
-  AlertTriangle, CheckCircle, Settings, MessageSquare,
-  TrendingUp, Shield, Navigation
+  AlertTriangle, CheckCircle, MessageSquare,
+  Shield, Navigation
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';

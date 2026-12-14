@@ -12,7 +12,6 @@ import { SystemManualPDF } from './SystemManualPDF';
 import { StrategicOverviewPDF } from './StrategicOverviewPDF';
 import { QualityDashboard } from './QualityDashboard';
 import ApiWebhookManager from './ApiWebhookManager';
-import NotificationTester from './NotificationTester';
 import { GoogleMapsImporter } from './GoogleMapsImporter';
 import { NARCARTestPanel } from './NARCARTestPanel';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
@@ -21,7 +20,6 @@ import { useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Shield, Hash } from 'lucide-react';
 import { NARAuthorityManager } from './NARAuthorityManager';
-import { CARPermissionsManager } from './CARPermissionsManager';
 import { TranslationAuditTool } from './TranslationAuditTool';
 
 const AdminPanel: React.FC = () => {

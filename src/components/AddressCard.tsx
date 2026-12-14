@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, QrCode, Copy, ExternalLink, Check, Navigation } from 'lucide-react';
+import { MapPin, Copy, ExternalLink, Check, Navigation } from 'lucide-react';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { useTranslation } from 'react-i18next';
 

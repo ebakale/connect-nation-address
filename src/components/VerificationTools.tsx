@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { MapPin, Search, Image, MessageSquare, Clock, CheckCircle2, AlertTriangle, Map, Target, Camera, Zap, Eye, Crosshair, Move, Ruler, X } from "lucide-react";
+import { MapPin, Search, MessageSquare, Clock, CheckCircle2, AlertTriangle, Map, Target, Camera, Zap, Eye, Crosshair, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,14 +17,6 @@ import { FlaggedAddressManager } from "@/components/FlaggedAddressManager";
 import { useTranslation } from 'react-i18next';
 import { useGoogleMapsPreload } from '@/hooks/useGoogleMapsPreload';
 
-interface VerificationRecord {
-  id: string;
-  address_id: string;
-  verifier_notes: string;
-  verification_date: string;
-  coordinates_accuracy: number;
-  photo_quality_score: number;
-}
 
 interface AddressDetails {
   id: string;

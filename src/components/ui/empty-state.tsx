@@ -1,4 +1,3 @@
-import * as React from "react"
 import { cn } from "@/lib/utils"
 import { LucideIcon, Inbox, Search, FileX, AlertCircle } from "lucide-react"
 import { Button } from "./button"

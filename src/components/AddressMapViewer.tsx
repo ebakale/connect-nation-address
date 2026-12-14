@@ -1,24 +1,16 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { 
   MapPin, 
   Navigation, 
   Copy, 
   ArrowLeft,
-  ExternalLink,
-  Maximize2,
-  AlertTriangle,
-  RefreshCw
-} from 'lucide-react';
+  Maximize2} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { OSMMapView } from './OSMMapView';
-import { useMapProvider } from '@/hooks/useMapProvider';
 import AddressDirections from './AddressDirections';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import AddressCard from './AddressCard';
 import { SaveLocationButton } from './SaveLocationButton';
 

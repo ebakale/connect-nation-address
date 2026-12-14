@@ -6,8 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { 
   Search, FileText, MapPin, Phone, Camera, Map, Shield, BarChart3, 
-  CheckCircle, ChevronRight, ChevronLeft, Sparkles, Building2, Package
-} from 'lucide-react';
+  CheckCircle, ChevronRight, ChevronLeft, Sparkles, Building2} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface OnboardingStep {

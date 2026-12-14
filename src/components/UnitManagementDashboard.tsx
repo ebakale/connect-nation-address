@@ -8,15 +8,14 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Separator } from '@/components/ui/separator';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { 
   Users, MapPin, Radio, Car, Crown, User, Plus, Edit, 
-  Trash2, Clock, TrendingUp, AlertCircle, CheckCircle,
-  Phone, Mail, Shield, Navigation, ArrowLeft, Star, Award, ChevronDown, ChevronRight
+  Trash2, CheckCircle,
+  Phone, Mail, Shield, Navigation, Star, Award, ChevronDown, ChevronRight
 } from 'lucide-react';
 
 interface EmergencyUnit {

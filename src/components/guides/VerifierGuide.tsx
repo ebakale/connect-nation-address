@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { CheckCircle, XCircle, Flag, Search, FileCheck, Home, Users, MapPin, AlertCircle, Shield } from "lucide-react";
+import { CheckCircle, XCircle, Flag, Search, FileCheck, Users, MapPin, AlertCircle, Shield } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function VerifierGuide() {

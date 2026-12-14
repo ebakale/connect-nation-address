@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, MapPin, Navigation } from 'lucide-react';
+import { Search, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAddresses } from '@/hooks/useAddresses';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
@@ -160,26 +160,6 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
     if (e.key === 'Enter') {
       handleSearch();
     }
-  };
-  const openDirectionsForResult = (result: SearchResult, e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    const lat = result.coordinates.lat;
-    const lng = result.coordinates.lng;
-    const userAgent = navigator.userAgent || navigator.vendor;
-    let url = '';
-
-    if (/iPad|iPhone|iPod/.test(userAgent)) {
-      // iOS - Apple Maps
-      url = `http://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`;
-    } else if (/android/i.test(userAgent)) {
-      // Android - Google Maps
-      url = `https://www.google.com/maps/dir/current+location/${lat},${lng}`;
-    } else {
-      // Desktop - Google Maps
-      url = `https://www.google.com/maps/dir/current+location/${lat},${lng}`;
-    }
-
-    window.open(url, '_blank');
   };
 
   const handleSelectResult = (result: SearchResult, rawResult?: any) => {

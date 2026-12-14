@@ -9,7 +9,6 @@ import { UnifiedAuthProvider } from "@/hooks/useUnifiedAuth";
 import { ThemeProvider } from "next-themes";
 
 import { useUnifiedAuth } from "./hooks/useUnifiedAuth";
-import { OfflineIndicator } from "./components/OfflineIndicator";
 import NotFound from "./pages/NotFound";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { ROUTE_ROLES } from "./lib/routeAccess";

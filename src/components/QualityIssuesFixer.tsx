@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,8 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
-  CheckCircle, AlertTriangle, Edit, Merge, Trash2, FileText,
-  Clock, MapPin, Check, X, RefreshCw
+  AlertTriangle, Edit, Merge, Trash2, FileText,
+  Clock, Check, X, RefreshCw
 } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -483,23 +483,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     }
   };
 
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case 'high': return 'destructive';
-      case 'medium': return 'secondary';
-      case 'low': return 'outline';
-      default: return 'outline';
-    }
-  };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'low_quality': return <AlertTriangle className="h-4 w-4" />;
-      case 'pending_verification': return <Clock className="h-4 w-4" />;
-      case 'duplicate': return <Merge className="h-4 w-4" />;
-      default: return <FileText className="h-4 w-4" />;
-    }
-  };
 
   const filterIssuesByType = (type: string) => {
     return issues.filter(issue => issue.type === type);

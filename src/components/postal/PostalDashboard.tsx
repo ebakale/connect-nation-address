@@ -6,7 +6,7 @@ import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
 import { useAgentDeliveries } from '@/hooks/useAgentDeliveries';
-import { Package, Plus, Truck, Users, BarChart3, Clock, CheckCircle, AlertTriangle, RotateCcw, Settings, FileUp, DollarSign, Undo2, Calendar } from 'lucide-react';
+import { Package, Plus, Truck, Clock, CheckCircle, AlertTriangle, RotateCcw, FileUp } from 'lucide-react';
 import { DeliveryOrderForm } from './DeliveryOrderForm';
 import { DeliveryOrdersList } from './DeliveryOrdersList';
 import { DeliveryAgentView } from './DeliveryAgentView';

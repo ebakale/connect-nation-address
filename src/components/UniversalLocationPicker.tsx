@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { useMapProvider } from '@/hooks/useMapProvider';
 import { OSMLocationPicker } from '@/components/OSMLocationPicker';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { MapPin, RefreshCw, AlertTriangle } from 'lucide-react';
+import { Alert, AlertTitle } from '@/components/ui/alert';
+import { MapPin, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 

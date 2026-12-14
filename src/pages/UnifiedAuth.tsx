@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { Globe, Shield, Lock, Mail, Wifi, WifiOff, User, ChevronLeft, ArrowLeft } from 'lucide-react';
+import { Globe, Shield, Lock, Mail, Wifi, WifiOff, ChevronLeft, ArrowLeft } from 'lucide-react';
 import { useUnifiedAuth } from '@/hooks/useUnifiedAuth';
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';

@@ -10,8 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { 
   Search, Download, Filter, Clock, User, FileText, 
-  RefreshCw, AlertTriangle, CheckCircle, XCircle
-} from 'lucide-react';
+  RefreshCw, AlertTriangle, CheckCircle} from 'lucide-react';
 import { format } from 'date-fns';
 
 interface AuditLog {

@@ -13,7 +13,6 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2 } from 'lucide-react';
 import { useCitizenAddresses } from '@/hooks/useCAR';
-import type { AddressScope, OccupantType } from '@/types/car';
 import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({

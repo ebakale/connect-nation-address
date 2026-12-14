@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Radio, AlertTriangle, Users, MapPin, ImageIcon, Navigation } from "lucide-react";
+import { Radio, AlertTriangle, Users, ImageIcon, Navigation } from "lucide-react";
 
 export function EmergencyDispatcherGuide() {
   return (

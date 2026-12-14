@@ -13,7 +13,6 @@ import {
   Activity,
   Settings,
   CheckCircle,
-  XCircle,
   AlertCircle,
   RefreshCw,
   Link,

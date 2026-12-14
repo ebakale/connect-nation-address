@@ -12,10 +12,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { 
-  Settings, Shield, Bell, Clock, MapPin, Radio, 
-  Database, Key, AlertTriangle, CheckCircle, Save,
-  RefreshCw, Download, Upload, Globe, Lock
-} from 'lucide-react';
+  Settings, Shield, Bell, MapPin, 
+  Database, Key, AlertTriangle, Save,
+  RefreshCw, Download, Upload} from 'lucide-react';
 
 interface SystemConfig {
   id?: string;

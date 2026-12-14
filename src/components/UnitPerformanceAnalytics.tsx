@@ -13,8 +13,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { 
-  BarChart3, TrendingUp, Clock, Target, Award, Users,
-  CalendarIcon, Download, FileText, PieChart, Activity,
+  Clock, Target, Users,
+  CalendarIcon, Download, Activity,
   CheckCircle, AlertTriangle, RefreshCw
 } from 'lucide-react';
 import { DateRange } from 'react-day-picker';

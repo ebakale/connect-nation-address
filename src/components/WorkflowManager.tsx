@@ -3,15 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useUserRole } from '@/hooks/useUserRole';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { ArrowRight, Clock, CheckCircle, AlertTriangle } from 'lucide-react';
 
-interface WorkflowStep {
-  stage: string;
-  role: string;
-  description: string;
-  status: 'completed' | 'current' | 'pending';
-}
 
 export const WorkflowManager: React.FC = () => {
   const { t } = useTranslation(['admin']);

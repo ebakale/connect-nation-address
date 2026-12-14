@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Shield, Users, BarChart, MapPin, Radio, ImageIcon, Eye } from "lucide-react";
+import { Shield, Users, BarChart, MapPin, Radio, ImageIcon } from "lucide-react";
 
 export function PoliceSupervisorGuide() {
   return (

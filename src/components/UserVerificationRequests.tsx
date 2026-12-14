@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -102,11 +102,6 @@ export const UserVerificationRequests = () => {
 
   const getStatusColor = (status: string) => statusToneClass(status);
 
-  const formatStatus = (status: string) => {
-    return status.split('_').map(word => 
-      word.charAt(0).toUpperCase() + word.slice(1)
-    ).join(' ');
-  };
 
   const canEdit = (verification: VerificationRequest) => {
     return ['pending', 'requires_additional_documents', 'rejected'].includes(verification.status);

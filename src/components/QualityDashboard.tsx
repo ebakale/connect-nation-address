@@ -10,9 +10,8 @@ import {
   PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 import { 
-  MapPin, CheckCircle, AlertTriangle, TrendingUp, Database,
-  RefreshCw, Download, Eye, Clock, Settings, Users, BarChart3
-} from 'lucide-react';
+  CheckCircle, AlertTriangle, TrendingUp, Database,
+  RefreshCw, Download, Eye, Clock, Settings, Users} from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useToast } from "@/hooks/use-toast";

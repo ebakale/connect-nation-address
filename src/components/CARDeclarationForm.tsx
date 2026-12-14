@@ -13,7 +13,6 @@ import { CalendarIcon, Loader2 } from 'lucide-react';
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useCitizenAddresses } from '@/hooks/useCAR';
-import type { AddressScope } from '@/types/car';
 
 const formSchema = z.object({
   addressKind: z.enum(['PRIMARY', 'SECONDARY']),

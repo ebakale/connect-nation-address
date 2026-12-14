@@ -8,17 +8,10 @@ import type {
   CitizenAddress, 
   AddressInput,
   AddressKind,
-  AddressScope,
   AddressStatus,
   HouseholdDependent,
   HouseholdGroup,
-  HouseholdMember,
-  DependentType,
-  CustodyType,
-  HouseholdStatus,
-  MembershipStatus,
-  HouseholdRole
-} from '@/types/car';
+  HouseholdMember} from '@/types/car';
 
 export const usePerson = () => {
   const [person, setPerson] = useState<Person | null>(null);
