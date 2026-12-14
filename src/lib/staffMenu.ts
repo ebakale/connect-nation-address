@@ -40,7 +40,11 @@ export interface StaffMenuInput {
   verifierDomains?: { nar: boolean; car: boolean };
 }
 
-/** Registry roles: anyone holding one may open /dashboard for registry work. */
+/**
+ * Registry roles: anyone holding one may open /dashboard for registry work.
+ * The registry area of the role groups (./roleGroups.ts) plus admin, minus
+ * car_verifier and residency_verifier, which have no registry screens yet.
+ */
 export const REGISTRY_ROLES = ['admin', 'ndaa_admin', 'registrar', 'verifier', 'field_agent', 'car_admin'] as const satisfies readonly Role[];
 
 /**

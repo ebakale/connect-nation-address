@@ -9,6 +9,8 @@ export type UserRole =
   | 'verifier' | 'registrar' | 'ndaa_admin' 
   | 'partner' | 'auditor' | 'data_steward' | 'support'
   | 'car_admin'
+  // In the database but given no screens of their own (verifiers' domains come from role metadata)
+  | 'car_verifier' | 'residency_verifier'
   | 'police_operator' | 'police_supervisor' | 'police_dispatcher' | 'police_admin'
   | 'postal_clerk' | 'postal_agent' | 'postal_dispatcher' | 'postal_supervisor'
   | null;

@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "check:functions": "node scripts/check-edge-functions.mjs",
+    "check:roles": "node scripts/check-role-groups.mjs",
     "test:smoke": "playwright test -c tests/playwright.config.ts smoke --project=chromium"
   },
   "dependencies": {
