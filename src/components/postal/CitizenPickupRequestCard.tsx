@@ -22,6 +22,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { statusToneClass } from '@/lib/statusTone';
 
 interface CitizenPickupRequestCardProps {
   request: PickupRequest;
@@ -50,26 +51,7 @@ export const CitizenPickupRequestCard = ({
   const isFullEdit = FULL_EDIT_STATUSES.includes(request.status);
   const isRestrictedEdit = canEdit && !isFullEdit;
 
-  const getStatusColor = (status: PickupStatus) => {
-    switch (status) {
-      case 'pending':
-        return 'bg-warning/10 text-warning border-warning/20';
-      case 'scheduled':
-        return 'bg-info/10 text-info border-info/20';
-      case 'assigned':
-        return 'bg-primary/10 text-primary border-primary/20';
-      case 'en_route':
-        return 'bg-blue-500/10 text-blue-600 border-blue-500/20';
-      case 'completed':
-        return 'bg-success/10 text-success border-success/20';
-      case 'cancelled':
-        return 'bg-muted text-muted-foreground border-muted';
-      case 'failed':
-        return 'bg-destructive/10 text-destructive border-destructive/20';
-      default:
-        return 'bg-muted text-muted-foreground';
-    }
-  };
+  const getStatusColor = (status: PickupStatus) => statusToneClass(status);
 
   const getEditTooltip = () => {
     if (!canEdit) return t('pickup.cannotEditCompleted');

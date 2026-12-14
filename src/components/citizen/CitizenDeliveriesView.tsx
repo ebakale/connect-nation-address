@@ -5,7 +5,8 @@ import { Package, Truck, CheckCircle2, XCircle, Clock, RotateCcw, ChevronRight }
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { statusTone } from '@/lib/statusTone';
+import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
 import { useCitizenDeliveries, CitizenDelivery } from '@/hooks/useCitizenDeliveries';
 import { CitizenDeliveryDetailSheet } from './CitizenDeliveryDetailSheet';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -33,21 +34,7 @@ const CitizenDeliveriesView: React.FC = () => {
     }
   };
 
-  const getStatusBadgeVariant = (status: string): 'default' | 'secondary' | 'destructive' | 'outline' => {
-    switch (status) {
-      case 'delivered':
-        return 'default';
-      case 'out_for_delivery':
-      case 'assigned':
-        return 'secondary';
-      case 'failed_delivery':
-      case 'address_not_found':
-      case 'cancelled':
-        return 'destructive';
-      default:
-        return 'outline';
-    }
-  };
+  const getStatusBadgeVariant = (status: string) => statusTone(status);
 
   const handleOpenDetail = (delivery: CitizenDelivery) => {
     setSelectedDelivery(delivery);
@@ -91,14 +78,14 @@ const CitizenDeliveriesView: React.FC = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs value={filter} onValueChange={(v) => setFilter(v as any)}>
-            <TabsList className="grid w-full grid-cols-3 mb-4">
-              <TabsTrigger value="all">{t('myDeliveries.all', 'All')}</TabsTrigger>
-              <TabsTrigger value="active">{t('myDeliveries.active', 'Active')}</TabsTrigger>
-              <TabsTrigger value="completed">{t('myDeliveries.completed', 'Completed')}</TabsTrigger>
-            </TabsList>
+          <FilterTabs value={filter} onValueChange={(v) => setFilter(v as any)}>
+            <FilterList>
+              <FilterTrigger value="all">{t('myDeliveries.all', 'All')}</FilterTrigger>
+              <FilterTrigger value="active">{t('myDeliveries.active', 'Active')}</FilterTrigger>
+              <FilterTrigger value="completed">{t('myDeliveries.completed', 'Completed')}</FilterTrigger>
+            </FilterList>
 
-            <TabsContent value={filter} className="mt-0">
+            <FilterContent value={filter} className="mt-0">
               {deliveries.length === 0 ? (
                 <EmptyState
                   icon={Package}
@@ -139,8 +126,8 @@ const CitizenDeliveriesView: React.FC = () => {
                   ))}
                 </div>
               )}
-            </TabsContent>
-          </Tabs>
+            </FilterContent>
+          </FilterTabs>
         </CardContent>
       </Card>
 

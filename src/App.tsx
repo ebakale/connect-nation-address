@@ -19,7 +19,6 @@ import { AccessDenied } from "./components/AccessDenied";
 // Each page is its own file, downloaded only when someone opens it.
 const Index = lazyWithRetry(() => import("./pages/Index"));
 const UnifiedAuth = lazyWithRetry(() => import("./pages/UnifiedAuth"));
-const Portal = lazyWithRetry(() => import("./pages/Portal"));
 const UnifiedDashboard = lazyWithRetry(() => import("./pages/UnifiedDashboard"));
 const PoliceDashboard = lazyWithRetry(() => import("./pages/PoliceDashboard"));
 const Documentation = lazyWithRetry(() => import("./pages/Documentation"));
@@ -27,12 +26,6 @@ const TrackDelivery = lazyWithRetry(() => import("./pages/TrackDelivery"));
 const UnitsAndProfilesPage = lazyWithRetry(() =>
   import("./pages/UnitsAndProfilesPage").then((m) => ({ default: m.UnitsAndProfilesPage })));
 const CitizenPortalUnified = lazyWithRetry(() => import("./pages/CitizenPortalUnified"));
-const DemoPresentationPage = lazyWithRetry(() =>
-  import("./pages/DemoPresentationPage").then((m) => ({ default: m.DemoPresentationPage })));
-const DemoScriptPage = lazyWithRetry(() =>
-  import("./pages/DemoScriptPage").then((m) => ({ default: m.DemoScriptPage })));
-const ModulePresentationPage = lazyWithRetry(() =>
-  import("./pages/ModulePresentationPage").then((m) => ({ default: m.ModulePresentationPage })));
 const BusinessAddressRegistrationForm = lazyWithRetry(() =>
   import("./components/BusinessAddressRegistrationForm").then((m) => ({ default: m.BusinessAddressRegistrationForm })));
 const MyBusinesses = lazyWithRetry(() => import("./pages/MyBusinesses"));
@@ -107,11 +100,13 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/auth" element={<UnifiedAuth />} />
-        <Route path="/portal" element={<Portal />} />
+        {/* Old module-picker page (made-up figures): signed-in users land on the dashboard instead */}
+        <Route path="/portal" element={<Navigate to="/dashboard" replace />} />
         <Route path="/citizen" element={<CitizenPortalUnified />} />
-        <Route path="/demo-presentation" element={<DemoPresentationPage />} />
-        <Route path="/demo-script" element={<DemoScriptPage />} />
-        <Route path="/module-presentation" element={<ModulePresentationPage />} />
+        {/* Demo and sales material is not part of the live app; the pages stay in src/pages for internal use */}
+        <Route path="/demo-presentation" element={<Navigate to="/documentation" replace />} />
+        <Route path="/demo-script" element={<Navigate to="/documentation" replace />} />
+        <Route path="/module-presentation" element={<Navigate to="/documentation" replace />} />
         <Route path="/documentation" element={<Documentation />} />
         <Route path="/track" element={<TrackDelivery />} />
         

@@ -21,6 +21,7 @@ import { format } from 'date-fns';
 import { es, enUS, fr } from 'date-fns/locale';
 import { ResidencyVerificationForm } from './ResidencyVerificationForm';
 import { useTranslation } from 'react-i18next';
+import { statusToneClass } from '@/lib/statusTone';
 
 interface VerificationRequest {
   id: string;
@@ -99,23 +100,7 @@ export const UserVerificationRequests = () => {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'approved':
-        return 'bg-green-100 text-green-800 border-green-200';
-      case 'rejected':
-        return 'bg-red-100 text-red-800 border-red-200';
-      case 'pending':
-      case 'document_review':
-      case 'field_verification':
-      case 'legal_review':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'requires_additional_documents':
-        return 'bg-orange-100 text-orange-800 border-orange-200';
-      default:
-        return 'bg-blue-100 text-blue-800 border-blue-200';
-    }
-  };
+  const getStatusColor = (status: string) => statusToneClass(status);
 
   const formatStatus = (status: string) => {
     return status.split('_').map(word => 

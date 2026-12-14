@@ -2,7 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shield, LogOut, Settings, Activity, Users, Radio, Award } from 'lucide-react';
-import Footer from '@/components/Footer';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { UnitsOverview } from '@/components/UnitsOverview';
 import { PoliceAdminDashboard } from '@/components/PoliceAdminDashboard';
@@ -202,7 +201,6 @@ const PoliceDashboard = () => {
           </div>
         )}
       </main>
-      <Footer />
     </div>
     <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </>

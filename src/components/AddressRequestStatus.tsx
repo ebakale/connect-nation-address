@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { statusTone } from '@/lib/statusTone';
+import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -39,12 +40,13 @@ interface AddressRequestData {
   approved_uac?: string;
 }
 
-const statusConfig: Record<string, { color: string; key: string }> = {
-  pending: { color: 'bg-yellow-500', key: 'pending' },
-  under_review: { color: 'bg-blue-500', key: 'underReview' },
-  approved: { color: 'bg-green-500', key: 'approved' },
-  rejected: { color: 'bg-red-500', key: 'rejected' },
-  completed: { color: 'bg-purple-500', key: 'completed' }
+// Label key per status; the colour comes from statusTone
+const statusConfig: Record<string, { key: string }> = {
+  pending: { key: 'pending' },
+  under_review: { key: 'underReview' },
+  approved: { key: 'approved' },
+  rejected: { key: 'rejected' },
+  completed: { key: 'completed' }
 };
 
 export const AddressRequestStatus = () => {
@@ -134,9 +136,9 @@ export const AddressRequestStatus = () => {
   }, [user]);
 
   const getStatusBadge = (status: string) => {
-    const config = statusConfig[status] || { color: 'bg-gray-500', key: 'unknown' };
+    const config = statusConfig[status] || { key: 'unknown' };
     return (
-      <Badge className={`${config.color} text-white`}>
+      <Badge variant={statusTone(status)}>
         {t(config.key)}
       </Badge>
     );
@@ -236,18 +238,18 @@ export const AddressRequestStatus = () => {
         </Button>
       </div>
 
-      <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v as 'all' | 'rejected'); setCurrentPage(1); }}>
-        <TabsList>
-          <TabsTrigger value="all">{t('allRequests')}</TabsTrigger>
-          <TabsTrigger value="rejected">
+      <FilterTabs value={activeTab} onValueChange={(v) => { setActiveTab(v as 'all' | 'rejected'); setCurrentPage(1); }}>
+        <FilterList>
+          <FilterTrigger value="all">{t('allRequests')}</FilterTrigger>
+          <FilterTrigger value="rejected">
             {t('rejectedOnly')}
             {rejectedRequests.length > 0 && (
               <Badge variant="destructive" className="ml-2">{rejectedRequests.length}</Badge>
             )}
-          </TabsTrigger>
-        </TabsList>
+          </FilterTrigger>
+        </FilterList>
 
-        <TabsContent value="all" className="space-y-4 mt-4">
+        <FilterContent value="all" className="space-y-4 mt-4">
           {currentDisplayRequests.map((request) => {
           const isExpanded = expandedCards.has(request.id);
           const isApproved = request.status === 'approved';
@@ -395,9 +397,9 @@ export const AddressRequestStatus = () => {
             </Card>
           );
         })}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="rejected" className="space-y-4 mt-4">
+        <FilterContent value="rejected" className="space-y-4 mt-4">
           {currentDisplayRequests.map((request) => {
             const isExpanded = expandedCards.has(request.id);
             
@@ -500,8 +502,8 @@ export const AddressRequestStatus = () => {
               </Card>
             );
           })}
-        </TabsContent>
-      </Tabs>
+        </FilterContent>
+      </FilterTabs>
 
       {/* Pagination */}
       {totalPagesForTab > 1 && (

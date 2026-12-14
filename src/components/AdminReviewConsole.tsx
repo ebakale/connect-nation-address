@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -146,23 +146,23 @@ export function AdminReviewConsole() {
       </Card>
 
       {/* Review Queue Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="pending" className="flex items-center gap-2">
+      <FilterTabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <FilterList>
+          <FilterTrigger value="pending" className="flex items-center gap-2">
             <Clock className="h-4 w-4" />
             Pending ({pendingCount})
-          </TabsTrigger>
-          <TabsTrigger value="flagged" className="flex items-center gap-2">
+          </FilterTrigger>
+          <FilterTrigger value="flagged" className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4" />
             Flagged ({flaggedCount})
-          </TabsTrigger>
-          <TabsTrigger value="all" className="flex items-center gap-2">
+          </FilterTrigger>
+          <FilterTrigger value="all" className="flex items-center gap-2">
             <ClipboardList className="h-4 w-4" />
             All Requests ({totalCount})
-          </TabsTrigger>
-        </TabsList>
+          </FilterTrigger>
+        </FilterList>
 
-        <TabsContent value="pending" className="space-y-4">
+        <FilterContent value="pending" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">Pending Reviews</h2>
             <Badge variant="secondary">{filteredAddresses.length} requests</Badge>
@@ -188,9 +188,9 @@ export function AdminReviewConsole() {
               ))}
             </div>
           )}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="flagged" className="space-y-4">
+        <FilterContent value="flagged" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">Flagged for Review</h2>
             <Badge variant="destructive">{filteredAddresses.length} flagged</Badge>
@@ -217,9 +217,9 @@ export function AdminReviewConsole() {
               ))}
             </div>
           )}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="all" className="space-y-4">
+        <FilterContent value="all" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">All Requests</h2>
             <Badge variant="outline">{filteredAddresses.length} requests</Badge>
@@ -235,8 +235,8 @@ export function AdminReviewConsole() {
               />
             ))}
           </div>
-        </TabsContent>
-      </Tabs>
+        </FilterContent>
+      </FilterTabs>
     </div>
   );
 }

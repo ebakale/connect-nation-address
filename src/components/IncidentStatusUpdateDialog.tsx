@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Flag, MapPin, Clock, AlertCircle } from 'lucide-react';
+import { statusToneClass } from '@/lib/statusTone';
 
 interface IncidentStatusUpdateDialogProps {
   incident: {
@@ -145,18 +146,7 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'reported': return 'bg-red-100 text-red-800';
-      case 'dispatched': return 'bg-orange-100 text-orange-800';
-      case 'en_route': return 'bg-blue-100 text-blue-800';
-      case 'on_scene': return 'bg-purple-100 text-purple-800';
-      case 'investigating': return 'bg-indigo-100 text-indigo-800';
-      case 'resolved': return 'bg-green-100 text-green-800';
-      case 'closed': return 'bg-gray-100 text-gray-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
+  const getStatusColor = (status: string) => statusToneClass(status);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

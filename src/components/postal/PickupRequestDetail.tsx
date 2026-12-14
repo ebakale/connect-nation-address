@@ -10,6 +10,7 @@ import {
   Scale, Calendar, UserCheck, Truck, CheckCircle2, FileText
 } from 'lucide-react';
 import { format } from 'date-fns';
+import { statusTone } from '@/lib/statusTone';
 
 interface AgentProfile {
   full_name: string | null;
@@ -52,18 +53,7 @@ export const PickupRequestDetail = ({ request, open, onOpenChange }: PickupReque
 
   if (!request) return null;
 
-  const getStatusBadgeVariant = (status: PickupStatus) => {
-    switch (status) {
-      case 'completed': return 'success';
-      case 'en_route': return 'info';
-      case 'assigned': return 'default';
-      case 'scheduled': return 'warning';
-      case 'pending': return 'secondary';
-      case 'failed': return 'destructive';
-      case 'cancelled': return 'outline';
-      default: return 'secondary';
-    }
-  };
+  const getStatusBadgeVariant = (status: PickupStatus) => statusTone(status);
 
   const hasAssignment = !!request.assigned_agent_id;
   const showAssignmentSection = hasAssignment && ['assigned', 'en_route', 'completed', 'failed'].includes(request.status);

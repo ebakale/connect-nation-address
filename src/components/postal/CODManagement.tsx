@@ -12,6 +12,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useCODTransactions } from '@/hooks/useCODTransactions';
 import { CODStatus } from '@/types/postalEnhanced';
 import { DollarSign, CheckCircle, Clock, ArrowRight, Receipt } from 'lucide-react';
+import { statusToneClass } from '@/lib/statusTone';
 
 export const CODManagement = () => {
   const { t } = useTranslation('postal');
@@ -27,20 +28,7 @@ export const CODManagement = () => {
     (tx) => statusFilter === 'all' || tx.collection_status === statusFilter
   );
 
-  const getStatusColor = (status: CODStatus) => {
-    switch (status) {
-      case 'pending':
-        return 'bg-warning/10 text-warning border-warning/20';
-      case 'collected':
-        return 'bg-info/10 text-info border-info/20';
-      case 'remitted':
-        return 'bg-success/10 text-success border-success/20';
-      case 'failed':
-        return 'bg-destructive/10 text-destructive border-destructive/20';
-      default:
-        return 'bg-muted text-muted-foreground';
-    }
-  };
+  const getStatusColor = (status: CODStatus) => statusToneClass(status);
 
   const handleCollect = async (orderId: string) => {
     await collectPayment({ order_id: orderId, payment_method: paymentMethod });

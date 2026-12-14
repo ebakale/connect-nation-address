@@ -3,7 +3,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
 import { Shield, AlertTriangle, MapPin, Bell, CheckCircle, Users, TrendingUp, MessageSquare } from 'lucide-react';
 import IncidentMap from '@/components/IncidentMap';
 import IncidentList from '@/components/IncidentList';
@@ -118,19 +119,19 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Tabs defaultValue="active" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2">
-                      <TabsTrigger value="active" className="flex items-center gap-2">
+                  <FilterTabs defaultValue="active" className="w-full">
+                    <FilterList>
+                      <FilterTrigger value="active" className="flex items-center gap-2">
                         <AlertTriangle className="h-4 w-4" />
                         {t('active')} ({incidents.length})
-                      </TabsTrigger>
-                      <TabsTrigger value="resolved" className="flex items-center gap-2">
+                      </FilterTrigger>
+                      <FilterTrigger value="resolved" className="flex items-center gap-2">
                         <CheckCircle className="h-4 w-4" />
                         {t('resolved')} ({resolvedIncidents.length})
-                      </TabsTrigger>
-                    </TabsList>
+                      </FilterTrigger>
+                    </FilterList>
 
-                    <TabsContent value="active" className="mt-4">
+                    <FilterContent value="active" className="mt-4">
                       <IncidentList 
                         incidents={incidents}
                         onUpdate={() => {
@@ -143,9 +144,9 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                         showPriorityFilter={true}
                         isResolvedIncidents={false}
                       />
-                    </TabsContent>
+                    </FilterContent>
 
-                    <TabsContent value="resolved" className="mt-4">
+                    <FilterContent value="resolved" className="mt-4">
                       <IncidentList 
                         incidents={resolvedIncidents}
                         onUpdate={() => {
@@ -158,8 +159,8 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                         showPriorityFilter={true}
                         isResolvedIncidents={true}
                       />
-                    </TabsContent>
-                  </Tabs>
+                    </FilterContent>
+                  </FilterTabs>
                 </CardContent>
               </Card>
             </TabsContent>

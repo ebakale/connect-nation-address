@@ -917,7 +917,7 @@ const Index = () => {
               <CardContent className="space-y-4">
                 {user ? (
                   <Button 
-                    onClick={() => navigate(isPoliceRole ? '/police' : '/portal')} 
+                    onClick={() => navigate(isPoliceRole ? '/police' : '/dashboard')} 
                     className="w-full"
                   >
                     <LogIn className="h-4 w-4 mr-2" />

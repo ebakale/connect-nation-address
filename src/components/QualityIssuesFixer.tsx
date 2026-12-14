@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -619,15 +619,15 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       </div>
 
       {/* Issues List */}
-      <Tabs defaultValue="all" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="all">All Issues ({issues.length})</TabsTrigger>
-          <TabsTrigger value="low_quality">Low Quality ({filterIssuesByType('low_quality').length})</TabsTrigger>
-          <TabsTrigger value="pending_verification">Pending ({filterIssuesByType('pending_verification').length})</TabsTrigger>
-          <TabsTrigger value="duplicate">Duplicates ({filterIssuesByType('duplicate').length})</TabsTrigger>
-        </TabsList>
+      <FilterTabs defaultValue="all" className="space-y-4">
+        <FilterList>
+          <FilterTrigger value="all">All Issues ({issues.length})</FilterTrigger>
+          <FilterTrigger value="low_quality">Low Quality ({filterIssuesByType('low_quality').length})</FilterTrigger>
+          <FilterTrigger value="pending_verification">Pending ({filterIssuesByType('pending_verification').length})</FilterTrigger>
+          <FilterTrigger value="duplicate">Duplicates ({filterIssuesByType('duplicate').length})</FilterTrigger>
+        </FilterList>
 
-        <TabsContent value="all" className="space-y-4">
+        <FilterContent value="all" className="space-y-4">
           <div className="flex items-center gap-2 p-4 border rounded-lg bg-muted/50">
             <Checkbox
               checked={selectedIssues.length === issues.length && issues.length > 0}
@@ -646,9 +646,9 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
               fixing={fixingIssues}
             />
           ))}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="low_quality" className="space-y-4">
+        <FilterContent value="low_quality" className="space-y-4">
           {filterIssuesByType('low_quality').map((issue) => (
             <IssueCard
               key={issue.id}
@@ -660,9 +660,9 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
               fixing={fixingIssues}
             />
           ))}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="pending_verification" className="space-y-4">
+        <FilterContent value="pending_verification" className="space-y-4">
           {filterIssuesByType('pending_verification').map((issue) => (
             <IssueCard
               key={issue.id}
@@ -674,9 +674,9 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
               fixing={fixingIssues}
             />
           ))}
-        </TabsContent>
+        </FilterContent>
 
-        <TabsContent value="duplicate" className="space-y-4">
+        <FilterContent value="duplicate" className="space-y-4">
           {filterIssuesByType('duplicate').map((issue) => (
             <DuplicateIssueCard
               key={issue.id}
@@ -687,8 +687,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
               fixing={fixingIssues}
             />
           ))}
-        </TabsContent>
-      </Tabs>
+        </FilterContent>
+      </FilterTabs>
 
       {/* Edit Dialog */}
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>

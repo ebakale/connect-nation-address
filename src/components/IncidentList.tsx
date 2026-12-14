@@ -14,6 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import IncidentDetailDialog from "./IncidentDetailDialog";
+import { statusToneClass } from '@/lib/statusTone';
 
 interface EmergencyIncident {
   id: string;
@@ -223,17 +224,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'reported': return 'bg-red-100 text-red-800';
-      case 'dispatched': return 'bg-orange-100 text-orange-800';
-      case 'responding': return 'bg-blue-100 text-blue-800';
-      case 'on_scene': return 'bg-purple-100 text-purple-800';
-      case 'resolved': return 'bg-green-100 text-green-800';
-      case 'closed': return 'bg-gray-100 text-gray-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
+  const getStatusColor = (status: string) => statusToneClass(status);
 
   const getTypeIcon = (type: string) => {
     switch (type) {

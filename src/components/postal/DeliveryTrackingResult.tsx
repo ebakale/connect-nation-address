@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { statusTone } from '@/lib/statusTone';
 
 interface TrackingData {
   order_number: string;
@@ -113,22 +114,7 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
     }
   };
 
-  const getStatusBadgeVariant = (status: string) => {
-    switch (status) {
-      case 'delivered':
-        return 'default';
-      case 'out_for_delivery':
-        return 'secondary';
-      case 'failed_delivery':
-      case 'address_not_found':
-      case 'cancelled':
-        return 'destructive';
-      case 'returned_to_sender':
-        return 'outline';
-      default:
-        return 'secondary';
-    }
-  };
+  const getStatusBadgeVariant = (status: string) => statusTone(status);
 
   const getPriorityLabel = (level: number) => {
     switch (level) {

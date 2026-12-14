@@ -10,6 +10,7 @@ import { usePostalRole } from '@/hooks/usePostalRole';
 import { ReturnStatus } from '@/types/postalEnhanced';
 import { RotateCcw, Package, QrCode, CheckCircle, Truck } from 'lucide-react';
 import { format } from 'date-fns';
+import { statusToneClass } from '@/lib/statusTone';
 
 export const ReturnOrdersList = () => {
   const { t } = useTranslation('postal');
@@ -23,22 +24,7 @@ export const ReturnOrdersList = () => {
     (ret) => statusFilter === 'all' || ret.status === statusFilter
   );
 
-  const getStatusColor = (status: ReturnStatus) => {
-    switch (status) {
-      case 'initiated':
-        return 'bg-warning/10 text-warning border-warning/20';
-      case 'label_generated':
-        return 'bg-info/10 text-info border-info/20';
-      case 'in_transit':
-        return 'bg-primary/10 text-primary border-primary/20';
-      case 'received':
-        return 'bg-success/10 text-success border-success/20';
-      case 'processed':
-        return 'bg-muted text-muted-foreground border-muted';
-      default:
-        return 'bg-muted text-muted-foreground';
-    }
-  };
+  const getStatusColor = (status: ReturnStatus) => statusToneClass(status);
 
   const handleGenerateLabel = async (returnId: string) => {
     await generateReturnLabel(returnId);

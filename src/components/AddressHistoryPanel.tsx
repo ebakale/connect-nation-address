@@ -4,6 +4,7 @@ import { History, Calendar, MapPin, Home, ArrowRight } from 'lucide-react';
 import { format } from "date-fns";
 import type { CitizenAddress } from '@/types/car';
 import { useTranslation } from 'react-i18next';
+import { statusToneClass } from '@/lib/statusTone';
 
 interface AddressHistoryPanelProps {
   addressHistory: CitizenAddress[];
@@ -19,19 +20,7 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
     return lastSegment;
   };
  
-  const getStatusColor = (status: string | null) => {
-    const key = getStatusKey(status);
-    switch (key) {
-      case 'confirmed':
-        return 'bg-green-100 text-green-800 border-green-200';
-      case 'self_declared':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'rejected':
-        return 'bg-red-100 text-red-800 border-red-200';
-      default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
-  };
+  const getStatusColor = (status: string | null) => statusToneClass(status);
 
   const getKindIcon = (kind: string) => {
     return kind === 'PRIMARY' ? <Home className="h-4 w-4" /> : <MapPin className="h-4 w-4" />;

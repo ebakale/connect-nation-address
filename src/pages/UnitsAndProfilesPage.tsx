@@ -8,7 +8,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import Footer from '@/components/Footer';
 import { ROUTE_ROLES } from '@/lib/routeAccess';
 
 export const UnitsAndProfilesPage: React.FC = () => {
@@ -78,7 +77,6 @@ export const UnitsAndProfilesPage: React.FC = () => {
           <OfficerProfileDashboard onClose={() => navigate('/police')} />
         </TabsContent>
       </Tabs>
-      <Footer />
     </div>
   );
 };

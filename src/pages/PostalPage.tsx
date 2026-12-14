@@ -6,7 +6,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { PostalDashboard } from '@/components/postal';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import Footer from '@/components/Footer';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { NotificationCenter } from '@/components/NotificationCenter';
 import { OfflineSyncQueue } from '@/components/OfflineSyncQueue';
@@ -131,7 +130,6 @@ const PostalPage = () => {
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full overflow-x-hidden animate-fade-in">
         <PostalDashboard />
       </main>
-      <Footer />
       <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </div>
   );

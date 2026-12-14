@@ -16,6 +16,7 @@ import {
   Printer, Banknote, Camera
 } from 'lucide-react';
 import { format } from 'date-fns';
+import { statusTone } from '@/lib/statusTone';
 
 interface DeliveryProof {
   id: string;
@@ -163,20 +164,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
     }
   };
 
-  const getStatusBadgeVariant = (status: DeliveryStatus) => {
-    switch (status) {
-      case 'delivered': return 'success';
-      case 'out_for_delivery': return 'info';
-      case 'assigned': return 'default';
-      case 'ready_for_assignment': return 'warning';
-      case 'pending_intake': return 'secondary';
-      case 'failed_delivery':
-      case 'address_not_found': return 'destructive';
-      case 'returned_to_sender': return 'muted';
-      case 'cancelled': return 'outline';
-      default: return 'secondary';
-    }
-  };
+  const getStatusBadgeVariant = (status: DeliveryStatus) => statusTone(status);
 
   const getPriorityLabel = (level: number) => {
     const labels: Record<number, string> = {

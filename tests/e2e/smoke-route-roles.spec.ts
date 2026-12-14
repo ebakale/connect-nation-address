@@ -84,9 +84,9 @@ test.describe('Smoke: role-restricted pages', () => {
     await signInAs(page, ['police_dispatcher', 'police_supervisor']);
     await page.goto('/police');
     for (const name of ['Dispatch Center', 'Coordination Center', 'Leadership', 'Management']) {
-      await expect(page.getByRole('tab', { name })).toBeVisible();
+      await expect(page.getByRole('tab', { name, exact: true })).toBeVisible();
     }
-    await expect(page.getByRole('tab', { name: 'Admin' })).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: 'Admin', exact: true })).toHaveCount(0);
   });
 
   test('a police admin who is also a supervisor gets the supervisor tabs as well', async ({ page }) => {
@@ -94,7 +94,7 @@ test.describe('Smoke: role-restricted pages', () => {
     await signInAs(page, ['police_admin', 'police_supervisor']);
     await page.goto('/police');
     for (const name of ['Coordination Center', 'Management', 'Admin']) {
-      await expect(page.getByRole('tab', { name })).toBeVisible();
+      await expect(page.getByRole('tab', { name, exact: true })).toBeVisible();
     }
   });
 

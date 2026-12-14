@@ -12,6 +12,7 @@ import { PickupRequest, PickupStatus } from '@/types/postalEnhanced';
 import { PickupRequestDetail } from './PickupRequestDetail';
 import { Package, MapPin, Calendar, Clock, User, CheckCircle, Truck } from 'lucide-react';
 import { format } from 'date-fns';
+import { statusToneClass } from '@/lib/statusTone';
 
 export const PickupRequestsList = () => {
   const { t } = useTranslation('postal');
@@ -30,22 +31,7 @@ export const PickupRequestsList = () => {
     (req) => statusFilter === 'all' || req.status === statusFilter
   );
 
-  const getStatusColor = (status: PickupStatus) => {
-    switch (status) {
-      case 'pending':
-        return 'bg-warning/10 text-warning border-warning/20';
-      case 'scheduled':
-        return 'bg-info/10 text-info border-info/20';
-      case 'assigned':
-        return 'bg-primary/10 text-primary border-primary/20';
-      case 'completed':
-        return 'bg-success/10 text-success border-success/20';
-      case 'cancelled':
-        return 'bg-muted text-muted-foreground border-muted';
-      default:
-        return 'bg-muted text-muted-foreground';
-    }
-  };
+  const getStatusColor = (status: PickupStatus) => statusToneClass(status);
 
   const handleAssign = async (pickupId: string) => {
     if (!selectedAgent) return;
