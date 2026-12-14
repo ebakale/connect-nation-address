@@ -6,7 +6,7 @@
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
   Activity, Award, BarChart3, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox,
-  MapPin, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
+  Map as MapIcon, MapPin, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
 import type { UserRole } from '@/hooks/useUserRole';
@@ -170,7 +170,11 @@ export function buildStaffMenu({
     areas.unshift({
       key: 'work',
       label: 'common:staffMenu.myWork',
-      items: [item('work:home', 'common:staffMenu.myWork', Inbox, '/work')],
+      items: [
+        item('work:home', 'common:staffMenu.myWork', Inbox, '/work'),
+        // One map for every area, with a layer per kind of thing (src/lib/mapLayers.ts)
+        item('work:map', 'common:staffMenu.map', MapIcon, '/map'),
+      ],
     });
   }
 

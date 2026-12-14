@@ -707,7 +707,8 @@
     "overview": "Vue d'ensemble",
     "policeAdmin": "Administration de la police",
     "postalAdmin": "Administration postale",
-    "myWork": "Mon travail"
+    "myWork": "Mon travail",
+    "map": "Carte"
   },
   "staffSearch": {
     "open": "Rechercher",
@@ -753,5 +754,18 @@
     "addressRequestsEmpty": "Aucune demande d’adresse en attente.",
     "residencyReviews": "Vérifications de résidence",
     "residencyReviewsEmpty": "Aucune demande de résidence en attente."
+  },
+  "sharedMap": {
+    "heading": "Carte partagée",
+    "layersTitle": "Calques",
+    "layers": {
+      "incidents": "Incidents actifs",
+      "units": "Unités",
+      "deliveries": "Livraisons en cours",
+      "addresses": "Adresses"
+    },
+    "open": "Ouvrir",
+    "zoomInForAddresses": "Zoomez pour voir les adresses",
+    "couldNotLoad": "Impossible de charger ce calque"
   }
 }

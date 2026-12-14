@@ -1,0 +1,54 @@
+// The shared map: one map for every area a person works in, with a layer for
+// each kind of thing (src/lib/mapLayers.ts). The layers switched on are kept
+// in the address (?layers=incidents,units), so a link shows the same map.
+import { useMemo } from 'react';
+import { Navigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { StaffLayout } from '@/components/staff/StaffLayout';
+import { SharedMap } from '@/components/map/SharedMap';
+import { useUserRole } from '@/hooks/useUserRole';
+import { useStaffMenuState } from '@/hooks/useStaffMenu';
+import { hasStaffWork } from '@/lib/staffMenu';
+import { buildMapLayers, type MapLayerKey } from '@/lib/mapLayers';
+
+const MapPage = () => {
+  const { t } = useTranslation();
+  const { roleMetadata } = useUserRole();
+  const { areas, ready } = useStaffMenuState();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const layers = useMemo(() => buildMapLayers(areas), [areas]);
+
+  const asked = searchParams.get('layers');
+  // Every layer the person may see is on until they choose otherwise
+  const enabled = asked === null
+    ? layers.map((l) => l.key)
+    : layers.map((l) => l.key).filter((key) => asked.split(',').includes(key));
+
+  const setEnabled = (keys: MapLayerKey[]) =>
+    setSearchParams((params) => {
+      params.set('layers', keys.join(','));
+      return params;
+    }, { replace: true });
+
+  const city = roleMetadata.find((m) => m.scope_type === 'city')?.scope_value ?? null;
+
+  // Citizens have no staff map: their home is the ConEG app
+  if (ready && !hasStaffWork(areas)) return <Navigate to="/citizen" replace />;
+
+  return (
+    <StaffLayout title={t('staffMenu.map')} activeItemId="work:map">
+      <h2 className="sr-only">{t('sharedMap.heading')}</h2>
+      {ready && (
+        <SharedMap
+          layers={layers}
+          enabled={enabled}
+          onEnabledChange={setEnabled}
+          city={city}
+          className="h-[calc(100dvh-7.5rem)] min-h-[420px]"
+        />
+      )}
+    </StaffLayout>
+  );
+};
+
+export default MapPage;

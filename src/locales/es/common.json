@@ -707,7 +707,8 @@
     "overview": "Resumen",
     "policeAdmin": "Administración policial",
     "postalAdmin": "Administración postal",
-    "myWork": "Mi trabajo"
+    "myWork": "Mi trabajo",
+    "map": "Mapa"
   },
   "staffSearch": {
     "open": "Buscar",
@@ -750,5 +751,18 @@
     "addressRequestsEmpty": "No hay solicitudes de dirección pendientes.",
     "residencyReviews": "Revisiones de residencia",
     "residencyReviewsEmpty": "No hay solicitudes de residencia pendientes."
+  },
+  "sharedMap": {
+    "heading": "Mapa compartido",
+    "layersTitle": "Capas",
+    "layers": {
+      "incidents": "Incidentes activos",
+      "units": "Unidades",
+      "deliveries": "Entregas en curso",
+      "addresses": "Direcciones"
+    },
+    "open": "Abrir",
+    "zoomInForAddresses": "Acerque el mapa para ver las direcciones",
+    "couldNotLoad": "No se pudo cargar esta capa"
   }
 }

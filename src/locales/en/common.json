@@ -708,7 +708,8 @@
     "overview": "Overview",
     "policeAdmin": "Police administration",
     "postalAdmin": "Postal administration",
-    "myWork": "My work"
+    "myWork": "My work",
+    "map": "Map"
   },
   "staffSearch": {
     "open": "Search",
@@ -751,5 +752,18 @@
     "addressRequestsEmpty": "No address requests waiting.",
     "residencyReviews": "Residency reviews",
     "residencyReviewsEmpty": "No residency requests waiting."
+  },
+  "sharedMap": {
+    "heading": "Shared map",
+    "layersTitle": "Layers",
+    "layers": {
+      "incidents": "Active incidents",
+      "units": "Units",
+      "deliveries": "Deliveries under way",
+      "addresses": "Addresses"
+    },
+    "open": "Open",
+    "zoomInForAddresses": "Zoom in to see addresses",
+    "couldNotLoad": "Could not load this layer"
   }
 }

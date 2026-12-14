@@ -30,6 +30,7 @@ const BusinessAddressRegistrationForm = lazyWithRetry(() =>
   import("./components/BusinessAddressRegistrationForm").then((m) => ({ default: m.BusinessAddressRegistrationForm })));
 const PostalPage = lazyWithRetry(() => import("./pages/PostalPage"));
 const MyWorkPage = lazyWithRetry(() => import("./pages/MyWorkPage"));
+const MapPage = lazyWithRetry(() => import("./pages/MapPage"));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
@@ -112,6 +113,7 @@ const AppRoutes = () => {
         
         <Route path="/dashboard" element={<ProtectedRoute><UnifiedDashboard /></ProtectedRoute>} />
         <Route path="/work" element={<ProtectedRoute><MyWorkPage /></ProtectedRoute>} />
+        <Route path="/map" element={<ProtectedRoute><MapPage /></ProtectedRoute>} />
         <Route path="/police" element={<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>} />
         <Route path="/units-profiles" element={<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>} />
         <Route path="/business/register" element={<ProtectedRoute><BusinessAddressRegistrationForm /></ProtectedRoute>} />
