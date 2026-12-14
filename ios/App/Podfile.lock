@@ -1,13 +1,15 @@
 PODS:
-  - Capacitor (7.6.11):
+  - Capacitor (8.7.1):
     - CapacitorCordova
-  - CapacitorCamera (7.0.5):
+  - CapacitorCamera (8.2.8):
     - Capacitor
-  - CapacitorCordova (7.6.11)
-  - CapacitorGeolocation (7.1.8):
+    - IONCameraLib (~> 2.0.0)
+  - CapacitorCordova (8.7.1)
+  - CapacitorGeolocation (8.2.6):
     - Capacitor
-    - IONGeolocationLib (= 1.0.1)
-  - IONGeolocationLib (1.0.1)
+    - IONGeolocationLib (= 3.0.0)
+  - IONCameraLib (2.0.0)
+  - IONGeolocationLib (3.0.0)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
@@ -17,6 +19,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - IONCameraLib
     - IONGeolocationLib
 
 EXTERNAL SOURCES:
@@ -30,11 +33,12 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/geolocation"
 
 SPEC CHECKSUMS:
-  Capacitor: 250655b65c8096215ac00b830c54cfb191c6d863
-  CapacitorCamera: 9e952270be355797f769aa835bb7643a96c871fe
-  CapacitorCordova: 80bf3c6082e7a03b1dbbef63ffe2b33534a07581
-  CapacitorGeolocation: ab54d708e2fcf99a7bafe0219eaa6f7a932f001a
-  IONGeolocationLib: 20f9d0248a0b5264511fb57a37e25dd2badf797a
+  Capacitor: 940dbaa610c82a8fbb8124e2df3b8d96bb83895d
+  CapacitorCamera: 9d907700d47fd278e437aa49fdfdba54fc02ad42
+  CapacitorCordova: f92923f1220293d3ea658126657856f5b7c84ba2
+  CapacitorGeolocation: 592e52d1758a3bf03206d695b5febe6fec291405
+  IONCameraLib: 729cae576e1a952602ce750a9790b6dc7d7e2e95
+  IONGeolocationLib: a125d4f91ea353652026e5da6e5bee0414a57d37
 
 PODFILE CHECKSUM: 17f7128855233fffbb042feac20f8e718ecd100e
 
