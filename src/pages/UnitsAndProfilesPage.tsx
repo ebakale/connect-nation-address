@@ -9,9 +9,10 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Footer from '@/components/Footer';
+import { ROUTE_ROLES } from '@/lib/routeAccess';
 
 export const UnitsAndProfilesPage: React.FC = () => {
-  const { role, loading } = useUserRole();
+  const { loading, hasAnyRole } = useUserRole();
   const navigate = useNavigate();
   const { t } = useTranslation(['common', 'dashboard']);
   const [activeTab, setActiveTab] = useState('units');
@@ -24,8 +25,8 @@ export const UnitsAndProfilesPage: React.FC = () => {
     );
   }
 
-  // Check if user has supervisor or admin access
-  const hasManagementAccess = ['admin', 'police_supervisor'].includes(role || '');
+  // Admins, police supervisors and police admins (see ROUTE_ROLES)
+  const hasManagementAccess = hasAnyRole(ROUTE_ROLES.unitsProfiles);
 
   if (!hasManagementAccess) {
     return (

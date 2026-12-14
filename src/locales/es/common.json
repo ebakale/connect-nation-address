@@ -388,6 +388,7 @@
   "needDispatcherAssignment": "necesitan asignación de despachador",
   "allStatus": "Todos los Estados",
   "accessDenied": "Acceso Denegado",
+  "accessDeniedPageMessage": "Su cuenta no tiene un rol que permita abrir esta página. Si cree que debería tenerlo, pida a un administrador que revise sus roles.",
   "fieldDashboard": {
     "title": "Panel de Operaciones de Campo",
     "loadingUnitInfo": "Cargando información de la unidad...",

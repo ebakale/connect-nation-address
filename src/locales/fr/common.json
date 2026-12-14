@@ -388,6 +388,7 @@
   "needDispatcherAssignment": "nécessitent une assignation de répartiteur",
   "allStatus": "Tous les Statuts",
   "accessDenied": "Accès Refusé",
+  "accessDeniedPageMessage": "Votre compte n'a pas de rôle permettant d'ouvrir cette page. Si vous pensez que c'est une erreur, demandez à un administrateur de vérifier vos rôles.",
   "fieldDashboard": {
     "title": "Tableau des Opérations de Terrain",
     "loadingUnitInfo": "Chargement des informations de l'unité...",

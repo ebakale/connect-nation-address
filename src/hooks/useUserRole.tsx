@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
+import { ROUTE_ROLES } from '@/lib/routeAccess';
 
 export type UserRole = 
   | 'admin' | 'moderator' | 'user' 
@@ -34,6 +35,10 @@ export const useUserRole = () => {
     can_update_addresses: boolean | null;
   } | null>(null);
   const [isUnitLead, setIsUnitLead] = useState(false);
+  // Every role the user holds. `role` above is only the highest-priority one.
+  const [roles, setRoles] = useState<NonNullable<UserRole>[]>([]);
+  // Whose roles are loaded: lets callers tell "no roles" from "not loaded yet"
+  const [rolesLoadedFor, setRolesLoadedFor] = useState<string | null>(null);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -44,6 +49,8 @@ export const useUserRole = () => {
           setRole('citizen');
           setRoleMetadata([]);
         }
+        setRoles([]);
+        setRolesLoadedFor(null);
         setLoading(false);
         return;
       }
@@ -93,6 +100,7 @@ export const useUserRole = () => {
           console.log('Highest priority role selected:', highestRole);
           
           setRole(highestRole as UserRole);
+          setRoles(roles as NonNullable<UserRole>[]);
           
           // Collect all metadata from all roles
           const allMetadata = roleData.flatMap(r => r.user_role_metadata || []);
@@ -101,6 +109,7 @@ export const useUserRole = () => {
           console.log('No roleData found, setting to citizen');
           // Always set to citizen if we don't get role data back
           setRole('citizen');
+          setRoles([]);
           setRoleMetadata([]);
         }
       } catch (error) {
@@ -111,12 +120,18 @@ export const useUserRole = () => {
           setRoleMetadata([]);
         }
       } finally {
+        setRolesLoadedFor(user.id);
         setLoading(false);
       }
     };
 
     fetchUserRole();
   }, [user?.id]);
+
+  // True once `roles` describes the current user: fetched for this user (even if
+  // the fetch failed), or known to be empty because nobody is signed in online
+  const rolesReady = !loading && (!user?.id || rolesLoadedFor === user.id);
+  const hasAnyRole = (allowed: readonly NonNullable<UserRole>[]) => roles.some((r) => allowed.includes(r));
 
   // Role hierarchy checks
   const isAdmin = role === 'admin';
@@ -181,7 +196,8 @@ export const useUserRole = () => {
   const hasBasicUserAccess = role === 'user' || role === 'citizen' || hasFieldAccess;
   
   // Police access checks - separated from general admin
-  const hasPoliceAccess = isPoliceOperator || isPoliceSupervisor || isPoliceDispatcher || isPoliceAdmin;
+  // Any police role, not just the highest-priority one (see ROUTE_ROLES)
+  const hasPoliceAccess = hasAnyRole(ROUTE_ROLES.police);
   const hasPoliceManagementAccess = isPoliceSupervisor || isPoliceAdmin;
   const hasPoliceAdminAccess = isPoliceAdmin;
   
@@ -375,6 +391,9 @@ export const useUserRole = () => {
 
   return {
     role,
+    roles,
+    rolesReady,
+    hasAnyRole,
     roleMetadata,
     loading,
     isNARAuthority,

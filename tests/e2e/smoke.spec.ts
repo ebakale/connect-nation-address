@@ -38,7 +38,7 @@ test.describe('Smoke: public pages', () => {
   });
 
   test('protected pages redirect to sign-in when logged out', async ({ page }) => {
-    for (const path of ['/dashboard', '/police', '/postal']) {
+    for (const path of ['/dashboard', '/police', '/postal', '/units-profiles']) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/auth$/);
     }

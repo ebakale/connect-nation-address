@@ -377,6 +377,7 @@
   "needDispatcherAssignment": "need dispatcher assignment",
   "allStatus": "All Status",
   "accessDenied": "Access Denied",
+  "accessDeniedPageMessage": "Your account doesn't have a role that can open this page. If you think it should, ask an administrator to check your roles.",
   "useCurrentLocation": "Use Current Location",
   "useDeviceGPS": "Get location from device GPS",
   "enterCoordinates": "Enter Coordinates",

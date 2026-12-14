@@ -12,6 +12,9 @@ import { useUnifiedAuth } from "./hooks/useUnifiedAuth";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import NotFound from "./pages/NotFound";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
+import { ROUTE_ROLES } from "./lib/routeAccess";
+import { useUserRole, type UserRole } from "./hooks/useUserRole";
+import { AccessDenied } from "./components/AccessDenied";
 
 // Each page is its own file, downloaded only when someone opens it.
 const Index = lazyWithRetry(() => import("./pages/Index"));
@@ -63,19 +66,37 @@ const App = () => {
   );
 };
 
-// Protected Route wrapper - now defined as a separate component that uses hooks properly
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+const RouteLoading = () => <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+
+// Shows the page only to users holding one of `roles` (any of their roles counts)
+const RoleGate = ({ roles, children }: { roles: readonly NonNullable<UserRole>[]; children: React.ReactNode }) => {
+  const { rolesReady, hasAnyRole } = useUserRole();
+
+  if (!rolesReady) {
+    return <RouteLoading />;
+  }
+
+  if (!hasAnyRole(roles)) {
+    return <AccessDenied />;
+  }
+
+  return <>{children}</>;
+};
+
+// Requires a signed-in user and, when `roles` is given, one of those roles.
+// The page's code is only downloaded once both checks pass.
+const ProtectedRoute = ({ children, roles }: { children: React.ReactNode; roles?: readonly NonNullable<UserRole>[] }) => {
   const { isAuthenticated, loading } = useUnifiedAuth();
   
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <RouteLoading />;
   }
   
   if (!isAuthenticated) {
     return <Navigate to="/auth" replace />;
   }
   
-  return <>{children}</>;
+  return roles ? <RoleGate roles={roles}>{children}</RoleGate> : <>{children}</>;
 };
 
 // Routes component that can use hooks safely
@@ -95,11 +116,11 @@ const AppRoutes = () => {
         <Route path="/track" element={<TrackDelivery />} />
         
         <Route path="/dashboard" element={<ProtectedRoute><UnifiedDashboard /></ProtectedRoute>} />
-        <Route path="/police" element={<ProtectedRoute><PoliceDashboard /></ProtectedRoute>} />
-        <Route path="/units-profiles" element={<ProtectedRoute><UnitsAndProfilesPage /></ProtectedRoute>} />
+        <Route path="/police" element={<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>} />
+        <Route path="/units-profiles" element={<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>} />
         <Route path="/business/register" element={<ProtectedRoute><BusinessAddressRegistrationForm /></ProtectedRoute>} />
         <Route path="/my-businesses" element={<ProtectedRoute><MyBusinesses /></ProtectedRoute>} />
-        <Route path="/postal" element={<ProtectedRoute><PostalPage /></ProtectedRoute>} />
+        <Route path="/postal" element={<ProtectedRoute roles={ROUTE_ROLES.postal}><PostalPage /></ProtectedRoute>} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
