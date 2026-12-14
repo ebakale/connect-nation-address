@@ -5,6 +5,7 @@ import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import { SUPPORT_EMAIL } from '@/lib/contact';
+import { EMERGENCY_NUMBERS, EMERGENCY_SERVICES } from '@/lib/emergencyNumbers';
 import { SITE_NAV } from './nav';
 
 /**
@@ -88,12 +89,12 @@ const Masthead = () => {
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-site-gold-dark">
             {t('site.inAnEmergency')}
           </p>
-          <a href="tel:114" className="flex items-center gap-2 text-site-red font-semibold text-lg hover:underline">
+          <a href={`tel:${EMERGENCY_NUMBERS.police}`} className="flex items-center gap-2 text-site-red font-semibold text-lg hover:underline">
             <Phone className="h-4 w-4" aria-hidden="true" />
-            {t('site.callPolice')}
+            {t('site.callPolice', { number: EMERGENCY_NUMBERS.police })}
           </a>
           <p className="text-xs text-slate-600">
-            {t('site.otherNumbers')}
+            {t('site.otherNumbers', { fire: EMERGENCY_NUMBERS.fire, medical: EMERGENCY_NUMBERS.medical })}
           </p>
         </div>
       </div>
@@ -234,7 +235,7 @@ const SiteFooter = () => {
           <li><a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white hover:underline underline-offset-4">{SUPPORT_EMAIL}</a></li>
           <li>{t('site.footer.city')}</li>
           <li className="pt-2 text-white">
-            <span className="text-site-gold">{t('site.footer.emergencies')}</span> 114 · 115 · 116
+            <span className="text-site-gold">{t('site.footer.emergencies')}</span> {EMERGENCY_SERVICES.map((s) => EMERGENCY_NUMBERS[s]).join(' · ')}
           </li>
         </FooterColumn>
       </div>

@@ -492,7 +492,6 @@
     "shareLabel": "Partager",
     "printAddress": "Imprimer",
     "reportLabel": "Signaler",
-    "emergencyNumber": "112",
     "needHelp": "Besoin d'aide ?"
   },
   "exportAs": "Exporter comme {{format}}",

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MapPin, Phone } from 'lucide-react';
 import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
 import EmergencyAlertProcessor from '@/components/EmergencyAlertProcessor';
+import { EMERGENCY_NUMBERS, EMERGENCY_SERVICES } from '@/lib/emergencyNumbers';
 
 type PrefilledAddress = React.ComponentProps<typeof EmergencyAlertProcessor>['prefilledAddress'];
 
@@ -12,11 +13,7 @@ const EmergencyPage = () => {
   const navigate = useNavigate();
   const address = (useLocation().state as { address?: PrefilledAddress } | null)?.address;
 
-  const numbers = [
-    ['114', t('platform.police', { defaultValue: 'Police' })],
-    ['115', t('platform.fire', { defaultValue: 'Fire' })],
-    ['116', t('platform.medical', { defaultValue: 'Medical' })],
-  ];
+  const numbers = EMERGENCY_SERVICES.map((service) => [EMERGENCY_NUMBERS[service], t(`platform.${service}`)]);
 
   return (
     <SiteLayout>
@@ -64,7 +61,7 @@ const EmergencyPage = () => {
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               {[
-                t('platform.safetyTip1', { defaultValue: 'Call 114 for immediate life-threatening emergencies' }),
+                t('platform.safetyTip1', { number: EMERGENCY_NUMBERS.police }),
                 t('platform.safetyTip2', { defaultValue: 'This form notifies local police dispatch automatically' }),
                 t('platform.safetyTip3', { defaultValue: 'Your GPS location is shared with responders' }),
                 t('platform.callVsForm', { defaultValue: 'For immediate danger, always call directly. Use this form for non-critical reports.' }),

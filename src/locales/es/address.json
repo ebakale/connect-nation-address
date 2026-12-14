@@ -664,7 +664,6 @@
     "shareLabel": "Compartir",
     "printAddress": "Imprimir",
     "reportLabel": "Reportar",
-    "emergencyNumber": "112",
     "needHelp": "¿Necesitas ayuda?"
   },
   "exportAs": "Exportar como {{format}}",

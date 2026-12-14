@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { signInAs } from './helpers/fakeSession';
+import { EMERGENCY_NUMBERS } from '../../src/lib/emergencyNumbers';
 
 /**
  * Smoke tests for the citizen app at /citizen (src/pages/citizen-app):
@@ -47,9 +48,10 @@ test.describe('Smoke: citizen app', () => {
     await expect(page).toHaveURL(/\/citizen\/deliveries$/);
   });
 
-  test('the emergency page puts the 112 call first', async ({ page }) => {
+  test('the emergency page puts the police call first', async ({ page }) => {
     await page.goto('/citizen/emergency');
-    await expect(page.getByRole('link', { name: 'Call 112' })).toHaveAttribute('href', 'tel:112');
+    const police = EMERGENCY_NUMBERS.police;
+    await expect(page.getByRole('link', { name: `Call the police · ${police}` })).toHaveAttribute('href', `tel:${police}`);
   });
 
   test('old citizen pages lead into the app', async ({ page }) => {

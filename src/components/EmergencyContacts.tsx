@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ReporterNotifications } from "@/components/ReporterNotifications";
+import { EMERGENCY_NUMBERS } from "@/lib/emergencyNumbers";
 
 // Import images
 import policeOfficerImage from "@/assets/police-officer-eg.jpg";
@@ -21,11 +22,12 @@ interface EmergencyContactProps {
   icon: React.ReactNode;
   title: string;
   description: string;
-  phoneNumber: string;
+  /** One call button per number: police alone, or fire and medical together */
+  numbers: { label: string; number: string }[];
   image: string;
 }
 
-const EmergencyContact = ({ type, icon, title, description, phoneNumber, image }: EmergencyContactProps) => {
+const EmergencyContact = ({ type, icon, title, description, numbers, image }: EmergencyContactProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -85,8 +87,8 @@ const EmergencyContact = ({ type, icon, title, description, phoneNumber, image }
     }
   };
 
-  const handleCall = () => {
-    window.open(`tel:${phoneNumber}`, '_self');
+  const handleCall = (number: string) => {
+    window.open(`tel:${number}`, '_self');
   };
 
   return (
@@ -107,15 +109,18 @@ const EmergencyContact = ({ type, icon, title, description, phoneNumber, image }
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        <Button 
-          variant="destructive" 
-          size="sm" 
-          onClick={handleCall}
-          className="w-full"
-        >
-          <Phone className="mr-2 h-4 w-4" />
-          {t('common:buttons.call')} {phoneNumber}
-        </Button>
+        {numbers.map(({ label, number }) => (
+          <Button
+            key={number}
+            variant="destructive"
+            size="sm"
+            onClick={() => handleCall(number)}
+            className="w-full"
+          >
+            <Phone className="mr-2 h-4 w-4" />
+            {numbers.length > 1 ? `${label} · ${number}` : `${t('common:buttons.call')} ${number}`}
+          </Button>
+        ))}
         
         <Dialog open={isOpen} onOpenChange={(open) => {
           setIsOpen(open);
@@ -243,7 +248,7 @@ const EmergencyContacts = () => {
       icon: <Shield className="h-5 w-5" />,
       title: t('emergency:police'),
       description: t('emergency:policeDescription'),
-      phoneNumber: '112',
+      numbers: [{ label: t('common:platform.police'), number: EMERGENCY_NUMBERS.police }],
       image: policeOfficerImage
     },
     {
@@ -251,7 +256,10 @@ const EmergencyContacts = () => {
       icon: <AlertTriangle className="h-5 w-5" />,
       title: t('emergency:emergencyServices'),
       description: t('emergency:emergencyServicesDescription'),
-      phoneNumber: '911',
+      numbers: [
+        { label: t('common:platform.fire'), number: EMERGENCY_NUMBERS.fire },
+        { label: t('common:platform.medical'), number: EMERGENCY_NUMBERS.medical },
+      ],
       image: emergencyServicesImage
     }
   ];

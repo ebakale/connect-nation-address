@@ -5,6 +5,7 @@ import { SiteLayout, Eyebrow, SectionHeading } from '@/components/site/SiteLayou
 import featureSearch from '@/assets/feature-address-search.jpg';
 import featureEmergency from '@/assets/feature-emergency-management.jpg';
 import featureRegistration from '@/assets/feature-address-registration.jpg';
+import { EMERGENCY_NUMBERS, EMERGENCY_SERVICES } from '@/lib/emergencyNumbers';
 
 /** The public website's home page ("/" in the web build). */
 const HomePage = () => {
@@ -210,11 +211,7 @@ const HomePage = () => {
           <aside className="bg-white border border-site-line p-6">
             <h2 className="font-display text-xl text-site-ink pb-3 border-b border-site-line">{t('common:site.home.numbers')}</h2>
             <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-              {[
-                ['114', t('common:platform.police', { defaultValue: 'Police' })],
-                ['115', t('common:platform.fire', { defaultValue: 'Fire' })],
-                ['116', t('common:platform.medical', { defaultValue: 'Medical' })],
-              ].map(([n, label]) => (
+              {EMERGENCY_SERVICES.map((service) => [EMERGENCY_NUMBERS[service], t(`common:platform.${service}`)]).map(([n, label]) => (
                 <div key={n} className="bg-site-ivory py-3">
                   <dt className="text-xs text-slate-600">{label}</dt>
                   <dd><a href={`tel:${n}`} className="font-display text-2xl text-site-red hover:underline">{n}</a></dd>
