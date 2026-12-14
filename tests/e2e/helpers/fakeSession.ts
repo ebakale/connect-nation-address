@@ -64,3 +64,9 @@ export async function signInAs(page: Page, roles: string[], tables: Record<strin
     [STORAGE_KEY, JSON.stringify(session)],
   );
 }
+
+/** For signed-out tests: no session, and every Supabase request gets an empty answer here. */
+export async function signedOut(page: Page) {
+  await page.route(`${SUPABASE_URL}/**`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+}

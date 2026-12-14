@@ -4,7 +4,6 @@ android {
     namespace = "com.lovable.connectnationaddress"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.lovable.connectnationaddress"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -14,6 +13,24 @@ android {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Two apps from one project (capacitor.config.ts, src/lib/appTarget.ts).
+    // Build one with `npm run app:citizen` or `npm run app:staff` first: that
+    // puts the matching web app into the project, which checkWebApp verifies.
+    flavorDimensions = ["app"]
+    productFlavors {
+        citizen {
+            dimension "app"
+            applicationId "gq.coneg.app"
+            resValue "string", "app_name", "ConEG"
+            resValue "string", "title_activity_main", "ConEG"
+        }
+        staff {
+            dimension "app"
+            applicationId "gq.coneg.staff"
+            resValue "string", "app_name", "ConEG Staff"
+            resValue "string", "title_activity_main", "ConEG Staff"
         }
     }
     buildTypes {
@@ -43,6 +60,27 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+
+// Stops a build when the web app in the project is the other app's, so the
+// ConEG Staff pages never ship under the ConEG store listing or the reverse.
+// The web build marks itself with <meta name="coneg-app"> (vite.config.ts).
+def checkWebApp(String flavor) {
+    def index = file('src/main/assets/public/index.html')
+    def built = 'none'
+    if (index.exists()) {
+        def match = index.text =~ /<meta name="coneg-app" content="([a-z]+)"/
+        built = match.find() ? match.group(1) : 'web'
+    }
+    if (built != flavor) {
+        throw new GradleException("The web app in this project is '${built}', not '${flavor}'. Run `npm run app:${flavor}` first.")
+    }
+}
+
+['citizen', 'staff'].each { flavor ->
+    tasks.matching { it.name ==~ /pre${flavor.capitalize()}(Debug|Release)Build/ }.configureEach {
+        doFirst { checkWebApp(flavor) }
+    }
+}
 
 try {
     def servicesJSON = file('google-services.json')

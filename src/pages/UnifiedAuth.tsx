@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { isCitizenApp, isStaffApp, startPath } from '@/lib/appTarget';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -69,7 +70,9 @@ const UnifiedAuth = () => {
 
   useEffect(() => {
     if (user && !roleLoading) {
-      if (isPoliceRole) {
+      if (isCitizenApp) {
+        navigate(startPath(), { replace: true });
+      } else if (isPoliceRole) {
         navigate('/police', { replace: true });
       } else if (isPostalRole) {
         navigate('/postal', { replace: true });
@@ -163,6 +166,8 @@ const UnifiedAuth = () => {
       {/* Header */}
       <header className="bg-card border-b border-border py-4 px-4 sm:px-6">
         <div className="max-w-lg mx-auto flex items-center justify-between">
+          {/* ConEG Staff starts here, so there is nothing to go back to */}
+          {isStaffApp ? <span /> : (
           <Button
             variant="ghost"
             size="sm"
@@ -172,6 +177,7 @@ const UnifiedAuth = () => {
             <ChevronLeft className="h-4 w-4 mr-1" />
             {t('common:buttons.back')}
           </Button>
+          )}
           
           <Badge 
             variant={isOnlineMode ? "success" : "warning"}
@@ -194,7 +200,7 @@ const UnifiedAuth = () => {
               <Globe className="h-10 w-10 text-primary" />
             </div>
             <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">ConEG</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{isStaffApp ? 'ConEG Staff' : 'ConEG'}</h1>
               <p className="text-muted-foreground">{t('auth:title')}</p>
               <p className="text-sm text-muted-foreground">
                 {isOnlineMode 
@@ -266,10 +272,13 @@ const UnifiedAuth = () => {
               ) : (
                 // Main Auth Forms
                 <Tabs defaultValue="signin" className="w-full">
+                  {/* Staff accounts are given roles by an administrator: ConEG Staff only signs in */}
+                  {!isStaffApp && (
                   <TabsList className="grid w-full grid-cols-2 h-10 mb-6">
                     <TabsTrigger value="signin" className="text-sm">{t('auth:signIn')}</TabsTrigger>
                     <TabsTrigger value="signup" className="text-sm">{t('auth:signUp')}</TabsTrigger>
                   </TabsList>
+                  )}
                 
                   <TabsContent value="signin" className="space-y-4 mt-0">
                     <form onSubmit={handleSignIn} className="space-y-4">

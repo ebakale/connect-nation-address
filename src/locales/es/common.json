@@ -697,6 +697,18 @@
     "myPickups": "Mis recogidas",
     "myPickupsHint": "Cambia o cancela una recogida antes de que la recojan."
   },
+  "otherApp": {
+    "staff": {
+      "title": "El trabajo del personal está en ConEG Staff",
+      "message": "Esta es la aplicación ConEG para el público. Los pedidos, incidentes, revisiones y el trabajo de campo están en la aplicación ConEG Staff.",
+      "back": "Ir al inicio de ConEG"
+    },
+    "citizen": {
+      "title": "ConEG Staff es para el personal",
+      "message": "Su cuenta no tiene un rol de personal. Use la aplicación ConEG para sus direcciones, emergencias y paquetes. Si debería tener un rol de personal, pídaselo a un administrador.",
+      "signOut": "Cerrar sesión"
+    }
+  },
   "staffMenu": {
     "appName": "ConEG Trabajo",
     "registry": "Registro",

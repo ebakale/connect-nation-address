@@ -1,7 +1,16 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+
+// Marks the page with the app it was built for (src/lib/appTarget.ts), so the
+// Android and iOS builds can check they are packaging the right one.
+const appTargetMeta = (target: string): Plugin => ({
+  name: 'coneg-app-target',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { name: 'coneg-app', content: target }, injectTo: 'head' },
+  ],
+});
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -11,6 +20,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    appTargetMeta(loadEnv(mode, process.cwd(), 'VITE_').VITE_APP_TARGET || 'web'),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),

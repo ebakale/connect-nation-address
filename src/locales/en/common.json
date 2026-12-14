@@ -698,6 +698,18 @@
     "myPickups": "My pickup requests",
     "myPickupsHint": "Change or cancel a pickup before it is collected."
   },
+  "otherApp": {
+    "staff": {
+      "title": "Staff work is in ConEG Staff",
+      "message": "This is the ConEG app for the public. Orders, incidents, reviews and field work are in the ConEG Staff app.",
+      "back": "Go to ConEG home"
+    },
+    "citizen": {
+      "title": "ConEG Staff is for staff",
+      "message": "Your account has no staff role. Use the ConEG app for your addresses, emergencies and parcels. If you should have a staff role, ask an administrator.",
+      "signOut": "Sign out"
+    }
+  },
   "staffMenu": {
     "appName": "ConEG Work",
     "registry": "Registry",

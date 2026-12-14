@@ -15,6 +15,8 @@ import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { ROUTE_ROLES } from "./lib/routeAccess";
 import { useUserRole, type UserRole } from "./hooks/useUserRole";
 import { AccessDenied } from "./components/AccessDenied";
+import { OtherAppNotice, StaffAppGate } from "./components/OtherAppNotice";
+import { isCitizenApp, isStaffApp, startPath } from "./lib/appTarget";
 
 // Each page is its own file, downloaded only when someone opens it.
 const Index = lazyWithRetry(() => import("./pages/Index"));
@@ -94,17 +96,26 @@ const ProtectedRoute = ({ children, roles }: { children: React.ReactNode; roles?
   return roles ? <RoleGate roles={roles}>{children}</RoleGate> : <>{children}</>;
 };
 
+// The citizen phone app ConEG has no staff pages: opening one says where staff work is.
+const staffPage = (page: React.ReactNode) =>
+  isCitizenApp ? <OtherAppNotice belongsTo="staff" /> : page;
+
+// The phone apps open on their own start page instead of the public website;
+// ConEG Staff lets only staff into the citizen pages (src/lib/appTarget.ts).
+const home = isCitizenApp || isStaffApp ? <Navigate to={startPath()} replace /> : <Index />;
+const citizenApp = isStaffApp ? <StaffAppGate><CitizenApp /></StaffAppGate> : <CitizenApp />;
+
 // Routes component that can use hooks safely
 const AppRoutes = () => {
   return (
     <div className="w-full max-w-full overflow-x-hidden">
       <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<Index />} />
+        <Route path="/" element={home} />
         <Route path="/auth" element={<UnifiedAuth />} />
         {/* Old module-picker page (made-up figures): signed-in users land on the dashboard instead */}
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/citizen/*" element={<CitizenApp />} />
+        <Route path="/citizen/*" element={citizenApp} />
         {/* Demo and sales material is not part of the live app; the pages stay in src/pages for internal use */}
         <Route path="/demo-presentation" element={<Navigate to="/documentation" replace />} />
         <Route path="/demo-script" element={<Navigate to="/documentation" replace />} />
@@ -112,15 +123,16 @@ const AppRoutes = () => {
         <Route path="/documentation" element={<Documentation />} />
         <Route path="/track" element={<TrackDelivery />} />
         
-        <Route path="/dashboard" element={<ProtectedRoute><UnifiedDashboard /></ProtectedRoute>} />
-        <Route path="/work" element={<ProtectedRoute><MyWorkPage /></ProtectedRoute>} />
-        <Route path="/map" element={<ProtectedRoute><MapPage /></ProtectedRoute>} />
-        <Route path="/field" element={<ProtectedRoute><FieldPage /></ProtectedRoute>} />
-        <Route path="/police" element={<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>} />
-        <Route path="/units-profiles" element={<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>} />
+        {/* In ConEG the citizen pages have their own profile and address book */}
+        <Route path="/dashboard" element={isCitizenApp ? <Navigate to="/citizen" replace /> : <ProtectedRoute><UnifiedDashboard /></ProtectedRoute>} />
+        <Route path="/work" element={staffPage(<ProtectedRoute><MyWorkPage /></ProtectedRoute>)} />
+        <Route path="/map" element={staffPage(<ProtectedRoute><MapPage /></ProtectedRoute>)} />
+        <Route path="/field" element={staffPage(<ProtectedRoute><FieldPage /></ProtectedRoute>)} />
+        <Route path="/police" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>)} />
+        <Route path="/units-profiles" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>)} />
         <Route path="/business/register" element={<ProtectedRoute><BusinessAddressRegistrationForm /></ProtectedRoute>} />
         <Route path="/my-businesses" element={<Navigate to="/citizen/addresses?show=businesses" replace />} />
-        <Route path="/postal" element={<ProtectedRoute roles={ROUTE_ROLES.postal}><PostalPage /></ProtectedRoute>} />
+        <Route path="/postal" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.postal}><PostalPage /></ProtectedRoute>)} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>

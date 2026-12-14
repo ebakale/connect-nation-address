@@ -1,6 +1,9 @@
 require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
 
 platform :ios, '15.0'
+
+# ConEG Staff builds with these (scripts/build-app.mjs); ConEG with Debug and Release
+project 'App', 'Debug-Staff' => :debug, 'Release-Staff' => :release
 use_frameworks!
 
 # workaround to avoid Xcode caching of Pods that requires

@@ -62,6 +62,15 @@ jobs:
       - name: Smoke tests
         run: bun run test:smoke
 
+      # The two phone apps (src/lib/appTarget.ts) are the same code built with
+      # VITE_APP_TARGET; their start pages and notices are checked on each build.
+      - name: Smoke tests for the phone apps
+        run: |
+          for app in citizen staff; do
+            VITE_APP_TARGET=$app bun run build
+            bunx playwright test -c tests/playwright.config.ts store-apps --project=chromium
+          done
+
       - name: Upload test report
         if: failure()
         uses: actions/upload-artifact@v7

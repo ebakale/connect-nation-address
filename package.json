@@ -12,6 +12,8 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "check:functions": "node scripts/check-edge-functions.mjs",
     "check:roles": "node scripts/check-role-groups.mjs",
+    "app:citizen": "node scripts/build-app.mjs citizen",
+    "app:staff": "node scripts/build-app.mjs staff",
     "test:smoke": "playwright test -c tests/playwright.config.ts smoke --project=chromium"
   },
   "dependencies": {

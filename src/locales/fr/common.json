@@ -697,6 +697,18 @@
     "myPickups": "Mes enlèvements",
     "myPickupsHint": "Modifiez ou annulez un enlèvement avant la collecte."
   },
+  "otherApp": {
+    "staff": {
+      "title": "Le travail du personnel est dans ConEG Staff",
+      "message": "Ceci est l'application ConEG pour le public. Les commandes, incidents, vérifications et le travail sur le terrain sont dans l'application ConEG Staff.",
+      "back": "Aller à l'accueil ConEG"
+    },
+    "citizen": {
+      "title": "ConEG Staff est réservé au personnel",
+      "message": "Votre compte n'a aucun rôle du personnel. Utilisez l'application ConEG pour vos adresses, urgences et colis. Si vous devriez avoir un rôle du personnel, demandez-le à un administrateur.",
+      "signOut": "Se déconnecter"
+    }
+  },
   "staffMenu": {
     "appName": "ConEG Travail",
     "registry": "Registre",
