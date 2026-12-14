@@ -133,13 +133,17 @@ export const useUserRole = () => {
   const rolesReady = !loading && (!user?.id || rolesLoadedFor === user.id);
   const hasAnyRole = (allowed: readonly NonNullable<UserRole>[]) => roles.some((r) => allowed.includes(r));
 
+  // Whether the user holds a role, whatever their highest one. Offline only the
+  // cached highest role may be known, so that counts too.
+  const holds = (r: NonNullable<UserRole>) => roles.includes(r) || role === r;
+
   // Role hierarchy checks
   const isAdmin = role === 'admin';
   const isModerator = role === 'moderator';
   const isNDAAAdmin = role === 'ndaa_admin';
-  const isRegistrar = role === 'registrar';
-  const isVerifier = role === 'verifier';
-  const isFieldAgent = role === 'field_agent';
+  const isRegistrar = holds('registrar');
+  const isVerifier = holds('verifier');
+  const isFieldAgent = holds('field_agent');
   const isPropertyClaimant = role === 'property_claimant';
   const isCitizen = role === 'citizen';
   const isPartner = role === 'partner';
@@ -149,7 +153,7 @@ export const useUserRole = () => {
   const isUser = role === 'user';
   
   // CAR role checks
-  const isCARAdmin = role === 'car_admin';
+  const isCARAdmin = holds('car_admin');
   
   // Verification domain checks (for unified verifier role)
   const getVerificationDomains = () => {
@@ -160,31 +164,31 @@ export const useUserRole = () => {
   
   const verificationDomains = getVerificationDomains();
   // Default verifiers to both NAR and CAR when no explicit verification_domain is set
-  const canVerifyNAR = role === 'verifier' && 
+  const canVerifyNAR = isVerifier && 
     (verificationDomains.includes('nar') || verificationDomains.includes('both') || verificationDomains.length === 0);
-  const canVerifyCAR = role === 'verifier' && 
+  const canVerifyCAR = isVerifier && 
     (verificationDomains.includes('car') || verificationDomains.includes('both') || verificationDomains.length === 0);
   
   // Backwards compatibility - isResidencyVerifier now checks verification domain
   const isResidencyVerifier = canVerifyCAR;
   
   // Police role checks
-  const isPoliceOperator = role === 'police_operator';
-  const isPoliceSupervisor = role === 'police_supervisor';
-  const isPoliceDispatcher = role === 'police_dispatcher';
-  const isPoliceAdmin = role === 'police_admin';
+  const isPoliceOperator = holds('police_operator');
+  const isPoliceSupervisor = holds('police_supervisor');
+  const isPoliceDispatcher = holds('police_dispatcher');
+  const isPoliceAdmin = holds('police_admin');
   const isPoliceRole = isPoliceOperator || isPoliceSupervisor || isPoliceDispatcher || isPoliceAdmin;
   
   // Postal role checks
-  const isPostalClerk = role === 'postal_clerk';
-  const isPostalAgent = role === 'postal_agent';
-  const isPostalDispatcher = role === 'postal_dispatcher';
-  const isPostalSupervisor = role === 'postal_supervisor';
+  const isPostalClerk = holds('postal_clerk');
+  const isPostalAgent = holds('postal_agent');
+  const isPostalDispatcher = holds('postal_dispatcher');
+  const isPostalSupervisor = holds('postal_supervisor');
   const isPostalRole = isPostalClerk || isPostalAgent || isPostalDispatcher || isPostalSupervisor;
 
   // Access level checks - clearly differentiated
-  const hasNDAAAccess = role === 'ndaa_admin'; // Highest authority - National Digital Address Authority
-  const hasSystemAdminAccess = role === 'admin'; // System administration
+  const hasNDAAAccess = holds('ndaa_admin'); // Highest authority - National Digital Address Authority
+  const hasSystemAdminAccess = holds('admin'); // System administration
   const hasAdminAccess = hasNDAAAccess || hasSystemAdminAccess; // General admin access (backwards compatibility)
   const hasRegistrarAccess = hasAdminAccess || role === 'registrar';
   const hasVerifierAccess = hasRegistrarAccess || role === 'verifier';

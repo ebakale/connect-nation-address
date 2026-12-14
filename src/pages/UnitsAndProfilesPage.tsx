@@ -1,20 +1,21 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { UnitManagementDashboard } from '@/components/UnitManagementDashboard';
 import { OfficerProfileDashboard } from '@/components/OfficerProfileDashboard';
 import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ROUTE_ROLES } from '@/lib/routeAccess';
+import { StaffLayout } from '@/components/staff/StaffLayout';
 
+// Police units and officer profiles, inside the ConEG Work layout. The staff menu
+// picks which one (?tab=units or ?tab=officers).
 export const UnitsAndProfilesPage: React.FC = () => {
   const { loading, hasAnyRole } = useUserRole();
   const navigate = useNavigate();
   const { t } = useTranslation(['common', 'dashboard']);
-  const [activeTab, setActiveTab] = useState('units');
+  const [searchParams] = useSearchParams();
+  const tab = searchParams.get('tab') === 'officers' ? 'officers' : 'units';
 
   if (loading) {
     return (
@@ -43,40 +44,17 @@ export const UnitsAndProfilesPage: React.FC = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <Button variant="outline" size="sm" onClick={() => navigate('/police')}>
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('back')}
-        </Button>
-        <div>
-          <h1 className="text-2xl font-bold">{t('dashboard:unitsProfiles.supervisorManagement')}</h1>
-          <p className="text-muted-foreground">{t('dashboard:unitsProfiles.manageUnitsAndProfiles')}</p>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="flex w-full">
-          <TabsTrigger value="units" className="flex items-center gap-2 flex-1">
-            <Shield className="h-4 w-4" />
-            {t('dashboard:unitsProfiles.unitManagement')}
-          </TabsTrigger>
-          <TabsTrigger value="officers" className="flex items-center gap-2 flex-1">
-            <Users className="h-4 w-4 flex-shrink-0" />
-            <span className="whitespace-nowrap">{t('dashboard:unitsProfiles.officerProfilesPerformance')}</span>
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="units" className="mt-6">
+    <StaffLayout
+      title={tab === 'units' ? t('dashboard:unitsProfiles.unitManagement') : t('dashboard:unitsProfiles.officerProfilesPerformance')}
+      activeItemId={`emergency:${tab}`}
+    >
+      <div className="mx-auto max-w-7xl">
+        {tab === 'units' ? (
           <UnitManagementDashboard onClose={() => navigate('/police')} />
-        </TabsContent>
-
-        <TabsContent value="officers" className="mt-6">
+        ) : (
           <OfficerProfileDashboard onClose={() => navigate('/police')} />
-        </TabsContent>
-      </Tabs>
-    </div>
+        )}
+      </div>
+    </StaffLayout>
   );
 };

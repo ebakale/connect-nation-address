@@ -2,8 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { DashboardSidebar } from '@/components/DashboardSidebar';
+import { StaffLayout } from '@/components/staff/StaffLayout';
 import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
@@ -11,13 +10,13 @@ import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, Uni
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { OverviewView } from './unified-dashboard/OverviewView';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
-import { DashboardHeader } from './unified-dashboard/DashboardHeader';
 
 // Main dashboard for citizens, field agents, verifiers, registrars and admins. State and actions live in useUnifiedDashboard; larger views are their own files in ./unified-dashboard.
 const UnifiedDashboard = () => {
   const dashboard = useUnifiedDashboard();
   const {
     activeView,
+    getViewTitle,
     handleSidebarNavigation,
     loading,
     selectedAddress,
@@ -262,35 +261,18 @@ const UnifiedDashboard = () => {
   };
 
   return (
-    <SidebarProvider defaultOpen={true}>
-      <div className="min-h-screen w-full flex bg-background overflow-x-hidden">
-        <DashboardSidebar 
-          onNavigationClick={handleSidebarNavigation}
-          pendingCount={stats.pendingApprovals}
-          activeItemId={activeView}
-        />
-        
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-          {/* Header */}
-          <DashboardHeader dashboard={dashboard} />
+    <StaffLayout
+      title={getViewTitle()}
+      activeItemId={`registry:${activeView}`}
+      badges={{ 'registry:verification-queue': stats.pendingApprovals }}
+    >
+      <Suspense fallback={<SectionLoader />}>
+        {renderActiveView()}
+      </Suspense>
 
-          {/* Main Content */}
-          <main className="flex-1 overflow-x-hidden overflow-y-auto">
-            <div className="p-4 sm:p-6 max-w-full animate-fade-in">
-              <Suspense fallback={<SectionLoader />}>
-                {renderActiveView()}
-              </Suspense>
-            </div>
-          </main>
-        </div>
-
-        {/* Onboarding Walkthrough */}
-        <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />
-
-        {/* Keyboard Shortcuts Dialog */}
-        <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
-      </div>
-    </SidebarProvider>
+      <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />
+      <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+    </StaffLayout>
   );
 };
 

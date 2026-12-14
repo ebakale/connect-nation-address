@@ -697,5 +697,16 @@
     "openAppHint": "Your own addresses, deliveries and emergency help are in the ConEG app.",
     "myPickups": "My pickup requests",
     "myPickupsHint": "Change or cancel a pickup before it is collected."
+  },
+  "staffMenu": {
+    "appName": "ConEG Work",
+    "registry": "Registry",
+    "administration": "Administration",
+    "emergency": "Emergency",
+    "postal": "Postal",
+    "yours": "Yours",
+    "overview": "Overview",
+    "policeAdmin": "Police administration",
+    "postalAdmin": "Postal administration"
   }
 }

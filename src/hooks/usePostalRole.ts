@@ -4,14 +4,9 @@ import { ROUTE_ROLES } from '@/lib/routeAccess';
 export type PostalRole = 'postal_clerk' | 'postal_agent' | 'postal_dispatcher' | 'postal_supervisor' | null;
 
 export const usePostalRole = () => {
-  const { role, loading, roleMetadata, hasAnyRole } = useUserRole();
+  const { role, loading, roleMetadata, hasAnyRole, isPostalClerk, isPostalAgent, isPostalDispatcher, isPostalSupervisor, isAdmin } = useUserRole();
   
-  // Check if user has any postal role
-  const isPostalClerk = role === 'postal_clerk';
-  const isPostalAgent = role === 'postal_agent';
-  const isPostalDispatcher = role === 'postal_dispatcher';
-  const isPostalSupervisor = role === 'postal_supervisor';
-  const isAdmin = role === 'admin';
+  // Postal role flags count any role the user holds (see useUserRole)
   
   // Any postal role or admin, not just the highest-priority role (see ROUTE_ROLES)
   const hasPostalAccess = hasAnyRole(ROUTE_ROLES.postal);

@@ -1,7 +1,7 @@
 // State, data loading and actions for UnifiedDashboard.
 // Part of UnifiedDashboard (../UnifiedDashboard.tsx).
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { DashboardStats, PendingRequest, SearchResult } from './types';
+import { useStaffMenu } from '@/hooks/useStaffMenu';
+import { SHARED_DASHBOARD_VIEWS, firstWorkPlace, hasRegistryWork } from '@/lib/staffMenu';
 
 export const useUnifiedDashboard = () => {
   const { 
@@ -44,21 +46,35 @@ export const useUnifiedDashboard = () => {
     m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
   );
 
-  // Route users to the appropriate dashboard based on their primary role.
-  // Pure citizens (no admin/operational roles) go to the citizen portal.
+  // Pure citizens (no admin/operational roles) go to the citizen app.
   const isPureCitizen = isCitizen && !hasAdminAccess && !isVerifier && !isFieldAgent && !isRegistrar && !isCarAdmin && !isResidencyVerifier && !isNARAuthority;
 
+  // The view is in the page address (?view=...), so the staff menu can link to it
+  // and the back button works. Without one, each role starts where it works most.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const defaultView = isNARAuthority ? 'nar-authority-dashboard'
+    : isRegistrar && !hasAdminAccess ? 'registrar-dashboard'
+    : isResidencyVerifier ? 'residency-verification'
+    : 'overview';
+  const activeView = searchParams.get('view') || defaultView;
+  const setActiveView = useCallback((view: string) => setSearchParams({ view }), [setSearchParams]);
+
+  // Staff with no registry work (police or postal only) belong in their own area;
+  // they may still open their profile and address book here.
+  const staffAreas = useStaffMenu();
   useEffect(() => {
-    if (!loading) {
-      if (isPoliceRole) {
-        navigate('/police', { replace: true });
-      } else if (isPostalRole) {
-        navigate('/postal', { replace: true });
-      } else if (isPureCitizen) {
-        navigate('/citizen', { replace: true });
-      }
+    if (loading) return;
+    if (isPureCitizen) {
+      navigate('/citizen', { replace: true });
+      return;
     }
-  }, [loading, isPoliceRole, isPostalRole, isPureCitizen, navigate]);
+    const view = searchParams.get('view');
+    const sharedView = !!view && (SHARED_DASHBOARD_VIEWS as readonly string[]).includes(view);
+    const workPlace = firstWorkPlace(staffAreas);
+    if (!hasRegistryWork(staffAreas) && !sharedView && workPlace) {
+      navigate(workPlace, { replace: true });
+    }
+  }, [loading, isPureCitizen, staffAreas, searchParams, navigate]);
 
   // Stats state
   const [stats, setStats] = useState<DashboardStats>({
@@ -85,8 +101,6 @@ export const useUnifiedDashboard = () => {
   const [showPendingRequests, setShowPendingRequests] = useState(false);
   const [userProfile, setUserProfile] = useState<{full_name: string | null; email: string | null} | null>(null);
 
-  // Active view state
-  const [activeView, setActiveView] = useState('overview');
   const [selectedAddress, setSelectedAddress] = useState<SearchResult | null>(null);
   const [showMapView, setShowMapView] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
@@ -98,16 +112,7 @@ export const useUnifiedDashboard = () => {
     { key: '/', ctrl: true, handler: () => setShortcutsOpen(true), description: 'Show shortcuts', category: 'General' },
   ]);
 
-  // Read section from navigation state (e.g. coming from police dashboard sidebar)
   const location = useLocation();
-  useEffect(() => {
-    const section = (location.state as any)?.section;
-    if (section) {
-      setActiveView(section);
-      // Clear the state so it doesn't persist on refresh
-      window.history.replaceState({}, document.title);
-    }
-  }, [location.state]);
 
   // Empty-state buttons inside shared components ask for a view by firing this event.
   useEffect(() => {
@@ -117,20 +122,8 @@ export const useUnifiedDashboard = () => {
     };
     window.addEventListener('navigate-dashboard', onNavigate);
     return () => window.removeEventListener('navigate-dashboard', onNavigate);
-  }, []);
+  }, [setActiveView]);
 
-  // Auto-open specific dashboards for different roles
-  useEffect(() => {
-    if (!loading && !(location.state as any)?.section) {
-      if (isNARAuthority) {
-        setActiveView('nar-authority-dashboard');
-      } else if (isRegistrar && !hasAdminAccess) {
-        setActiveView('registrar-dashboard');
-      } else if (isResidencyVerifier) {
-        setActiveView('residency-verification');
-      }
-    }
-  }, [loading, isNARAuthority, isRegistrar, hasAdminAccess, isResidencyVerifier]);
 
   // Fetch dashboard statistics
   useEffect(() => {

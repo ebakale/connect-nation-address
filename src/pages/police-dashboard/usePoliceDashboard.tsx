@@ -1,7 +1,7 @@
 // State, data loading and actions for PoliceDashboard.
 // Part of PoliceDashboard (../PoliceDashboard.tsx).
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,9 +14,8 @@ export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { role, roles, loading, hasPoliceAccess, isUnitLead } = useUserRole();
-  // useUserRole's is* flags describe only the highest-priority role. Here every
-  // role counts, so a user with several (e.g. admin + police_supervisor) gets the
-  // views of each; the checks below already let the broadest role win.
+  // Every role counts, so a user with several (e.g. admin + police_supervisor)
+  // gets the views of each; the checks below already let the broadest role win.
   const isAdmin = roles.includes('admin');
   const isPoliceAdmin = roles.includes('police_admin');
   const isPoliceSupervisor = roles.includes('police_supervisor');
@@ -26,7 +25,18 @@ export const usePoliceDashboard = () => {
   const { t } = useTranslation('emergency');
   
   // Dashboard state
-  const [activeTab, setActiveTab] = useState<string>('');
+  // The open tab is in the page address (?tab=...), so the staff menu can link to it.
+  // Without one, each role starts where it works most.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const defaultTab =
+    isPoliceOperator && !hasPoliceAdminAccess && !isPoliceSupervisor ? 'field'
+    : isPoliceDispatcher ? 'dispatch'
+    : isPoliceSupervisor && !hasPoliceAdminAccess ? 'coordination'
+    : hasPoliceAdminAccess ? 'admin'
+    : isAdmin ? 'dispatch'
+    : '';
+  const activeTab = searchParams.get('tab') || defaultTab;
+  const setActiveTab = useCallback((tab: string) => setSearchParams({ tab }), [setSearchParams]);
   const [showMap, setShowMap] = useState(false);
   const [showUnitsOverview, setShowUnitsOverview] = useState(false);
   const [incidents, setIncidents] = useState<EmergencyIncident[]>([]);
@@ -74,22 +84,6 @@ export const usePoliceDashboard = () => {
     
     fetchProfile();
   }, [user?.id]);
-  // Set default tab based on user role
-  useEffect(() => {
-    if (!activeTab && role) {
-      if (isPoliceOperator && !hasPoliceAdminAccess && !isPoliceSupervisor) {
-        setActiveTab('field'); // Only field officers see their unit assignments
-      } else if (isPoliceDispatcher) {
-        setActiveTab('dispatch'); // Dispatchers see command center first
-      } else if (isPoliceSupervisor && !hasPoliceAdminAccess) {
-        setActiveTab('coordination'); // Supervisors see coordination first (no unit assignment)
-      } else if (hasPoliceAdminAccess) {
-        setActiveTab('admin'); // Police admins see admin first
-      } else if (isAdmin) {
-        setActiveTab('dispatch'); // Admins see command center first
-      }
-    }
-  }, [role, activeTab, isPoliceOperator, isPoliceDispatcher, isPoliceSupervisor, isPoliceAdmin, isAdmin, hasPoliceAdminAccess]);
 
   // Initialize operator session
   useEffect(() => {

@@ -696,5 +696,16 @@
     "openAppHint": "Vos adresses, colis et l'aide d'urgence sont dans l'application ConEG.",
     "myPickups": "Mes enlèvements",
     "myPickupsHint": "Modifiez ou annulez un enlèvement avant la collecte."
+  },
+  "staffMenu": {
+    "appName": "ConEG Travail",
+    "registry": "Registre",
+    "administration": "Administration",
+    "emergency": "Urgences",
+    "postal": "Poste",
+    "yours": "Personnel",
+    "overview": "Vue d'ensemble",
+    "policeAdmin": "Administration de la police",
+    "postalAdmin": "Administration postale"
   }
 }

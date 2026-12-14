@@ -66,7 +66,7 @@ test.describe('Smoke: citizen app', () => {
     // Skip the first-visit walkthrough, which would cover the menu
     await page.addInitScript(() => window.localStorage.setItem('onboarding_completed_00000000-0000-4000-8000-000000000001', 'true'));
     await page.goto('/dashboard');
-    await expect(page.getByRole('button', { name: 'My ConEG' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'My ConEG' }).first()).toBeVisible();
     await expect(page.getByText('My Deliveries', { exact: true })).toHaveCount(0);
   });
 });

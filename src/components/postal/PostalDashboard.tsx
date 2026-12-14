@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
 import { useAgentDeliveries } from '@/hooks/useAgentDeliveries';
@@ -20,7 +19,12 @@ import { ReturnOrdersList } from './ReturnOrdersList';
 import { CODManagement } from './CODManagement';
 import { BulkImportDialog } from './BulkImportDialog';
 import { FixMissingNARAddress } from '@/components/admin/FixMissingNARAddress';
-export const PostalDashboard = () => {
+interface PostalDashboardProps {
+  /** The section to show, chosen in the staff menu (see PostalPage) */
+  tab: string;
+}
+
+export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
   const { t } = useTranslation('postal');
   const { 
     isPostalClerk, isPostalAgent, isPostalDispatcher, isPostalSupervisor, isAdmin,
@@ -29,7 +33,6 @@ export const PostalDashboard = () => {
   const { stats: globalStats } = useDeliveryOrders();
   const { stats: agentStats } = useAgentDeliveries();
   
-  const [activeTab, setActiveTab] = useState(isPostalAgent ? 'my-deliveries' : 'overview');
   const [showNewOrderForm, setShowNewOrderForm] = useState(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
 
@@ -48,7 +51,9 @@ export const PostalDashboard = () => {
     { key: 'returned', icon: RotateCcw, value: globalStats?.returned || 0, color: 'text-muted-foreground' },
   ];
 
-  const statCards = isPostalAgent ? agentStatCards : globalStatCards;
+  // Agents see their own deliveries; anyone who also holds an office role sees the office view
+  const agentOnly = isPostalAgent && !(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin);
+  const statCards = agentOnly ? agentStatCards : globalStatCards;
   const canManagePickups = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageReturns = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageCOD = isPostalSupervisor || isAdmin;
@@ -57,13 +62,7 @@ export const PostalDashboard = () => {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('dashboard')}</h1>
-          <p className="text-sm text-muted-foreground">
-            {isPostalAgent ? t('agentView') : t('module')}
-          </p>
-        </div>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4">
         <div className="flex flex-wrap gap-2">
           {canBulkImport && (
             <Button variant="outline" onClick={() => setShowBulkImport(true)} className="w-full sm:w-auto">
@@ -81,7 +80,7 @@ export const PostalDashboard = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className={`grid gap-3 sm:gap-4 ${isPostalAgent ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'}`}>
+      <div className={`grid gap-3 sm:gap-4 ${agentOnly ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'}`}>
         {statCards.map((stat) => (
           <Card key={stat.key} className="shadow-sm">
             <CardContent className="p-3 sm:p-4">
@@ -98,23 +97,9 @@ export const PostalDashboard = () => {
       </div>
 
       {/* Main Content Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 overflow-hidden">
-        <ResponsiveTabsList
-          tabs={[
-            { value: 'overview', label: t('navigation.orders'), icon: <Package className="h-4 w-4" />, condition: !isPostalAgent },
-            { value: 'my-deliveries', label: t('navigation.myDeliveries'), icon: <Truck className="h-4 w-4" />, condition: isPostalAgent },
-            { value: 'assignments', label: t('navigation.assignments'), icon: <Users className="h-4 w-4" />, condition: canAssignOrders },
-            { value: 'pickups', label: t('pickup.title'), icon: <Calendar className="h-4 w-4" />, condition: canManagePickups },
-            { value: 'returns', label: t('returns.title'), icon: <Undo2 className="h-4 w-4" />, condition: canManageReturns },
-            { value: 'cod', label: t('cod.title'), icon: <DollarSign className="h-4 w-4" />, condition: canManageCOD },
-            { value: 'reports', label: t('navigation.reports'), icon: <BarChart3 className="h-4 w-4" />, condition: canViewReports },
-            { value: 'admin', label: t('navigation.admin'), icon: <Settings className="h-4 w-4" />, condition: isPostalSupervisor || isAdmin },
-          ]}
-          value={activeTab}
-          onValueChange={setActiveTab}
-        />
+      <Tabs value={tab} className="space-y-4 overflow-hidden">
 
-        {!isPostalAgent && (
+        {!agentOnly && (
           <TabsContent value="overview" className="space-y-4">
             <DeliveryOrdersList />
           </TabsContent>

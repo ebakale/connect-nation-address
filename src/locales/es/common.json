@@ -696,5 +696,16 @@
     "openAppHint": "Tus direcciones, envíos y la ayuda de emergencia están en la app ConEG.",
     "myPickups": "Mis recogidas",
     "myPickupsHint": "Cambia o cancela una recogida antes de que la recojan."
+  },
+  "staffMenu": {
+    "appName": "ConEG Trabajo",
+    "registry": "Registro",
+    "administration": "Administración",
+    "emergency": "Emergencias",
+    "postal": "Correos",
+    "yours": "Lo tuyo",
+    "overview": "Resumen",
+    "policeAdmin": "Administración policial",
+    "postalAdmin": "Administración postal"
   }
 }
