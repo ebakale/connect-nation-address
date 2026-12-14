@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { Home, Search, FileText, MapPin, QrCode, Building2, Users, Shield } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function CitizenGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Citizen User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for citizens using the National Address System (Updated Dec 2025)</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.citizen.citizenUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.citizen.completeGuideForCitizensUsing')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Home className="h-5 w-5" />
-          Getting Started
+          {t('guides.citizen.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Welcome!</strong> The Biakam National Address System allows you to search for addresses, request new address creation, declare your residence, register businesses, and manage your household.</p>
-          <p><strong>Access:</strong> Visit the Public Portal (no login) or Citizen Portal (with account)</p>
-          <p><strong>Registration:</strong> Create a free account to access full features including CAR declarations and business registration</p>
+          <p><strong>{t('guides.citizen.welcome')}</strong>{' '}{t('guides.citizen.theBiakamNationalAddressSystem')}</p>
+          <p><strong>{t('guides.citizen.access')}</strong>{' '}{t('guides.citizen.visitThePublicPortalNo')}</p>
+          <p><strong>{t('guides.citizen.registration')}</strong>{' '}{t('guides.citizen.createAFreeAccountTo')}</p>
         </div>
       </Card>
 
@@ -26,36 +29,36 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <FileText className="h-5 w-5" />
-          Unified Address Request
+          {t('guides.citizen.unifiedAddressRequest')}
         </h2>
         <div className="space-y-4">
-          <p>The Unified Address Request wizard guides you through all address-related actions in one place:</p>
+          <p>{t('guides.citizen.theUnifiedAddressRequestWizard')}</p>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Address Lookup</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step1AddressLookup')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Search for existing address by UAC code</li>
-              <li>If found, proceed to declare it as your residence or register a business</li>
-              <li>If not found, you can request creation of a new address (NAR request)</li>
+              <li>{t('guides.citizen.searchForExistingAddressBy')}</li>
+              <li>{t('guides.citizen.ifFoundProceedToDeclare')}</li>
+              <li>{t('guides.citizen.ifNotFoundYouCan')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Choose Action</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step2ChooseAction')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li><strong>Declare as Residence (CAR):</strong> Link this address to your profile</li>
-              <li><strong>Register Business:</strong> Register your business at this location</li>
-              <li><strong>Request New Address:</strong> If address doesn't exist in system</li>
+              <li><strong>{t('guides.citizen.declareAsResidenceCar')}</strong>{' '}{t('guides.citizen.linkThisAddressToYour')}</li>
+              <li><strong>{t('guides.citizen.registerBusiness')}</strong>{' '}{t('guides.citizen.registerYourBusinessAtThis')}</li>
+              <li><strong>{t('guides.citizen.requestNewAddress')}</strong>{' '}{t('guides.citizen.ifAddressDoesnTExist')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Complete Form</h3>
-            <p>Fill in the required details based on your selected action</p>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step3CompleteForm')}</h3>
+            <p>{t('guides.citizen.fillInTheRequiredDetails')}</p>
           </div>
 
           <div className="bg-muted p-4 rounded-lg">
-            <p className="text-sm"><strong>💡 Tip:</strong> If you're declaring an address linked to a verified NAR address, your CAR declaration may be auto-approved instantly!</p>
+            <p className="text-sm"><strong>{t('guides.citizen.tip')}</strong>{' '}{t('guides.citizen.ifYouReDeclaringAn')}</p>
           </div>
         </div>
       </Card>
@@ -64,40 +67,40 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Search className="h-5 w-5" />
-          Searching for Addresses
+          {t('guides.citizen.searchingForAddresses')}
         </h2>
         <div className="space-y-4">
-          <p>Find any published address in the national registry:</p>
+          <p>{t('guides.citizen.findAnyPublishedAddressIn')}</p>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Search by UAC (Unified Address Code)</h3>
-            <p className="mb-2">The most accurate way to find an address:</p>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.searchByUacUnifiedAddress')}</h3>
+            <p className="mb-2">{t('guides.citizen.theMostAccurateWayTo')}</p>
             <ol className="list-decimal list-inside space-y-1 ml-2">
-              <li>Enter the UAC code (format: GQ-BN-MAL-XXXXXX-XX)</li>
-              <li>Click "Search"</li>
-              <li>View complete address details and map location</li>
+              <li>{t('guides.citizen.enterTheUacCodeFormat')}</li>
+              <li>{t('guides.citizen.clickSearch')}</li>
+              <li>{t('guides.citizen.viewCompleteAddressDetailsAnd')}</li>
             </ol>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Search by Address Components</h3>
-            <p className="mb-2">Search using street, city, or region:</p>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.searchByAddressComponents')}</h3>
+            <p className="mb-2">{t('guides.citizen.searchUsingStreetCityOr')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Type street name, building, or landmark</li>
-              <li>Select city and/or region to narrow results</li>
-              <li>View matching addresses in list and map</li>
-              <li>Click any result for full details</li>
+              <li>{t('guides.citizen.typeStreetNameBuildingOr')}</li>
+              <li>{t('guides.citizen.selectCityAndOrRegion')}</li>
+              <li>{t('guides.citizen.viewMatchingAddressesInList')}</li>
+              <li>{t('guides.citizen.clickAnyResultForFull')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">QR Code Search</h3>
-            <p className="mb-2">Scan a building's QR code:</p>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.qrCodeSearch')}</h3>
+            <p className="mb-2">{t('guides.citizen.scanABuildingSQr')}</p>
             <ol className="list-decimal list-inside space-y-1 ml-2">
-              <li>Click "Scan QR Code" button</li>
-              <li>Allow camera permissions</li>
-              <li>Point camera at QR code</li>
-              <li>Address details appear automatically</li>
+              <li>{t('guides.citizen.clickScanQrCodeButton')}</li>
+              <li>{t('guides.citizen.allowCameraPermissions')}</li>
+              <li>{t('guides.citizen.pointCameraAtQrCode')}</li>
+              <li>{t('guides.citizen.addressDetailsAppearAutomatically')}</li>
             </ol>
           </div>
         </div>
@@ -107,46 +110,46 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Building2 className="h-5 w-5" />
-          Business Address Registration
+          {t('guides.citizen.businessAddressRegistration')}
         </h2>
         <div className="space-y-4">
-          <p>Register your business to appear in the public Business Directory:</p>
+          <p>{t('guides.citizen.registerYourBusinessToAppear')}</p>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Access via Unified Address Request</h3>
-            <p>Start from the dashboard and select "Register Business" option</p>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step1AccessViaUnified')}</h3>
+            <p>{t('guides.citizen.startFromTheDashboardAnd')}</p>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Select Address</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step2SelectAddress')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Search for existing address by UAC</li>
-              <li>Or request creation of new address if not found</li>
+              <li>{t('guides.citizen.searchForExistingAddressBy2')}</li>
+              <li>{t('guides.citizen.orRequestCreationOfNew')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Business Information (Required)</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step3BusinessInformationRequired')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li><strong>Organization Name:</strong> Official business name</li>
-              <li><strong>Business Category:</strong> retail, restaurant, healthcare, etc.</li>
-              <li><strong>Contact Details:</strong> Phone, email, website</li>
-              <li><strong>Services:</strong> What your business offers</li>
-              <li><strong>Operating Hours:</strong> When you're open</li>
+              <li><strong>{t('guides.citizen.organizationName')}</strong>{' '}{t('guides.citizen.officialBusinessName')}</li>
+              <li><strong>{t('guides.citizen.businessCategory')}</strong>{' '}{t('guides.citizen.retailRestaurantHealthcareEtc')}</li>
+              <li><strong>{t('guides.citizen.contactDetails')}</strong>{' '}{t('guides.citizen.phoneEmailWebsite')}</li>
+              <li><strong>{t('guides.citizen.services')}</strong>{' '}{t('guides.citizen.whatYourBusinessOffers')}</li>
+              <li><strong>{t('guides.citizen.operatingHours')}</strong>{' '}{t('guides.citizen.whenYouReOpen')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 4: Approval & Directory Listing</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.step4ApprovalDirectoryListing')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Business addresses are auto-published when approved</li>
-              <li>Your business appears in the public Business Directory</li>
-              <li>Customers can find you via search</li>
+              <li>{t('guides.citizen.businessAddressesAreAutoPublished')}</li>
+              <li>{t('guides.citizen.yourBusinessAppearsInThe')}</li>
+              <li>{t('guides.citizen.customersCanFindYouVia')}</li>
             </ul>
           </div>
 
           <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg">
-            <p className="text-sm"><strong>⚠️ Important:</strong> Organization name and business category are required. Incomplete registrations cannot be approved.</p>
+            <p className="text-sm"><strong>{t('guides.citizen.important')}</strong>{' '}{t('guides.citizen.organizationNameAndBusinessCategory')}</p>
           </div>
         </div>
       </Card>
@@ -155,45 +158,45 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          Managing Your Personal Addresses (CAR)
+          {t('guides.citizen.managingYourPersonalAddressesCar')}
         </h2>
         <div className="space-y-3">
-          <p><strong>CAR (Citizen Address Repository):</strong> Declare and manage your home and work addresses</p>
+          <p><strong>{t('guides.citizen.carCitizenAddressRepository')}</strong>{' '}{t('guides.citizen.declareAndManageYourHome')}</p>
 
-          <h3 className="font-semibold mt-4">Setting Your Primary Address:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.settingYourPrimaryAddress')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Log in to the Citizen Portal</li>
-            <li>Navigate to "My Addresses" or use Unified Address Request</li>
-            <li>Click "Set Primary Address"</li>
-            <li>Enter the UAC of your home address (if it exists in NAR)</li>
-            <li>Specify scope:
+            <li>{t('guides.citizen.logInToTheCitizen')}</li>
+            <li>{t('guides.citizen.navigateToMyAddressesOr')}</li>
+            <li>{t('guides.citizen.clickSetPrimaryAddress')}</li>
+            <li>{t('guides.citizen.enterTheUacOfYour')}</li>
+            <li>{t('guides.citizen.specifyScope')}
               <ul className="list-disc list-inside ml-4 mt-1">
-                <li><strong>Building:</strong> You live in the whole building</li>
-                <li><strong>Unit:</strong> You live in a specific apartment/unit</li>
+                <li><strong>{t('guides.citizen.building')}</strong>{' '}{t('guides.citizen.youLiveInTheWhole')}</li>
+                <li><strong>{t('guides.citizen.unit')}</strong>{' '}{t('guides.citizen.youLiveInASpecific')}</li>
               </ul>
             </li>
-            <li>Add unit UAC if applicable (apartment number, etc.)</li>
-            <li>Select occupant type (Owner, Tenant, etc.)</li>
-            <li>Click "Save" - address is pending verification or auto-approved</li>
+            <li>{t('guides.citizen.addUnitUacIfApplicable')}</li>
+            <li>{t('guides.citizen.selectOccupantTypeOwnerTenant')}</li>
+            <li>{t('guides.citizen.clickSaveAddressIsPending')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Adding Secondary Addresses:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.addingSecondaryAddresses')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Work address, vacation home, etc.</li>
-            <li>Follow same process as primary address</li>
-            <li>Mark address kind as "Secondary"</li>
-            <li>Can have multiple secondary addresses</li>
+            <li>{t('guides.citizen.workAddressVacationHomeEtc')}</li>
+            <li>{t('guides.citizen.followSameProcessAsPrimary')}</li>
+            <li>{t('guides.citizen.markAddressKindAsSecondary')}</li>
+            <li>{t('guides.citizen.canHaveMultipleSecondaryAddresses')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Address Verification Status:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.addressVerificationStatus')}</h3>
           <ul className="space-y-1 ml-4">
-            <li><strong className="text-yellow-600">Self-Declared:</strong> Awaiting verification</li>
-            <li><strong className="text-green-600">Confirmed:</strong> Verified and active</li>
-            <li><strong className="text-red-600">Rejected:</strong> Issues found, needs correction</li>
+            <li><strong className="text-yellow-600">{t('guides.citizen.selfDeclared')}</strong>{' '}{t('guides.citizen.awaitingVerification')}</li>
+            <li><strong className="text-green-600">{t('guides.citizen.confirmed')}</strong>{' '}{t('guides.citizen.verifiedAndActive')}</li>
+            <li><strong className="text-red-600">{t('guides.citizen.rejected')}</strong>{' '}{t('guides.citizen.issuesFoundNeedsCorrection')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>🔄 Auto-Verification:</strong> If your UAC references a verified NAR address, your declaration is auto-approved instantly!</p>
+            <p className="text-sm"><strong>{t('guides.citizen.autoVerification')}</strong>{' '}{t('guides.citizen.ifYourUacReferencesA')}</p>
           </div>
         </div>
       </Card>
@@ -202,47 +205,47 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          Household Management
+          {t('guides.citizen.householdManagement')}
         </h2>
         <div className="space-y-4">
-          <p>Manage your household group and family members:</p>
+          <p>{t('guides.citizen.manageYourHouseholdGroupAnd')}</p>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Creating a Household</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.creatingAHousehold')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Navigate to "Household Management" from your profile</li>
-              <li>Click "Create Household"</li>
-              <li>Enter household name and primary address (UAC)</li>
-              <li>You become the household head automatically</li>
+              <li>{t('guides.citizen.navigateToHouseholdManagementFrom')}</li>
+              <li>{t('guides.citizen.clickCreateHousehold')}</li>
+              <li>{t('guides.citizen.enterHouseholdNameAndPrimary')}</li>
+              <li>{t('guides.citizen.youBecomeTheHouseholdHead')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Adding Dependents</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.addingDependents')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Add minors (under 18) as dependents</li>
-              <li>Specify relationship: child, grandchild, sibling, ward</li>
-              <li>Provide date of birth and full name</li>
-              <li>System tracks when dependents reach majority age</li>
+              <li>{t('guides.citizen.addMinorsUnder18As')}</li>
+              <li>{t('guides.citizen.specifyRelationshipChildGrandchildSibling')}</li>
+              <li>{t('guides.citizen.provideDateOfBirthAnd')}</li>
+              <li>{t('guides.citizen.systemTracksWhenDependentsReach')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Household Members</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.householdMembers')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Add adult household members (spouse, adult children, etc.)</li>
-              <li>Members can have their own account or be linked to yours</li>
-              <li>Designate primary vs secondary residents</li>
-              <li>Track move-in and move-out dates</li>
+              <li>{t('guides.citizen.addAdultHouseholdMembersSpouse')}</li>
+              <li>{t('guides.citizen.membersCanHaveTheirOwn')}</li>
+              <li>{t('guides.citizen.designatePrimaryVsSecondaryResidents')}</li>
+              <li>{t('guides.citizen.trackMoveInAndMove')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Shared Custody Support</h3>
+            <h3 className="font-semibold mb-2">{t('guides.citizen.sharedCustodySupport')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Dependents can belong to multiple households</li>
-              <li>Set custody type: sole, joint, primary, secondary</li>
-              <li>Define residence percentage if shared</li>
+              <li>{t('guides.citizen.dependentsCanBelongToMultiple')}</li>
+              <li>{t('guides.citizen.setCustodyTypeSoleJoint')}</li>
+              <li>{t('guides.citizen.defineResidencePercentageIfShared')}</li>
             </ul>
           </div>
         </div>
@@ -252,56 +255,56 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Privacy Settings
+          {t('guides.citizen.privacySettings')}
         </h2>
         <div className="space-y-3">
-          <p>Control who can see your address information:</p>
+          <p>{t('guides.citizen.controlWhoCanSeeYour')}</p>
 
-          <h3 className="font-semibold mt-4">Privacy Levels:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.privacyLevels')}</h3>
           <ul className="space-y-3 ml-4">
             <li>
-              <strong className="text-red-600">PRIVATE:</strong>
-              <p className="text-sm ml-4">Only you and authorized government officials can see your address. Not searchable by public.</p>
+              <strong className="text-red-600">{t('guides.citizen.private')}</strong>
+              <p className="text-sm ml-4">{t('guides.citizen.onlyYouAndAuthorizedGovernment')}</p>
             </li>
             <li>
               <strong className="text-yellow-600">REGION_ONLY:</strong>
-              <p className="text-sm ml-4">Visible to users within your region (emergency services, local government). Limited public visibility.</p>
+              <p className="text-sm ml-4">{t('guides.citizen.visibleToUsersWithinYour')}</p>
             </li>
             <li>
-              <strong className="text-green-600">PUBLIC:</strong>
-              <p className="text-sm ml-4">Fully searchable. Useful if you want delivery services or visitors to find you easily.</p>
+              <strong className="text-green-600">{t('guides.citizen.public')}</strong>
+              <p className="text-sm ml-4">{t('guides.citizen.fullySearchableUsefulIfYou')}</p>
             </li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Changing Privacy Level:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.changingPrivacyLevel')}</h3>
           <ol className="list-decimal list-inside space-y-1 ml-4">
-            <li>Go to "My Addresses" in your dashboard</li>
-            <li>Select the address to modify</li>
-            <li>Click "Privacy Settings"</li>
-            <li>Choose your preferred level</li>
-            <li>Save changes (applies immediately)</li>
+            <li>{t('guides.citizen.goToMyAddressesIn')}</li>
+            <li>{t('guides.citizen.selectTheAddressToModify')}</li>
+            <li>{t('guides.citizen.clickPrivacySettings')}</li>
+            <li>{t('guides.citizen.chooseYourPreferredLevel')}</li>
+            <li>{t('guides.citizen.saveChangesAppliesImmediately')}</li>
           </ol>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Note:</strong> Regardless of your privacy setting, emergency services always have access to your address during emergencies.</p>
+            <p className="text-sm"><strong>{t('guides.citizen.note')}</strong>{' '}{t('guides.citizen.regardlessOfYourPrivacySetting')}</p>
           </div>
         </div>
       </Card>
 
       {/* Viewing Address Details */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Viewing Address Details</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.citizen.viewingAddressDetails')}</h2>
         <div className="space-y-3">
-          <p>When you find an address, you can view:</p>
+          <p>{t('guides.citizen.whenYouFindAnAddress')}</p>
           
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>UAC Code:</strong> Unique identifier</li>
-            <li><strong>Full Address:</strong> Street, building, city, region</li>
-            <li><strong>Map Location:</strong> Interactive map with pin (Google Maps or OpenStreetMap)</li>
-            <li><strong>Coordinates:</strong> GPS latitude/longitude</li>
-            <li><strong>Address Type:</strong> Residential, commercial, etc.</li>
-            <li><strong>QR Code:</strong> Download for printing/sharing</li>
-            <li><strong>Directions:</strong> Get directions from your location</li>
+            <li><strong>{t('guides.citizen.uacCode')}</strong>{' '}{t('guides.citizen.uniqueIdentifier')}</li>
+            <li><strong>{t('guides.citizen.fullAddress')}</strong>{' '}{t('guides.citizen.streetBuildingCityRegion')}</li>
+            <li><strong>{t('guides.citizen.mapLocation')}</strong>{' '}{t('guides.citizen.interactiveMapWithPinGoogle')}</li>
+            <li><strong>{t('guides.citizen.coordinates')}</strong>{' '}{t('guides.citizen.gpsLatitudeLongitude')}</li>
+            <li><strong>{t('guides.citizen.addressType')}</strong>{' '}{t('guides.citizen.residentialCommercialEtc')}</li>
+            <li><strong>{t('guides.citizen.qrCode')}</strong>{' '}{t('guides.citizen.downloadForPrintingSharing')}</li>
+            <li><strong>{t('guides.citizen.directions')}</strong>{' '}{t('guides.citizen.getDirectionsFromYourLocation')}</li>
           </ul>
         </div>
       </Card>
@@ -310,192 +313,192 @@ export function CitizenGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <QrCode className="h-5 w-5" />
-          Using QR Codes
+          {t('guides.citizen.usingQrCodes')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Generating QR Codes:</h3>
+          <h3 className="font-semibold">{t('guides.citizen.generatingQrCodes')}</h3>
           <ol className="list-decimal list-inside space-y-1 ml-4">
-            <li>Search for any address</li>
-            <li>Click "View Details"</li>
-            <li>Click "Generate QR Code"</li>
-            <li>Download or print the QR code</li>
-            <li>Display at your building entrance</li>
+            <li>{t('guides.citizen.searchForAnyAddress')}</li>
+            <li>{t('guides.citizen.clickViewDetails')}</li>
+            <li>{t('guides.citizen.clickGenerateQrCode')}</li>
+            <li>{t('guides.citizen.downloadOrPrintTheQr')}</li>
+            <li>{t('guides.citizen.displayAtYourBuildingEntrance')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Scanning QR Codes:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.scanningQrCodes')}</h3>
           <ol className="list-decimal list-inside space-y-1 ml-4">
-            <li>Click "Scan QR Code" button</li>
-            <li>Allow camera access</li>
-            <li>Point camera at QR code</li>
-            <li>Address details load automatically</li>
+            <li>{t('guides.citizen.clickScanQrCodeButton')}</li>
+            <li>{t('guides.citizen.allowCameraAccess')}</li>
+            <li>{t('guides.citizen.pointCameraAtQrCode')}</li>
+            <li>{t('guides.citizen.addressDetailsLoadAutomatically')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Benefits of QR Codes:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.benefitsOfQrCodes')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>📦 Easy for delivery services to find your location</li>
-            <li>🚑 Quick address lookup for emergency services</li>
-            <li>👥 Share your exact location with visitors</li>
-            <li>📱 No need to memorize complex UAC codes</li>
+            <li>{t('guides.citizen.easyForDeliveryServicesTo')}</li>
+            <li>{t('guides.citizen.quickAddressLookupForEmergency')}</li>
+            <li>{t('guides.citizen.shareYourExactLocationWith')}</li>
+            <li>{t('guides.citizen.noNeedToMemorizeComplex')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Request Status Tracking */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Tracking Your Requests</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.citizen.trackingYourRequests')}</h2>
         <div className="space-y-3">
-          <p>Monitor the status of your address and business requests:</p>
+          <p>{t('guides.citizen.monitorTheStatusOfYour')}</p>
           
-          <h3 className="font-semibold mt-4">Request Statuses:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.requestStatuses')}</h3>
           <ul className="space-y-2 ml-4">
-            <li><strong className="text-blue-600">Pending:</strong> Awaiting verification review</li>
-            <li><strong className="text-purple-600">In Review:</strong> Being verified by staff</li>
-            <li><strong className="text-yellow-600">Requires Additional Documents:</strong> Upload requested files</li>
-            <li><strong className="text-green-600">Approved:</strong> Address published to NAR / Business in directory</li>
-            <li><strong className="text-red-600">Rejected:</strong> See feedback for corrections needed</li>
+            <li><strong className="text-blue-600">{t('guides.citizen.pending')}</strong>{' '}{t('guides.citizen.awaitingVerificationReview')}</li>
+            <li><strong className="text-purple-600">{t('guides.citizen.inReview')}</strong>{' '}{t('guides.citizen.beingVerifiedByStaff')}</li>
+            <li><strong className="text-yellow-600">{t('guides.citizen.requiresAdditionalDocuments')}</strong>{' '}{t('guides.citizen.uploadRequestedFiles')}</li>
+            <li><strong className="text-green-600">{t('guides.citizen.approved')}</strong>{' '}{t('guides.citizen.addressPublishedToNarBusiness')}</li>
+            <li><strong className="text-red-600">{t('guides.citizen.rejected')}</strong>{' '}{t('guides.citizen.seeFeedbackForCorrectionsNeeded')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Resubmitting Rejected Requests:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.resubmittingRejectedRequests')}</h3>
           <ol className="list-decimal list-inside space-y-1 ml-4">
-            <li>View rejection feedback in "My Requests"</li>
-            <li>Click "Resubmit" on rejected request</li>
-            <li>Make necessary corrections</li>
-            <li>Add updated photo if photo quality was issue</li>
-            <li>Submit - goes back to verification queue</li>
+            <li>{t('guides.citizen.viewRejectionFeedbackInMy')}</li>
+            <li>{t('guides.citizen.clickResubmitOnRejectedRequest')}</li>
+            <li>{t('guides.citizen.makeNecessaryCorrections')}</li>
+            <li>{t('guides.citizen.addUpdatedPhotoIfPhoto')}</li>
+            <li>{t('guides.citizen.submitGoesBackToVerification')}</li>
           </ol>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Rejected Items Retention:</strong> Rejected requests are kept for 6 months, then archived. After 24 months, personal data is anonymized. You can manually delete rejected requests anytime.</p>
+            <p className="text-sm"><strong>{t('guides.citizen.rejectedItemsRetention')}</strong>{' '}{t('guides.citizen.rejectedRequestsAreKeptFor')}</p>
           </div>
         </div>
       </Card>
 
       {/* Privacy & Data */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Privacy & Your Data</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.citizen.privacyYourData')}</h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">What's Public:</h3>
+          <h3 className="font-semibold">{t('guides.citizen.whatSPublic')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Published NAR addresses (street, building, coordinates)</li>
-            <li>UAC codes and map locations</li>
-            <li>Address type and general information</li>
-            <li>Business listings in the Business Directory</li>
+            <li>{t('guides.citizen.publishedNarAddressesStreetBuilding')}</li>
+            <li>{t('guides.citizen.uacCodesAndMapLocations')}</li>
+            <li>{t('guides.citizen.addressTypeAndGeneralInformation')}</li>
+            <li>{t('guides.citizen.businessListingsInTheBusiness')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">What's Private:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.whatSPrivate')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Your personal information (name, contact details)</li>
-            <li>Your CAR address declarations (based on privacy level)</li>
-            <li>Your request submission history</li>
-            <li>Supporting documents you upload</li>
-            <li>Household and dependent information</li>
+            <li>{t('guides.citizen.yourPersonalInformationNameContact')}</li>
+            <li>{t('guides.citizen.yourCarAddressDeclarationsBased')}</li>
+            <li>{t('guides.citizen.yourRequestSubmissionHistory')}</li>
+            <li>{t('guides.citizen.supportingDocumentsYouUpload')}</li>
+            <li>{t('guides.citizen.householdAndDependentInformation')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Data Control:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.dataControl')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>You can update your CAR addresses anytime</li>
-            <li>You can change privacy levels for each address</li>
-            <li>You can retire old addresses</li>
-            <li>You can delete pending/rejected requests</li>
-            <li>You control what documents you share</li>
+            <li>{t('guides.citizen.youCanUpdateYourCar')}</li>
+            <li>{t('guides.citizen.youCanChangePrivacyLevels')}</li>
+            <li>{t('guides.citizen.youCanRetireOldAddresses')}</li>
+            <li>{t('guides.citizen.youCanDeletePendingRejected')}</li>
+            <li>{t('guides.citizen.youControlWhatDocumentsYou')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Best Practices */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Tips for Success</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.citizen.tipsForSuccess')}</h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">When Requesting New Addresses:</h3>
+          <h3 className="font-semibold">{t('guides.citizen.whenRequestingNewAddresses')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Search first - your address might already exist</li>
-            <li>✅ Provide accurate GPS coordinates</li>
-            <li>✅ Take clear, daytime photos</li>
-            <li>✅ Include building number if visible</li>
-            <li>✅ Add helpful landmarks in description</li>
-            <li>✅ Explain why the address is needed</li>
+            <li>{t('guides.citizen.searchFirstYourAddressMight')}</li>
+            <li>{t('guides.citizen.provideAccurateGpsCoordinates')}</li>
+            <li>{t('guides.citizen.takeClearDaytimePhotos')}</li>
+            <li>{t('guides.citizen.includeBuildingNumberIfVisible')}</li>
+            <li>{t('guides.citizen.addHelpfulLandmarksInDescription')}</li>
+            <li>{t('guides.citizen.explainWhyTheAddressIs')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">When Managing CAR Addresses:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.whenManagingCarAddresses')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Use exact UAC from NAR when available</li>
-            <li>✅ Specify correct unit/apartment number</li>
-            <li>✅ Update when you move residences</li>
-            <li>✅ Retire old addresses instead of deleting</li>
-            <li>✅ Keep work addresses current</li>
-            <li>✅ Choose appropriate privacy level</li>
+            <li>{t('guides.citizen.useExactUacFromNar')}</li>
+            <li>{t('guides.citizen.specifyCorrectUnitApartmentNumber')}</li>
+            <li>{t('guides.citizen.updateWhenYouMoveResidences')}</li>
+            <li>{t('guides.citizen.retireOldAddressesInsteadOf')}</li>
+            <li>{t('guides.citizen.keepWorkAddressesCurrent')}</li>
+            <li>{t('guides.citizen.chooseAppropriatePrivacyLevel')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">When Registering Businesses:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.whenRegisteringBusinesses')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Provide complete business information</li>
-            <li>✅ Choose accurate business category</li>
-            <li>✅ Keep operating hours updated</li>
-            <li>✅ Add services offered for better searchability</li>
+            <li>{t('guides.citizen.provideCompleteBusinessInformation')}</li>
+            <li>{t('guides.citizen.chooseAccurateBusinessCategory')}</li>
+            <li>{t('guides.citizen.keepOperatingHoursUpdated')}</li>
+            <li>{t('guides.citizen.addServicesOfferedForBetter')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Common Mistakes to Avoid:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.citizen.commonMistakesToAvoid')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>❌ Requesting duplicate addresses</li>
-            <li>❌ Providing inaccurate coordinates</li>
-            <li>❌ Using blurry or indoor photos</li>
-            <li>❌ Not checking UAC spelling</li>
-            <li>❌ Forgetting to update moved addresses</li>
-            <li>❌ Leaving business category blank</li>
+            <li>{t('guides.citizen.requestingDuplicateAddresses')}</li>
+            <li>{t('guides.citizen.providingInaccurateCoordinates')}</li>
+            <li>{t('guides.citizen.usingBlurryOrIndoorPhotos')}</li>
+            <li>{t('guides.citizen.notCheckingUacSpelling')}</li>
+            <li>{t('guides.citizen.forgettingToUpdateMovedAddresses')}</li>
+            <li>{t('guides.citizen.leavingBusinessCategoryBlank')}</li>
           </ul>
         </div>
       </Card>
 
       {/* FAQ */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Frequently Asked Questions</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.citizen.frequentlyAskedQuestions')}</h2>
         <div className="space-y-3">
           <div>
-            <h3 className="font-semibold">How long does address approval take?</h3>
-            <p className="text-sm ml-2">Typically 5 business days. High-quality submissions with verified UAC links may be auto-approved faster.</p>
+            <h3 className="font-semibold">{t('guides.citizen.howLongDoesAddressApproval')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.typically5BusinessDaysHigh')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">Can I request addresses for other people?</h3>
-            <p className="text-sm ml-2">Yes, but you need permission from the property owner or occupant.</p>
+            <h3 className="font-semibold">{t('guides.citizen.canIRequestAddressesFor')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.yesButYouNeedPermission')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">What if my address is rejected?</h3>
-            <p className="text-sm ml-2">Review the feedback, make corrections, and resubmit. You can resubmit unlimited times.</p>
+            <h3 className="font-semibold">{t('guides.citizen.whatIfMyAddressIs')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.reviewTheFeedbackMakeCorrections')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">Do I need to pay for an address?</h3>
-            <p className="text-sm ml-2">No, the national address system is completely free for all citizens.</p>
+            <h3 className="font-semibold">{t('guides.citizen.doINeedToPay')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.noTheNationalAddressSystem')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">Can I change my CAR address after verification?</h3>
-            <p className="text-sm ml-2">Yes, you can update, retire, or change privacy levels at any time through the Citizen Portal.</p>
+            <h3 className="font-semibold">{t('guides.citizen.canIChangeMyCar')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.yesYouCanUpdateRetire')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">What if I don't know my UAC?</h3>
-            <p className="text-sm ml-2">Use the search feature to find your address, or look for QR codes on your building.</p>
+            <h3 className="font-semibold">{t('guides.citizen.whatIfIDonT')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.useTheSearchFeatureTo')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">Can my dependents have their own addresses?</h3>
-            <p className="text-sm ml-2">Minors are linked to your household. When they turn 18, they can create their own account and manage their own addresses.</p>
+            <h3 className="font-semibold">{t('guides.citizen.canMyDependentsHaveTheir')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.minorsAreLinkedToYour')}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold">What happens to my business if I move?</h3>
-            <p className="text-sm ml-2">You can update your business address through the Business Management section. The old listing will be updated.</p>
+            <h3 className="font-semibold">{t('guides.citizen.whatHappensToMyBusiness')}</h3>
+            <p className="text-sm ml-2">{t('guides.citizen.youCanUpdateYourBusiness')}</p>
           </div>
         </div>
       </Card>
 
       {/* Support */}
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>Visit the Public Portal help section or contact the National Address Registry support team for assistance with searches, requests, or your account.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.citizen.needHelp')}</h2>
+        <p>{t('guides.citizen.visitThePublicPortalHelp')}</p>
       </Card>
     </div>
   );

@@ -1,49 +1,52 @@
 import { Card } from "@/components/ui/card";
 import { Radio, MapPin, Camera, MessageSquare, AlertCircle, Navigation, ImagePlus, Ruler } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function PoliceOperatorGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Police Operator (Field Unit) User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for responding to incidents and managing field operations</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.policeOperator.policeOperatorFieldUnitUser')}</h1>
+        <p className="text-muted-foreground">{t('guides.policeOperator.completeGuideForRespondingTo')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Radio className="h-5 w-5" />
-          Getting Started
+          {t('guides.policeOperator.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Police operators are field officers assigned to emergency units who respond to incidents on the ground.</p>
-          <p><strong>Access:</strong> Police Dashboard at /police-dashboard or Units & Profiles page</p>
-          <p><strong>Key Permissions:</strong> View assigned incidents, update incident status, communicate with dispatch, report field notes, request backup, capture evidence, navigate to incidents</p>
+          <p><strong>{t('guides.policeOperator.yourRole')}</strong>{' '}{t('guides.policeOperator.policeOperatorsAreFieldOfficers')}</p>
+          <p><strong>{t('guides.policeOperator.access')}</strong>{' '}{t('guides.policeOperator.policeDashboardAtPoliceDashboard')}</p>
+          <p><strong>{t('guides.policeOperator.keyPermissions')}</strong>{' '}{t('guides.policeOperator.viewAssignedIncidentsUpdateIncident')}</p>
         </div>
       </Card>
 
       {/* Unit Assignment */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Your Unit Assignment</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.policeOperator.yourUnitAssignment')}</h2>
         <div className="space-y-3">
-          <p>You are assigned to a specific emergency unit (patrol car, motorcycle, etc.)</p>
+          <p>{t('guides.policeOperator.youAreAssignedToA')}</p>
           
-          <h3 className="font-semibold mt-4">Unit Information:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.unitInformation')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Unit Code:</strong> Your unique identifier (e.g., P-001)</li>
-            <li><strong>Unit Type:</strong> Patrol, motorcycle, K9, etc.</li>
-            <li><strong>Coverage Area:</strong> Your assigned region/city</li>
-            <li><strong>Unit Members:</strong> Your team members</li>
-            <li><strong>Unit Lead:</strong> Your team leader (if applicable)</li>
+            <li><strong>{t('guides.policeOperator.unitCode')}</strong>{' '}{t('guides.policeOperator.yourUniqueIdentifierEG')}</li>
+            <li><strong>{t('guides.policeOperator.unitType')}</strong>{' '}{t('guides.policeOperator.patrolMotorcycleK9Etc')}</li>
+            <li><strong>{t('guides.policeOperator.coverageArea')}</strong>{' '}{t('guides.policeOperator.yourAssignedRegionCity')}</li>
+            <li><strong>{t('guides.policeOperator.unitMembers')}</strong>{' '}{t('guides.policeOperator.yourTeamMembers')}</li>
+            <li><strong>{t('guides.policeOperator.unitLead')}</strong>{' '}{t('guides.policeOperator.yourTeamLeaderIfApplicable')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Unit Status:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.unitStatus')}</h3>
           <ul className="space-y-1 ml-4">
-            <li><strong className="text-green-600">Available:</strong> Ready for dispatch</li>
-            <li><strong className="text-blue-600">En Route:</strong> Traveling to incident</li>
-            <li><strong className="text-yellow-600">On Scene:</strong> At incident location</li>
-            <li><strong className="text-purple-600">Busy:</strong> Engaged in incident</li>
-            <li><strong className="text-red-600">Offline:</strong> Not available for dispatch</li>
+            <li><strong className="text-green-600">{t('guides.policeOperator.available')}</strong>{' '}{t('guides.policeOperator.readyForDispatch')}</li>
+            <li><strong className="text-blue-600">{t('guides.policeOperator.enRoute')}</strong>{' '}{t('guides.policeOperator.travelingToIncident')}</li>
+            <li><strong className="text-yellow-600">{t('guides.policeOperator.onScene')}</strong>{' '}{t('guides.policeOperator.atIncidentLocation')}</li>
+            <li><strong className="text-purple-600">{t('guides.policeOperator.busy')}</strong>{' '}{t('guides.policeOperator.engagedInIncident')}</li>
+            <li><strong className="text-red-600">{t('guides.policeOperator.offline')}</strong>{' '}{t('guides.policeOperator.notAvailableForDispatch')}</li>
           </ul>
         </div>
       </Card>
@@ -52,37 +55,37 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <AlertCircle className="h-5 w-5" />
-          Receiving Incident Assignments
+          {t('guides.policeOperator.receivingIncidentAssignments')}
         </h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Receive Notification</h3>
-            <p className="mb-2">When dispatched to an incident, you'll receive:</p>
+            <h3 className="font-semibold mb-2">{t('guides.policeOperator.step1ReceiveNotification')}</h3>
+            <p className="mb-2">{t('guides.policeOperator.whenDispatchedToAnIncident')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Push notification (if on mobile)</li>
-              <li>Alert in your dashboard</li>
-              <li>Radio communication from dispatcher</li>
+              <li>{t('guides.policeOperator.pushNotificationIfOnMobile')}</li>
+              <li>{t('guides.policeOperator.alertInYourDashboard')}</li>
+              <li>{t('guides.policeOperator.radioCommunicationFromDispatcher')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Review Incident Details</h3>
-            <p className="mb-2">Click the incident to view:</p>
+            <h3 className="font-semibold mb-2">{t('guides.policeOperator.step2ReviewIncidentDetails')}</h3>
+            <p className="mb-2">{t('guides.policeOperator.clickTheIncidentToView')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li><strong>Incident Number:</strong> Unique ID (e.g., INC-2025-000123)</li>
-              <li><strong>Emergency Type:</strong> Medical, crime, fire, etc.</li>
-              <li><strong>Priority Level:</strong> 1 (highest) to 5 (lowest)</li>
-              <li><strong>Location:</strong> Address with UAC and coordinates</li>
-              <li><strong>Incident UAC:</strong> Location identifier</li>
-              <li><strong>Reporter Info:</strong> Contact details (encrypted)</li>
-              <li><strong>Description:</strong> What happened</li>
-              <li><strong>Distance:</strong> From your current location</li>
+              <li><strong>{t('guides.policeOperator.incidentNumber')}</strong>{' '}{t('guides.policeOperator.uniqueIdEGInc')}</li>
+              <li><strong>{t('guides.policeOperator.emergencyType')}</strong>{' '}{t('guides.policeOperator.medicalCrimeFireEtc')}</li>
+              <li><strong>{t('guides.policeOperator.priorityLevel')}</strong>{' '}{t('guides.policeOperator.n1HighestTo5Lowest')}</li>
+              <li><strong>{t('guides.policeOperator.location')}</strong>{' '}{t('guides.policeOperator.addressWithUacAndCoordinates')}</li>
+              <li><strong>{t('guides.policeOperator.incidentUac')}</strong>{' '}{t('guides.policeOperator.locationIdentifier')}</li>
+              <li><strong>{t('guides.policeOperator.reporterInfo')}</strong>{' '}{t('guides.policeOperator.contactDetailsEncrypted')}</li>
+              <li><strong>{t('guides.policeOperator.description')}</strong>{' '}{t('guides.policeOperator.whatHappened')}</li>
+              <li><strong>{t('guides.policeOperator.distance')}</strong>{' '}{t('guides.policeOperator.fromYourCurrentLocation')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Acknowledge Assignment</h3>
-            <p>Change your status to "En Route" to confirm you're responding</p>
+            <h3 className="font-semibold mb-2">{t('guides.policeOperator.step3AcknowledgeAssignment')}</h3>
+            <p>{t('guides.policeOperator.changeYourStatusToEn')}</p>
           </div>
         </div>
       </Card>
@@ -91,35 +94,35 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Navigation className="h-5 w-5" />
-          Navigation to Incident
+          {t('guides.policeOperator.navigationToIncident')}
         </h2>
         <div className="space-y-3">
-          <p>Use the integrated navigation feature to get turn-by-turn directions to the incident location.</p>
+          <p>{t('guides.policeOperator.useTheIntegratedNavigationFeature')}</p>
           
-          <h3 className="font-semibold mt-4">How to Navigate:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.howToNavigate')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open the incident details</li>
-            <li>Click the "Navigate" button</li>
-            <li>Your device's default maps app will open with directions</li>
-            <li>Follow turn-by-turn navigation to the scene</li>
+            <li>{t('guides.policeOperator.openTheIncidentDetails')}</li>
+            <li>{t('guides.policeOperator.clickTheNavigateButton')}</li>
+            <li>{t('guides.policeOperator.yourDeviceSDefaultMaps')}</li>
+            <li>{t('guides.policeOperator.followTurnByTurnNavigation')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Platform Support:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.platformSupport')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>iOS:</strong> Opens Apple Maps by default</li>
-            <li><strong>Android:</strong> Opens Google Maps</li>
-            <li><strong>Web:</strong> Opens Google Maps in browser</li>
+            <li><strong>{t('guides.policeOperator.ios')}</strong>{' '}{t('guides.policeOperator.opensAppleMapsByDefault')}</li>
+            <li><strong>{t('guides.policeOperator.android')}</strong>{' '}{t('guides.policeOperator.opensGoogleMaps')}</li>
+            <li><strong>{t('guides.policeOperator.web')}</strong>{' '}{t('guides.policeOperator.opensGoogleMapsInBrowser')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Distance & Time Estimates:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.distanceTimeEstimates')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View distance to incident from current location</li>
-            <li>Estimated travel time displayed (based on 40 km/h average)</li>
-            <li>Updates as you move closer to the scene</li>
+            <li>{t('guides.policeOperator.viewDistanceToIncidentFrom')}</li>
+            <li>{t('guides.policeOperator.estimatedTravelTimeDisplayedBased')}</li>
+            <li>{t('guides.policeOperator.updatesAsYouMoveCloser')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>💡 Tip:</strong> Enable location services for accurate distance estimates and optimal routing</p>
+            <p className="text-sm"><strong>{t('guides.policeOperator.tip')}</strong>{' '}{t('guides.policeOperator.enableLocationServicesForAccurate')}</p>
           </div>
         </div>
       </Card>
@@ -128,68 +131,68 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <ImagePlus className="h-5 w-5" />
-          Evidence Capture
+          {t('guides.policeOperator.evidenceCapture')}
         </h2>
         <div className="space-y-3">
-          <p>Document incident scenes with photos that are securely stored with location data.</p>
+          <p>{t('guides.policeOperator.documentIncidentScenesWithPhotos')}</p>
           
-          <h3 className="font-semibold mt-4">Capturing Evidence:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.capturingEvidence')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open the incident details while on scene</li>
-            <li>Click "Capture Evidence" button</li>
-            <li>Take a photo using your device camera</li>
-            <li>Add a description of what the photo shows</li>
-            <li>Location coordinates are automatically captured</li>
-            <li>Submit - photo is securely uploaded</li>
+            <li>{t('guides.policeOperator.openTheIncidentDetailsWhile')}</li>
+            <li>{t('guides.policeOperator.clickCaptureEvidenceButton')}</li>
+            <li>{t('guides.policeOperator.takeAPhotoUsingYour')}</li>
+            <li>{t('guides.policeOperator.addADescriptionOfWhat')}</li>
+            <li>{t('guides.policeOperator.locationCoordinatesAreAutomaticallyCaptured')}</li>
+            <li>{t('guides.policeOperator.submitPhotoIsSecurelyUploaded')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">What to Document:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.whatToDocument')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Scene overview upon arrival</li>
-            <li>Damage or injuries (if appropriate)</li>
-            <li>Evidence at the scene</li>
-            <li>Relevant environmental conditions</li>
-            <li>Vehicle positions (traffic incidents)</li>
-            <li>Identifiable landmarks for location context</li>
+            <li>{t('guides.policeOperator.sceneOverviewUponArrival')}</li>
+            <li>{t('guides.policeOperator.damageOrInjuriesIfAppropriate')}</li>
+            <li>{t('guides.policeOperator.evidenceAtTheScene')}</li>
+            <li>{t('guides.policeOperator.relevantEnvironmentalConditions')}</li>
+            <li>{t('guides.policeOperator.vehiclePositionsTrafficIncidents')}</li>
+            <li>{t('guides.policeOperator.identifiableLandmarksForLocationContext')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Evidence Security:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.evidenceSecurity')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Photos stored in secure cloud storage</li>
-            <li>Linked to incident record automatically</li>
-            <li>Visible to supervisors and dispatchers</li>
-            <li>Location and timestamp metadata preserved</li>
-            <li>Cannot be edited after upload (chain of custody)</li>
+            <li>{t('guides.policeOperator.photosStoredInSecureCloud')}</li>
+            <li>{t('guides.policeOperator.linkedToIncidentRecordAutomatically')}</li>
+            <li>{t('guides.policeOperator.visibleToSupervisorsAndDispatchers')}</li>
+            <li>{t('guides.policeOperator.locationAndTimestampMetadataPreserved')}</li>
+            <li>{t('guides.policeOperator.cannotBeEditedAfterUpload')}</li>
           </ul>
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800"><strong>⚠️ Privacy:</strong> Only capture evidence relevant to the incident. Respect privacy of uninvolved individuals.</p>
+            <p className="text-sm text-yellow-800"><strong>{t('guides.policeOperator.privacy')}</strong>{' '}{t('guides.policeOperator.onlyCaptureEvidenceRelevantTo')}</p>
           </div>
         </div>
       </Card>
 
       {/* Responding to Incidents */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Responding to Incidents</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.policeOperator.respondingToIncidents')}</h2>
         <div className="space-y-4">
-          <h3 className="font-semibold">Navigation:</h3>
+          <h3 className="font-semibold">{t('guides.policeOperator.navigation')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Use the "Navigate" button for turn-by-turn directions</li>
-            <li>View distance and estimated arrival time</li>
-            <li>UAC helps identify exact building/location</li>
-            <li>Look for QR codes on buildings to verify address</li>
+            <li>{t('guides.policeOperator.useTheNavigateButtonFor')}</li>
+            <li>{t('guides.policeOperator.viewDistanceAndEstimatedArrival')}</li>
+            <li>{t('guides.policeOperator.uacHelpsIdentifyExactBuilding')}</li>
+            <li>{t('guides.policeOperator.lookForQrCodesOn')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Status Updates:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.statusUpdates')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li><strong>En Route:</strong> Set when leaving for incident</li>
-            <li><strong>On Scene:</strong> Set when arriving at location</li>
-            <li><strong>Resolved:</strong> Set when incident handled</li>
-            <li><strong>Available:</strong> Set when ready for next call</li>
+            <li><strong>{t('guides.policeOperator.enRoute')}</strong>{' '}{t('guides.policeOperator.setWhenLeavingForIncident')}</li>
+            <li><strong>{t('guides.policeOperator.onScene')}</strong>{' '}{t('guides.policeOperator.setWhenArrivingAtLocation')}</li>
+            <li><strong>{t('guides.policeOperator.resolved')}</strong>{' '}{t('guides.policeOperator.setWhenIncidentHandled')}</li>
+            <li><strong>{t('guides.policeOperator.available')}</strong>{' '}{t('guides.policeOperator.setWhenReadyForNext')}</li>
           </ol>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>⏱️ Important:</strong> Update status promptly - response times are tracked and affect performance metrics</p>
+            <p className="text-sm"><strong>{t('guides.policeOperator.important')}</strong>{' '}{t('guides.policeOperator.updateStatusPromptlyResponseTimes')}</p>
           </div>
         </div>
       </Card>
@@ -198,31 +201,31 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Camera className="h-5 w-5" />
-          Field Reporting
+          {t('guides.policeOperator.fieldReporting')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Adding Field Notes:</h3>
+          <h3 className="font-semibold">{t('guides.policeOperator.addingFieldNotes')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open the incident details</li>
-            <li>Click "Add Field Notes"</li>
-            <li>Document what you found:
+            <li>{t('guides.policeOperator.openTheIncidentDetails')}</li>
+            <li>{t('guides.policeOperator.clickAddFieldNotes')}</li>
+            <li>{t('guides.policeOperator.documentWhatYouFound')}
               <ul className="list-disc list-inside ml-4 mt-1">
-                <li>Situation upon arrival</li>
-                <li>Actions taken</li>
-                <li>People involved</li>
-                <li>Evidence collected</li>
-                <li>Any safety concerns</li>
+                <li>{t('guides.policeOperator.situationUponArrival')}</li>
+                <li>{t('guides.policeOperator.actionsTaken')}</li>
+                <li>{t('guides.policeOperator.peopleInvolved')}</li>
+                <li>{t('guides.policeOperator.evidenceCollected')}</li>
+                <li>{t('guides.policeOperator.anySafetyConcerns')}</li>
               </ul>
             </li>
-            <li>Save notes - dispatcher and supervisors can see them</li>
+            <li>{t('guides.policeOperator.saveNotesDispatcherAndSupervisors')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Photo Evidence:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.photoEvidence')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Use "Capture Evidence" for scene documentation</li>
-            <li>Photos are encrypted and securely stored</li>
-            <li>Include in incident report automatically</li>
-            <li>Viewable in Evidence tab of incident details</li>
+            <li>{t('guides.policeOperator.useCaptureEvidenceForScene')}</li>
+            <li>{t('guides.policeOperator.photosAreEncryptedAndSecurely')}</li>
+            <li>{t('guides.policeOperator.includeInIncidentReportAutomatically')}</li>
+            <li>{t('guides.policeOperator.viewableInEvidenceTabOf')}</li>
           </ul>
         </div>
       </Card>
@@ -231,22 +234,22 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <MessageSquare className="h-5 w-5" />
-          Communication
+          {t('guides.policeOperator.communication')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">With Dispatch:</h3>
+          <h3 className="font-semibold">{t('guides.policeOperator.withDispatch')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Receive messages from dispatchers</li>
-            <li>Reply to dispatcher queries</li>
-            <li>Report status changes</li>
-            <li>Request additional information</li>
+            <li>{t('guides.policeOperator.receiveMessagesFromDispatchers')}</li>
+            <li>{t('guides.policeOperator.replyToDispatcherQueries')}</li>
+            <li>{t('guides.policeOperator.reportStatusChanges')}</li>
+            <li>{t('guides.policeOperator.requestAdditionalInformation')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">With Other Units:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.withOtherUnits')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>See other units assigned to same incident</li>
-            <li>Coordinate response with backup units</li>
-            <li>Share field observations</li>
+            <li>{t('guides.policeOperator.seeOtherUnitsAssignedTo')}</li>
+            <li>{t('guides.policeOperator.coordinateResponseWithBackupUnits')}</li>
+            <li>{t('guides.policeOperator.shareFieldObservations')}</li>
           </ul>
         </div>
       </Card>
@@ -255,50 +258,50 @@ export function PoliceOperatorGuide() {
       <Card className="p-6 border-red-500/30">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <AlertCircle className="h-5 w-5 text-red-500" />
-          Backup Request System
+          {t('guides.policeOperator.backupRequestSystem')}
         </h2>
         <div className="space-y-4">
           <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-lg">
-            <h3 className="font-semibold text-red-600 mb-2">🚨 OFFICER DOWN Emergency Button</h3>
-            <p className="text-sm mb-2">For life-threatening situations requiring immediate assistance:</p>
+            <h3 className="font-semibold text-red-600 mb-2">{t('guides.policeOperator.officerDownEmergencyButton')}</h3>
+            <p className="text-sm mb-2">{t('guides.policeOperator.forLifeThreateningSituationsRequiring')}</p>
             <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
-              <li><strong>Location:</strong> Large red button at top of operator dashboard</li>
-              <li><strong>Action:</strong> Sends IMMEDIATE mass broadcast to ALL police personnel</li>
-              <li><strong>Priority:</strong> Maximum (0) - bypasses normal approval workflow</li>
-              <li><strong>Notification:</strong> All operators, supervisors, dispatchers, and admins alerted</li>
-              <li><strong>GPS:</strong> Your current location automatically included</li>
+              <li><strong>{t('guides.policeOperator.location')}</strong>{' '}{t('guides.policeOperator.largeRedButtonAtTop')}</li>
+              <li><strong>{t('guides.policeOperator.action')}</strong>{' '}{t('guides.policeOperator.sendsImmediateMassBroadcastTo')}</li>
+              <li><strong>{t('guides.policeOperator.priority')}</strong>{' '}{t('guides.policeOperator.maximum0BypassesNormalApproval')}</li>
+              <li><strong>{t('guides.policeOperator.notification')}</strong>{' '}{t('guides.policeOperator.allOperatorsSupervisorsDispatchersAnd')}</li>
+              <li><strong>{t('guides.policeOperator.gps')}</strong>{' '}{t('guides.policeOperator.yourCurrentLocationAutomaticallyIncluded')}</li>
             </ul>
-            <p className="text-sm mt-2 text-red-600"><strong>⚠️ Use ONLY in genuine emergencies</strong></p>
+            <p className="text-sm mt-2 text-red-600"><strong>{t('guides.policeOperator.useOnlyInGenuineEmergencies')}</strong></p>
           </div>
 
-          <h3 className="font-semibold mt-4">Standard Backup Request:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.standardBackupRequest')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Click "Request Backup" on active incident</li>
-            <li>Select backup type (additional officers, medical, K9, SWAT, etc.)</li>
-            <li>Set urgency level (1-5)</li>
-            <li>Add description of situation</li>
-            <li>Submit - notifies dispatch and supervisor</li>
+            <li>{t('guides.policeOperator.clickRequestBackupOnActive')}</li>
+            <li>{t('guides.policeOperator.selectBackupTypeAdditionalOfficers')}</li>
+            <li>{t('guides.policeOperator.setUrgencyLevel15')}</li>
+            <li>{t('guides.policeOperator.addDescriptionOfSituation')}</li>
+            <li>{t('guides.policeOperator.submitNotifiesDispatchAndSupervisor')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Tracking Your Request:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.trackingYourRequest')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Pending:</strong> Request submitted, awaiting review</li>
-            <li><strong>Acknowledged:</strong> Dispatcher has seen your request</li>
-            <li><strong>Escalated:</strong> Dispatcher has escalated to supervisor</li>
-            <li><strong>Approved:</strong> Supervisor approved - backup being dispatched</li>
-            <li><strong>En Route:</strong> Backup unit on the way (ETA shown)</li>
-            <li><strong>On Scene:</strong> Backup has arrived</li>
-            <li><strong>Denied:</strong> Supervisor denied (reason provided)</li>
+            <li><strong>{t('guides.policeOperator.pending')}</strong>{' '}{t('guides.policeOperator.requestSubmittedAwaitingReview')}</li>
+            <li><strong>{t('guides.policeOperator.acknowledged')}</strong>{' '}{t('guides.policeOperator.dispatcherHasSeenYourRequest')}</li>
+            <li><strong>{t('guides.policeOperator.escalated')}</strong>{' '}{t('guides.policeOperator.dispatcherHasEscalatedToSupervisor')}</li>
+            <li><strong>{t('guides.policeOperator.approved')}</strong>{' '}{t('guides.policeOperator.supervisorApprovedBackupBeingDispatched')}</li>
+            <li><strong>{t('guides.policeOperator.enRoute')}</strong>{' '}{t('guides.policeOperator.backupUnitOnTheWay')}</li>
+            <li><strong>{t('guides.policeOperator.onScene')}</strong>{' '}{t('guides.policeOperator.backupHasArrived')}</li>
+            <li><strong>{t('guides.policeOperator.denied')}</strong>{' '}{t('guides.policeOperator.supervisorDeniedReasonProvided')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Tiered Approval System:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.tieredApprovalSystem')}</h3>
           <div className="bg-muted p-4 rounded-lg">
-            <p className="text-sm mb-2"><strong>Dispatchers</strong> can acknowledge, mark en route/on scene, and escalate to supervisor</p>
-            <p className="text-sm"><strong>Supervisors/Admins</strong> have approval authority: approve, deny, or modify priority</p>
+            <p className="text-sm mb-2"><strong>{t('guides.policeOperator.dispatchers')}</strong>{' '}{t('guides.policeOperator.canAcknowledgeMarkEnRoute')}</p>
+            <p className="text-sm"><strong>{t('guides.policeOperator.supervisorsAdmins')}</strong>{' '}{t('guides.policeOperator.haveApprovalAuthorityApproveDeny')}</p>
           </div>
 
-          <h3 className="font-semibold mt-4">Acknowledgment Notifications:</h3>
-          <p className="text-sm text-muted-foreground">You'll receive real-time updates as your backup request progresses through the tiered workflow, including who acknowledged it and their estimated arrival time.</p>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.acknowledgmentNotifications')}</h3>
+          <p className="text-sm text-muted-foreground">{t('guides.policeOperator.youLlReceiveRealTime')}</p>
         </div>
       </Card>
 
@@ -306,24 +309,24 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          Location Tracking
+          {t('guides.policeOperator.locationTracking')}
         </h2>
         <div className="space-y-3">
-          <p><strong>GPS Tracking:</strong> Your unit's location is tracked in real-time for dispatch coordination</p>
+          <p><strong>{t('guides.policeOperator.gpsTracking')}</strong>{' '}{t('guides.policeOperator.yourUnitSLocationIs')}</p>
           
-          <h3 className="font-semibold mt-4">Why It Matters:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.whyItMatters')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>📍 Dispatch can see your location and assign nearest incidents</li>
-            <li>🚨 Safety monitoring - supervisor knows where you are</li>
-            <li>⏱️ Accurate response time calculation</li>
-            <li>🗺️ Helps backup units find you if needed</li>
+            <li>{t('guides.policeOperator.dispatchCanSeeYourLocation')}</li>
+            <li>{t('guides.policeOperator.safetyMonitoringSupervisorKnowsWhere')}</li>
+            <li>{t('guides.policeOperator.accurateResponseTimeCalculation')}</li>
+            <li>{t('guides.policeOperator.helpsBackupUnitsFindYou')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Updating Location:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.updatingLocation')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Location updates automatically when GPS is enabled</li>
-            <li>Ensure location permissions are allowed</li>
-            <li>Location accuracy shown in dashboard</li>
+            <li>{t('guides.policeOperator.locationUpdatesAutomaticallyWhenGps')}</li>
+            <li>{t('guides.policeOperator.ensureLocationPermissionsAreAllowed')}</li>
+            <li>{t('guides.policeOperator.locationAccuracyShownInDashboard')}</li>
           </ul>
         </div>
       </Card>
@@ -332,92 +335,92 @@ export function PoliceOperatorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Ruler className="h-5 w-5" />
-          Distance & Time Estimates
+          {t('guides.policeOperator.distanceTimeEstimates2')}
         </h2>
         <div className="space-y-3">
-          <p>View distance and estimated travel time to incidents from your current location.</p>
+          <p>{t('guides.policeOperator.viewDistanceAndEstimatedTravel')}</p>
           
-          <h3 className="font-semibold mt-4">Distance Display:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.distanceDisplay')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Distances under 1 km shown in meters</li>
-            <li>Distances over 1 km shown in kilometers</li>
-            <li>Calculated using Haversine formula (straight-line)</li>
-            <li>Actual road distance may be slightly longer</li>
+            <li>{t('guides.policeOperator.distancesUnder1KmShown')}</li>
+            <li>{t('guides.policeOperator.distancesOver1KmShown')}</li>
+            <li>{t('guides.policeOperator.calculatedUsingHaversineFormulaStraight')}</li>
+            <li>{t('guides.policeOperator.actualRoadDistanceMayBe')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Time Estimates:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.timeEstimates')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Based on average urban speed of 40 km/h</li>
-            <li>Displayed as minutes or hours+minutes</li>
-            <li>Use as rough guide - actual time varies with traffic</li>
+            <li>{t('guides.policeOperator.basedOnAverageUrbanSpeed')}</li>
+            <li>{t('guides.policeOperator.displayedAsMinutesOrHours')}</li>
+            <li>{t('guides.policeOperator.useAsRoughGuideActual')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Requirements:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.requirements')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Location services must be enabled</li>
-            <li>Incident must have valid coordinates</li>
-            <li>Updates when you refresh incident list</li>
+            <li>{t('guides.policeOperator.locationServicesMustBeEnabled')}</li>
+            <li>{t('guides.policeOperator.incidentMustHaveValidCoordinates')}</li>
+            <li>{t('guides.policeOperator.updatesWhenYouRefreshIncident')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Best Practices */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Best Practices</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.policeOperator.bestPractices')}</h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">For Effective Response:</h3>
+          <h3 className="font-semibold">{t('guides.policeOperator.forEffectiveResponse')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Update status promptly at each stage</li>
-            <li>✅ Review full incident details before responding</li>
-            <li>✅ Use "Navigate" button for fastest route</li>
-            <li>✅ Capture evidence upon arrival</li>
-            <li>✅ Document thoroughly with field notes</li>
-            <li>✅ Communicate clearly with dispatch</li>
-            <li>✅ Request backup early if situation requires it</li>
+            <li>{t('guides.policeOperator.updateStatusPromptlyAtEach')}</li>
+            <li>{t('guides.policeOperator.reviewFullIncidentDetailsBefore')}</li>
+            <li>{t('guides.policeOperator.useNavigateButtonForFastest')}</li>
+            <li>{t('guides.policeOperator.captureEvidenceUponArrival')}</li>
+            <li>{t('guides.policeOperator.documentThoroughlyWithFieldNotes')}</li>
+            <li>{t('guides.policeOperator.communicateClearlyWithDispatch')}</li>
+            <li>{t('guides.policeOperator.requestBackupEarlyIfSituation')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Safety First:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.safetyFirst')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>🛡️ Assess scene safety before engaging</li>
-            <li>🛡️ Keep dispatch informed of situation changes</li>
-            <li>🛡️ Don't hesitate to request backup</li>
-            <li>🛡️ Report any safety concerns immediately</li>
+            <li>{t('guides.policeOperator.assessSceneSafetyBeforeEngaging')}</li>
+            <li>{t('guides.policeOperator.keepDispatchInformedOfSituation')}</li>
+            <li>{t('guides.policeOperator.donTHesitateToRequest')}</li>
+            <li>{t('guides.policeOperator.reportAnySafetyConcernsImmediately')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Common Mistakes to Avoid:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.commonMistakesToAvoid')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>❌ Not updating status (dispatch can't track you)</li>
-            <li>❌ Incomplete field notes (poor documentation)</li>
-            <li>❌ Not capturing evidence at scene</li>
-            <li>❌ Not requesting backup when needed</li>
-            <li>❌ Forgetting to set "Available" after incident</li>
+            <li>{t('guides.policeOperator.notUpdatingStatusDispatchCan')}</li>
+            <li>{t('guides.policeOperator.incompleteFieldNotesPoorDocumentation')}</li>
+            <li>{t('guides.policeOperator.notCapturingEvidenceAtScene')}</li>
+            <li>{t('guides.policeOperator.notRequestingBackupWhenNeeded')}</li>
+            <li>{t('guides.policeOperator.forgettingToSetAvailableAfter')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Performance */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Performance Tracking</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.policeOperator.performanceTracking')}</h2>
         <div className="space-y-3">
-          <p>Your performance is tracked to improve emergency response:</p>
+          <p>{t('guides.policeOperator.yourPerformanceIsTrackedTo')}</p>
           
-          <h3 className="font-semibold mt-4">Key Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.policeOperator.keyMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Response Time:</strong> Time from dispatch to on-scene</li>
-            <li><strong>Resolution Time:</strong> Time from on-scene to resolved</li>
-            <li><strong>Incidents Handled:</strong> Total count per shift</li>
-            <li><strong>Status Update Compliance:</strong> Timely status changes</li>
-            <li><strong>Evidence Captured:</strong> Documentation quality</li>
+            <li><strong>{t('guides.policeOperator.responseTime')}</strong>{' '}{t('guides.policeOperator.timeFromDispatchToOn')}</li>
+            <li><strong>{t('guides.policeOperator.resolutionTime')}</strong>{' '}{t('guides.policeOperator.timeFromOnSceneTo')}</li>
+            <li><strong>{t('guides.policeOperator.incidentsHandled')}</strong>{' '}{t('guides.policeOperator.totalCountPerShift')}</li>
+            <li><strong>{t('guides.policeOperator.statusUpdateCompliance')}</strong>{' '}{t('guides.policeOperator.timelyStatusChanges')}</li>
+            <li><strong>{t('guides.policeOperator.evidenceCaptured')}</strong>{' '}{t('guides.policeOperator.documentationQuality')}</li>
           </ul>
 
-          <p className="mt-4 text-sm text-muted-foreground">View your performance statistics in the Unit Performance dashboard</p>
+          <p className="mt-4 text-sm text-muted-foreground">{t('guides.policeOperator.viewYourPerformanceStatisticsIn')}</p>
         </div>
       </Card>
 
       {/* Support */}
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>Contact your unit lead, supervisor, or dispatch for operational support and guidance.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.policeOperator.needHelp')}</h2>
+        <p>{t('guides.policeOperator.contactYourUnitLeadSupervisor')}</p>
       </Card>
     </div>
   );

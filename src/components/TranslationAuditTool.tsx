@@ -24,6 +24,7 @@ import carEN from '../locales/en/car.json';
 import businessEN from '../locales/en/business.json';
 import postalEN from '../locales/en/postal.json';
 import demoEN from '../locales/en/demo.json';
+import docsEN from '../locales/en/docs.json';
 
 import commonES from '../locales/es/common.json';
 import authES from '../locales/es/auth.json';
@@ -36,6 +37,7 @@ import carES from '../locales/es/car.json';
 import businessES from '../locales/es/business.json';
 import postalES from '../locales/es/postal.json';
 import demoES from '../locales/es/demo.json';
+import docsES from '../locales/es/docs.json';
 
 import commonFR from '../locales/fr/common.json';
 import authFR from '../locales/fr/auth.json';
@@ -48,14 +50,15 @@ import carFR from '../locales/fr/car.json';
 import businessFR from '../locales/fr/business.json';
 import postalFR from '../locales/fr/postal.json';
 import demoFR from '../locales/fr/demo.json';
+import docsFR from '../locales/fr/docs.json';
 
 const translations = {
-  en: { common: commonEN, auth: authEN, dashboard: dashboardEN, address: addressEN, emergency: emergencyEN, admin: adminEN, countries: countriesEN, car: carEN, business: businessEN, postal: postalEN, demo: demoEN },
-  es: { common: commonES, auth: authES, dashboard: dashboardES, address: addressES, emergency: emergencyES, admin: adminES, countries: countriesES, car: carES, business: businessES, postal: postalES, demo: demoES },
-  fr: { common: commonFR, auth: authFR, dashboard: dashboardFR, address: addressFR, emergency: emergencyFR, admin: adminFR, countries: countriesFR, car: carFR, business: businessFR, postal: postalFR, demo: demoFR },
+  en: { common: commonEN, auth: authEN, dashboard: dashboardEN, address: addressEN, emergency: emergencyEN, admin: adminEN, countries: countriesEN, car: carEN, business: businessEN, postal: postalEN, demo: demoEN, docs: docsEN },
+  es: { common: commonES, auth: authES, dashboard: dashboardES, address: addressES, emergency: emergencyES, admin: adminES, countries: countriesES, car: carES, business: businessES, postal: postalES, demo: demoES, docs: docsES },
+  fr: { common: commonFR, auth: authFR, dashboard: dashboardFR, address: addressFR, emergency: emergencyFR, admin: adminFR, countries: countriesFR, car: carFR, business: businessFR, postal: postalFR, demo: demoFR, docs: docsFR },
 };
 
-const namespaces = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo'];
+const namespaces = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo', 'docs'];
 
 interface TranslationIssue {
   key: string;

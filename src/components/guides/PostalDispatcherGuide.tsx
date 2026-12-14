@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { Truck, Users, Route, Clock, BarChart3, Package, RotateCcw, Upload } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function PostalDispatcherGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Postal Dispatcher User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for assigning orders, managing routes, coordinating pickup requests, and overseeing returns</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.postalDispatcher.postalDispatcherUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.postalDispatcher.completeGuideForAssigningOrders')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Truck className="h-5 w-5" />
-          Getting Started
+          {t('guides.postalDispatcher.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Postal Dispatchers manage order assignments, optimize delivery routes, coordinate pickup requests, oversee returns, and ensure efficient postal operations across the team.</p>
-          <p><strong>Access:</strong> Log in and navigate to the Postal Portal at /postal - dispatcher dashboard will show assignment queue, pickups, returns, and agent management</p>
-          <p><strong>Key Permissions:</strong> Assign orders to agents, manage routes, update order status, view agent workloads, monitor delivery progress, schedule pickups, track returns, review bulk imports</p>
+          <p><strong>{t('guides.postalDispatcher.yourRole')}</strong>{' '}{t('guides.postalDispatcher.postalDispatchersManageOrderAssignments')}</p>
+          <p><strong>{t('guides.postalDispatcher.access')}</strong>{' '}{t('guides.postalDispatcher.logInAndNavigateTo')}</p>
+          <p><strong>{t('guides.postalDispatcher.keyPermissions')}</strong>{' '}{t('guides.postalDispatcher.assignOrdersToAgentsManage')}</p>
         </div>
       </Card>
 
@@ -26,44 +29,44 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          Order Assignment
+          {t('guides.postalDispatcher.orderAssignment')}
         </h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Review Assignment Queue</h3>
-            <p>Access the "Ready for Assignment" tab to see orders awaiting dispatch</p>
+            <h3 className="font-semibold mb-2">{t('guides.postalDispatcher.step1ReviewAssignmentQueue')}</h3>
+            <p>{t('guides.postalDispatcher.accessTheReadyForAssignment')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2 mt-2">
-              <li>Filter by priority, date, or region</li>
-              <li>Sort by deadline to prioritize urgent orders</li>
-              <li>View recipient UAC location on map</li>
-              <li>Check recipient delivery preferences</li>
+              <li>{t('guides.postalDispatcher.filterByPriorityDateOr')}</li>
+              <li>{t('guides.postalDispatcher.sortByDeadlineToPrioritize')}</li>
+              <li>{t('guides.postalDispatcher.viewRecipientUacLocationOn')}</li>
+              <li>{t('guides.postalDispatcher.checkRecipientDeliveryPreferences')}</li>
             </ul>
           </div>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Select Delivery Agent</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalDispatcher.step2SelectDeliveryAgent')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>View available agents and their current workload</li>
-              <li>Check agent assigned regions/zones</li>
-              <li>Consider agent proximity to pickup location</li>
-              <li>Balance workload across team</li>
+              <li>{t('guides.postalDispatcher.viewAvailableAgentsAndTheir')}</li>
+              <li>{t('guides.postalDispatcher.checkAgentAssignedRegionsZones')}</li>
+              <li>{t('guides.postalDispatcher.considerAgentProximityToPickup')}</li>
+              <li>{t('guides.postalDispatcher.balanceWorkloadAcrossTeam')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Assign Order</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalDispatcher.step3AssignOrder')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Click "Assign" on the order card</li>
-              <li>Select agent from dropdown</li>
-              <li>Set route sequence number (for multi-stop routes)</li>
-              <li>Add assignment notes if needed</li>
-              <li>Set estimated delivery time</li>
+              <li>{t('guides.postalDispatcher.clickAssignOnTheOrder')}</li>
+              <li>{t('guides.postalDispatcher.selectAgentFromDropdown')}</li>
+              <li>{t('guides.postalDispatcher.setRouteSequenceNumberFor')}</li>
+              <li>{t('guides.postalDispatcher.addAssignmentNotesIfNeeded')}</li>
+              <li>{t('guides.postalDispatcher.setEstimatedDeliveryTime')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 4: Confirm Assignment</h3>
-            <p>Click "Confirm Assignment". Agent receives notification and order moves to "Assigned" status.</p>
+            <h3 className="font-semibold mb-2">{t('guides.postalDispatcher.step4ConfirmAssignment')}</h3>
+            <p>{t('guides.postalDispatcher.clickConfirmAssignmentAgentReceives')}</p>
           </div>
         </div>
       </Card>
@@ -72,45 +75,45 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Package className="h-5 w-5" />
-          Managing Pickup Requests
+          {t('guides.postalDispatcher.managingPickupRequests')}
         </h2>
         <div className="space-y-3">
-          <p>Citizens can request package collection from their addresses:</p>
+          <p>{t('guides.postalDispatcher.citizensCanRequestPackageCollection')}</p>
           
-          <h3 className="font-semibold mt-4">Pickup Request Workflow:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.pickupRequestWorkflow')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Access the "Pickups" tab to see pending requests</li>
-            <li>Review request details (address, package count, time window)</li>
-            <li>Schedule a pickup date/time</li>
-            <li>Assign to an available agent in that area</li>
-            <li>Monitor pickup completion</li>
+            <li>{t('guides.postalDispatcher.accessThePickupsTabTo')}</li>
+            <li>{t('guides.postalDispatcher.reviewRequestDetailsAddressPackage')}</li>
+            <li>{t('guides.postalDispatcher.scheduleAPickupDateTime')}</li>
+            <li>{t('guides.postalDispatcher.assignToAnAvailableAgent')}</li>
+            <li>{t('guides.postalDispatcher.monitorPickupCompletion')}</li>
           </ol>
 
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Request Information</h4>
+              <h4 className="font-semibold">{t('guides.postalDispatcher.requestInformation')}</h4>
               <ul className="text-sm mt-2 space-y-1">
-                <li>Requester name and contact</li>
-                <li>Pickup address (UAC verified)</li>
-                <li>Number of packages</li>
-                <li>Estimated weight</li>
-                <li>Preferred date/time window</li>
+                <li>{t('guides.postalDispatcher.requesterNameAndContact')}</li>
+                <li>{t('guides.postalDispatcher.pickupAddressUacVerified')}</li>
+                <li>{t('guides.postalDispatcher.numberOfPackages')}</li>
+                <li>{t('guides.postalDispatcher.estimatedWeight')}</li>
+                <li>{t('guides.postalDispatcher.preferredDateTimeWindow')}</li>
               </ul>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Pickup Statuses</h4>
+              <h4 className="font-semibold">{t('guides.postalDispatcher.pickupStatuses')}</h4>
               <ul className="text-sm mt-2 space-y-1">
-                <li><span className="text-yellow-600">●</span> Pending - Awaiting scheduling</li>
-                <li><span className="text-blue-600">●</span> Scheduled - Date/time confirmed</li>
-                <li><span className="text-purple-600">●</span> Assigned - Agent assigned</li>
-                <li><span className="text-orange-600">●</span> En Route - Agent on the way</li>
-                <li><span className="text-green-600">●</span> Completed - Packages collected</li>
+                <li><span className="text-yellow-600">●</span>{' '}{t('guides.postalDispatcher.pendingAwaitingScheduling')}</li>
+                <li><span className="text-blue-600">●</span>{' '}{t('guides.postalDispatcher.scheduledDateTimeConfirmed')}</li>
+                <li><span className="text-purple-600">●</span>{' '}{t('guides.postalDispatcher.assignedAgentAssigned')}</li>
+                <li><span className="text-orange-600">●</span>{' '}{t('guides.postalDispatcher.enRouteAgentOnThe')}</li>
+                <li><span className="text-green-600">●</span>{' '}{t('guides.postalDispatcher.completedPackagesCollected')}</li>
               </ul>
             </div>
           </div>
 
           <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>✓ Tip:</strong> Group pickup requests by area and assign to agents already delivering in that zone for efficiency.</p>
+            <p className="text-sm"><strong>{t('guides.postalDispatcher.tip')}</strong>{' '}{t('guides.postalDispatcher.groupPickupRequestsByArea')}</p>
           </div>
         </div>
       </Card>
@@ -119,36 +122,36 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <RotateCcw className="h-5 w-5" />
-          Returns & Reverse Logistics
+          {t('guides.postalDispatcher.returnsReverseLogistics')}
         </h2>
         <div className="space-y-3">
-          <p>Track and manage return orders:</p>
+          <p>{t('guides.postalDispatcher.trackAndManageReturnOrders')}</p>
           
-          <h3 className="font-semibold mt-4">Return Sources:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.returnSources')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Failed Delivery:</strong> After max delivery attempts</li>
-            <li><strong>Customer Return:</strong> Recipient initiates return</li>
-            <li><strong>Sender Recall:</strong> Sender requests return before delivery</li>
-            <li><strong>Refused:</strong> Recipient refused package</li>
+            <li><strong>{t('guides.postalDispatcher.failedDelivery')}</strong>{' '}{t('guides.postalDispatcher.afterMaxDeliveryAttempts')}</li>
+            <li><strong>{t('guides.postalDispatcher.customerReturn')}</strong>{' '}{t('guides.postalDispatcher.recipientInitiatesReturn')}</li>
+            <li><strong>{t('guides.postalDispatcher.senderRecall')}</strong>{' '}{t('guides.postalDispatcher.senderRequestsReturnBeforeDelivery')}</li>
+            <li><strong>{t('guides.postalDispatcher.refused')}</strong>{' '}{t('guides.postalDispatcher.recipientRefusedPackage')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Return Workflow:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.returnWorkflow')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Access the "Returns" tab to see return orders</li>
-            <li>Review return reason and original order details</li>
-            <li>Arrange collection (agent pickup or citizen drop-off)</li>
-            <li>Track return to origin post office</li>
-            <li>Mark as processed when complete</li>
+            <li>{t('guides.postalDispatcher.accessTheReturnsTabTo')}</li>
+            <li>{t('guides.postalDispatcher.reviewReturnReasonAndOriginal')}</li>
+            <li>{t('guides.postalDispatcher.arrangeCollectionAgentPickupOr')}</li>
+            <li>{t('guides.postalDispatcher.trackReturnToOriginPost')}</li>
+            <li>{t('guides.postalDispatcher.markAsProcessedWhenComplete')}</li>
           </ol>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <h4 className="font-semibold">Return Statuses:</h4>
+            <h4 className="font-semibold">{t('guides.postalDispatcher.returnStatuses')}</h4>
             <ul className="text-sm mt-2 space-y-1">
-              <li><span className="text-yellow-600">●</span> Initiated - Return requested</li>
-              <li><span className="text-blue-600">●</span> Label Generated - Return label created</li>
-              <li><span className="text-orange-600">●</span> In Transit - Being returned</li>
-              <li><span className="text-green-600">●</span> Received - Back at origin office</li>
-              <li><span className="text-gray-600">●</span> Processed - Return completed</li>
+              <li><span className="text-yellow-600">●</span>{' '}{t('guides.postalDispatcher.initiatedReturnRequested')}</li>
+              <li><span className="text-blue-600">●</span>{' '}{t('guides.postalDispatcher.labelGeneratedReturnLabelCreated')}</li>
+              <li><span className="text-orange-600">●</span>{' '}{t('guides.postalDispatcher.inTransitBeingReturned')}</li>
+              <li><span className="text-green-600">●</span>{' '}{t('guides.postalDispatcher.receivedBackAtOriginOffice')}</li>
+              <li><span className="text-gray-600">●</span>{' '}{t('guides.postalDispatcher.processedReturnCompleted')}</li>
             </ul>
           </div>
         </div>
@@ -158,29 +161,29 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Upload className="h-5 w-5" />
-          Bulk Import Review
+          {t('guides.postalDispatcher.bulkImportReview')}
         </h2>
         <div className="space-y-3">
-          <p>Monitor and review bulk order imports:</p>
+          <p>{t('guides.postalDispatcher.monitorAndReviewBulkOrder')}</p>
           
-          <h3 className="font-semibold mt-4">Import Job Information:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.importJobInformation')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Total rows in uploaded file</li>
-            <li>Successfully processed orders</li>
-            <li>Failed rows with error details</li>
-            <li>Processing status and time</li>
+            <li>{t('guides.postalDispatcher.totalRowsInUploadedFile')}</li>
+            <li>{t('guides.postalDispatcher.successfullyProcessedOrders')}</li>
+            <li>{t('guides.postalDispatcher.failedRowsWithErrorDetails')}</li>
+            <li>{t('guides.postalDispatcher.processingStatusAndTime')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Common Import Errors:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.commonImportErrors')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Invalid UAC:</strong> Recipient address not found in system</li>
-            <li><strong>Missing Required Field:</strong> sender_name, recipient_name, etc.</li>
-            <li><strong>Invalid Package Type:</strong> Unrecognized package type value</li>
-            <li><strong>Format Error:</strong> CSV formatting issues</li>
+            <li><strong>{t('guides.postalDispatcher.invalidUac')}</strong>{' '}{t('guides.postalDispatcher.recipientAddressNotFoundIn')}</li>
+            <li><strong>{t('guides.postalDispatcher.missingRequiredField')}</strong>{' '}{t('guides.postalDispatcher.senderNameRecipientNameEtc')}</li>
+            <li><strong>{t('guides.postalDispatcher.invalidPackageType')}</strong>{' '}{t('guides.postalDispatcher.unrecognizedPackageTypeValue')}</li>
+            <li><strong>{t('guides.postalDispatcher.formatError')}</strong>{' '}{t('guides.postalDispatcher.csvFormattingIssues')}</li>
           </ul>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Action:</strong> For failed imports, coordinate with clerks to correct data and re-import, or manually create individual orders.</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalDispatcher.action')}</strong>{' '}{t('guides.postalDispatcher.forFailedImportsCoordinateWith')}</p>
           </div>
         </div>
       </Card>
@@ -189,30 +192,30 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Route className="h-5 w-5" />
-          Route Management
+          {t('guides.postalDispatcher.routeManagement')}
         </h2>
         <div className="space-y-3">
-          <p>Optimize delivery routes for efficiency:</p>
+          <p>{t('guides.postalDispatcher.optimizeDeliveryRoutesForEfficiency')}</p>
           
-          <h3 className="font-semibold mt-4">Route Sequencing:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.routeSequencing')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Assign sequence numbers to orders (1, 2, 3...)</li>
-            <li>Group orders by geographic area</li>
-            <li>Consider traffic patterns and delivery windows</li>
-            <li>Place time-sensitive orders early in sequence</li>
-            <li>Include pickup requests in route planning</li>
+            <li>{t('guides.postalDispatcher.assignSequenceNumbersToOrders')}</li>
+            <li>{t('guides.postalDispatcher.groupOrdersByGeographicArea')}</li>
+            <li>{t('guides.postalDispatcher.considerTrafficPatternsAndDelivery')}</li>
+            <li>{t('guides.postalDispatcher.placeTimeSensitiveOrdersEarly')}</li>
+            <li>{t('guides.postalDispatcher.includePickupRequestsInRoute')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Map View:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.mapView')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View all assigned orders on map</li>
-            <li>See agent current locations (if GPS enabled)</li>
-            <li>Visualize delivery clusters</li>
-            <li>Identify route inefficiencies</li>
+            <li>{t('guides.postalDispatcher.viewAllAssignedOrdersOn')}</li>
+            <li>{t('guides.postalDispatcher.seeAgentCurrentLocationsIf')}</li>
+            <li>{t('guides.postalDispatcher.visualizeDeliveryClusters')}</li>
+            <li>{t('guides.postalDispatcher.identifyRouteInefficiencies')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Tip:</strong> Use the map view to identify nearby deliveries and pickups, then group them for the same agent to minimize travel time.</p>
+            <p className="text-sm"><strong>{t('guides.postalDispatcher.tip2')}</strong>{' '}{t('guides.postalDispatcher.useTheMapViewTo')}</p>
           </div>
         </div>
       </Card>
@@ -221,34 +224,34 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <BarChart3 className="h-5 w-5" />
-          Agent Workload Management
+          {t('guides.postalDispatcher.agentWorkloadManagement')}
         </h2>
         <div className="space-y-3">
-          <p>Monitor and balance agent workloads:</p>
+          <p>{t('guides.postalDispatcher.monitorAndBalanceAgentWorkloads')}</p>
           
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Workload Metrics</h4>
+              <h4 className="font-semibold">{t('guides.postalDispatcher.workloadMetrics')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li>Active assignments count</li>
-                <li>Pending pickups count</li>
-                <li>Completed today count</li>
-                <li>Average delivery time</li>
-                <li>Success rate percentage</li>
+                <li>{t('guides.postalDispatcher.activeAssignmentsCount')}</li>
+                <li>{t('guides.postalDispatcher.pendingPickupsCount')}</li>
+                <li>{t('guides.postalDispatcher.completedTodayCount')}</li>
+                <li>{t('guides.postalDispatcher.averageDeliveryTime')}</li>
+                <li>{t('guides.postalDispatcher.successRatePercentage')}</li>
               </ul>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Status Indicators</h4>
+              <h4 className="font-semibold">{t('guides.postalDispatcher.statusIndicators')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li><span className="text-green-600">●</span> Available - Can take orders</li>
-                <li><span className="text-yellow-600">●</span> Busy - Currently delivering</li>
-                <li><span className="text-red-600">●</span> Unavailable - Off duty</li>
+                <li><span className="text-green-600">●</span>{' '}{t('guides.postalDispatcher.availableCanTakeOrders')}</li>
+                <li><span className="text-yellow-600">●</span>{' '}{t('guides.postalDispatcher.busyCurrentlyDelivering')}</li>
+                <li><span className="text-red-600">●</span>{' '}{t('guides.postalDispatcher.unavailableOffDuty')}</li>
               </ul>
             </div>
           </div>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Balance:</strong> Avoid overloading single agents. Distribute orders and pickups evenly to maintain service quality and agent satisfaction.</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalDispatcher.balance')}</strong>{' '}{t('guides.postalDispatcher.avoidOverloadingSingleAgentsDistribute')}</p>
           </div>
         </div>
       </Card>
@@ -257,20 +260,20 @@ export function PostalDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Clock className="h-5 w-5" />
-          Monitoring Deliveries
+          {t('guides.postalDispatcher.monitoringDeliveries')}
         </h2>
         <div className="space-y-3">
-          <p>Track order progress in real-time:</p>
+          <p>{t('guides.postalDispatcher.trackOrderProgressInReal')}</p>
           
-          <h3 className="font-semibold mt-4">Status Transitions:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalDispatcher.statusTransitions')}</h3>
           <div className="flex flex-col gap-2 mt-2">
             {[
-              { from: 'Ready for Assignment', to: 'Assigned', actor: 'Dispatcher assigns agent' },
-              { from: 'Assigned', to: 'Out for Delivery', actor: 'Agent picks up package' },
-              { from: 'Out for Delivery', to: 'Delivered', actor: 'Agent completes delivery' },
-              { from: 'Out for Delivery', to: 'Failed', actor: 'Delivery attempt failed' },
-              { from: 'Failed', to: 'Out for Delivery', actor: 'Retry scheduled' },
-              { from: 'Failed (3x)', to: 'Return Initiated', actor: 'Auto-return triggered' },
+              { from: t('guides.postalDispatcher.readyForAssignment'), to: t('guides.postalDispatcher.assigned'), actor: t('guides.postalDispatcher.dispatcherAssignsAgent') },
+              { from: t('guides.postalDispatcher.assigned'), to: t('guides.postalDispatcher.outForDelivery'), actor: t('guides.postalDispatcher.agentPicksUpPackage') },
+              { from: t('guides.postalDispatcher.outForDelivery'), to: t('guides.postalDispatcher.delivered'), actor: t('guides.postalDispatcher.agentCompletesDelivery') },
+              { from: t('guides.postalDispatcher.outForDelivery'), to: t('guides.postalDispatcher.failed'), actor: t('guides.postalDispatcher.deliveryAttemptFailed') },
+              { from: t('guides.postalDispatcher.failed'), to: t('guides.postalDispatcher.outForDelivery'), actor: t('guides.postalDispatcher.retryScheduled') },
+              { from: t('guides.postalDispatcher.failed3x'), to: t('guides.postalDispatcher.returnInitiated'), actor: t('guides.postalDispatcher.autoReturnTriggered') },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-2 text-sm">
                 <span className="font-medium">{item.from}</span>
@@ -282,28 +285,28 @@ export function PostalDispatcherGuide() {
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Real-time Updates:</strong> Dashboard refreshes automatically. Click any order to see detailed status history and tracking information.</p>
+            <p className="text-sm"><strong>{t('guides.postalDispatcher.realTimeUpdates')}</strong>{' '}{t('guides.postalDispatcher.dashboardRefreshesAutomaticallyClickAny')}</p>
           </div>
         </div>
       </Card>
 
       {/* Best Practices */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Best Practices</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.postalDispatcher.bestPractices')}</h2>
         <div className="space-y-3">
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>✅ Process assignment queue at start of each shift</li>
-            <li>✅ Check recipient preferences before assignment</li>
-            <li>✅ Group nearby deliveries and pickups for same agent</li>
-            <li>✅ Prioritize orders by deadline</li>
-            <li>✅ Schedule pickups within requested time windows</li>
-            <li>✅ Monitor agent locations throughout day</li>
-            <li>✅ Reassign failed deliveries promptly</li>
-            <li>✅ Track return orders to completion</li>
-            <li>✅ Review bulk import results for errors</li>
-            <li>✅ Communicate special instructions to agents</li>
-            <li>✅ Balance workload to prevent agent burnout</li>
-            <li>✅ Review end-of-day reports for optimization</li>
+            <li>{t('guides.postalDispatcher.processAssignmentQueueAtStart')}</li>
+            <li>{t('guides.postalDispatcher.checkRecipientPreferencesBeforeAssignment')}</li>
+            <li>{t('guides.postalDispatcher.groupNearbyDeliveriesAndPickups')}</li>
+            <li>{t('guides.postalDispatcher.prioritizeOrdersByDeadline')}</li>
+            <li>{t('guides.postalDispatcher.schedulePickupsWithinRequestedTime')}</li>
+            <li>{t('guides.postalDispatcher.monitorAgentLocationsThroughoutDay')}</li>
+            <li>{t('guides.postalDispatcher.reassignFailedDeliveriesPromptly')}</li>
+            <li>{t('guides.postalDispatcher.trackReturnOrdersToCompletion')}</li>
+            <li>{t('guides.postalDispatcher.reviewBulkImportResultsFor')}</li>
+            <li>{t('guides.postalDispatcher.communicateSpecialInstructionsToAgents')}</li>
+            <li>{t('guides.postalDispatcher.balanceWorkloadToPreventAgent')}</li>
+            <li>{t('guides.postalDispatcher.reviewEndOfDayReports')}</li>
           </ul>
         </div>
       </Card>

@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { Package, Navigation, Camera, CheckCircle, Smartphone, Route, DollarSign, Truck } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function PostalAgentGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Postal Delivery Agent User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for field delivery operations, navigation, proof of delivery, COD collection, and pickup assignments</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.postalAgent.postalDeliveryAgentUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.postalAgent.completeGuideForFieldDelivery')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Package className="h-5 w-5" />
-          Getting Started
+          {t('guides.postalAgent.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Postal Delivery Agents are responsible for physically delivering packages to recipients, capturing proof of delivery, collecting COD payments, executing pickup requests, and updating delivery status in real-time.</p>
-          <p><strong>Access:</strong> Log in to the mobile app or navigate to /postal on your device. Your dashboard shows assigned deliveries.</p>
-          <p><strong>Key Permissions:</strong> View assignments, update delivery status, capture proof (photos/signatures), navigate to addresses, collect COD payments, execute pickups</p>
+          <p><strong>{t('guides.postalAgent.yourRole')}</strong>{' '}{t('guides.postalAgent.postalDeliveryAgentsAreResponsible')}</p>
+          <p><strong>{t('guides.postalAgent.access')}</strong>{' '}{t('guides.postalAgent.logInToTheMobile')}</p>
+          <p><strong>{t('guides.postalAgent.keyPermissions')}</strong>{' '}{t('guides.postalAgent.viewAssignmentsUpdateDeliveryStatus')}</p>
         </div>
       </Card>
 
@@ -26,58 +29,58 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Smartphone className="h-5 w-5" />
-          Daily Delivery Workflow
+          {t('guides.postalAgent.dailyDeliveryWorkflow')}
         </h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Start Your Shift</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalAgent.step1StartYourShift')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Log in to your account</li>
-              <li>Review your assigned deliveries</li>
-              <li>Check route sequence (1, 2, 3...)</li>
-              <li>Note any priority or special instruction items</li>
-              <li>Check for COD orders (payment collection required)</li>
+              <li>{t('guides.postalAgent.logInToYourAccount')}</li>
+              <li>{t('guides.postalAgent.reviewYourAssignedDeliveries')}</li>
+              <li>{t('guides.postalAgent.checkRouteSequence12')}</li>
+              <li>{t('guides.postalAgent.noteAnyPriorityOrSpecial')}</li>
+              <li>{t('guides.postalAgent.checkForCodOrdersPayment')}</li>
             </ul>
           </div>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Pick Up Packages</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalAgent.step2PickUpPackages')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Collect assigned packages from depot/office</li>
-              <li>Verify package count matches assignments</li>
-              <li>Note COD packages and amounts</li>
-              <li>Mark orders as "Out for Delivery" when leaving</li>
+              <li>{t('guides.postalAgent.collectAssignedPackagesFromDepot')}</li>
+              <li>{t('guides.postalAgent.verifyPackageCountMatchesAssignments')}</li>
+              <li>{t('guides.postalAgent.noteCodPackagesAndAmounts')}</li>
+              <li>{t('guides.postalAgent.markOrdersAsOutFor')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Navigate to Delivery</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalAgent.step3NavigateToDelivery')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Tap delivery in your list</li>
-              <li>Choose navigation method (see Navigation section)</li>
-              <li>System uses UAC GPS coordinates</li>
-              <li>Follow turn-by-turn navigation</li>
+              <li>{t('guides.postalAgent.tapDeliveryInYourList')}</li>
+              <li>{t('guides.postalAgent.chooseNavigationMethodSeeNavigation')}</li>
+              <li>{t('guides.postalAgent.systemUsesUacGpsCoordinates')}</li>
+              <li>{t('guides.postalAgent.followTurnByTurnNavigation')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 4: Complete Delivery</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalAgent.step4CompleteDelivery')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Verify address matches UAC</li>
-              <li>Collect COD payment if required (before handover)</li>
-              <li>Hand package to recipient</li>
-              <li>Capture proof of delivery (see below)</li>
-              <li>Mark as "Delivered"</li>
+              <li>{t('guides.postalAgent.verifyAddressMatchesUac')}</li>
+              <li>{t('guides.postalAgent.collectCodPaymentIfRequired')}</li>
+              <li>{t('guides.postalAgent.handPackageToRecipient')}</li>
+              <li>{t('guides.postalAgent.captureProofOfDeliverySee')}</li>
+              <li>{t('guides.postalAgent.markAsDelivered')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 5: Handle Failed Deliveries</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalAgent.step5HandleFailedDeliveries')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>If recipient unavailable, mark "Failed Delivery"</li>
-              <li>Select failure reason (not home, address issue, refused)</li>
-              <li>Add notes for dispatcher</li>
-              <li>Take photo of location if needed</li>
+              <li>{t('guides.postalAgent.ifRecipientUnavailableMarkFailed')}</li>
+              <li>{t('guides.postalAgent.selectFailureReasonNotHome')}</li>
+              <li>{t('guides.postalAgent.addNotesForDispatcher')}</li>
+              <li>{t('guides.postalAgent.takePhotoOfLocationIf')}</li>
             </ul>
           </div>
         </div>
@@ -87,44 +90,44 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Route className="h-5 w-5" />
-          In-App Routing (Show Route)
+          {t('guides.postalAgent.inAppRoutingShowRoute')}
         </h2>
         <div className="space-y-3">
-          <p>View embedded route maps without leaving the app:</p>
+          <p>{t('guides.postalAgent.viewEmbeddedRouteMapsWithout')}</p>
           
-          <h3 className="font-semibold mt-4">Using In-App Routing:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.usingInAppRouting')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open the delivery order</li>
-            <li>Tap the <strong>"Show Route"</strong> button</li>
-            <li>RouteMapView opens with embedded map</li>
-            <li>View route line from your location to destination</li>
-            <li>Scroll the directions panel for turn-by-turn guidance</li>
-            <li>Tap "Close" when done to return to delivery list</li>
+            <li>{t('guides.postalAgent.openTheDeliveryOrder')}</li>
+            <li>{t('guides.postalAgent.tapThe')}{' '}<strong>{t('guides.postalAgent.showRoute')}</strong>{' '}{t('guides.postalAgent.button')}</li>
+            <li>{t('guides.postalAgent.routemapviewOpensWithEmbeddedMap')}</li>
+            <li>{t('guides.postalAgent.viewRouteLineFromYour')}</li>
+            <li>{t('guides.postalAgent.scrollTheDirectionsPanelFor')}</li>
+            <li>{t('guides.postalAgent.tapCloseWhenDoneTo')}</li>
           </ol>
 
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Route Map Features</h4>
+              <h4 className="font-semibold">{t('guides.postalAgent.routeMapFeatures')}</h4>
               <ul className="text-sm mt-1 space-y-1">
-                <li>🔵 Blue marker: Your location</li>
-                <li>🔴 Red marker: Destination</li>
-                <li>🟣 Purple line: Route path</li>
-                <li>📏 Distance and ETA displayed</li>
+                <li>{t('guides.postalAgent.blueMarkerYourLocation')}</li>
+                <li>{t('guides.postalAgent.redMarkerDestination')}</li>
+                <li>{t('guides.postalAgent.purpleLineRoutePath')}</li>
+                <li>{t('guides.postalAgent.distanceAndEtaDisplayed')}</li>
               </ul>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Directions Panel</h4>
+              <h4 className="font-semibold">{t('guides.postalAgent.directionsPanel')}</h4>
               <ul className="text-sm mt-1 space-y-1">
-                <li>Turn-by-turn instructions</li>
-                <li>Scrollable direction list</li>
-                <li>Distance for each step</li>
-                <li>Road names included</li>
+                <li>{t('guides.postalAgent.turnByTurnInstructions')}</li>
+                <li>{t('guides.postalAgent.scrollableDirectionList')}</li>
+                <li>{t('guides.postalAgent.distanceForEachStep')}</li>
+                <li>{t('guides.postalAgent.roadNamesIncluded')}</li>
               </ul>
             </div>
           </div>
 
           <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>✓ Advantage:</strong> In-app routing keeps you in the postal app. No switching between apps - great for quick deliveries!</p>
+            <p className="text-sm"><strong>{t('guides.postalAgent.advantage')}</strong>{' '}{t('guides.postalAgent.inAppRoutingKeepsYou')}</p>
           </div>
         </div>
       </Card>
@@ -133,32 +136,32 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Navigation className="h-5 w-5" />
-          External Navigation (Navigate Button)
+          {t('guides.postalAgent.externalNavigationNavigateButton')}
         </h2>
         <div className="space-y-3">
-          <p>Open directions in your device's native maps app:</p>
+          <p>{t('guides.postalAgent.openDirectionsInYourDevice')}</p>
           
-          <h3 className="font-semibold mt-4">Using External Navigation:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.usingExternalNavigation')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open the delivery order</li>
-            <li>Tap the <strong>"Navigate"</strong> button</li>
-            <li>Your device's default maps app opens</li>
-            <li>Follow directions to the GPS coordinates</li>
+            <li>{t('guides.postalAgent.openTheDeliveryOrder')}</li>
+            <li>{t('guides.postalAgent.tapThe')}{' '}<strong>{t('guides.postalAgent.navigate')}</strong>{' '}{t('guides.postalAgent.button')}</li>
+            <li>{t('guides.postalAgent.yourDeviceSDefaultMaps')}</li>
+            <li>{t('guides.postalAgent.followDirectionsToTheGps')}</li>
           </ol>
 
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">iOS Devices</h4>
-              <p className="text-sm mt-1">Opens Apple Maps by default</p>
+              <h4 className="font-semibold">{t('guides.postalAgent.iosDevices')}</h4>
+              <p className="text-sm mt-1">{t('guides.postalAgent.opensAppleMapsByDefault')}</p>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Android Devices</h4>
-              <p className="text-sm mt-1">Opens Google Maps by default</p>
+              <h4 className="font-semibold">{t('guides.postalAgent.androidDevices')}</h4>
+              <p className="text-sm mt-1">{t('guides.postalAgent.opensGoogleMapsByDefault')}</p>
             </div>
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>📍 When to use:</strong> External navigation is best for longer routes or when you need voice-guided turn-by-turn directions while driving.</p>
+            <p className="text-sm"><strong>{t('guides.postalAgent.whenToUse')}</strong>{' '}{t('guides.postalAgent.externalNavigationIsBestFor')}</p>
           </div>
         </div>
       </Card>
@@ -167,39 +170,39 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <DollarSign className="h-5 w-5" />
-          COD (Cash on Delivery) Collection
+          {t('guides.postalAgent.codCashOnDeliveryCollection')}
         </h2>
         <div className="space-y-3">
-          <p>Some orders require payment collection at delivery:</p>
+          <p>{t('guides.postalAgent.someOrdersRequirePaymentCollection')}</p>
           
-          <h3 className="font-semibold mt-4">Identifying COD Orders:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.identifyingCodOrders')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>COD orders display a badge with the amount</li>
-            <li>Amount shown in order details</li>
-            <li>Cannot complete delivery without payment</li>
+            <li>{t('guides.postalAgent.codOrdersDisplayABadge')}</li>
+            <li>{t('guides.postalAgent.amountShownInOrderDetails')}</li>
+            <li>{t('guides.postalAgent.cannotCompleteDeliveryWithoutPayment')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Collection Process:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.collectionProcess')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Inform recipient of COD amount <strong>before</strong> handing package</li>
-            <li>Collect exact payment amount</li>
-            <li>In the app, tap "Record COD Payment"</li>
-            <li>Select payment method (Cash, Card, Mobile)</li>
-            <li>Enter receipt number if applicable</li>
-            <li>Confirm collection</li>
-            <li>Then proceed with normal proof of delivery</li>
+            <li>{t('guides.postalAgent.informRecipientOfCodAmount')}{' '}<strong>{t('guides.postalAgent.before')}</strong>{' '}{t('guides.postalAgent.handingPackage')}</li>
+            <li>{t('guides.postalAgent.collectExactPaymentAmount')}</li>
+            <li>{t('guides.postalAgent.inTheAppTapRecord')}</li>
+            <li>{t('guides.postalAgent.selectPaymentMethodCashCard')}</li>
+            <li>{t('guides.postalAgent.enterReceiptNumberIfApplicable')}</li>
+            <li>{t('guides.postalAgent.confirmCollection')}</li>
+            <li>{t('guides.postalAgent.thenProceedWithNormalProof')}</li>
           </ol>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Important:</strong> Always collect payment BEFORE handing over the package. If recipient refuses to pay, mark as "Failed Delivery" with reason "Refused - COD not paid".</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalAgent.important')}</strong>{' '}{t('guides.postalAgent.alwaysCollectPaymentBeforeHanding')}</p>
           </div>
 
-          <h3 className="font-semibold mt-4">Daily Remittance:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.dailyRemittance')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Return to office at end of shift</li>
-            <li>Submit all collected COD payments to supervisor</li>
-            <li>Keep receipts for reconciliation</li>
-            <li>System tracks your collections automatically</li>
+            <li>{t('guides.postalAgent.returnToOfficeAtEnd')}</li>
+            <li>{t('guides.postalAgent.submitAllCollectedCodPayments')}</li>
+            <li>{t('guides.postalAgent.keepReceiptsForReconciliation')}</li>
+            <li>{t('guides.postalAgent.systemTracksYourCollectionsAutomatically')}</li>
           </ul>
         </div>
       </Card>
@@ -208,37 +211,37 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Truck className="h-5 w-5" />
-          Pickup Assignments
+          {t('guides.postalAgent.pickupAssignments')}
         </h2>
         <div className="space-y-3">
-          <p>You may be assigned to collect packages from citizens:</p>
+          <p>{t('guides.postalAgent.youMayBeAssignedTo')}</p>
           
-          <h3 className="font-semibold mt-4">Pickup Workflow:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.pickupWorkflow')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Check your "Pickups" tab for assignments</li>
-            <li>Review pickup details (address, package count, time window)</li>
-            <li>Navigate to the pickup address</li>
-            <li>Contact requester upon arrival</li>
-            <li>Collect all packages</li>
-            <li>Take photo proof of collected packages</li>
-            <li>Mark pickup as "Completed"</li>
-            <li>Return packages to post office for processing</li>
+            <li>{t('guides.postalAgent.checkYourPickupsTabFor')}</li>
+            <li>{t('guides.postalAgent.reviewPickupDetailsAddressPackage')}</li>
+            <li>{t('guides.postalAgent.navigateToThePickupAddress')}</li>
+            <li>{t('guides.postalAgent.contactRequesterUponArrival')}</li>
+            <li>{t('guides.postalAgent.collectAllPackages')}</li>
+            <li>{t('guides.postalAgent.takePhotoProofOfCollected')}</li>
+            <li>{t('guides.postalAgent.markPickupAsCompleted')}</li>
+            <li>{t('guides.postalAgent.returnPackagesToPostOffice')}</li>
           </ol>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <h4 className="font-semibold">Pickup Information Shown:</h4>
+            <h4 className="font-semibold">{t('guides.postalAgent.pickupInformationShown')}</h4>
             <ul className="text-sm mt-2 space-y-1">
-              <li>Requester name and contact</li>
-              <li>Pickup address (UAC verified)</li>
-              <li>Number of packages</li>
-              <li>Estimated weight</li>
-              <li>Preferred time window</li>
-              <li>Special instructions</li>
+              <li>{t('guides.postalAgent.requesterNameAndContact')}</li>
+              <li>{t('guides.postalAgent.pickupAddressUacVerified')}</li>
+              <li>{t('guides.postalAgent.numberOfPackages')}</li>
+              <li>{t('guides.postalAgent.estimatedWeight')}</li>
+              <li>{t('guides.postalAgent.preferredTimeWindow')}</li>
+              <li>{t('guides.postalAgent.specialInstructions')}</li>
             </ul>
           </div>
 
           <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>✓ Tip:</strong> Call the requester 10-15 minutes before arrival so they can prepare packages.</p>
+            <p className="text-sm"><strong>{t('guides.postalAgent.tip')}</strong>{' '}{t('guides.postalAgent.callTheRequester1015')}</p>
           </div>
         </div>
       </Card>
@@ -247,37 +250,37 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Camera className="h-5 w-5" />
-          Capturing Proof of Delivery
+          {t('guides.postalAgent.capturingProofOfDelivery')}
         </h2>
         <div className="space-y-3">
-          <p>Different orders require different proof types:</p>
+          <p>{t('guides.postalAgent.differentOrdersRequireDifferentProof')}</p>
           
-          <h3 className="font-semibold mt-4">Photo Capture:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.photoCapture')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Tap "Capture Photo" button</li>
-            <li>Take clear photo of delivered package or recipient</li>
-            <li>System automatically adds GPS coordinates</li>
-            <li>Add optional description</li>
+            <li>{t('guides.postalAgent.tapCapturePhotoButton')}</li>
+            <li>{t('guides.postalAgent.takeClearPhotoOfDelivered')}</li>
+            <li>{t('guides.postalAgent.systemAutomaticallyAddsGpsCoordinates')}</li>
+            <li>{t('guides.postalAgent.addOptionalDescription')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Signature Capture:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.signatureCapture')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>For "Requires Signature" orders</li>
-            <li>Tap "Capture Signature"</li>
-            <li>Have recipient sign on screen</li>
-            <li>Confirm and save</li>
+            <li>{t('guides.postalAgent.forRequiresSignatureOrders')}</li>
+            <li>{t('guides.postalAgent.tapCaptureSignature')}</li>
+            <li>{t('guides.postalAgent.haveRecipientSignOnScreen')}</li>
+            <li>{t('guides.postalAgent.confirmAndSave')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">ID Verification:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalAgent.idVerification')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>For "Requires ID Verification" orders</li>
-            <li>Ask recipient for government ID</li>
-            <li>Verify name matches order</li>
-            <li>Record ID type and last 4 digits</li>
+            <li>{t('guides.postalAgent.forRequiresIdVerificationOrders')}</li>
+            <li>{t('guides.postalAgent.askRecipientForGovernmentId')}</li>
+            <li>{t('guides.postalAgent.verifyNameMatchesOrder')}</li>
+            <li>{t('guides.postalAgent.recordIdTypeAndLast')}</li>
           </ul>
 
           <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>✓ Complete Proof:</strong> Always capture required proof before marking as delivered. This protects you and confirms successful delivery.</p>
+            <p className="text-sm"><strong>{t('guides.postalAgent.completeProof')}</strong>{' '}{t('guides.postalAgent.alwaysCaptureRequiredProofBefore')}</p>
           </div>
         </div>
       </Card>
@@ -286,54 +289,54 @@ export function PostalAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <CheckCircle className="h-5 w-5" />
-          Status Updates
+          {t('guides.postalAgent.statusUpdates')}
         </h2>
         <div className="space-y-3">
-          <p>Keep status current for real-time tracking:</p>
+          <p>{t('guides.postalAgent.keepStatusCurrentForReal')}</p>
           
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-green-600">Delivered</h4>
-              <p className="text-sm text-muted-foreground">Package successfully handed to recipient</p>
+              <h4 className="font-semibold text-green-600">{t('guides.postalAgent.delivered')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalAgent.packageSuccessfullyHandedToRecipient')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-red-600">Failed Delivery</h4>
-              <p className="text-sm text-muted-foreground">Could not complete delivery (retry needed)</p>
+              <h4 className="font-semibold text-red-600">{t('guides.postalAgent.failedDelivery')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalAgent.couldNotCompleteDeliveryRetry')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-yellow-600">Address Not Found</h4>
-              <p className="text-sm text-muted-foreground">Location doesn't match or doesn't exist</p>
+              <h4 className="font-semibold text-yellow-600">{t('guides.postalAgent.addressNotFound')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalAgent.locationDoesnTMatchOr')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-purple-600">Returned to Sender</h4>
-              <p className="text-sm text-muted-foreground">Package returned after failed attempts</p>
+              <h4 className="font-semibold text-purple-600">{t('guides.postalAgent.returnedToSender')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalAgent.packageReturnedAfterFailedAttempts')}</p>
             </div>
           </div>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Important:</strong> Always add notes when marking failed/returned. This helps dispatchers understand the issue and plan retries.</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalAgent.important')}</strong>{' '}{t('guides.postalAgent.alwaysAddNotesWhenMarking')}</p>
           </div>
         </div>
       </Card>
 
       {/* Best Practices */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Best Practices</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.postalAgent.bestPractices')}</h2>
         <div className="space-y-3">
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>✅ Review all assignments before leaving depot</li>
-            <li>✅ Use in-app routing for quick nearby deliveries</li>
-            <li>✅ Use external navigation for longer routes</li>
-            <li>✅ Follow route sequence for efficiency</li>
-            <li>✅ Update status immediately after each delivery</li>
-            <li>✅ Always capture required proof of delivery</li>
-            <li>✅ Collect COD payment BEFORE handing over package</li>
-            <li>✅ Call recipient if having trouble finding address</li>
-            <li>✅ Take photos of delivery location for failed attempts</li>
-            <li>✅ Check for special instructions before each delivery</li>
-            <li>✅ Handle fragile/hazmat items with extra care</li>
-            <li>✅ Complete pickup assignments same day</li>
-            <li>✅ Report any system issues to dispatcher</li>
+            <li>{t('guides.postalAgent.reviewAllAssignmentsBeforeLeaving')}</li>
+            <li>{t('guides.postalAgent.useInAppRoutingFor')}</li>
+            <li>{t('guides.postalAgent.useExternalNavigationForLonger')}</li>
+            <li>{t('guides.postalAgent.followRouteSequenceForEfficiency')}</li>
+            <li>{t('guides.postalAgent.updateStatusImmediatelyAfterEach')}</li>
+            <li>{t('guides.postalAgent.alwaysCaptureRequiredProofOf')}</li>
+            <li>{t('guides.postalAgent.collectCodPaymentBeforeHanding')}</li>
+            <li>{t('guides.postalAgent.callRecipientIfHavingTrouble')}</li>
+            <li>{t('guides.postalAgent.takePhotosOfDeliveryLocation')}</li>
+            <li>{t('guides.postalAgent.checkForSpecialInstructionsBefore')}</li>
+            <li>{t('guides.postalAgent.handleFragileHazmatItemsWith')}</li>
+            <li>{t('guides.postalAgent.completePickupAssignmentsSameDay')}</li>
+            <li>{t('guides.postalAgent.reportAnySystemIssuesTo')}</li>
           </ul>
         </div>
       </Card>

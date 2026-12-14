@@ -1649,5 +1649,204 @@
     "managementTools": "Gestión",
     "privacy": "Privacidad"
   },
-  "search": "Buscar"
+  "search": "Buscar",
+  "carAdminGuide": {
+    "title": "Guía del administrador CAR",
+    "subtitle": "Guía completa para administrar el Repositorio de Direcciones Ciudadanas",
+    "systemAdminNote": "Para la gestión de permisos y los cambios de configuración del sistema, contacte con el administrador del sistema.",
+    "gettingStarted": {
+      "title": "Primeros pasos",
+      "yourRole": "Su función",
+      "roleDescription": "Los administradores CAR gestionan el Repositorio de Direcciones Ciudadanas: la gestión de hogares, el control de la calidad de los datos, la revisión de las estadísticas y el seguimiento de los verificadores.",
+      "access": "Acceso",
+      "accessDescription": "Inicie sesión y abra el Panel unificado en /dashboard: allí tendrá todas las herramientas de administración CAR",
+      "keyPermissions": "Permisos principales",
+      "permissionsDescription": "Ver las estadísticas CAR, supervisar a los verificadores, gestionar los registros de personas, acceder a todas las declaraciones de los ciudadanos y supervisar los hogares"
+    },
+    "householdManagement": {
+      "title": "Gestión de hogares",
+      "description": "Supervise los hogares, las personas a cargo y las estructuras familiares:",
+      "householdGroups": {
+        "title": "Hogares",
+        "item1": "Vea todos los hogares de su jurisdicción",
+        "item2": "Cada hogar tiene un cabeza de familia designado (vinculado a un registro de persona)",
+        "item3": "El UAC principal vincula el hogar a una dirección física",
+        "item4": "Siga el estado del hogar: activo, inactivo, disuelto",
+        "item5": "Verifique los hogares para su reconocimiento oficial"
+      },
+      "dependentManagement": {
+        "title": "Gestión de personas a cargo",
+        "item1": "Vea todas las personas a cargo registradas por sus tutores",
+        "item2": "Tipos de persona a cargo: minor, student, disabled_adult, elderly",
+        "item3": "Siga los avisos de mayoría de edad (cuando un menor cumple 18 años)",
+        "item4": "Supervise el estado claimed_own_account",
+        "item5": "Verifique la documentación: partidas de nacimiento, carnés de estudiante, certificados de discapacidad"
+      },
+      "custodyTracking": {
+        "title": "Seguimiento de la custodia",
+        "item1": "Una persona a cargo puede pertenecer a varios hogares (custodia compartida)",
+        "item2": "Tipos de custodia: exclusiva, compartida, principal, secundaria",
+        "item3": "Seguimiento del porcentaje de residencia en la custodia compartida",
+        "item4": "Documentación del régimen de custodia"
+      },
+      "succession": {
+        "title": "Sucesión en el hogar",
+        "item1": "Registre la sucesión cuando cambia el cabeza de familia",
+        "item2": "Se conserva el identificador del hogar anterior como historial",
+        "item3": "La fecha de sucesión queda registrada para la auditoría"
+      }
+    },
+    "carAnalytics": {
+      "title": "Estadísticas CAR",
+      "description": "Siga los indicadores sobre los ciudadanos en el sistema CAR:",
+      "citizenMetrics": {
+        "title": "Indicadores de adopción ciudadana",
+        "adoptionRate": "Tasa de adopción ciudadana",
+        "adoptionRateDesc": "% de usuarios registrados con direcciones CAR",
+        "verificationRate": "Tasa de verificación CAR",
+        "verificationRateDesc": "% de declaraciones confirmadas frente a pendientes",
+        "avgVerificationTime": "Tiempo medio de verificación",
+        "avgVerificationTimeDesc": "Horas desde la declaración hasta la confirmación"
+      },
+      "addressStatus": {
+        "title": "Desglose por estado de las direcciones",
+        "item1": "Número de direcciones autodeclaradas, confirmadas y rechazadas",
+        "item2": "Reparto entre direcciones principales y secundarias",
+        "item3": "Reparto por nivel de privacidad (PRIVATE, REGION_ONLY, PUBLIC)",
+        "item4": "Reparto por alcance de la dirección (BUILDING o UNIT)"
+      },
+      "householdAnalytics": {
+        "title": "Estadísticas de hogares",
+        "formation": "Formación de hogares",
+        "formationDesc": "Total de hogares activos",
+        "avgSize": "Tamaño medio del hogar",
+        "avgSizeDesc": "Miembros por hogar",
+        "verified": "Hogares verificados",
+        "verifiedDesc": "% verificados por CAR",
+        "dependentDist": "Reparto de personas a cargo",
+        "dependentDistDesc": "Por tipo (menor, estudiante, etc.)",
+        "memberRelations": "Parentesco de los miembros",
+        "memberRelationsDesc": "Por tipo de parentesco (cónyuge, hijo, etc.)"
+      },
+      "dataSource": "Origen de los datos",
+      "dataSourceDesc": "Las estadísticas se obtienen directamente de las tablas citizen_address, household_groups, household_members, household_dependents y profiles."
+    },
+    "privacyAnalytics": {
+      "title": "Estadísticas de privacidad",
+      "readOnly": "Solo lectura",
+      "description": "Vea el reparto y la evolución de los niveles de privacidad de las direcciones ciudadanas:",
+      "citizenControlNote": "Los ciudadanos controlan sus propios ajustes de privacidad. Los administradores CAR pueden ver las estadísticas, pero no pueden cambiar el nivel de privacidad de nadie.",
+      "levels": {
+        "title": "Niveles de privacidad",
+        "private": "PRIVATE",
+        "privateDesc": "Solo la ven el ciudadano y los funcionarios autorizados. No se puede buscar.",
+        "regionOnly": "REGION_ONLY",
+        "regionOnlyDesc": "Visible para los usuarios de la misma región: servicios de emergencia, administración local.",
+        "public": "PUBLIC",
+        "publicDesc": "Todos los usuarios pueden buscarla. searchable_by_public=true."
+      },
+      "availableMetrics": {
+        "title": "Indicadores disponibles",
+        "item1": "Gráficos del reparto por nivel de privacidad",
+        "item2": "Desglose por posibilidad de búsqueda",
+        "item3": "Preferencias de privacidad por región",
+        "item4": "Evolución de la privacidad por tipo de dirección (principal o secundaria)"
+      }
+    },
+    "dataQuality": {
+      "title": "Gestión de la calidad de los datos",
+      "metrics": {
+        "title": "Indicadores de calidad",
+        "item1": "Total de direcciones ciudadanas por estado",
+        "item2": "Desglose entre pendientes, confirmadas y rechazadas",
+        "item3": "Detección de registros de personas duplicados",
+        "item4": "Cobertura de direcciones por región",
+        "item5": "Tiempo medio de verificación"
+      },
+      "bulkOperations": {
+        "title": "Operaciones masivas",
+        "item1": "Aprobar en bloque las declaraciones verificadas",
+        "item2": "Fusionar registros de personas duplicados",
+        "item3": "Actualizar el estado de direcciones por lotes",
+        "item4": "Operaciones de limpieza de datos"
+      },
+      "dataExport": {
+        "title": "Exportación de datos",
+        "item1": "Exportar las declaraciones a CSV o Excel",
+        "item2": "Generar informes de cumplimiento",
+        "item3": "Crear paneles de estadísticas"
+      }
+    },
+    "verifierDirectory": {
+      "title": "Directorio de verificadores",
+      "readOnly": "Solo lectura",
+      "description": "Vea todos los verificadores con acceso al dominio CAR y su actividad:",
+      "availableInfo": {
+        "title": "Información disponible",
+        "item1": "Ver todos los verificadores del dominio CAR (verification_domain='car' o 'both')",
+        "item2": "Seguir la actividad y el estado de verificación",
+        "item3": "Revisar la jurisdicción y el alcance de cada verificador",
+        "item4": "Ver el tipo de autoridad y los datos de la licencia",
+        "item5": "Distinguir verificadores activos e inactivos"
+      },
+      "performanceTracking": {
+        "title": "Seguimiento del rendimiento",
+        "item1": "Verificaciones por verificador",
+        "item2": "Tiempo medio de verificación",
+        "item3": "Tasas de aprobación y rechazo",
+        "item4": "Calidad de los comentarios"
+      },
+      "note": "Nota",
+      "noteDesc": "Para pedir un nuevo verificador o cambiar permisos, use el botón \"Solicitar verificador\", que avisa a los administradores del sistema."
+    },
+    "personRecordManagement": {
+      "title": "Gestión de registros de personas",
+      "description": "Vea y gestione los registros de personas vinculados a direcciones ciudadanas:",
+      "capabilities": {
+        "title": "Funciones",
+        "item1": "Buscar y filtrar registros de personas",
+        "item2": "Ver los datos de la persona y sus direcciones vinculadas",
+        "item3": "Identificar a las personas de categorías protegidas",
+        "item4": "Revisar el historial de direcciones",
+        "item5": "Detectar posibles registros duplicados"
+      },
+      "duplicateDetection": {
+        "title": "Detección de duplicados",
+        "item1": "El sistema señala los posibles registros de personas duplicados",
+        "item2": "Un mismo auth_user_id con varios registros de persona",
+        "item3": "Revise y comunique los duplicados para fusionarlos",
+        "item4": "Conserve el historial de direcciones al fusionar"
+      }
+    },
+    "bestPractices": {
+      "title": "Buenas prácticas",
+      "systemHealth": {
+        "title": "Para el buen funcionamiento del sistema",
+        "item1": "Revise los indicadores de calidad cada semana",
+        "item2": "Siga la tasa de éxito de la verificación automática",
+        "item3": "Resuelva pronto los registros de personas duplicados",
+        "item4": "Revise el rendimiento de los verificadores cada mes",
+        "item5": "Mantenga plazos de verificación realistas",
+        "item6": "Vigile la calidad de los datos de los hogares"
+      },
+      "households": {
+        "title": "Para los hogares",
+        "item1": "Verifique la documentación del hogar cuando esté señalada",
+        "item2": "Vigile los conflictos en los regímenes de custodia",
+        "item3": "Siga a las personas a cargo que se acercan a la mayoría de edad",
+        "item4": "Asegúrese de que los cabezas de familia están bien asignados"
+      },
+      "security": {
+        "title": "Seguridad",
+        "item1": "Vigile los patrones de declaración sospechosos",
+        "item2": "Conserve los registros de auditoría para el cumplimiento normativo",
+        "item3": "Respete el nivel de privacidad elegido por cada ciudadano",
+        "item4": "Comunique los problemas de seguridad al administrador del sistema"
+      }
+    },
+    "needHelp": {
+      "title": "¿Necesita ayuda?",
+      "description": "Contacte con los administradores del sistema para problemas técnicos, cambios de permisos o integraciones con el sistema NAR."
+    }
+  }
 }

@@ -1,28 +1,31 @@
 import { Card } from "@/components/ui/card";
 import { CheckCircle, XCircle, Flag, Search, FileCheck, Users, MapPin, AlertCircle, Shield } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from 'react-i18next';
 
 export function VerifierGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Verifier User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for reviewing and verifying NAR and CAR address submissions</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.verifier.verifierUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.verifier.completeGuideForReviewingAnd')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <FileCheck className="h-5 w-5" />
-          Getting Started
+          {t('guides.verifier.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Verifiers ensure the quality and accuracy of address submissions. Depending on your verification domain scope, you may verify NAR (National Address Registry) addresses, CAR (Citizen Address Repository) residency claims, or both.</p>
-          <p><strong>Access:</strong> Log in and navigate to the Unified Dashboard at /dashboard - verification tools will be available based on your assigned verification domain.</p>
-          <p><strong>Verification Domains:</strong></p>
+          <p><strong>{t('guides.verifier.yourRole')}</strong>{' '}{t('guides.verifier.verifiersEnsureTheQualityAnd')}</p>
+          <p><strong>{t('guides.verifier.access')}</strong>{' '}{t('guides.verifier.logInAndNavigateTo')}</p>
+          <p><strong>{t('guides.verifier.verificationDomains')}</strong></p>
           <ul className="list-disc list-inside ml-4 space-y-1">
-            <li><strong>NAR Scope:</strong> Review and verify address submissions for the National Address Registry</li>
-            <li><strong>CAR Scope:</strong> Review and verify citizen residency claims in the Citizen Address Repository</li>
+            <li><strong>{t('guides.verifier.narScope')}</strong>{' '}{t('guides.verifier.reviewAndVerifyAddressSubmissions')}</li>
+            <li><strong>{t('guides.verifier.carScope')}</strong>{' '}{t('guides.verifier.reviewAndVerifyCitizenResidency')}</li>
           </ul>
         </div>
       </Card>
@@ -30,53 +33,53 @@ export function VerifierGuide() {
       {/* Domain-Specific Guides */}
       <Tabs defaultValue="nar" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="nar">NAR Verification</TabsTrigger>
-          <TabsTrigger value="car">CAR Verification</TabsTrigger>
+          <TabsTrigger value="nar">{t('guides.verifier.narVerification')}</TabsTrigger>
+          <TabsTrigger value="car">{t('guides.verifier.carVerification')}</TabsTrigger>
         </TabsList>
 
         {/* NAR Verification Tab */}
         <TabsContent value="nar" className="space-y-6 mt-4">
           {/* NAR Verification Queue */}
           <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">NAR Verification Queue</h2>
+            <h2 className="text-xl font-semibold mb-4">{t('guides.verifier.narVerificationQueue')}</h2>
             <div className="space-y-4">
               <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-semibold mb-2">Step 1: Access Verification Queue</h3>
-                <p>From your dashboard, click "Verification Queue" to see all pending address requests</p>
+                <h3 className="font-semibold mb-2">{t('guides.verifier.step1AccessVerificationQueue')}</h3>
+                <p>{t('guides.verifier.fromYourDashboardClickVerification')}</p>
               </div>
               
               <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-semibold mb-2">Step 2: Review Request Details</h3>
-                <p className="mb-2">Click on any request to view complete information:</p>
+                <h3 className="font-semibold mb-2">{t('guides.verifier.step2ReviewRequestDetails')}</h3>
+                <p className="mb-2">{t('guides.verifier.clickOnAnyRequestTo')}</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
-                  <li><strong>GPS Coordinates:</strong> Verify on map viewer</li>
-                  <li><strong>Address Components:</strong> Street, building, city, region</li>
-                  <li><strong>Photo Evidence:</strong> Review submitted photos</li>
-                  <li><strong>Submitter Info:</strong> Field agent or citizen details</li>
-                  <li><strong>Auto-Verification Score:</strong> System quality assessment</li>
-                  <li><strong>Completeness Score:</strong> Data completeness rating</li>
+                  <li><strong>{t('guides.verifier.gpsCoordinates')}</strong>{' '}{t('guides.verifier.verifyOnMapViewer')}</li>
+                  <li><strong>{t('guides.verifier.addressComponents')}</strong>{' '}{t('guides.verifier.streetBuildingCityRegion')}</li>
+                  <li><strong>{t('guides.verifier.photoEvidence')}</strong>{' '}{t('guides.verifier.reviewSubmittedPhotos')}</li>
+                  <li><strong>{t('guides.verifier.submitterInfo')}</strong>{' '}{t('guides.verifier.fieldAgentOrCitizenDetails')}</li>
+                  <li><strong>{t('guides.verifier.autoVerificationScore')}</strong>{' '}{t('guides.verifier.systemQualityAssessment')}</li>
+                  <li><strong>{t('guides.verifier.completenessScore')}</strong>{' '}{t('guides.verifier.dataCompletenessRating')}</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-semibold mb-2">Step 3: Verify Quality</h3>
-                <p className="mb-2">Check the following criteria:</p>
+                <h3 className="font-semibold mb-2">{t('guides.verifier.step3VerifyQuality')}</h3>
+                <p className="mb-2">{t('guides.verifier.checkTheFollowingCriteria')}</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
-                  <li>✅ GPS coordinates match the address location</li>
-                  <li>✅ Photo clearly shows the building/location</li>
-                  <li>✅ Address components are complete and accurate</li>
-                  <li>✅ No duplicate addresses exist</li>
-                  <li>✅ Street name spelling is correct</li>
-                  <li>✅ Region and city are correctly selected</li>
+                  <li>{t('guides.verifier.gpsCoordinatesMatchTheAddress')}</li>
+                  <li>{t('guides.verifier.photoClearlyShowsTheBuilding')}</li>
+                  <li>{t('guides.verifier.addressComponentsAreCompleteAnd')}</li>
+                  <li>{t('guides.verifier.noDuplicateAddressesExist')}</li>
+                  <li>{t('guides.verifier.streetNameSpellingIsCorrect')}</li>
+                  <li>{t('guides.verifier.regionAndCityAreCorrectly')}</li>
                 </ul>
               </div>
 
               <div className="border-l-4 border-primary pl-4">
-                <h3 className="font-semibold mb-2">Step 4: Make a Decision</h3>
+                <h3 className="font-semibold mb-2">{t('guides.verifier.step4MakeADecision')}</h3>
                 <ul className="space-y-2 ml-2">
-                  <li><strong className="text-green-600">Approve:</strong> If all criteria pass, forward to registrar</li>
-                  <li><strong className="text-red-600">Reject:</strong> If quality issues exist, reject with feedback</li>
-                  <li><strong className="text-yellow-600">Flag for Review:</strong> If uncertain, flag for senior review</li>
+                  <li><strong className="text-green-600">{t('guides.verifier.approve')}</strong>{' '}{t('guides.verifier.ifAllCriteriaPassForward')}</li>
+                  <li><strong className="text-red-600">{t('guides.verifier.reject')}</strong>{' '}{t('guides.verifier.ifQualityIssuesExistReject')}</li>
+                  <li><strong className="text-yellow-600">{t('guides.verifier.flagForReview')}</strong>{' '}{t('guides.verifier.ifUncertainFlagForSenior')}</li>
                 </ul>
               </div>
             </div>
@@ -86,19 +89,19 @@ export function VerifierGuide() {
           <Card className="p-6">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
               <CheckCircle className="h-5 w-5 text-green-600" />
-              Approving NAR Requests
+              {t('guides.verifier.approvingNarRequests')}
             </h2>
             <div className="space-y-3">
-              <p>When approving a request:</p>
+              <p>{t('guides.verifier.whenApprovingARequest')}</p>
               <ol className="list-decimal list-inside space-y-2 ml-4">
-                <li>Click the "Approve" button on the request card</li>
-                <li>Review the confirmation dialog</li>
-                <li>Add any verification notes (optional)</li>
-                <li>Confirm approval</li>
+                <li>{t('guides.verifier.clickTheApproveButtonOn')}</li>
+                <li>{t('guides.verifier.reviewTheConfirmationDialog')}</li>
+                <li>{t('guides.verifier.addAnyVerificationNotesOptional')}</li>
+                <li>{t('guides.verifier.confirmApproval')}</li>
               </ol>
               
               <div className="bg-muted p-4 rounded-lg mt-4">
-                <p className="text-sm"><strong>📝 Note:</strong> Approved requests are forwarded to registrars for final approval and UAC generation</p>
+                <p className="text-sm"><strong>{t('guides.verifier.note')}</strong>{' '}{t('guides.verifier.approvedRequestsAreForwardedTo')}</p>
               </div>
             </div>
           </Card>
@@ -107,29 +110,29 @@ export function VerifierGuide() {
           <Card className="p-6">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
               <XCircle className="h-5 w-5 text-red-600" />
-              Rejecting NAR Requests
+              {t('guides.verifier.rejectingNarRequests')}
             </h2>
             <div className="space-y-3">
-              <p>When rejecting a request:</p>
+              <p>{t('guides.verifier.whenRejectingARequest')}</p>
               <ol className="list-decimal list-inside space-y-2 ml-4">
-                <li>Click the "Reject" button</li>
-                <li>Select a rejection reason from dropdown</li>
-                <li>Add detailed feedback explaining the issue</li>
-                <li>Submit rejection</li>
+                <li>{t('guides.verifier.clickTheRejectButton')}</li>
+                <li>{t('guides.verifier.selectARejectionReasonFrom')}</li>
+                <li>{t('guides.verifier.addDetailedFeedbackExplainingThe')}</li>
+                <li>{t('guides.verifier.submitRejection')}</li>
               </ol>
 
-              <h3 className="font-semibold mt-4">Common Rejection Reasons:</h3>
+              <h3 className="font-semibold mt-4">{t('guides.verifier.commonRejectionReasons')}</h3>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li><strong>Inaccurate GPS:</strong> Coordinates don't match location</li>
-                <li><strong>Poor Photo Quality:</strong> Blurry, dark, or unclear image</li>
-                <li><strong>Incomplete Information:</strong> Missing required fields</li>
-                <li><strong>Duplicate Address:</strong> Address already exists</li>
-                <li><strong>Invalid Location:</strong> Location doesn't exist or incorrect</li>
-                <li><strong>Incorrect Region/City:</strong> Administrative area mismatch</li>
+                <li><strong>{t('guides.verifier.inaccurateGps')}</strong>{' '}{t('guides.verifier.coordinatesDonTMatchLocation')}</li>
+                <li><strong>{t('guides.verifier.poorPhotoQuality')}</strong>{' '}{t('guides.verifier.blurryDarkOrUnclearImage')}</li>
+                <li><strong>{t('guides.verifier.incompleteInformation')}</strong>{' '}{t('guides.verifier.missingRequiredFields')}</li>
+                <li><strong>{t('guides.verifier.duplicateAddress')}</strong>{' '}{t('guides.verifier.addressAlreadyExists')}</li>
+                <li><strong>{t('guides.verifier.invalidLocation')}</strong>{' '}{t('guides.verifier.locationDoesnTExistOr')}</li>
+                <li><strong>{t('guides.verifier.incorrectRegionCity')}</strong>{' '}{t('guides.verifier.administrativeAreaMismatch')}</li>
               </ul>
 
               <div className="bg-muted p-4 rounded-lg mt-4">
-                <p className="text-sm"><strong>💡 Tip:</strong> Provide clear, actionable feedback so submitters can correct and resubmit</p>
+                <p className="text-sm"><strong>{t('guides.verifier.tip')}</strong>{' '}{t('guides.verifier.provideClearActionableFeedbackSo')}</p>
               </div>
             </div>
           </Card>
@@ -138,24 +141,24 @@ export function VerifierGuide() {
           <Card className="p-6">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
               <Search className="h-5 w-5" />
-              Checking for Duplicates
+              {t('guides.verifier.checkingForDuplicates')}
             </h2>
             <div className="space-y-3">
-              <p>The system automatically checks for duplicates, but you should also verify:</p>
+              <p>{t('guides.verifier.theSystemAutomaticallyChecksFor')}</p>
               
-              <h3 className="font-semibold mt-4">Automatic Checks:</h3>
+              <h3 className="font-semibold mt-4">{t('guides.verifier.automaticChecks')}</h3>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>GPS coordinates within 111 meters</li>
-                <li>Identical street, city, region combination</li>
-                <li>Duplicate analysis shown in request details</li>
+                <li>{t('guides.verifier.gpsCoordinatesWithin111Meters')}</li>
+                <li>{t('guides.verifier.identicalStreetCityRegionCombination')}</li>
+                <li>{t('guides.verifier.duplicateAnalysisShownInRequest')}</li>
               </ul>
 
-              <h3 className="font-semibold mt-4">Manual Verification:</h3>
+              <h3 className="font-semibold mt-4">{t('guides.verifier.manualVerification')}</h3>
               <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Use the map viewer to check nearby addresses</li>
-                <li>Search existing addresses by UAC or street name</li>
-                <li>Compare building numbers and descriptions</li>
-                <li>If duplicate found, reject with "Duplicate Address" reason</li>
+                <li>{t('guides.verifier.useTheMapViewerTo')}</li>
+                <li>{t('guides.verifier.searchExistingAddressesByUac')}</li>
+                <li>{t('guides.verifier.compareBuildingNumbersAndDescriptions')}</li>
+                <li>{t('guides.verifier.ifDuplicateFoundRejectWith')}</li>
               </ul>
             </div>
           </Card>
@@ -168,20 +171,18 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <Users className="h-6 w-6 text-primary mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">CAR Verification Role</h2>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.carVerificationRole')}</h2>
                 <p className="text-muted-foreground mb-4">
-                  With CAR verification scope, you are responsible for verifying that citizens actually reside 
-                  at the addresses they declare in the Citizen Address Repository (CAR). Your work ensures 
-                  the accuracy of residency data for government services, voting, and social programs.
+                  {t('guides.verifier.withCarVerificationScopeYou')}
                 </p>
                 <div className="space-y-2">
-                  <h3 className="font-semibold">Key Responsibilities:</h3>
+                  <h3 className="font-semibold">{t('guides.verifier.keyResponsibilities')}</h3>
                   <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                    <li>Verify citizen residency claims through document review</li>
-                    <li>Review supporting documents (utility bills, rental agreements, etc.)</li>
-                    <li>Conduct field visits when necessary</li>
-                    <li>Approve, reject, or flag residency claims</li>
-                    <li>Maintain accurate residency verification records</li>
+                    <li>{t('guides.verifier.verifyCitizenResidencyClaimsThrough')}</li>
+                    <li>{t('guides.verifier.reviewSupportingDocumentsUtilityBills')}</li>
+                    <li>{t('guides.verifier.conductFieldVisitsWhenNecessary')}</li>
+                    <li>{t('guides.verifier.approveRejectOrFlagResidency')}</li>
+                    <li>{t('guides.verifier.maintainAccurateResidencyVerificationRecords')}</li>
                   </ul>
                 </div>
               </div>
@@ -193,44 +194,44 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <FileCheck className="h-6 w-6 text-primary mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">CAR Verification Process</h2>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.carVerificationProcess')}</h2>
                 <div className="space-y-3">
                   <div>
-                    <h3 className="font-semibold mb-2">Step 1: Review Claim</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.step1ReviewClaim')}</h3>
                     <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li>Open a residency claim from your verification queue</li>
-                      <li>Review citizen information (name, ID number, contact)</li>
-                      <li>Check declared address and property details</li>
-                      <li>Review supporting documents provided</li>
+                      <li>{t('guides.verifier.openAResidencyClaimFrom')}</li>
+                      <li>{t('guides.verifier.reviewCitizenInformationNameId')}</li>
+                      <li>{t('guides.verifier.checkDeclaredAddressAndProperty')}</li>
+                      <li>{t('guides.verifier.reviewSupportingDocumentsProvided')}</li>
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Step 2: Document Review</h3>
-                    <p className="text-muted-foreground mb-2">Acceptable proof of residency includes:</p>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.step2DocumentReview')}</h3>
+                    <p className="text-muted-foreground mb-2">{t('guides.verifier.acceptableProofOfResidencyIncludes')}</p>
                     <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li>Utility bills (electricity, water) in citizen's name</li>
-                      <li>Rental or lease agreements</li>
-                      <li>Property ownership documents</li>
-                      <li>Landlord verification letters</li>
-                      <li>Tax receipts showing the address</li>
+                      <li>{t('guides.verifier.utilityBillsElectricityWaterIn')}</li>
+                      <li>{t('guides.verifier.rentalOrLeaseAgreements')}</li>
+                      <li>{t('guides.verifier.propertyOwnershipDocuments')}</li>
+                      <li>{t('guides.verifier.landlordVerificationLetters')}</li>
+                      <li>{t('guides.verifier.taxReceiptsShowingTheAddress')}</li>
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Step 3: Field Verification (if required)</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.step3FieldVerificationIf')}</h3>
                     <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li>Schedule a field visit if documents are insufficient</li>
-                      <li>Visit the property and verify occupancy</li>
-                      <li>Interview neighbors or landlords if needed</li>
-                      <li>Take photos of the property as evidence</li>
-                      <li>Record GPS coordinates to confirm location</li>
+                      <li>{t('guides.verifier.scheduleAFieldVisitIf')}</li>
+                      <li>{t('guides.verifier.visitThePropertyAndVerify')}</li>
+                      <li>{t('guides.verifier.interviewNeighborsOrLandlordsIf')}</li>
+                      <li>{t('guides.verifier.takePhotosOfTheProperty')}</li>
+                      <li>{t('guides.verifier.recordGpsCoordinatesToConfirm')}</li>
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Step 4: Make Decision</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.step4MakeDecision')}</h3>
                     <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li><strong>Approve:</strong> If residency is confirmed</li>
-                      <li><strong>Reject:</strong> If citizen does not reside at the address</li>
-                      <li><strong>Flag:</strong> If additional investigation is needed</li>
+                      <li><strong>{t('guides.verifier.approve')}</strong>{' '}{t('guides.verifier.ifResidencyIsConfirmed')}</li>
+                      <li><strong>{t('guides.verifier.reject')}</strong>{' '}{t('guides.verifier.ifCitizenDoesNotReside')}</li>
+                      <li><strong>{t('guides.verifier.flag')}</strong>{' '}{t('guides.verifier.ifAdditionalInvestigationIsNeeded')}</li>
                     </ul>
                   </div>
                 </div>
@@ -243,15 +244,15 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <CheckCircle className="h-6 w-6 text-green-600 mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">CAR Approval Criteria</h2>
-                <p className="text-muted-foreground mb-3">Approve a residency claim when:</p>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.carApprovalCriteria')}</h2>
+                <p className="text-muted-foreground mb-3">{t('guides.verifier.approveAResidencyClaimWhen')}</p>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Valid proof of residency documents are provided</li>
-                  <li>Documents are recent (typically within 3 months)</li>
-                  <li>Citizen's name matches the documents</li>
-                  <li>Address matches the CAR declaration exactly</li>
-                  <li>Field verification confirms occupancy (if conducted)</li>
-                  <li>No red flags or inconsistencies detected</li>
+                  <li>{t('guides.verifier.validProofOfResidencyDocuments')}</li>
+                  <li>{t('guides.verifier.documentsAreRecentTypicallyWithin')}</li>
+                  <li>{t('guides.verifier.citizenSNameMatchesThe')}</li>
+                  <li>{t('guides.verifier.addressMatchesTheCarDeclaration')}</li>
+                  <li>{t('guides.verifier.fieldVerificationConfirmsOccupancyIf')}</li>
+                  <li>{t('guides.verifier.noRedFlagsOrInconsistencies')}</li>
                 </ul>
               </div>
             </div>
@@ -262,21 +263,20 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <XCircle className="h-6 w-6 text-red-600 mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">CAR Rejection Criteria</h2>
-                <p className="text-muted-foreground mb-3">Reject a residency claim when:</p>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.carRejectionCriteria')}</h2>
+                <p className="text-muted-foreground mb-3">{t('guides.verifier.rejectAResidencyClaimWhen')}</p>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>No valid proof of residency provided</li>
-                  <li>Documents are outdated or expired</li>
-                  <li>Name on documents doesn't match citizen's name</li>
-                  <li>Address mismatch between documents and declaration</li>
-                  <li>Field visit confirms citizen does not reside there</li>
-                  <li>Evidence of fraudulent documentation</li>
+                  <li>{t('guides.verifier.noValidProofOfResidency')}</li>
+                  <li>{t('guides.verifier.documentsAreOutdatedOrExpired')}</li>
+                  <li>{t('guides.verifier.nameOnDocumentsDoesnT')}</li>
+                  <li>{t('guides.verifier.addressMismatchBetweenDocumentsAnd')}</li>
+                  <li>{t('guides.verifier.fieldVisitConfirmsCitizenDoes')}</li>
+                  <li>{t('guides.verifier.evidenceOfFraudulentDocumentation')}</li>
                 </ul>
                 <div className="mt-3">
-                  <h3 className="font-semibold mb-2">Rejection Notes</h3>
+                  <h3 className="font-semibold mb-2">{t('guides.verifier.rejectionNotes')}</h3>
                   <p className="text-muted-foreground">
-                    Always provide clear, specific reasons for rejection. This helps citizens understand 
-                    what additional documentation they need to provide if they resubmit.
+                    {t('guides.verifier.alwaysProvideClearSpecificReasons')}
                   </p>
                 </div>
               </div>
@@ -288,15 +288,15 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <MapPin className="h-6 w-6 text-primary mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">Field Verification Tips</h2>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.fieldVerificationTips')}</h2>
                 <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                  <li><strong>Safety First:</strong> Conduct field visits in pairs when possible</li>
-                  <li><strong>Identify Yourself:</strong> Always show your official credentials</li>
-                  <li><strong>Be Respectful:</strong> Explain the verification process politely</li>
-                  <li><strong>Document Everything:</strong> Take clear photos and detailed notes</li>
-                  <li><strong>Verify GPS:</strong> Ensure coordinates match the declared address</li>
-                  <li><strong>Ask Neighbors:</strong> Confirm occupancy with nearby residents</li>
-                  <li><strong>Check Landmarks:</strong> Verify property descriptions and landmarks</li>
+                  <li><strong>{t('guides.verifier.safetyFirst')}</strong>{' '}{t('guides.verifier.conductFieldVisitsInPairs')}</li>
+                  <li><strong>{t('guides.verifier.identifyYourself')}</strong>{' '}{t('guides.verifier.alwaysShowYourOfficialCredentials')}</li>
+                  <li><strong>{t('guides.verifier.beRespectful')}</strong>{' '}{t('guides.verifier.explainTheVerificationProcessPolitely')}</li>
+                  <li><strong>{t('guides.verifier.documentEverything')}</strong>{' '}{t('guides.verifier.takeClearPhotosAndDetailed')}</li>
+                  <li><strong>{t('guides.verifier.verifyGps')}</strong>{' '}{t('guides.verifier.ensureCoordinatesMatchTheDeclared')}</li>
+                  <li><strong>{t('guides.verifier.askNeighbors')}</strong>{' '}{t('guides.verifier.confirmOccupancyWithNearbyResidents')}</li>
+                  <li><strong>{t('guides.verifier.checkLandmarks')}</strong>{' '}{t('guides.verifier.verifyPropertyDescriptionsAndLandmarks')}</li>
                 </ul>
               </div>
             </div>
@@ -307,30 +307,30 @@ export function VerifierGuide() {
             <div className="flex items-start gap-3">
               <AlertCircle className="h-6 w-6 text-yellow-600 mt-1" />
               <div>
-                <h2 className="text-xl font-semibold mb-3">Special Cases</h2>
+                <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.specialCases')}</h2>
                 <div className="space-y-3">
                   <div>
-                    <h3 className="font-semibold mb-2">Renters Without Lease</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.rentersWithoutLease')}</h3>
                     <p className="text-muted-foreground">
-                      Accept landlord verification letters with contact information for follow-up verification.
+                      {t('guides.verifier.acceptLandlordVerificationLettersWith')}
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Shared Housing</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.sharedHousing')}</h3>
                     <p className="text-muted-foreground">
-                      Multiple residents at one address are acceptable. Verify each person individually.
+                      {t('guides.verifier.multipleResidentsAtOneAddress')}
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">New Residency</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.newResidency')}</h3>
                     <p className="text-muted-foreground">
-                      For recent moves (within 1 month), accept moving receipts or welcome letters from utilities.
+                      {t('guides.verifier.forRecentMovesWithin1')}
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">No Formal Documentation</h3>
+                    <h3 className="font-semibold mb-2">{t('guides.verifier.noFormalDocumentation')}</h3>
                     <p className="text-muted-foreground">
-                      In rural areas or informal settlements, field visits may be the primary verification method.
+                      {t('guides.verifier.inRuralAreasOrInformal')}
                     </p>
                   </div>
                 </div>
@@ -340,10 +340,9 @@ export function VerifierGuide() {
 
           {/* Auto-Approval Info */}
           <Card className="p-6 bg-muted/50">
-            <h2 className="text-xl font-semibold mb-3">🔍 Auto-Approval for CAR</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.autoApprovalForCar')}</h2>
             <p className="text-muted-foreground">
-              If a citizen references a verified NAR UAC, the system auto-approves their CAR declaration. 
-              Manual review is only needed for flagged cases or when the referenced UAC is not yet verified.
+              {t('guides.verifier.ifACitizenReferencesA')}
             </p>
           </Card>
         </TabsContent>
@@ -354,24 +353,24 @@ export function VerifierGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Flag className="h-5 w-5 text-yellow-600" />
-          Flagging for Manual Review
+          {t('guides.verifier.flaggingForManualReview')}
         </h2>
         <div className="space-y-3">
-          <p>Use the flagging system when:</p>
+          <p>{t('guides.verifier.useTheFlaggingSystemWhen')}</p>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>You're uncertain about the decision</li>
-            <li>Unusual or complex address situation</li>
-            <li>Potential fraud or suspicious activity</li>
-            <li>Conflicting information needs senior review</li>
-            <li>System auto-verification score is borderline</li>
+            <li>{t('guides.verifier.youReUncertainAboutThe')}</li>
+            <li>{t('guides.verifier.unusualOrComplexAddressSituation')}</li>
+            <li>{t('guides.verifier.potentialFraudOrSuspiciousActivity')}</li>
+            <li>{t('guides.verifier.conflictingInformationNeedsSeniorReview')}</li>
+            <li>{t('guides.verifier.systemAutoVerificationScoreIs')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">How to Flag:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.verifier.howToFlag')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Click "Flag for Review" button</li>
-            <li>Select flag reason</li>
-            <li>Add detailed notes for senior reviewer</li>
-            <li>Submit flag - request moves to manual review queue</li>
+            <li>{t('guides.verifier.clickFlagForReviewButton')}</li>
+            <li>{t('guides.verifier.selectFlagReason')}</li>
+            <li>{t('guides.verifier.addDetailedNotesForSenior')}</li>
+            <li>{t('guides.verifier.submitFlagRequestMovesTo')}</li>
           </ol>
         </div>
       </Card>
@@ -380,86 +379,86 @@ export function VerifierGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Shield className="h-5 w-5 text-primary" />
-          Verification Best Practices
+          {t('guides.verifier.verificationBestPractices')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Quality Standards:</h3>
+          <h3 className="font-semibold">{t('guides.verifier.qualityStandards')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Always verify GPS coordinates on the map viewer</li>
-            <li>Check completeness score - aim for 80% or higher</li>
-            <li>Ensure photos are clear and show building entrance</li>
-            <li>Verify spelling against official street lists when available</li>
-            <li>Check that address type matches the building use</li>
+            <li>{t('guides.verifier.alwaysVerifyGpsCoordinatesOn')}</li>
+            <li>{t('guides.verifier.checkCompletenessScoreAimFor')}</li>
+            <li>{t('guides.verifier.ensurePhotosAreClearAnd')}</li>
+            <li>{t('guides.verifier.verifySpellingAgainstOfficialStreet')}</li>
+            <li>{t('guides.verifier.checkThatAddressTypeMatches')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Efficiency Tips:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.verifier.efficiencyTips')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Process requests in geographic batches (same city/region)</li>
-            <li>Use keyboard shortcuts for faster navigation</li>
-            <li>Review high auto-verification scores first</li>
-            <li>Save complex cases for manual review queue</li>
-            <li>Add verification notes for future reference</li>
+            <li>{t('guides.verifier.processRequestsInGeographicBatches')}</li>
+            <li>{t('guides.verifier.useKeyboardShortcutsForFaster')}</li>
+            <li>{t('guides.verifier.reviewHighAutoVerificationScores')}</li>
+            <li>{t('guides.verifier.saveComplexCasesForManual')}</li>
+            <li>{t('guides.verifier.addVerificationNotesForFuture')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Common Issues to Watch For:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.verifier.commonIssuesToWatchFor')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>🚨 GPS coordinates in water or outside jurisdiction</li>
-            <li>🚨 Photos showing different location than GPS</li>
-            <li>🚨 Suspicious patterns (same submitter, same location)</li>
-            <li>🚨 Building number doesn't match photo</li>
-            <li>🚨 Multiple addresses at exact same coordinates</li>
+            <li>{t('guides.verifier.gpsCoordinatesInWaterOr')}</li>
+            <li>{t('guides.verifier.photosShowingDifferentLocationThan')}</li>
+            <li>{t('guides.verifier.suspiciousPatternsSameSubmitterSame')}</li>
+            <li>{t('guides.verifier.buildingNumberDoesnTMatch')}</li>
+            <li>{t('guides.verifier.multipleAddressesAtExactSame')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Quality Metrics */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Understanding Quality Metrics</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.verifier.understandingQualityMetrics')}</h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Auto-Verification Score (0-100):</h3>
+          <h3 className="font-semibold">{t('guides.verifier.autoVerificationScore0100')}</h3>
           <ul className="space-y-1 ml-4">
-            <li><strong>80-100:</strong> High quality - quick approve recommended</li>
-            <li><strong>60-79:</strong> Medium quality - careful review needed</li>
-            <li><strong>Below 60:</strong> Low quality - likely reject or flag</li>
+            <li><strong>80-100:</strong>{' '}{t('guides.verifier.highQualityQuickApproveRecommended')}</li>
+            <li><strong>60-79:</strong>{' '}{t('guides.verifier.mediumQualityCarefulReviewNeeded')}</li>
+            <li><strong>{t('guides.verifier.below60')}</strong>{' '}{t('guides.verifier.lowQualityLikelyRejectOr')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Completeness Score (0-100):</h3>
+          <h3 className="font-semibold mt-4">{t('guides.verifier.completenessScore0100')}</h3>
           <ul className="space-y-1 ml-4">
-            <li><strong>Required fields (60 pts):</strong> Street, city, region, country</li>
-            <li><strong>Coordinates (20 pts):</strong> GPS latitude/longitude</li>
-            <li><strong>Optional fields (20 pts):</strong> Building, description, photo</li>
+            <li><strong>{t('guides.verifier.requiredFields60Pts')}</strong>{' '}{t('guides.verifier.streetCityRegionCountry')}</li>
+            <li><strong>{t('guides.verifier.coordinates20Pts')}</strong>{' '}{t('guides.verifier.gpsLatitudeLongitude')}</li>
+            <li><strong>{t('guides.verifier.optionalFields20Pts')}</strong>{' '}{t('guides.verifier.buildingDescriptionPhoto')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Troubleshooting */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Troubleshooting</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.verifier.troubleshooting')}</h2>
         <div className="space-y-3">
           <div>
-            <h3 className="font-semibold">Map not loading?</h3>
+            <h3 className="font-semibold">{t('guides.verifier.mapNotLoading')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check internet connection</li>
-              <li>Refresh the page</li>
-              <li>Clear browser cache</li>
+              <li>{t('guides.verifier.checkInternetConnection')}</li>
+              <li>{t('guides.verifier.refreshThePage')}</li>
+              <li>{t('guides.verifier.clearBrowserCache')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Can't see photo?</h3>
+            <h3 className="font-semibold">{t('guides.verifier.canTSeePhoto')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Photo may not have been uploaded by field agent</li>
-              <li>Try refreshing the request details</li>
-              <li>Contact field agent if photo is required</li>
+              <li>{t('guides.verifier.photoMayNotHaveBeen')}</li>
+              <li>{t('guides.verifier.tryRefreshingTheRequestDetails')}</li>
+              <li>{t('guides.verifier.contactFieldAgentIfPhoto')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Duplicate check not working?</h3>
+            <h3 className="font-semibold">{t('guides.verifier.duplicateCheckNotWorking')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Use manual search in NAR database</li>
-              <li>Check nearby addresses on map</li>
-              <li>Report system issue to admin if persistent</li>
+              <li>{t('guides.verifier.useManualSearchInNar')}</li>
+              <li>{t('guides.verifier.checkNearbyAddressesOnMap')}</li>
+              <li>{t('guides.verifier.reportSystemIssueToAdmin')}</li>
             </ul>
           </div>
         </div>
@@ -467,8 +466,8 @@ export function VerifierGuide() {
 
       {/* Support */}
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>Contact your registrar, CAR Admin, or system administrator for guidance on complex verification cases or system issues.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.verifier.needHelp')}</h2>
+        <p>{t('guides.verifier.contactYourRegistrarCarAdmin')}</p>
       </Card>
     </div>
   );

@@ -1,34 +1,35 @@
 import { Card } from "@/components/ui/card";
 import { Settings, Database, Users, Activity, AlertTriangle, Globe, Shield, Map, Clock, Zap } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function SystemAdminGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">System Admin User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for system administrators managing the technical infrastructure (Updated Dec 2025)</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.systemAdmin.systemAdminUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.systemAdmin.completeGuideForSystemAdministrators')}</p>
       </div>
 
       <Card className="p-6">
         <div className="flex items-start gap-3">
           <Settings className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Your Role</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.yourRole')}</h2>
             <p className="text-muted-foreground mb-4">
-              As a System Admin, you are responsible for the technical operation and maintenance 
-              of the National Address System. You have regional-level access and focus on system 
-              reliability, performance, and technical support.
+              {t('guides.systemAdmin.asASystemAdminYou')}
             </p>
             <div className="space-y-2">
-              <h3 className="font-semibold">Key Responsibilities:</h3>
+              <h3 className="font-semibold">{t('guides.systemAdmin.keyResponsibilities')}</h3>
               <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                <li>Technical system maintenance and monitoring</li>
-                <li>Regional user support and troubleshooting</li>
-                <li>Database optimization and performance tuning</li>
-                <li>Webhook and integration management</li>
-                <li>System-wide audit log access for debugging</li>
-                <li>Map provider and API management</li>
-                <li>Retention policy monitoring</li>
+                <li>{t('guides.systemAdmin.technicalSystemMaintenanceAndMonitoring')}</li>
+                <li>{t('guides.systemAdmin.regionalUserSupportAndTroubleshooting')}</li>
+                <li>{t('guides.systemAdmin.databaseOptimizationAndPerformanceTuning')}</li>
+                <li>{t('guides.systemAdmin.webhookAndIntegrationManagement')}</li>
+                <li>{t('guides.systemAdmin.systemWideAuditLogAccess')}</li>
+                <li>{t('guides.systemAdmin.mapProviderAndApiManagement')}</li>
+                <li>{t('guides.systemAdmin.retentionPolicyMonitoring')}</li>
               </ul>
             </div>
           </div>
@@ -39,28 +40,28 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Globe className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Getting Started</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.gettingStarted')}</h2>
             <div className="space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">Access</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.access')}</h3>
                 <p className="text-muted-foreground">
-                  Log in at <strong>/dashboard</strong> with your System Admin credentials.
+                  {t('guides.systemAdmin.logInAt')}{' '}<strong>/dashboard</strong>{' '}{t('guides.systemAdmin.withYourSystemAdminCredentials')}
                 </p>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Scope</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.scope')}</h3>
                 <p className="text-muted-foreground">
-                  You have regional-level access, which includes multiple provinces within your assigned region.
+                  {t('guides.systemAdmin.youHaveRegionalLevelAccess')}
                 </p>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Initial Setup</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.initialSetup')}</h3>
                 <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-                  <li>Review current system health and monitoring dashboards</li>
-                  <li>Familiarize yourself with active webhooks and integrations</li>
-                  <li>Check recent audit logs for any anomalies</li>
-                  <li>Verify backup systems are functioning properly</li>
-                  <li>Review map provider status (Google Maps vs OSM fallback)</li>
+                  <li>{t('guides.systemAdmin.reviewCurrentSystemHealthAnd')}</li>
+                  <li>{t('guides.systemAdmin.familiarizeYourselfWithActiveWebhooks')}</li>
+                  <li>{t('guides.systemAdmin.checkRecentAuditLogsFor')}</li>
+                  <li>{t('guides.systemAdmin.verifyBackupSystemsAreFunctioning')}</li>
+                  <li>{t('guides.systemAdmin.reviewMapProviderStatusGoogle')}</li>
                 </ol>
               </div>
             </div>
@@ -73,41 +74,41 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Map className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Map Provider Management</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.mapProviderManagement')}</h2>
             <div className="space-y-3">
               <p className="text-muted-foreground">
-                The system implements automatic OpenStreetMap/Leaflet fallback when Google Maps is unavailable.
+                {t('guides.systemAdmin.theSystemImplementsAutomaticOpenstreetmap')}
               </p>
               
               <div>
-                <h3 className="font-semibold mb-2">Provider Priority</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.providerPriority')}</h3>
                 <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-                  <li><strong>Primary:</strong> Google Maps (requires billing enabled)</li>
-                  <li><strong>Fallback:</strong> OpenStreetMap + Leaflet (free, automatic)</li>
+                  <li><strong>{t('guides.systemAdmin.primary')}</strong>{' '}{t('guides.systemAdmin.googleMapsRequiresBillingEnabled')}</li>
+                  <li><strong>{t('guides.systemAdmin.fallback')}</strong>{' '}{t('guides.systemAdmin.openstreetmapLeafletFreeAutomatic')}</li>
                 </ol>
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Fallback Detection</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.fallbackDetection')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>System automatically detects Google Maps API errors</li>
-                  <li>Transparently switches to OpenStreetMap</li>
-                  <li>Users see warning banner when using OSM fallback</li>
-                  <li>All map features continue working seamlessly</li>
+                  <li>{t('guides.systemAdmin.systemAutomaticallyDetectsGoogleMaps')}</li>
+                  <li>{t('guides.systemAdmin.transparentlySwitchesToOpenstreetmap')}</li>
+                  <li>{t('guides.systemAdmin.usersSeeWarningBannerWhen')}</li>
+                  <li>{t('guides.systemAdmin.allMapFeaturesContinueWorking')}</li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Universal Map Components</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.universalMapComponents')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li><strong>UniversalFieldMap:</strong> For field agent operations</li>
-                  <li><strong>UniversalLocationMap:</strong> For address viewing</li>
-                  <li><strong>UniversalLocationPicker:</strong> For location selection</li>
+                  <li><strong>{t('guides.systemAdmin.universalfieldmap')}</strong>{' '}{t('guides.systemAdmin.forFieldAgentOperations')}</li>
+                  <li><strong>{t('guides.systemAdmin.universallocationmap')}</strong>{' '}{t('guides.systemAdmin.forAddressViewing')}</li>
+                  <li><strong>{t('guides.systemAdmin.universallocationpicker')}</strong>{' '}{t('guides.systemAdmin.forLocationSelection')}</li>
                 </ul>
               </div>
 
               <div className="bg-muted p-4 rounded-lg mt-4">
-                <p className="text-sm"><strong>To enable Google Maps:</strong> Enable billing in Google Cloud Console and ensure the GOOGLE_MAPS_API_KEY secret is configured.</p>
+                <p className="text-sm"><strong>{t('guides.systemAdmin.toEnableGoogleMaps')}</strong>{' '}{t('guides.systemAdmin.enableBillingInGoogleCloud')}</p>
               </div>
             </div>
           </div>
@@ -119,59 +120,59 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Zap className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Edge Functions (42+)</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.edgeFunctions42')}</h2>
             <div className="space-y-3">
               <p className="text-muted-foreground">
-                The system uses Supabase Edge Functions for serverless backend logic:
+                {t('guides.systemAdmin.theSystemUsesSupabaseEdge')}
               </p>
               
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <h4 className="font-medium text-sm text-primary">Address Management</h4>
+                  <h4 className="font-medium text-sm text-primary">{t('guides.systemAdmin.addressManagement')}</h4>
                   <ul className="text-xs space-y-1 ml-4 mt-1 text-muted-foreground">
-                    <li>• address-search-api</li>
-                    <li>• address-validation-api</li>
-                    <li>• address-webhook-triggers</li>
-                    <li>• admin-address-requests</li>
-                    <li>• auto-verify-address</li>
-                    <li>• ml-address-validation</li>
-                    <li>• unified-address-statistics</li>
-                    <li>• unified-address-analytics</li>
+                    <li>{t('guides.systemAdmin.addressSearchApi')}</li>
+                    <li>{t('guides.systemAdmin.addressValidationApi')}</li>
+                    <li>{t('guides.systemAdmin.addressWebhookTriggers')}</li>
+                    <li>{t('guides.systemAdmin.adminAddressRequests')}</li>
+                    <li>{t('guides.systemAdmin.autoVerifyAddress')}</li>
+                    <li>{t('guides.systemAdmin.mlAddressValidation')}</li>
+                    <li>{t('guides.systemAdmin.unifiedAddressStatistics')}</li>
+                    <li>{t('guides.systemAdmin.unifiedAddressAnalytics')}</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-medium text-sm text-primary">Emergency Services</h4>
+                  <h4 className="font-medium text-sm text-primary">{t('guides.systemAdmin.emergencyServices')}</h4>
                   <ul className="text-xs space-y-1 ml-4 mt-1 text-muted-foreground">
-                    <li>• process-emergency-alert</li>
-                    <li>• notify-emergency-operators</li>
-                    <li>• notify-unit-assignment</li>
-                    <li>• notify-incident-reporter</li>
-                    <li>• police-incident-actions</li>
-                    <li>• police-operator-management</li>
-                    <li>• process-backup-request</li>
-                    <li>• decrypt-incident-data</li>
+                    <li>{t('guides.systemAdmin.processEmergencyAlert')}</li>
+                    <li>{t('guides.systemAdmin.notifyEmergencyOperators')}</li>
+                    <li>{t('guides.systemAdmin.notifyUnitAssignment')}</li>
+                    <li>{t('guides.systemAdmin.notifyIncidentReporter')}</li>
+                    <li>{t('guides.systemAdmin.policeIncidentActions')}</li>
+                    <li>{t('guides.systemAdmin.policeOperatorManagement')}</li>
+                    <li>{t('guides.systemAdmin.processBackupRequest')}</li>
+                    <li>{t('guides.systemAdmin.decryptIncidentData')}</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-medium text-sm text-primary">Business & Integration</h4>
+                  <h4 className="font-medium text-sm text-primary">{t('guides.systemAdmin.businessIntegration')}</h4>
                   <ul className="text-xs space-y-1 ml-4 mt-1 text-muted-foreground">
-                    <li>• register-business-address</li>
-                    <li>• external-api</li>
-                    <li>• government-integration-api</li>
-                    <li>• webhook-delivery-processor</li>
-                    <li>• webhook-events</li>
-                    <li>• import-google-maps-addresses</li>
+                    <li>{t('guides.systemAdmin.registerBusinessAddress')}</li>
+                    <li>{t('guides.systemAdmin.externalApi')}</li>
+                    <li>{t('guides.systemAdmin.governmentIntegrationApi')}</li>
+                    <li>{t('guides.systemAdmin.webhookDeliveryProcessor')}</li>
+                    <li>{t('guides.systemAdmin.webhookEvents')}</li>
+                    <li>{t('guides.systemAdmin.importGoogleMapsAddresses')}</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-medium text-sm text-primary">System & Maintenance</h4>
+                  <h4 className="font-medium text-sm text-primary">{t('guides.systemAdmin.systemMaintenance')}</h4>
                   <ul className="text-xs space-y-1 ml-4 mt-1 text-muted-foreground">
-                    <li>• cleanup-rejected-items</li>
-                    <li>• backup-system-api</li>
-                    <li>• admin-user-operations</li>
-                    <li>• seed-police-users</li>
-                    <li>• generate-missing-uacs</li>
-                    <li>• backfill-dependent-addresses</li>
+                    <li>{t('guides.systemAdmin.cleanupRejectedItems')}</li>
+                    <li>{t('guides.systemAdmin.backupSystemApi')}</li>
+                    <li>{t('guides.systemAdmin.adminUserOperations')}</li>
+                    <li>{t('guides.systemAdmin.seedPoliceUsers')}</li>
+                    <li>{t('guides.systemAdmin.generateMissingUacs')}</li>
+                    <li>{t('guides.systemAdmin.backfillDependentAddresses')}</li>
                   </ul>
                 </div>
               </div>
@@ -185,23 +186,23 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Clock className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Retention Policy Monitoring</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.retentionPolicyMonitoring2')}</h2>
             <div className="space-y-3">
               <p className="text-muted-foreground">
-                Monitor the automated data retention policy for rejected items:
+                {t('guides.systemAdmin.monitorTheAutomatedDataRetention')}
               </p>
               
               <div>
-                <h3 className="font-semibold mb-2">Retention Schedule</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.retentionSchedule')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li><strong>0-6 months:</strong> Active retention in main tables</li>
-                  <li><strong>6-24 months:</strong> Archived to history tables</li>
-                  <li><strong>24+ months:</strong> PII anonymized</li>
+                  <li><strong>{t('guides.systemAdmin.n06Months')}</strong>{' '}{t('guides.systemAdmin.activeRetentionInMainTables')}</li>
+                  <li><strong>{t('guides.systemAdmin.n624Months')}</strong>{' '}{t('guides.systemAdmin.archivedToHistoryTables')}</li>
+                  <li><strong>{t('guides.systemAdmin.n24Months')}</strong>{' '}{t('guides.systemAdmin.piiAnonymized')}</li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Archive Tables</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.archiveTables')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                   <li>rejected_requests_archive</li>
                   <li>rejected_citizen_addresses_archive</li>
@@ -210,17 +211,17 @@ export function SystemAdminGuide() {
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Monitoring Tasks</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.monitoringTasks')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Verify monthly cleanup job runs on 1st at 3 AM</li>
-                  <li>Check cleanup_audit_log for execution records</li>
-                  <li>Monitor archive table growth</li>
-                  <li>Verify anonymization is working correctly</li>
+                  <li>{t('guides.systemAdmin.verifyMonthlyCleanupJobRuns')}</li>
+                  <li>{t('guides.systemAdmin.checkCleanupAuditLogFor')}</li>
+                  <li>{t('guides.systemAdmin.monitorArchiveTableGrowth')}</li>
+                  <li>{t('guides.systemAdmin.verifyAnonymizationIsWorkingCorrectly')}</li>
                 </ul>
               </div>
 
               <div className="bg-muted p-4 rounded-lg mt-4">
-                <p className="text-sm"><strong>Cleanup Edge Function:</strong> cleanup-rejected-items handles archiving and anonymization. Monitor its execution in edge function logs.</p>
+                <p className="text-sm"><strong>{t('guides.systemAdmin.cleanupEdgeFunction')}</strong>{' '}{t('guides.systemAdmin.cleanupRejectedItemsHandlesArchiving')}</p>
               </div>
             </div>
           </div>
@@ -231,24 +232,24 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Database className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">System Monitoring</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.systemMonitoring')}</h2>
             <div className="space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">Performance Monitoring</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.performanceMonitoring')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Monitor database query performance and slow queries</li>
-                  <li>Track API response times and error rates</li>
-                  <li>Review edge function execution times and failures</li>
-                  <li>Monitor storage usage and optimize as needed</li>
+                  <li>{t('guides.systemAdmin.monitorDatabaseQueryPerformanceAnd')}</li>
+                  <li>{t('guides.systemAdmin.trackApiResponseTimesAnd')}</li>
+                  <li>{t('guides.systemAdmin.reviewEdgeFunctionExecutionTimes')}</li>
+                  <li>{t('guides.systemAdmin.monitorStorageUsageAndOptimize')}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">System Health</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.systemHealth')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Check uptime and availability metrics</li>
-                  <li>Monitor backup success rates</li>
-                  <li>Review error logs and exception reports</li>
-                  <li>Track user authentication issues</li>
+                  <li>{t('guides.systemAdmin.checkUptimeAndAvailabilityMetrics')}</li>
+                  <li>{t('guides.systemAdmin.monitorBackupSuccessRates')}</li>
+                  <li>{t('guides.systemAdmin.reviewErrorLogsAndException')}</li>
+                  <li>{t('guides.systemAdmin.trackUserAuthenticationIssues')}</li>
                 </ul>
               </div>
             </div>
@@ -260,25 +261,25 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Users className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">User Management</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.userManagement')}</h2>
             <div className="space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">User Support</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.userSupport')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Reset user passwords and resolve authentication issues</li>
-                  <li>Troubleshoot permission and access problems</li>
-                  <li>Assist with technical issues in workflows</li>
-                  <li>Provide training and onboarding support</li>
+                  <li>{t('guides.systemAdmin.resetUserPasswordsAndResolve')}</li>
+                  <li>{t('guides.systemAdmin.troubleshootPermissionAndAccessProblems')}</li>
+                  <li>{t('guides.systemAdmin.assistWithTechnicalIssuesIn')}</li>
+                  <li>{t('guides.systemAdmin.provideTrainingAndOnboardingSupport')}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Role Administration</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.roleAdministration')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Create user accounts for registrars, verifiers, and field agents</li>
-                  <li>Assign appropriate roles and geographic scopes</li>
-                  <li>Configure verification domains (NAR, CAR, both)</li>
-                  <li>Manage role transitions and promotions</li>
-                  <li>Deactivate accounts for departed personnel</li>
+                  <li>{t('guides.systemAdmin.createUserAccountsForRegistrars')}</li>
+                  <li>{t('guides.systemAdmin.assignAppropriateRolesAndGeographic')}</li>
+                  <li>{t('guides.systemAdmin.configureVerificationDomainsNarCar')}</li>
+                  <li>{t('guides.systemAdmin.manageRoleTransitionsAndPromotions')}</li>
+                  <li>{t('guides.systemAdmin.deactivateAccountsForDepartedPersonnel')}</li>
                 </ul>
               </div>
             </div>
@@ -290,24 +291,24 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Activity className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Integration Management</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.integrationManagement')}</h2>
             <div className="space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">Webhook Management</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.webhookManagement')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Configure webhook endpoints for external systems</li>
-                  <li>Monitor webhook delivery status and retry attempts</li>
-                  <li>Debug failed webhook deliveries</li>
-                  <li>Update webhook configurations as needed</li>
+                  <li>{t('guides.systemAdmin.configureWebhookEndpointsForExternal')}</li>
+                  <li>{t('guides.systemAdmin.monitorWebhookDeliveryStatusAnd')}</li>
+                  <li>{t('guides.systemAdmin.debugFailedWebhookDeliveries')}</li>
+                  <li>{t('guides.systemAdmin.updateWebhookConfigurationsAsNeeded')}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">External APIs</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.externalApis')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Monitor Google Maps API usage (or OSM fallback status)</li>
-                  <li>Track API usage and quota limits</li>
-                  <li>Troubleshoot integration failures</li>
-                  <li>Update API credentials and configurations</li>
+                  <li>{t('guides.systemAdmin.monitorGoogleMapsApiUsage')}</li>
+                  <li>{t('guides.systemAdmin.trackApiUsageAndQuota')}</li>
+                  <li>{t('guides.systemAdmin.troubleshootIntegrationFailures')}</li>
+                  <li>{t('guides.systemAdmin.updateApiCredentialsAndConfigurations')}</li>
                 </ul>
               </div>
             </div>
@@ -319,27 +320,27 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <AlertTriangle className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Troubleshooting</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.troubleshooting')}</h2>
             <div className="space-y-3">
               <div>
-                <h3 className="font-semibold mb-2">Common Issues</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.commonIssues')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li><strong>User Can't Login:</strong> Check user_roles table and authentication status</li>
-                  <li><strong>Slow Performance:</strong> Review database indexes and query patterns</li>
-                  <li><strong>Webhook Failures:</strong> Check endpoint availability and authentication</li>
-                  <li><strong>Missing Permissions:</strong> Verify role assignments and scope metadata</li>
-                  <li><strong>Map Not Loading:</strong> Check Google Maps billing or verify OSM fallback</li>
-                  <li><strong>Geographic Scope Issues:</strong> Verify user's scope_type and scope_value</li>
+                  <li><strong>{t('guides.systemAdmin.userCanTLogin')}</strong>{' '}{t('guides.systemAdmin.checkUserRolesTableAnd')}</li>
+                  <li><strong>{t('guides.systemAdmin.slowPerformance')}</strong>{' '}{t('guides.systemAdmin.reviewDatabaseIndexesAndQuery')}</li>
+                  <li><strong>{t('guides.systemAdmin.webhookFailures')}</strong>{' '}{t('guides.systemAdmin.checkEndpointAvailabilityAndAuthentication')}</li>
+                  <li><strong>{t('guides.systemAdmin.missingPermissions')}</strong>{' '}{t('guides.systemAdmin.verifyRoleAssignmentsAndScope')}</li>
+                  <li><strong>{t('guides.systemAdmin.mapNotLoading')}</strong>{' '}{t('guides.systemAdmin.checkGoogleMapsBillingOr')}</li>
+                  <li><strong>{t('guides.systemAdmin.geographicScopeIssues')}</strong>{' '}{t('guides.systemAdmin.verifyUserSScopeType')}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Diagnostic Tools</h3>
+                <h3 className="font-semibold mb-2">{t('guides.systemAdmin.diagnosticTools')}</h3>
                 <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Access system-wide audit logs for troubleshooting</li>
-                  <li>Run database queries to diagnose data issues</li>
-                  <li>Check edge function logs for errors</li>
-                  <li>Monitor network requests in browser developer tools</li>
-                  <li>Review cleanup_audit_log for retention issues</li>
+                  <li>{t('guides.systemAdmin.accessSystemWideAuditLogs')}</li>
+                  <li>{t('guides.systemAdmin.runDatabaseQueriesToDiagnose')}</li>
+                  <li>{t('guides.systemAdmin.checkEdgeFunctionLogsFor')}</li>
+                  <li>{t('guides.systemAdmin.monitorNetworkRequestsInBrowser')}</li>
+                  <li>{t('guides.systemAdmin.reviewCleanupAuditLogFor')}</li>
                 </ul>
               </div>
             </div>
@@ -351,26 +352,25 @@ export function SystemAdminGuide() {
         <div className="flex items-start gap-3">
           <Shield className="h-6 w-6 text-primary mt-1" />
           <div>
-            <h2 className="text-xl font-semibold mb-3">Best Practices</h2>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.bestPractices')}</h2>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-              <li><strong>Regular Monitoring:</strong> Check system health dashboards daily</li>
-              <li><strong>Proactive Maintenance:</strong> Address performance issues before they impact users</li>
-              <li><strong>Documentation:</strong> Document all configuration changes and technical decisions</li>
-              <li><strong>Security:</strong> Monitor for suspicious activity and potential security issues</li>
-              <li><strong>Communication:</strong> Keep NDAA Admin and registrars informed of system changes</li>
-              <li><strong>Backup Verification:</strong> Regularly test backup restoration procedures</li>
-              <li><strong>Retention Monitoring:</strong> Verify cleanup jobs run successfully each month</li>
-              <li><strong>Map Provider:</strong> Monitor for Google Maps quota issues and fallback frequency</li>
+              <li><strong>{t('guides.systemAdmin.regularMonitoring')}</strong>{' '}{t('guides.systemAdmin.checkSystemHealthDashboardsDaily')}</li>
+              <li><strong>{t('guides.systemAdmin.proactiveMaintenance')}</strong>{' '}{t('guides.systemAdmin.addressPerformanceIssuesBeforeThey')}</li>
+              <li><strong>{t('guides.systemAdmin.documentation')}</strong>{' '}{t('guides.systemAdmin.documentAllConfigurationChangesAnd')}</li>
+              <li><strong>{t('guides.systemAdmin.security')}</strong>{' '}{t('guides.systemAdmin.monitorForSuspiciousActivityAnd')}</li>
+              <li><strong>{t('guides.systemAdmin.communication')}</strong>{' '}{t('guides.systemAdmin.keepNdaaAdminAndRegistrars')}</li>
+              <li><strong>{t('guides.systemAdmin.backupVerification')}</strong>{' '}{t('guides.systemAdmin.regularlyTestBackupRestorationProcedures')}</li>
+              <li><strong>{t('guides.systemAdmin.retentionMonitoring')}</strong>{' '}{t('guides.systemAdmin.verifyCleanupJobsRunSuccessfully')}</li>
+              <li><strong>{t('guides.systemAdmin.mapProvider')}</strong>{' '}{t('guides.systemAdmin.monitorForGoogleMapsQuota')}</li>
             </ul>
           </div>
         </div>
       </Card>
 
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Help & Support</h2>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.helpSupport')}</h2>
         <p className="text-muted-foreground">
-          For infrastructure issues, contact the hosting provider. For policy questions, escalate to NDAA Admin.
-          For critical outages, follow the incident response procedures in the system documentation.
+          {t('guides.systemAdmin.forInfrastructureIssuesContactThe')}
         </p>
       </Card>
     </div>

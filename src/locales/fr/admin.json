@@ -1475,5 +1475,204 @@
   "analyzed": "Analysé",
   "addressDetails": "Détails de l'Adresse",
   "viewOnMap": "Voir sur la Carte",
-  "search": "Rechercher"
+  "search": "Rechercher",
+  "carAdminGuide": {
+    "title": "Guide de l'administrateur CAR",
+    "subtitle": "Guide complet pour administrer le Répertoire des adresses des citoyens",
+    "systemAdminNote": "Pour la gestion des permissions et les modifications de configuration du système, contactez l'administrateur système.",
+    "gettingStarted": {
+      "title": "Premiers pas",
+      "yourRole": "Votre rôle",
+      "roleDescription": "Les administrateurs CAR gèrent le Répertoire des adresses des citoyens : gestion des foyers, contrôle de la qualité des données, suivi des statistiques et des vérificateurs.",
+      "access": "Accès",
+      "accessDescription": "Connectez-vous et ouvrez le Tableau de bord unifié à /dashboard : tous les outils d'administration CAR y sont disponibles",
+      "keyPermissions": "Permissions principales",
+      "permissionsDescription": "Consulter les statistiques CAR, suivre les vérificateurs, gérer les fiches de personnes, accéder à toutes les déclarations des citoyens, superviser les foyers"
+    },
+    "householdManagement": {
+      "title": "Gestion des foyers",
+      "description": "Supervisez les foyers, les personnes à charge et les structures familiales :",
+      "householdGroups": {
+        "title": "Foyers",
+        "item1": "Consultez tous les foyers de votre ressort",
+        "item2": "Chaque foyer a un chef de foyer désigné (lié à une fiche de personne)",
+        "item3": "L'UAC principal rattache le foyer à une adresse physique",
+        "item4": "Suivez le statut du foyer : actif, inactif, dissous",
+        "item5": "Vérifiez les foyers pour leur reconnaissance officielle"
+      },
+      "dependentManagement": {
+        "title": "Gestion des personnes à charge",
+        "item1": "Consultez toutes les personnes à charge enregistrées par leurs tuteurs",
+        "item2": "Types de personnes à charge : minor, student, disabled_adult, elderly",
+        "item3": "Suivez les alertes de majorité (quand un mineur atteint 18 ans)",
+        "item4": "Suivez le statut claimed_own_account",
+        "item5": "Vérifiez les justificatifs : actes de naissance, cartes d'étudiant, certificats d'invalidité"
+      },
+      "custodyTracking": {
+        "title": "Suivi de la garde",
+        "item1": "Une personne à charge peut appartenir à plusieurs foyers (garde partagée)",
+        "item2": "Types de garde : exclusive, conjointe, principale, secondaire",
+        "item3": "Suivi de la part de résidence en garde partagée",
+        "item4": "Documentation du calendrier de garde"
+      },
+      "succession": {
+        "title": "Succession dans le foyer",
+        "item1": "Enregistrez la succession quand le chef de foyer change",
+        "item2": "L'identifiant de l'ancien foyer est conservé dans l'historique",
+        "item3": "La date de succession est enregistrée pour l'audit"
+      }
+    },
+    "carAnalytics": {
+      "title": "Statistiques CAR",
+      "description": "Suivez les indicateurs liés aux citoyens dans le système CAR :",
+      "citizenMetrics": {
+        "title": "Indicateurs d'adoption par les citoyens",
+        "adoptionRate": "Taux d'adoption par les citoyens",
+        "adoptionRateDesc": "% d'utilisateurs inscrits ayant une adresse CAR",
+        "verificationRate": "Taux de vérification CAR",
+        "verificationRateDesc": "% de déclarations confirmées par rapport aux déclarations en attente",
+        "avgVerificationTime": "Délai moyen de vérification",
+        "avgVerificationTimeDesc": "Heures entre la déclaration et la confirmation"
+      },
+      "addressStatus": {
+        "title": "Répartition par statut d'adresse",
+        "item1": "Nombre d'adresses autodéclarées, confirmées et rejetées",
+        "item2": "Répartition entre adresses principales et secondaires",
+        "item3": "Répartition par niveau de confidentialité (PRIVATE, REGION_ONLY, PUBLIC)",
+        "item4": "Répartition par portée de l'adresse (BUILDING ou UNIT)"
+      },
+      "householdAnalytics": {
+        "title": "Statistiques des foyers",
+        "formation": "Constitution des foyers",
+        "formationDesc": "Nombre total de foyers actifs",
+        "avgSize": "Taille moyenne des foyers",
+        "avgSizeDesc": "Membres par foyer",
+        "verified": "Foyers vérifiés",
+        "verifiedDesc": "% vérifiés par le CAR",
+        "dependentDist": "Répartition des personnes à charge",
+        "dependentDistDesc": "Par type (mineur, étudiant, etc.)",
+        "memberRelations": "Liens entre les membres",
+        "memberRelationsDesc": "Par type de lien (conjoint, enfant, etc.)"
+      },
+      "dataSource": "Source des données",
+      "dataSourceDesc": "Les statistiques proviennent directement des tables citizen_address, household_groups, household_members, household_dependents et profiles."
+    },
+    "privacyAnalytics": {
+      "title": "Statistiques de confidentialité",
+      "readOnly": "Lecture seule",
+      "description": "Consultez la répartition et l'évolution des niveaux de confidentialité des adresses des citoyens :",
+      "citizenControlNote": "Les citoyens gèrent eux-mêmes leurs paramètres de confidentialité. Les administrateurs CAR voient les statistiques mais ne peuvent pas modifier le niveau de confidentialité d'une personne.",
+      "levels": {
+        "title": "Niveaux de confidentialité",
+        "private": "PRIVATE",
+        "privateDesc": "Visible uniquement par le citoyen et les agents habilités. Non consultable.",
+        "regionOnly": "REGION_ONLY",
+        "regionOnlyDesc": "Visible par les utilisateurs de la même région : services d'urgence, administration locale.",
+        "public": "PUBLIC",
+        "publicDesc": "Consultable par tous les utilisateurs. searchable_by_public=true."
+      },
+      "availableMetrics": {
+        "title": "Indicateurs disponibles",
+        "item1": "Graphiques de répartition par niveau de confidentialité",
+        "item2": "Répartition selon la possibilité de recherche",
+        "item3": "Préférences de confidentialité par région",
+        "item4": "Évolution de la confidentialité par type d'adresse (principale ou secondaire)"
+      }
+    },
+    "dataQuality": {
+      "title": "Gestion de la qualité des données",
+      "metrics": {
+        "title": "Indicateurs de qualité",
+        "item1": "Nombre total d'adresses de citoyens par statut",
+        "item2": "Répartition entre en attente, confirmées et rejetées",
+        "item3": "Détection des fiches de personnes en double",
+        "item4": "Couverture des adresses par région",
+        "item5": "Délai moyen de vérification"
+      },
+      "bulkOperations": {
+        "title": "Opérations groupées",
+        "item1": "Approuver en bloc les déclarations vérifiées",
+        "item2": "Fusionner les fiches de personnes en double",
+        "item3": "Mettre à jour le statut des adresses par lots",
+        "item4": "Opérations de nettoyage des données"
+      },
+      "dataExport": {
+        "title": "Export des données",
+        "item1": "Exporter les déclarations en CSV ou Excel",
+        "item2": "Générer des rapports de conformité",
+        "item3": "Créer des tableaux de bord statistiques"
+      }
+    },
+    "verifierDirectory": {
+      "title": "Annuaire des vérificateurs",
+      "readOnly": "Lecture seule",
+      "description": "Consultez tous les vérificateurs ayant accès au domaine CAR et leur activité :",
+      "availableInfo": {
+        "title": "Informations disponibles",
+        "item1": "Voir tous les vérificateurs du domaine CAR (verification_domain='car' ou 'both')",
+        "item2": "Suivre l'activité et le statut de vérification",
+        "item3": "Consulter le ressort et le périmètre de chaque vérificateur",
+        "item4": "Voir le type d'autorité et les informations de licence",
+        "item5": "Distinguer les vérificateurs actifs et inactifs"
+      },
+      "performanceTracking": {
+        "title": "Suivi des performances",
+        "item1": "Vérifications par vérificateur",
+        "item2": "Délai moyen de vérification",
+        "item3": "Taux d'approbation et de rejet",
+        "item4": "Qualité des commentaires fournis"
+      },
+      "note": "Remarque",
+      "noteDesc": "Pour demander un nouveau vérificateur ou modifier des permissions, utilisez le bouton « Demander un vérificateur », qui prévient les administrateurs système."
+    },
+    "personRecordManagement": {
+      "title": "Gestion des fiches de personnes",
+      "description": "Consultez et gérez les fiches de personnes liées aux adresses des citoyens :",
+      "capabilities": {
+        "title": "Fonctions",
+        "item1": "Rechercher et filtrer les fiches de personnes",
+        "item2": "Voir les détails de la personne et ses adresses liées",
+        "item3": "Repérer les personnes relevant de catégories protégées",
+        "item4": "Consulter l'historique des adresses",
+        "item5": "Détecter les fiches en double possibles"
+      },
+      "duplicateDetection": {
+        "title": "Détection des doublons",
+        "item1": "Le système signale les fiches de personnes susceptibles d'être en double",
+        "item2": "Un même auth_user_id associé à plusieurs fiches de personne",
+        "item3": "Examinez et signalez les doublons à fusionner",
+        "item4": "Conservez l'historique des adresses lors de la fusion"
+      }
+    },
+    "bestPractices": {
+      "title": "Bonnes pratiques",
+      "systemHealth": {
+        "title": "Pour le bon fonctionnement du système",
+        "item1": "Examinez les indicateurs de qualité chaque semaine",
+        "item2": "Suivez le taux de réussite de la vérification automatique",
+        "item3": "Traitez rapidement les fiches de personnes en double",
+        "item4": "Examinez les performances des vérificateurs chaque mois",
+        "item5": "Gardez des délais de vérification réalistes",
+        "item6": "Surveillez la qualité des données des foyers"
+      },
+      "households": {
+        "title": "Pour les foyers",
+        "item1": "Vérifiez les justificatifs du foyer quand ils sont signalés",
+        "item2": "Surveillez les conflits dans les modalités de garde",
+        "item3": "Suivez les personnes à charge qui approchent de la majorité",
+        "item4": "Assurez-vous que les chefs de foyer sont correctement désignés"
+      },
+      "security": {
+        "title": "Sécurité",
+        "item1": "Surveillez les schémas de déclaration suspects",
+        "item2": "Conservez les journaux d'audit pour la conformité",
+        "item3": "Respectez le niveau de confidentialité choisi par chaque citoyen",
+        "item4": "Signalez les problèmes de sécurité à l'administrateur système"
+      }
+    },
+    "needHelp": {
+      "title": "Besoin d'aide ?",
+      "description": "Contactez les administrateurs système pour les problèmes techniques, les changements de permissions ou les intégrations avec le système NAR."
+    }
+  }
 }

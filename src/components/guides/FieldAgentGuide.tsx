@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { MapPin, WifiOff, CheckCircle, Globe, FileText } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function FieldAgentGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Field Agent User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for capturing and managing addresses in the field (Updated Dec 2025)</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.fieldAgent.fieldAgentUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.fieldAgent.completeGuideForCapturingAnd')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          Getting Started
+          {t('guides.fieldAgent.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Field agents are responsible for capturing new addresses in the National Address Registry (NAR) by visiting locations and collecting accurate data.</p>
-          <p><strong>Access:</strong> Log in and navigate to the Unified Dashboard at /dashboard - your field agent interface will be displayed</p>
-          <p><strong>Key Permissions:</strong> Create address drafts, capture GPS coordinates, take photos, work offline</p>
+          <p><strong>{t('guides.fieldAgent.yourRole')}</strong>{' '}{t('guides.fieldAgent.fieldAgentsAreResponsibleFor')}</p>
+          <p><strong>{t('guides.fieldAgent.access')}</strong>{' '}{t('guides.fieldAgent.logInAndNavigateTo')}</p>
+          <p><strong>{t('guides.fieldAgent.keyPermissions')}</strong>{' '}{t('guides.fieldAgent.createAddressDraftsCaptureGps')}</p>
         </div>
       </Card>
 
@@ -26,27 +29,27 @@ export function FieldAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Globe className="h-5 w-5" />
-          Geographic Scope
+          {t('guides.fieldAgent.geographicScope')}
         </h2>
         <div className="space-y-3">
-          <p>Your access is limited to your assigned geographic region:</p>
+          <p>{t('guides.fieldAgent.yourAccessIsLimitedTo')}</p>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Scope Badge</h3>
-            <p>Your current working region is displayed in the dashboard header (e.g., "Bioko Norte", "Litoral", "National")</p>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.scopeBadge')}</h3>
+            <p>{t('guides.fieldAgent.yourCurrentWorkingRegionIs')}</p>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">What You See</h3>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.whatYouSee')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Only pending requests within your assigned region</li>
-              <li>Only your own drafts (and others in your region if applicable)</li>
-              <li>Statistics filtered to your geographic area</li>
+              <li>{t('guides.fieldAgent.onlyPendingRequestsWithinYour')}</li>
+              <li>{t('guides.fieldAgent.onlyYourOwnDraftsAnd')}</li>
+              <li>{t('guides.fieldAgent.statisticsFilteredToYourGeographic')}</li>
             </ul>
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>💡 Note:</strong> If you need to work in a different region, contact your supervisor to update your geographic scope assignment.</p>
+            <p className="text-sm"><strong>{t('guides.fieldAgent.note')}</strong>{' '}{t('guides.fieldAgent.ifYouNeedToWork')}</p>
           </div>
         </div>
       </Card>
@@ -55,88 +58,88 @@ export function FieldAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <FileText className="h-5 w-5" />
-          Submission Workflow
+          {t('guides.fieldAgent.submissionWorkflow')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Important:</strong> Field agents submit addresses through the address request workflow, not directly to the NAR.</p>
+          <p><strong>{t('guides.fieldAgent.important')}</strong>{' '}{t('guides.fieldAgent.fieldAgentsSubmitAddressesThrough')}</p>
           
           <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg">
-            <h4 className="font-semibold text-yellow-700 dark:text-yellow-400">How It Works:</h4>
+            <h4 className="font-semibold text-yellow-700 dark:text-yellow-400">{t('guides.fieldAgent.howItWorks')}</h4>
             <ol className="list-decimal list-inside space-y-1 mt-2 text-sm">
-              <li>You capture address data in the field</li>
-              <li>Submission goes to <strong>address_requests</strong> table with "pending" status</li>
-              <li>Verifiers review your submission</li>
-              <li>Registrar gives final approval</li>
-              <li>Auto-publishing applies based on address type</li>
+              <li>{t('guides.fieldAgent.youCaptureAddressDataIn')}</li>
+              <li>{t('guides.fieldAgent.submissionGoesTo')}{' '}<strong>address_requests</strong>{' '}{t('guides.fieldAgent.tableWithPendingStatus')}</li>
+              <li>{t('guides.fieldAgent.verifiersReviewYourSubmission')}</li>
+              <li>{t('guides.fieldAgent.registrarGivesFinalApproval')}</li>
+              <li>{t('guides.fieldAgent.autoPublishingAppliesBasedOn')}</li>
             </ol>
           </div>
 
-          <p className="text-sm text-muted-foreground mt-4">This ensures all field captures go through proper review and approval before becoming official NAR addresses, maintaining data quality and governance.</p>
+          <p className="text-sm text-muted-foreground mt-4">{t('guides.fieldAgent.thisEnsuresAllFieldCaptures')}</p>
         </div>
       </Card>
 
       {/* Capturing New Addresses */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Capturing New Addresses</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.fieldAgent.capturingNewAddresses')}</h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Navigate to Address Capture</h3>
-            <p>Click "Capture Address" button on your dashboard to open the capture form</p>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step1NavigateToAddress')}</h3>
+            <p>{t('guides.fieldAgent.clickCaptureAddressButtonOn')}</p>
           </div>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Get GPS Location</h3>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step2GetGpsLocation')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Allow location permissions when prompted</li>
-              <li>Wait for GPS accuracy indicator to show good signal</li>
-              <li>Verify coordinates on the map preview</li>
-              <li>You can manually adjust location by tapping the map</li>
+              <li>{t('guides.fieldAgent.allowLocationPermissionsWhenPrompted')}</li>
+              <li>{t('guides.fieldAgent.waitForGpsAccuracyIndicator')}</li>
+              <li>{t('guides.fieldAgent.verifyCoordinatesOnTheMap')}</li>
+              <li>{t('guides.fieldAgent.youCanManuallyAdjustLocation')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Fill Address Details</h3>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step3FillAddressDetails')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li><strong>Street:</strong> Enter the street name or nearest landmark</li>
-              <li><strong>Building:</strong> Building name, number, or description</li>
-              <li><strong>City:</strong> Select from dropdown or type</li>
-              <li><strong>Region:</strong> Select the administrative region</li>
-              <li><strong>Country:</strong> Default is Equatorial Guinea</li>
-              <li><strong>Address Type:</strong> Residential, Commercial, Government, etc.</li>
-              <li><strong>Description:</strong> Add helpful details (optional)</li>
+              <li><strong>{t('guides.fieldAgent.street')}</strong>{' '}{t('guides.fieldAgent.enterTheStreetNameOr')}</li>
+              <li><strong>{t('guides.fieldAgent.building')}</strong>{' '}{t('guides.fieldAgent.buildingNameNumberOrDescription')}</li>
+              <li><strong>{t('guides.fieldAgent.city')}</strong>{' '}{t('guides.fieldAgent.selectFromDropdownOrType')}</li>
+              <li><strong>{t('guides.fieldAgent.region')}</strong>{' '}{t('guides.fieldAgent.selectTheAdministrativeRegion')}</li>
+              <li><strong>{t('guides.fieldAgent.country')}</strong>{' '}{t('guides.fieldAgent.defaultIsEquatorialGuinea')}</li>
+              <li><strong>{t('guides.fieldAgent.addressType')}</strong>{' '}{t('guides.fieldAgent.residentialCommercialGovernmentEtc')}</li>
+              <li><strong>{t('guides.fieldAgent.description')}</strong>{' '}{t('guides.fieldAgent.addHelpfulDetailsOptional')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 4: Take Photo</h3>
-            <p className="mb-2">Photos are recommended for verification:</p>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step4TakePhoto')}</h3>
+            <p className="mb-2">{t('guides.fieldAgent.photosAreRecommendedForVerification')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Click the camera icon to capture</li>
-              <li>Take a clear photo showing the building/location</li>
-              <li>Include street signs or landmarks if visible</li>
-              <li>Review and retake if needed</li>
+              <li>{t('guides.fieldAgent.clickTheCameraIconTo')}</li>
+              <li>{t('guides.fieldAgent.takeAClearPhotoShowing')}</li>
+              <li>{t('guides.fieldAgent.includeStreetSignsOrLandmarks')}</li>
+              <li>{t('guides.fieldAgent.reviewAndRetakeIfNeeded')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 5: Submit for Verification</h3>
-            <p>Click "Submit Request" - your submission goes to the verification queue</p>
+            <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step5SubmitForVerification')}</h3>
+            <p>{t('guides.fieldAgent.clickSubmitRequestYourSubmission')}</p>
           </div>
         </div>
       </Card>
 
       {/* Map Provider Note - NEW */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Map Display</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.fieldAgent.mapDisplay')}</h2>
         <div className="space-y-3">
-          <p>The system supports two map providers:</p>
+          <p>{t('guides.fieldAgent.theSystemSupportsTwoMap')}</p>
           
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li><strong>Google Maps:</strong> Primary provider (requires billing)</li>
-            <li><strong>OpenStreetMap:</strong> Automatic fallback (free)</li>
+            <li><strong>{t('guides.fieldAgent.googleMaps')}</strong>{' '}{t('guides.fieldAgent.primaryProviderRequiresBilling')}</li>
+            <li><strong>{t('guides.fieldAgent.openstreetmap')}</strong>{' '}{t('guides.fieldAgent.automaticFallbackFree')}</li>
           </ul>
 
-          <p className="text-sm text-muted-foreground mt-4">If you see OpenStreetMap instead of Google Maps, all features still work normally. A warning banner may appear indicating the fallback is active.</p>
+          <p className="text-sm text-muted-foreground mt-4">{t('guides.fieldAgent.ifYouSeeOpenstreetmapInstead')}</p>
         </div>
       </Card>
 
@@ -144,57 +147,57 @@ export function FieldAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <WifiOff className="h-5 w-5" />
-          Working Offline
+          {t('guides.fieldAgent.workingOffline')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Automatic Offline Detection:</strong> The app automatically detects when you lose internet connection</p>
+          <p><strong>{t('guides.fieldAgent.automaticOfflineDetection')}</strong>{' '}{t('guides.fieldAgent.theAppAutomaticallyDetectsWhen')}</p>
           
-          <h3 className="font-semibold mt-4">Offline Capabilities:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.offlineCapabilities')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Capture addresses with GPS and photos</li>
-            <li>Data is saved locally on your device</li>
-            <li>View previously captured drafts</li>
-            <li>Edit pending submissions</li>
+            <li>{t('guides.fieldAgent.captureAddressesWithGpsAnd')}</li>
+            <li>{t('guides.fieldAgent.dataIsSavedLocallyOn')}</li>
+            <li>{t('guides.fieldAgent.viewPreviouslyCapturedDrafts')}</li>
+            <li>{t('guides.fieldAgent.editPendingSubmissions')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Syncing When Back Online:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.syncingWhenBackOnline')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>App automatically detects when connection is restored</li>
-            <li>Sync button appears - click to upload pending addresses</li>
-            <li>Progress indicator shows upload status</li>
-            <li>Successful uploads are marked with checkmark</li>
+            <li>{t('guides.fieldAgent.appAutomaticallyDetectsWhenConnection')}</li>
+            <li>{t('guides.fieldAgent.syncButtonAppearsClickTo')}</li>
+            <li>{t('guides.fieldAgent.progressIndicatorShowsUploadStatus')}</li>
+            <li>{t('guides.fieldAgent.successfulUploadsAreMarkedWith')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>💡 Tip:</strong> Always sync your data at the end of each day when you have reliable internet connection</p>
+            <p className="text-sm"><strong>{t('guides.fieldAgent.tip')}</strong>{' '}{t('guides.fieldAgent.alwaysSyncYourDataAt')}</p>
           </div>
         </div>
       </Card>
 
       {/* Managing Drafts */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Managing Your Drafts</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.fieldAgent.managingYourDrafts')}</h2>
         <div className="space-y-3">
-          <p><strong>Draft Manager:</strong> Access from dashboard to view all your pending submissions within your geographic scope</p>
+          <p><strong>{t('guides.fieldAgent.draftManager')}</strong>{' '}{t('guides.fieldAgent.accessFromDashboardToView')}</p>
           
-          <h3 className="font-semibold mt-4">Draft Statuses:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.draftStatuses')}</h3>
           <ul className="space-y-2 ml-4">
-            <li><strong className="text-yellow-600">Pending:</strong> Awaiting verification review</li>
-            <li><strong className="text-blue-600">In Review:</strong> Currently being verified</li>
-            <li><strong className="text-green-600">Approved:</strong> Approved and auto-published based on type</li>
-            <li><strong className="text-red-600">Rejected:</strong> Needs corrections (see feedback)</li>
+            <li><strong className="text-yellow-600">{t('guides.fieldAgent.pending')}</strong>{' '}{t('guides.fieldAgent.awaitingVerificationReview')}</li>
+            <li><strong className="text-blue-600">{t('guides.fieldAgent.inReview')}</strong>{' '}{t('guides.fieldAgent.currentlyBeingVerified')}</li>
+            <li><strong className="text-green-600">{t('guides.fieldAgent.approved')}</strong>{' '}{t('guides.fieldAgent.approvedAndAutoPublishedBased')}</li>
+            <li><strong className="text-red-600">{t('guides.fieldAgent.rejected')}</strong>{' '}{t('guides.fieldAgent.needsCorrectionsSeeFeedback')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Actions:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.actions')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>View:</strong> See complete address details</li>
-            <li><strong>Edit:</strong> Modify pending drafts before verification</li>
-            <li><strong>Resubmit:</strong> Fix and resubmit rejected addresses</li>
-            <li><strong>Delete:</strong> Remove unwanted drafts</li>
+            <li><strong>{t('guides.fieldAgent.view')}</strong>{' '}{t('guides.fieldAgent.seeCompleteAddressDetails')}</li>
+            <li><strong>{t('guides.fieldAgent.edit')}</strong>{' '}{t('guides.fieldAgent.modifyPendingDraftsBeforeVerification')}</li>
+            <li><strong>{t('guides.fieldAgent.resubmit')}</strong>{' '}{t('guides.fieldAgent.fixAndResubmitRejectedAddresses')}</li>
+            <li><strong>{t('guides.fieldAgent.delete')}</strong>{' '}{t('guides.fieldAgent.removeUnwantedDrafts')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>📍 Scope Filter:</strong> Draft Manager automatically filters to show only drafts within your assigned geographic region.</p>
+            <p className="text-sm"><strong>{t('guides.fieldAgent.scopeFilter')}</strong>{' '}{t('guides.fieldAgent.draftManagerAutomaticallyFiltersTo')}</p>
           </div>
         </div>
       </Card>
@@ -203,80 +206,80 @@ export function FieldAgentGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <CheckCircle className="h-5 w-5" />
-          Best Practices
+          {t('guides.fieldAgent.bestPractices')}
         </h2>
         <div className="space-y-2">
-          <h3 className="font-semibold">For High-Quality Data:</h3>
+          <h3 className="font-semibold">{t('guides.fieldAgent.forHighQualityData')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Always capture GPS at the actual building entrance</li>
-            <li>Take clear, well-lit photos during daytime</li>
-            <li>Double-check spelling of street names</li>
-            <li>Include building numbers in the Building field</li>
-            <li>Add helpful landmarks in the description</li>
-            <li>Verify coordinates match the location on map</li>
-            <li>Select the correct address type (affects auto-publishing)</li>
+            <li>{t('guides.fieldAgent.alwaysCaptureGpsAtThe')}</li>
+            <li>{t('guides.fieldAgent.takeClearWellLitPhotos')}</li>
+            <li>{t('guides.fieldAgent.doubleCheckSpellingOfStreet')}</li>
+            <li>{t('guides.fieldAgent.includeBuildingNumbersInThe')}</li>
+            <li>{t('guides.fieldAgent.addHelpfulLandmarksInThe')}</li>
+            <li>{t('guides.fieldAgent.verifyCoordinatesMatchTheLocation')}</li>
+            <li>{t('guides.fieldAgent.selectTheCorrectAddressType')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">For Efficient Fieldwork:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.forEfficientFieldwork')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Plan your route to cover areas systematically</li>
-            <li>Capture multiple addresses in one area before moving</li>
-            <li>Sync data regularly when you have WiFi</li>
-            <li>Charge your device fully before field visits</li>
-            <li>Enable high accuracy GPS in device settings</li>
-            <li>Stay within your assigned geographic scope</li>
+            <li>{t('guides.fieldAgent.planYourRouteToCover')}</li>
+            <li>{t('guides.fieldAgent.captureMultipleAddressesInOne')}</li>
+            <li>{t('guides.fieldAgent.syncDataRegularlyWhenYou')}</li>
+            <li>{t('guides.fieldAgent.chargeYourDeviceFullyBefore')}</li>
+            <li>{t('guides.fieldAgent.enableHighAccuracyGpsIn')}</li>
+            <li>{t('guides.fieldAgent.stayWithinYourAssignedGeographic')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Common Mistakes to Avoid:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.commonMistakesToAvoid')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>❌ Taking GPS reading while inside a building</li>
-            <li>❌ Blurry or dark photos</li>
-            <li>❌ Mixing up building name and street name</li>
-            <li>❌ Submitting without verifying location on map</li>
-            <li>❌ Using unofficial or slang street names</li>
-            <li>❌ Capturing addresses outside your assigned region</li>
+            <li>{t('guides.fieldAgent.takingGpsReadingWhileInside')}</li>
+            <li>{t('guides.fieldAgent.blurryOrDarkPhotos')}</li>
+            <li>{t('guides.fieldAgent.mixingUpBuildingNameAnd')}</li>
+            <li>{t('guides.fieldAgent.submittingWithoutVerifyingLocationOn')}</li>
+            <li>{t('guides.fieldAgent.usingUnofficialOrSlangStreet')}</li>
+            <li>{t('guides.fieldAgent.capturingAddressesOutsideYourAssigned')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Troubleshooting */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Troubleshooting</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.fieldAgent.troubleshooting')}</h2>
         <div className="space-y-3">
           <div>
-            <h3 className="font-semibold">GPS not working?</h3>
+            <h3 className="font-semibold">{t('guides.fieldAgent.gpsNotWorking')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check if location permissions are enabled</li>
-              <li>Move to an open area away from tall buildings</li>
-              <li>Wait 10-30 seconds for GPS to stabilize</li>
-              <li>Restart the app if issue persists</li>
+              <li>{t('guides.fieldAgent.checkIfLocationPermissionsAre')}</li>
+              <li>{t('guides.fieldAgent.moveToAnOpenArea')}</li>
+              <li>{t('guides.fieldAgent.wait1030SecondsFor')}</li>
+              <li>{t('guides.fieldAgent.restartTheAppIfIssue')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Camera not opening?</h3>
+            <h3 className="font-semibold">{t('guides.fieldAgent.cameraNotOpening')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check camera permissions in device settings</li>
-              <li>Close other apps using the camera</li>
-              <li>Restart the app</li>
+              <li>{t('guides.fieldAgent.checkCameraPermissionsInDevice')}</li>
+              <li>{t('guides.fieldAgent.closeOtherAppsUsingThe')}</li>
+              <li>{t('guides.fieldAgent.restartTheApp')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Upload failing?</h3>
+            <h3 className="font-semibold">{t('guides.fieldAgent.uploadFailing')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check internet connection strength</li>
-              <li>Try uploading one address at a time</li>
-              <li>Contact your supervisor if persistent</li>
+              <li>{t('guides.fieldAgent.checkInternetConnectionStrength')}</li>
+              <li>{t('guides.fieldAgent.tryUploadingOneAddressAt')}</li>
+              <li>{t('guides.fieldAgent.contactYourSupervisorIfPersistent')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Not seeing expected addresses in Draft Manager?</h3>
+            <h3 className="font-semibold">{t('guides.fieldAgent.notSeeingExpectedAddressesIn')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Verify your geographic scope assignment</li>
-              <li>Check if addresses are in your assigned region</li>
-              <li>Contact supervisor to adjust scope if needed</li>
+              <li>{t('guides.fieldAgent.verifyYourGeographicScopeAssignment')}</li>
+              <li>{t('guides.fieldAgent.checkIfAddressesAreIn')}</li>
+              <li>{t('guides.fieldAgent.contactSupervisorToAdjustScope')}</li>
             </ul>
           </div>
         </div>
@@ -284,8 +287,8 @@ export function FieldAgentGuide() {
 
       {/* Support */}
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>Contact your supervisor or system administrator for additional support and training.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.fieldAgent.needHelp')}</h2>
+        <p>{t('guides.fieldAgent.contactYourSupervisorOrSystem')}</p>
       </Card>
     </div>
   );

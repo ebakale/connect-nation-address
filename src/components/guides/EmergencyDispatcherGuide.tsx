@@ -1,48 +1,51 @@
 import { Card } from "@/components/ui/card";
 import { Radio, AlertTriangle, Users, ImageIcon, Navigation } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function EmergencyDispatcherGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Emergency Dispatcher User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for managing emergency incidents and coordinating units</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.emergencyDispatcher.emergencyDispatcherUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.emergencyDispatcher.completeGuideForManagingEmergency')}</p>
       </div>
 
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Radio className="h-5 w-5" />
-          Getting Started
+          {t('guides.emergencyDispatcher.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Emergency dispatchers manage incoming incidents, coordinate response units, and ensure timely emergency response.</p>
-          <p><strong>Access:</strong> Police Dashboard at /police-dashboard</p>
-          <p><strong>Key Permissions:</strong> View all incidents, dispatch units, communicate with field teams, track response times, view field evidence</p>
+          <p><strong>{t('guides.emergencyDispatcher.yourRole')}</strong>{' '}{t('guides.emergencyDispatcher.emergencyDispatchersManageIncomingIncidents')}</p>
+          <p><strong>{t('guides.emergencyDispatcher.access')}</strong>{' '}{t('guides.emergencyDispatcher.policeDashboardAtPoliceDashboard')}</p>
+          <p><strong>{t('guides.emergencyDispatcher.keyPermissions')}</strong>{' '}{t('guides.emergencyDispatcher.viewAllIncidentsDispatchUnits')}</p>
         </div>
       </Card>
 
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <AlertTriangle className="h-5 w-5" />
-          Managing Incidents
+          {t('guides.emergencyDispatcher.managingIncidents')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Incident Dashboard:</h3>
+          <h3 className="font-semibold">{t('guides.emergencyDispatcher.incidentDashboard')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View all active incidents on map and list</li>
-            <li>Filter by status, priority, type</li>
-            <li>Click incident for full details</li>
-            <li>Assign units to incidents</li>
-            <li>Track incident status and response times</li>
+            <li>{t('guides.emergencyDispatcher.viewAllActiveIncidentsOn')}</li>
+            <li>{t('guides.emergencyDispatcher.filterByStatusPriorityType')}</li>
+            <li>{t('guides.emergencyDispatcher.clickIncidentForFullDetails')}</li>
+            <li>{t('guides.emergencyDispatcher.assignUnitsToIncidents')}</li>
+            <li>{t('guides.emergencyDispatcher.trackIncidentStatusAndResponse')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Incident Details:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.incidentDetails')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Location:</strong> Address, coordinates, distance to nearest unit</li>
-            <li><strong>Navigate Button:</strong> Opens map app for field navigation</li>
-            <li><strong>Reporter Info:</strong> Contact details (encrypted)</li>
-            <li><strong>Field Notes:</strong> Updates from responding officers</li>
-            <li><strong>Evidence Tab:</strong> Photos captured by field officers</li>
+            <li><strong>{t('guides.emergencyDispatcher.location')}</strong>{' '}{t('guides.emergencyDispatcher.addressCoordinatesDistanceToNearest')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.navigateButton')}</strong>{' '}{t('guides.emergencyDispatcher.opensMapAppForField')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.reporterInfo')}</strong>{' '}{t('guides.emergencyDispatcher.contactDetailsEncrypted')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.fieldNotes')}</strong>{' '}{t('guides.emergencyDispatcher.updatesFromRespondingOfficers')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.evidenceTab')}</strong>{' '}{t('guides.emergencyDispatcher.photosCapturedByFieldOfficers')}</li>
           </ul>
         </div>
       </Card>
@@ -50,22 +53,22 @@ export function EmergencyDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          Unit Coordination
+          {t('guides.emergencyDispatcher.unitCoordination')}
         </h2>
         <div className="space-y-3">
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View available units by location</li>
-            <li>Dispatch units to incidents</li>
-            <li>Send messages to units</li>
-            <li>Request backup when needed</li>
-            <li>Monitor unit status in real-time</li>
+            <li>{t('guides.emergencyDispatcher.viewAvailableUnitsByLocation')}</li>
+            <li>{t('guides.emergencyDispatcher.dispatchUnitsToIncidents')}</li>
+            <li>{t('guides.emergencyDispatcher.sendMessagesToUnits')}</li>
+            <li>{t('guides.emergencyDispatcher.requestBackupWhenNeeded')}</li>
+            <li>{t('guides.emergencyDispatcher.monitorUnitStatusInReal')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Distance & Time Estimates:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.distanceTimeEstimates')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View distance from each unit to incident</li>
-            <li>Estimated arrival times displayed</li>
-            <li>Helps select optimal unit for dispatch</li>
+            <li>{t('guides.emergencyDispatcher.viewDistanceFromEachUnit')}</li>
+            <li>{t('guides.emergencyDispatcher.estimatedArrivalTimesDisplayed')}</li>
+            <li>{t('guides.emergencyDispatcher.helpsSelectOptimalUnitFor')}</li>
           </ul>
         </div>
       </Card>
@@ -74,60 +77,60 @@ export function EmergencyDispatcherGuide() {
       <Card className="p-6 border-amber-500/30">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-amber-500" />
-          Backup Request Management
+          {t('guides.emergencyDispatcher.backupRequestManagement')}
         </h2>
         <div className="space-y-4">
           <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-lg">
-            <h3 className="font-semibold text-red-600 mb-2">🚨 Officer Down Alerts</h3>
-            <p className="text-sm">Critical alerts that bypass normal workflow:</p>
+            <h3 className="font-semibold text-red-600 mb-2">{t('guides.emergencyDispatcher.officerDownAlerts')}</h3>
+            <p className="text-sm">{t('guides.emergencyDispatcher.criticalAlertsThatBypassNormal')}</p>
             <ul className="list-disc list-inside space-y-1 ml-4 text-sm mt-2">
-              <li>Immediate notification to ALL dispatchers and supervisors</li>
-              <li>Maximum priority - requires immediate coordination</li>
-              <li>Officer location included in alert</li>
-              <li>Coordinate mass response with available units</li>
+              <li>{t('guides.emergencyDispatcher.immediateNotificationToAllDispatchers')}</li>
+              <li>{t('guides.emergencyDispatcher.maximumPriorityRequiresImmediateCoordination')}</li>
+              <li>{t('guides.emergencyDispatcher.officerLocationIncludedInAlert')}</li>
+              <li>{t('guides.emergencyDispatcher.coordinateMassResponseWithAvailable')}</li>
             </ul>
           </div>
 
           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-lg">
-            <h3 className="font-semibold text-amber-700 mb-2">📋 Dispatcher Capabilities</h3>
-            <p className="text-sm mb-2">As a dispatcher, you can:</p>
+            <h3 className="font-semibold text-amber-700 mb-2">{t('guides.emergencyDispatcher.dispatcherCapabilities')}</h3>
+            <p className="text-sm mb-2">{t('guides.emergencyDispatcher.asADispatcherYouCan')}</p>
             <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
-              <li><strong>Acknowledge Receipt:</strong> Confirm you've received the request</li>
-              <li><strong>Mark En Route:</strong> Indicate backup unit is responding</li>
-              <li><strong>Mark On Scene:</strong> Confirm backup has arrived</li>
-              <li><strong>Escalate to Supervisor:</strong> Send for approval when needed</li>
+              <li><strong>{t('guides.emergencyDispatcher.acknowledgeReceipt')}</strong>{' '}{t('guides.emergencyDispatcher.confirmYouVeReceivedThe')}</li>
+              <li><strong>{t('guides.emergencyDispatcher.markEnRoute')}</strong>{' '}{t('guides.emergencyDispatcher.indicateBackupUnitIsResponding')}</li>
+              <li><strong>{t('guides.emergencyDispatcher.markOnScene')}</strong>{' '}{t('guides.emergencyDispatcher.confirmBackupHasArrived')}</li>
+              <li><strong>{t('guides.emergencyDispatcher.escalateToSupervisor')}</strong>{' '}{t('guides.emergencyDispatcher.sendForApprovalWhenNeeded')}</li>
             </ul>
-            <p className="text-sm mt-3 text-amber-700"><strong>Note:</strong> Approval and denial of backup requests requires supervisor authorization.</p>
+            <p className="text-sm mt-3 text-amber-700"><strong>{t('guides.emergencyDispatcher.note')}</strong>{' '}{t('guides.emergencyDispatcher.approvalAndDenialOfBackup')}</p>
           </div>
 
-          <h3 className="font-semibold">Handling Backup Requests:</h3>
+          <h3 className="font-semibold">{t('guides.emergencyDispatcher.handlingBackupRequests')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li><strong>Acknowledge:</strong> Confirm you've received the request immediately</li>
-            <li><strong>Review:</strong> Check incident details, urgency, requesting unit</li>
-            <li><strong>Coordinate:</strong> Identify nearest available backup unit</li>
-            <li><strong>Escalate:</strong> If approval needed, escalate to supervisor with notes</li>
-            <li><strong>Track:</strong> Monitor backup unit acknowledgments and status</li>
+            <li><strong>{t('guides.emergencyDispatcher.acknowledge')}</strong>{' '}{t('guides.emergencyDispatcher.confirmYouVeReceivedThe2')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.review')}</strong>{' '}{t('guides.emergencyDispatcher.checkIncidentDetailsUrgencyRequesting')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.coordinate')}</strong>{' '}{t('guides.emergencyDispatcher.identifyNearestAvailableBackupUnit')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.escalate')}</strong>{' '}{t('guides.emergencyDispatcher.ifApprovalNeededEscalateTo')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.track')}</strong>{' '}{t('guides.emergencyDispatcher.monitorBackupUnitAcknowledgmentsAnd')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Escalating to Supervisor:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.escalatingToSupervisor')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Click "Escalate to Supervisor" button</li>
-            <li>Add notes explaining urgency or context</li>
-            <li>All supervisors in the area receive notification</li>
-            <li>Request status changes to "Escalated"</li>
-            <li>Supervisor can then approve, modify priority, or deny</li>
+            <li>{t('guides.emergencyDispatcher.clickEscalateToSupervisorButton')}</li>
+            <li>{t('guides.emergencyDispatcher.addNotesExplainingUrgencyOr')}</li>
+            <li>{t('guides.emergencyDispatcher.allSupervisorsInTheArea')}</li>
+            <li>{t('guides.emergencyDispatcher.requestStatusChangesToEscalated')}</li>
+            <li>{t('guides.emergencyDispatcher.supervisorCanThenApproveModify')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Acknowledgment System:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.acknowledgmentSystem')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>Receipt:</strong> Mark request as seen/received</li>
-            <li><strong>En Route:</strong> Backup unit confirms response with ETA</li>
-            <li><strong>On Scene:</strong> Backup unit arrived</li>
-            <li><strong>All Clear:</strong> Situation resolved</li>
+            <li><strong>{t('guides.emergencyDispatcher.receipt')}</strong>{' '}{t('guides.emergencyDispatcher.markRequestAsSeenReceived')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.enRoute')}</strong>{' '}{t('guides.emergencyDispatcher.backupUnitConfirmsResponseWith')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.onScene')}</strong>{' '}{t('guides.emergencyDispatcher.backupUnitArrived')}</li>
+            <li><strong>{t('guides.emergencyDispatcher.allClear')}</strong>{' '}{t('guides.emergencyDispatcher.situationResolved')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>💡 Priority:</strong> Officer Down alerts should be immediately acknowledged and escalated if approval is needed. Quick acknowledgment lets officers know help is being coordinated.</p>
+            <p className="text-sm"><strong>{t('guides.emergencyDispatcher.priority')}</strong>{' '}{t('guides.emergencyDispatcher.officerDownAlertsShouldBe')}</p>
           </div>
         </div>
       </Card>
@@ -136,29 +139,29 @@ export function EmergencyDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <ImageIcon className="h-5 w-5" />
-          Field Evidence
+          {t('guides.emergencyDispatcher.fieldEvidence')}
         </h2>
         <div className="space-y-3">
-          <p>View evidence captured by field officers during incident response.</p>
+          <p>{t('guides.emergencyDispatcher.viewEvidenceCapturedByField')}</p>
           
-          <h3 className="font-semibold mt-4">Accessing Evidence:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.accessingEvidence')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Open incident details</li>
-            <li>Scroll to "Evidence" section or tab</li>
-            <li>View photos with descriptions</li>
-            <li>See capture location and timestamp</li>
+            <li>{t('guides.emergencyDispatcher.openIncidentDetails')}</li>
+            <li>{t('guides.emergencyDispatcher.scrollToEvidenceSectionOr')}</li>
+            <li>{t('guides.emergencyDispatcher.viewPhotosWithDescriptions')}</li>
+            <li>{t('guides.emergencyDispatcher.seeCaptureLocationAndTimestamp')}</li>
           </ol>
 
-          <h3 className="font-semibold mt-4">Using Evidence:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.usingEvidence')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Assess situation severity from photos</li>
-            <li>Coordinate additional resources if needed</li>
-            <li>Brief backup units on scene conditions</li>
-            <li>Document incident details for records</li>
+            <li>{t('guides.emergencyDispatcher.assessSituationSeverityFromPhotos')}</li>
+            <li>{t('guides.emergencyDispatcher.coordinateAdditionalResourcesIfNeeded')}</li>
+            <li>{t('guides.emergencyDispatcher.briefBackupUnitsOnScene')}</li>
+            <li>{t('guides.emergencyDispatcher.documentIncidentDetailsForRecords')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>💡 Tip:</strong> Check evidence regularly during active incidents to stay informed of scene conditions</p>
+            <p className="text-sm"><strong>{t('guides.emergencyDispatcher.tip')}</strong>{' '}{t('guides.emergencyDispatcher.checkEvidenceRegularlyDuringActive')}</p>
           </div>
         </div>
       </Card>
@@ -167,32 +170,32 @@ export function EmergencyDispatcherGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Navigation className="h-5 w-5" />
-          Navigation Support
+          {t('guides.emergencyDispatcher.navigationSupport')}
         </h2>
         <div className="space-y-3">
-          <p>Help field units navigate to incident locations using integrated mapping.</p>
+          <p>{t('guides.emergencyDispatcher.helpFieldUnitsNavigateTo')}</p>
           
-          <h3 className="font-semibold mt-4">Features:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.features')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View incident location on map</li>
-            <li>"Navigate" button opens external maps</li>
-            <li>Distance and time estimates for all units</li>
-            <li>UAC (Unified Address Code) for precise location</li>
+            <li>{t('guides.emergencyDispatcher.viewIncidentLocationOnMap')}</li>
+            <li>{t('guides.emergencyDispatcher.navigateButtonOpensExternalMaps')}</li>
+            <li>{t('guides.emergencyDispatcher.distanceAndTimeEstimatesFor')}</li>
+            <li>{t('guides.emergencyDispatcher.uacUnifiedAddressCodeFor')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Guiding Units:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.guidingUnits')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Share UAC for address verification</li>
-            <li>Provide additional landmarks if needed</li>
-            <li>Monitor unit progress on map</li>
-            <li>Redirect units if route issues occur</li>
+            <li>{t('guides.emergencyDispatcher.shareUacForAddressVerification')}</li>
+            <li>{t('guides.emergencyDispatcher.provideAdditionalLandmarksIfNeeded')}</li>
+            <li>{t('guides.emergencyDispatcher.monitorUnitProgressOnMap')}</li>
+            <li>{t('guides.emergencyDispatcher.redirectUnitsIfRouteIssues')}</li>
           </ul>
         </div>
       </Card>
 
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>Contact your supervisor or system administrator for emergency management support.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.emergencyDispatcher.needHelp')}</h2>
+        <p>{t('guides.emergencyDispatcher.contactYourSupervisorOrSystem')}</p>
       </Card>
     </div>
   );

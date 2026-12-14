@@ -38,28 +38,28 @@ const FunctionalitiesObjectivesPDF = lazy(() => import('@/components/Functionali
 const TAB = 'flex items-center gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-slate-600 data-[state=active]:border-site-navy data-[state=active]:text-site-navy data-[state=active]:bg-transparent data-[state=active]:shadow-none';
 
 const Documentation: React.FC = () => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['docs', 'common']);
   return (
     <SiteLayout>
-      <PageHeader eyebrow={t('site.docs.eyebrow')} title={t('site.docs.title')} lead={t('site.docs.lead')} />
+      <PageHeader eyebrow={t('common:site.docs.eyebrow')} title={t('common:site.docs.title')} lead={t('common:site.docs.lead')} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-6">
         <Tabs defaultValue="flows" className="w-full">
           <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-site-line bg-transparent p-0">
             <TabsTrigger value="flows" className={TAB}>
               <Workflow className="h-4 w-4" />
-              Process Flows
+              {t('page.processFlows')}
             </TabsTrigger>
             <TabsTrigger value="technical" className={TAB}>
               <FileText className="h-4 w-4" />
-              Technical Docs
+              {t('page.technicalDocs')}
             </TabsTrigger>
             <TabsTrigger value="guides" className={TAB}>
               <BookOpen className="h-4 w-4" />
-              User Guides
+              {t('page.userGuides')}
             </TabsTrigger>
             <TabsTrigger value="downloads" className={TAB}>
               <Download className="h-4 w-4" />
-              {t('site.docs.downloads')}
+              {t('common:site.docs.downloads')}
             </TabsTrigger>
           </TabsList>
 
@@ -70,25 +70,25 @@ const Documentation: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Workflow className="h-5 w-5" />
-                    Process Flow Diagrams (English)
+                    {t('page.processFlowDiagramsEnglish')}
                   </CardTitle>
                   <CardDescription>
-                    Complete workflow documentation for NAR, CAR, Business, Emergency Management, and Postal Delivery - verified against actual implementation (Dec 2025)
+                    {t('page.completeWorkflowDocumentationForNar')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <h4 className="font-semibold">Includes:</h4>
+                    <h4 className="font-semibold">{t('page.includes')}</h4>
                     <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                      <li><strong>⚠️ Important:</strong> Address requests require Citizen Portal authentication</li>
-                      <li>Unified Address Request - Multi-purpose wizard for CAR/NAR/Business</li>
-                      <li>NAR Process - Auto-publishing: non-residential → public, residential → private</li>
-                      <li>Business Address Registration - Full business workflow</li>
-                      <li>CAR Process - Auto-approval via trigger for verified NAR links</li>
-                      <li>Emergency Management - Auto-status to 'dispatched' on unit assignment</li>
-                      <li><strong>Postal Delivery</strong> - Order creation, assignment, delivery, and proof capture</li>
-                      <li>Rejected Items Retention - 6mo archive, 24mo anonymization</li>
-                      <li>Map Fallback - OpenStreetMap when Google Maps unavailable</li>
+                      <li><strong>{t('page.important')}</strong>{' '}{t('page.addressRequestsRequireCitizenPortal')}</li>
+                      <li>{t('page.unifiedAddressRequestMultiPurpose')}</li>
+                      <li>{t('page.narProcessAutoPublishingNon')}</li>
+                      <li>{t('page.businessAddressRegistrationFullBusiness')}</li>
+                      <li>{t('page.carProcessAutoApprovalVia')}</li>
+                      <li>{t('page.emergencyManagementAutoStatusTo')}</li>
+                      <li><strong>{t('page.postalDelivery')}</strong>{' '}{t('page.orderCreationAssignmentDeliveryAnd')}</li>
+                      <li>{t('page.rejectedItemsRetention6moArchive')}</li>
+                      <li>{t('page.mapFallbackOpenstreetmapWhenGoogle')}</li>
                     </ul>
                   </div>
                   <div className="pt-4">
@@ -101,24 +101,24 @@ const Documentation: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Workflow className="h-5 w-5" />
-                    Diagramas de Flujo de Procesos (Español)
+                    {t('page.diagramasDeFlujoDeProcesos')}
                   </CardTitle>
                   <CardDescription>
-                    Documentación completa de flujos de trabajo para procesos NAR, CAR, Negocio, Gestión de Emergencias y Entrega Postal en español
+                    {t('page.documentacionCompletaDeFlujosDe')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <h4 className="font-semibold">Incluye:</h4>
+                    <h4 className="font-semibold">{t('page.incluye')}</h4>
                     <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                      <li><strong>⚠️ Importante:</strong> Las solicitudes de dirección requieren autenticación en Portal Ciudadano</li>
-                      <li>Solicitud Unificada de Direcciones - Asistente multipropósito</li>
-                      <li>Proceso NAR - Auto-publicación según tipo de dirección</li>
-                      <li>Registro de Direcciones de Negocio</li>
-                      <li>Proceso CAR - Repositorio de Direcciones Ciudadanas</li>
-                      <li>Proceso de Gestión de Emergencias</li>
-                      <li><strong>Entrega Postal</strong> - Creación de órdenes, asignación, entrega y comprobante</li>
-                      <li>Política de Retención de Elementos Rechazados</li>
+                      <li><strong>{t('page.importante')}</strong>{' '}{t('page.lasSolicitudesDeDireccionRequieren')}</li>
+                      <li>{t('page.solicitudUnificadaDeDireccionesAsistente')}</li>
+                      <li>{t('page.procesoNarAutoPublicacionSegun')}</li>
+                      <li>{t('page.registroDeDireccionesDeNegocio')}</li>
+                      <li>{t('page.procesoCarRepositorioDeDirecciones')}</li>
+                      <li>{t('page.procesoDeGestionDeEmergencias')}</li>
+                      <li><strong>{t('page.entregaPostal')}</strong>{' '}{t('page.creacionDeOrdenesAsignacionEntrega')}</li>
+                      <li>{t('page.politicaDeRetencionDeElementos')}</li>
                     </ul>
                   </div>
                   <div className="pt-4">
@@ -133,21 +133,21 @@ const Documentation: React.FC = () => {
               {/* Unified Address Request Flow - NEW */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">Unified Address Request Flow</CardTitle>
-                  <CardDescription>Multi-purpose wizard for CAR declarations, Business registration, and NAR requests</CardDescription>
+                  <CardTitle className="text-primary">{t('page.unifiedAddressRequestFlow')}</CardTitle>
+                  <CardDescription>{t('page.multiPurposeWizardForCar')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'START', desc: 'Citizen accesses Unified Address Request from dashboard', icon: '🚀' },
-                      { title: 'ADDRESS LOOKUP', desc: 'Search existing address by UAC or create new address request', icon: '🔍' },
-                      { title: 'EXISTING FOUND?', desc: 'If UAC found → proceed to declaration; if not → create NAR request first', icon: '❓' },
-                      { title: 'REQUEST TYPE', desc: 'Select: Declare as Residence (CAR) or Register Business', icon: '📋' },
-                      { title: 'CAR DECLARATION', desc: 'Set as primary/secondary address, select scope (BUILDING/UNIT), occupant type', icon: '🏠' },
-                      { title: 'BUSINESS REGISTRATION', desc: 'Enter organization name, category, contacts, services, operating hours', icon: '🏢' },
-                      { title: 'AUTO-APPROVAL CHECK', desc: 'CAR: auto-approved if UAC verified; Business: auto-published if non-residential', icon: '🤖' },
-                      { title: 'MANUAL REVIEW', desc: 'If not auto-approved, goes to verifier queue', icon: '👁️' },
-                      { title: 'END', desc: 'Address declaration/business active in citizen profile', icon: '🎯' }
+                      { title: t('page.start'), desc: t('page.citizenAccessesUnifiedAddressRequest'), icon: '🚀' },
+                      { title: t('page.addressLookup'), desc: t('page.searchExistingAddressByUac'), icon: '🔍' },
+                      { title: t('page.existingFound'), desc: t('page.ifUacFoundProceedTo'), icon: '❓' },
+                      { title: t('page.requestType'), desc: t('page.selectDeclareAsResidenceCar'), icon: '📋' },
+                      { title: t('page.carDeclaration'), desc: t('page.setAsPrimarySecondaryAddress'), icon: '🏠' },
+                      { title: t('page.businessRegistration'), desc: t('page.enterOrganizationNameCategoryContacts'), icon: '🏢' },
+                      { title: t('page.autoApprovalCheck'), desc: t('page.carAutoApprovedIfUac'), icon: '🤖' },
+                      { title: t('page.manualReview'), desc: t('page.ifNotAutoApprovedGoes'), icon: '👁️' },
+                      { title: t('page.end'), desc: t('page.addressDeclarationBusinessActiveIn'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -171,22 +171,22 @@ const Documentation: React.FC = () => {
               {/* NAR Process Diagram - UPDATED */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">NAR Process - National Address Registry</CardTitle>
-                  <CardDescription>Complete workflow from field capture to auto-publication</CardDescription>
+                  <CardTitle className="text-primary">{t('page.narProcessNationalAddressRegistry')}</CardTitle>
+                  <CardDescription>{t('page.completeWorkflowFromFieldCapture')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'START', desc: 'Citizen/Field Agent initiates address request', icon: '🚀' },
-                      { title: 'ADDRESS REQUEST', desc: 'Submits via Unified Address Request or Field Agent capture form', icon: '📋' },
-                      { title: 'DATA CAPTURE', desc: 'GPS coordinates, photos, justification, documents', icon: '📸' },
-                      { title: 'AUTO-VERIFICATION', desc: 'Coordinate validation, photo quality, duplicates (score threshold: 70)', icon: '🤖' },
-                      { title: 'FLAGGING', desc: 'System flags for standard or manual review based on score', icon: '🚩' },
-                      { title: 'VERIFIER REVIEW', desc: 'Verifier (NAR domain) reviews, sets verified=true', icon: '👁️' },
-                      { title: 'UAC GENERATION', desc: 'UAC auto-generated via generate_unified_uac_unique()', icon: '🔢' },
-                      { title: 'REGISTRAR APPROVAL', desc: 'Final approval - triggers auto-publishing policy', icon: '✅' },
-                      { title: 'AUTO-PUBLISHING', desc: 'Non-residential → public=true; Residential → public=false', icon: '🌐' },
-                      { title: 'END', desc: 'Available for emergencies and CAR linking', icon: '🎯' }
+                      { title: t('page.start'), desc: t('page.citizenFieldAgentInitiatesAddress'), icon: '🚀' },
+                      { title: t('page.addressRequest'), desc: t('page.submitsViaUnifiedAddressRequest'), icon: '📋' },
+                      { title: t('page.dataCapture'), desc: t('page.gpsCoordinatesPhotosJustificationDocuments'), icon: '📸' },
+                      { title: t('page.autoVerification'), desc: t('page.coordinateValidationPhotoQualityDuplicates'), icon: '🤖' },
+                      { title: t('page.flagging'), desc: t('page.systemFlagsForStandardOr'), icon: '🚩' },
+                      { title: t('page.verifierReview'), desc: t('page.verifierNarDomainReviewsSets'), icon: '👁️' },
+                      { title: t('page.uacGeneration'), desc: t('page.uacAutoGeneratedViaGenerate'), icon: '🔢' },
+                      { title: t('page.registrarApproval'), desc: t('page.finalApprovalTriggersAutoPublishing'), icon: '✅' },
+                      { title: t('page.autoPublishing'), desc: t('page.nonResidentialPublicTrueResidential'), icon: '🌐' },
+                      { title: t('page.end'), desc: t('page.availableForEmergenciesAndCar'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -205,7 +205,7 @@ const Documentation: React.FC = () => {
                     ))}
                   </div>
                   <div className="bg-muted p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>Auto-Publishing Policy:</strong> Non-residential types (business, commercial, government, landmark, institutional, industrial, public) are automatically public. Residential addresses require explicit publication.</p>
+                    <p className="text-sm"><strong>{t('page.autoPublishingPolicy')}</strong>{' '}{t('page.nonResidentialTypesBusinessCommercial')}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -213,22 +213,22 @@ const Documentation: React.FC = () => {
               {/* Business Address Registration - NEW */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">Business Address Registration</CardTitle>
-                  <CardDescription>Complete flow for registering business addresses</CardDescription>
+                  <CardTitle className="text-primary">{t('page.businessAddressRegistration')}</CardTitle>
+                  <CardDescription>{t('page.completeFlowForRegisteringBusiness')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'START', desc: 'User selects "Register Business" in Unified Address Request', icon: '🚀' },
-                      { title: 'ADDRESS SELECTION', desc: 'Search existing NAR address by UAC or request new address creation', icon: '🔍' },
-                      { title: 'BUSINESS DETAILS', desc: 'Enter organization_name, business_category (required for approval)', icon: '📝' },
-                      { title: 'CONTACT INFO', desc: 'Add business phone, email, website, social media links', icon: '📞' },
-                      { title: 'SERVICES', desc: 'List services offered, business description, keywords', icon: '🛠️' },
-                      { title: 'OPERATING HOURS', desc: 'Set daily opening/closing times, special hours', icon: '🕐' },
-                      { title: 'VISIBILITY', desc: 'Choose directory listing preferences', icon: '👁️' },
-                      { title: 'VALIDATION', desc: 'System validates complete metadata before approval', icon: '✔️' },
-                      { title: 'AUTO-PUBLISH', desc: 'Business addresses auto-set to public=true on approval', icon: '🌐' },
-                      { title: 'END', desc: 'Business appears in public Business Directory', icon: '🎯' }
+                      { title: t('page.start'), desc: t('page.userSelectsRegisterBusinessIn'), icon: '🚀' },
+                      { title: t('page.addressSelection'), desc: t('page.searchExistingNarAddressBy'), icon: '🔍' },
+                      { title: t('page.businessDetails'), desc: t('page.enterOrganizationNameBusinessCategory'), icon: '📝' },
+                      { title: t('page.contactInfo'), desc: t('page.addBusinessPhoneEmailWebsite'), icon: '📞' },
+                      { title: t('page.services'), desc: t('page.listServicesOfferedBusinessDescription'), icon: '🛠️' },
+                      { title: t('page.operatingHours'), desc: t('page.setDailyOpeningClosingTimes'), icon: '🕐' },
+                      { title: t('page.visibility'), desc: t('page.chooseDirectoryListingPreferences'), icon: '👁️' },
+                      { title: t('page.validation'), desc: t('page.systemValidatesCompleteMetadataBefore'), icon: '✔️' },
+                      { title: t('page.autoPublish'), desc: t('page.businessAddressesAutoSetTo'), icon: '🌐' },
+                      { title: t('page.end'), desc: t('page.businessAppearsInPublicBusiness'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -247,7 +247,7 @@ const Documentation: React.FC = () => {
                     ))}
                   </div>
                   <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>⚠️ Validation:</strong> Business requests with incomplete metadata (missing organization_name or business_category) cannot be approved. The system prevents "Unknown Organization" records.</p>
+                    <p className="text-sm"><strong>{t('page.validation2')}</strong>{' '}{t('page.businessRequestsWithIncompleteMetadata')}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -255,24 +255,24 @@ const Documentation: React.FC = () => {
               {/* CAR Process Diagram */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">CAR Process - Citizen Address Repository</CardTitle>
-                  <CardDescription>Citizen address declaration and verification workflow</CardDescription>
+                  <CardTitle className="text-primary">{t('page.carProcessCitizenAddressRepository')}</CardTitle>
+                  <CardDescription>{t('page.citizenAddressDeclarationAndVerification')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'START', desc: 'Citizen accesses Unified Address Request or My CAR Addresses', icon: '🚀' },
-                      { title: 'PERSON RECORD', desc: 'System creates/loads person record linked to auth.uid()', icon: '👤' },
-                      { title: 'ACTION SELECTION', desc: 'Set Primary/Add Secondary/Request Verification', icon: '📝' },
-                      { title: 'UAC INPUT', desc: 'Citizen enters UAC from verified NAR address', icon: '🔍' },
-                      { title: 'SCOPE SELECTION', desc: 'BUILDING (whole property) or UNIT (specific unit)', icon: '🏠' },
-                      { title: 'PRIVACY LEVEL', desc: 'Select: PRIVATE, REGION_ONLY, or PUBLIC', icon: '🔒' },
-                      { title: 'RPC EXECUTION', desc: 'set_primary_address() or add_secondary_address()', icon: '⚙️' },
-                      { title: 'AUTO-APPROVAL CHECK', desc: 'trigger_auto_approve_citizen_address() - if NAR verified → CONFIRMED', icon: '🤖' },
-                      { title: 'STATUS: SELF_DECLARED', desc: 'If not auto-approved → pending manual review', icon: '⏳' },
-                      { title: 'CAR VERIFIER REVIEW', desc: 'Verifiers (CAR domain) review pending declarations', icon: '👁️' },
-                      { title: 'STATUS UPDATE', desc: 'set_citizen_address_status() to CONFIRMED/REJECTED', icon: '✔️' },
-                      { title: 'END', desc: 'Active in citizen profile with effective dates', icon: '🎯' }
+                      { title: t('page.start'), desc: t('page.citizenAccessesUnifiedAddressRequest2'), icon: '🚀' },
+                      { title: t('page.personRecord'), desc: t('page.systemCreatesLoadsPersonRecord'), icon: '👤' },
+                      { title: t('page.actionSelection'), desc: t('page.setPrimaryAddSecondaryRequest'), icon: '📝' },
+                      { title: t('page.uacInput'), desc: t('page.citizenEntersUacFromVerified'), icon: '🔍' },
+                      { title: t('page.scopeSelection'), desc: t('page.buildingWholePropertyOrUnit'), icon: '🏠' },
+                      { title: t('page.privacyLevel'), desc: t('page.selectPrivateRegionOnlyOr'), icon: '🔒' },
+                      { title: t('page.rpcExecution'), desc: t('page.setPrimaryAddressOrAdd'), icon: '⚙️' },
+                      { title: t('page.autoApprovalCheck'), desc: t('page.triggerAutoApproveCitizenAddress'), icon: '🤖' },
+                      { title: t('page.statusSelfDeclared'), desc: t('page.ifNotAutoApprovedPending'), icon: '⏳' },
+                      { title: t('page.carVerifierReview'), desc: t('page.verifiersCarDomainReviewPending'), icon: '👁️' },
+                      { title: t('page.statusUpdate'), desc: t('page.setCitizenAddressStatusTo'), icon: '✔️' },
+                      { title: t('page.end'), desc: t('page.activeInCitizenProfileWith'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -296,29 +296,29 @@ const Documentation: React.FC = () => {
               {/* Emergency Management Diagram */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">Emergency Management Process</CardTitle>
-                  <CardDescription>Incident reporting and response workflow</CardDescription>
+                  <CardTitle className="text-primary">{t('page.emergencyManagementProcess')}</CardTitle>
+                  <CardDescription>{t('page.incidentReportingAndResponseWorkflow')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'START', desc: 'Reporter submits via EmergencyDispatchDialog', icon: '🚨' },
-                      { title: 'INCIDENT CREATION', desc: 'Generates INC-[year]-[sequence] number', icon: '📋' },
-                      { title: 'DATA ENCRYPTION', desc: 'decrypt-incident-data edge function encrypts data', icon: '🔒' },
-                      { title: 'STATUS: reported', desc: 'Initial incident status in emergency_incidents table', icon: '📝' },
-                      { title: 'OPERATOR NOTIFICATION', desc: 'notify-emergency-operators edge function', icon: '🔔' },
-                      { title: 'DISPATCHER ASSIGNMENT', desc: 'Dispatcher reviews and assigns units', icon: '👤' },
-                      { title: 'UNIT ASSIGNMENT', desc: 'Units assigned to incident (assigned_units[] array)', icon: '🚔' },
-                      { title: 'AUTO-STATUS UPDATE', desc: 'Trigger sets status=dispatched when units assigned', icon: '⚡' },
-                      { title: 'UNIT NOTIFICATION', desc: 'notify-unit-assignment edge function', icon: '📲' },
-                      { title: 'NAVIGATE TO SCENE', desc: 'Unit uses Navigate button for turn-by-turn directions', icon: '🗺️' },
-                      { title: 'STATUS: responded', desc: 'Unit en route, responded_at timestamp set', icon: '🚗' },
-                      { title: 'EVIDENCE CAPTURE', desc: 'Officer captures photos via EvidenceCaptureDialog with location', icon: '📸' },
-                      { title: 'STATUS: resolved', desc: 'Incident handled, resolved_at timestamp', icon: '✅' },
-                      { title: 'BACKUP (if needed)', desc: 'Enhanced backup workflow with approval/acknowledgment', icon: '🆘' },
-                      { title: 'STATUS: closed', desc: 'Final documentation, closed_at timestamp', icon: '📊' },
-                      { title: 'AUDIT LOGGED', desc: 'All actions recorded in emergency_incident_logs', icon: '📋' },
-                      { title: 'END', desc: 'notify-incident-reporter notifies reporter', icon: '🎯' }
+                      { title: t('page.start'), desc: t('page.reporterSubmitsViaEmergencydispatchdialog'), icon: '🚨' },
+                      { title: t('page.incidentCreation'), desc: t('page.generatesIncYearSequenceNumber'), icon: '📋' },
+                      { title: t('page.dataEncryption'), desc: t('page.decryptIncidentDataEdgeFunction'), icon: '🔒' },
+                      { title: t('page.statusReported'), desc: t('page.initialIncidentStatusInEmergency'), icon: '📝' },
+                      { title: t('page.operatorNotification'), desc: t('page.notifyEmergencyOperatorsEdgeFunction'), icon: '🔔' },
+                      { title: t('page.dispatcherAssignment'), desc: t('page.dispatcherReviewsAndAssignsUnits'), icon: '👤' },
+                      { title: t('page.unitAssignment'), desc: t('page.unitsAssignedToIncidentAssigned'), icon: '🚔' },
+                      { title: t('page.autoStatusUpdate'), desc: t('page.triggerSetsStatusDispatchedWhen'), icon: '⚡' },
+                      { title: t('page.unitNotification'), desc: t('page.notifyUnitAssignmentEdgeFunction'), icon: '📲' },
+                      { title: t('page.navigateToScene'), desc: t('page.unitUsesNavigateButtonFor'), icon: '🗺️' },
+                      { title: t('page.statusResponded'), desc: t('page.unitEnRouteRespondedAt'), icon: '🚗' },
+                      { title: t('page.evidenceCapture'), desc: t('page.officerCapturesPhotosViaEvidencecapturedialog'), icon: '📸' },
+                      { title: t('page.statusResolved'), desc: t('page.incidentHandledResolvedAtTimestamp'), icon: '✅' },
+                      { title: t('page.backupIfNeeded'), desc: t('page.enhancedBackupWorkflowWithApproval'), icon: '🆘' },
+                      { title: t('page.statusClosed'), desc: t('page.finalDocumentationClosedAtTimestamp'), icon: '📊' },
+                      { title: t('page.auditLogged'), desc: t('page.allActionsRecordedInEmergency'), icon: '📋' },
+                      { title: t('page.end'), desc: t('page.notifyIncidentReporterNotifiesReporter'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -342,26 +342,26 @@ const Documentation: React.FC = () => {
               {/* Backup Request Workflow - UPDATED for Tiered Approval */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">Backup Request Workflow (Tiered Approval)</CardTitle>
-                  <CardDescription>Role-based backup request system: Dispatchers acknowledge/escalate, Supervisors approve/deny</CardDescription>
+                  <CardTitle className="text-primary">{t('page.backupRequestWorkflowTieredApproval')}</CardTitle>
+                  <CardDescription>{t('page.roleBasedBackupRequestSystem')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'REQUEST INITIATION', desc: 'Officer clicks "Request Backup" or "OFFICER DOWN" emergency button', icon: '🆘' },
-                      { title: 'URGENCY ASSESSMENT', desc: 'System assigns urgency level (1-5) based on request type', icon: '⚡' },
-                      { title: 'OFFICER DOWN DETECTION', desc: 'If officer_down=true, bypasses normal workflow, max priority (0)', icon: '🚨' },
-                      { title: 'MASS NOTIFICATION', desc: 'Officer Down alerts ALL police staff regardless of scope', icon: '📢' },
-                      { title: 'DISPATCHER/SUPERVISOR NOTIFICATION', desc: 'Standard requests notify staff in jurisdiction', icon: '🔔' },
-                      { title: 'DISPATCHER: ACKNOWLEDGE', desc: 'Dispatcher acknowledges receipt (Receipt, En Route, On Scene)', icon: '✓' },
-                      { title: 'DISPATCHER: ESCALATE (if needed)', desc: 'Dispatcher escalates to supervisor with notes for approval decision', icon: '⬆️' },
-                      { title: 'SUPERVISOR: REVIEW', desc: 'Supervisor reviews request details and escalation notes', icon: '👁️' },
-                      { title: 'SUPERVISOR: DECISION', desc: 'Supervisor can Approve, Modify Priority, or Deny (with reason)', icon: '📋' },
-                      { title: 'UNIT DISPATCH', desc: 'If approved, nearest available unit dispatched', icon: '🚔' },
-                      { title: 'ACKNOWLEDGMENT: EN-ROUTE', desc: 'Backup unit acknowledges and provides ETA', icon: '🚗' },
-                      { title: 'ACKNOWLEDGMENT: ON-SCENE', desc: 'Backup unit arrives, notifies requesting officer', icon: '📍' },
-                      { title: 'ACKNOWLEDGMENT: ALL-CLEAR', desc: 'Supervisor confirms situation resolved', icon: '✅' },
-                      { title: 'AUDIT LOGGED', desc: 'Full trail in backup_acknowledgments and emergency_incident_logs', icon: '📊' }
+                      { title: t('page.requestInitiation'), desc: t('page.officerClicksRequestBackupOr'), icon: '🆘' },
+                      { title: t('page.urgencyAssessment'), desc: t('page.systemAssignsUrgencyLevel1'), icon: '⚡' },
+                      { title: t('page.officerDownDetection'), desc: t('page.ifOfficerDownTrueBypasses'), icon: '🚨' },
+                      { title: t('page.massNotification'), desc: t('page.officerDownAlertsAllPolice'), icon: '📢' },
+                      { title: t('page.dispatcherSupervisorNotification'), desc: t('page.standardRequestsNotifyStaffIn'), icon: '🔔' },
+                      { title: t('page.dispatcherAcknowledge'), desc: t('page.dispatcherAcknowledgesReceiptReceiptEn'), icon: '✓' },
+                      { title: t('page.dispatcherEscalateIfNeeded'), desc: t('page.dispatcherEscalatesToSupervisorWith'), icon: '⬆️' },
+                      { title: t('page.supervisorReview'), desc: t('page.supervisorReviewsRequestDetailsAnd'), icon: '👁️' },
+                      { title: t('page.supervisorDecision'), desc: t('page.supervisorCanApproveModifyPriority'), icon: '📋' },
+                      { title: t('page.unitDispatch'), desc: t('page.ifApprovedNearestAvailableUnit'), icon: '🚔' },
+                      { title: t('page.acknowledgmentEnRoute'), desc: t('page.backupUnitAcknowledgesAndProvides'), icon: '🚗' },
+                      { title: t('page.acknowledgmentOnScene'), desc: t('page.backupUnitArrivesNotifiesRequesting'), icon: '📍' },
+                      { title: t('page.acknowledgmentAllClear'), desc: t('page.supervisorConfirmsSituationResolved'), icon: '✅' },
+                      { title: t('page.auditLogged'), desc: t('page.fullTrailInBackupAcknowledgments'), icon: '📊' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -380,16 +380,16 @@ const Documentation: React.FC = () => {
                     ))}
                   </div>
                   <div className="bg-success/10 border border-success/20 p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>✓ TIERED APPROVAL:</strong> Dispatchers can acknowledge and escalate requests. Only Supervisors and Admins have authority to approve, deny, or modify priority of backup requests.</p>
+                    <p className="text-sm"><strong>{t('page.tieredApproval')}</strong>{' '}{t('page.dispatchersCanAcknowledgeAndEscalate')}</p>
                   </div>
                   <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>🚨 OFFICER DOWN:</strong> This critical feature bypasses normal workflow. When activated, it immediately broadcasts to ALL police personnel (operators, supervisors, dispatchers, admins) regardless of geographic scope, ensuring maximum response.</p>
+                    <p className="text-sm"><strong>{t('page.officerDown')}</strong>{' '}{t('page.thisCriticalFeatureBypassesNormal')}</p>
                   </div>
                   <div className="bg-warning/10 border border-warning/20 p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>⬆️ ESCALATION:</strong> When dispatchers escalate a request, all supervisors receive notification with the dispatcher's notes. Status changes to "Escalated" until supervisor takes action.</p>
+                    <p className="text-sm"><strong>{t('page.escalation')}</strong>{' '}{t('page.whenDispatchersEscalateARequest')}</p>
                   </div>
                   <div className="bg-muted p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>📋 Statuses:</strong> pending → acknowledged → escalated (optional) → approved/denied. Acknowledgment types: receipt, en_route, on_scene, all_clear</p>
+                    <p className="text-sm"><strong>{t('page.statuses')}</strong>{' '}{t('page.pendingAcknowledgedEscalatedOptionalApproved')}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -397,18 +397,18 @@ const Documentation: React.FC = () => {
               {/* Rejected Items Retention - NEW */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-primary">Rejected Items Retention Policy</CardTitle>
-                  <CardDescription>Data lifecycle for rejected addresses and verifications</CardDescription>
+                  <CardTitle className="text-primary">{t('page.rejectedItemsRetentionPolicy')}</CardTitle>
+                  <CardDescription>{t('page.dataLifecycleForRejectedAddresses')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'REJECTION', desc: 'Item rejected (NAR request, CAR declaration, or verification)', icon: '❌' },
-                      { title: 'ACTIVE RETENTION', desc: '0-6 months: Full data in main tables, citizen can delete', icon: '📂' },
-                      { title: 'ARCHIVING', desc: '6-24 months: Moved to archive tables, PII preserved', icon: '📦' },
-                      { title: 'ANONYMIZATION', desc: '24+ months: PII removed, statistical data retained', icon: '🔒' },
-                      { title: 'MONTHLY CLEANUP', desc: 'Cron job runs 1st of month at 3 AM', icon: '🗓️' },
-                      { title: 'MANUAL DELETE', desc: 'Citizens can delete own rejected items anytime', icon: '🗑️' }
+                      { title: t('page.rejection'), desc: t('page.itemRejectedNarRequestCar'), icon: '❌' },
+                      { title: t('page.activeRetention'), desc: t('page.n06MonthsFullData'), icon: '📂' },
+                      { title: t('page.archiving'), desc: t('page.n624MonthsMovedTo'), icon: '📦' },
+                      { title: t('page.anonymization'), desc: t('page.n24MonthsPiiRemovedStatistical'), icon: '🔒' },
+                      { title: t('page.monthlyCleanup'), desc: t('page.cronJobRuns1stOf'), icon: '🗓️' },
+                      { title: t('page.manualDelete'), desc: t('page.citizensCanDeleteOwnRejected'), icon: '🗑️' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -434,23 +434,23 @@ const Documentation: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="text-primary flex items-center gap-2">
                     <Package className="h-5 w-5" />
-                    Postal Delivery Process
+                    {t('page.postalDeliveryProcess')}
                   </CardTitle>
-                  <CardDescription>Complete government postal delivery workflow using UAC addresses</CardDescription>
+                  <CardDescription>{t('page.completeGovernmentPostalDeliveryWorkflow')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col gap-2">
                     {[
-                      { title: 'ORDER CREATION', desc: 'Postal Clerk creates delivery order with recipient UAC', icon: '📦' },
-                      { title: 'UAC VALIDATION', desc: 'System validates recipient address in NAR database', icon: '✓' },
-                      { title: 'PACKAGE INTAKE', desc: 'Package received, weighed, documented', icon: '📋' },
-                      { title: 'READY FOR ASSIGNMENT', desc: 'Clerk marks order ready for dispatcher', icon: '✅' },
-                      { title: 'DISPATCHER ASSIGNMENT', desc: 'Dispatcher assigns to delivery agent based on route', icon: '🗺️' },
-                      { title: 'AGENT NOTIFICATION', desc: 'Delivery agent receives assignment on mobile device', icon: '📱' },
-                      { title: 'OUT FOR DELIVERY', desc: 'Agent picks up package, starts delivery route', icon: '🚚' },
-                      { title: 'NAVIGATION', desc: 'Agent navigates using UAC GPS coordinates', icon: '📍' },
-                      { title: 'PROOF CAPTURE', desc: 'Photo and/or signature captured with geolocation', icon: '📸' },
-                      { title: 'DELIVERY COMPLETE', desc: 'Status updated, recipient notified', icon: '🎯' }
+                      { title: t('page.orderCreation'), desc: t('page.postalClerkCreatesDeliveryOrder'), icon: '📦' },
+                      { title: t('page.uacValidation'), desc: t('page.systemValidatesRecipientAddressIn'), icon: '✓' },
+                      { title: t('page.packageIntake'), desc: t('page.packageReceivedWeighedDocumented'), icon: '📋' },
+                      { title: t('page.readyForAssignment'), desc: t('page.clerkMarksOrderReadyFor'), icon: '✅' },
+                      { title: t('page.dispatcherAssignment'), desc: t('page.dispatcherAssignsToDeliveryAgent'), icon: '🗺️' },
+                      { title: t('page.agentNotification'), desc: t('page.deliveryAgentReceivesAssignmentOn'), icon: '📱' },
+                      { title: t('page.outForDelivery'), desc: t('page.agentPicksUpPackageStarts'), icon: '🚚' },
+                      { title: t('page.navigation'), desc: t('page.agentNavigatesUsingUacGps'), icon: '📍' },
+                      { title: t('page.proofCapture'), desc: t('page.photoAndOrSignatureCaptured'), icon: '📸' },
+                      { title: t('page.deliveryComplete'), desc: t('page.statusUpdatedRecipientNotified'), icon: '🎯' }
                     ].map((step, idx) => (
                       <div key={idx}>
                         <div className="flex items-start gap-4 p-3 bg-muted/50 rounded-lg">
@@ -469,7 +469,7 @@ const Documentation: React.FC = () => {
                     ))}
                   </div>
                   <div className="bg-purple-500/10 border border-purple-500/20 p-4 rounded-lg mt-4">
-                    <p className="text-sm"><strong>UAC Integration:</strong> All deliveries use verified UAC addresses from the National Address Registry, ensuring accurate GPS navigation and eliminating failed deliveries due to incorrect address information.</p>
+                    <p className="text-sm"><strong>{t('page.uacIntegration')}</strong>{' '}{t('page.allDeliveriesUseVerifiedUac')}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -477,18 +477,18 @@ const Documentation: React.FC = () => {
               {/* Map Fallback Note */}
               <Card className="bg-muted/50">
                 <CardHeader>
-                  <CardTitle className="text-primary">Map Provider Fallback</CardTitle>
+                  <CardTitle className="text-primary">{t('page.mapProviderFallback')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <p className="text-sm">The system implements automatic OpenStreetMap/Leaflet fallback when Google Maps billing is not enabled or API errors occur.</p>
+                    <p className="text-sm">{t('page.theSystemImplementsAutomaticOpenstreetmap')}</p>
                     <ul className="list-disc list-inside text-sm space-y-1">
-                      <li><strong>Primary:</strong> Google Maps (requires billing enabled)</li>
-                      <li><strong>Fallback:</strong> OpenStreetMap + Leaflet (free, automatic)</li>
-                      <li><strong>Detection:</strong> System automatically detects Google Maps failures</li>
-                      <li><strong>Components:</strong> UniversalFieldMap, UniversalLocationMap, UniversalLocationPicker</li>
+                      <li><strong>{t('page.primary')}</strong>{' '}{t('page.googleMapsRequiresBillingEnabled')}</li>
+                      <li><strong>{t('page.fallback')}</strong>{' '}{t('page.openstreetmapLeafletFreeAutomatic')}</li>
+                      <li><strong>{t('page.detection')}</strong>{' '}{t('page.systemAutomaticallyDetectsGoogleMaps')}</li>
+                      <li><strong>{t('page.components')}</strong>{' '}{t('page.universalfieldmapUniversallocationmapUniversallocationpicker')}</li>
                     </ul>
-                    <p className="text-sm text-muted-foreground">Users see a warning banner when using OSM fallback. All map features continue working seamlessly.</p>
+                    <p className="text-sm text-muted-foreground">{t('page.usersSeeAWarningBanner')}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -499,9 +499,9 @@ const Documentation: React.FC = () => {
           <TabsContent value="technical" className="mt-6">
             <Card>
               <CardHeader>
-                <CardTitle>Technical Documentation</CardTitle>
+                <CardTitle>{t('page.technicalDocumentation')}</CardTitle>
                 <CardDescription>
-                  Comprehensive architecture, API documentation, and system specifications (updated Dec 2025)
+                  {t('page.comprehensiveArchitectureApiDocumentationAnd')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -509,37 +509,37 @@ const Documentation: React.FC = () => {
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/system-manual.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      System Manual
+                      {t('page.systemManual')}
                     </a>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/portal-functionalities-comparison.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      Portal Functionalities Comparison
+                      {t('page.portalFunctionalitiesComparison')}
                     </a>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/security-overview.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      Security Overview
+                      {t('page.securityOverview')}
                     </a>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/current-hosting-blueprint.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      Hosting Blueprint
+                      {t('page.hostingBlueprint')}
                     </a>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/business-address-guide.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      Business Address Guide
+                      {t('page.businessAddressGuide')}
                     </a>
                   </Button>
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/docs/retention-policy.md" target="_blank">
                       <FileText className="h-4 w-4 mr-2" />
-                      Data Retention Policy
+                      {t('page.dataRetentionPolicy')}
                     </a>
                   </Button>
                 </div>
@@ -551,23 +551,23 @@ const Documentation: React.FC = () => {
           <TabsContent value="guides" className="mt-6">
             <Tabs defaultValue="field-agent" className="w-full">
               <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8 max-w-full mx-auto gap-1 mb-2">
-                <TabsTrigger value="ndaa-admin">NDAA Admin</TabsTrigger>
-                <TabsTrigger value="system-admin">System Admin</TabsTrigger>
-                <TabsTrigger value="registrar">Registrar</TabsTrigger>
-                <TabsTrigger value="field-agent">Field Agent</TabsTrigger>
-                <TabsTrigger value="verifier">Verifier</TabsTrigger>
-                <TabsTrigger value="car-admin">CAR Admin</TabsTrigger>
-                <TabsTrigger value="police-admin">Police Admin</TabsTrigger>
-                <TabsTrigger value="police-supervisor">Police Supervisor</TabsTrigger>
+                <TabsTrigger value="ndaa-admin">{t('page.ndaaAdmin')}</TabsTrigger>
+                <TabsTrigger value="system-admin">{t('page.systemAdmin')}</TabsTrigger>
+                <TabsTrigger value="registrar">{t('page.registrar')}</TabsTrigger>
+                <TabsTrigger value="field-agent">{t('page.fieldAgent')}</TabsTrigger>
+                <TabsTrigger value="verifier">{t('page.verifier')}</TabsTrigger>
+                <TabsTrigger value="car-admin">{t('page.carAdmin')}</TabsTrigger>
+                <TabsTrigger value="police-admin">{t('page.policeAdmin')}</TabsTrigger>
+                <TabsTrigger value="police-supervisor">{t('page.policeSupervisor')}</TabsTrigger>
               </TabsList>
               <TabsList className="grid w-full grid-cols-4 lg:grid-cols-7 max-w-full mx-auto gap-1">
-                <TabsTrigger value="dispatcher">Dispatcher</TabsTrigger>
-                <TabsTrigger value="police-operator">Police Officer</TabsTrigger>
-                <TabsTrigger value="citizen">Citizen</TabsTrigger>
-                <TabsTrigger value="postal-clerk">Postal Clerk</TabsTrigger>
-                <TabsTrigger value="postal-dispatcher">Postal Dispatcher</TabsTrigger>
-                <TabsTrigger value="postal-agent">Postal Agent</TabsTrigger>
-                <TabsTrigger value="postal-supervisor">Postal Supervisor</TabsTrigger>
+                <TabsTrigger value="dispatcher">{t('page.dispatcher')}</TabsTrigger>
+                <TabsTrigger value="police-operator">{t('page.policeOfficer')}</TabsTrigger>
+                <TabsTrigger value="citizen">{t('page.citizen')}</TabsTrigger>
+                <TabsTrigger value="postal-clerk">{t('page.postalClerk')}</TabsTrigger>
+                <TabsTrigger value="postal-dispatcher">{t('page.postalDispatcher')}</TabsTrigger>
+                <TabsTrigger value="postal-agent">{t('page.postalAgent')}</TabsTrigger>
+                <TabsTrigger value="postal-supervisor">{t('page.postalSupervisor')}</TabsTrigger>
               </TabsList>
               
               <TabsContent value="ndaa-admin" className="mt-6">
@@ -634,7 +634,7 @@ const Documentation: React.FC = () => {
 
           {/* Project documents */}
           <TabsContent value="downloads" className="mt-6 space-y-6">
-            <p className="text-slate-600">{t('site.docs.downloadsLead')}</p>
+            <p className="text-slate-600">{t('common:site.docs.downloadsLead')}</p>
             <PDFErrorBoundary>
               <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>}>
                 <ValuePropositionPDF />

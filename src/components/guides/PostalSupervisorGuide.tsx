@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { BarChart3, Users, Package, FileText, Shield, Clock, DollarSign, RotateCcw, Truck } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function PostalSupervisorGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Postal Supervisor User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for overseeing postal operations, COD management, returns tracking, agent performance, and generating reports</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.postalSupervisor.postalSupervisorUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.postalSupervisor.completeGuideForOverseeingPostal')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Getting Started
+          {t('guides.postalSupervisor.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Postal Supervisors oversee all postal operations, monitor agent performance, manage COD reconciliation, track returns, approve orders, review delivery proof, and generate operational reports.</p>
-          <p><strong>Access:</strong> Log in and navigate to /postal - full supervisor dashboard with analytics, COD management, returns tracking, agent management, and reporting tools</p>
-          <p><strong>Key Permissions:</strong> View all orders, approve/reject orders, access analytics, review proof of delivery, manage COD reconciliation, track returns and pickups, export reports, manage escalations</p>
+          <p><strong>{t('guides.postalSupervisor.yourRole')}</strong>{' '}{t('guides.postalSupervisor.postalSupervisorsOverseeAllPostal')}</p>
+          <p><strong>{t('guides.postalSupervisor.access')}</strong>{' '}{t('guides.postalSupervisor.logInAndNavigateTo')}</p>
+          <p><strong>{t('guides.postalSupervisor.keyPermissions')}</strong>{' '}{t('guides.postalSupervisor.viewAllOrdersApproveReject')}</p>
         </div>
       </Card>
 
@@ -26,38 +29,38 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <BarChart3 className="h-5 w-5" />
-          Dashboard Overview
+          {t('guides.postalSupervisor.dashboardOverview')}
         </h2>
         <div className="space-y-3">
-          <p>Your dashboard provides real-time operational visibility:</p>
+          <p>{t('guides.postalSupervisor.yourDashboardProvidesRealTime')}</p>
           
-          <h3 className="font-semibold mt-4">Key Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.keyMetrics')}</h3>
           <div className="grid md:grid-cols-2 gap-4 mt-2">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Order Statistics</h4>
+              <h4 className="font-semibold">{t('guides.postalSupervisor.orderStatistics')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li>Total orders today</li>
-                <li>Pending intake count</li>
-                <li>Out for delivery count</li>
-                <li>Delivered today count</li>
-                <li>Failed deliveries</li>
-                <li>COD orders pending collection</li>
+                <li>{t('guides.postalSupervisor.totalOrdersToday')}</li>
+                <li>{t('guides.postalSupervisor.pendingIntakeCount')}</li>
+                <li>{t('guides.postalSupervisor.outForDeliveryCount')}</li>
+                <li>{t('guides.postalSupervisor.deliveredTodayCount')}</li>
+                <li>{t('guides.postalSupervisor.failedDeliveries')}</li>
+                <li>{t('guides.postalSupervisor.codOrdersPendingCollection')}</li>
               </ul>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Performance Metrics</h4>
+              <h4 className="font-semibold">{t('guides.postalSupervisor.performanceMetrics')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li>Delivery success rate</li>
-                <li>Average delivery time</li>
-                <li>On-time delivery percentage</li>
-                <li>Agent utilization rate</li>
-                <li>Pickup completion rate</li>
+                <li>{t('guides.postalSupervisor.deliverySuccessRate')}</li>
+                <li>{t('guides.postalSupervisor.averageDeliveryTime')}</li>
+                <li>{t('guides.postalSupervisor.onTimeDeliveryPercentage')}</li>
+                <li>{t('guides.postalSupervisor.agentUtilizationRate')}</li>
+                <li>{t('guides.postalSupervisor.pickupCompletionRate')}</li>
               </ul>
             </div>
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>📊 Filters:</strong> Use date range and status filters to analyze specific time periods or order categories.</p>
+            <p className="text-sm"><strong>{t('guides.postalSupervisor.filters')}</strong>{' '}{t('guides.postalSupervisor.useDateRangeAndStatus')}</p>
           </div>
         </div>
       </Card>
@@ -66,46 +69,46 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <DollarSign className="h-5 w-5" />
-          COD Management & Reconciliation
+          {t('guides.postalSupervisor.codManagementReconciliation')}
         </h2>
         <div className="space-y-3">
-          <p>Track and reconcile Cash on Delivery payments:</p>
+          <p>{t('guides.postalSupervisor.trackAndReconcileCashOn')}</p>
           
-          <h3 className="font-semibold mt-4">COD Dashboard:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.codDashboard')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Total COD pending collection</li>
-            <li>Total COD collected (awaiting remittance)</li>
-            <li>Total COD remitted today</li>
-            <li>Outstanding by agent</li>
+            <li>{t('guides.postalSupervisor.totalCodPendingCollection')}</li>
+            <li>{t('guides.postalSupervisor.totalCodCollectedAwaitingRemittance')}</li>
+            <li>{t('guides.postalSupervisor.totalCodRemittedToday')}</li>
+            <li>{t('guides.postalSupervisor.outstandingByAgent')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Daily Reconciliation Process:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.dailyReconciliationProcess')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>At end of shift, agents return with collected payments</li>
-            <li>Access the "COD" tab to see collections by agent</li>
-            <li>Verify cash amounts match system records</li>
-            <li>Mark collections as "Remitted" when received</li>
-            <li>Enter remittance reference number</li>
-            <li>System updates collection status</li>
+            <li>{t('guides.postalSupervisor.atEndOfShiftAgents')}</li>
+            <li>{t('guides.postalSupervisor.accessTheCodTabTo')}</li>
+            <li>{t('guides.postalSupervisor.verifyCashAmountsMatchSystem')}</li>
+            <li>{t('guides.postalSupervisor.markCollectionsAsRemittedWhen')}</li>
+            <li>{t('guides.postalSupervisor.enterRemittanceReferenceNumber')}</li>
+            <li>{t('guides.postalSupervisor.systemUpdatesCollectionStatus')}</li>
           </ol>
 
           <div className="grid md:grid-cols-3 gap-4 mt-4">
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-yellow-600">Pending</h4>
-              <p className="text-sm text-muted-foreground">COD not yet collected</p>
+              <h4 className="font-semibold text-yellow-600">{t('guides.postalSupervisor.pending')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalSupervisor.codNotYetCollected')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-blue-600">Collected</h4>
-              <p className="text-sm text-muted-foreground">Agent has cash, not remitted</p>
+              <h4 className="font-semibold text-blue-600">{t('guides.postalSupervisor.collected')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalSupervisor.agentHasCashNotRemitted')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-green-600">Remitted</h4>
-              <p className="text-sm text-muted-foreground">Cash submitted to office</p>
+              <h4 className="font-semibold text-green-600">{t('guides.postalSupervisor.remitted')}</h4>
+              <p className="text-sm text-muted-foreground">{t('guides.postalSupervisor.cashSubmittedToOffice')}</p>
             </div>
           </div>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Important:</strong> Reconcile COD collections daily. Discrepancies should be investigated immediately and documented.</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalSupervisor.important')}</strong>{' '}{t('guides.postalSupervisor.reconcileCodCollectionsDailyDiscrepancies')}</p>
           </div>
         </div>
       </Card>
@@ -114,42 +117,42 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <RotateCcw className="h-5 w-5" />
-          Returns Tracking
+          {t('guides.postalSupervisor.returnsTracking')}
         </h2>
         <div className="space-y-3">
-          <p>Monitor the complete return order lifecycle:</p>
+          <p>{t('guides.postalSupervisor.monitorTheCompleteReturnOrder')}</p>
           
-          <h3 className="font-semibold mt-4">Return Pipeline:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.returnPipeline')}</h3>
           <div className="grid md:grid-cols-2 gap-4 mt-2">
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Return Reasons</h4>
+              <h4 className="font-semibold">{t('guides.postalSupervisor.returnReasons')}</h4>
               <ul className="text-sm mt-2 space-y-1">
-                <li>Failed delivery (max attempts)</li>
-                <li>Customer return request</li>
-                <li>Sender recall</li>
-                <li>Refused by recipient</li>
-                <li>Wrong item / damaged</li>
+                <li>{t('guides.postalSupervisor.failedDeliveryMaxAttempts')}</li>
+                <li>{t('guides.postalSupervisor.customerReturnRequest')}</li>
+                <li>{t('guides.postalSupervisor.senderRecall')}</li>
+                <li>{t('guides.postalSupervisor.refusedByRecipient')}</li>
+                <li>{t('guides.postalSupervisor.wrongItemDamaged')}</li>
               </ul>
             </div>
             <div className="bg-muted p-4 rounded-lg">
-              <h4 className="font-semibold">Return Metrics</h4>
+              <h4 className="font-semibold">{t('guides.postalSupervisor.returnMetrics')}</h4>
               <ul className="text-sm mt-2 space-y-1">
-                <li>Returns initiated today</li>
-                <li>Returns in transit</li>
-                <li>Returns received at office</li>
-                <li>Returns processed/closed</li>
-                <li>Average return time</li>
+                <li>{t('guides.postalSupervisor.returnsInitiatedToday')}</li>
+                <li>{t('guides.postalSupervisor.returnsInTransit')}</li>
+                <li>{t('guides.postalSupervisor.returnsReceivedAtOffice')}</li>
+                <li>{t('guides.postalSupervisor.returnsProcessedClosed')}</li>
+                <li>{t('guides.postalSupervisor.averageReturnTime')}</li>
               </ul>
             </div>
           </div>
 
-          <h3 className="font-semibold mt-4">Supervisor Actions:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.supervisorActions')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Review return reasons for patterns</li>
-            <li>Approve return requests</li>
-            <li>Mark returns as received when packages arrive</li>
-            <li>Close returns after processing</li>
-            <li>Investigate high return rates</li>
+            <li>{t('guides.postalSupervisor.reviewReturnReasonsForPatterns')}</li>
+            <li>{t('guides.postalSupervisor.approveReturnRequests')}</li>
+            <li>{t('guides.postalSupervisor.markReturnsAsReceivedWhen')}</li>
+            <li>{t('guides.postalSupervisor.closeReturnsAfterProcessing')}</li>
+            <li>{t('guides.postalSupervisor.investigateHighReturnRates')}</li>
           </ul>
         </div>
       </Card>
@@ -158,30 +161,30 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Truck className="h-5 w-5" />
-          Pickup Request Oversight
+          {t('guides.postalSupervisor.pickupRequestOversight')}
         </h2>
         <div className="space-y-3">
-          <p>Monitor citizen pickup request fulfillment:</p>
+          <p>{t('guides.postalSupervisor.monitorCitizenPickupRequestFulfillment')}</p>
           
-          <h3 className="font-semibold mt-4">Pickup Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.pickupMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Total requests today</li>
-            <li>Pending scheduling</li>
-            <li>Scheduled for today</li>
-            <li>Completed today</li>
-            <li>Failed/cancelled</li>
+            <li>{t('guides.postalSupervisor.totalRequestsToday')}</li>
+            <li>{t('guides.postalSupervisor.pendingScheduling')}</li>
+            <li>{t('guides.postalSupervisor.scheduledForToday')}</li>
+            <li>{t('guides.postalSupervisor.completedToday')}</li>
+            <li>{t('guides.postalSupervisor.failedCancelled')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Supervisor Actions:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.supervisorActions')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Review overdue pickup requests</li>
-            <li>Reassign failed pickups</li>
-            <li>Monitor citizen complaints</li>
-            <li>Track pickup completion rates by agent</li>
+            <li>{t('guides.postalSupervisor.reviewOverduePickupRequests')}</li>
+            <li>{t('guides.postalSupervisor.reassignFailedPickups')}</li>
+            <li>{t('guides.postalSupervisor.monitorCitizenComplaints')}</li>
+            <li>{t('guides.postalSupervisor.trackPickupCompletionRatesBy')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>SLA:</strong> Pickup requests should be scheduled within 24 hours and completed within the requested time window.</p>
+            <p className="text-sm"><strong>{t('guides.postalSupervisor.sla')}</strong>{' '}{t('guides.postalSupervisor.pickupRequestsShouldBeScheduled')}</p>
           </div>
         </div>
       </Card>
@@ -190,36 +193,36 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Package className="h-5 w-5" />
-          Order Oversight
+          {t('guides.postalSupervisor.orderOversight')}
         </h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Reviewing Orders</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalSupervisor.reviewingOrders')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Access "All Orders" view for complete visibility</li>
-              <li>Filter by status, date, agent, or region</li>
-              <li>Click any order to see full details</li>
-              <li>View complete status history timeline</li>
+              <li>{t('guides.postalSupervisor.accessAllOrdersViewFor')}</li>
+              <li>{t('guides.postalSupervisor.filterByStatusDateAgent')}</li>
+              <li>{t('guides.postalSupervisor.clickAnyOrderToSee')}</li>
+              <li>{t('guides.postalSupervisor.viewCompleteStatusHistoryTimeline')}</li>
             </ul>
           </div>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Approving/Rejecting Orders</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalSupervisor.approvingRejectingOrders')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Review order details and recipient address</li>
-              <li>Verify UAC is valid and deliverable</li>
-              <li>Approve legitimate orders for dispatch</li>
-              <li>Reject orders with issues (provide reason)</li>
+              <li>{t('guides.postalSupervisor.reviewOrderDetailsAndRecipient')}</li>
+              <li>{t('guides.postalSupervisor.verifyUacIsValidAnd')}</li>
+              <li>{t('guides.postalSupervisor.approveLegitimateOrdersForDispatch')}</li>
+              <li>{t('guides.postalSupervisor.rejectOrdersWithIssuesProvide')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Reviewing Proof of Delivery</h3>
+            <h3 className="font-semibold mb-2">{t('guides.postalSupervisor.reviewingProofOfDelivery')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Access delivered orders</li>
-              <li>View captured photos and signatures</li>
-              <li>Verify GPS location matches UAC</li>
-              <li>Flag issues for investigation if needed</li>
+              <li>{t('guides.postalSupervisor.accessDeliveredOrders')}</li>
+              <li>{t('guides.postalSupervisor.viewCapturedPhotosAndSignatures')}</li>
+              <li>{t('guides.postalSupervisor.verifyGpsLocationMatchesUac')}</li>
+              <li>{t('guides.postalSupervisor.flagIssuesForInvestigationIf')}</li>
             </ul>
           </div>
         </div>
@@ -229,48 +232,48 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          Agent Performance Monitoring
+          {t('guides.postalSupervisor.agentPerformanceMonitoring')}
         </h2>
         <div className="space-y-3">
-          <p>Track and manage delivery agent performance:</p>
+          <p>{t('guides.postalSupervisor.trackAndManageDeliveryAgent')}</p>
           
-          <h3 className="font-semibold mt-4">Agent Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.agentMetrics')}</h3>
           <div className="grid md:grid-cols-3 gap-4 mt-2">
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-blue-600">Deliveries</h4>
+              <h4 className="font-semibold text-blue-600">{t('guides.postalSupervisor.deliveries')}</h4>
               <ul className="text-sm mt-1 space-y-1">
-                <li>Total assigned</li>
-                <li>Completed today</li>
-                <li>Success rate</li>
+                <li>{t('guides.postalSupervisor.totalAssigned')}</li>
+                <li>{t('guides.postalSupervisor.completedToday')}</li>
+                <li>{t('guides.postalSupervisor.successRate')}</li>
               </ul>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-green-600">Efficiency</h4>
+              <h4 className="font-semibold text-green-600">{t('guides.postalSupervisor.efficiency')}</h4>
               <ul className="text-sm mt-1 space-y-1">
-                <li>Avg delivery time</li>
-                <li>On-time rate</li>
-                <li>Route adherence</li>
+                <li>{t('guides.postalSupervisor.avgDeliveryTime')}</li>
+                <li>{t('guides.postalSupervisor.onTimeRate')}</li>
+                <li>{t('guides.postalSupervisor.routeAdherence')}</li>
               </ul>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-purple-600">Quality</h4>
+              <h4 className="font-semibold text-purple-600">{t('guides.postalSupervisor.quality')}</h4>
               <ul className="text-sm mt-1 space-y-1">
-                <li>Proof capture rate</li>
-                <li>Customer complaints</li>
-                <li>Failed deliveries</li>
+                <li>{t('guides.postalSupervisor.proofCaptureRate')}</li>
+                <li>{t('guides.postalSupervisor.customerComplaints')}</li>
+                <li>{t('guides.postalSupervisor.failedDeliveries')}</li>
               </ul>
             </div>
           </div>
 
-          <h3 className="font-semibold mt-4">Additional Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.additionalMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Pickup completion rate</li>
-            <li>COD collection accuracy</li>
-            <li>Return handling time</li>
+            <li>{t('guides.postalSupervisor.pickupCompletionRate')}</li>
+            <li>{t('guides.postalSupervisor.codCollectionAccuracy')}</li>
+            <li>{t('guides.postalSupervisor.returnHandlingTime')}</li>
           </ul>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>⚠️ Action Items:</strong> Agents with high failure rates, low proof capture rates, or COD discrepancies may need additional training or support.</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.postalSupervisor.actionItems')}</strong>{' '}{t('guides.postalSupervisor.agentsWithHighFailureRates')}</p>
           </div>
         </div>
       </Card>
@@ -279,31 +282,31 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <FileText className="h-5 w-5" />
-          Reports & Export
+          {t('guides.postalSupervisor.reportsExport')}
         </h2>
         <div className="space-y-3">
-          <p>Generate reports for analysis and record-keeping:</p>
+          <p>{t('guides.postalSupervisor.generateReportsForAnalysisAnd')}</p>
           
-          <h3 className="font-semibold mt-4">Available Reports:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.availableReports')}</h3>
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li><strong>Daily Delivery Report:</strong> All deliveries with status and times</li>
-            <li><strong>Agent Performance Report:</strong> Metrics by agent</li>
-            <li><strong>Failed Deliveries Report:</strong> All failures with reasons</li>
-            <li><strong>Geographic Coverage Report:</strong> Deliveries by region</li>
-            <li><strong>COD Reconciliation Report:</strong> Collections and remittances</li>
-            <li><strong>Returns Report:</strong> Return orders and reasons</li>
-            <li><strong>Pickup Report:</strong> Pickup requests and completion</li>
-            <li><strong>Bulk Import Summary:</strong> Import job results</li>
+            <li><strong>{t('guides.postalSupervisor.dailyDeliveryReport')}</strong>{' '}{t('guides.postalSupervisor.allDeliveriesWithStatusAnd')}</li>
+            <li><strong>{t('guides.postalSupervisor.agentPerformanceReport')}</strong>{' '}{t('guides.postalSupervisor.metricsByAgent')}</li>
+            <li><strong>{t('guides.postalSupervisor.failedDeliveriesReport')}</strong>{' '}{t('guides.postalSupervisor.allFailuresWithReasons')}</li>
+            <li><strong>{t('guides.postalSupervisor.geographicCoverageReport')}</strong>{' '}{t('guides.postalSupervisor.deliveriesByRegion')}</li>
+            <li><strong>{t('guides.postalSupervisor.codReconciliationReport')}</strong>{' '}{t('guides.postalSupervisor.collectionsAndRemittances')}</li>
+            <li><strong>{t('guides.postalSupervisor.returnsReport')}</strong>{' '}{t('guides.postalSupervisor.returnOrdersAndReasons')}</li>
+            <li><strong>{t('guides.postalSupervisor.pickupReport')}</strong>{' '}{t('guides.postalSupervisor.pickupRequestsAndCompletion')}</li>
+            <li><strong>{t('guides.postalSupervisor.bulkImportSummary')}</strong>{' '}{t('guides.postalSupervisor.importJobResults')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Export Options:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.exportOptions')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>CSV:</strong> For spreadsheet analysis</li>
-            <li><strong>PDF:</strong> For official documentation</li>
+            <li><strong>{t('guides.postalSupervisor.csv')}</strong>{' '}{t('guides.postalSupervisor.forSpreadsheetAnalysis')}</li>
+            <li><strong>{t('guides.postalSupervisor.pdf')}</strong>{' '}{t('guides.postalSupervisor.forOfficialDocumentation')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>📅 Scheduling:</strong> Use date range filters to generate reports for specific periods (daily, weekly, monthly).</p>
+            <p className="text-sm"><strong>{t('guides.postalSupervisor.scheduling')}</strong>{' '}{t('guides.postalSupervisor.useDateRangeFiltersTo')}</p>
           </div>
         </div>
       </Card>
@@ -312,45 +315,45 @@ export function PostalSupervisorGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Clock className="h-5 w-5" />
-          Handling Escalations
+          {t('guides.postalSupervisor.handlingEscalations')}
         </h2>
         <div className="space-y-3">
-          <p>Manage delivery issues and customer escalations:</p>
+          <p>{t('guides.postalSupervisor.manageDeliveryIssuesAndCustomer')}</p>
           
-          <h3 className="font-semibold mt-4">Common Escalation Types:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.commonEscalationTypes')}</h3>
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li><strong>Multiple Failed Attempts:</strong> After 3 failures, review and decide on return</li>
-            <li><strong>Address Issues:</strong> Coordinate with NAR team for address verification</li>
-            <li><strong>Customer Complaints:</strong> Review proof of delivery, investigate issues</li>
-            <li><strong>Missing Packages:</strong> Track status history, identify last known location</li>
-            <li><strong>COD Disputes:</strong> Verify collection records and receipts</li>
-            <li><strong>Pickup No-Shows:</strong> Contact requester, reschedule or cancel</li>
+            <li><strong>{t('guides.postalSupervisor.multipleFailedAttempts')}</strong>{' '}{t('guides.postalSupervisor.after3FailuresReviewAnd')}</li>
+            <li><strong>{t('guides.postalSupervisor.addressIssues')}</strong>{' '}{t('guides.postalSupervisor.coordinateWithNarTeamFor')}</li>
+            <li><strong>{t('guides.postalSupervisor.customerComplaints2')}</strong>{' '}{t('guides.postalSupervisor.reviewProofOfDeliveryInvestigate')}</li>
+            <li><strong>{t('guides.postalSupervisor.missingPackages')}</strong>{' '}{t('guides.postalSupervisor.trackStatusHistoryIdentifyLast')}</li>
+            <li><strong>{t('guides.postalSupervisor.codDisputes')}</strong>{' '}{t('guides.postalSupervisor.verifyCollectionRecordsAndReceipts')}</li>
+            <li><strong>{t('guides.postalSupervisor.pickupNoShows')}</strong>{' '}{t('guides.postalSupervisor.contactRequesterRescheduleOrCancel')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Resolution:</strong> Document all escalation resolutions for audit trail and continuous improvement.</p>
+            <p className="text-sm"><strong>{t('guides.postalSupervisor.resolution')}</strong>{' '}{t('guides.postalSupervisor.documentAllEscalationResolutionsFor')}</p>
           </div>
         </div>
       </Card>
 
       {/* Best Practices */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Best Practices</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.postalSupervisor.bestPractices')}</h2>
         <div className="space-y-3">
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>✅ Review dashboard metrics at start and end of each day</li>
-            <li>✅ Reconcile COD collections daily</li>
-            <li>✅ Monitor real-time delivery status throughout the day</li>
-            <li>✅ Investigate failed deliveries promptly</li>
-            <li>✅ Track return pipeline for bottlenecks</li>
-            <li>✅ Review pickup completion rates</li>
-            <li>✅ Provide feedback to agents on performance</li>
-            <li>✅ Generate weekly reports for management</li>
-            <li>✅ Review proof of delivery for quality assurance</li>
-            <li>✅ Address escalations within 24 hours</li>
-            <li>✅ Track trends in delivery success rates</li>
-            <li>✅ Coordinate with dispatchers on workload balance</li>
-            <li>✅ Monitor bulk import error rates</li>
+            <li>{t('guides.postalSupervisor.reviewDashboardMetricsAtStart')}</li>
+            <li>{t('guides.postalSupervisor.reconcileCodCollectionsDaily')}</li>
+            <li>{t('guides.postalSupervisor.monitorRealTimeDeliveryStatus')}</li>
+            <li>{t('guides.postalSupervisor.investigateFailedDeliveriesPromptly')}</li>
+            <li>{t('guides.postalSupervisor.trackReturnPipelineForBottlenecks')}</li>
+            <li>{t('guides.postalSupervisor.reviewPickupCompletionRates')}</li>
+            <li>{t('guides.postalSupervisor.provideFeedbackToAgentsOn')}</li>
+            <li>{t('guides.postalSupervisor.generateWeeklyReportsForManagement')}</li>
+            <li>{t('guides.postalSupervisor.reviewProofOfDeliveryFor')}</li>
+            <li>{t('guides.postalSupervisor.addressEscalationsWithin24Hours')}</li>
+            <li>{t('guides.postalSupervisor.trackTrendsInDeliverySuccess')}</li>
+            <li>{t('guides.postalSupervisor.coordinateWithDispatchersOnWorkload')}</li>
+            <li>{t('guides.postalSupervisor.monitorBulkImportErrorRates')}</li>
           </ul>
         </div>
       </Card>

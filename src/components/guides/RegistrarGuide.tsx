@@ -1,24 +1,27 @@
 import { Card } from "@/components/ui/card";
 import { Shield, Settings, Users, Database, Eye, Globe, Clock } from "lucide-react";
+import { useTranslation } from 'react-i18next';
 
 export function RegistrarGuide() {
+  const { t } = useTranslation('docs');
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Registrar User Guide</h1>
-        <p className="text-muted-foreground">Complete guide for managing the National Address Registry system (Updated Dec 2025)</p>
+        <h1 className="text-3xl font-bold mb-2">{t('guides.registrar.registrarUserGuide')}</h1>
+        <p className="text-muted-foreground">{t('guides.registrar.completeGuideForManagingThe')}</p>
       </div>
 
       {/* Getting Started */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Getting Started
+          {t('guides.registrar.gettingStarted')}
         </h2>
         <div className="space-y-3">
-          <p><strong>Your Role:</strong> Registrars have the highest level of administrative control over the National Address Registry within their geographic scope, responsible for final approvals, system configuration, and data quality management.</p>
-          <p><strong>Access:</strong> Log in and navigate to the Unified Dashboard at /dashboard - full registrar controls will be accessible based on your geographic scope</p>
-          <p><strong>Key Permissions:</strong> Approve/reject addresses, manage users, configure system, manage NAR authorities, view analytics, monitor retention policy</p>
+          <p><strong>{t('guides.registrar.yourRole')}</strong>{' '}{t('guides.registrar.registrarsHaveTheHighestLevel')}</p>
+          <p><strong>{t('guides.registrar.access')}</strong>{' '}{t('guides.registrar.logInAndNavigateTo')}</p>
+          <p><strong>{t('guides.registrar.keyPermissions')}</strong>{' '}{t('guides.registrar.approveRejectAddressesManageUsers')}</p>
         </div>
       </Card>
 
@@ -26,62 +29,62 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Globe className="h-5 w-5" />
-          Geographic Scope
+          {t('guides.registrar.geographicScope')}
         </h2>
         <div className="space-y-3">
-          <p>Your access is limited to your assigned geographic region:</p>
+          <p>{t('guides.registrar.yourAccessIsLimitedTo')}</p>
           
-          <h3 className="font-semibold mt-4">Scope Types:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.scopeTypes')}</h3>
           <ul className="space-y-2 ml-4">
-            <li><strong>National:</strong> Full access to all provinces, cities, and addresses</li>
-            <li><strong>Regional:</strong> Access to a specific region (e.g., Bioko Norte, Litoral)</li>
-            <li><strong>Provincial:</strong> Access to a specific province</li>
-            <li><strong>City:</strong> Access to a specific city only</li>
+            <li><strong>{t('guides.registrar.national')}</strong>{' '}{t('guides.registrar.fullAccessToAllProvinces')}</li>
+            <li><strong>{t('guides.registrar.regional')}</strong>{' '}{t('guides.registrar.accessToASpecificRegion')}</li>
+            <li><strong>{t('guides.registrar.provincial')}</strong>{' '}{t('guides.registrar.accessToASpecificProvince')}</li>
+            <li><strong>{t('guides.registrar.city')}</strong>{' '}{t('guides.registrar.accessToASpecificCity')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>📍 Scope Badge:</strong> Your current scope is displayed in the dashboard header. You will only see pending requests, statistics, and users within your assigned jurisdiction.</p>
+            <p className="text-sm"><strong>{t('guides.registrar.scopeBadge')}</strong>{' '}{t('guides.registrar.yourCurrentScopeIsDisplayed')}</p>
           </div>
         </div>
       </Card>
 
       {/* Final Approval Process */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Final Address Approval</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.registrar.finalAddressApproval')}</h2>
         <div className="space-y-4">
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 1: Access Approval Queue</h3>
-            <p>From dashboard, navigate to "Pending Approvals" to see verifier-approved addresses in your geographic scope</p>
+            <h3 className="font-semibold mb-2">{t('guides.registrar.step1AccessApprovalQueue')}</h3>
+            <p>{t('guides.registrar.fromDashboardNavigateToPending')}</p>
           </div>
           
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 2: Review Verified Addresses</h3>
-            <p className="mb-2">Each address shows:</p>
+            <h3 className="font-semibold mb-2">{t('guides.registrar.step2ReviewVerifiedAddresses')}</h3>
+            <p className="mb-2">{t('guides.registrar.eachAddressShows')}</p>
             <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>Complete address details</li>
-              <li>GPS coordinates and map view</li>
-              <li>Submitted photo evidence</li>
-              <li>Verifier approval and notes</li>
-              <li>Quality scores and analysis</li>
-              <li>Duplicate check results</li>
+              <li>{t('guides.registrar.completeAddressDetails')}</li>
+              <li>{t('guides.registrar.gpsCoordinatesAndMapView')}</li>
+              <li>{t('guides.registrar.submittedPhotoEvidence')}</li>
+              <li>{t('guides.registrar.verifierApprovalAndNotes')}</li>
+              <li>{t('guides.registrar.qualityScoresAndAnalysis')}</li>
+              <li>{t('guides.registrar.duplicateCheckResults')}</li>
             </ul>
           </div>
 
           <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">Step 3: Final Decision</h3>
+            <h3 className="font-semibold mb-2">{t('guides.registrar.step3FinalDecision')}</h3>
             <ul className="space-y-2 ml-2">
-              <li><strong className="text-green-600">Approve:</strong>
+              <li><strong className="text-green-600">{t('guides.registrar.approve')}</strong>
                 <ul className="list-disc list-inside ml-4 text-sm mt-1">
-                  <li>Generates unique UAC (Unified Address Code)</li>
-                  <li>Auto-publishing applies based on address type</li>
-                  <li>Notifies submitter of approval</li>
+                  <li>{t('guides.registrar.generatesUniqueUacUnifiedAddress')}</li>
+                  <li>{t('guides.registrar.autoPublishingAppliesBasedOn')}</li>
+                  <li>{t('guides.registrar.notifiesSubmitterOfApproval')}</li>
                 </ul>
               </li>
-              <li><strong className="text-red-600">Reject:</strong>
+              <li><strong className="text-red-600">{t('guides.registrar.reject')}</strong>
                 <ul className="list-disc list-inside ml-4 text-sm mt-1">
-                  <li>Send back to verifier with feedback</li>
-                  <li>Specify quality concerns</li>
-                  <li>Request additional verification</li>
+                  <li>{t('guides.registrar.sendBackToVerifierWith')}</li>
+                  <li>{t('guides.registrar.specifyQualityConcerns')}</li>
+                  <li>{t('guides.registrar.requestAdditionalVerification')}</li>
                 </ul>
               </li>
             </ul>
@@ -91,34 +94,34 @@ export function RegistrarGuide() {
 
       {/* Auto-Publishing Policy - NEW */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Auto-Publishing Policy</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.registrar.autoPublishingPolicy')}</h2>
         <div className="space-y-3">
-          <p>Upon approval, the system automatically sets the public status based on address type:</p>
+          <p>{t('guides.registrar.uponApprovalTheSystemAutomatically')}</p>
           
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-green-500/10 border border-green-500/20 p-4 rounded-lg">
-              <h4 className="font-semibold text-green-700 dark:text-green-400">Auto-Published (public=true)</h4>
+              <h4 className="font-semibold text-green-700 dark:text-green-400">{t('guides.registrar.autoPublishedPublicTrue')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li>Business</li>
-                <li>Commercial</li>
-                <li>Government</li>
-                <li>Landmark</li>
-                <li>Institutional</li>
-                <li>Industrial</li>
-                <li>Public</li>
+                <li>{t('guides.registrar.business')}</li>
+                <li>{t('guides.registrar.commercial')}</li>
+                <li>{t('guides.registrar.government')}</li>
+                <li>{t('guides.registrar.landmark')}</li>
+                <li>{t('guides.registrar.institutional')}</li>
+                <li>{t('guides.registrar.industrial')}</li>
+                <li>{t('guides.registrar.public')}</li>
               </ul>
             </div>
             <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg">
-              <h4 className="font-semibold text-yellow-700 dark:text-yellow-400">Private by Default (public=false)</h4>
+              <h4 className="font-semibold text-yellow-700 dark:text-yellow-400">{t('guides.registrar.privateByDefaultPublicFalse')}</h4>
               <ul className="list-disc list-inside text-sm mt-2 space-y-1">
-                <li>Residential</li>
+                <li>{t('guides.registrar.residential')}</li>
               </ul>
-              <p className="text-sm mt-2 text-muted-foreground">Residential addresses require explicit publication if needed.</p>
+              <p className="text-sm mt-2 text-muted-foreground">{t('guides.registrar.residentialAddressesRequireExplicitPublication')}</p>
             </div>
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Note:</strong> This eliminates the need for manual publishing workflows. The Publishing tab is now for exceptional cases only.</p>
+            <p className="text-sm"><strong>{t('guides.registrar.note')}</strong>{' '}{t('guides.registrar.thisEliminatesTheNeedFor')}</p>
           </div>
         </div>
       </Card>
@@ -127,70 +130,70 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          User Management
+          {t('guides.registrar.userManagement')}
         </h2>
         <div className="space-y-3">
-          <p>Access User Manager to control system access and roles within your geographic scope</p>
+          <p>{t('guides.registrar.accessUserManagerToControl')}</p>
 
-          <h3 className="font-semibold mt-4">Available Roles (20+):</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.availableRoles20')}</h3>
           <div className="grid md:grid-cols-2 gap-4 mt-2">
             <div>
-              <h4 className="font-medium text-sm text-primary">Address Management</h4>
+              <h4 className="font-medium text-sm text-primary">{t('guides.registrar.addressManagement')}</h4>
               <ul className="text-sm space-y-1 ml-4 mt-1">
-                <li>• <strong>admin:</strong> Full system access</li>
-                <li>• <strong>registrar:</strong> Registry management</li>
-                <li>• <strong>verifier:</strong> Address/residency verification</li>
-                <li>• <strong>field_agent:</strong> Field address capture</li>
-                <li>• <strong>nar_authority:</strong> Direct address creation</li>
-                <li>• <strong>car_admin:</strong> CAR system administration</li>
-                <li>• <strong>data_steward:</strong> Data quality management</li>
+                <li>• <strong>{t('guides.registrar.admin')}</strong>{' '}{t('guides.registrar.fullSystemAccess')}</li>
+                <li>• <strong>{t('guides.registrar.registrar')}</strong>{' '}{t('guides.registrar.registryManagement')}</li>
+                <li>• <strong>{t('guides.registrar.verifier')}</strong>{' '}{t('guides.registrar.addressResidencyVerification')}</li>
+                <li>• <strong>field_agent:</strong>{' '}{t('guides.registrar.fieldAddressCapture')}</li>
+                <li>• <strong>nar_authority:</strong>{' '}{t('guides.registrar.directAddressCreation')}</li>
+                <li>• <strong>car_admin:</strong>{' '}{t('guides.registrar.carSystemAdministration')}</li>
+                <li>• <strong>data_steward:</strong>{' '}{t('guides.registrar.dataQualityManagement')}</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-sm text-primary">Emergency Services</h4>
+              <h4 className="font-medium text-sm text-primary">{t('guides.registrar.emergencyServices')}</h4>
               <ul className="text-sm space-y-1 ml-4 mt-1">
-                <li>• <strong>police_admin:</strong> Police administration</li>
-                <li>• <strong>police_supervisor:</strong> Unit supervision</li>
-                <li>• <strong>police_operator:</strong> Field operations</li>
-                <li>• <strong>emergency_dispatcher:</strong> Dispatch management</li>
-                <li>• <strong>unit_lead:</strong> Unit leadership</li>
+                <li>• <strong>police_admin:</strong>{' '}{t('guides.registrar.policeAdministration')}</li>
+                <li>• <strong>police_supervisor:</strong>{' '}{t('guides.registrar.unitSupervision')}</li>
+                <li>• <strong>police_operator:</strong>{' '}{t('guides.registrar.fieldOperations')}</li>
+                <li>• <strong>emergency_dispatcher:</strong>{' '}{t('guides.registrar.dispatchManagement')}</li>
+                <li>• <strong>unit_lead:</strong>{' '}{t('guides.registrar.unitLeadership')}</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-sm text-primary">System & Support</h4>
+              <h4 className="font-medium text-sm text-primary">{t('guides.registrar.systemSupport')}</h4>
               <ul className="text-sm space-y-1 ml-4 mt-1">
-                <li>• <strong>system_admin:</strong> Technical administration</li>
-                <li>• <strong>support:</strong> User support</li>
-                <li>• <strong>auditor:</strong> Compliance auditing</li>
-                <li>• <strong>partner:</strong> External partner access</li>
+                <li>• <strong>system_admin:</strong>{' '}{t('guides.registrar.technicalAdministration')}</li>
+                <li>• <strong>{t('guides.registrar.support')}</strong>{' '}{t('guides.registrar.userSupport')}</li>
+                <li>• <strong>{t('guides.registrar.auditor')}</strong>{' '}{t('guides.registrar.complianceAuditing')}</li>
+                <li>• <strong>{t('guides.registrar.partner')}</strong>{' '}{t('guides.registrar.externalPartnerAccess')}</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-sm text-primary">Public Access</h4>
+              <h4 className="font-medium text-sm text-primary">{t('guides.registrar.publicAccess')}</h4>
               <ul className="text-sm space-y-1 ml-4 mt-1">
-                <li>• <strong>citizen:</strong> Basic citizen access</li>
-                <li>• <strong>business_owner:</strong> Business registration</li>
+                <li>• <strong>{t('guides.registrar.citizen')}</strong>{' '}{t('guides.registrar.basicCitizenAccess')}</li>
+                <li>• <strong>business_owner:</strong>{' '}{t('guides.registrar.businessRegistration')}</li>
               </ul>
             </div>
           </div>
 
-          <h3 className="font-semibold mt-4">User Management Actions:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.userManagementActions')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Click "User Manager" from dashboard</li>
-            <li>View all users within your geographic scope</li>
-            <li>Click "Edit" to modify user roles</li>
-            <li>Select appropriate role(s) from dropdown</li>
-            <li>Add role metadata:
+            <li>{t('guides.registrar.clickUserManagerFromDashboard')}</li>
+            <li>{t('guides.registrar.viewAllUsersWithinYour')}</li>
+            <li>{t('guides.registrar.clickEditToModifyUser')}</li>
+            <li>{t('guides.registrar.selectAppropriateRoleSFrom')}</li>
+            <li>{t('guides.registrar.addRoleMetadata')}
               <ul className="list-disc list-inside ml-4 mt-1 text-sm">
-                <li><strong>Geographic scope:</strong> city, region, province, or national</li>
-                <li><strong>Verification domain:</strong> nar, car, or both (for verifiers)</li>
+                <li><strong>{t('guides.registrar.geographicScope2')}</strong>{' '}{t('guides.registrar.cityRegionProvinceOrNational')}</li>
+                <li><strong>{t('guides.registrar.verificationDomain')}</strong>{' '}{t('guides.registrar.narCarOrBothFor')}</li>
               </ul>
             </li>
-            <li>Save changes - user receives updated permissions</li>
+            <li>{t('guides.registrar.saveChangesUserReceivesUpdated')}</li>
           </ol>
 
           <div className="bg-yellow-50 dark:bg-yellow-500/10 border-l-4 border-yellow-500 p-4 mt-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>🔒 Security:</strong> Only assign roles to verified staff. Review user access regularly. Verifiers should have explicit domain scope (NAR, CAR, or both).</p>
+            <p className="text-sm text-yellow-800 dark:text-yellow-200"><strong>{t('guides.registrar.security')}</strong>{' '}{t('guides.registrar.onlyAssignRolesToVerified')}</p>
           </div>
         </div>
       </Card>
@@ -199,68 +202,68 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Clock className="h-5 w-5" />
-          Data Retention Policy
+          {t('guides.registrar.dataRetentionPolicy')}
         </h2>
         <div className="space-y-3">
-          <p>Rejected items follow a tiered retention policy:</p>
+          <p>{t('guides.registrar.rejectedItemsFollowATiered')}</p>
 
           <div className="space-y-3 mt-4">
             <div className="flex items-start gap-3">
-              <div className="w-24 text-sm font-medium">0-6 months</div>
+              <div className="w-24 text-sm font-medium">{t('guides.registrar.n06Months')}</div>
               <div className="flex-1">
-                <p className="font-semibold">Active Retention</p>
-                <p className="text-sm text-muted-foreground">Full data in main tables. Citizens can view and delete their own rejected items.</p>
+                <p className="font-semibold">{t('guides.registrar.activeRetention')}</p>
+                <p className="text-sm text-muted-foreground">{t('guides.registrar.fullDataInMainTables')}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-24 text-sm font-medium">6-24 months</div>
+              <div className="w-24 text-sm font-medium">{t('guides.registrar.n624Months')}</div>
               <div className="flex-1">
-                <p className="font-semibold">Archive</p>
-                <p className="text-sm text-muted-foreground">Moved to archive tables. PII preserved for audit/compliance needs.</p>
+                <p className="font-semibold">{t('guides.registrar.archive')}</p>
+                <p className="text-sm text-muted-foreground">{t('guides.registrar.movedToArchiveTablesPii')}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-24 text-sm font-medium">24+ months</div>
+              <div className="w-24 text-sm font-medium">{t('guides.registrar.n24Months')}</div>
               <div className="flex-1">
-                <p className="font-semibold">Anonymization</p>
-                <p className="text-sm text-muted-foreground">PII removed. Statistical data retained for historical analysis.</p>
+                <p className="font-semibold">{t('guides.registrar.anonymization')}</p>
+                <p className="text-sm text-muted-foreground">{t('guides.registrar.piiRemovedStatisticalDataRetained')}</p>
               </div>
             </div>
           </div>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>Cleanup Schedule:</strong> Monthly cron job runs on the 1st at 3 AM to execute archiving and anonymization.</p>
+            <p className="text-sm"><strong>{t('guides.registrar.cleanupSchedule')}</strong>{' '}{t('guides.registrar.monthlyCronJobRunsOn')}</p>
           </div>
         </div>
       </Card>
 
       {/* NAR Authority Management */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">NAR Authority Management</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.registrar.narAuthorityManagement')}</h2>
         <div className="space-y-3">
-          <p><strong>Purpose:</strong> NAR Authorities are special users who can create addresses directly without going through the verification workflow</p>
+          <p><strong>{t('guides.registrar.purpose')}</strong>{' '}{t('guides.registrar.narAuthoritiesAreSpecialUsers')}</p>
 
-          <h3 className="font-semibold mt-4">Creating NAR Authority:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.creatingNarAuthority')}</h3>
           <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>Navigate to "NAR Authority Manager"</li>
-            <li>Click "Create New Authority"</li>
-            <li>Select user to grant authority</li>
-            <li>Choose authority level:
+            <li>{t('guides.registrar.navigateToNarAuthorityManager')}</li>
+            <li>{t('guides.registrar.clickCreateNewAuthority')}</li>
+            <li>{t('guides.registrar.selectUserToGrantAuthority')}</li>
+            <li>{t('guides.registrar.chooseAuthorityLevel')}
               <ul className="list-disc list-inside ml-4 mt-1">
-                <li><strong>National:</strong> Create addresses anywhere</li>
-                <li><strong>Regional:</strong> Limited to specific region</li>
-                <li><strong>City:</strong> Limited to specific city</li>
+                <li><strong>{t('guides.registrar.national')}</strong>{' '}{t('guides.registrar.createAddressesAnywhere')}</li>
+                <li><strong>{t('guides.registrar.regional')}</strong>{' '}{t('guides.registrar.limitedToSpecificRegion')}</li>
+                <li><strong>{t('guides.registrar.city')}</strong>{' '}{t('guides.registrar.limitedToSpecificCity')}</li>
               </ul>
             </li>
-            <li>Set permissions:
+            <li>{t('guides.registrar.setPermissions')}
               <ul className="list-disc list-inside ml-4 mt-1">
-                <li>Can create addresses (recommended: Yes)</li>
-                <li>Can verify addresses (recommended: Yes)</li>
-                <li>Can update addresses (use with caution)</li>
+                <li>{t('guides.registrar.canCreateAddressesRecommendedYes')}</li>
+                <li>{t('guides.registrar.canVerifyAddressesRecommendedYes')}</li>
+                <li>{t('guides.registrar.canUpdateAddressesUseWith')}</li>
               </ul>
             </li>
-            <li>Define jurisdiction (region/city if limited)</li>
-            <li>Save - authority is active immediately</li>
+            <li>{t('guides.registrar.defineJurisdictionRegionCityIf')}</li>
+            <li>{t('guides.registrar.saveAuthorityIsActiveImmediately')}</li>
           </ol>
         </div>
       </Card>
@@ -269,25 +272,25 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Settings className="h-5 w-5" />
-          System Configuration
+          {t('guides.registrar.systemConfiguration')}
         </h2>
         <div className="space-y-3">
-          <p>Access "System Configuration" to manage global settings</p>
+          <p>{t('guides.registrar.accessSystemConfigurationToManage')}</p>
 
-          <h3 className="font-semibold mt-4">Auto-Verification Settings:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.autoVerificationSettings')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Enable/disable auto-verification for citizen requests</li>
-            <li>Set minimum quality score threshold (recommended: 70)</li>
-            <li>Configure duplicate detection sensitivity</li>
-            <li>Set photo requirement rules</li>
+            <li>{t('guides.registrar.enableDisableAutoVerificationFor')}</li>
+            <li>{t('guides.registrar.setMinimumQualityScoreThreshold')}</li>
+            <li>{t('guides.registrar.configureDuplicateDetectionSensitivity')}</li>
+            <li>{t('guides.registrar.setPhotoRequirementRules')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Workflow Configuration:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.workflowConfiguration')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Set SLA timelines for verification/approval</li>
-            <li>Configure notification settings</li>
-            <li>Enable/disable specific features</li>
-            <li>Manage approval workflow stages</li>
+            <li>{t('guides.registrar.setSlaTimelinesForVerification')}</li>
+            <li>{t('guides.registrar.configureNotificationSettings')}</li>
+            <li>{t('guides.registrar.enableDisableSpecificFeatures')}</li>
+            <li>{t('guides.registrar.manageApprovalWorkflowStages')}</li>
           </ul>
         </div>
       </Card>
@@ -296,31 +299,31 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Database className="h-5 w-5" />
-          Analytics & Reporting
+          {t('guides.registrar.analyticsReporting')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Coverage Analytics:</h3>
+          <h3 className="font-semibold">{t('guides.registrar.coverageAnalytics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>View address coverage by region and city (within your scope)</li>
-            <li>Track verification and publication rates</li>
-            <li>Monitor growth trends over time</li>
-            <li>Identify underserved areas</li>
+            <li>{t('guides.registrar.viewAddressCoverageByRegion')}</li>
+            <li>{t('guides.registrar.trackVerificationAndPublicationRates')}</li>
+            <li>{t('guides.registrar.monitorGrowthTrendsOverTime')}</li>
+            <li>{t('guides.registrar.identifyUnderservedAreas')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Quality Metrics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.qualityMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Completeness score distribution</li>
-            <li>Verification success/rejection rates</li>
-            <li>Average processing time per stage</li>
-            <li>Field agent performance metrics</li>
+            <li>{t('guides.registrar.completenessScoreDistribution')}</li>
+            <li>{t('guides.registrar.verificationSuccessRejectionRates')}</li>
+            <li>{t('guides.registrar.averageProcessingTimePerStage')}</li>
+            <li>{t('guides.registrar.fieldAgentPerformanceMetrics')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">CAR Analytics:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.carAnalytics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>Citizen adoption rate (% users with CAR addresses)</li>
-            <li>CAR verification rate (% confirmed addresses)</li>
-            <li>Household formation metrics</li>
-            <li>Privacy level distribution</li>
+            <li>{t('guides.registrar.citizenAdoptionRateUsersWith')}</li>
+            <li>{t('guides.registrar.carVerificationRateConfirmedAddresses')}</li>
+            <li>{t('guides.registrar.householdFormationMetrics')}</li>
+            <li>{t('guides.registrar.privacyLevelDistribution')}</li>
           </ul>
         </div>
       </Card>
@@ -329,66 +332,66 @@ export function RegistrarGuide() {
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Eye className="h-5 w-5" />
-          Best Practices
+          {t('guides.registrar.bestPractices')}
         </h2>
         <div className="space-y-3">
-          <h3 className="font-semibold">Security:</h3>
+          <h3 className="font-semibold">{t('guides.registrar.security2')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Review user access permissions monthly</li>
-            <li>✅ Limit NAR authority assignments to trusted staff</li>
-            <li>✅ Monitor audit logs for suspicious activity</li>
-            <li>✅ Use strong authentication for all users</li>
-            <li>✅ Keep backup exports in secure location</li>
-            <li>✅ Assign explicit geographic scope to all users</li>
+            <li>{t('guides.registrar.reviewUserAccessPermissionsMonthly')}</li>
+            <li>{t('guides.registrar.limitNarAuthorityAssignmentsTo')}</li>
+            <li>{t('guides.registrar.monitorAuditLogsForSuspicious')}</li>
+            <li>{t('guides.registrar.useStrongAuthenticationForAll')}</li>
+            <li>{t('guides.registrar.keepBackupExportsInSecure')}</li>
+            <li>{t('guides.registrar.assignExplicitGeographicScopeTo')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Data Quality:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.dataQuality')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Review rejection reasons and provide verifier feedback</li>
-            <li>✅ Run monthly quality audits on published addresses</li>
-            <li>✅ Monitor completeness scores and trends</li>
-            <li>✅ Address duplicate detection issues promptly</li>
-            <li>✅ Validate business metadata before approval</li>
+            <li>{t('guides.registrar.reviewRejectionReasonsAndProvide')}</li>
+            <li>{t('guides.registrar.runMonthlyQualityAuditsOn')}</li>
+            <li>{t('guides.registrar.monitorCompletenessScoresAndTrends')}</li>
+            <li>{t('guides.registrar.addressDuplicateDetectionIssuesPromptly')}</li>
+            <li>{t('guides.registrar.validateBusinessMetadataBeforeApproval')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">Workflow Efficiency:</h3>
+          <h3 className="font-semibold mt-4">{t('guides.registrar.workflowEfficiency')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ Process approval queue daily to maintain SLAs</li>
-            <li>✅ Use bulk operations for routine tasks</li>
-            <li>✅ Configure auto-verification to reduce manual load</li>
-            <li>✅ Trust auto-publishing for non-residential addresses</li>
+            <li>{t('guides.registrar.processApprovalQueueDailyTo')}</li>
+            <li>{t('guides.registrar.useBulkOperationsForRoutine')}</li>
+            <li>{t('guides.registrar.configureAutoVerificationToReduce')}</li>
+            <li>{t('guides.registrar.trustAutoPublishingForNon')}</li>
           </ul>
         </div>
       </Card>
 
       {/* Troubleshooting */}
       <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">Common Issues</h2>
+        <h2 className="text-xl font-semibold mb-4">{t('guides.registrar.commonIssues')}</h2>
         <div className="space-y-3">
           <div>
-            <h3 className="font-semibold">Business approval failing?</h3>
+            <h3 className="font-semibold">{t('guides.registrar.businessApprovalFailing')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check that organization_name is provided</li>
-              <li>Verify business_category is set</li>
-              <li>System prevents "Unknown Organization" records</li>
+              <li>{t('guides.registrar.checkThatOrganizationNameIs')}</li>
+              <li>{t('guides.registrar.verifyBusinessCategoryIsSet')}</li>
+              <li>{t('guides.registrar.systemPreventsUnknownOrganizationRecords')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Users not seeing expected data?</h3>
+            <h3 className="font-semibold">{t('guides.registrar.usersNotSeeingExpectedData')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Check their geographic scope assignment</li>
-              <li>Verify they have the correct role</li>
-              <li>Review their verification domain (NAR/CAR/both)</li>
+              <li>{t('guides.registrar.checkTheirGeographicScopeAssignment')}</li>
+              <li>{t('guides.registrar.verifyTheyHaveTheCorrect')}</li>
+              <li>{t('guides.registrar.reviewTheirVerificationDomainNar')}</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold">Address not appearing after approval?</h3>
+            <h3 className="font-semibold">{t('guides.registrar.addressNotAppearingAfterApproval')}</h3>
             <ul className="list-disc list-inside ml-4 text-sm">
-              <li>Residential addresses are private by default</li>
-              <li>Check the public flag status</li>
-              <li>Use Publishing Queue for explicit publication</li>
+              <li>{t('guides.registrar.residentialAddressesArePrivateBy')}</li>
+              <li>{t('guides.registrar.checkThePublicFlagStatus')}</li>
+              <li>{t('guides.registrar.usePublishingQueueForExplicit')}</li>
             </ul>
           </div>
         </div>
@@ -396,8 +399,8 @@ export function RegistrarGuide() {
 
       {/* Support */}
       <Card className="p-6 bg-muted">
-        <h2 className="text-xl font-semibold mb-3">Need Help?</h2>
-        <p>As a registrar, you have high-level access within your scope. Contact the NDAA Admin for cross-regional issues or the system administrator for technical support.</p>
+        <h2 className="text-xl font-semibold mb-3">{t('guides.registrar.needHelp')}</h2>
+        <p>{t('guides.registrar.asARegistrarYouHave')}</p>
       </Card>
     </div>
   );
