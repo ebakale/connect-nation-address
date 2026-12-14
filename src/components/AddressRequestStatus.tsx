@@ -49,7 +49,12 @@ const statusConfig: Record<string, { key: string }> = {
   completed: { key: 'completed' }
 };
 
-export const AddressRequestStatus = () => {
+interface AddressRequestStatusProps {
+  /** Opens address registration. Without it, the staff dashboard is asked to show its registration view. */
+  onRegisterAddress?: () => void;
+}
+
+export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatusProps = {}) => {
   const { t } = useTranslation('address');
   const [requests, setRequests] = useState<AddressRequestData[]>([]);
   const [loading, setLoading] = useState(false);
@@ -211,7 +216,7 @@ export const AddressRequestStatus = () => {
         description={t('noRequestsDescription')}
         action={{
           label: t('registerFirstAddress', 'Register Your First Address'),
-          onClick: () => window.dispatchEvent(new CustomEvent('navigate-dashboard', { detail: 'unified-address-request' })),
+          onClick: onRegisterAddress ?? (() => window.dispatchEvent(new CustomEvent('navigate-dashboard', { detail: 'unified-address-request' }))),
         }}
       />
     );

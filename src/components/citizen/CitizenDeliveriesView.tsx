@@ -11,7 +11,12 @@ import { useCitizenDeliveries, CitizenDelivery } from '@/hooks/useCitizenDeliver
 import { CitizenDeliveryDetailSheet } from './CitizenDeliveryDetailSheet';
 import { EmptyState } from '@/components/ui/empty-state';
 
-const CitizenDeliveriesView: React.FC = () => {
+interface CitizenDeliveriesViewProps {
+  /** Shown as the empty list's action when given. */
+  onRequestPickup?: () => void;
+}
+
+const CitizenDeliveriesView: React.FC<CitizenDeliveriesViewProps> = ({ onRequestPickup }) => {
   const { t, i18n } = useTranslation('postal');
   const { deliveries, loading, error, filter, setFilter, refetch } = useCitizenDeliveries();
   const [selectedDelivery, setSelectedDelivery] = useState<CitizenDelivery | null>(null);
@@ -91,11 +96,11 @@ const CitizenDeliveriesView: React.FC = () => {
                   icon={Package}
                   title={t('myDeliveries.noDeliveries', 'No deliveries found')}
                   description={t('myDeliveries.noDeliveriesDesc', 'Packages sent to your registered addresses will appear here')}
-                  action={{
+                  action={onRequestPickup ? {
                     label: t('myDeliveries.requestPickup', 'Request a Pickup'),
-                    onClick: () => window.dispatchEvent(new CustomEvent('navigate-dashboard', { detail: 'request-pickup' })),
+                    onClick: onRequestPickup,
                     variant: 'outline',
-                  }}
+                  } : undefined}
                 />
               ) : (
                 <div className="space-y-2">

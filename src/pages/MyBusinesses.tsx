@@ -65,7 +65,12 @@ type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"
   } | null;
 };
 
-export default function MyBusinesses() {
+interface MyBusinessesProps {
+  /** Shown inside the citizen app's Addresses tab: no page frame, breadcrumbs or title. */
+  embedded?: boolean;
+}
+
+export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
   const { t } = useTranslation(['business', 'common']);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -230,7 +235,7 @@ export default function MyBusinesses() {
 
   if (loading) {
     return (
-      <div className="container mx-auto p-6">
+      <div className={embedded ? '' : 'container mx-auto p-6'}>
         <div className="animate-pulse space-y-4">
           <div className="h-8 bg-muted rounded w-1/3"></div>
           <div className="h-64 bg-muted rounded"></div>
@@ -240,17 +245,19 @@ export default function MyBusinesses() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-6xl">
-      <BreadcrumbNavigation 
-        items={[
-          { label: t('common:dashboard'), onClick: () => navigate('/dashboard') },
-          { label: t('business:dashboard.myBusinesses'), isActive: true }
-        ]}
-        className="mb-4"
-      />
-      
+    <div className={embedded ? '' : 'container mx-auto p-6 max-w-6xl'}>
+      {!embedded && (
+        <BreadcrumbNavigation
+          items={[
+            { label: t('common:dashboard'), onClick: () => navigate('/dashboard') },
+            { label: t('business:dashboard.myBusinesses'), isActive: true }
+          ]}
+          className="mb-4"
+        />
+      )}
+
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div>
+        <div className={embedded ? 'sr-only' : undefined}>
           <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
             <Building2 className="h-6 w-6 sm:h-8 sm:w-8" />
             {t('business:dashboard.myBusinesses')}

@@ -633,5 +633,68 @@
   },
   "actions": {
     "change": "Modifier"
+  },
+  "citizenApp": {
+    "tabs": {
+      "home": "Accueil",
+      "addresses": "Adresses",
+      "deliveries": "Colis",
+      "account": "Compte"
+    },
+    "emergency": "Urgence",
+    "emergencyButton": "Urgence · appeler ou signaler",
+    "greeting": "Votre ConEG",
+    "myHome": "Mon domicile",
+    "noHomeTitle": "Pas encore de domicile",
+    "noHomeBody": "Trouvez votre adresse dans le registre national ou demandez-en une nouvelle.",
+    "findOrRegister": "Trouver ou enregistrer mon adresse",
+    "shareCode": "Partager le code",
+    "codeCopied": "Code d'adresse copié",
+    "shortcuts": "Raccourcis",
+    "myRequests": "Mes demandes",
+    "myRequestsHint": "Demandes d'adresse et de résidence envoyées",
+    "myDeliveriesHint": "Colis en route vers vous",
+    "requestPickup": "Demander un enlèvement",
+    "requestPickupHint": "Faire collecter un colis à votre adresse",
+    "deliveryPreferences": "Préférences de livraison",
+    "setHomeFirst": "Ajoutez d'abord un domicile pour choisir vos préférences de livraison.",
+    "views": {
+      "mine": "Mes adresses",
+      "requests": "Demandes",
+      "saved": "Lieux enregistrés",
+      "household": "Foyer",
+      "businesses": "Entreprises",
+      "search": "Rechercher",
+      "history": "Historique"
+    },
+    "otherAddresses": "Autres adresses",
+    "addAddress": "Ajouter une adresse",
+    "addAddressHint": "Travail, résidence secondaire ou temporaire",
+    "addressRequests": "Demandes d'adresse",
+    "verificationRequests": "Vérification de résidence",
+    "householdNeedsHome": "Ajoutez d'abord un domicile pour gérer votre foyer.",
+    "accountViews": {
+      "profile": "Profil",
+      "notifications": "Notifications",
+      "privacy": "Confidentialité"
+    },
+    "language": "Langue",
+    "signOut": "Se déconnecter",
+    "signInTitle": "Connectez-vous pour continuer",
+    "signInBody": "Connectez-vous pour voir vos adresses, demandes et colis.",
+    "signIn": "Se connecter",
+    "searchTitle": "Trouver une adresse",
+    "searchBody": "Recherchez un code d'adresse ou une rue dans le registre national.",
+    "callNow": "Appeler le 112",
+    "callHint": "Appelez d'abord si quelqu'un est en danger.",
+    "reportOnline": "Signaler en ligne",
+    "reportHint": "Envoyez votre position exacte et ce qui se passe.",
+    "emergencyNumbers": "Numéros d'urgence",
+    "moveHome": "J'ai déménagé",
+    "moveHomeHint": "Définir un nouveau domicile",
+    "openApp": "Mon ConEG",
+    "openAppHint": "Vos adresses, colis et l'aide d'urgence sont dans l'application ConEG.",
+    "myPickups": "Mes enlèvements",
+    "myPickupsHint": "Modifiez ou annulez un enlèvement avant la collecte."
   }
 }

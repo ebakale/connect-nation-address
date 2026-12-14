@@ -199,7 +199,7 @@ export const BusinessAddressRegistrationForm = () => {
       if (error) throw error;
 
       toast.success(t('business:registration.successMessage'));
-      navigate('/my-businesses');
+      navigate('/citizen/addresses?show=businesses');
     } catch (error: any) {
       console.error('Error registering business:', error);
       toast.error(error.message || t('common:error'));
@@ -212,8 +212,8 @@ export const BusinessAddressRegistrationForm = () => {
     <div className="container mx-auto p-6 max-w-4xl">
       <BreadcrumbNavigation 
         items={[
-          { label: t('common:dashboard'), onClick: () => navigate('/dashboard') },
-          { label: t('business:dashboard.myBusinesses'), onClick: () => navigate('/my-businesses') },
+          { label: t('citizenApp.tabs.addresses'), onClick: () => navigate('/citizen/addresses') },
+          { label: t('business:dashboard.myBusinesses'), onClick: () => navigate('/citizen/addresses?show=businesses') },
           { label: t('business:registration.title'), isActive: true }
         ]}
         className="mb-4"

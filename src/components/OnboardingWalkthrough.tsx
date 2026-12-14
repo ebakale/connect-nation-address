@@ -21,8 +21,8 @@ const citizenSteps: OnboardingStep[] = [
   { icon: Sparkles, title: 'Welcome to ConEG', description: 'Your digital address system. Let\'s walk through the key features available to you.' },
   { icon: FileText, title: 'Register an Address', description: 'Submit a new address request for your residence or business. You\'ll be guided through each step.' , action: 'unified-address-request' },
   { icon: Search, title: 'Search Addresses', description: 'Look up any registered address by UAC code, street name, or city.', action: 'address-search' },
-  { icon: MapPin, title: 'My Addresses', description: 'View and manage all addresses linked to your profile.', action: 'citizen-address-portal' },
-  { icon: Phone, title: 'Emergency Contacts', description: 'Access emergency services quickly using your registered address.', action: 'emergency-contacts' },
+  { icon: MapPin, title: 'My Addresses', description: 'View and manage all addresses linked to your profile.', action: 'saved-addresses' },
+  { icon: Phone, title: 'Emergency Contacts', description: 'Access emergency services quickly using your registered address.' },
 ];
 
 const fieldAgentSteps: OnboardingStep[] = [

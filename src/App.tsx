@@ -25,10 +25,9 @@ const Documentation = lazyWithRetry(() => import("./pages/Documentation"));
 const TrackDelivery = lazyWithRetry(() => import("./pages/TrackDelivery"));
 const UnitsAndProfilesPage = lazyWithRetry(() =>
   import("./pages/UnitsAndProfilesPage").then((m) => ({ default: m.UnitsAndProfilesPage })));
-const CitizenPortalUnified = lazyWithRetry(() => import("./pages/CitizenPortalUnified"));
+const CitizenApp = lazyWithRetry(() => import("./pages/citizen-app/CitizenApp"));
 const BusinessAddressRegistrationForm = lazyWithRetry(() =>
   import("./components/BusinessAddressRegistrationForm").then((m) => ({ default: m.BusinessAddressRegistrationForm })));
-const MyBusinesses = lazyWithRetry(() => import("./pages/MyBusinesses"));
 const PostalPage = lazyWithRetry(() => import("./pages/PostalPage"));
 
 const PageLoader = () => (
@@ -102,7 +101,7 @@ const AppRoutes = () => {
         <Route path="/auth" element={<UnifiedAuth />} />
         {/* Old module-picker page (made-up figures): signed-in users land on the dashboard instead */}
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/citizen" element={<CitizenPortalUnified />} />
+        <Route path="/citizen/*" element={<CitizenApp />} />
         {/* Demo and sales material is not part of the live app; the pages stay in src/pages for internal use */}
         <Route path="/demo-presentation" element={<Navigate to="/documentation" replace />} />
         <Route path="/demo-script" element={<Navigate to="/documentation" replace />} />
@@ -114,7 +113,7 @@ const AppRoutes = () => {
         <Route path="/police" element={<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>} />
         <Route path="/units-profiles" element={<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>} />
         <Route path="/business/register" element={<ProtectedRoute><BusinessAddressRegistrationForm /></ProtectedRoute>} />
-        <Route path="/my-businesses" element={<ProtectedRoute><MyBusinesses /></ProtectedRoute>} />
+        <Route path="/my-businesses" element={<Navigate to="/citizen/addresses?show=businesses" replace />} />
         <Route path="/postal" element={<ProtectedRoute roles={ROUTE_ROLES.postal}><PostalPage /></ProtectedRoute>} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />

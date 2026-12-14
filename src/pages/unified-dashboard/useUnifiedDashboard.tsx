@@ -8,8 +8,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
-import { usePickupRequests } from '@/hooks/usePickupRequests';
-import { useCitizenAddresses } from '@/hooks/useCAR';
 import { DashboardStats, PendingRequest, SearchResult } from './types';
 
 export const useUnifiedDashboard = () => {
@@ -100,42 +98,6 @@ export const useUnifiedDashboard = () => {
     { key: '/', ctrl: true, handler: () => setShortcutsOpen(true), description: 'Show shortcuts', category: 'General' },
   ]);
 
-  // Postal/Pickup state
-  const [pickupRequestOpen, setPickupRequestOpen] = useState(false);
-  const [deliveryPreferencesOpen, setDeliveryPreferencesOpen] = useState(false);
-  const [selectedAddressForPrefs, setSelectedAddressForPrefs] = useState<string>('');
-  const [citizenAddressDetails, setCitizenAddressDetails] = useState<Array<{uac: string; street: string; city: string}>>([]);
-  const { requests: pickupRequests, fetchRequests: fetchPickupRequests, updateRequest, cancelRequest } = usePickupRequests();
-  
-  // Use the proper hook that handles auth_user_id -> person_id lookup correctly
-  const { currentAddresses, loading: addressesLoading } = useCitizenAddresses();
-
-  // Fetch address details (street, city) for citizen addresses from the hook
-  useEffect(() => {
-    const fetchAddressDetails = async () => {
-      if (!currentAddresses || currentAddresses.length === 0) {
-        setCitizenAddressDetails([]);
-        return;
-      }
-      
-      try {
-        const uacs = currentAddresses.map(a => a.uac);
-        const { data, error } = await supabase
-          .from('addresses')
-          .select('uac, street, city')
-          .in('uac', uacs);
-        
-        if (!error && data) {
-          setCitizenAddressDetails(data as Array<{ uac: string; street: string; city: string }>);
-        }
-      } catch (error) {
-        console.error('Error fetching address details:', error);
-      }
-    };
-    
-    fetchAddressDetails();
-  }, [currentAddresses]);
-
   // Read section from navigation state (e.g. coming from police dashboard sidebar)
   const location = useLocation();
   useEffect(() => {
@@ -146,6 +108,16 @@ export const useUnifiedDashboard = () => {
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
+
+  // Empty-state buttons inside shared components ask for a view by firing this event.
+  useEffect(() => {
+    const onNavigate = (event: Event) => {
+      const view = (event as CustomEvent<string>).detail;
+      if (typeof view === 'string') setActiveView(view);
+    };
+    window.addEventListener('navigate-dashboard', onNavigate);
+    return () => window.removeEventListener('navigate-dashboard', onNavigate);
+  }, []);
 
   // Auto-open specific dashboards for different roles
   useEffect(() => {
@@ -355,15 +327,10 @@ export const useUnifiedDashboard = () => {
       case 'province-management': return t('dashboard:provinceManagement');
       case 'verification-tools': return t('dashboard:verificationTools');
       case 'residency-verification': return t('dashboard:residencyVerification');
-      case 'residency-verification-dashboard': return t('dashboard:myVerificationRequests');
-      case 'my-address-requests': return t('dashboard:myAddressRequests');
-      case 'citizen-address-portal': return t('dashboard:myAddressesCar');
-      case 'my-deliveries': return t('dashboard:myDeliveries');
       case 'recent-searches': return t('dashboard:recentSearches');
       case 'saved-locations': return t('dashboard:savedLocations');
       case 'saved-addresses': return t('dashboard:savedAddresses');
       case 'profile': return t('dashboard:title');
-      case 'emergency-contacts': return t('dashboard:emergencyContacts');
       case 'registrar-dashboard': return t('dashboard:registrarDashboard');
       case 'nar-authority-dashboard': return t('dashboard:narAuthorityDashboard');
       default: return t('dashboard:title');
@@ -384,13 +351,9 @@ export const useUnifiedDashboard = () => {
       case 'province-management': return t('dashboard:provinceManagementDescription');
       case 'verification-tools': return t('dashboard:verificationToolsDescription');
       case 'residency-verification': return t('dashboard:manageResidencyVerifications');
-      case 'residency-verification-dashboard': return t('dashboard:myVerificationRequestsDesc');
-      case 'my-address-requests': return t('dashboard:myAddressRequestsDesc');
-      case 'citizen-address-portal': return t('dashboard:myAddressesCarDesc');
       case 'recent-searches': return t('dashboard:recentSearchesDesc');
       case 'saved-locations': return t('dashboard:savedLocationsDesc');
       case 'profile': return t('dashboard:welcomeMessage');
-      case 'emergency-contacts': return t('dashboard:welcomeMessage');
       case 'nar-authority-dashboard': return t('dashboard:narAuthorityDashboardDesc');
       default: return t('dashboard:welcomeMessage');
     }
@@ -442,20 +405,6 @@ export const useUnifiedDashboard = () => {
     setShowMapView,
     shortcutsOpen,
     setShortcutsOpen,
-    pickupRequestOpen,
-    setPickupRequestOpen,
-    deliveryPreferencesOpen,
-    setDeliveryPreferencesOpen,
-    selectedAddressForPrefs,
-    setSelectedAddressForPrefs,
-    citizenAddressDetails,
-    setCitizenAddressDetails,
-    pickupRequests,
-    fetchPickupRequests,
-    updateRequest,
-    cancelRequest,
-    currentAddresses,
-    addressesLoading,
     location,
     scopeFromMetadata,
     userRoles,

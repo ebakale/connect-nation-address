@@ -9,17 +9,6 @@ export const SystemIntegration = lazyWithRetry(() =>
 export const RegistrarDashboardView = lazyWithRetry(() =>
   import("@/components/RegistrarDashboardView").then((m) => ({ default: m.RegistrarDashboardView })));
 
-export const CitizenPickupRequestCard = lazyWithRetry(() =>
-  import("@/components/postal/CitizenPickupRequestCard").then((m) => ({ default: m.CitizenPickupRequestCard })));
-
-export const DeliveryPreferencesForm = lazyWithRetry(() =>
-  import("@/components/postal/DeliveryPreferencesForm").then((m) => ({ default: m.DeliveryPreferencesForm })));
-
-export const PickupRequestForm = lazyWithRetry(() =>
-  import("@/components/postal/PickupRequestForm").then((m) => ({ default: m.PickupRequestForm })));
-
-export const CitizenDeliveriesView = lazyWithRetry(() => import("@/components/citizen/CitizenDeliveriesView"));
-
 export const BusinessDirectory = lazyWithRetry(() =>
   import("@/components/BusinessDirectory").then((m) => ({ default: m.BusinessDirectory })));
 
@@ -35,18 +24,10 @@ export const CARQualityMetrics = lazyWithRetry(() =>
 export const CARAdministrativeOverview = lazyWithRetry(() =>
   import("@/components/CARAdministrativeOverview").then((m) => ({ default: m.CARAdministrativeOverview })));
 
-export const CitizenAddressPortal = lazyWithRetry(() =>
-  import("@/components/CitizenAddressPortal").then((m) => ({ default: m.CitizenAddressPortal })));
-
-export const UserVerificationRequests = lazyWithRetry(() =>
-  import("@/components/UserVerificationRequests").then((m) => ({ default: m.UserVerificationRequests })));
-
 export const ResidencyVerificationManager = lazyWithRetry(() =>
   import("@/components/ResidencyVerificationManager").then((m) => ({ default: m.ResidencyVerificationManager })));
 
 export const UniversalDashboardLocationMap = lazyWithRetry(() => import("@/components/UniversalDashboardLocationMap"));
-
-export const EmergencyContacts = lazyWithRetry(() => import("@/components/EmergencyContacts"));
 
 export const RecentSearchesManager = lazyWithRetry(() =>
   import("@/components/RecentSearchesManager").then((m) => ({ default: m.RecentSearchesManager })));

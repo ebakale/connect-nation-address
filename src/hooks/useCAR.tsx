@@ -1,5 +1,5 @@
 // Custom hooks for Citizen Address Repository (CAR) operations
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { useToast } from './use-toast';
@@ -249,11 +249,18 @@ export const useCitizenAddresses = () => {
     }
   };
 
-  // Helper functions
-  const getCurrentAddresses = () => addresses.filter(addr => !addr.effective_to);
-  const getPrimaryAddress = () => getCurrentAddresses().find(addr => addr.address_kind === 'PRIMARY');
-  const getSecondaryAddresses = () => getCurrentAddresses().filter(addr => addr.address_kind === 'SECONDARY');
-  const getAddressHistory = () => addresses.filter(addr => addr.effective_to);
+  // Derived lists. Memoised so they keep the same identity between renders:
+  // callers use them as effect dependencies, and a new array on every render
+  // made those effects run (and set state) on every render, without end.
+  const { currentAddresses, primaryAddress, secondaryAddresses, addressHistory } = useMemo(() => {
+    const current = addresses.filter(addr => !addr.effective_to);
+    return {
+      currentAddresses: current,
+      primaryAddress: current.find(addr => addr.address_kind === 'PRIMARY'),
+      secondaryAddresses: current.filter(addr => addr.address_kind === 'SECONDARY'),
+      addressHistory: addresses.filter(addr => addr.effective_to),
+    };
+  }, [addresses]);
 
   return {
     addresses,
@@ -264,11 +271,10 @@ export const useCitizenAddresses = () => {
     retireAddress,
     lookupAddressByUAC,
     searchAddressesByText,
-    // Helper getters
-    currentAddresses: getCurrentAddresses(),
-    primaryAddress: getPrimaryAddress(),
-    secondaryAddresses: getSecondaryAddresses(),
-    addressHistory: getAddressHistory()
+    currentAddresses,
+    primaryAddress,
+    secondaryAddresses,
+    addressHistory,
   };
 };
 

@@ -634,5 +634,68 @@
   },
   "actions": {
     "change": "Change"
+  },
+  "citizenApp": {
+    "tabs": {
+      "home": "Home",
+      "addresses": "Addresses",
+      "deliveries": "Deliveries",
+      "account": "Account"
+    },
+    "emergency": "Emergency",
+    "emergencyButton": "Emergency · call or report",
+    "greeting": "Your ConEG",
+    "myHome": "My home",
+    "noHomeTitle": "No home address yet",
+    "noHomeBody": "Find your address in the national registry, or ask for a new one.",
+    "findOrRegister": "Find or register my address",
+    "shareCode": "Share code",
+    "codeCopied": "Address code copied",
+    "shortcuts": "Shortcuts",
+    "myRequests": "My requests",
+    "myRequestsHint": "Address and residency requests you have sent",
+    "myDeliveriesHint": "Parcels on their way to you",
+    "requestPickup": "Request a pickup",
+    "requestPickupHint": "Have a parcel collected from your address",
+    "deliveryPreferences": "Delivery preferences",
+    "setHomeFirst": "Add a home address first to set delivery preferences.",
+    "views": {
+      "mine": "My addresses",
+      "requests": "Requests",
+      "saved": "Saved places",
+      "household": "Household",
+      "businesses": "Businesses",
+      "search": "Search",
+      "history": "History"
+    },
+    "otherAddresses": "Other addresses",
+    "addAddress": "Add another address",
+    "addAddressHint": "Work, a second home or a temporary residence",
+    "addressRequests": "Address requests",
+    "verificationRequests": "Residency verification",
+    "householdNeedsHome": "Add a home address first to manage your household.",
+    "accountViews": {
+      "profile": "Profile",
+      "notifications": "Notifications",
+      "privacy": "Privacy"
+    },
+    "language": "Language",
+    "signOut": "Sign out",
+    "signInTitle": "Sign in to continue",
+    "signInBody": "Sign in to see your addresses, requests and deliveries.",
+    "signIn": "Sign in",
+    "searchTitle": "Find an address",
+    "searchBody": "Look up an address code or a street in the national registry.",
+    "callNow": "Call 112",
+    "callHint": "Call first if someone is in danger.",
+    "reportOnline": "Report online",
+    "reportHint": "Send your exact location and what is happening.",
+    "emergencyNumbers": "Emergency numbers",
+    "moveHome": "I moved",
+    "moveHomeHint": "Set a new home address",
+    "openApp": "My ConEG",
+    "openAppHint": "Your own addresses, deliveries and emergency help are in the ConEG app.",
+    "myPickups": "My pickup requests",
+    "myPickupsHint": "Change or cancel a pickup before it is collected."
   }
 }

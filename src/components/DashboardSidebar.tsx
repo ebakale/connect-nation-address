@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   Home, Search, Clock, Camera, CheckCircle, MapPin, BarChart3, Settings,
-  Shield, User, Phone, FileDown, FileCheck, FileText, Crown, Star, Globe,
-  Building, AlertCircle, Package, ChevronDown, Pin, PinOff
+  Shield, User, FileCheck, Crown, Star, Globe,
+  AlertCircle, ChevronDown, Pin, PinOff, Smartphone
 } from 'lucide-react';
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent,
@@ -115,20 +115,14 @@ export function DashboardSidebar({ onNavigationClick, pendingCount = 0, activeIt
     { id: 'capture-address', title: t('captureAddress'), icon: Camera, onClick: () => handleItemClick('capture-address'), visible: isFieldAgent },
     { id: 'field-drafts', title: t('myDrafts'), icon: Clock, onClick: () => handleItemClick('field-drafts'), visible: isFieldAgent },
     { id: 'field-map', title: t('fieldMap.fieldMap'), icon: MapPin, onClick: () => handleItemClick('field-map'), visible: isFieldAgent },
-    { id: 'unified-address-request', title: t('registerAddress'), icon: Home, onClick: () => handleItemClick('unified-address-request'), visible: isCitizen || isNARAuthority },
-    { id: 'my-address-requests', title: t('myAddressRequests'), icon: FileText, onClick: () => handleItemClick('my-address-requests'), visible: isCitizen },
-    { id: 'address-search', title: t('addressSearch'), icon: Search, onClick: () => handleItemClick('address-search'), visible: isCitizen || isNARAuthority },
-    { id: 'citizen-address-portal', title: t('myAddressesCar'), icon: User, onClick: () => handleItemClick('citizen-address-portal'), visible: isCitizen },
-    { id: 'residency-verification-dashboard', title: t('myVerificationRequests'), icon: FileDown, onClick: () => handleItemClick('residency-verification-dashboard'), visible: isCitizen },
-    { id: 'my-businesses', title: t('myBusinesses'), icon: Building, onClick: () => navigate('/my-businesses'), visible: isCitizen },
-    { id: 'my-deliveries', title: t('myDeliveries'), icon: Package, onClick: () => handleItemClick('my-deliveries'), visible: isCitizen },
-    { id: 'request-pickup', title: t('requestPickup'), icon: Package, onClick: () => handleItemClick('request-pickup'), visible: isCitizen },
-    { id: 'delivery-preferences', title: t('deliveryPreferences'), icon: Settings, onClick: () => handleItemClick('delivery-preferences'), visible: isCitizen },
+    { id: 'unified-address-request', title: t('registerAddress'), icon: Home, onClick: () => handleItemClick('unified-address-request'), visible: isNARAuthority },
+    { id: 'address-search', title: t('addressSearch'), icon: Search, onClick: () => handleItemClick('address-search'), visible: isNARAuthority },
+    // Staff are residents too: their own addresses, deliveries and emergency help live in the citizen app.
+    { id: 'citizen-app', title: t('common:citizenApp.openApp'), icon: Smartphone, onClick: () => navigate('/citizen'), visible: true },
     { id: 'admin-panel', title: t('admin'), icon: Settings, onClick: () => handleItemClick('admin-panel'), visible: isAdmin || hasNDAAAccess },
     { id: 'analytics', title: t('analytics'), icon: BarChart3, onClick: () => handleItemClick('analytics'), visible: hasAdminAccess },
     { id: 'province-management', title: t('provinceManagement'), icon: Globe, onClick: () => handleItemClick('province-management'), visible: hasAdminAccess && !isAdmin && !hasNDAAAccess },
     { id: 'saved-addresses', title: t('savedAddresses'), icon: Star, onClick: () => handleItemClick('saved-addresses'), visible: true },
-    { id: 'emergency-contacts', title: t('emergencyContacts'), icon: Phone, onClick: () => handleItemClick('emergency-contacts'), visible: isCitizen },
     { id: 'profile', title: t('profileSettings'), icon: User, onClick: () => handleItemClick('profile'), visible: true },
   ];
 
@@ -137,15 +131,14 @@ export function DashboardSidebar({ onNavigationClick, pendingCount = 0, activeIt
 
   // Group definitions — ordered so the primary role's group appears first when relevant
   const groupDefs: { key: string; label: string; ids: string[]; defaultOpen: boolean }[] = [
-    { key: 'main',         label: t('main'),                      ids: ['overview', 'nar-authority-dashboard', 'registrar-dashboard'], defaultOpen: true },
+    { key: 'main',         label: t('main'),                      ids: ['overview', 'nar-authority-dashboard', 'registrar-dashboard', 'citizen-app'], defaultOpen: true },
     { key: 'fieldWork',    label: t('fieldWork'),                 ids: ['capture-address', 'field-drafts', 'field-map'],               defaultOpen: isFieldAgent },
     { key: 'verification', label: t('verification'),              ids: ['verification-queue', 'verification-tools', 'residency-verification'], defaultOpen: canVerifyNAR || isNARAuthority || isCarAdmin || isVerifier || isResidencyVerifier },
-    { key: 'car',          label: t('citizenAddressRegistry'),    ids: ['car-admin', 'citizen-address-portal', 'residency-verification-dashboard'], defaultOpen: isCarAdmin || isRegistrar },
-    { key: 'quickActions', label: t('quickActions', 'Quick Actions'), ids: ['unified-address-request', 'my-address-requests', 'address-search'], defaultOpen: isNARAuthority },
-    { key: 'deliveries',   label: t('deliveries', 'Deliveries'),  ids: ['my-deliveries', 'request-pickup', 'delivery-preferences'],   defaultOpen: false },
+    { key: 'car',          label: t('citizenAddressRegistry'),    ids: ['car-admin'], defaultOpen: isCarAdmin || isRegistrar },
+    { key: 'quickActions', label: t('quickActions', 'Quick Actions'), ids: ['unified-address-request', 'address-search'], defaultOpen: isNARAuthority },
     { key: 'admin',        label: t('administration'),            ids: ['admin-panel', 'analytics', 'province-management'],           defaultOpen: isAdmin || hasNDAAAccess },
-    { key: 'other',        label: t('other', 'Other'),            ids: ['saved-addresses', 'my-businesses'],                         defaultOpen: false },
-    { key: 'settings',     label: t('settings'),                  ids: ['emergency-contacts', 'profile'],                           defaultOpen: false },
+    { key: 'other',        label: t('other', 'Other'),            ids: ['saved-addresses'],                         defaultOpen: false },
+    { key: 'settings',     label: t('settings'),                  ids: ['profile'],                           defaultOpen: false },
   ];
 
   // Build groups with only visible items

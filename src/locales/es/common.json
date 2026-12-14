@@ -633,5 +633,68 @@
   },
   "actions": {
     "change": "Cambiar"
+  },
+  "citizenApp": {
+    "tabs": {
+      "home": "Inicio",
+      "addresses": "Direcciones",
+      "deliveries": "Envíos",
+      "account": "Cuenta"
+    },
+    "emergency": "Emergencia",
+    "emergencyButton": "Emergencia · llamar o avisar",
+    "greeting": "Tu ConEG",
+    "myHome": "Mi domicilio",
+    "noHomeTitle": "Aún no tienes domicilio",
+    "noHomeBody": "Busca tu dirección en el registro nacional o solicita una nueva.",
+    "findOrRegister": "Buscar o registrar mi dirección",
+    "shareCode": "Compartir código",
+    "codeCopied": "Código de dirección copiado",
+    "shortcuts": "Accesos rápidos",
+    "myRequests": "Mis solicitudes",
+    "myRequestsHint": "Solicitudes de dirección y de residencia que has enviado",
+    "myDeliveriesHint": "Paquetes en camino hacia ti",
+    "requestPickup": "Solicitar una recogida",
+    "requestPickupHint": "Que recojan un paquete en tu dirección",
+    "deliveryPreferences": "Preferencias de entrega",
+    "setHomeFirst": "Añade primero un domicilio para fijar tus preferencias de entrega.",
+    "views": {
+      "mine": "Mis direcciones",
+      "requests": "Solicitudes",
+      "saved": "Lugares guardados",
+      "household": "Hogar",
+      "businesses": "Negocios",
+      "search": "Buscar",
+      "history": "Historial"
+    },
+    "otherAddresses": "Otras direcciones",
+    "addAddress": "Añadir otra dirección",
+    "addAddressHint": "Trabajo, segunda vivienda o residencia temporal",
+    "addressRequests": "Solicitudes de dirección",
+    "verificationRequests": "Verificación de residencia",
+    "householdNeedsHome": "Añade primero un domicilio para gestionar tu hogar.",
+    "accountViews": {
+      "profile": "Perfil",
+      "notifications": "Avisos",
+      "privacy": "Privacidad"
+    },
+    "language": "Idioma",
+    "signOut": "Cerrar sesión",
+    "signInTitle": "Inicia sesión para continuar",
+    "signInBody": "Inicia sesión para ver tus direcciones, solicitudes y envíos.",
+    "signIn": "Iniciar sesión",
+    "searchTitle": "Buscar una dirección",
+    "searchBody": "Busca un código de dirección o una calle en el registro nacional.",
+    "callNow": "Llamar al 112",
+    "callHint": "Llama primero si alguien está en peligro.",
+    "reportOnline": "Avisar por internet",
+    "reportHint": "Envía tu ubicación exacta y lo que está pasando.",
+    "emergencyNumbers": "Números de emergencia",
+    "moveHome": "Me he mudado",
+    "moveHomeHint": "Fija un nuevo domicilio",
+    "openApp": "Mi ConEG",
+    "openAppHint": "Tus direcciones, envíos y la ayuda de emergencia están en la app ConEG.",
+    "myPickups": "Mis recogidas",
+    "myPickupsHint": "Cambia o cancela una recogida antes de que la recojan."
   }
 }

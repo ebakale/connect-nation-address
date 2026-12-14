@@ -7,12 +7,10 @@ import { DashboardSidebar } from '@/components/DashboardSidebar';
 import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, UserVerificationRequests, EmergencyContacts, CitizenDeliveriesView, CitizenAddressPortal, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView, NARAuthorityDashboard, PickupRequestForm, DeliveryPreferencesForm } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView, NARAuthorityDashboard } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { OverviewView } from './unified-dashboard/OverviewView';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
-import { PickupRequestView } from './unified-dashboard/PickupRequestView';
-import { DeliveryPreferencesView } from './unified-dashboard/DeliveryPreferencesView';
 import { DashboardHeader } from './unified-dashboard/DashboardHeader';
 
 // Main dashboard for citizens, field agents, verifiers, registrars and admins. State and actions live in useUnifiedDashboard; larger views are their own files in ./unified-dashboard.
@@ -20,16 +18,10 @@ const UnifiedDashboard = () => {
   const dashboard = useUnifiedDashboard();
   const {
     activeView,
-    deliveryPreferencesOpen,
-    fetchPickupRequests,
     handleSidebarNavigation,
     loading,
-    pickupRequestOpen,
     selectedAddress,
-    selectedAddressForPrefs,
     setActiveView,
-    setDeliveryPreferencesOpen,
-    setPickupRequestOpen,
     setSelectedAddress,
     setShortcutsOpen,
     setShowMapView,
@@ -99,8 +91,6 @@ const UnifiedDashboard = () => {
           </div>
         );
 
-
-
       case 'submit-request':
       case 'unified-address-request':
         return (
@@ -114,7 +104,6 @@ const UnifiedDashboard = () => {
         );
 
       case 'request-status':
-      case 'my-address-requests':
         return (
           <div className="max-w-4xl">
             <AddressRequestStatus />
@@ -211,35 +200,6 @@ const UnifiedDashboard = () => {
           </div>
         );
 
-      case 'residency-verification-dashboard':
-        return (
-          <div className="max-w-6xl">
-            <UserVerificationRequests />
-          </div>
-        );
-
-      case 'emergency-contacts':
-        return (
-          <div className="max-w-4xl">
-            <EmergencyContacts />
-          </div>
-        );
-
-      case 'my-deliveries':
-        return (
-          <div className="max-w-6xl">
-            <CitizenDeliveriesView />
-          </div>
-        );
-
-      case 'citizen-address-portal':
-        return (
-          <div className="max-w-6xl">
-            <CitizenAddressPortal onNavigateToRegister={() => setActiveView('unified-address-request')} />
-          </div>
-        );
-
-
       case 'residency-verification':
         return (
           <div className="space-y-6">
@@ -253,7 +213,6 @@ const UnifiedDashboard = () => {
             <ResidencyVerificationManager />
           </div>
         );
-
 
       case 'car-admin':
         return (
@@ -293,16 +252,6 @@ const UnifiedDashboard = () => {
           </div>
         );
 
-      case 'request-pickup':
-        return (
-          <PickupRequestView dashboard={dashboard} />
-        );
-
-      case 'delivery-preferences':
-        return (
-          <DeliveryPreferencesView dashboard={dashboard} />
-        );
-
       default:
         return (
           <div className="text-center py-12">
@@ -334,30 +283,6 @@ const UnifiedDashboard = () => {
             </div>
           </main>
         </div>
-
-        {/* Pickup Request Dialog (code is downloaded the first time it opens) */}
-        {pickupRequestOpen && (
-          <Suspense fallback={null}>
-            <PickupRequestForm 
-              open={pickupRequestOpen} 
-              onClose={() => {
-                setPickupRequestOpen(false);
-                fetchPickupRequests();
-              }}
-            />
-          </Suspense>
-        )}
-
-        {/* Delivery Preferences Dialog (code is downloaded the first time it opens) */}
-        {deliveryPreferencesOpen && (
-          <Suspense fallback={null}>
-            <DeliveryPreferencesForm 
-              open={deliveryPreferencesOpen} 
-              onClose={() => setDeliveryPreferencesOpen(false)}
-              addressUac={selectedAddressForPrefs}
-            />
-          </Suspense>
-        )}
 
         {/* Onboarding Walkthrough */}
         <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />

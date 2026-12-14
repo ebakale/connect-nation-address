@@ -903,3 +903,16 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* ============================================
+   PAGES WITH A BOTTOM TAB BAR
+   The citizen app sets data-bottom-tabs on <body> so notices
+   appear above its tab bar and emergency button, not over them.
+   ============================================ */
+body[data-bottom-tabs] {
+  --app-bottom-inset: calc(7.75rem + env(safe-area-inset-bottom));
+}
+
+body[data-bottom-tabs] [data-sonner-toaster][data-y-position="bottom"] {
+  bottom: calc(var(--app-bottom-inset) + 1rem) !important;
+}
