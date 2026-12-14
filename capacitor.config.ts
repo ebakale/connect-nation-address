@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.lovable.connectnationaddress',
-  appName: 'connect-nation-address',
+  appName: 'ConEG',
   webDir: 'dist',
   plugins: {
     SplashScreen: {
