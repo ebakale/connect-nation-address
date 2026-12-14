@@ -94,9 +94,11 @@ const UserManager: React.FC = () => {
     password: '',
     role: 'citizen'
   });
-  const { isNationalPoliceSupervisor, hasAdminAccess, hasNDAAAccess, hasSystemAdminAccess, isNDAAAdmin } = useUserRole();
-  // Country-wide police supervisors manage police staff only (the database enforces it too)
+  const { isNationalPoliceSupervisor, hasAdminAccess, hasNDAAAccess, hasSystemAdminAccess } = useUserRole();
+  // Country-wide police supervisors manage police staff only, and registry (NDAA)
+  // admins registry staff only; the database and the account function enforce it too
   const policeStaffMode = isNationalPoliceSupervisor && !hasAdminAccess;
+  const registryStaffMode = hasNDAAAccess && !hasSystemAdminAccess;
   const { toast } = useToast();
 
   // Define role sets based on user access
@@ -108,16 +110,20 @@ const UserManager: React.FC = () => {
     'postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor'
   ] as const;
   
-  const addressingRoles = hasNDAAAccess 
-    ? ['admin', 'ndaa_admin', 'registrar', 'verifier', 'field_agent', 'citizen', 
+  const registryRoles = [
+    'field_agent', 'verifier', 'registrar', 'car_admin', 'ndaa_admin'
+  ] as const;
+
+  const systemAdminRoles = ['admin', 'registrar', 'verifier', 'field_agent', 'citizen', 
        'property_claimant', 'partner', 'auditor', 'data_steward', 'support', 'moderator', 'user',
-       'car_admin', ...postalRoles] as const
-    : ['admin', 'registrar', 'verifier', 'field_agent', 'citizen', 
-       'property_claimant', 'partner', 'auditor', 'data_steward', 'support', 'moderator', 'user',
-       'car_admin', ...postalRoles, ...policeRoles] as const; // System admin cannot assign NDAA role
+       'car_admin', ...postalRoles, ...policeRoles] as const; // Only NDAA admins give the NDAA role
+
+  const addressingRoles: readonly string[] = registryStaffMode
+    ? registryRoles
+    : hasNDAAAccess ? [...systemAdminRoles, 'ndaa_admin'] : systemAdminRoles;
 
   // New accounts start with a role the person may give out
-  const defaultNewRole = policeStaffMode ? 'police_operator' : 'citizen';
+  const defaultNewRole = policeStaffMode ? 'police_operator' : registryStaffMode ? 'field_agent' : 'citizen';
   useEffect(() => {
     setCreateForm((form) => ({ ...form, role: defaultNewRole }));
   }, [defaultNewRole]);
@@ -161,7 +167,7 @@ const UserManager: React.FC = () => {
         // System admins (admin role) can see all users
         rolesToShow = [...policeRoles, ...addressingRoles];
       } else if (hasNDAAAccess) {
-        // NDAA admins only see addressing system users
+        // NDAA admins only see registry staff
         rolesToShow = addressingRoles;
       } else if (policeStaffMode) {
         // Country-wide police supervisors only see police users

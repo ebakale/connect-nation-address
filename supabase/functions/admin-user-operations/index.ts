@@ -44,26 +44,31 @@ serve(async (req) => {
       .select('role')
       .eq('user_id', user.id)
     
-    const hasAdminRole = userRoles?.some(r => 
-      ['admin', 'ndaa_admin', 'postal_supervisor'].includes(r.role)
-    )
-    // Country-wide police supervisors (formerly police_admin) may manage police staff only
-    const policeOnly = !hasAdminRole && await isNationalPoliceSupervisor(supabaseAdmin, user.id)
+    // System admins manage every account. Each area's lead manages that area's
+    // staff only: registry (NDAA) admins, postal supervisors and country-wide
+    // police supervisors (formerly police_admin).
+    const callerRoles: string[] = (userRoles || []).map((r: any) => r.role)
+    const isSystemAdmin = callerRoles.includes('admin')
+    const manageable = new Set<string>([
+      ...(callerRoles.includes('ndaa_admin') ? REGISTRY_ROLES : []),
+      ...(callerRoles.includes('postal_supervisor') ? POSTAL_ROLES : []),
+      ...(await isNationalPoliceSupervisor(supabaseAdmin, user.id) ? POLICE_ROLES : []),
+    ])
 
-    if (!hasAdminRole && !policeOnly) {
+    if (!isSystemAdmin && manageable.size === 0) {
       return new Response(
         JSON.stringify({ error: 'Insufficient permissions' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
 
-    if (policeOnly) {
+    if (!isSystemAdmin) {
       const allowed = operation === 'createUser'
-        ? POLICE_ROLES.includes(userData?.role)
-        : await isPoliceStaffOnly(supabaseAdmin, userId)
+        ? manageable.has(userData?.role)
+        : await holdsOnlyManageableRoles(supabaseAdmin, userId, manageable)
       if (!allowed) {
         return new Response(
-          JSON.stringify({ error: 'Police supervisors can only manage police staff' }),
+          JSON.stringify({ error: 'You can only manage staff in your own area' }),
           { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         )
       }
@@ -188,7 +193,10 @@ serve(async (req) => {
   }
 })
 
+// The roles each area's lead may give out, change or remove
 const POLICE_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor']
+const REGISTRY_ROLES = ['field_agent', 'verifier', 'registrar', 'car_verifier', 'residency_verifier', 'car_admin', 'ndaa_admin']
+const POSTAL_ROLES = ['postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor']
 
 // Whether the user is a police supervisor for the whole country (formerly
 // police_admin): see public.is_national_police_supervisor() in the migrations
@@ -198,11 +206,12 @@ async function isNationalPoliceSupervisor(client: any, userId: string): Promise<
   return data === true
 }
 
-// Whether a user holds a police role and nothing beyond the roles every account has
-async function isPoliceStaffOnly(client: any, userId: string): Promise<boolean> {
+// Whether a user holds at least one of the given roles and nothing beyond
+// them and the roles every account has
+async function holdsOnlyManageableRoles(client: any, userId: string, manageable: Set<string>): Promise<boolean> {
   if (!userId) return false
   const { data } = await client.from('user_roles').select('role').eq('user_id', userId)
   const roles: string[] = (data || []).map((r: any) => r.role)
-  return roles.some((r) => POLICE_ROLES.includes(r)) &&
-    roles.every((r) => POLICE_ROLES.includes(r) || r === 'citizen' || r === 'user')
+  return roles.some((r) => manageable.has(r)) &&
+    roles.every((r) => manageable.has(r) || r === 'citizen' || r === 'user')
 }
