@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+# Copies iCloud makes of the generated config ("config 2.xml") when the
+# folder is synced while Capacitor rewrites it
+App/App/config *.xml
