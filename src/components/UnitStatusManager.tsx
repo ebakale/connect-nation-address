@@ -52,7 +52,7 @@ interface UnitStatus {
 
 const getStatusOptions = (t: any) => [
   { value: 'available', label: t('unitStatusManager.statuses.available'), icon: CheckCircle, color: 'bg-green-500' },
-  { value: 'dispatched', label: t('unitStatusManager.statuses.dispatched'), icon: Radio, color: 'bg-blue-500' },
+  { value: 'dispatched', label: t('unitStatusManager.statuses.dispatched'), icon: Radio, color: 'bg-primary' },
   { value: 'en_route', label: t('unitStatusManager.statuses.enRoute'), icon: Navigation, color: 'bg-orange-500' },
   { value: 'on_scene', label: t('unitStatusManager.statuses.onScene'), icon: MapPin, color: 'bg-red-500' },
   { value: 'busy', label: t('unitStatusManager.statuses.busy'), icon: Clock, color: 'bg-yellow-500' },

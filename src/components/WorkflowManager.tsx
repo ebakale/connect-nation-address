@@ -110,7 +110,7 @@ export const WorkflowManager: React.FC = () => {
       case 'completed':
         return <CheckCircle className="h-4 w-4 text-green-600" />;
       case 'current':
-        return <Clock className="h-4 w-4 text-blue-600" />;
+        return <Clock className="h-4 w-4 text-primary" />;
       case 'pending':
         return <AlertTriangle className="h-4 w-4 text-gray-400" />;
       default:
@@ -123,7 +123,7 @@ export const WorkflowManager: React.FC = () => {
       case 'completed':
         return 'bg-green-100 text-green-800';
       case 'current':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-primary/10 text-primary';
       case 'pending':
         return 'bg-gray-100 text-gray-600';
       default:
@@ -192,9 +192,9 @@ export const WorkflowManager: React.FC = () => {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="p-4 bg-blue-50 rounded-lg">
-            <h4 className="font-medium text-blue-900 mb-2">{t('admin:verifierGeographicScope')}</h4>
-            <p className="text-sm text-blue-700">
+          <div className="p-4 bg-primary/5 rounded-lg">
+            <h4 className="font-medium text-primary mb-2">{t('admin:verifierGeographicScope')}</h4>
+            <p className="text-sm text-primary">
               {t('admin:verifierGeographicScopeDesc')}
             </p>
           </div>
@@ -206,9 +206,9 @@ export const WorkflowManager: React.FC = () => {
             </p>
           </div>
           
-          <div className="p-4 bg-purple-50 rounded-lg">
-            <h4 className="font-medium text-purple-900 mb-2">{t('admin:yourGeographicAccess')}</h4>
-            <p className="text-sm text-purple-700">
+          <div className="p-4 bg-gold/5 rounded-lg">
+            <h4 className="font-medium text-gold mb-2">{t('admin:yourGeographicAccess')}</h4>
+            <p className="text-sm text-gold">
               {canAccessLocation('TEST_DISTRICT', 'TEST_PROVINCE') 
                 ? t('admin:hasGeographicAccess')
                 : t('admin:limitedGeographicAccess')}

@@ -183,7 +183,7 @@ export function FieldAgentGuide() {
           <h3 className="font-semibold mt-4">{t('guides.fieldAgent.draftStatuses')}</h3>
           <ul className="space-y-2 ml-4">
             <li><strong className="text-yellow-600">{t('guides.fieldAgent.pending')}</strong>{' '}{t('guides.fieldAgent.awaitingVerificationReview')}</li>
-            <li><strong className="text-blue-600">{t('guides.fieldAgent.inReview')}</strong>{' '}{t('guides.fieldAgent.currentlyBeingVerified')}</li>
+            <li><strong className="text-primary">{t('guides.fieldAgent.inReview')}</strong>{' '}{t('guides.fieldAgent.currentlyBeingVerified')}</li>
             <li><strong className="text-green-600">{t('guides.fieldAgent.approved')}</strong>{' '}{t('guides.fieldAgent.approvedAndAutoPublishedBased')}</li>
             <li><strong className="text-red-600">{t('guides.fieldAgent.rejected')}</strong>{' '}{t('guides.fieldAgent.needsCorrectionsSeeFeedback')}</li>
           </ul>

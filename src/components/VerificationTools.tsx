@@ -303,7 +303,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
             <CardTitle className="text-sm">{t('admin:totalAddresses')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-xl sm:text-2xl font-bold text-blue-600">
+            <div className="text-xl sm:text-2xl font-bold text-primary">
               {pendingAddresses.length}
             </div>
           </CardContent>
@@ -325,7 +325,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
             <CardTitle className="text-sm">{t('admin:qualityScore')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-xl sm:text-2xl font-bold text-blue-600">
+            <div className="text-xl sm:text-2xl font-bold text-primary">
               {Math.round((coordinatesAccuracy + photoQualityScore) / 2)}%
             </div>
           </CardContent>
@@ -750,17 +750,17 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
 
                         {coordVerificationResults && (
                           <div className="grid grid-cols-3 gap-2 mt-3">
-                            <div className="p-2 bg-blue-50 rounded text-center">
-                              <div className="text-lg font-bold text-blue-600">{coordVerificationResults.accuracy}%</div>
-                              <div className="text-xs text-blue-600">{t('admin:accuracy')}</div>
+                            <div className="p-2 bg-primary/5 rounded text-center">
+                              <div className="text-lg font-bold text-primary">{coordVerificationResults.accuracy}%</div>
+                              <div className="text-xs text-primary">{t('admin:accuracy')}</div>
                             </div>
                             <div className="p-2 bg-green-50 rounded text-center">
                               <div className="text-lg font-bold text-green-600">{coordVerificationResults.distance}m</div>
                               <div className="text-xs text-green-600">{t('admin:distance')}</div>
                             </div>
-                            <div className="p-2 bg-purple-50 rounded text-center">
-                              <div className="text-lg font-bold text-purple-600">{coordVerificationResults.confidence}</div>
-                              <div className="text-xs text-purple-600">{t('admin:confidence')}</div>
+                            <div className="p-2 bg-gold/5 rounded text-center">
+                              <div className="text-lg font-bold text-gold">{coordVerificationResults.confidence}</div>
+                              <div className="text-xs text-gold">{t('admin:confidence')}</div>
                             </div>
                           </div>
                         )}

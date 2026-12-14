@@ -160,7 +160,7 @@ const OperatorStatusPanel = ({ operatorSession }: OperatorStatusPanelProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Shield className="h-5 w-5 text-blue-600" />
+            <Shield className="h-5 w-5 text-primary" />
             {t('operatorStatus.yourStatus')}
           </CardTitle>
         </CardHeader>

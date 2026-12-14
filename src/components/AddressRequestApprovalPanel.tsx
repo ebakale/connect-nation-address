@@ -184,7 +184,7 @@ export function AddressRequestApprovalPanel() {
                 {businessRequests.length > 0 && (
                   <Badge 
                     variant="secondary" 
-                    className="ml-0 sm:ml-2 mt-1 sm:mt-0 h-4 w-4 sm:h-5 sm:w-5 rounded-full p-0 text-xs bg-purple-100 text-purple-800"
+                    className="ml-0 sm:ml-2 mt-1 sm:mt-0 h-4 w-4 sm:h-5 sm:w-5 rounded-full p-0 text-xs bg-gold/10 text-gold"
                   >
                     {businessRequests.length}
                   </Badge>

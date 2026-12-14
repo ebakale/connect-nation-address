@@ -57,7 +57,7 @@ export const SystemIntegration = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('dashboard:apiEndpoints')}</CardTitle>
-            <Link className="h-4 w-4 text-blue-600" />
+            <Link className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">12</div>
@@ -68,7 +68,7 @@ export const SystemIntegration = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('dashboard:webhooks')}</CardTitle>
-            <Webhook className="h-4 w-4 text-purple-600" />
+            <Webhook className="h-4 w-4 text-gold" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">5</div>
@@ -159,7 +159,7 @@ export const SystemIntegration = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Database className="h-5 w-5 text-blue-600" />
+                  <Database className="h-5 w-5 text-primary" />
                   {t('dashboard:governmentIntegration')}
                 </CardTitle>
                 <CardDescription>{t('dashboard:governmentIntegrationDesc')}</CardDescription>

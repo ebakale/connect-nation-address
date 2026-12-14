@@ -221,7 +221,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           {geographicScope && (
-            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
               <MapPin className="h-3 w-3 mr-1" />
               {geographicScope.scope_type === 'city' 
                 ? t('dashboard:fieldMap.city') 

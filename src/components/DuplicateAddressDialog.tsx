@@ -233,9 +233,9 @@ export function DuplicateAddressDialog({
             )}
 
             {/* Guidance */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 className="font-medium text-blue-800 mb-2">{t('duplicates.guidanceTitle')}</h4>
-              <ul className="text-sm text-blue-700 space-y-1">
+            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+              <h4 className="font-medium text-primary mb-2">{t('duplicates.guidanceTitle')}</h4>
+              <ul className="text-sm text-primary space-y-1">
                 <li>• {t('duplicates.guidanceItem1')}</li>
                 <li>• {t('duplicates.guidanceItem2')}</li>
                 <li>• {t('duplicates.guidanceItem3')}</li>

@@ -226,7 +226,7 @@ export const PermissionMatrix: React.FC = () => {
       if (permission.includes('redacted') || permission.includes('own')) {
         return <EyeOff className="h-4 w-4 text-yellow-600" />;
       }
-      return <AlertCircle className="h-4 w-4 text-blue-600" />;
+      return <AlertCircle className="h-4 w-4 text-primary" />;
     }
     return null;
   };
@@ -289,7 +289,7 @@ export const PermissionMatrix: React.FC = () => {
       if (permission.includes('redacted') || permission.includes('own')) {
         return 'text-yellow-700 bg-yellow-50';
       }
-      return 'text-blue-700 bg-blue-50';
+      return 'text-primary bg-primary/5';
     }
     return 'text-muted-foreground bg-muted';
   };
@@ -305,9 +305,9 @@ export const PermissionMatrix: React.FC = () => {
     }
     
     const domainColors: Record<string, string> = {
-      'nar': 'bg-blue-100 text-blue-800 border-blue-200',
+      'nar': 'bg-primary/10 text-primary border-primary/20',
       'car': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      'both': 'bg-purple-100 text-purple-800 border-purple-200'
+      'both': 'bg-gold/10 text-gold border-gold/20'
     };
     
     const domainLabels: Record<string, string> = {

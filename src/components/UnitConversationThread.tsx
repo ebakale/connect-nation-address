@@ -96,7 +96,7 @@ const UnitConversationThread: React.FC<UnitConversationThreadProps> = ({
             <>
               <span className="flex items-center gap-1">
                 {isLastMessageIncoming ? (
-                  <ArrowLeft className="h-3 w-3 text-blue-500" />
+                  <ArrowLeft className="h-3 w-3 text-primary" />
                 ) : (
                   <ArrowRight className="h-3 w-3 text-green-500" />
                 )}

@@ -305,7 +305,7 @@ const OSMDashboardLocationMap: React.FC<OSMDashboardLocationMapProps> = ({
                   <Popup>
                     <div className="p-2">
                       <div className="font-semibold flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span className="w-2 h-2 rounded-full bg-primary"></span>
                         {t('yourLocation')}
                       </div>
                       <div className="text-sm text-muted-foreground">

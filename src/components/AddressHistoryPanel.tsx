@@ -27,7 +27,7 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
   };
 
   const getKindColor = (kind: string) => {
-    return kind === 'PRIMARY' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-purple-100 text-purple-800 border-purple-200';
+    return kind === 'PRIMARY' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-gold/10 text-gold border-gold/20';
   };
 
   if (addressHistory.length === 0) {

@@ -265,8 +265,8 @@ export function PostalClerkGuide() {
           <div className="flex flex-col gap-2 mt-4">
             {[
               { status: t('guides.postalClerk.pendingIntake'), desc: t('guides.postalClerk.orderCreatedAwaitingProcessing'), color: 'bg-yellow-500' },
-              { status: t('guides.postalClerk.readyForAssignment'), desc: t('guides.postalClerk.clerkMarksReadyDispatcherCan'), color: 'bg-blue-500' },
-              { status: t('guides.postalClerk.assigned'), desc: t('guides.postalClerk.dispatcherAssignedToDeliveryAgent'), color: 'bg-purple-500' },
+              { status: t('guides.postalClerk.readyForAssignment'), desc: t('guides.postalClerk.clerkMarksReadyDispatcherCan'), color: 'bg-primary' },
+              { status: t('guides.postalClerk.assigned'), desc: t('guides.postalClerk.dispatcherAssignedToDeliveryAgent'), color: 'bg-gold' },
               { status: t('guides.postalClerk.outForDelivery'), desc: t('guides.postalClerk.agentHasPackageEnRoute'), color: 'bg-orange-500' },
               { status: t('guides.postalClerk.delivered'), desc: t('guides.postalClerk.successfullyDeliveredWithProof'), color: 'bg-green-500' },
             ].map((item, idx) => (

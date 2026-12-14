@@ -68,9 +68,9 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
           <div className="mt-1 space-y-3">
              {/* Primary: UAC */}
              {incident.incident_uac && (
-               <div className="bg-blue-50 border border-blue-200 p-3 rounded-lg">
-                 <p className="text-xs font-medium text-blue-600 mb-1">{t('incidentDetails.unifiedAddressCode')}</p>
-                 <p className="font-mono text-xs sm:text-sm lg:text-base font-semibold text-blue-800 break-all overflow-hidden">{incident.incident_uac}</p>
+               <div className="bg-primary/5 border border-primary/20 p-3 rounded-lg">
+                 <p className="text-xs font-medium text-primary mb-1">{t('incidentDetails.unifiedAddressCode')}</p>
+                 <p className="font-mono text-xs sm:text-sm lg:text-base font-semibold text-primary break-all overflow-hidden">{incident.incident_uac}</p>
                </div>
              )}
 

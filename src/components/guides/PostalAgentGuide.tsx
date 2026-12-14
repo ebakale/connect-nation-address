@@ -308,7 +308,7 @@ export function PostalAgentGuide() {
               <p className="text-sm text-muted-foreground">{t('guides.postalAgent.locationDoesnTMatchOr')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-purple-600">{t('guides.postalAgent.returnedToSender')}</h4>
+              <h4 className="font-semibold text-gold">{t('guides.postalAgent.returnedToSender')}</h4>
               <p className="text-sm text-muted-foreground">{t('guides.postalAgent.packageReturnedAfterFailedAttempts')}</p>
             </div>
           </div>

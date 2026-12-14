@@ -29,7 +29,7 @@ export const UnitInfoHeader = ({ field }: { field: UnitFieldDashboardContext }) 
             <div className={`w-3 h-3 rounded-full ${
               unitStatus === 'available' ? 'bg-green-500' :
               unitStatus === 'busy' ? 'bg-red-500' :
-              unitStatus === 'en_route' ? 'bg-blue-500' :
+              unitStatus === 'en_route' ? 'bg-primary' :
               unitStatus === 'on_scene' ? 'bg-orange-500' : 'bg-gray-500'
             }`} />
           </div>

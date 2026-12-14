@@ -37,7 +37,7 @@ export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
       </h1>
 
       {home ? (
-        <section aria-label={t('citizenApp.myHome')} className="space-y-3 rounded-2xl bg-primary p-5 text-primary-foreground">
+        <section aria-label={t('citizenApp.myHome')} className="space-y-3 rounded-md bg-primary p-5 text-primary-foreground">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide opacity-90">{t('citizenApp.myHome')}</span>
             {home.status && <Badge variant={statusTone(home.status)}>{statusLabel(home.status)}</Badge>}
@@ -85,7 +85,7 @@ export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
 
       <Link
         to="/citizen/emergency"
-        className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-destructive font-semibold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2"
+        className="flex h-14 items-center justify-center gap-2 rounded-md bg-destructive font-semibold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2"
       >
         <Phone className="h-5 w-5" aria-hidden="true" />
         {t('citizenApp.emergencyButton')}

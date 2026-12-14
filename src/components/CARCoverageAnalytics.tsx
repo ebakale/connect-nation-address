@@ -308,10 +308,10 @@ export function CARCoverageAnalytics() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('carInsights.citizenAdoption')}</CardTitle>
-            <UserCheck className="h-4 w-4 text-violet-600" />
+            <UserCheck className="h-4 w-4 text-gold" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-violet-600">{adoptionStats.adoptionRate}%</div>
+            <div className="text-2xl font-bold text-gold">{adoptionStats.adoptionRate}%</div>
             <p className="text-xs text-muted-foreground">
               {adoptionStats.usersWithCAR} / {adoptionStats.totalUsers} {t('carInsights.usersWithAddresses')}
             </p>
@@ -336,10 +336,10 @@ export function CARCoverageAnalytics() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('carInsights.householdFormation')}</CardTitle>
-            <Home className="h-4 w-4 text-purple-600" />
+            <Home className="h-4 w-4 text-gold" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-600">{householdStats.activeHouseholds}</div>
+            <div className="text-2xl font-bold text-gold">{householdStats.activeHouseholds}</div>
             <p className="text-xs text-muted-foreground">
               {householdStats.verifiedHouseholds} {t('carInsights.verifiedHouseholds')}
             </p>
@@ -349,10 +349,10 @@ export function CARCoverageAnalytics() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('carInsights.averageHouseholdSize')}</CardTitle>
-            <Users className="h-4 w-4 text-indigo-600" />
+            <Users className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-indigo-600">{avgHouseholdSize}</div>
+            <div className="text-2xl font-bold text-primary">{avgHouseholdSize}</div>
             <p className="text-xs text-muted-foreground">
               {householdStats.totalMembers + householdStats.totalDependents} {t('carInsights.membersAndDependents')}
             </p>
@@ -450,15 +450,15 @@ export function CARCoverageAnalytics() {
                 </div>
                 <div className="flex flex-wrap justify-center gap-4 mt-4">
                   <div className="flex items-center gap-2">
-                    <Lock className="h-3 w-3 text-indigo-500" />
+                    <Lock className="h-3 w-3 text-primary" />
                     <span className="text-sm">{t('carInsights.private')}: {carStats.privacyPrivate}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Home className="h-3 w-3 text-violet-500" />
+                    <Home className="h-3 w-3 text-gold" />
                     <span className="text-sm">{t('carInsights.regionOnly')}: {carStats.privacyHousehold}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Eye className="h-3 w-3 text-purple-500" />
+                    <Eye className="h-3 w-3 text-gold" />
                     <span className="text-sm">{t('carInsights.public')}: {carStats.privacyPublic}</span>
                   </div>
                 </div>
@@ -509,11 +509,11 @@ export function CARCoverageAnalytics() {
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm text-muted-foreground">{t('carInsights.verifiedHouseholds')}</p>
-                    <p className="text-2xl font-bold text-blue-600">{householdStats.verifiedHouseholds}</p>
+                    <p className="text-2xl font-bold text-primary">{householdStats.verifiedHouseholds}</p>
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm text-muted-foreground">{t('carInsights.verificationRate')}</p>
-                    <p className="text-2xl font-bold text-purple-600">
+                    <p className="text-2xl font-bold text-gold">
                       {householdStats.totalHouseholds > 0 
                         ? Math.round((householdStats.verifiedHouseholds / householdStats.totalHouseholds) * 100) 
                         : 0}%
@@ -547,7 +547,7 @@ export function CARCoverageAnalytics() {
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm text-muted-foreground">{t('carInsights.avgPerHousehold')}</p>
-                    <p className="text-2xl font-bold text-indigo-600">{avgHouseholdSize}</p>
+                    <p className="text-2xl font-bold text-primary">{avgHouseholdSize}</p>
                   </div>
                 </div>
               </CardContent>

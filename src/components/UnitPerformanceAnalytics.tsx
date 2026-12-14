@@ -734,7 +734,7 @@ export const UnitPerformanceAnalytics: React.FC = () => {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="flex items-center gap-2">
-                      <Badge className="bg-blue-500">P4</Badge>
+                      <Badge className="bg-primary">P4</Badge>
                       {t('low')}
                     </span>
                     <span className="font-medium">{Math.round(responseTimeMetrics.by_priority.priority_4)}m</span>

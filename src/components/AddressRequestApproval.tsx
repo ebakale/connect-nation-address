@@ -566,12 +566,12 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
 
                       {/* Recommended Actions */}
                       {(request.verification_analysis.recommendations || request.verification_recommendations) && (
-                        <div className="bg-blue-50 border border-blue-200 p-3 rounded text-xs">
-                          <h4 className="font-medium text-blue-800 mb-2">{t('recommendedActions')}</h4>
-                          <ul className="text-blue-700 space-y-1">
+                        <div className="bg-primary/5 border border-primary/20 p-3 rounded text-xs">
+                          <h4 className="font-medium text-primary mb-2">{t('recommendedActions')}</h4>
+                          <ul className="text-primary space-y-1">
                             {(request.verification_analysis.recommendations || request.verification_recommendations || []).map((rec, index) => (
                               <li key={index} className="flex items-start gap-2">
-                                <span className="text-blue-500">•</span>
+                                <span className="text-primary">•</span>
                                 <span>{translateRecommendation(rec, t)}</span>
                               </li>
                             ))}
@@ -581,14 +581,14 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
 
                       {/* AI Decision */}
                       {request.verification_analysis.decision && (
-                        <div className="bg-indigo-50 border border-indigo-200 p-3 rounded">
+                        <div className="bg-primary/5 border border-primary/20 p-3 rounded">
                           <div className="flex items-center gap-2 mb-2">
-                            <Shield className="h-4 w-4 text-indigo-600" />
-                            <span className="text-sm font-medium text-indigo-800">AI Analysis Decision</span>
+                            <Shield className="h-4 w-4 text-primary" />
+                            <span className="text-sm font-medium text-primary">AI Analysis Decision</span>
                           </div>
                           <div className="space-y-1 text-xs">
                             <div className="flex justify-between">
-                              <span className="text-indigo-600">Recommended Action:</span>
+                              <span className="text-primary">Recommended Action:</span>
                               <span className={`font-medium ${
                                 request.verification_analysis.decision.action === 'approve' ? 'text-green-600' :
                                 request.verification_analysis.decision.action === 'reject' ? 'text-red-600' : 'text-yellow-600'
@@ -598,8 +598,8 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                             </div>
                             {request.verification_analysis.decision.confidence && (
                               <div className="flex justify-between">
-                                <span className="text-indigo-600">Confidence Level:</span>
-                                <span className="font-medium text-indigo-700">
+                                <span className="text-primary">Confidence Level:</span>
+                                <span className="font-medium text-primary">
                                   {(request.verification_analysis.decision.confidence * 100).toFixed(1)}%
                                 </span>
                               </div>

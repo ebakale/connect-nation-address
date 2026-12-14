@@ -36,6 +36,8 @@ export default {
 					line: '#E3DED2',
 					red: '#B42318',
 				},
+				// Theme gold (index.css --gold): dark gold on light pages, bright gold in dark mode
+				gold: 'hsl(var(--gold))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

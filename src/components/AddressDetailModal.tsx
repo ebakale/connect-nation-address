@@ -89,8 +89,8 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'government': return 'border-green-500 text-green-700 bg-green-50';
-      case 'commercial': return 'border-purple-500 text-purple-700 bg-purple-50';
-      case 'residential': return 'border-blue-500 text-blue-700 bg-blue-50';
+      case 'commercial': return 'border-gold text-gold bg-gold/5';
+      case 'residential': return 'border-primary text-primary bg-primary/5';
       case 'landmark': return 'border-red-500 text-red-700 bg-red-50';
       default: return 'border-gray-500 text-gray-700 bg-gray-50';
     }
@@ -135,7 +135,7 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
             )}
 
             {address.public ? (
-              <Badge variant="outline" className="border-blue-500 text-blue-700">
+              <Badge variant="outline" className="border-primary text-primary">
                 <Globe className="h-3 w-3 mr-1" />
                 {t('public')}
               </Badge>

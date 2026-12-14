@@ -59,7 +59,7 @@ interface PublicAccessPortalProps {
 
 const getAddressTypeBorderColor = (addressType: string) => {
   switch (addressType?.toLowerCase()) {
-    case 'residential': return 'border-l-blue-500';
+    case 'residential': return 'border-l-primary';
     case 'commercial': case 'business': return 'border-l-emerald-500';
     case 'government': case 'institutional': return 'border-l-amber-500';
     default: return 'border-l-primary';

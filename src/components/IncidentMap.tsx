@@ -345,7 +345,7 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident }: Incident
               <span>Medium Priority</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+              <div className="w-3 h-3 bg-primary rounded-full"></div>
               <span>Low Priority</span>
             </div>
           </div>
@@ -365,11 +365,11 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident }: Incident
           </div>
           <div className="text-red-500 text-xs">High Priority</div>
         </div>
-        <div className="text-center p-2 bg-blue-50 rounded">
-          <div className="text-blue-600 font-semibold">
+        <div className="text-center p-2 bg-primary/5 rounded">
+          <div className="text-primary font-semibold">
             {incidents.filter(i => !['resolved', 'closed'].includes(i.status)).length}
           </div>
-          <div className="text-blue-500 text-xs">Active</div>
+          <div className="text-primary text-xs">Active</div>
         </div>
         <div className="text-center p-2 bg-green-50 rounded">
           <div className="text-green-600 font-semibold">

@@ -145,7 +145,7 @@ export const ReporterNotifications = () => {
       case 'acknowledgment':
         return <CheckCircle className="h-4 w-4 text-green-500" />;
       case 'status_update':
-        return <Clock className="h-4 w-4 text-blue-500" />;
+        return <Clock className="h-4 w-4 text-primary" />;
       case 'resolution':
         return <CheckCircle className="h-4 w-4 text-green-600" />;
       default:
@@ -227,7 +227,7 @@ export const ReporterNotifications = () => {
             
             return (
               <Collapsible key={notification.id} open={isExpanded} onOpenChange={() => toggleExpanded(notification.id)}>
-                <div className={`border rounded-lg ${!notification.read ? 'bg-blue-50 border-blue-200' : 'bg-white'}`}>
+                <div className={`border rounded-lg ${!notification.read ? 'bg-primary/5 border-primary/20' : 'bg-white'}`}>
                   <CollapsibleTrigger asChild>
                     <div className="p-4 cursor-pointer hover:bg-muted/50 transition-colors">
                       <div className="flex items-start justify-between">

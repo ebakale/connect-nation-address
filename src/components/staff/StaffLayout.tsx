@@ -52,15 +52,16 @@ const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeIt
   const name = (user?.user_metadata?.full_name as string | undefined) || user?.email?.split('@')[0];
 
   return (
-    <Sidebar className="border-r border-border">
-      <SidebarHeader className="border-b border-border px-4 py-3">
+    // Navy like the public website's menu bar, with a gold mark on the current page
+    <Sidebar className="border-r border-sidebar-border">
+      <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
         <div className="flex items-center gap-3">
-          <span className="rounded-lg bg-primary/10 p-1.5">
+          <span className="rounded-sm bg-white p-1.5">
             <img src="/lovable-uploads/ff1703fb-c7ab-498c-8bb5-931d66522fba.png" alt="" className="h-5 w-auto" />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{t('staffMenu.appName')}</p>
-            {name && <p className="truncate text-xs text-muted-foreground">{name}</p>}
+            <p className="truncate font-display text-lg leading-tight">{t('staffMenu.appName')}</p>
+            {name && <p className="truncate text-xs text-sidebar-foreground/70">{name}</p>}
           </div>
         </div>
       </SidebarHeader>
@@ -69,7 +70,7 @@ const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeIt
           <SidebarGroup key={area.key} className="py-1">
             {/* "My work" stands alone at the top and needs no heading */}
             {area.key !== 'work' && (
-              <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-widest">
+              <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sidebar-primary">
                 {t(area.label)}
               </SidebarGroupLabel>
             )}
@@ -80,7 +81,11 @@ const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeIt
                   const count = badges?.[menuItem.id];
                   return (
                     <SidebarMenuItem key={menuItem.id}>
-                      <SidebarMenuButton asChild isActive={menuItem.id === activeItemId}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={menuItem.id === activeItemId}
+                        className="rounded-sm text-sidebar-foreground/85 data-[active=true]:shadow-[inset_3px_0_0_hsl(var(--sidebar-primary))]"
+                      >
                         <Link
                           to={menuItem.to}
                           aria-current={menuItem.id === activeItemId ? 'page' : undefined}
@@ -100,7 +105,7 @@ const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeIt
         ))}
       </SidebarContent>
       {/* On phones the top bar has no room for these */}
-      <SidebarFooter className="border-t border-border md:hidden">
+      <SidebarFooter className="border-t border-sidebar-border md:hidden">
         <div className="flex items-center justify-between gap-2 px-2">
           <LanguageSwitcher />
           <div className="flex items-center gap-1">
@@ -118,11 +123,11 @@ const StaffTopBar = ({ title }: { title: string }) => {
   const { signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/50 bg-background/95 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 lg:px-6">
         <div className="flex min-w-0 items-center gap-2">
           <SidebarTrigger className="-ml-1 shrink-0" aria-label={t('navigation.menu')} />
-          <h1 className="truncate text-sm font-bold sm:text-base">{title}</h1>
+          <h1 className="truncate font-display text-lg text-foreground sm:text-xl">{title}</h1>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <StaffSearch />

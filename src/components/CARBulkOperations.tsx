@@ -231,7 +231,7 @@ export function CARBulkOperations() {
 
   const getStatusBadge = (status: BulkOperation['status']) => {
     switch (status) {
-      case 'running': return <Badge variant="outline" className="text-blue-600">Running</Badge>;
+      case 'running': return <Badge variant="outline" className="text-primary">Running</Badge>;
       case 'completed': return <Badge variant="outline" className="text-green-600">Completed</Badge>;
       case 'error': return <Badge variant="destructive">Error</Badge>;
       default: return <Badge variant="outline">Pending</Badge>;

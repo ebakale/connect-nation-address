@@ -220,7 +220,7 @@ export const UnitsOverview: React.FC<UnitsOverviewProps> = ({ onClose }) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'available': return 'bg-green-500';
-      case 'dispatched': return 'bg-blue-500';
+      case 'dispatched': return 'bg-primary';
       case 'busy': return 'bg-yellow-500';
       case 'unavailable': return 'bg-red-500';
       default: return 'bg-gray-500';
@@ -363,24 +363,24 @@ export const UnitsOverview: React.FC<UnitsOverviewProps> = ({ onClose }) => {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Shield className="h-4 w-4 text-blue-600" />
+              <Shield className="h-4 w-4 text-primary" />
               {t('unitsOverview.stats.totalUnits')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{stats.totalUnits}</div>
+            <div className="text-2xl font-bold text-primary">{stats.totalUnits}</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Users className="h-4 w-4 text-purple-600" />
+              <Users className="h-4 w-4 text-gold" />
               {t('unitsOverview.stats.totalOfficers')}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-purple-600">{stats.totalOfficers}</div>
+            <div className="text-2xl font-bold text-gold">{stats.totalOfficers}</div>
           </CardContent>
         </Card>
 

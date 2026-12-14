@@ -231,7 +231,7 @@ export function BusinessDirectory() {
                                 </Badge>
                               )}
                               {business.is_public_service && (
-                                <Badge className="bg-blue-600 hover:bg-blue-700 text-xs gap-1">
+                                <Badge className="bg-primary hover:bg-primary/90 text-xs gap-1">
                                   <Shield className="h-3 w-3" />
                                   {t('search.publicService')}
                                 </Badge>
@@ -447,7 +447,7 @@ export function BusinessDirectory() {
                               </Badge>
                             ))}
                             {business.seasonal_operation && (
-                              <Badge variant="outline" className="gap-1 text-blue-600 border-blue-600">
+                              <Badge variant="outline" className="gap-1 text-primary border-primary">
                                 <Clock className="h-3 w-3" />
                                 {t('registration.seasonalOperation')}
                               </Badge>

@@ -228,7 +228,7 @@ const TrackDelivery: React.FC = () => {
             {/* Empty State (only when no search has been performed and no error) */}
             {!notFound && (
               <div className="text-center py-8 space-y-3">
-                <div className="mx-auto w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center">
+                <div className="mx-auto w-16 h-16 rounded-md bg-primary/5 flex items-center justify-center">
                   <Package className="h-8 w-8 text-primary/40" />
                 </div>
                 <div>

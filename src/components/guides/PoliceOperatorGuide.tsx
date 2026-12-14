@@ -43,9 +43,9 @@ export function PoliceOperatorGuide() {
           <h3 className="font-semibold mt-4">{t('guides.policeOperator.unitStatus')}</h3>
           <ul className="space-y-1 ml-4">
             <li><strong className="text-green-600">{t('guides.policeOperator.available')}</strong>{' '}{t('guides.policeOperator.readyForDispatch')}</li>
-            <li><strong className="text-blue-600">{t('guides.policeOperator.enRoute')}</strong>{' '}{t('guides.policeOperator.travelingToIncident')}</li>
+            <li><strong className="text-primary">{t('guides.policeOperator.enRoute')}</strong>{' '}{t('guides.policeOperator.travelingToIncident')}</li>
             <li><strong className="text-yellow-600">{t('guides.policeOperator.onScene')}</strong>{' '}{t('guides.policeOperator.atIncidentLocation')}</li>
-            <li><strong className="text-purple-600">{t('guides.policeOperator.busy')}</strong>{' '}{t('guides.policeOperator.engagedInIncident')}</li>
+            <li><strong className="text-gold">{t('guides.policeOperator.busy')}</strong>{' '}{t('guides.policeOperator.engagedInIncident')}</li>
             <li><strong className="text-red-600">{t('guides.policeOperator.offline')}</strong>{' '}{t('guides.policeOperator.notAvailableForDispatch')}</li>
           </ul>
         </div>

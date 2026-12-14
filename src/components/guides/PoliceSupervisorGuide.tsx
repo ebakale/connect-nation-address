@@ -188,7 +188,7 @@ export function PoliceSupervisorGuide() {
           <h3 className="font-semibold mt-4">{t('guides.policeSupervisor.backupRequestStatuses')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
             <li><span className="text-yellow-600 font-medium">{t('guides.policeSupervisor.pending')}</span>{' '}{t('guides.policeSupervisor.awaitingSupervisorReview')}</li>
-            <li><span className="text-blue-600 font-medium">{t('guides.policeSupervisor.acknowledged')}</span>{' '}{t('guides.policeSupervisor.requestHasBeenSeen')}</li>
+            <li><span className="text-primary font-medium">{t('guides.policeSupervisor.acknowledged')}</span>{' '}{t('guides.policeSupervisor.requestHasBeenSeen')}</li>
             <li><span className="text-amber-600 font-medium">{t('guides.policeSupervisor.escalated')}</span>{' '}{t('guides.policeSupervisor.dispatcherEscalatedForApproval')}</li>
             <li><span className="text-green-600 font-medium">{t('guides.policeSupervisor.approved')}</span>{' '}{t('guides.policeSupervisor.backupDispatched')}</li>
             <li><span className="text-red-600 font-medium">{t('guides.policeSupervisor.denied')}</span>{' '}{t('guides.policeSupervisor.requestRejectedWithReason')}</li>

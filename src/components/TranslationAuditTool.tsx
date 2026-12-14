@@ -364,10 +364,10 @@ export function TranslationAuditTool() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-blue-600">Empty</CardTitle>
+            <CardTitle className="text-sm font-medium text-primary">Empty</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{stats.empty}</div>
+            <div className="text-2xl font-bold text-primary">{stats.empty}</div>
           </CardContent>
         </Card>
       </div>
@@ -627,23 +627,23 @@ export function TranslationAuditTool() {
                   <h3 className="font-semibold mb-2">Testing Checklist</h3>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
-                      <FileText className="w-4 h-4 text-blue-600 mt-1" />
+                      <FileText className="w-4 h-4 text-primary mt-1" />
                       <span>Navigate to /dashboard and check all tabs</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <FileText className="w-4 h-4 text-blue-600 mt-1" />
+                      <FileText className="w-4 h-4 text-primary mt-1" />
                       <span>Switch between EN, ES, and FR languages</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <FileText className="w-4 h-4 text-blue-600 mt-1" />
+                      <FileText className="w-4 h-4 text-primary mt-1" />
                       <span>Look for any text still in English when FR/ES is selected</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <FileText className="w-4 h-4 text-blue-600 mt-1" />
+                      <FileText className="w-4 h-4 text-primary mt-1" />
                       <span>Check for "address:" or "common:" prefixes in displayed text</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <FileText className="w-4 h-4 text-blue-600 mt-1" />
+                      <FileText className="w-4 h-4 text-primary mt-1" />
                       <span>Verify uppercase database values (PRIMARY, RESIDENTIAL) are translated</span>
                     </li>
                   </ul>
@@ -669,13 +669,13 @@ export function TranslationAuditTool() {
 
           {/* Summary Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Card className="border-l-4 border-l-purple-500">
+            <Card className="border-l-4 border-l-gold">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium">Orphaned Keys</CardTitle>
                 <CardDescription>Keys in ES/FR but NOT in EN</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-purple-600">{structuralReport.totalOrphaned}</div>
+                <div className="text-2xl font-bold text-gold">{structuralReport.totalOrphaned}</div>
                 <p className="text-xs text-muted-foreground mt-1">May need removal or addition to EN</p>
               </CardContent>
             </Card>
@@ -689,13 +689,13 @@ export function TranslationAuditTool() {
                 <p className="text-xs text-muted-foreground mt-1">Need Spanish translation</p>
               </CardContent>
             </Card>
-            <Card className="border-l-4 border-l-blue-500">
+            <Card className="border-l-4 border-l-primary">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium">Missing from FR</CardTitle>
                 <CardDescription>Keys in EN but NOT in FR</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-blue-600">{structuralReport.totalMissingFR}</div>
+                <div className="text-2xl font-bold text-primary">{structuralReport.totalMissingFR}</div>
                 <p className="text-xs text-muted-foreground mt-1">Need French translation</p>
               </CardContent>
             </Card>
@@ -719,9 +719,9 @@ export function TranslationAuditTool() {
                       <th className="text-right py-2 px-2">EN Keys</th>
                       <th className="text-right py-2 px-2">ES Keys</th>
                       <th className="text-right py-2 px-2">FR Keys</th>
-                      <th className="text-right py-2 px-2 text-purple-600">Orphaned</th>
+                      <th className="text-right py-2 px-2 text-gold">Orphaned</th>
                       <th className="text-right py-2 px-2 text-orange-600">Missing ES</th>
-                      <th className="text-right py-2 px-2 text-blue-600">Missing FR</th>
+                      <th className="text-right py-2 px-2 text-primary">Missing FR</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -733,7 +733,7 @@ export function TranslationAuditTool() {
                         <td className="text-right py-2 px-2">{ns.frCount}</td>
                         <td className="text-right py-2 px-2">
                           {ns.orphanedCount > 0 && (
-                            <Badge variant="outline" className="text-purple-600">{ns.orphanedCount}</Badge>
+                            <Badge variant="outline" className="text-gold">{ns.orphanedCount}</Badge>
                           )}
                         </td>
                         <td className="text-right py-2 px-2">
@@ -743,7 +743,7 @@ export function TranslationAuditTool() {
                         </td>
                         <td className="text-right py-2 px-2">
                           {ns.missingFRCount > 0 && (
-                            <Badge variant="outline" className="text-blue-600">{ns.missingFRCount}</Badge>
+                            <Badge variant="outline" className="text-primary">{ns.missingFRCount}</Badge>
                           )}
                         </td>
                       </tr>
@@ -756,9 +756,9 @@ export function TranslationAuditTool() {
 
           {/* Orphaned Keys Detail */}
           {structuralReport.orphanedKeys.length > 0 && (
-            <Card className="border-purple-200">
+            <Card className="border-gold/20">
               <CardHeader>
-                <CardTitle className="text-purple-700">Orphaned Keys (ES/FR only, not in EN)</CardTitle>
+                <CardTitle className="text-gold">Orphaned Keys (ES/FR only, not in EN)</CardTitle>
                 <CardDescription>
                   These keys exist in Spanish or French files but have no English equivalent. 
                   Either add them to EN or remove them from ES/FR.
@@ -768,9 +768,9 @@ export function TranslationAuditTool() {
                 <ScrollArea className="h-[300px]">
                   <div className="space-y-2">
                     {structuralReport.orphanedKeys.slice(0, 100).map((item, idx) => (
-                      <div key={idx} className="p-2 bg-purple-50 rounded border border-purple-100">
+                      <div key={idx} className="p-2 bg-gold/5 rounded border border-gold/20">
                         <div className="flex items-center gap-2">
-                          <code className="text-xs font-mono bg-purple-100 px-1 rounded">{item.namespace}:{item.key}</code>
+                          <code className="text-xs font-mono bg-gold/10 px-1 rounded">{item.namespace}:{item.key}</code>
                           <Badge variant="secondary" className="text-xs">{item.existsIn.join(', ')}</Badge>
                         </div>
                         <p className="text-xs text-muted-foreground mt-1 truncate">{item.value}</p>
@@ -818,9 +818,9 @@ export function TranslationAuditTool() {
 
           {/* Missing from FR Detail */}
           {structuralReport.missingFromFR.length > 0 && (
-            <Card className="border-blue-200">
+            <Card className="border-primary/20">
               <CardHeader>
-                <CardTitle className="text-blue-700">Missing French Translations</CardTitle>
+                <CardTitle className="text-primary">Missing French Translations</CardTitle>
                 <CardDescription>
                   These keys exist in English but need French translations.
                 </CardDescription>
@@ -829,8 +829,8 @@ export function TranslationAuditTool() {
                 <ScrollArea className="h-[300px]">
                   <div className="space-y-2">
                     {structuralReport.missingFromFR.slice(0, 100).map((item, idx) => (
-                      <div key={idx} className="p-2 bg-blue-50 rounded border border-blue-100">
-                        <code className="text-xs font-mono bg-blue-100 px-1 rounded">{item.namespace}:{item.key}</code>
+                      <div key={idx} className="p-2 bg-primary/5 rounded border border-primary/20">
+                        <code className="text-xs font-mono bg-primary/10 px-1 rounded">{item.namespace}:{item.key}</code>
                         <p className="text-xs text-muted-foreground mt-1 truncate">EN: {item.enValue}</p>
                       </div>
                     ))}

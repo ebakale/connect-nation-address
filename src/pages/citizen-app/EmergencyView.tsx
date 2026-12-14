@@ -19,11 +19,11 @@ export const EmergencyView = ({ app }: { app: CitizenAppContext }) => {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold tracking-tight text-destructive">{t('citizenApp.emergency')}</h1>
 
-      <section className="space-y-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-5">
+      <section className="space-y-3 rounded-md border border-destructive/30 bg-destructive/5 p-5">
         <p className="text-sm font-medium">{t('citizenApp.callHint')}</p>
         <a
           href="tel:112"
-          className="flex h-14 items-center justify-center gap-2 rounded-xl bg-destructive text-lg font-bold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2"
+          className="flex h-14 items-center justify-center gap-2 rounded-md bg-destructive text-lg font-bold text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2"
         >
           <Phone className="h-5 w-5" aria-hidden="true" />
           {t('citizenApp.callNow')}

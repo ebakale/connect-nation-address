@@ -98,7 +98,7 @@ export function PostalSupervisorGuide() {
               <p className="text-sm text-muted-foreground">{t('guides.postalSupervisor.codNotYetCollected')}</p>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-blue-600">{t('guides.postalSupervisor.collected')}</h4>
+              <h4 className="font-semibold text-primary">{t('guides.postalSupervisor.collected')}</h4>
               <p className="text-sm text-muted-foreground">{t('guides.postalSupervisor.agentHasCashNotRemitted')}</p>
             </div>
             <div className="border p-3 rounded-lg">
@@ -240,7 +240,7 @@ export function PostalSupervisorGuide() {
           <h3 className="font-semibold mt-4">{t('guides.postalSupervisor.agentMetrics')}</h3>
           <div className="grid md:grid-cols-3 gap-4 mt-2">
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-blue-600">{t('guides.postalSupervisor.deliveries')}</h4>
+              <h4 className="font-semibold text-primary">{t('guides.postalSupervisor.deliveries')}</h4>
               <ul className="text-sm mt-1 space-y-1">
                 <li>{t('guides.postalSupervisor.totalAssigned')}</li>
                 <li>{t('guides.postalSupervisor.completedToday')}</li>
@@ -256,7 +256,7 @@ export function PostalSupervisorGuide() {
               </ul>
             </div>
             <div className="border p-3 rounded-lg">
-              <h4 className="font-semibold text-purple-600">{t('guides.postalSupervisor.quality')}</h4>
+              <h4 className="font-semibold text-gold">{t('guides.postalSupervisor.quality')}</h4>
               <ul className="text-sm mt-1 space-y-1">
                 <li>{t('guides.postalSupervisor.proofCaptureRate')}</li>
                 <li>{t('guides.postalSupervisor.customerComplaints')}</li>

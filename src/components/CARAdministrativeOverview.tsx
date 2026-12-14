@@ -335,14 +335,14 @@ export function CARAdministrativeOverview() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-blue-500" />
+                      <Building2 className="h-4 w-4 text-primary" />
                       <span className="text-sm">{t('admin:carAdministrativeOverview.primaryAddresses')}</span>
                     </div>
                     <Badge variant="outline">{stats.primaryAddresses}</Badge>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-purple-500" />
+                      <MapPin className="h-4 w-4 text-gold" />
                       <span className="text-sm">{t('admin:carAdministrativeOverview.secondaryAddresses')}</span>
                     </div>
                     <Badge variant="outline">{stats.secondaryAddresses}</Badge>
@@ -425,7 +425,7 @@ export function CARAdministrativeOverview() {
                       <CardDescription>{t('admin:carAdministrativeOverview.narLinkageSuccess')}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-3xl font-bold text-blue-600">{stats.verificationRate}%</div>
+                      <div className="text-3xl font-bold text-primary">{stats.verificationRate}%</div>
                       <Progress value={stats.verificationRate} className="mt-2" />
                     </CardContent>
                   </Card>
@@ -436,7 +436,7 @@ export function CARAdministrativeOverview() {
                       <CardDescription>{t('admin:carAdministrativeOverview.activeVsTotalAddresses')}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-3xl font-bold text-purple-600">
+                      <div className="text-3xl font-bold text-gold">
                         {stats.totalAddresses > 0 ? Math.round((stats.activeAddresses / stats.totalAddresses) * 100) : 0}%
                       </div>
                       <Progress 

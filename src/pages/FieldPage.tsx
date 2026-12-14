@@ -81,15 +81,15 @@ const FieldPage = () => {
       {tab === 'me' ? (
         <main className="flex-1 space-y-4 px-4 py-5">
           <h1 className="text-2xl font-bold">{t('fieldMode.me')}</h1>
-          <div className="rounded-2xl border border-border bg-background p-4">
+          <div className="rounded-md border border-border bg-card p-4">
             <p className="font-semibold">{(user?.user_metadata?.full_name as string | undefined) || user?.email}</p>
             {field.unit && <p className="text-sm text-muted-foreground">{field.unit.name} · {field.unit.code}</p>}
           </div>
-          <nav className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
+          <nav className="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
             <MeLink to="/work" icon={<ClipboardList className="h-5 w-5" />}>{t('fieldMode.fullApp')}</MeLink>
             <MeLink to="/dashboard?view=profile" icon={<User className="h-5 w-5" />}>{t('fieldMode.profile')}</MeLink>
           </nav>
-          <div className="flex items-center justify-between rounded-2xl border border-border bg-background p-4">
+          <div className="flex items-center justify-between rounded-md border border-border bg-card p-4">
             <span className="text-sm font-medium">{t('fieldMode.language')}</span>
             <LanguageSwitcher />
           </div>
@@ -114,7 +114,7 @@ const FieldPage = () => {
           </header>
 
           {field.problems.map((problem) => (
-            <div key={problem.id} role="alert" className="flex items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
+            <div key={problem.id} role="alert" className="flex items-start gap-3 rounded-md border border-destructive/40 bg-destructive/5 p-4 text-sm">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
               <div className="flex-1 space-y-1">
                 <p className="font-semibold">
@@ -159,7 +159,7 @@ const FieldPage = () => {
           {comingUp.length > 0 && (
             <section className="space-y-2">
               <h2 className="px-1 text-sm font-semibold text-muted-foreground">{t('fieldMode.comingUp')}</h2>
-              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
+              <ul className="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
                 {comingUp.map((item) => (
                   <li key={`${item.kind}:${item.id}`}>
                     <button
@@ -188,7 +188,7 @@ const FieldPage = () => {
           {done.length > 0 && (
             <section className="space-y-2">
               <h2 className="px-1 text-sm font-semibold text-muted-foreground">{t('fieldMode.doneToday')}</h2>
-              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
+              <ul className="divide-y divide-border overflow-hidden rounded-md border border-border bg-card">
                 {done.map((item) => (
                   <li key={`${item.kind}:${item.id}`} className="flex items-center gap-3 px-4 py-3 text-sm">
                     {['delivered', 'resolved', 'closed'].includes(item.status)
@@ -246,9 +246,9 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
 }) => {
   const { t } = useTranslation();
   const route = directions(item);
-  const big = 'h-[52px] rounded-xl text-base font-bold';
+  const big = 'h-[52px] rounded-md text-base font-bold';
   return (
-    <section aria-labelledby="field-next" className="space-y-3 rounded-3xl border border-border bg-background p-5 shadow-sm" data-testid="field-next">
+    <section aria-labelledby="field-next" className="space-y-3 rounded-md border border-border bg-card p-5 shadow-sm" data-testid="field-next">
       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
         <span id="field-next" className={item.kind === 'incident' ? 'text-destructive' : 'text-primary'}>
           {item.kind === 'incident'
@@ -278,7 +278,7 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
       )}
 
       {item.kind === 'delivery' && item.needsFullScreen ? (
-        <div className="space-y-2 rounded-xl bg-muted p-3 text-sm">
+        <div className="space-y-2 rounded-md bg-muted p-3 text-sm">
           <p>{t(`fieldMode.needs.${item.needsFullScreen}`)}</p>
           <Button asChild variant="outline" className="h-12 w-full">
             <Link to="/postal?tab=my-deliveries">{t('fieldMode.openDeliveryScreen')}</Link>
@@ -429,7 +429,7 @@ const BottomBar = ({ tab }: { tab: 'today' | 'me' }) => {
 };
 
 const Empty = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border bg-background px-6 py-10 text-center text-sm text-muted-foreground">
+  <div className="flex flex-col items-center gap-3 rounded-md border border-dashed border-border bg-card px-6 py-10 text-center text-sm text-muted-foreground">
     {children}
   </div>
 );

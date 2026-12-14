@@ -424,7 +424,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
       case 1: return 'bg-red-500';
       case 2: return 'bg-orange-500';
       case 3: return 'bg-yellow-500';
-      case 4: return 'bg-blue-500';
+      case 4: return 'bg-primary';
       default: return 'bg-gray-500';
     }
   };
@@ -434,7 +434,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
     switch (s) {
       case 'available': return 'bg-green-500';
       case 'busy': return 'bg-red-500';
-      case 'dispatched': return 'bg-blue-500';
+      case 'dispatched': return 'bg-primary';
       case 'maintenance': return 'bg-yellow-500';
       default: return 'bg-gray-500';
     }

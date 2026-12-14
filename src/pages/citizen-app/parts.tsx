@@ -41,7 +41,7 @@ interface RowProps {
 export const ActionRow = ({ icon: Icon, title, hint, to, onClick, disabled }: RowProps) => {
   const body = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 text-left">
@@ -52,7 +52,7 @@ export const ActionRow = ({ icon: Icon, title, hint, to, onClick, disabled }: Ro
     </>
   );
   const className =
-    'flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 transition-colors hover:bg-muted/40 disabled:opacity-50';
+    'flex min-h-[64px] w-full items-center gap-3 rounded-md border border-border bg-card p-3 transition-colors hover:bg-muted/40 disabled:opacity-50';
   return to ? (
     <Link to={to} className={className}>{body}</Link>
   ) : (

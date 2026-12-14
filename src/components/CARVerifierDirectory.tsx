@@ -245,7 +245,7 @@ export function CARVerifierDirectory() {
 
   const getDomainBadge = (domain: string) => {
     if (domain === 'both') {
-      return <Badge variant="default" className="bg-purple-600">{t('admin:verifierDirectory.domainBoth')}</Badge>;
+      return <Badge variant="default" className="bg-gold">{t('admin:verifierDirectory.domainBoth')}</Badge>;
     }
     return <Badge variant="secondary">{t('admin:verifierDirectory.domainCAR')}</Badge>;
   };

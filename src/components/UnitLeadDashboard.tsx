@@ -192,7 +192,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
       case 1: return 'bg-red-500';
       case 2: return 'bg-orange-500';
       case 3: return 'bg-yellow-500';
-      default: return 'bg-blue-500';
+      default: return 'bg-primary';
     }
   };
 
@@ -244,7 +244,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-blue-600" />
+              <Users className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.teamMembers')}</p>
                 <p className="text-2xl font-bold">{unitStats.totalMembers}</p>
@@ -280,7 +280,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-purple-600" />
+              <Clock className="h-5 w-5 text-gold" />
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.avgResponse')}</p>
                 <p className="text-2xl font-bold">{unitStats.responseTime}m</p>
@@ -416,7 +416,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <div className={`w-2 h-2 rounded-full ${
-                              comm.type === 'incoming' ? 'bg-blue-500' : 'bg-green-500'
+                              comm.type === 'incoming' ? 'bg-primary' : 'bg-green-500'
                             }`} />
                             <span className="font-medium text-sm">
                               {comm.type === 'incoming' ? t('unitLeadDashboard.dispatch') : t('unitLeadDashboard.unit')}

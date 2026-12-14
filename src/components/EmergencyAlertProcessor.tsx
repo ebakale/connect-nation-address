@@ -37,8 +37,8 @@ interface EmergencyAlertProcessorProps {
 
 const QUICK_TYPES = [
   { value: 'fire', icon: Flame, label: 'Fire', color: 'text-orange-600 bg-orange-50 border-orange-200 hover:bg-orange-100' },
-  { value: 'medical', icon: Heart, label: 'Medical', color: 'text-pink-600 bg-pink-50 border-pink-200 hover:bg-pink-100' },
-  { value: 'police', icon: Shield, label: 'Police', color: 'text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100' },
+  { value: 'medical', icon: Heart, label: 'Medical', color: 'text-gold bg-gold/5 border-gold/20 hover:bg-gold/10' },
+  { value: 'police', icon: Shield, label: 'Police', color: 'text-primary bg-primary/5 border-primary/20 hover:bg-primary/10' },
   { value: 'accident', icon: Car, label: 'Accident', color: 'text-amber-600 bg-amber-50 border-amber-200 hover:bg-amber-100' },
 ];
 

@@ -218,7 +218,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
       case 1: return 'bg-red-100 text-red-800 border-red-200';
       case 2: return 'bg-orange-100 text-orange-800 border-orange-200';
       case 3: return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 4: return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 4: return 'bg-primary/10 text-primary border-primary/20';
       case 5: return 'bg-gray-100 text-gray-800 border-gray-200';
       default: return 'bg-gray-100 text-gray-800 border-gray-200';
     }
@@ -453,7 +453,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                   </div>
                   {/* Show location if available */}
                   {incident.incident_uac && (
-                    <div className="text-xs text-blue-600 font-mono truncate max-w-full">
+                    <div className="text-xs text-primary font-mono truncate max-w-full">
                       📍 {incident.incident_uac}
                     </div>
                   )}

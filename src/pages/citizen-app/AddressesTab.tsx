@@ -39,7 +39,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
   const AddressCard = ({ address, kind }: { address: CitizenAddress; kind: string }) => {
     const onMap = toMapAddress(address);
     return (
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+      <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3">
         <div className="min-w-0 flex-1 space-y-1">
           <p className="break-all font-mono text-sm font-semibold">{address.uac}</p>
           {address.street && <p className="truncate text-xs text-muted-foreground">{address.street}, {address.city}</p>}

@@ -54,9 +54,9 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
     }
     
     switch (role) {
-      case 'lieutenant': return <Star className="h-4 w-4 text-blue-600" />;
+      case 'lieutenant': return <Star className="h-4 w-4 text-primary" />;
       case 'sergeant': return <Award className="h-4 w-4 text-green-600" />;
-      case 'corporal': return <Shield className="h-4 w-4 text-purple-600" />;
+      case 'corporal': return <Shield className="h-4 w-4 text-gold" />;
       case 'senior_officer': return <Activity className="h-4 w-4 text-orange-600" />;
       default: return <User className="h-4 w-4 text-muted-foreground" />;
     }
@@ -301,11 +301,11 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
               <p className="text-sm text-muted-foreground">{t('unitMemberManager.teamAvailability')}</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold text-blue-600">8.5m</p>
+              <p className="text-2xl font-bold text-primary">8.5m</p>
               <p className="text-sm text-muted-foreground">{t('unitMemberManager.avgResponseTime')}</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold text-purple-600">12</p>
+              <p className="text-2xl font-bold text-gold">12</p>
               <p className="text-sm text-muted-foreground">{t('unitMemberManager.incidentsToday')}</p>
             </div>
           </div>

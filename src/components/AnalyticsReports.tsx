@@ -444,7 +444,7 @@ export const AnalyticsReports = () => {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl sm:text-2xl font-bold text-blue-600">{addressStats.public.toLocaleString()}</div>
+            <div className="text-xl sm:text-2xl font-bold text-primary">{addressStats.public.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
               {t('dashboard:publiclyAccessible')}
             </p>

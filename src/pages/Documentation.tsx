@@ -473,7 +473,7 @@ const Documentation: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <div className="bg-purple-500/10 border border-purple-500/20 p-4 rounded-lg mt-4">
+                  <div className="bg-gold/10 border border-gold/20 p-4 rounded-lg mt-4">
                     <p className="text-sm"><strong>{t('page.uacIntegration')}</strong>{' '}{t('page.allDeliveriesUseVerifiedUac')}</p>
                   </div>
                 </CardContent>

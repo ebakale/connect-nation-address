@@ -385,7 +385,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'available': return 'bg-green-500';
-      case 'dispatched': return 'bg-blue-500';
+      case 'dispatched': return 'bg-primary';
       case 'busy': return 'bg-yellow-500';
       case 'unavailable': return 'bg-red-500';
       default: return 'bg-gray-500';
@@ -416,9 +416,9 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     if (isLead) return <Crown className="h-3 w-3 text-yellow-600" />;
     
     switch (role) {
-      case 'lieutenant': return <Star className="h-3 w-3 text-blue-600" />;
+      case 'lieutenant': return <Star className="h-3 w-3 text-primary" />;
       case 'sergeant': return <Award className="h-3 w-3 text-green-600" />;
-      case 'corporal': return <Shield className="h-3 w-3 text-purple-600" />;
+      case 'corporal': return <Shield className="h-3 w-3 text-gold" />;
       case 'senior_officer': return <User className="h-3 w-3 text-orange-600" />;
       default: return <User className="h-3 w-3 text-muted-foreground" />;
     }
@@ -634,11 +634,11 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitManagement.dispatched')}</p>
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-2xl font-bold text-primary">
                   {units.filter(u => u.status === 'dispatched').length}
                 </p>
               </div>
-              <Navigation className="h-5 w-5 text-blue-600" />
+              <Navigation className="h-5 w-5 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -648,11 +648,11 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitManagement.totalOfficers')}</p>
-                <p className="text-2xl font-bold text-purple-600">
+                <p className="text-2xl font-bold text-gold">
                   {units.reduce((total, unit) => total + unit.emergency_unit_members.length, 0)}
                 </p>
               </div>
-              <Users className="h-5 w-5 text-purple-600" />
+              <Users className="h-5 w-5 text-gold" />
             </div>
           </CardContent>
         </Card>

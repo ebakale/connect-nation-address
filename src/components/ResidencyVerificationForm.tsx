@@ -256,12 +256,12 @@ export const ResidencyVerificationForm = ({
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Legal Framework Information */}
           {legalFramework && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h3 className="font-medium text-blue-900 mb-2">Legal Framework</h3>
-              <p className="text-sm text-blue-700 mb-2">
+            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+              <h3 className="font-medium text-primary mb-2">Legal Framework</h3>
+              <p className="text-sm text-primary mb-2">
                 Jurisdiction: {legalFramework.jurisdiction}
               </p>
-              <p className="text-sm text-blue-700">
+              <p className="text-sm text-primary">
                 Data Retention Period: {legalFramework.data_retention_period} days
               </p>
             </div>
@@ -376,7 +376,7 @@ export const ResidencyVerificationForm = ({
                   </span>
                 )}
                 {editingVerification?.primary_document_url && !primaryDocument && (
-                  <span className="text-sm text-blue-600">
+                  <span className="text-sm text-primary">
                     ✓ Document already uploaded
                   </span>
                 )}

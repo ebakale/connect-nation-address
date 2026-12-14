@@ -56,8 +56,8 @@ export const ManagementTab = ({ police }: { police: PoliceDashboardContext }) =>
               <Card className="cursor-pointer hover:shadow-md transition-all hover:-translate-y-1">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-500/10 rounded-lg">
-                      <Shield className="h-5 w-5 text-blue-500" />
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <Shield className="h-5 w-5 text-primary" />
                     </div>
                     <div>
                         <h4 className="font-medium">Police Operations Module Overview</h4>

@@ -194,9 +194,9 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
               logs
                 .filter(log => log.action === 'field_note_added')
                 .map((log, index) => (
-                  <div key={log.id || index} className="p-3 bg-blue-50 border border-blue-200 rounded">
+                  <div key={log.id || index} className="p-3 bg-primary/5 border border-primary/20 rounded">
                     <div className="flex justify-between items-start mb-1">
-                      <span className="text-xs text-blue-600 font-medium">
+                      <span className="text-xs text-primary font-medium">
                         {userNames[log.user_id] || t('incidentDetails.unknownOfficer')}
                       </span>
                       <span className="text-xs text-muted-foreground">

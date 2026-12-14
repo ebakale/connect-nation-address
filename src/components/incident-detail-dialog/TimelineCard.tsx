@@ -14,7 +14,7 @@ export const TimelineCard = ({ view }: { view: IncidentDetailDialogContext }) =>
       <CardContent>
         <div className="space-y-2 text-sm">
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-blue-600" />
+            <Clock className="h-4 w-4 text-primary" />
             <span className="font-medium">{t('incidentDetails.reported')}:</span>
             <span>{new Date(incident.reported_at).toLocaleString()}</span>
           </div>
@@ -27,7 +27,7 @@ export const TimelineCard = ({ view }: { view: IncidentDetailDialogContext }) =>
           )}
           {incident.responded_at && (
             <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-purple-600" />
+              <Shield className="h-4 w-4 text-gold" />
               <span className="font-medium">{t('incidentDetails.responded')}:</span>
               <span>{new Date(incident.responded_at).toLocaleString()}</span>
             </div>

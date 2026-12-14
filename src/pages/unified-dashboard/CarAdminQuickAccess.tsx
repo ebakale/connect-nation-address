@@ -34,7 +34,7 @@ export const CarAdminQuickAccess = ({ dashboard }: { dashboard: UnifiedDashboard
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-blue-500">
+            <Card className="border-l-4 border-l-primary">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{t('dashboard:residencyVerifications')}</CardTitle>
                 <Shield className="h-4 w-4 text-info" />

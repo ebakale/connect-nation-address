@@ -11,9 +11,9 @@ export const CitizenQuickActions = ({ dashboard }: { dashboard: UnifiedDashboard
   return (
     <Link
       to="/citizen"
-      className="col-span-full flex min-h-[64px] items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-muted/40"
+      className="col-span-full flex min-h-[64px] items-center gap-3 rounded-md border border-border bg-card p-4 transition-colors hover:bg-muted/40"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
         <Smartphone className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">

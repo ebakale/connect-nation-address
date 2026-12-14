@@ -199,9 +199,9 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
             </div>
           </div>
 
-          <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs">
-            <h4 className="font-medium text-blue-900 mb-2">{t('autoVerificationCriteria')}</h4>
-            <div className="text-blue-800 space-y-1">
+          <div className="p-3 bg-primary/5 border border-primary/20 rounded-lg text-xs">
+            <h4 className="font-medium text-primary mb-2">{t('autoVerificationCriteria')}</h4>
+            <div className="text-primary space-y-1">
               <p>• <strong>{t('autoApprove')}:</strong> {t('scoreGreaterEqual85')}</p>
               <p>• <strong>{t('flagForRejection')}:</strong> {t('scoreLess50')}</p>
               <p>• <strong>{t('manualReview')}:</strong> {t('allOtherCases')}</p>
@@ -319,7 +319,7 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
                 <div className="text-sm text-muted-foreground">{t('manualReview')}</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600">{batchResult.processed}</div>
+                <div className="text-2xl font-bold text-primary">{batchResult.processed}</div>
                 <div className="text-sm text-muted-foreground">{t('totalProcessed')}</div>
               </div>
             </div>

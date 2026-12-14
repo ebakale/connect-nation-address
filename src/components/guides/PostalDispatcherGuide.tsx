@@ -104,8 +104,8 @@ export function PostalDispatcherGuide() {
               <h4 className="font-semibold">{t('guides.postalDispatcher.pickupStatuses')}</h4>
               <ul className="text-sm mt-2 space-y-1">
                 <li><span className="text-yellow-600">●</span>{' '}{t('guides.postalDispatcher.pendingAwaitingScheduling')}</li>
-                <li><span className="text-blue-600">●</span>{' '}{t('guides.postalDispatcher.scheduledDateTimeConfirmed')}</li>
-                <li><span className="text-purple-600">●</span>{' '}{t('guides.postalDispatcher.assignedAgentAssigned')}</li>
+                <li><span className="text-primary">●</span>{' '}{t('guides.postalDispatcher.scheduledDateTimeConfirmed')}</li>
+                <li><span className="text-gold">●</span>{' '}{t('guides.postalDispatcher.assignedAgentAssigned')}</li>
                 <li><span className="text-orange-600">●</span>{' '}{t('guides.postalDispatcher.enRouteAgentOnThe')}</li>
                 <li><span className="text-green-600">●</span>{' '}{t('guides.postalDispatcher.completedPackagesCollected')}</li>
               </ul>
@@ -148,7 +148,7 @@ export function PostalDispatcherGuide() {
             <h4 className="font-semibold">{t('guides.postalDispatcher.returnStatuses')}</h4>
             <ul className="text-sm mt-2 space-y-1">
               <li><span className="text-yellow-600">●</span>{' '}{t('guides.postalDispatcher.initiatedReturnRequested')}</li>
-              <li><span className="text-blue-600">●</span>{' '}{t('guides.postalDispatcher.labelGeneratedReturnLabelCreated')}</li>
+              <li><span className="text-primary">●</span>{' '}{t('guides.postalDispatcher.labelGeneratedReturnLabelCreated')}</li>
               <li><span className="text-orange-600">●</span>{' '}{t('guides.postalDispatcher.inTransitBeingReturned')}</li>
               <li><span className="text-green-600">●</span>{' '}{t('guides.postalDispatcher.receivedBackAtOriginOffice')}</li>
               <li><span className="text-gray-600">●</span>{' '}{t('guides.postalDispatcher.processedReturnCompleted')}</li>

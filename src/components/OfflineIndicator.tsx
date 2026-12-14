@@ -66,7 +66,7 @@ export const OfflineIndicator = () => {
   if (syncInProgress) {
     return (
       <div className="flex items-center gap-2">
-        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+        <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
           <RefreshCw className="w-3 h-3 mr-1 animate-spin" />
           Syncing
         </Badge>

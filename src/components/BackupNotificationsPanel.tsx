@@ -209,7 +209,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
       case 1: return 'bg-red-100 text-red-800';
       case 2: return 'bg-orange-100 text-orange-800';
       case 3: return 'bg-yellow-100 text-yellow-800';
-      case 4: return 'bg-blue-100 text-blue-800';
+      case 4: return 'bg-primary/10 text-primary';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -233,7 +233,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
       case 'approved':
         return <Badge className="bg-green-100 text-green-800"><CheckCircle className="h-3 w-3 mr-1" />{t('backupApproval.approved')}</Badge>;
       case 'acknowledged':
-        return <Badge className="bg-blue-100 text-blue-800"><Clock className="h-3 w-3 mr-1" />{t('backupApproval.acknowledged')}</Badge>;
+        return <Badge className="bg-primary/10 text-primary"><Clock className="h-3 w-3 mr-1" />{t('backupApproval.acknowledged')}</Badge>;
       case 'denied':
         return <Badge className="bg-red-100 text-red-800"><ShieldX className="h-3 w-3 mr-1" />{t('backupApproval.denied')}</Badge>;
       case 'pending':
@@ -270,7 +270,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
   const NotificationListItem = ({ notification, onClick }: { notification: BackupNotification; onClick: () => void }) => (
     <div
       className={`p-4 border rounded-lg cursor-pointer transition-all hover:bg-muted/50 ${
-        !notification.read ? 'bg-blue-50 border-blue-200' : ''
+        !notification.read ? 'bg-primary/5 border-primary/20' : ''
       } ${notification.is_officer_down || notification.metadata?.is_officer_down ? 'border-red-500 bg-red-50' : ''}`}
       onClick={onClick}
     >
@@ -338,7 +338,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
       {/* Header with unread count */}
       {unreadCount > 0 && (
         <div className="flex items-center justify-between">
-          <Badge variant="outline" className="text-blue-600">
+          <Badge variant="outline" className="text-primary">
             {unreadCount} {t('new')}
           </Badge>
         </div>

@@ -8,6 +8,10 @@
 /* ============================================
    GOVERNMENT DIGITAL ADDRESS PLATFORM
    Design System - Professional & Trustworthy
+
+   The whole app shares the public website's palette (tailwind.config.ts,
+   colors.site): ivory pages, navy and ink text, warm borders, gold accents,
+   square corners and serif headings (Source Serif 4, font-display).
    ============================================ */
 
 @layer base {
@@ -23,17 +27,17 @@
     --primary-dark: 215 90% 18%;
     
     /* ========================================
-       SECONDARY PALETTE - Muted Teal
-       Supportive, calm, professional
+       SECONDARY PALETTE - Warm ivory
+       Quiet surfaces and badges, as on the public website
        ======================================== */
-    --secondary: 175 45% 30%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 42 30% 90%;
+    --secondary-foreground: 215 84% 25%;
     
     /* ========================================
-       ACCENT - Subtle Blue Highlight
+       ACCENT - Warm highlight (hover, selected rows)
        ======================================== */
-    --accent: 210 40% 96%;
-    --accent-foreground: 215 85% 25%;
+    --accent: 42 30% 90%;
+    --accent-foreground: 215 84% 25%;
 
     /* ========================================
        SEMANTIC COLORS - Status & Feedback
@@ -49,9 +53,9 @@
     --warning-light: 38 92% 95%;
     
     /* Destructive - Reserved for errors/alerts ONLY */
-    --destructive: 0 72% 45%;
+    --destructive: 4 77% 40%;
     --destructive-foreground: 0 0% 100%;
-    --destructive-light: 0 72% 95%;
+    --destructive-light: 4 77% 95%;
 
     /* Info - Calm blue */
     --info: 210 80% 52%;
@@ -77,33 +81,33 @@
     /* ========================================
        BACKGROUND & SURFACE COLORS
        ======================================== */
-    --background: 0 0% 100%;
-    --foreground: 220 25% 15%;
+    --background: 45 33% 95%;
+    --foreground: 215 86% 17%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 15%;
+    --card-foreground: 215 86% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 15%;
+    --popover-foreground: 215 86% 17%;
 
     /* ========================================
        NEUTRAL COLORS - Borders, Inputs, Muted
        ======================================== */
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 215 85% 45%;
+    --border: 42 23% 86%;
+    --input: 42 23% 82%;
+    --ring: 215 84% 25%;
 
-    --muted: 220 15% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 42 25% 91%;
+    --muted-foreground: 215 15% 38%;
 
     /* ========================================
        CHART COLORS - Analytics
        ======================================== */
-    --chart-1: 215 85% 45%;
-    --chart-2: 152 60% 40%;
-    --chart-3: 38 92% 55%;
-    --chart-4: 175 45% 40%;
-    --chart-5: 280 60% 50%;
+    --chart-1: 215 84% 35%;
+    --chart-2: 41 62% 50%;
+    --chart-3: 152 50% 35%;
+    --chart-4: 4 65% 50%;
+    --chart-5: 215 20% 55%;
 
     /* ========================================
        STATUS BADGE COLORS
@@ -124,9 +128,9 @@
        ======================================== */
     --gradient-primary: linear-gradient(135deg, hsl(215 85% 25%), hsl(215 75% 35%));
     --gradient-success: linear-gradient(135deg, hsl(152 60% 32%), hsl(152 50% 42%));
-    --gradient-hero: linear-gradient(135deg, hsl(215 85% 25%), hsl(175 45% 30%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 15% 98%));
-    --gradient-subtle: linear-gradient(180deg, hsl(220 15% 98%), hsl(220 15% 96%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 86% 17%), hsl(215 84% 25%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(45 33% 98%));
+    --gradient-subtle: linear-gradient(180deg, hsl(45 33% 97%), hsl(45 33% 95%));
 
     /* ========================================
        SHADOWS - Subtle, Professional
@@ -140,39 +144,41 @@
     /* ========================================
        LAYOUT
        ======================================== */
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
     /* ========================================
        SIDEBAR
        ======================================== */
-    --sidebar-background: 220 20% 98%;
-    --sidebar-foreground: 220 25% 25%;
-    --sidebar-primary: 215 85% 25%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 215 85% 25%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 215 85% 45%;
+    /* Gold for text, icons and tints: dark gold here, bright gold in dark mode */
+    --gold: 41 80% 29%;
+    --sidebar-background: 215 86% 17%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 41 62% 56%;
+    --sidebar-primary-foreground: 215 86% 17%;
+    --sidebar-accent: 215 70% 24%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 60% 25%;
+    --sidebar-ring: 41 62% 56%;
   }
 
   /* ========================================
      LIGHT THEME (Default)
      ======================================== */
   .light {
-    --background: 0 0% 100%;
-    --foreground: 220 25% 15%;
+    --background: 45 33% 95%;
+    --foreground: 215 86% 17%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 15%;
+    --card-foreground: 215 86% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 15%;
+    --popover-foreground: 215 86% 17%;
 
     --primary: 215 85% 25%;
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 175 45% 30%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 42 30% 90%;
+    --secondary-foreground: 215 84% 25%;
 
     --success: 152 60% 32%;
     --success-foreground: 0 0% 100%;
@@ -180,40 +186,42 @@
     --warning: 38 92% 50%;
     --warning-foreground: 38 92% 10%;
 
-    --muted: 220 15% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 42 25% 91%;
+    --muted-foreground: 215 15% 38%;
 
-    --accent: 210 40% 96%;
-    --accent-foreground: 215 85% 25%;
+    --accent: 42 30% 90%;
+    --accent-foreground: 215 84% 25%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 4 77% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 215 85% 45%;
+    --border: 42 23% 86%;
+    --input: 42 23% 82%;
+    --ring: 215 84% 25%;
 
-    --chart-1: 215 85% 45%;
-    --chart-2: 152 60% 40%;
-    --chart-3: 38 92% 55%;
-    --chart-4: 175 45% 40%;
-    --chart-5: 280 60% 50%;
+    --chart-1: 215 84% 35%;
+    --chart-2: 41 62% 50%;
+    --chart-3: 152 50% 35%;
+    --chart-4: 4 65% 50%;
+    --chart-5: 215 20% 55%;
 
     --gradient-primary: linear-gradient(135deg, hsl(215 85% 25%), hsl(215 75% 35%));
     --gradient-success: linear-gradient(135deg, hsl(152 60% 32%), hsl(152 50% 42%));
-    --gradient-hero: linear-gradient(135deg, hsl(215 85% 25%), hsl(175 45% 30%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 86% 17%), hsl(215 84% 25%));
     
     --shadow-elegant: 0 1px 3px hsl(220 25% 15% / 0.08), 0 4px 12px hsl(220 25% 15% / 0.05);
     --shadow-card: 0 1px 2px hsl(220 25% 15% / 0.06), 0 2px 8px hsl(220 25% 15% / 0.04);
 
-    --sidebar-background: 220 20% 98%;
-    --sidebar-foreground: 220 25% 25%;
-    --sidebar-primary: 215 85% 25%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 215 85% 25%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 215 85% 45%;
+    /* Gold for text, icons and tints: dark gold here, bright gold in dark mode */
+    --gold: 41 80% 29%;
+    --sidebar-background: 215 86% 17%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 41 62% 56%;
+    --sidebar-primary-foreground: 215 86% 17%;
+    --sidebar-accent: 215 70% 24%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 60% 25%;
+    --sidebar-ring: 41 62% 56%;
   }
 
   /* ========================================
@@ -234,8 +242,8 @@
     --primary-light: 215 70% 65%;
     --primary-dark: 215 80% 40%;
 
-    --secondary: 175 40% 45%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 45 33% 92%;
 
     --accent: 215 30% 20%;
     --accent-foreground: 215 75% 70%;
@@ -248,7 +256,7 @@
     --warning-foreground: 38 90% 10%;
     --warning-light: 38 80% 15%;
 
-    --destructive: 0 65% 55%;
+    --destructive: 4 70% 55%;
     --destructive-foreground: 0 0% 100%;
     --destructive-light: 0 55% 15%;
 
@@ -280,7 +288,7 @@
     --status-verified-bg: 152 40% 12%;
 
     --gradient-primary: linear-gradient(135deg, hsl(215 75% 45%), hsl(215 70% 60%));
-    --gradient-hero: linear-gradient(135deg, hsl(215 75% 40%), hsl(175 40% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 70% 20%), hsl(215 75% 35%));
     --gradient-card: linear-gradient(180deg, hsl(222 22% 13%), hsl(222 22% 16%));
     --gradient-subtle: linear-gradient(180deg, hsl(222 22% 13%), hsl(222 20% 15%));
 
@@ -288,14 +296,15 @@
     --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.25), 0 2px 8px hsl(0 0% 0% / 0.15);
     --shadow-elevated: 0 4px 16px hsl(0 0% 0% / 0.35);
 
-    --sidebar-background: 222 25% 11%;
-    --sidebar-foreground: 210 15% 80%;
-    --sidebar-primary: 215 75% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 25% 18%;
-    --sidebar-accent-foreground: 215 75% 70%;
+    --gold: 41 62% 56%;
+    --sidebar-background: 215 60% 9%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 41 62% 56%;
+    --sidebar-primary-foreground: 215 86% 17%;
+    --sidebar-accent: 215 45% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 220 20% 20%;
-    --sidebar-ring: 215 75% 55%;
+    --sidebar-ring: 41 62% 56%;
   }
 }
 
@@ -305,6 +314,12 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  /* Page and section headings use the website's serif, except small h2 labels */
+  h1,
+  h2:not(.text-xs):not(.text-sm):not(.text-base):not(.sr-only) {
+    @apply font-display;
   }
 
   html, body, #root {

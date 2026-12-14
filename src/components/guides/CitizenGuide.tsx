@@ -351,8 +351,8 @@ export function CitizenGuide() {
           
           <h3 className="font-semibold mt-4">{t('guides.citizen.requestStatuses')}</h3>
           <ul className="space-y-2 ml-4">
-            <li><strong className="text-blue-600">{t('guides.citizen.pending')}</strong>{' '}{t('guides.citizen.awaitingVerificationReview')}</li>
-            <li><strong className="text-purple-600">{t('guides.citizen.inReview')}</strong>{' '}{t('guides.citizen.beingVerifiedByStaff')}</li>
+            <li><strong className="text-primary">{t('guides.citizen.pending')}</strong>{' '}{t('guides.citizen.awaitingVerificationReview')}</li>
+            <li><strong className="text-gold">{t('guides.citizen.inReview')}</strong>{' '}{t('guides.citizen.beingVerifiedByStaff')}</li>
             <li><strong className="text-yellow-600">{t('guides.citizen.requiresAdditionalDocuments')}</strong>{' '}{t('guides.citizen.uploadRequestedFiles')}</li>
             <li><strong className="text-green-600">{t('guides.citizen.approved')}</strong>{' '}{t('guides.citizen.addressPublishedToNarBusiness')}</li>
             <li><strong className="text-red-600">{t('guides.citizen.rejected')}</strong>{' '}{t('guides.citizen.seeFeedbackForCorrectionsNeeded')}</li>

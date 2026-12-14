@@ -31,7 +31,7 @@ export const IncidentsTab = ({ field }: { field: UnitFieldDashboardContext }) =>
                       <div className={`w-3 h-3 rounded-full ${
                         incident.priority_level === 1 ? 'bg-red-500' :
                         incident.priority_level === 2 ? 'bg-orange-500' :
-                        incident.priority_level === 3 ? 'bg-yellow-500' : 'bg-blue-500'
+                        incident.priority_level === 3 ? 'bg-yellow-500' : 'bg-primary'
                       }`} />
                       <div>
                         <p className="font-medium">{incident.incident_number}</p>

@@ -581,7 +581,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-blue-600" />
+              <Clock className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-medium">Pending Verification</p>
                 <p className="text-2xl font-bold">{filterIssuesByType('pending_verification').length}</p>
@@ -592,7 +592,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Merge className="h-5 w-5 text-purple-600" />
+              <Merge className="h-5 w-5 text-gold" />
               <div>
                 <p className="text-sm font-medium">Duplicates</p>
                 <p className="text-2xl font-bold">{filterIssuesByType('duplicate').length}</p>
@@ -899,7 +899,7 @@ function DuplicateIssueCard({ issue, selected, onSelect, onMerge, fixing }: Dupl
               disabled={fixing}
             />
             <div className="flex items-center gap-2">
-              <Merge className="h-4 w-4 text-purple-600" />
+              <Merge className="h-4 w-4 text-gold" />
               <div>
                 <h4 className="font-medium">{issue.title}</h4>
                 <p className="text-sm text-muted-foreground">{issue.description}</p>

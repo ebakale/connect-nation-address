@@ -374,7 +374,7 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
       case 'denied':
         return <Badge className="bg-red-100 text-red-800"><XCircle className="h-3 w-3 mr-1" />{t('backupApproval.denied')}</Badge>;
       case 'acknowledged':
-        return <Badge className="bg-blue-100 text-blue-800"><Clock className="h-3 w-3 mr-1" />{t('backupApproval.acknowledged')}</Badge>;
+        return <Badge className="bg-primary/10 text-primary"><Clock className="h-3 w-3 mr-1" />{t('backupApproval.acknowledged')}</Badge>;
       case 'escalated':
         return <Badge className="bg-amber-100 text-amber-800"><ArrowUpCircle className="h-3 w-3 mr-1" />{t('backupApproval.escalated')}</Badge>;
       case 'fulfilled':

@@ -137,9 +137,9 @@ export const CitizenAddressSearch = () => {
             </AlertDescription>
           </Alert>
 
-          <Alert variant="default" className="mb-6 border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950">
-            <Users className="h-4 w-4 text-blue-600" />
-            <AlertDescription className="text-blue-800 dark:text-blue-200">
+          <Alert variant="default" className="mb-6 border-primary/20 bg-primary/5 dark:border-primary/40 dark:bg-primary/20">
+            <Users className="h-4 w-4 text-primary" />
+            <AlertDescription className="text-primary dark:text-primary">
               {t('address:searchIncludesHouseholds')}
             </AlertDescription>
           </Alert>

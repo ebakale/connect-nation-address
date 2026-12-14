@@ -313,8 +313,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
 
   const getRoleColor = (role: string): string => {
     switch (role) {
-      case 'police_supervisor': return 'bg-purple-500';
-      case 'police_dispatcher': return 'bg-blue-500';
+      case 'police_supervisor': return 'bg-gold';
+      case 'police_dispatcher': return 'bg-primary';
       case 'police_operator': return 'bg-green-500';
       default: return 'bg-gray-500';
     }
@@ -331,14 +331,14 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
 
   const getRankIcon = (score: number) => {
     if (score >= 90) return <Crown className="h-4 w-4 text-yellow-500" />;
-    if (score >= 75) return <Star className="h-4 w-4 text-blue-500" />;
+    if (score >= 75) return <Star className="h-4 w-4 text-primary" />;
     if (score >= 60) return <Award className="h-4 w-4 text-green-500" />;
     return <Shield className="h-4 w-4 text-gray-500" />;
   };
 
   const getPerformanceBadge = (score: number) => {
     if (score >= 90) return { label: t('dashboard:officerProfiles.excellent'), variant: 'default' as const, color: 'text-yellow-600' };
-    if (score >= 75) return { label: t('dashboard:officerProfiles.good'), variant: 'secondary' as const, color: 'text-blue-600' };
+    if (score >= 75) return { label: t('dashboard:officerProfiles.good'), variant: 'secondary' as const, color: 'text-primary' };
     if (score >= 60) return { label: t('dashboard:officerProfiles.average'), variant: 'outline' as const, color: 'text-green-600' };
     return { label: t('dashboard:officerProfiles.needsImprovement'), variant: 'destructive' as const, color: 'text-red-600' };
   };
@@ -381,11 +381,11 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">{t('dashboard:officerProfiles.supervisors')}</p>
-                <p className="text-2xl font-bold text-purple-600">
+                <p className="text-2xl font-bold text-gold">
                   {officers.filter(o => o.user_roles.some(r => r.role === 'police_supervisor')).length}
                 </p>
               </div>
-              <Crown className="h-5 w-5 text-purple-600" />
+              <Crown className="h-5 w-5 text-gold" />
             </div>
           </CardContent>
         </Card>
@@ -395,11 +395,11 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">{t('dashboard:officerProfiles.dispatchers')}</p>
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-2xl font-bold text-primary">
                   {officers.filter(o => o.user_roles.some(r => r.role === 'police_dispatcher')).length}
                 </p>
               </div>
-              <Radio className="h-5 w-5 text-blue-600" />
+              <Radio className="h-5 w-5 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -555,7 +555,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
                                  </div>
                                  <Badge 
                                    variant="outline" 
-                                   className={`${assignment.emergency_units?.status === 'available' ? 'text-green-600' : 'text-blue-600'}`}
+                                   className={`${assignment.emergency_units?.status === 'available' ? 'text-green-600' : 'text-primary'}`}
                                  >
                                    {assignment.emergency_units?.status}
                                  </Badge>

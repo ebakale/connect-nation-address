@@ -248,7 +248,7 @@ export const UACManager: React.FC = () => {
           {/* UAC Generation Testing */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <RefreshCw className="h-5 w-5 text-blue-600" />
+              <RefreshCw className="h-5 w-5 text-primary" />
               <h3 className="text-lg font-semibold">{t('generateTestUac')}</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -397,7 +397,7 @@ export const UACManager: React.FC = () => {
                                   </Badge>
                                 )}
                                 {record.public && (
-                                  <Badge variant="default" className="bg-blue-100 text-blue-800 text-xs">
+                                  <Badge variant="default" className="bg-primary/10 text-primary text-xs">
                                     {t('public')}
                                   </Badge>
                                 )}

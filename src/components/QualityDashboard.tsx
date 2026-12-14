@@ -649,9 +649,9 @@ export function QualityDashboard() {
                     )}
                     
                     {realTimeQualityMetrics.pendingVerification > 0 && (
-                      <div className="p-3 border rounded-lg bg-blue-50 dark:bg-blue-950/20">
+                      <div className="p-3 border rounded-lg bg-primary/5 dark:bg-primary/20">
                         <div className="flex items-center gap-2 mb-2">
-                          <Clock className="h-4 w-4 text-blue-600" />
+                          <Clock className="h-4 w-4 text-primary" />
                           <span className="font-medium text-sm">{t('admin:quality.pendingVerification')}</span>
                         </div>
                         <p className="text-xs text-muted-foreground">

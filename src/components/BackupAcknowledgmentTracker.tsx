@@ -88,7 +88,7 @@ export const BackupAcknowledgmentTracker: React.FC<BackupAcknowledgmentTrackerPr
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'receipt':
-        return <Clock className="h-4 w-4 text-blue-500" />;
+        return <Clock className="h-4 w-4 text-primary" />;
       case 'en_route':
         return <Truck className="h-4 w-4 text-orange-500" />;
       case 'on_scene':
@@ -103,7 +103,7 @@ export const BackupAcknowledgmentTracker: React.FC<BackupAcknowledgmentTrackerPr
   const getTypeBadge = (type: string) => {
     switch (type) {
       case 'receipt':
-        return <Badge variant="outline" className="text-blue-600">{t('backupAcknowledgment.types.receipt')}</Badge>;
+        return <Badge variant="outline" className="text-primary">{t('backupAcknowledgment.types.receipt')}</Badge>;
       case 'en_route':
         return <Badge variant="outline" className="text-orange-600">{t('backupAcknowledgment.types.enRoute')}</Badge>;
       case 'on_scene':

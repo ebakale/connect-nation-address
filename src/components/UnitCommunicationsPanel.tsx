@@ -157,7 +157,7 @@ export const UnitCommunicationsPanel: React.FC<UnitCommunicationsPanelProps> = (
     switch (level) {
       case 1: return 'bg-red-500';
       case 2: return 'bg-orange-500';
-      default: return 'bg-blue-500';
+      default: return 'bg-primary';
     }
   };
 

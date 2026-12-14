@@ -152,18 +152,18 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
 
   return (
     <>
-      <Card className="border-l-4 border-l-purple-500">
+      <Card className="border-l-4 border-l-gold">
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-2">
-                <Building2 className="h-5 w-5 text-purple-600" />
+                <Building2 className="h-5 w-5 text-gold" />
                 <CardTitle className="text-lg break-words">
                   {orgData.organization_name || t('unknownBusiness')}
                 </CardTitle>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+                <Badge variant="secondary" className="bg-gold/10 text-gold">
                   {t('business')}
                 </Badge>
                 {orgData.business_category && (
@@ -266,8 +266,8 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
 
           {/* Verification Analysis */}
           {request.verification_analysis && Object.keys(request.verification_analysis).length > 0 && (
-            <div className="p-3 bg-blue-50 dark:bg-blue-950 rounded-md border border-blue-200 dark:border-blue-800">
-              <p className="text-sm font-medium mb-2 text-blue-900 dark:text-blue-100">
+            <div className="p-3 bg-primary/5 dark:bg-primary/20 rounded-md border border-primary/20 dark:border-primary/40">
+              <p className="text-sm font-medium mb-2 text-primary dark:text-primary">
                 {t('address:verificationAnalysis')}
               </p>
               
@@ -289,7 +289,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
               {(request.verification_analysis.coordinateValidity !== undefined || 
                 request.verification_analysis.addressConsistency !== undefined ||
                 request.verification_analysis.completeness !== undefined) && (
-                <div className="text-xs text-blue-700 dark:text-blue-300 space-y-1 mb-2">
+                <div className="text-xs text-primary dark:text-primary space-y-1 mb-2">
                   {request.verification_analysis.coordinateValidity !== undefined && (
                     <p>{t('address:coordinateValidity')}: {request.verification_analysis.coordinateValidity}%</p>
                   )}
@@ -320,7 +320,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
 
               {/* Recommendations */}
               {request.verification_analysis.recommendations && request.verification_analysis.recommendations.length > 0 && (
-                <div className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
+                <div className="text-xs text-primary dark:text-primary space-y-1">
                   <p className="font-medium">{t('address:recommendations')}:</p>
                   {request.verification_analysis.recommendations.map((rec: string, idx: number) => (
                     <p key={idx}>• {rec}</p>
@@ -348,7 +348,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
               <Button
                 onClick={() => handleApprove(false)}
                 disabled={isProcessing || !hasCompleteMetadata}
-                className="flex-1 bg-purple-600 hover:bg-purple-700"
+                className="flex-1 bg-gold hover:bg-gold/90"
                 title={!hasCompleteMetadata ? t('business:cannotApproveIncomplete') : ''}
               >
                 <CheckCircle className="h-4 w-4 mr-2" />
