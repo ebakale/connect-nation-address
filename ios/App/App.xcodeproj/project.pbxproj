@@ -262,7 +262,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D8FAA67215F6E4A34EC1CA41 /* Pods-App.release-staff.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconStaff;
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = staff;
 				CONEG_DISPLAY_NAME = "ConEG Staff";
@@ -486,7 +486,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 62EF7051029A45831A99E4F1 /* Pods-App.debug-staff.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconStaff;
 				CODE_SIGN_STYLE = Automatic;
 				CONEG_APP = staff;
 				CONEG_DISPLAY_NAME = "ConEG Staff";

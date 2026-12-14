@@ -39,9 +39,18 @@ The IDs and names must agree in four places:
 - the iOS build configurations: Debug and Release for ConEG, Debug-Staff and Release-Staff for ConEG Staff. The home-screen name comes from `CONEG_DISPLAY_NAME`.
 - the table above
 
+## Icons
+
+Both icons are one address pin in the brand navy (`--primary`): ConEG has a navy pin on white, and ConEG Staff a white pin on navy. `scripts/build-icons.mjs` draws them and writes every size:
+
+- Android: `android/app/src/main/res` for ConEG, `android/app/src/staff/res` for ConEG Staff, with Android 13 themed icons.
+- iOS: the `AppIcon` and `AppIconStaff` icon sets. The Staff configurations pick theirs with `ASSETCATALOG_COMPILER_APPICON_NAME`.
+
+To change them, edit the mark or colours at the top of the script and run `npm run icons`.
+
 ## Still to do before publishing
 
-- **Icons and splash screens:** both apps use the same ones today. Give ConEG Staff its own in `android/app/src/staff/res/` and in a second iOS app icon set chosen with `ASSETCATALOG_COMPILER_APPICON_NAME` in the Staff configurations.
+- **Splash screens:** both apps still show Capacitor's default splash image.
 - **Store listings:**
   - create a listing for each ID in Google Play Console and App Store Connect;
   - set up Android signing for both flavors;
