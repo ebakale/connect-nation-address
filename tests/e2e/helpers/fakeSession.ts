@@ -16,7 +16,12 @@ const USER_ID = '00000000-0000-4000-8000-000000000001';
 
 const base64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
-export async function signInAs(page: Page, roles: string[], tables: Record<string, object[]> = {}) {
+export interface FakeSessionOptions {
+  /** Answer writes to the given tables with the rows written, as the database does when asked to return them */
+  echoWrites?: boolean;
+}
+
+export async function signInAs(page: Page, roles: string[], tables: Record<string, object[]> = {}, options: FakeSessionOptions = {}) {
   const expiresAt = Math.floor(Date.now() / 1000) + 3600;
   const user = {
     id: USER_ID,
@@ -41,7 +46,11 @@ export async function signInAs(page: Page, roles: string[], tables: Record<strin
       const rows = tables[url.pathname.slice('/rest/v1/'.length)];
       // Reads and database functions (rpc/<name>) get the rows; anything else just succeeds
       const read = route.request().method() === 'GET' || url.pathname.startsWith('/rest/v1/rpc/');
-      if (!read) body = single ? null : [];
+      if (!read && options.echoWrites) {
+        const sent = route.request().postDataJSON() as object | object[] | null;
+        const written = (Array.isArray(sent) ? sent : [sent ?? {}]).map((row) => ({ id: url.searchParams.get('id')?.replace(/^eq\./, ''), ...row }));
+        body = single ? written[0] : written;
+      } else if (!read) body = single ? null : [];
       else body = single ? rows[0] ?? null : rows;
     } else if (url.pathname === '/rest/v1/user_roles') {
       const rows = roles.map((role) => ({ id: `role-${role}`, user_id: USER_ID, role, user_role_metadata: [] }));

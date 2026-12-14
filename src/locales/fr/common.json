@@ -708,7 +708,8 @@
     "policeAdmin": "Administration de la police",
     "postalAdmin": "Administration postale",
     "myWork": "Mon travail",
-    "map": "Carte"
+    "map": "Carte",
+    "fieldMode": "Mode terrain"
   },
   "staffSearch": {
     "open": "Rechercher",
@@ -767,5 +768,81 @@
     "open": "Ouvrir",
     "zoomInForAddresses": "Zoomez pour voir les adresses",
     "couldNotLoad": "Impossible de charger ce calque"
+  },
+  "fieldMode": {
+    "title": "Mode terrain",
+    "postalRound": "Tournée postale",
+    "progress": "Aujourd'hui : {{done}} sur {{total}} faits",
+    "me": "Moi",
+    "today": "Aujourd'hui",
+    "map": "Carte",
+    "fullApp": "Menu complet de ConEG Work",
+    "profile": "Paramètres du profil",
+    "language": "Langue",
+    "signOut": "Se déconnecter",
+    "problemChanged": "{{record}} a été modifié au bureau, votre mise à jour n'a donc pas été appliquée",
+    "problemRefused": "{{record}} : le serveur a refusé votre mise à jour",
+    "problemHint": "Voyez avec votre superviseur avant de réessayer.",
+    "dismiss": "Ignorer",
+    "notForYou": "Le mode terrain est destiné aux agents postaux et aux policiers.",
+    "loading": "Chargement",
+    "couldNotLoad": "La liste du jour n'a pas pu être chargée.",
+    "tryAgain": "Réessayer",
+    "allDone": "Plus rien pour aujourd'hui",
+    "comingUp": "À suivre",
+    "doneToday": "Fait aujourd'hui",
+    "savedOnPhone": "Enregistré sur ce téléphone",
+    "sending_one": "Envoi de {{count}} mise à jour",
+    "sending_many": "Envoi de {{count}} mises à jour",
+    "sending_other": "Envoi de {{count}} mises à jour",
+    "offlineWaiting_one": "Hors ligne · {{count}} mise à jour enregistrée sur ce téléphone",
+    "offlineWaiting_many": "Hors ligne · {{count}} mises à jour enregistrées sur ce téléphone",
+    "offlineWaiting_other": "Hors ligne · {{count}} mises à jour enregistrées sur ce téléphone",
+    "offlineSaved": "Hors ligne · liste enregistrée à {{time}}",
+    "offline": "Hors ligne",
+    "assignment": "Mission · P{{priority}}",
+    "nextStop": "Prochain arrêt · {{number}}",
+    "navigate": "Itinéraire",
+    "noPosition": "Pas de position sur la carte pour cette adresse",
+    "needs": {
+      "signature": "Ce colis demande une signature.",
+      "id": "Ce colis demande une vérification d'identité.",
+      "cash": "Contre remboursement : encaissez d'abord."
+    },
+    "openDeliveryScreen": "Ouvrir l'écran de livraison",
+    "delivered": "Livré",
+    "notDelivered": "Non livré",
+    "onScene": "Sur place",
+    "resolved": "Résolu",
+    "status": {
+      "delivered": "Livré",
+      "failed_delivery": "Non livré",
+      "address_not_found": "Adresse introuvable",
+      "returned_to_sender": "Retourné",
+      "cancelled": "Annulé",
+      "resolved": "Résolu",
+      "closed": "Clos",
+      "reported": "Signalé",
+      "dispatched": "Envoyé",
+      "responding": "En route",
+      "on_scene": "Sur place"
+    },
+    "sheet": {
+      "deliveredTitle": "Qui a reçu le colis ?",
+      "notDeliveredTitle": "Pourquoi n'a-t-il pas pu être livré ?",
+      "resolvedTitle": "Clore cet incident",
+      "receivedBy": "Reçu par",
+      "reasons": {
+        "recipient_absent": "Personne",
+        "refused": "Refusé",
+        "address_not_found": "Adresse introuvable"
+      },
+      "whatHappened": "Ce qui s'est passé",
+      "note": "Note (facultatif)",
+      "savedFirst": "Enregistré d'abord sur ce téléphone, puis envoyé dès qu'il y a une connexion.",
+      "confirmDelivered": "Confirmer la livraison",
+      "confirmResolved": "Marquer comme résolu",
+      "cancel": "Annuler"
+    }
   }
 }

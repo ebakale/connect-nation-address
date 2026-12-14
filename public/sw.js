@@ -1,17 +1,15 @@
 // Service Worker for Connect Nation Address System
-const CACHE_NAME = 'connect-nation-v1';
+// v2: the app opens offline (field mode), and writes are never answered from the cache
+const CACHE_NAME = 'connect-nation-v2';
+// The last page the server sent: every route of the app is this same page
+const APP_SHELL = '/';
 const OFFLINE_URL = '/offline.html';
 
 // Core files to cache for offline functionality
+// (The built scripts have hashed names; they are cached as they load.)
 const CORE_CACHE_FILES = [
-  '/',
+  APP_SHELL,
   '/offline.html',
-  '/src/main.tsx',
-  '/src/App.tsx',
-  '/src/index.css',
-  // Core assets
-  '/src/assets/hero-bg.jpg',
-  '/src/assets/hero-address-system.jpg'
 ];
 
 // API responses cache
@@ -61,16 +59,26 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Handle navigation requests
+  // Pages: from the network, keeping the latest copy; offline, the app opens
+  // from that copy (with the data it saved on the device), else offline.html
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .catch(() => {
-          return caches.match('/offline.html');
+        .then((response) => {
+          if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(APP_SHELL, copy));
+          }
+          return response;
         })
+        .catch(async () => (await caches.match(APP_SHELL)) || caches.match(OFFLINE_URL))
     );
     return;
   }
+
+  // Writes always go to the network: answering them from here would tell the
+  // app something was saved when it was not
+  if (request.method !== 'GET') return;
 
   // Handle API requests with network-first strategy
   if (url.pathname.includes('/api/') || url.hostname.includes('supabase.co')) {
@@ -105,18 +113,8 @@ async function networkFirstStrategy(request) {
       return cachedResponse;
     }
     
-    // Return offline indicator for failed API calls
-    return new Response(
-      JSON.stringify({ 
-        offline: true, 
-        error: 'Network unavailable',
-        timestamp: Date.now()
-      }), 
-      {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      }
-    );
+    // A real failure, so the app knows it has no answer (not an empty success)
+    return Response.error();
   }
 }
 

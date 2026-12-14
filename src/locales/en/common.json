@@ -709,7 +709,8 @@
     "policeAdmin": "Police administration",
     "postalAdmin": "Postal administration",
     "myWork": "My work",
-    "map": "Map"
+    "map": "Map",
+    "fieldMode": "Field mode"
   },
   "staffSearch": {
     "open": "Search",
@@ -765,5 +766,79 @@
     "open": "Open",
     "zoomInForAddresses": "Zoom in to see addresses",
     "couldNotLoad": "Could not load this layer"
+  },
+  "fieldMode": {
+    "title": "Field mode",
+    "postalRound": "Postal round",
+    "progress": "Today: {{done}} of {{total}} done",
+    "me": "Me",
+    "today": "Today",
+    "map": "Map",
+    "fullApp": "Full ConEG Work menu",
+    "profile": "Profile settings",
+    "language": "Language",
+    "signOut": "Sign out",
+    "problemChanged": "{{record}} was changed at the office, so your update was not applied",
+    "problemRefused": "{{record}}: the server refused your update",
+    "problemHint": "Check with your supervisor before trying again.",
+    "dismiss": "Dismiss",
+    "notForYou": "Field mode is for postal agents and police officers.",
+    "loading": "Loading",
+    "couldNotLoad": "Today's list could not be loaded.",
+    "tryAgain": "Try again",
+    "allDone": "Nothing left for today",
+    "comingUp": "Coming up",
+    "doneToday": "Done today",
+    "savedOnPhone": "Saved on this phone",
+    "sending_one": "Sending {{count}} update",
+    "sending_other": "Sending {{count}} updates",
+    "offlineWaiting_one": "Offline · {{count}} update saved on this phone",
+    "offlineWaiting_other": "Offline · {{count}} updates saved on this phone",
+    "offlineSaved": "Offline · list saved at {{time}}",
+    "offline": "Offline",
+    "assignment": "Assignment · P{{priority}}",
+    "nextStop": "Next stop · {{number}}",
+    "navigate": "Navigate",
+    "noPosition": "No map position for this address",
+    "needs": {
+      "signature": "This parcel needs a signature.",
+      "id": "This parcel needs an ID check.",
+      "cash": "Cash on delivery: collect payment first."
+    },
+    "openDeliveryScreen": "Open the delivery screen",
+    "delivered": "Delivered",
+    "notDelivered": "Couldn't deliver",
+    "onScene": "On scene",
+    "resolved": "Resolved",
+    "status": {
+      "delivered": "Delivered",
+      "failed_delivery": "Not delivered",
+      "address_not_found": "Address not found",
+      "returned_to_sender": "Returned",
+      "cancelled": "Cancelled",
+      "resolved": "Resolved",
+      "closed": "Closed",
+      "reported": "Reported",
+      "dispatched": "Dispatched",
+      "responding": "On the way",
+      "on_scene": "On scene"
+    },
+    "sheet": {
+      "deliveredTitle": "Who took the parcel?",
+      "notDeliveredTitle": "Why couldn't it be delivered?",
+      "resolvedTitle": "Close this incident",
+      "receivedBy": "Received by",
+      "reasons": {
+        "recipient_absent": "Nobody home",
+        "refused": "Refused",
+        "address_not_found": "Address not found"
+      },
+      "whatHappened": "What happened",
+      "note": "Note (optional)",
+      "savedFirst": "Saved on this phone first, then sent when there is a connection.",
+      "confirmDelivered": "Confirm delivery",
+      "confirmResolved": "Mark resolved",
+      "cancel": "Cancel"
+    }
   }
 }

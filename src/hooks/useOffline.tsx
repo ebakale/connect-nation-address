@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
 
+// Field mode (src/pages/FieldPage.tsx) shows the connection in its own bar,
+// where a pop-up would cover its buttons
+const inFieldMode = () => window.location.pathname.startsWith('/field');
+
 export interface OfflineState {
   isOnline: boolean;
   isOffline: boolean;
@@ -76,7 +80,7 @@ export const useOffline = () => {
 
       // Use ref — not stale captured state — to decide whether to sync
       if (hasBeenOfflineRef.current) {
-        toast.success('Back online! Syncing data...');
+        if (!inFieldMode()) toast.success('Back online! Syncing data...');
         triggerBackgroundSync();
       }
     };
@@ -89,7 +93,7 @@ export const useOffline = () => {
         isOffline: true,
         hasBeenOffline: true
       }));
-      toast.info('You are offline. Changes will sync when connection returns.');
+      if (!inFieldMode()) toast.info('You are offline. Changes will sync when connection returns.');
     };
 
     window.addEventListener('online', handleOnline);

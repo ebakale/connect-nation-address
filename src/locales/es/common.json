@@ -708,7 +708,8 @@
     "policeAdmin": "Administración policial",
     "postalAdmin": "Administración postal",
     "myWork": "Mi trabajo",
-    "map": "Mapa"
+    "map": "Mapa",
+    "fieldMode": "Modo de campo"
   },
   "staffSearch": {
     "open": "Buscar",
@@ -764,5 +765,79 @@
     "open": "Abrir",
     "zoomInForAddresses": "Acerque el mapa para ver las direcciones",
     "couldNotLoad": "No se pudo cargar esta capa"
+  },
+  "fieldMode": {
+    "title": "Modo de campo",
+    "postalRound": "Ronda postal",
+    "progress": "Hoy: {{done}} de {{total}} hechas",
+    "me": "Yo",
+    "today": "Hoy",
+    "map": "Mapa",
+    "fullApp": "Menú completo de ConEG Work",
+    "profile": "Configuración del perfil",
+    "language": "Idioma",
+    "signOut": "Cerrar sesión",
+    "problemChanged": "{{record}} se modificó en la oficina, así que su actualización no se aplicó",
+    "problemRefused": "{{record}}: el servidor rechazó su actualización",
+    "problemHint": "Consulte con su supervisor antes de volver a intentarlo.",
+    "dismiss": "Descartar",
+    "notForYou": "El modo de campo es para agentes postales y agentes de policía.",
+    "loading": "Cargando",
+    "couldNotLoad": "No se pudo cargar la lista de hoy.",
+    "tryAgain": "Reintentar",
+    "allDone": "No queda nada para hoy",
+    "comingUp": "Siguientes",
+    "doneToday": "Hecho hoy",
+    "savedOnPhone": "Guardado en este teléfono",
+    "sending_one": "Enviando {{count}} actualización",
+    "sending_other": "Enviando {{count}} actualizaciones",
+    "offlineWaiting_one": "Sin conexión · {{count}} actualización guardada en este teléfono",
+    "offlineWaiting_other": "Sin conexión · {{count}} actualizaciones guardadas en este teléfono",
+    "offlineSaved": "Sin conexión · lista guardada a las {{time}}",
+    "offline": "Sin conexión",
+    "assignment": "Asignación · P{{priority}}",
+    "nextStop": "Próxima parada · {{number}}",
+    "navigate": "Cómo llegar",
+    "noPosition": "Esta dirección no tiene posición en el mapa",
+    "needs": {
+      "signature": "Este paquete necesita una firma.",
+      "id": "Este paquete necesita comprobar la identidad.",
+      "cash": "Contra reembolso: cobre primero."
+    },
+    "openDeliveryScreen": "Abrir la pantalla de entrega",
+    "delivered": "Entregado",
+    "notDelivered": "No entregado",
+    "onScene": "En el lugar",
+    "resolved": "Resuelto",
+    "status": {
+      "delivered": "Entregado",
+      "failed_delivery": "No entregado",
+      "address_not_found": "Dirección no encontrada",
+      "returned_to_sender": "Devuelto",
+      "cancelled": "Cancelado",
+      "resolved": "Resuelto",
+      "closed": "Cerrado",
+      "reported": "Reportado",
+      "dispatched": "Despachado",
+      "responding": "En camino",
+      "on_scene": "En el lugar"
+    },
+    "sheet": {
+      "deliveredTitle": "¿Quién recibió el paquete?",
+      "notDeliveredTitle": "¿Por qué no se pudo entregar?",
+      "resolvedTitle": "Cerrar este incidente",
+      "receivedBy": "Recibido por",
+      "reasons": {
+        "recipient_absent": "No había nadie",
+        "refused": "Rechazado",
+        "address_not_found": "Dirección no encontrada"
+      },
+      "whatHappened": "Qué ocurrió",
+      "note": "Nota (opcional)",
+      "savedFirst": "Se guarda primero en este teléfono y se envía cuando haya conexión.",
+      "confirmDelivered": "Confirmar entrega",
+      "confirmResolved": "Marcar como resuelto",
+      "cancel": "Cancelar"
+    }
   }
 }

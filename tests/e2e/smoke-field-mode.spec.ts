@@ -1,0 +1,122 @@
+import { test, expect, type Page } from '@playwright/test';
+import { signInAs } from './helpers/fakeSession';
+
+/**
+ * Smoke tests for field mode (src/pages/FieldPage.tsx, src/lib/fieldQueue.ts).
+ * The user and data are faked by ./helpers/fakeSession.ts. Going offline is
+ * Playwright's setOffline, which the app sees as the browser does.
+ */
+
+const order = (id: string, uac: string, name: string, extra: object = {}) => ({
+  id, recipient_name: name, recipient_address_uac: uac, status: 'out_for_delivery', priority_level: 3,
+  special_instructions: null, notes: null, requires_signature: false, requires_id_verification: false,
+  cod_required: false, completed_at: null, ...extra,
+});
+const round = [
+  { route_sequence: 1, order: order('order-1', 'GQ-BN-MAL-000001', 'Ana Nsue', { special_instructions: 'Blue gate, ring twice' }) },
+  { route_sequence: 2, order: order('order-2', 'GQ-BN-MAL-000002', 'Pedro Obiang') },
+];
+const places = [{ uac: 'GQ-BN-MAL-000001', latitude: 3.752, longitude: 8.774 }];
+
+const nextCard = (page: Page) => page.getByTestId('field-next');
+const connection = (page: Page) => page.getByTestId('field-connection');
+
+test.describe('Smoke: field mode', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('i18nextLng', 'en');
+      window.localStorage.setItem('onboarding_completed_00000000-0000-4000-8000-000000000001', 'true');
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  test('a delivery made offline is kept on the phone and sent when the connection returns', async ({ page, context }) => {
+    await signInAs(page, ['postal_agent'], {
+      delivery_assignments: round,
+      addresses: places,
+      delivery_orders: [],
+      delivery_proof: [],
+      delivery_status_logs: [],
+    }, { echoWrites: true });
+    await page.goto('/field');
+    await expect(page.getByRole('heading', { name: 'Today: 0 of 2 done' })).toBeVisible();
+    await expect(nextCard(page)).toContainText('GQ-BN-MAL-000001');
+    await expect(nextCard(page)).toContainText('Blue gate, ring twice');
+    await expect(nextCard(page).getByRole('link', { name: 'Navigate' })).toHaveAttribute('href', /destination=3\.752,8\.774/);
+
+    await context.setOffline(true);
+    await expect(connection(page)).toContainText('Offline');
+    await nextCard(page).getByRole('button', { name: 'Delivered' }).click();
+    await page.getByLabel('Received by').fill('Ana Nsue');
+    await page.getByRole('button', { name: 'Confirm delivery' }).click();
+
+    // Saved on the phone: counted as done, and the next stop moves up
+    await expect(connection(page)).toHaveText('Offline · 1 update saved on this phone');
+    await expect(page.getByRole('heading', { name: 'Today: 1 of 2 done' })).toBeVisible();
+    await expect(nextCard(page)).toContainText('GQ-BN-MAL-000002');
+    await expect(page.getByText('Saved on this phone', { exact: true })).toBeVisible();
+
+    // Back online: the update goes to the server, with the time it was made
+    const statusSent = page.waitForRequest((r) => r.method() === 'PATCH' && r.url().includes('/rest/v1/delivery_orders'));
+    const proofSent = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/rest/v1/delivery_proof'));
+    await context.setOffline(false);
+    const status = (await statusSent).postDataJSON();
+    expect(status.status).toBe('delivered');
+    expect(status.completed_at).toBeTruthy();
+    expect((await proofSent).postDataJSON()).toMatchObject({ order_id: 'order-1', received_by_name: 'Ana Nsue' });
+    await expect(connection(page)).toHaveCount(0);
+  });
+
+  test('an update for an order changed at the office is not applied and is shown', async ({ page }) => {
+    await signInAs(page, ['postal_agent'], {
+      delivery_assignments: round,
+      // The office cancelled it: the update changes nothing, and the order reads as cancelled
+      delivery_orders: [{ id: 'order-1', status: 'cancelled' }],
+    });
+    await page.goto('/field');
+    await nextCard(page).getByRole('button', { name: "Couldn't deliver" }).click();
+    await page.getByRole('button', { name: 'Nobody home' }).click();
+    await expect(page.getByRole('alert')).toContainText('GQ-BN-MAL-000001 was changed at the office');
+  });
+
+  test('a parcel that needs a signature goes to the full delivery screen', async ({ page }) => {
+    await signInAs(page, ['postal_agent'], {
+      delivery_assignments: [{ route_sequence: 1, order: order('order-3', 'GQ-BN-MAL-000003', 'Rosa Mba', { requires_signature: true }) }],
+    });
+    await page.goto('/field');
+    await expect(nextCard(page)).toContainText('This parcel needs a signature.');
+    await expect(nextCard(page).getByRole('button', { name: 'Delivered' })).toHaveCount(0);
+    await expect(nextCard(page).getByRole('link', { name: 'Open the delivery screen' })).toHaveAttribute('href', '/postal?tab=my-deliveries');
+  });
+
+  test("an officer sees their unit's assignment and marks it on scene", async ({ page }) => {
+    await signInAs(page, ['police_operator'], {
+      emergency_unit_members: [{ emergency_units: { id: 'unit-1', unit_code: 'U-07', unit_name: 'Patrol 7' } }],
+      emergency_incidents: [{
+        id: 'inc-1', incident_number: 'INC-0001', emergency_type: 'medical', priority_level: 1, status: 'dispatched',
+        location_address: 'Calle de Argelia', location_latitude: 3.75, location_longitude: 8.78,
+        dispatcher_notes: 'Man collapsed outside the market', responded_at: null, resolved_at: null,
+      }],
+      emergency_units: [],
+      emergency_incident_logs: [],
+    }, { echoWrites: true });
+    await page.goto('/field');
+    await expect(page.getByText('Patrol 7')).toBeVisible();
+    await expect(nextCard(page)).toContainText('Assignment · P1');
+    await expect(nextCard(page)).toContainText('Man collapsed outside the market');
+
+    const sent = page.waitForRequest((r) => r.method() === 'PATCH' && r.url().includes('/rest/v1/emergency_incidents'));
+    await nextCard(page).getByRole('button', { name: 'On scene' }).click();
+    expect((await sent).postDataJSON()).toMatchObject({ status: 'on_scene' });
+
+    // Closing an incident asks what happened
+    await nextCard(page).getByRole('button', { name: 'Resolved' }).click();
+    await expect(page.getByRole('button', { name: 'Mark resolved' })).toBeDisabled();
+  });
+
+  test('staff without field work are pointed to the full menu', async ({ page }) => {
+    await signInAs(page, ['postal_clerk']);
+    await page.goto('/field');
+    await expect(page.getByText('Field mode is for postal agents and police officers.')).toBeVisible();
+  });
+});

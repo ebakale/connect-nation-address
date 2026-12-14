@@ -81,7 +81,11 @@ export const UnifiedAuthProvider = ({ children }: { children: ReactNode }) => {
   // Update user when auth state changes
   useEffect(() => {
     const updateUser = () => {
-      if (isOnlineMode) {
+      // Someone signed in stays signed in when the connection drops: their
+      // session is kept on the device. The offline accounts are only for
+      // people with no session (signed in offline from the start). Opening the
+      // app offline, wait for the kept session to be read before deciding.
+      if (isOnlineMode || onlineAuth.user || onlineAuth.loading) {
         const unifiedUser = convertToUnifiedUser(onlineAuth.user, false);
         setUser(unifiedUser);
         setLoading(onlineAuth.loading);
