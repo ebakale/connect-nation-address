@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock, Mail, Phone } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { SiteLayout, PageHeader, SectionHeading } from '@/components/site/SiteLayout';
+import { SUPPORT_EMAIL } from '@/lib/contact';
 
 type Entry = [title: string, text: string];
 
@@ -97,7 +98,7 @@ const HelpPage = () => {
               <li className="flex gap-3">
                 <Mail className="h-4 w-4 mt-0.5 text-site-gold-dark shrink-0" aria-hidden="true" />
                 <div>
-                  <a href="mailto:support@coneg.gov.gq" className="font-semibold text-site-navy hover:underline">support@coneg.gov.gq</a>
+                  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-site-navy hover:underline">{SUPPORT_EMAIL}</a>
                   <p className="text-slate-600">{t('help.responseTime')}</p>
                 </div>
               </li>

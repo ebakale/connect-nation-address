@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { isCitizenApp, isStaffApp, startPath } from '@/lib/appTarget';
+import { SUPPORT_EMAIL } from '@/lib/contact';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -550,7 +551,7 @@ const UnifiedAuth = () => {
           {/* Help Link */}
           <p className="text-center text-sm text-muted-foreground">
             {t('auth:needHelp')}{' '}
-            <a href="mailto:support@coneg.gq" className="text-primary hover:underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline">
               {t('auth:contactSupport')}
             </a>
           </p>

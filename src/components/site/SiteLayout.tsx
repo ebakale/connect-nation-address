@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
+import { SUPPORT_EMAIL } from '@/lib/contact';
 import { SITE_NAV } from './nav';
 
 /**
@@ -230,7 +231,7 @@ const SiteFooter = () => {
           <FooterLink to="/auth">{t('site.footer.staff')}</FooterLink>
         </FooterColumn>
         <FooterColumn title={t('site.footer.contact')}>
-          <li><a href="mailto:support@coneg.gov.gq" className="hover:text-white hover:underline underline-offset-4">support@coneg.gov.gq</a></li>
+          <li><a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white hover:underline underline-offset-4">{SUPPORT_EMAIL}</a></li>
           <li>{t('site.footer.city')}</li>
           <li className="pt-2 text-white">
             <span className="text-site-gold">{t('site.footer.emergencies')}</span> 114 · 115 · 116
