@@ -852,5 +852,131 @@
       "confirmResolved": "Mark resolved",
       "cancel": "Cancel"
     }
+  },
+  "site": {
+    "tagline": "National digital services platform · Republic of Equatorial Guinea",
+    "languages": "Languages",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainMenu": "Main menu",
+    "mastEyebrow": "Address · Emergency · Post",
+    "mastSubtitle": "Connecting citizens, addresses and public services",
+    "inAnEmergency": "In an emergency",
+    "callPolice": "Police: 114",
+    "otherNumbers": "Fire 115 · Medical 116",
+    "announce": "Every home and business can now get a digital address code (UAC), free of charge.",
+    "announceLink": "Register your address",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "search": "Find an address",
+      "track": "Track a delivery",
+      "help": "Help",
+      "documentation": "Documentation",
+      "signIn": "Sign in",
+      "myAccount": "My account",
+      "report": "Report an emergency"
+    },
+    "footer": {
+      "about": "The national platform for digital addresses, emergency response and postal delivery in Equatorial Guinea, developed by BIAKAM.",
+      "services": "Services",
+      "information": "Information",
+      "contact": "Contact",
+      "register": "Register an address",
+      "staff": "Staff sign-in",
+      "city": "Malabo, Equatorial Guinea",
+      "emergencies": "Emergencies:",
+      "rights": "ConEG, Republic of Equatorial Guinea",
+      "languagesNote": "Available in Spanish, French and English"
+    },
+    "home": {
+      "eyebrow": "National digital services platform",
+      "title": "Every address in Equatorial Guinea,",
+      "titleAccent": "connected",
+      "servicesEyebrow": "Public services",
+      "searchDesc": "Look up a registered address by its UAC code, street or place, and see it on the map.",
+      "emergencyDesc": "Send an alert with your location straight to police and emergency services.",
+      "trackDesc": "Follow a parcel sent through the national postal service with its tracking number.",
+      "noAccount": "No account needed",
+      "modulesEyebrow": "One platform",
+      "modulesTitle": "Three national systems working together",
+      "module": "System",
+      "learnMore": "Learn more",
+      "stepsEyebrow": "Get your digital address",
+      "stepsTitle": "Register your home or business in three steps",
+      "stepsLead": "A digital address gives you a unique code that emergency services, couriers and public offices can find.",
+      "start": "Start now",
+      "capabilities": "What the platform does",
+      "numbers": "Emergency numbers",
+      "objectivesEyebrow": "Our objectives",
+      "objectivesTitle": "Building the country's digital infrastructure"
+    },
+    "about": {
+      "eyebrow": "About ConEG",
+      "title": "A national platform for addresses, safety and delivery",
+      "glance": "Platform at a glance",
+      "provinces": "Provinces covered",
+      "addresses": "Registered addresses",
+      "responseTime": "Average response time",
+      "users": "Active users",
+      "howItWorks": "How it works",
+      "registerAddress": "Register your address",
+      "registerAddressDesc": "Submit your location with GPS coordinates for precise identification.",
+      "receiveUAC": "Receive your UAC and QR code",
+      "receiveUACDesc": "Get a unique address code and a scannable QR code for instant verification.",
+      "accessServices": "Use public services",
+      "accessServicesDesc": "Use your digital address for deliveries, emergencies and government services.",
+      "why": "Why ConEG?",
+      "digitalIdentity": "Digital identity",
+      "digitalIdentityDesc": "A unique, verifiable code for every address in the country.",
+      "fasterEmergency": "Faster emergency response",
+      "fasterEmergencyDesc": "Precise location data enables rapid dispatch and saves lives.",
+      "reliableDelivery": "Reliable postal delivery",
+      "reliableDeliveryDesc": "Standard addresses make sure parcels reach the right door.",
+      "planning": "Data-driven planning",
+      "planningDesc": "Accurate geographic data supports infrastructure and urban development.",
+      "ready": "Ready to get started?",
+      "readyDesc": "Create a free account to register your address and use ConEG's services."
+    },
+    "search": {
+      "eyebrow": "Public service",
+      "title": "Find an address",
+      "lead": "Search the national register by UAC code, street or place name. Public addresses are open to everyone."
+    },
+    "emergency": {
+      "eyebrow": "Emergency services",
+      "title": "Report an emergency",
+      "lead": "Send an alert to police and emergency services. Your location is shared with responders.",
+      "callFirst": "If a life is in danger, call first",
+      "prefilled": "Address from your search"
+    },
+    "help": {
+      "eyebrow": "Help and support",
+      "title": "How can we help?",
+      "faq": "Frequently asked questions",
+      "manual": "User guide",
+      "contact": "Contact support",
+      "email": "Email",
+      "hours": "Office hours",
+      "moreDocs": "Full documentation",
+      "moreDocsDesc": "Process flows, technical notes and a guide for every role.",
+      "openDocs": "Open the documentation"
+    },
+    "docs": {
+      "eyebrow": "Documentation",
+      "title": "Guides and reference",
+      "lead": "Process flows, technical notes and a guide for every role on the ConEG platform.",
+      "downloads": "Downloads",
+      "downloadsLead": "Project documents in PDF."
+    },
+    "track": {
+      "eyebrow": "National postal service"
+    },
+    "notFound": {
+      "eyebrow": "Page not found",
+      "title": "This page does not exist",
+      "lead": "The link may be out of date, or the address mistyped.",
+      "home": "Back to the home page"
+    }
   }
 }

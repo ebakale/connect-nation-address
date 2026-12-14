@@ -18,7 +18,12 @@ import { OtherAppNotice, StaffAppGate } from "./components/OtherAppNotice";
 import { isCitizenApp, isStaffApp, startPath } from "./lib/appTarget";
 
 // Each page is its own file, downloaded only when someone opens it.
-const Index = lazyWithRetry(() => import("./pages/Index"));
+// The public website (web build only)
+const HomePage = lazyWithRetry(() => import("./pages/site/HomePage"));
+const AboutPage = lazyWithRetry(() => import("./pages/site/AboutPage"));
+const SearchPage = lazyWithRetry(() => import("./pages/site/SearchPage"));
+const EmergencyPage = lazyWithRetry(() => import("./pages/site/EmergencyPage"));
+const HelpPage = lazyWithRetry(() => import("./pages/site/HelpPage"));
 const UnifiedAuth = lazyWithRetry(() => import("./pages/UnifiedAuth"));
 const UnifiedDashboard = lazyWithRetry(() => import("./pages/UnifiedDashboard"));
 const PoliceDashboard = lazyWithRetry(() => import("./pages/PoliceDashboard"));
@@ -99,9 +104,10 @@ const ProtectedRoute = ({ children, roles }: { children: React.ReactNode; roles?
 const staffPage = (page: React.ReactNode) =>
   isCitizenApp ? <OtherAppNotice belongsTo="staff" /> : page;
 
-// The phone apps open on their own start page instead of the public website;
-// ConEG Staff lets only staff into the citizen pages (src/lib/appTarget.ts).
-const home = isCitizenApp || isStaffApp ? <Navigate to={startPath()} replace /> : <Index />;
+// The public website's pages exist only in the web build: the phone apps open
+// their own start page instead. ConEG Staff lets only staff into the citizen
+// pages (src/lib/appTarget.ts).
+const sitePage = (page: React.ReactNode) => (isCitizenApp || isStaffApp ? <Navigate to={startPath()} replace /> : page);
 const citizenApp = isStaffApp ? <StaffAppGate><CitizenApp /></StaffAppGate> : <CitizenApp />;
 
 // Routes component that can use hooks safely
@@ -110,7 +116,11 @@ const AppRoutes = () => {
     <div className="w-full max-w-full overflow-x-hidden">
       <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={home} />
+        <Route path="/" element={sitePage(<HomePage />)} />
+        <Route path="/about" element={sitePage(<AboutPage />)} />
+        <Route path="/search" element={sitePage(<SearchPage />)} />
+        <Route path="/emergency" element={sitePage(<EmergencyPage />)} />
+        <Route path="/help" element={sitePage(<HelpPage />)} />
         <Route path="/auth" element={<UnifiedAuth />} />
         {/* Old module-picker page (made-up figures): signed-in users land on the dashboard instead */}
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />

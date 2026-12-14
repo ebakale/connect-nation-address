@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { isCitizenApp, isStaffApp, startPath } from '@/lib/appTarget';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,13 +9,12 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { Globe, Shield, Lock, Mail, Wifi, WifiOff, ChevronLeft, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, Mail, Wifi, WifiOff, ChevronLeft, ArrowLeft } from 'lucide-react';
 import { useUnifiedAuth } from '@/hooks/useUnifiedAuth';
 import { useAuth } from '@/hooks/useAuth';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 import { useUserRole } from '@/hooks/useUserRole';
-import Footer from '@/components/Footer';
 
 // Google Icon Component
 const GoogleIcon = () => (
@@ -162,21 +161,23 @@ const UnifiedAuth = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-muted/30 flex flex-col">
+    <div className="min-h-screen bg-site-ivory flex flex-col">
       {/* Header */}
-      <header className="bg-card border-b border-border py-4 px-4 sm:px-6">
-        <div className="max-w-lg mx-auto flex items-center justify-between">
-          {/* ConEG Staff starts here, so there is nothing to go back to */}
-          {isStaffApp ? <span /> : (
+      <header className="bg-site-ink text-white py-3 px-4 sm:px-6">
+        <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
+          {/* The website links home; ConEG Staff starts here, so there is nothing to go back to */}
+          {isStaffApp ? <span /> : isCitizenApp ? (
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate('/')}
-            className="text-muted-foreground hover:text-foreground"
+            className="text-white/80 hover:text-white hover:bg-white/10"
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
             {t('common:buttons.back')}
           </Button>
+          ) : (
+          <Link to="/" className="font-display text-2xl leading-none hover:text-site-gold">ConEG</Link>
           )}
           
           <Badge 
@@ -195,14 +196,11 @@ const UnifiedAuth = () => {
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
         <div className="w-full max-w-lg space-y-6">
           {/* Branding */}
-          <div className="text-center space-y-4">
-            <div className="mx-auto w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center shadow-card border border-border">
-              <Globe className="h-10 w-10 text-primary" />
-            </div>
+          <div className="text-center space-y-4 pt-2">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-site-gold-dark">{t('auth:title')}</p>
             <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{isStaffApp ? 'ConEG Staff' : 'ConEG'}</h1>
-              <p className="text-muted-foreground">{t('auth:title')}</p>
-              <p className="text-sm text-muted-foreground">
+              <h1 className="font-display text-4xl sm:text-5xl text-site-ink">{isStaffApp ? 'ConEG Staff' : 'ConEG'}</h1>
+              <p className="text-sm text-slate-600">
                 {isOnlineMode 
                   ? t('auth:connectedToDatabase') 
                   : t('auth:workingOffline')
@@ -212,7 +210,7 @@ const UnifiedAuth = () => {
           </div>
 
           {/* Auth Card */}
-          <Card className="shadow-card">
+          <Card className="rounded-none border-site-line shadow-sm">
             <CardHeader className="text-center pb-4">
               <CardTitle className="flex items-center justify-center gap-2 text-lg">
                 <Shield className="h-5 w-5 text-primary" />
@@ -559,7 +557,9 @@ const UnifiedAuth = () => {
         </div>
       </main>
 
-      <Footer />
+      <footer className="border-t border-site-line py-5 px-4 text-center text-xs text-slate-600">
+        © {new Date().getFullYear()} BIAKAM · {t('common:site.footer.rights')}
+      </footer>
     </div>
   );
 };

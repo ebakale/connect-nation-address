@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Loader2 } from 'lucide-react';
+import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
+import { PDFErrorBoundary } from '@/components/ErrorBoundary';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import ProcessFlowDiagramPDF from '@/components/ProcessFlowDiagramPDF';
 import ProcessFlowDiagramPDFEnglish from '@/components/ProcessFlowDiagramPDFEnglish';
-import { FileText, BookOpen, Workflow, Package } from 'lucide-react';
+import { FileText, BookOpen, Workflow, Package, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FieldAgentGuide } from '@/components/guides/FieldAgentGuide';
 import { VerifierGuide } from '@/components/guides/VerifierGuide';
@@ -21,36 +25,41 @@ import { PostalDispatcherGuide } from '@/components/guides/PostalDispatcherGuide
 import { PostalAgentGuide } from '@/components/guides/PostalAgentGuide';
 import { PostalSupervisorGuide } from '@/components/guides/PostalSupervisorGuide';
 
+// The project PDFs are generated in the browser with jspdf and html2canvas
+// (about 1 MB), so they load only when the Downloads tab opens.
+const ValuePropositionPDF = lazy(() => import('@/components/ValuePropositionPDF').then(m => ({ default: m.ValuePropositionPDF })));
+const StoryboardsPDF = lazy(() => import('@/components/StoryboardsPDF'));
+const BusinessModelCanvasPDF = lazy(() => import('@/components/BusinessModelCanvasPDF'));
+const BusinessModelCanvasPDFEnglish = lazy(() => import('@/components/BusinessModelCanvasPDFEnglish'));
+const FinancialAnalysisPDF = lazy(() => import('@/components/FinancialAnalysisPDF'));
+const FinancialAnalysisPDFEnglish = lazy(() => import('@/components/FinancialAnalysisPDFEnglish'));
+const FunctionalitiesObjectivesPDF = lazy(() => import('@/components/FunctionalitiesObjectivesPDF'));
+
+const TAB = 'flex items-center gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-slate-600 data-[state=active]:border-site-navy data-[state=active]:text-site-navy data-[state=active]:bg-transparent data-[state=active]:shadow-none';
 
 const Documentation: React.FC = () => {
+  const { t } = useTranslation('common');
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <div className="container mx-auto p-6 space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-4 py-8">
-          <h1 className="text-4xl font-bold flex items-center justify-center gap-3">
-            <BookOpen className="h-10 w-10 text-primary" />
-            ConEG Platform Documentation
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive documentation for the ConEG National Digital Services Platform - Digital Addressing, Emergency Management, and Postal Delivery
-          </p>
-        </div>
-
-        {/* Main Content */}
+    <SiteLayout>
+      <PageHeader eyebrow={t('site.docs.eyebrow')} title={t('site.docs.title')} lead={t('site.docs.lead')} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-6">
         <Tabs defaultValue="flows" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto">
-            <TabsTrigger value="flows" className="flex items-center gap-2">
+          <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b border-site-line bg-transparent p-0">
+            <TabsTrigger value="flows" className={TAB}>
               <Workflow className="h-4 w-4" />
               Process Flows
             </TabsTrigger>
-            <TabsTrigger value="technical" className="flex items-center gap-2">
+            <TabsTrigger value="technical" className={TAB}>
               <FileText className="h-4 w-4" />
               Technical Docs
             </TabsTrigger>
-            <TabsTrigger value="guides" className="flex items-center gap-2">
+            <TabsTrigger value="guides" className={TAB}>
               <BookOpen className="h-4 w-4" />
               User Guides
+            </TabsTrigger>
+            <TabsTrigger value="downloads" className={TAB}>
+              <Download className="h-4 w-4" />
+              {t('site.docs.downloads')}
             </TabsTrigger>
           </TabsList>
 
@@ -622,9 +631,25 @@ const Documentation: React.FC = () => {
               </TabsContent>
             </Tabs>
           </TabsContent>
+
+          {/* Project documents */}
+          <TabsContent value="downloads" className="mt-6 space-y-6">
+            <p className="text-slate-600">{t('site.docs.downloadsLead')}</p>
+            <PDFErrorBoundary>
+              <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>}>
+                <ValuePropositionPDF />
+                <StoryboardsPDF />
+                <BusinessModelCanvasPDF />
+                <BusinessModelCanvasPDFEnglish />
+                <FinancialAnalysisPDF />
+                <FinancialAnalysisPDFEnglish />
+                <FunctionalitiesObjectivesPDF />
+              </Suspense>
+            </PDFErrorBoundary>
+          </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </SiteLayout>
   );
 };
 

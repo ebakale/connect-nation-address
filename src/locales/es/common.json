@@ -851,5 +851,131 @@
       "confirmResolved": "Marcar como resuelto",
       "cancel": "Cancelar"
     }
+  },
+  "site": {
+    "tagline": "Plataforma nacional de servicios digitales · República de Guinea Ecuatorial",
+    "languages": "Idiomas",
+    "skip": "Ir al contenido",
+    "menu": "Menú",
+    "mainMenu": "Menú principal",
+    "mastEyebrow": "Direcciones · Emergencias · Correos",
+    "mastSubtitle": "Conectando ciudadanos, direcciones y servicios públicos",
+    "inAnEmergency": "En caso de emergencia",
+    "callPolice": "Policía: 114",
+    "otherNumbers": "Bomberos 115 · Sanitario 116",
+    "announce": "Todos los hogares y negocios pueden obtener ya un código de dirección digital (UAC), sin coste.",
+    "announceLink": "Registre su dirección",
+    "nav": {
+      "home": "Inicio",
+      "about": "Quiénes somos",
+      "search": "Buscar una dirección",
+      "track": "Seguir un envío",
+      "help": "Ayuda",
+      "documentation": "Documentación",
+      "signIn": "Iniciar sesión",
+      "myAccount": "Mi cuenta",
+      "report": "Reportar una emergencia"
+    },
+    "footer": {
+      "about": "La plataforma nacional de direcciones digitales, respuesta a emergencias y entrega postal de Guinea Ecuatorial, desarrollada por BIAKAM.",
+      "services": "Servicios",
+      "information": "Información",
+      "contact": "Contacto",
+      "register": "Registrar una dirección",
+      "staff": "Acceso del personal",
+      "city": "Malabo, Guinea Ecuatorial",
+      "emergencies": "Emergencias:",
+      "rights": "ConEG, República de Guinea Ecuatorial",
+      "languagesNote": "Disponible en español, francés e inglés"
+    },
+    "home": {
+      "eyebrow": "Plataforma nacional de servicios digitales",
+      "title": "Cada dirección de Guinea Ecuatorial,",
+      "titleAccent": "conectada",
+      "servicesEyebrow": "Servicios públicos",
+      "searchDesc": "Consulte una dirección registrada por su código UAC, calle o lugar, y véala en el mapa.",
+      "emergencyDesc": "Envíe una alerta con su ubicación directamente a la policía y a los servicios de emergencia.",
+      "trackDesc": "Siga un paquete enviado por el servicio postal nacional con su número de seguimiento.",
+      "noAccount": "Sin necesidad de cuenta",
+      "modulesEyebrow": "Una sola plataforma",
+      "modulesTitle": "Tres sistemas nacionales que trabajan juntos",
+      "module": "Sistema",
+      "learnMore": "Más información",
+      "stepsEyebrow": "Obtenga su dirección digital",
+      "stepsTitle": "Registre su hogar o negocio en tres pasos",
+      "stepsLead": "Una dirección digital le da un código único que los servicios de emergencia, los repartidores y las oficinas públicas pueden encontrar.",
+      "start": "Empezar ahora",
+      "capabilities": "Qué hace la plataforma",
+      "numbers": "Números de emergencia",
+      "objectivesEyebrow": "Nuestros objetivos",
+      "objectivesTitle": "Construyendo la infraestructura digital del país"
+    },
+    "about": {
+      "eyebrow": "Acerca de ConEG",
+      "title": "Una plataforma nacional para direcciones, seguridad y entregas",
+      "glance": "La plataforma en cifras",
+      "provinces": "Provincias cubiertas",
+      "addresses": "Direcciones registradas",
+      "responseTime": "Tiempo medio de respuesta",
+      "users": "Usuarios activos",
+      "howItWorks": "Cómo funciona",
+      "registerAddress": "Registre su dirección",
+      "registerAddressDesc": "Envíe su ubicación con coordenadas GPS para una identificación precisa.",
+      "receiveUAC": "Reciba su UAC y código QR",
+      "receiveUACDesc": "Obtenga un código de dirección único y un código QR para verificarla al instante.",
+      "accessServices": "Use los servicios públicos",
+      "accessServicesDesc": "Use su dirección digital para entregas, emergencias y trámites públicos.",
+      "why": "¿Por qué ConEG?",
+      "digitalIdentity": "Identidad digital",
+      "digitalIdentityDesc": "Un código único y verificable para cada dirección del país.",
+      "fasterEmergency": "Respuesta más rápida a emergencias",
+      "fasterEmergencyDesc": "La ubicación precisa permite un despacho rápido y salva vidas.",
+      "reliableDelivery": "Entrega postal fiable",
+      "reliableDeliveryDesc": "Las direcciones normalizadas garantizan que los paquetes lleguen a la puerta correcta.",
+      "planning": "Planificación basada en datos",
+      "planningDesc": "Los datos geográficos precisos apoyan la infraestructura y el desarrollo urbano.",
+      "ready": "¿Listo para empezar?",
+      "readyDesc": "Cree una cuenta gratuita para registrar su dirección y usar los servicios de ConEG."
+    },
+    "search": {
+      "eyebrow": "Servicio público",
+      "title": "Buscar una dirección",
+      "lead": "Busque en el registro nacional por código UAC, calle o nombre del lugar. Las direcciones públicas están abiertas a todos."
+    },
+    "emergency": {
+      "eyebrow": "Servicios de emergencia",
+      "title": "Reportar una emergencia",
+      "lead": "Envíe una alerta a la policía y a los servicios de emergencia. Su ubicación se comparte con los equipos de respuesta.",
+      "callFirst": "Si hay una vida en peligro, llame primero",
+      "prefilled": "Dirección de su búsqueda"
+    },
+    "help": {
+      "eyebrow": "Ayuda y soporte",
+      "title": "¿Cómo podemos ayudarle?",
+      "faq": "Preguntas frecuentes",
+      "manual": "Guía de uso",
+      "contact": "Contactar con soporte",
+      "email": "Correo electrónico",
+      "hours": "Horario de atención",
+      "moreDocs": "Documentación completa",
+      "moreDocsDesc": "Flujos de procesos, notas técnicas y una guía para cada función.",
+      "openDocs": "Abrir la documentación"
+    },
+    "docs": {
+      "eyebrow": "Documentación",
+      "title": "Guías y referencia",
+      "lead": "Flujos de procesos, notas técnicas y una guía para cada función de la plataforma ConEG.",
+      "downloads": "Descargas",
+      "downloadsLead": "Documentos del proyecto en PDF."
+    },
+    "track": {
+      "eyebrow": "Servicio postal nacional"
+    },
+    "notFound": {
+      "eyebrow": "Página no encontrada",
+      "title": "Esta página no existe",
+      "lead": "Puede que el enlace esté desactualizado o que la dirección esté mal escrita.",
+      "home": "Volver a la página de inicio"
+    }
   }
 }

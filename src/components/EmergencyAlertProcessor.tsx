@@ -23,6 +23,8 @@ interface EmergencyAlertData {
 
 interface EmergencyAlertProcessorProps {
   onSuccess?: () => void;
+  /** Replaces the card's narrow centred layout, e.g. on the public website */
+  className?: string;
   prefilledAddress?: {
     uac: string;
     street: string;
@@ -40,7 +42,7 @@ const QUICK_TYPES = [
   { value: 'accident', icon: Car, label: 'Accident', color: 'text-amber-600 bg-amber-50 border-amber-200 hover:bg-amber-100' },
 ];
 
-const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress }: EmergencyAlertProcessorProps) => {
+const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress, className }: EmergencyAlertProcessorProps) => {
   const { t, i18n } = useTranslation(['emergency', 'common']);
   const { user } = useAuth();
   const { latitude, longitude, loading: geoLoading, error: geoError, getCurrentPosition } = useGeolocation();
@@ -119,7 +121,7 @@ const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress }: EmergencyAlert
   const gpsStatus = prefilledAddress ? 'prefilled' : (latitude && longitude) ? 'active' : geoLoading ? 'loading' : 'inactive';
 
   return (
-    <Card className="max-w-md mx-auto border-destructive/20">
+    <Card className={cn('max-w-md mx-auto border-destructive/20', className)}>
       <CardContent className="p-4 sm:p-6 space-y-6">
         <form onSubmit={handleSubmit} className="space-y-6">
 

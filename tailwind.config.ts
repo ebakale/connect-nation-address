@@ -19,7 +19,23 @@ export default {
 			}
 		},
 		extend: {
+			// The public website (src/components/site): serif headings, as in the
+			// redesign modelled on rcsgue.org, set in Source Serif 4 (index.css)
+			fontFamily: {
+				display: ['"Source Serif 4"', 'Georgia', 'serif'],
+			},
 			colors: {
+				// Public website palette, from the brand navy (--primary). The two
+				// golds keep 4.5:1 contrast: gold on the navy, gold-dark on ivory.
+				site: {
+					ink: '#06244F',
+					navy: '#0A3776',
+					gold: '#D4A848',
+					'gold-dark': '#86610F',
+					ivory: '#F7F5EF',
+					line: '#E3DED2',
+					red: '#B42318',
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

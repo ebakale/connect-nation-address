@@ -8,8 +8,8 @@ import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { 
   Search, MapPin, CheckCircle, AlertTriangle, Info, 
-  Navigation, Phone, Share2, QrCode, Mail, MessageCircle, 
-  Compass, Layers, Building, Globe, ExternalLink, Copy, Printer
+  Navigation, Share2, QrCode, Mail, MessageCircle, 
+  Compass, Layers, Building, ExternalLink, Copy, Printer
 } from 'lucide-react';
 import { 
   Accordion,
@@ -298,22 +298,9 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted/20 pb-32">
-      <div className="container mx-auto px-2 sm:px-4 py-3 sm:py-4 lg:py-8 max-w-4xl">
-        {/* Enhanced Header with Badge and Icon */}
-        <div className="text-center mb-4 sm:mb-6 lg:mb-8">
-          <Badge variant="secondary" className="mb-3">
-            <Globe className="h-3 w-3 mr-1" />
-            {t('address:publicPortal.publicService', { defaultValue: 'Public Service' })}
-          </Badge>
-          <h1 className="text-lg sm:text-2xl lg:text-3xl xl:text-4xl font-bold text-foreground mb-2 mobile-line-clamp-2">
-            {t('address:publicPortal.title')}
-          </h1>
-          <p className="text-xs sm:text-sm lg:text-lg text-muted-foreground mb-3 sm:mb-4 px-1 sm:px-2 mobile-line-clamp-3">
-            {t('address:publicPortal.subtitle')}
-          </p>
-        </div>
-
+    // Shown on /search inside the public website, which supplies the page heading
+    <div>
+      <div className="mx-auto max-w-4xl">
         {/* Quick Stats Bar */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 sm:mb-6">
           <Card className="text-center">
@@ -803,22 +790,6 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
           </TabsContent>
         </Tabs>
 
-        {/* Enhanced Footer */}
-        <Separator className="mt-8 mb-4" />
-        <div className="text-center text-sm text-muted-foreground px-4 space-y-2">
-          <p className="font-medium">{t('address:publicPortal.footerAgencyName')}</p>
-          <p className="text-xs">{t('address:publicPortal.footerTagline')}</p>
-          <div className="flex items-center justify-center gap-4 text-xs pt-1">
-            <span className="flex items-center gap-1">
-              <Phone className="h-3 w-3" />
-              {t('address:publicPortal.emergencyNumber', { defaultValue: '112' })}
-            </span>
-            <span className="flex items-center gap-1">
-              <Info className="h-3 w-3" />
-              {t('address:publicPortal.needHelp', { defaultValue: 'Need help?' })}
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   );

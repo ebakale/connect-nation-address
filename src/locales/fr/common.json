@@ -856,5 +856,131 @@
       "confirmResolved": "Marquer comme résolu",
       "cancel": "Annuler"
     }
+  },
+  "site": {
+    "tagline": "Plateforme nationale de services numériques · République de Guinée équatoriale",
+    "languages": "Langues",
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "mainMenu": "Menu principal",
+    "mastEyebrow": "Adresses · Urgences · Poste",
+    "mastSubtitle": "Relier les citoyens, les adresses et les services publics",
+    "inAnEmergency": "En cas d'urgence",
+    "callPolice": "Police : 114",
+    "otherNumbers": "Pompiers 115 · Secours médical 116",
+    "announce": "Chaque foyer et chaque entreprise peut désormais obtenir un code d'adresse numérique (UAC), gratuitement.",
+    "announceLink": "Enregistrer votre adresse",
+    "nav": {
+      "home": "Accueil",
+      "about": "À propos",
+      "search": "Trouver une adresse",
+      "track": "Suivre un envoi",
+      "help": "Aide",
+      "documentation": "Documentation",
+      "signIn": "Se connecter",
+      "myAccount": "Mon compte",
+      "report": "Signaler une urgence"
+    },
+    "footer": {
+      "about": "La plateforme nationale des adresses numériques, des interventions d'urgence et de la distribution postale en Guinée équatoriale, développée par BIAKAM.",
+      "services": "Services",
+      "information": "Informations",
+      "contact": "Contact",
+      "register": "Enregistrer une adresse",
+      "staff": "Accès du personnel",
+      "city": "Malabo, Guinée équatoriale",
+      "emergencies": "Urgences :",
+      "rights": "ConEG, République de Guinée équatoriale",
+      "languagesNote": "Disponible en espagnol, en français et en anglais"
+    },
+    "home": {
+      "eyebrow": "Plateforme nationale de services numériques",
+      "title": "Chaque adresse de Guinée équatoriale,",
+      "titleAccent": "connectée",
+      "servicesEyebrow": "Services publics",
+      "searchDesc": "Consultez une adresse enregistrée par son code UAC, sa rue ou son lieu, et voyez-la sur la carte.",
+      "emergencyDesc": "Envoyez une alerte avec votre position directement à la police et aux services d'urgence.",
+      "trackDesc": "Suivez un colis envoyé par le service postal national grâce à son numéro de suivi.",
+      "noAccount": "Sans compte",
+      "modulesEyebrow": "Une seule plateforme",
+      "modulesTitle": "Trois systèmes nationaux qui travaillent ensemble",
+      "module": "Système",
+      "learnMore": "En savoir plus",
+      "stepsEyebrow": "Obtenez votre adresse numérique",
+      "stepsTitle": "Enregistrez votre domicile ou votre entreprise en trois étapes",
+      "stepsLead": "Une adresse numérique vous donne un code unique que les secours, les livreurs et les services publics savent retrouver.",
+      "start": "Commencer",
+      "capabilities": "Ce que fait la plateforme",
+      "numbers": "Numéros d'urgence",
+      "objectivesEyebrow": "Nos objectifs",
+      "objectivesTitle": "Construire l'infrastructure numérique du pays"
+    },
+    "about": {
+      "eyebrow": "À propos de ConEG",
+      "title": "Une plateforme nationale pour les adresses, la sécurité et la livraison",
+      "glance": "La plateforme en chiffres",
+      "provinces": "Provinces couvertes",
+      "addresses": "Adresses enregistrées",
+      "responseTime": "Délai moyen d'intervention",
+      "users": "Utilisateurs actifs",
+      "howItWorks": "Comment ça marche",
+      "registerAddress": "Enregistrez votre adresse",
+      "registerAddressDesc": "Envoyez votre position avec ses coordonnées GPS pour une identification précise.",
+      "receiveUAC": "Recevez votre UAC et votre code QR",
+      "receiveUACDesc": "Obtenez un code d'adresse unique et un code QR pour la vérifier instantanément.",
+      "accessServices": "Utilisez les services publics",
+      "accessServicesDesc": "Utilisez votre adresse numérique pour les livraisons, les urgences et les démarches.",
+      "why": "Pourquoi ConEG ?",
+      "digitalIdentity": "Identité numérique",
+      "digitalIdentityDesc": "Un code unique et vérifiable pour chaque adresse du pays.",
+      "fasterEmergency": "Des secours plus rapides",
+      "fasterEmergencyDesc": "Une position précise permet une intervention rapide et sauve des vies.",
+      "reliableDelivery": "Une distribution postale fiable",
+      "reliableDeliveryDesc": "Des adresses normalisées garantissent que les colis arrivent à la bonne porte.",
+      "planning": "Une planification fondée sur les données",
+      "planningDesc": "Des données géographiques précises soutiennent les infrastructures et l'urbanisme.",
+      "ready": "Prêt à commencer ?",
+      "readyDesc": "Créez un compte gratuit pour enregistrer votre adresse et utiliser les services de ConEG."
+    },
+    "search": {
+      "eyebrow": "Service public",
+      "title": "Trouver une adresse",
+      "lead": "Recherchez dans le registre national par code UAC, rue ou nom de lieu. Les adresses publiques sont ouvertes à tous."
+    },
+    "emergency": {
+      "eyebrow": "Services d'urgence",
+      "title": "Signaler une urgence",
+      "lead": "Envoyez une alerte à la police et aux services d'urgence. Votre position est transmise aux équipes d'intervention.",
+      "callFirst": "Si une vie est en danger, appelez d'abord",
+      "prefilled": "Adresse issue de votre recherche"
+    },
+    "help": {
+      "eyebrow": "Aide et assistance",
+      "title": "Comment pouvons-nous vous aider ?",
+      "faq": "Questions fréquentes",
+      "manual": "Guide d'utilisation",
+      "contact": "Contacter l'assistance",
+      "email": "E-mail",
+      "hours": "Horaires d'ouverture",
+      "moreDocs": "Documentation complète",
+      "moreDocsDesc": "Flux de processus, notes techniques et un guide pour chaque rôle.",
+      "openDocs": "Ouvrir la documentation"
+    },
+    "docs": {
+      "eyebrow": "Documentation",
+      "title": "Guides et références",
+      "lead": "Flux de processus, notes techniques et un guide pour chaque rôle de la plateforme ConEG.",
+      "downloads": "Téléchargements",
+      "downloadsLead": "Documents du projet en PDF."
+    },
+    "track": {
+      "eyebrow": "Service postal national"
+    },
+    "notFound": {
+      "eyebrow": "Page introuvable",
+      "title": "Cette page n'existe pas",
+      "lead": "Le lien est peut-être périmé, ou l'adresse mal saisie.",
+      "home": "Retour à la page d'accueil"
+    }
   }
 }

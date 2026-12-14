@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search, Package, ArrowLeft, Shield, Clock, Info, Phone, HelpCircle, Copy } from 'lucide-react';
+import { Search, Package, Shield, Clock, Info, Phone, HelpCircle, Copy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
+import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
 import { DeliveryTrackingResult } from '@/components/postal/DeliveryTrackingResult';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -49,7 +48,7 @@ interface TrackingData {
 const EXAMPLE_TRACKING = 'DEL-20241213-A1B2';
 
 const TrackDelivery: React.FC = () => {
-  const { t, i18n } = useTranslation('postal');
+  const { t } = useTranslation(['postal', 'common']);
   const [trackingNumber, setTrackingNumber] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [loading, setLoading] = useState(false);
@@ -98,59 +97,30 @@ const TrackDelivery: React.FC = () => {
     setPhoneNumber('');
   };
 
+  const infoItems = [
+    { icon: Clock, text: t('tracking.serviceHours', { defaultValue: 'Service: Mon-Sat, 8AM-6PM' }) },
+    { icon: Package, text: t('tracking.formatHint', { defaultValue: 'Format: DEL-YYYYMMDD-XXXX' }) },
+    { icon: Shield, text: t('tracking.secureTracking', { defaultValue: 'Encrypted & Secure' }) },
+  ];
+
   return (
-    <div className="min-h-screen bg-background flex flex-col" key={i18n.resolvedLanguage}>
-      {/* Enhanced Header */}
-      <header className="bg-card border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 py-5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-primary/10 rounded-xl">
-              <Package className="h-7 w-7 text-primary" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-foreground">{t('tracking.title')}</h1>
-                <Badge variant="secondary" className="text-xs tracking-wider uppercase">
-                  {t('tracking.postalService', { defaultValue: 'Postal Service' })}
-                </Badge>
-              </div>
-              <p className="text-sm text-muted-foreground">{t('tracking.subtitle')}</p>
-            </div>
-          </div>
-          <Link to="/">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              {t('tracking.backToHome')}
-            </Button>
-          </Link>
-        </div>
-      </header>
+    <SiteLayout>
+      <PageHeader eyebrow={t('common:site.track.eyebrow')} title={t('tracking.title')} lead={t('tracking.footer')}>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+          {infoItems.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-2">
+              <Icon className="h-4 w-4 text-site-gold" aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
 
-      {/* Quick Info Bar */}
-      <div className="border-b border-border bg-muted/30">
-        <div className="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" />
-            <span>{t('tracking.serviceHours', { defaultValue: 'Service: Mon-Sat, 8AM-6PM' })}</span>
-          </div>
-          <Separator orientation="vertical" className="h-3.5 hidden sm:block" />
-          <div className="flex items-center gap-1.5">
-            <Package className="h-3.5 w-3.5" />
-            <span>{t('tracking.formatHint', { defaultValue: 'Format: DEL-YYYYMMDD-XXXX' })}</span>
-          </div>
-          <Separator orientation="vertical" className="h-3.5 hidden sm:block" />
-          <div className="flex items-center gap-1.5">
-            <Shield className="h-3.5 w-3.5" />
-            <span>{t('tracking.secureTracking', { defaultValue: 'Encrypted & Secure' })}</span>
-          </div>
-        </div>
-      </div>
-
-      <main className="max-w-4xl mx-auto px-4 py-8 flex-1">
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 ${trackingData ? '' : 'grid gap-8 lg:grid-cols-[1fr_340px] items-start'}`}>
         {!trackingData ? (
-          <div className="max-w-xl mx-auto space-y-6">
+          <div className="space-y-6">
             {/* Search Card */}
-            <Card>
+            <Card className="rounded-none border-site-line shadow-sm">
               <CardHeader className="text-center pb-4">
                 <CardTitle className="flex items-center justify-center gap-2">
                   <Search className="h-5 w-5 text-primary" />
@@ -278,32 +248,24 @@ const TrackDelivery: React.FC = () => {
             onNewSearch={handleNewSearch}
           />
         )}
-      </main>
 
-      {/* Enhanced Footer */}
-      <footer className="border-t border-border mt-auto">
-        <div className="max-w-4xl mx-auto px-4 py-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Package className="h-4 w-4" />
-              <span>{t('tracking.footer')}</span>
-            </div>
-            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" />
-                <span>{t('tracking.supportPhone', { defaultValue: 'Support: +240 333 000 000' })}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <HelpCircle className="h-3.5 w-3.5" />
-                <Link to="/" className="hover:text-foreground transition-colors underline underline-offset-2">
-                  {t('tracking.needHelp', { defaultValue: 'Need help?' })}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+        {!trackingData && (
+          <aside className="bg-white border border-site-line p-6 space-y-4 text-sm">
+            <h2 className="font-display text-xl text-site-ink pb-3 border-b border-site-line">
+              {t('tracking.needHelp', { defaultValue: 'Need help?' })}
+            </h2>
+            <p className="flex items-center gap-2 text-slate-700">
+              <Phone className="h-4 w-4 text-site-gold-dark" aria-hidden="true" />
+              {t('tracking.supportPhone', { defaultValue: 'Support: +240 333 000 000' })}
+            </p>
+            <Link to="/help" className="flex items-center gap-2 font-semibold text-site-navy hover:underline">
+              <HelpCircle className="h-4 w-4" aria-hidden="true" />
+              {t('common:site.nav.help')}
+            </Link>
+          </aside>
+        )}
+      </div>
+    </SiteLayout>
   );
 };
 
