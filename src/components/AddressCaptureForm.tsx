@@ -268,14 +268,23 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
             throw error;
           }
         } else {
-          // NAR authorities create addresses directly
+          // NAR authorities create addresses directly. addresses.uac is required
+          // and nothing fills it in the database, so generate it the same way
+          // approve_address_request does.
+          const { data: uac, error: uacError } = await supabase.rpc('generate_uac', {
+            p_country: formData.country,
+            p_region: formData.region,
+            p_city: formData.city,
+            p_latitude: baseAddressData.latitude,
+            p_longitude: baseAddressData.longitude,
+          });
+          if (uacError || !uac) throw uacError ?? new Error('Could not generate a UAC');
+
           const { error } = await supabase
             .from('addresses')
             .insert({
               ...baseAddressData,
-              // FIXME: addresses.uac is NOT NULL and no migration adds a trigger that fills it,
-              // so this insert likely fails. Kept as-is; the cast only records the mismatch.
-              uac: null as unknown as string,
+              uac,
               verified: true, // NAR authorities create verified addresses
               public: false, // Start as private, can be published by registrars
               created_by_authority: user?.id,
