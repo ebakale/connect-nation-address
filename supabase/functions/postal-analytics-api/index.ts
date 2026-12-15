@@ -62,6 +62,9 @@ serve(async (req) => {
       failed_delivery: 0,
       address_not_found: 0,
       returned_to_sender: 0,
+      // Mail for PO boxes: put in the box, or waiting at the counter
+      in_po_box: 0,
+      awaiting_collection: 0,
     };
 
     orders?.forEach((order) => {
@@ -104,7 +107,7 @@ serve(async (req) => {
       if (order.completed_at) {
         const completedDate = order.completed_at.split('T')[0];
         if (dailyTrends[completedDate]) {
-          if (order.status === 'delivered') {
+          if (order.status === 'delivered' || order.status === 'in_po_box') {
             dailyTrends[completedDate].delivered++;
           } else if (['failed_delivery', 'address_not_found', 'returned_to_sender'].includes(order.status)) {
             dailyTrends[completedDate].failed++;
@@ -170,10 +173,11 @@ serve(async (req) => {
 
     // Calculate overall metrics
     const totalOrders = orders?.length || 0;
-    const deliveredCount = statusCounts.delivered;
+    // Mail placed in its PO box has reached the recipient too
+    const deliveredCount = statusCounts.delivered + statusCounts.in_po_box;
     const failedCount = statusCounts.failed_delivery + statusCounts.address_not_found + statusCounts.returned_to_sender;
     const successRate = totalOrders > 0 ? Math.round((deliveredCount / totalOrders) * 100) : 0;
-    const pendingCount = statusCounts.pending_intake + statusCounts.ready_for_assignment + statusCounts.assigned + statusCounts.out_for_delivery;
+    const pendingCount = statusCounts.pending_intake + statusCounts.ready_for_assignment + statusCounts.assigned + statusCounts.out_for_delivery + statusCounts.awaiting_collection;
 
     const response = {
       summary: {

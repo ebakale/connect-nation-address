@@ -25,6 +25,8 @@ const statusOptions: { value: DeliveryStatus | 'all'; labelKey: string; countKey
   { value: 'failed_delivery', labelKey: 'status.failed_delivery', countKey: 'failed' },
   { value: 'address_not_found', labelKey: 'status.address_not_found' },
   { value: 'returned_to_sender', labelKey: 'status.returned_to_sender', countKey: 'returned' },
+  { value: 'in_po_box', labelKey: 'status.in_po_box', countKey: 'in_po_box' },
+  { value: 'awaiting_collection', labelKey: 'status.awaiting_collection', countKey: 'awaiting_collection' },
 ];
 
 export function OrderStatusFilter({ activeFilter, onFilterChange, stats }: OrderStatusFilterProps) {

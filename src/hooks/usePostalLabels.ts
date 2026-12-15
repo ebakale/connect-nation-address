@@ -8,6 +8,8 @@ import jsPDF from 'jspdf';
 import type { PostalLabel, LabelType } from '@/types/postalEnhanced';
 import type { DeliveryOrder } from '@/types/postal';
 import { formatPlace } from '@/lib/addressPlace';
+import { fetchPoBox } from '@/hooks/usePoBoxes';
+import { poBoxLineParams } from '@/lib/poBox';
 
 export const usePostalLabels = () => {
   const { t } = useTranslation('postal');
@@ -44,6 +46,16 @@ export const usePostalLabels = () => {
     return labels[Math.min(priority - 1, 4)] || t('priority.normal');
   };
 
+  const escapeHtml = (text: string) =>
+    text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  /** The big destination line: the address code, or the PO box and its town */
+  const destinationLine = async (order: DeliveryOrder): Promise<string> => {
+    if (!order.recipient_po_box_id) return order.recipient_address_uac || 'N/A';
+    const box = await fetchPoBox(order.recipient_po_box_id);
+    return box ? t('poBox.line', poBoxLineParams(box)) : t('poBox.label');
+  };
+
   const generateLabelHTML = async (
     order: DeliveryOrder,
     s10TrackingNumber: string,
@@ -51,6 +63,7 @@ export const usePostalLabels = () => {
   ): Promise<string> => {
     const trackingUrl = `${window.location.origin}/track?order=${order.order_number}`;
     const qrDataUrl = await generateQRCode(trackingUrl);
+    const destination = escapeHtml(await destinationLine(order));
     
     const priorityColors = ['#ff0000', '#ffa500', '#008000', '#0000ff', '#808080'];
     const priority = (order.priority_level || 3) - 1;
@@ -171,7 +184,7 @@ export const usePostalLabels = () => {
             <div class="qr-left">
               <div class="section-title">${t('labels.to')}:</div>
               <div class="recipient-name">${order.recipient_name || 'N/A'}</div>
-              <div class="uac-box">${order.recipient_address_uac || 'N/A'}</div>
+              <div class="uac-box">${destination}</div>
               ${order.recipient_address ? 
                 `<div class="address">${formatPlace(order.recipient_address)}, ${order.recipient_address.city}</div>` : ''}
               ${order.recipient_phone ? `<div class="sender-phone">Tel: ${order.recipient_phone}</div>` : ''}
@@ -199,6 +212,7 @@ export const usePostalLabels = () => {
     s10TrackingNumber: string,
     labelType: LabelType = 'standard'
   ): Promise<Blob> => {
+    const destination = await destinationLine(order);
     const doc = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -278,7 +292,7 @@ export const usePostalLabels = () => {
     doc.rect(5, 67, 90, 10, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text(order.recipient_address_uac || 'N/A', 50, 73, { align: 'center' });
+    doc.text(destination, 50, 73, { align: 'center', maxWidth: 88 });
 
     if (order.recipient_address) {
       doc.setFont('helvetica', 'normal');

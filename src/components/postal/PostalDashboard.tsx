@@ -18,6 +18,7 @@ import { PickupRequestsList } from './PickupRequestsList';
 import { ReturnOrdersList } from './ReturnOrdersList';
 import { CODManagement } from './CODManagement';
 import { BulkImportDialog } from './BulkImportDialog';
+import { PoBoxManager } from './PoBoxManager';
 import { FixMissingNARAddress } from '@/components/admin/FixMissingNARAddress';
 interface PostalDashboardProps {
   /** The section to show, chosen in the staff menu (see PostalPage) */
@@ -58,6 +59,8 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
   const canManageReturns = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageCOD = isPostalSupervisor || isAdmin;
   const canBulkImport = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
+  // The counter: boxes, their holders and the mail for them
+  const canManagePoBoxes = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -114,6 +117,12 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
         {canAssignOrders && (
           <TabsContent value="assignments" className="space-y-4">
             <DeliveryOrdersList showAssignmentPanel />
+          </TabsContent>
+        )}
+
+        {canManagePoBoxes && (
+          <TabsContent value="po-boxes" className="space-y-4">
+            <PoBoxManager />
           </TabsContent>
         )}
 

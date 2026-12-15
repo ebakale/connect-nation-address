@@ -1548,6 +1548,13 @@
       "reportAnySystemIssuesTo": "✅ Report any system issues to dispatcher"
     },
     "postalClerk": {
+      "poBoxes": "PO boxes (apartados)",
+      "poBoxesIntro": "Much mail goes to a PO box at a post office rather than to a door. Open PO boxes in the Work menu to run the boxes and their counter.",
+      "poBoxesAddress": "To send an order to a box, choose \"A PO box\" under Deliver to, pick the post office and type the box number. The holder's name fills in for you. Box mail never goes to a delivery agent.",
+      "poBoxesCounter": "Counter: put each letter in its box, or keep it at the counter when it is too big. Mail also waits at the counter when the box is suspended, its rent has run out or there is cash to collect.",
+      "poBoxesHandOver": "Hand over: check the person's ID, choose them from the people allowed to collect (or type their name) and note the last 4 digits of their ID. The order is then delivered.",
+      "poBoxesManage": "Boxes: add boxes by number range, give a free box to a holder, renew the rent, suspend, close or free a box, and keep up to 5 people allowed to collect. A holder whose email has a ConEG account sees the box's mail in the app.",
+      "poBoxesOffices": "Post offices are added by postal supervisors.",
       "postalClerkUserGuide": "Postal Clerk User Guide",
       "completeGuideForCreatingDelivery": "Complete guide for creating delivery orders, searching recipients, bulk imports, and COD orders in the Government Postal System",
       "gettingStarted": "Getting Started",

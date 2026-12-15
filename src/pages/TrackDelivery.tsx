@@ -14,7 +14,11 @@ interface TrackingData {
   order_number: string;
   status: string;
   recipient_name?: string;
-  recipient_address_uac?: string;
+  recipient_address_uac?: string | null;
+  /** Mail for a PO box: shown only after the phone check */
+  po_box?: { box_number: string; office_name: string; town: string } | null;
+  /** Whether the order goes to a PO box (shown to anyone with the number) */
+  to_po_box?: boolean;
   package_type: string;
   created_at: string;
   scheduled_date: string | null;

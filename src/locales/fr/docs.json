@@ -1548,6 +1548,13 @@
       "reportAnySystemIssuesTo": "✅ Signalez tout problème du système au répartiteur"
     },
     "postalClerk": {
+      "poBoxes": "Boîtes postales",
+      "poBoxesIntro": "Une grande partie du courrier va à une boîte postale dans un bureau de poste plutôt qu'à domicile. Ouvrez Boîtes postales dans le menu de travail pour gérer les boîtes et leur guichet.",
+      "poBoxesAddress": "Pour envoyer une commande à une boîte, choisissez « Une boîte postale » sous Livrer à, choisissez le bureau et saisissez le numéro. Le nom du titulaire se remplit tout seul. Le courrier des boîtes ne va jamais à un livreur.",
+      "poBoxesCounter": "Guichet : mettez chaque lettre dans sa boîte, ou gardez-la au guichet si elle est trop grande. Le courrier attend aussi au guichet si la boîte est suspendue, si sa location a expiré ou s'il y a un paiement à encaisser.",
+      "poBoxesHandOver": "Remise : vérifiez la pièce d'identité, choisissez la personne parmi celles autorisées à retirer (ou saisissez son nom) et notez les 4 derniers chiffres de sa pièce. La commande est alors livrée.",
+      "poBoxesManage": "Boîtes : ajoutez des boîtes par plage de numéros, attribuez une boîte libre à un titulaire, renouvelez la location, suspendez, fermez ou libérez une boîte, et gardez jusqu'à 5 personnes autorisées à retirer. Un titulaire dont l'e-mail a un compte ConEG voit le courrier de la boîte dans l'application.",
+      "poBoxesOffices": "Les bureaux de poste sont ajoutés par les superviseurs postaux.",
       "postalClerkUserGuide": "Guide de l'employé postal",
       "completeGuideForCreatingDelivery": "Guide complet pour créer des ordres de livraison, rechercher des destinataires, importer en masse et créer des ordres contre remboursement dans le Système postal public",
       "gettingStarted": "Premiers pas",

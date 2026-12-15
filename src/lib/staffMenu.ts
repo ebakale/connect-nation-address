@@ -145,6 +145,7 @@ export function buildStaffMenu({
         (postalClerk || postalManager) && item('postal:overview', 'postal:navigation.orders', Package, tab('overview')),
         postalAgent && item('postal:my-deliveries', 'postal:navigation.myDeliveries', Truck, tab('my-deliveries')),
         postalManager && item('postal:assignments', 'postal:navigation.assignments', Users, tab('assignments')),
+        (postalClerk || postalManager) && item('postal:po-boxes', 'postal:poBox.title', Inbox, tab('po-boxes')),
         postalManager && item('postal:pickups', 'postal:pickup.title', Building2, tab('pickups')),
         postalManager && item('postal:returns', 'postal:returns.title', Undo2, tab('returns')),
         (postalSupervisor || admin) && item('postal:cod', 'postal:cod.title', Wallet, tab('cod')),

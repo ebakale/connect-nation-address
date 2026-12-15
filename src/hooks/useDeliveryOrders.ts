@@ -66,7 +66,7 @@ export const useDeliveryOrders = () => {
       // Apply geographic filtering for dispatchers/supervisors
       if (geoFilter && (isPostalDispatcher || isPostalSupervisor)) {
         // Get UACs from orders
-        const uacs = filteredData.map(o => o.recipient_address_uac).filter(Boolean);
+        const uacs = filteredData.map(o => o.recipient_address_uac).filter((uac): uac is string => !!uac);
         
         if (uacs.length > 0) {
           // Look up addresses by UAC to get their region/city
@@ -83,7 +83,7 @@ export const useDeliveryOrders = () => {
           
           // Filter orders by geographic scope
           filteredData = filteredData.filter(order => {
-            const location = uacLocationMap.get(order.recipient_address_uac);
+            const location = order.recipient_address_uac ? uacLocationMap.get(order.recipient_address_uac) : undefined;
             if (!location) return true; // Include if no address data found
             
             if (geoFilter.scope_type === 'city') {
@@ -126,7 +126,7 @@ export const useDeliveryOrders = () => {
       // Apply geographic filtering for dispatchers/supervisors (same as fetchOrders)
       const geoFilter = getGeographicFilter();
       if (geoFilter && (isPostalDispatcher || isPostalSupervisor)) {
-        const uacs = orders.map(o => o.recipient_address_uac).filter(Boolean);
+        const uacs = orders.map(o => o.recipient_address_uac).filter((uac): uac is string => !!uac);
         
         if (uacs.length > 0) {
           const { data: addresses } = await supabase
@@ -140,7 +140,7 @@ export const useDeliveryOrders = () => {
           });
           
           orders = orders.filter(order => {
-            const location = uacLocationMap.get(order.recipient_address_uac);
+            const location = order.recipient_address_uac ? uacLocationMap.get(order.recipient_address_uac) : undefined;
             if (!location) return true;
             
             if (geoFilter.scope_type === 'city') {
@@ -167,6 +167,8 @@ export const useDeliveryOrders = () => {
         delivered: orders.filter(o => o.status === 'delivered').length,
         failed: orders.filter(o => o.status === 'failed_delivery' || o.status === 'address_not_found').length,
         returned: orders.filter(o => o.status === 'returned_to_sender').length,
+        in_po_box: orders.filter(o => o.status === 'in_po_box').length,
+        awaiting_collection: orders.filter(o => o.status === 'awaiting_collection').length,
         today_deliveries: todayOrders.length,
         today_completed: todayOrders.filter(o => o.status === 'delivered').length,
       };
@@ -225,7 +227,7 @@ export const useDeliveryOrders = () => {
       const updateData: Record<string, unknown> = { status: newStatus };
       
       // Set completion info if delivered or final status
-      if (['delivered', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'].includes(newStatus)) {
+      if (['delivered', 'in_po_box', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'].includes(newStatus)) {
         updateData.completed_at = new Date().toISOString();
         updateData.completed_by = user.id;
       }

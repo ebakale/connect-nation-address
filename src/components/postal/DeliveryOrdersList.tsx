@@ -16,6 +16,7 @@ import { Package, MapPin, Clock, User, ChevronRight, ArrowRight, Loader2, Users 
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { statusTone } from '@/lib/statusTone';
+import { OrderDestination } from './OrderDestination';
 interface DeliveryOrdersListProps {
   showAssignmentPanel?: boolean;
 }
@@ -55,9 +56,10 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     }
   }, [statusFilter]);
 
-  // Filter orders for assignment view - only show ready_for_assignment
+  // Filter orders for assignment view - only show ready_for_assignment.
+  // Mail for a PO box is sorted at the counter, never given to an agent.
   const displayOrders = showAssignmentPanel 
-    ? orders.filter(o => o.status === 'ready_for_assignment')
+    ? orders.filter(o => o.status === 'ready_for_assignment' && !o.recipient_po_box_id)
     : orders;
 
   const getStatusBadgeVariant = (status: DeliveryStatus) => statusTone(status);
@@ -218,10 +220,8 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                           <User className="h-4 w-4 shrink-0" />
                           <span className="truncate">{order.recipient_name}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <MapPin className="h-4 w-4 shrink-0" />
-                          <span className="font-mono truncate">{order.recipient_address_uac}</span>
-                        </div>
+                        <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} withIcon
+                          className="text-sm text-muted-foreground min-w-0 truncate" />
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Clock className="h-4 w-4 shrink-0" />
                           <span>{format(new Date(order.created_at), 'MMM d, yyyy HH:mm')}</span>

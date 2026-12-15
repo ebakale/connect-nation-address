@@ -109,7 +109,7 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
           .in('status', [...ACTIVE_DELIVERY])
           .limit(MAX_POINTS);
         fail(error);
-        const uacs = [...new Set((orders ?? []).map((o) => o.recipient_address_uac).filter(Boolean))];
+        const uacs = [...new Set((orders ?? []).map((o) => o.recipient_address_uac).filter((uac): uac is string => !!uac))];
         if (uacs.length === 0) return [];
         // Orders carry the address code; its position is on the address
         const { data: places, error: placeError } = await supabase
@@ -120,7 +120,7 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
         const where = new Map((places ?? []).map((p) => [p.uac, p]));
         const open = ids.has('postal:overview');
         return (orders ?? []).flatMap((o) => {
-          const place = where.get(o.recipient_address_uac);
+          const place = o.recipient_address_uac ? where.get(o.recipient_address_uac) : undefined;
           if (!place || !located(place.latitude, place.longitude)) return [];
           return [{
             id: o.id,

@@ -68,7 +68,7 @@ export interface FieldAction {
   problem?: 'changed' | 'refused';
 }
 
-export const DELIVERY_DONE = ['delivered', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'];
+export const DELIVERY_DONE = ['delivered', 'in_po_box', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'];
 export const INCIDENT_DONE = ['resolved', 'closed', 'cancelled'];
 export const isDone = (item: Pick<FieldItem, 'kind' | 'status'>) =>
   (item.kind === 'delivery' ? DELIVERY_DONE : INCIDENT_DONE).includes(item.status);

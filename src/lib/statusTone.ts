@@ -10,7 +10,7 @@ const TONES: Record<StatusTone, readonly string[]> = {
   warning: [
     'pending', 'pending_intake', 'ready_for_assignment', 'scheduled', 'submitted', 'initiated',
     'self_declared', 'needs_review', 'document_review', 'field_verification', 'legal_review',
-    'requires_additional_documents', 'awaiting_approval', 'draft',
+    'requires_additional_documents', 'awaiting_approval', 'draft', 'awaiting_collection',
   ],
   // Someone is working on it
   info: [
@@ -21,7 +21,7 @@ const TONES: Record<StatusTone, readonly string[]> = {
   // Finished successfully
   success: [
     'completed', 'resolved', 'delivered', 'approved', 'verified', 'confirmed', 'received',
-    'processed', 'remitted', 'fulfilled', 'published',
+    'processed', 'remitted', 'fulfilled', 'published', 'in_po_box',
   ],
   // Needs attention now: new emergencies and things that went wrong
   error: [

@@ -1221,9 +1221,10 @@ export type Database = {
             | Database["public"]["Enums"]["time_window"]
             | null
           priority_level: number
-          recipient_address_uac: string
+          recipient_address_uac: string | null
           recipient_email: string | null
           recipient_name: string
+          recipient_po_box_id: string | null
           recipient_phone: string | null
           requires_id_verification: boolean | null
           requires_signature: boolean | null
@@ -1262,9 +1263,10 @@ export type Database = {
             | Database["public"]["Enums"]["time_window"]
             | null
           priority_level?: number
-          recipient_address_uac: string
+          recipient_address_uac?: string | null
           recipient_email?: string | null
           recipient_name: string
+          recipient_po_box_id?: string | null
           recipient_phone?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
@@ -1302,9 +1304,10 @@ export type Database = {
             | Database["public"]["Enums"]["time_window"]
             | null
           priority_level?: number
-          recipient_address_uac?: string
+          recipient_address_uac?: string | null
           recipient_email?: string | null
           recipient_name?: string
+          recipient_po_box_id?: string | null
           recipient_phone?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
@@ -1320,7 +1323,15 @@ export type Database = {
           updated_at?: string
           weight_grams?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "delivery_orders_recipient_po_box_id_fkey"
+            columns: ["recipient_po_box_id"]
+            isOneToOne: false
+            referencedRelation: "po_boxes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       delivery_preferences: {
         Row: {
@@ -2791,6 +2802,149 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      po_box_collectors: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          phone: string | null
+          po_box_id: string
+          user_id: string | null
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          phone?: string | null
+          po_box_id: string
+          user_id?: string | null
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          po_box_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "po_box_collectors_po_box_id_fkey"
+            columns: ["po_box_id"]
+            isOneToOne: false
+            referencedRelation: "po_boxes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      po_boxes: {
+        Row: {
+          box_number: string
+          created_at: string
+          holder_email: string | null
+          holder_name: string | null
+          holder_organization: string | null
+          holder_phone: string | null
+          holder_user_id: string | null
+          id: string
+          notes: string | null
+          opened_at: string | null
+          paid_until: string | null
+          post_office_id: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          box_number: string
+          created_at?: string
+          holder_email?: string | null
+          holder_name?: string | null
+          holder_organization?: string | null
+          holder_phone?: string | null
+          holder_user_id?: string | null
+          id?: string
+          notes?: string | null
+          opened_at?: string | null
+          paid_until?: string | null
+          post_office_id: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          box_number?: string
+          created_at?: string
+          holder_email?: string | null
+          holder_name?: string | null
+          holder_organization?: string | null
+          holder_phone?: string | null
+          holder_user_id?: string | null
+          id?: string
+          notes?: string | null
+          opened_at?: string | null
+          paid_until?: string | null
+          post_office_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "po_boxes_post_office_id_fkey"
+            columns: ["post_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_offices: {
+        Row: {
+          active: boolean
+          address_uac: string | null
+          city: string
+          code: string
+          created_at: string
+          id: string
+          name: string
+          phone: string | null
+          region: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          address_uac?: string | null
+          city: string
+          code: string
+          created_at?: string
+          id?: string
+          name: string
+          phone?: string | null
+          region: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          address_uac?: string | null
+          city?: string
+          code?: string
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string | null
+          region?: string
+          updated_at?: string
+        }
+        Relationships: [
+        ]
       }
       postal_labels: {
         Row: {
@@ -4509,6 +4663,18 @@ export type Database = {
         Args: { _household_id: string; _user_id: string }
         Returns: boolean
       }
+      po_box_hand_over: {
+        Args: {
+          p_collected_by: string
+          p_id_last_digits?: string
+          p_order_id: string
+        }
+        Returns: undefined
+      }
+      po_box_receive_order: {
+        Args: { p_keep_at_counter?: boolean; p_order_id: string }
+        Returns: string
+      }
       record_privacy_consent: {
         Args: {
           p_consent_details?: Json
@@ -4686,6 +4852,8 @@ export type Database = {
         | "address_not_found"
         | "returned_to_sender"
         | "cancelled"
+        | "in_po_box"
+        | "awaiting_collection"
       dependent_relationship:
         | "CHILD"
         | "ADOPTED_CHILD"
@@ -5010,6 +5178,8 @@ export const Constants = {
         "address_not_found",
         "returned_to_sender",
         "cancelled",
+        "in_po_box",
+        "awaiting_collection",
       ],
       dependent_relationship: [
         "CHILD",

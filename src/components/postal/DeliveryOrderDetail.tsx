@@ -9,6 +9,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
 import { LabelPreview } from './LabelPreview';
+import { OrderDestination } from './OrderDestination';
+import { PoBoxCounterActions } from './PoBoxCounterActions';
+import { handOverBoxOrder, receiveBoxOrder } from '@/hooks/usePoBoxes';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
   Scale, Ruler, DollarSign, FileSignature, ShieldCheck,
@@ -54,7 +57,8 @@ interface DeliveryOrder {
   sender_phone?: string | null;
   sender_address_uac?: string | null;
   recipient_name: string;
-  recipient_address_uac: string;
+  recipient_address_uac: string | null;
+  recipient_po_box_id?: string | null;
   recipient_phone?: string | null;
   recipient_email?: string | null;
   package_type: string;
@@ -92,7 +96,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
   const [isUpdating, setIsUpdating] = useState(false);
   const [labelPreviewOpen, setLabelPreviewOpen] = useState(false);
   const [deliveryProof, setDeliveryProof] = useState<DeliveryProof | null>(null);
-  const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalSupervisor } = usePostalRole();
+  const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalSupervisor, isAdmin } = usePostalRole();
   const { markAsReadyForAssignment } = useDeliveryOrders();
   
   const canPrintLabel = isPostalClerk || isPostalDispatcher || isPostalSupervisor;
@@ -148,7 +152,16 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
 
   if (!order) return null;
 
-  const canMarkReady = canUpdateOrderStatus && order.status === 'pending_intake';
+  const isBoxOrder = !!order.recipient_po_box_id;
+  // Box mail is sorted at the counter instead of waiting for an agent
+  const canMarkReady = canUpdateOrderStatus && order.status === 'pending_intake' && !isBoxOrder;
+  const canWorkCounter = isBoxOrder && (isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin)
+    && ['pending_intake', 'ready_for_assignment', 'awaiting_collection'].includes(order.status);
+  const afterCounter = <T,>(action: Promise<T>) => action.then((result) => {
+    onOrderUpdated?.();
+    onOpenChange(false);
+    return result;
+  });
 
   const handleMarkReady = async () => {
     if (!order) return;
@@ -196,8 +209,15 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
           </>
         }
         footer={
-          (canPrintLabel || canMarkReady) && (
+          (canPrintLabel || canMarkReady || canWorkCounter) && (
             <div className="space-y-2">
+              {canWorkCounter && (
+                <PoBoxCounterActions
+                  order={order}
+                  receive={(id, keep) => afterCounter(receiveBoxOrder(id, keep))}
+                  handOver={(id, name, digits) => afterCounter(handOverBoxOrder(id, name, digits))}
+                />
+              )}
               {canPrintLabel && (
                 <Button
                   variant="outline"
@@ -274,10 +294,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span>{order.recipient_name}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span className="font-mono text-xs">{order.recipient_address_uac}</span>
-              </div>
+              <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} withIcon />
               {order.recipient_phone && (
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-muted-foreground" />

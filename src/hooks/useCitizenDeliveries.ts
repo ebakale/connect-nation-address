@@ -8,7 +8,8 @@ export interface CitizenDelivery {
   status: string;
   package_type: string;
   recipient_name: string;
-  recipient_address_uac: string;
+  recipient_address_uac: string | null;
+  recipient_po_box_id?: string | null;
   sender_name: string;
   sender_address_uac: string | null;
   created_at: string;
@@ -48,7 +49,8 @@ export const useCitizenDeliveries = () => {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<StatusFilter>('all');
 
-  const TERMINAL_STATUSES = ['delivered', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'] as const;
+  // Mail placed in a PO box is finished; mail waiting at the counter still needs collecting
+  const TERMINAL_STATUSES = ['delivered', 'in_po_box', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'] as const;
 
   const fetchDeliveries = useCallback(async () => {
     if (!isAuthenticated || !user) {
@@ -119,6 +121,7 @@ export const useCitizenDeliveries = () => {
         package_type: order.package_type,
         recipient_name: order.recipient_name,
         recipient_address_uac: order.recipient_address_uac,
+        recipient_po_box_id: order.recipient_po_box_id,
         sender_name: order.sender_name,
         sender_address_uac: order.sender_address_uac,
         created_at: order.created_at,

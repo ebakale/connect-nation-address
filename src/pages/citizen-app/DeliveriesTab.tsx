@@ -8,6 +8,7 @@ import { PickupRequestForm } from '@/components/postal';
 import { CitizenPickupRequestCard } from '@/components/postal/CitizenPickupRequestCard';
 import { usePickupRequests } from '@/hooks/usePickupRequests';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
+import { MyPoBoxes } from '@/components/citizen/MyPoBoxes';
 
 export const DeliveriesTab = ({ app }: { app: CitizenAppContext }) => {
   const { t } = useTranslation();
@@ -44,6 +45,8 @@ export const DeliveriesTab = ({ app }: { app: CitizenAppContext }) => {
       </section>
 
       <CitizenDeliveriesView onRequestPickup={() => setPickupOpen(true)} />
+
+      <MyPoBoxes userId={app.userId} />
 
       {myPickups.length > 0 && (
         <section className="space-y-2">

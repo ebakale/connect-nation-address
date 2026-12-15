@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { statusTone } from '@/lib/statusTone';
+import { OrderDestination } from '@/components/postal/OrderDestination';
 
 interface CitizenDeliveryDetailSheetProps {
   delivery: CitizenDelivery | null;
@@ -131,10 +132,7 @@ export const CitizenDeliveryDetailSheet = ({ delivery, open, onOpenChange }: Cit
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span>{delivery.recipient_name}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span className="font-mono text-xs">{delivery.recipient_address_uac}</span>
-              </div>
+              <OrderDestination uac={delivery.recipient_address_uac} poBoxId={delivery.recipient_po_box_id} withIcon />
             </div>
           </div>
 

@@ -825,6 +825,16 @@ This eliminates manual publishing steps while respecting residential privacy.
 - Statistical data retained
 - Monthly cleanup via `anonymize_archived_records()`
 
+### PO Boxes (Apartados)
+
+Much mail in Equatorial Guinea goes to a PO box at a post office rather than to a door.
+
+- **Post offices**: postal supervisors keep the list (code, name, town, province). Boxes belong to an office.
+- **Boxes**: counter staff (postal clerk, dispatcher, supervisor) add boxes by number range and give a free box to a holder: a person or an organisation, recorded by name. When the holder's email belongs to a ConEG account, the box is linked to it and the holder sees the box's mail in the citizen app. A box is free, in use, suspended or closed, and has a paid-until date; payments themselves are not handled in the app.
+- **Allowed collectors**: the holder (or the counter) can name up to 5 people who may collect the mail. They go when the box changes holder or is freed.
+- **Mail to a box**: an order goes to an address or to a box, never both. Box mail is never given to a delivery agent. At the counter the clerk puts it in the box (status "Placed in PO box") or keeps it at the counter ("Waiting at the counter"). It always waits at the counter when the box is not in use, its rent has run out or there is cash on delivery to collect.
+- **Hand-over**: the clerk checks ID, records who collected it and the last 4 digits of their ID, and the order becomes delivered with a "Collected at the counter" proof.
+
 ### Analytics and Reporting
 - Address registration statistics
 - Verification queue metrics

@@ -8,9 +8,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
-import { PackageType, CreateDeliveryOrderInput, TimeWindow } from '@/types/postal';
+import { PackageType, CreateDeliveryOrderInput, TimeWindow, PoBox } from '@/types/postal';
+import { FilterTabs, FilterList, FilterTrigger } from '@/components/ui/filter-tabs';
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { CODSection } from './CODSection';
+import { PoBoxPicker } from './PoBoxPicker';
 
 interface DeliveryOrderFormProps {
   open: boolean;
@@ -22,6 +24,9 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
   const { createOrder } = useDeliveryOrders();
   const [loading, setLoading] = useState(false);
   const [validatedAddress, setValidatedAddress] = useState<SelectedRecipientAddress | null>(null);
+  // Mail goes to a street address, or to a PO box at a post office
+  const [destination, setDestination] = useState<'address' | 'po_box'>('address');
+  const [poBox, setPoBox] = useState<PoBox | null>(null);
   const [formData, setFormData] = useState<CreateDeliveryOrderInput>({
     sender_name: '',
     recipient_name: '',
@@ -42,9 +47,18 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const toBox = destination === 'po_box';
+    if (toBox ? !poBox : !formData.recipient_address_uac) return;
     setLoading(true);
-    
-    const result = await createOrder(formData);
+
+    // Exactly one of the two: the database refuses an order with both or neither
+    const result = await createOrder({
+      ...formData,
+      recipient_address_uac: toBox ? null : formData.recipient_address_uac,
+      recipient_po_box_id: toBox ? poBox!.id : null,
+      // A box is collected at the counter: no doorstep options
+      ...(toBox ? { safe_drop_authorized: false, safe_drop_location: undefined, preferred_time_window: undefined } : {}),
+    });
     
     setLoading(false);
     if (result) {
@@ -95,6 +109,26 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                 />
               </div>
               <div className="space-y-2 sm:col-span-2">
+                <Label>{t('poBox.deliverTo')}</Label>
+                <FilterTabs value={destination} onValueChange={(v) => setDestination(v as 'address' | 'po_box')}>
+                  <FilterList aria-label={t('poBox.deliverTo')}>
+                    <FilterTrigger value="address">{t('poBox.toAddress')}</FilterTrigger>
+                    <FilterTrigger value="po_box">{t('poBox.toPoBox')}</FilterTrigger>
+                  </FilterList>
+                </FilterTabs>
+              </div>
+              {destination === 'po_box' ? (
+                <div className="sm:col-span-2">
+                  <PoBoxPicker
+                    onChange={(box) => {
+                      setPoBox(box);
+                      // The holder's name when none was typed yet
+                      if (box?.holder_name) setFormData((f) => (f.recipient_name ? f : { ...f, recipient_name: box.holder_name! }));
+                    }}
+                  />
+                </div>
+              ) : (
+              <div className="space-y-2 sm:col-span-2">
                 <Label>{t('recipient.address')} (UAC) *</Label>
                 <RecipientSearchPicker
                   onAddressSelect={(address, recipientName) => {
@@ -112,6 +146,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   }}
                 />
               </div>
+              )}
               <div className="space-y-2">
                 <Label>{t('recipient.phone')}</Label>
                 <Input
@@ -170,6 +205,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   </SelectContent>
                 </Select>
               </div>
+              {destination === 'address' && (
               <div className="space-y-2">
                 <Label>{t('preferences.preferredTimeWindow')}</Label>
                 <Select
@@ -188,6 +224,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   </SelectContent>
                 </Select>
               </div>
+              )}
               <div className="flex items-center justify-between p-3 border rounded-md">
                 <Label>{t('package.requiresSignature')}</Label>
                 <Switch
@@ -202,6 +239,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   onCheckedChange={(v) => setFormData({ ...formData, requires_id_verification: v })}
                 />
               </div>
+              {destination === 'address' && (
               <div className="flex items-center justify-between p-3 border rounded-md">
                 <Label>{t('preferences.safeDropAuthorized')}</Label>
                 <Switch
@@ -209,8 +247,9 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   onCheckedChange={(v) => setFormData({ ...formData, safe_drop_authorized: v })}
                 />
               </div>
+              )}
             </div>
-            {formData.safe_drop_authorized && (
+            {destination === 'address' && formData.safe_drop_authorized && (
               <div className="space-y-2">
                 <Label>{t('preferences.safeDropLocation')}</Label>
                 <Input
@@ -243,7 +282,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
             <Button type="button" variant="outline" onClick={onClose} className="w-full sm:w-auto">
               {t('common:buttons.cancel')}
             </Button>
-            <Button type="submit" disabled={loading || !validatedAddress} className="w-full sm:w-auto">
+            <Button type="submit" disabled={loading || (destination === 'po_box' ? !poBox : !validatedAddress)} className="w-full sm:w-auto">
               {loading ? t('common:buttons.loading') : t('order.createOrder')}
             </Button>
           </div>

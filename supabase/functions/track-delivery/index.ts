@@ -6,6 +6,15 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 };
 
+// The box and its post office, as the tracking page shows them
+// deno-lint-ignore no-explicit-any
+function boxForTracking(box: any) {
+  const one = Array.isArray(box) ? box[0] : box;
+  if (!one) return null;
+  const office = Array.isArray(one.post_office) ? one.post_office[0] : one.post_office;
+  return { box_number: one.box_number, office_name: office?.name ?? '', town: office?.city ?? office?.name ?? '' };
+}
+
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -39,6 +48,8 @@ Deno.serve(async (req) => {
         recipient_name,
         recipient_phone,
         recipient_address_uac,
+        recipient_po_box_id,
+        po_box:po_boxes(box_number, post_office:post_offices(name, city)),
         package_type,
         created_at,
         scheduled_date,
@@ -123,6 +134,8 @@ Deno.serve(async (req) => {
         status: log.new_status,
         changed_at: log.changed_at
       })),
+      // Whether it goes to a PO box: the timeline differs; which box is private
+      to_po_box: !!order.recipient_po_box_id,
       details_locked: !phoneVerified,
     };
 
@@ -131,6 +144,7 @@ Deno.serve(async (req) => {
       ...publicData,
       recipient_name: order.recipient_name,
       recipient_address_uac: order.recipient_address_uac,
+      po_box: boxForTracking(order.po_box),
       sender_name: order.sender_name,
       sender_address_uac: order.sender_address_uac,
       declared_value: order.declared_value,

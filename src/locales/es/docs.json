@@ -1548,6 +1548,13 @@
       "reportAnySystemIssuesTo": "✅ Comunique al despachador cualquier problema del sistema"
     },
     "postalClerk": {
+      "poBoxes": "Apartados de correos",
+      "poBoxesIntro": "Gran parte del correo va a un apartado de una oficina de correos y no a un domicilio. Abra Apartados en el menú de trabajo para gestionar los apartados y su ventanilla.",
+      "poBoxesAddress": "Para enviar un pedido a un apartado, elija \"Un apartado\" en Entregar en, seleccione la oficina y escriba el número. El nombre del titular se rellena solo. El correo de apartados nunca va a un repartidor.",
+      "poBoxesCounter": "Ventanilla: ponga cada carta en su apartado, o guárdela en la ventanilla si es demasiado grande. El correo también espera en la ventanilla si el apartado está suspendido, su alquiler ha vencido o hay un cobro pendiente.",
+      "poBoxesHandOver": "Entrega: compruebe el documento de identidad, elija a la persona entre los autorizados a recoger (o escriba su nombre) y anote los 4 últimos dígitos de su documento. El pedido queda entregado.",
+      "poBoxesManage": "Apartados: añada apartados por rango de números, asigne un apartado libre a un titular, renueve el alquiler, suspenda, cierre o libere un apartado, y mantenga hasta 5 personas autorizadas a recoger. Un titular cuyo correo tiene cuenta ConEG ve el correo del apartado en la aplicación.",
+      "poBoxesOffices": "Las oficinas de correos las añaden los supervisores postales.",
       "postalClerkUserGuide": "Guía del empleado postal",
       "completeGuideForCreatingDelivery": "Guía completa para crear órdenes de entrega, buscar destinatarios, importar en lote y crear órdenes contra reembolso en el Sistema Postal Público",
       "gettingStarted": "Primeros pasos",

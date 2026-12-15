@@ -7,6 +7,7 @@ import { usePostalLabels } from '@/hooks/usePostalLabels';
 import { DeliveryOrder } from '@/types/postal';
 import { Printer, Download, QrCode, Loader2 } from 'lucide-react';
 import QRCodeLib from 'qrcode';
+import { OrderDestination } from './OrderDestination';
 
 interface LabelPreviewProps {
   open: boolean;
@@ -88,7 +89,7 @@ export const LabelPreview = ({ open, onClose, order }: LabelPreviewProps) => {
               <div className="border-t pt-4">
                 <p className="text-xs text-muted-foreground">{t('labels.to')}</p>
                 <p className="text-lg font-bold">{order.recipient_name}</p>
-                <p className="font-mono text-sm">{order.recipient_address_uac}</p>
+                <p className="text-sm"><OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} /></p>
                 {order.recipient_phone && <p className="text-sm">{order.recipient_phone}</p>}
               </div>
 

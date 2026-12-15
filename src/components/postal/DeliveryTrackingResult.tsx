@@ -20,7 +20,9 @@ import {
   Info,
   CreditCard,
   Send,
-  Lock
+  Lock,
+  Inbox,
+  Building2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -32,7 +34,11 @@ interface TrackingData {
   order_number: string;
   status: string;
   recipient_name?: string;
-  recipient_address_uac?: string;
+  recipient_address_uac?: string | null;
+  /** Mail for a PO box: shown only after the phone check */
+  po_box?: { box_number: string; office_name: string; town: string } | null;
+  /** Whether the order goes to a PO box (shown to anyone with the number) */
+  to_po_box?: boolean;
   package_type: string;
   created_at: string;
   scheduled_date: string | null;
@@ -80,7 +86,11 @@ const STATUS_FLOW = [
   'delivered'
 ];
 
-const TERMINAL_STATUSES = ['delivered', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'];
+// Mail for a PO box is sorted at the post office instead of going out with an agent
+const BOX_FLOW = ['pending_intake', 'awaiting_collection', 'delivered'];
+const BOX_PLACED_FLOW = ['pending_intake', 'in_po_box'];
+
+const TERMINAL_STATUSES = ['delivered', 'in_po_box', 'failed_delivery', 'address_not_found', 'returned_to_sender', 'cancelled'];
 
 export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ data, onNewSearch }) => {
   const { t, i18n } = useTranslation('postal');
@@ -108,6 +118,10 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
         return <XCircle className={`h-5 w-5 text-destructive`} />;
       case 'returned_to_sender':
         return <RotateCcw className={`h-5 w-5 text-warning`} />;
+      case 'in_po_box':
+        return <Inbox className={`h-5 w-5 ${iconClass}`} />;
+      case 'awaiting_collection':
+        return <Building2 className={`h-5 w-5 ${iconClass}`} />;
       default:
         return <MapPin className={`h-5 w-5 ${iconClass}`} />;
     }
@@ -139,7 +153,8 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
     return `${grams} g`;
   };
 
-  const currentStatusIndex = STATUS_FLOW.indexOf(data.status);
+  const flow = !data.to_po_box ? STATUS_FLOW : data.status === 'in_po_box' ? BOX_PLACED_FLOW : BOX_FLOW;
+  const currentStatusIndex = flow.indexOf(data.status);
   const isTerminal = TERMINAL_STATUSES.includes(data.status);
 
   // Build timeline from status logs
@@ -304,8 +319,19 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
                 <span className="font-medium">{data.recipient_name}</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
-                <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span className="font-mono text-muted-foreground">{data.recipient_address_uac}</span>
+                {data.po_box ? (
+                  <>
+                    <Inbox className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-muted-foreground">
+                      {t('poBox.line', { number: data.po_box.box_number, town: data.po_box.town })} · {data.po_box.office_name}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <MapPin className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-mono text-muted-foreground">{data.recipient_address_uac}</span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -365,7 +391,7 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
         </CardHeader>
         <CardContent>
           <div className="relative">
-            {STATUS_FLOW.map((status, index) => {
+            {flow.map((status, index) => {
               const isCompleted = index < currentStatusIndex || (index === currentStatusIndex && isTerminal && data.status === 'delivered');
               const isActive = index === currentStatusIndex && !isTerminal;
               const isPending = index > currentStatusIndex;
@@ -374,7 +400,7 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
               return (
                 <div key={status} className="relative flex gap-4 pb-6 last:pb-0">
                   {/* Vertical line */}
-                  {index < STATUS_FLOW.length - 1 && (
+                  {index < flow.length - 1 && (
                     <div 
                       className={`absolute left-[9px] top-6 w-0.5 h-full ${
                         isCompleted ? 'bg-primary' : 'bg-border'

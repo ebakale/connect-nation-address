@@ -105,7 +105,9 @@ export const DeliveryAgentView = () => {
       failed_delivery: { variant: 'destructive', label: t('status.failed_delivery') },
       address_not_found: { variant: 'destructive', label: t('status.address_not_found') },
       returned_to_sender: { variant: 'secondary', label: t('status.returned_to_sender') },
-      cancelled: { variant: 'secondary', label: t('status.cancelled') }
+      cancelled: { variant: 'secondary', label: t('status.cancelled') },
+      in_po_box: { variant: 'default', label: t('status.in_po_box') },
+      awaiting_collection: { variant: 'secondary', label: t('status.awaiting_collection') },
     };
     const c = config[status];
     return <Badge variant={c.variant}>{c.label}</Badge>;
@@ -313,9 +315,9 @@ export const DeliveryAgentView = () => {
       {/* Google Maps Route View (Show Route button) */}
       {routeMapDelivery && (
         <GoogleMapsRouteView
-          deliveryUAC={routeMapDelivery.order.recipient_address_uac}
+          deliveryUAC={routeMapDelivery.order.recipient_address_uac ?? ''}
           recipientName={routeMapDelivery.order.recipient_name}
-          recipientAddress={routeMapDelivery.order.recipient_address_uac}
+          recipientAddress={routeMapDelivery.order.recipient_address_uac ?? ''}
           onClose={() => setRouteMapDelivery(null)}
         />
       )}

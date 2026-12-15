@@ -9,7 +9,10 @@ export type DeliveryStatus =
   | 'failed_delivery'
   | 'address_not_found'
   | 'returned_to_sender'
-  | 'cancelled';
+  | 'cancelled'
+  // Mail for a PO box: put in the box, or waiting at the post office counter
+  | 'in_po_box'
+  | 'awaiting_collection';
 
 export type PackageType = 
   | 'letter'
@@ -33,9 +36,10 @@ export interface DeliveryOrder {
   sender_branch: string | null;
   sender_phone: string | null;
   
-  // Recipient info
+  // Recipient info: an address or a PO box, never both
   recipient_name: string;
-  recipient_address_uac: string;
+  recipient_address_uac: string | null;
+  recipient_po_box_id?: string | null;
   recipient_phone: string | null;
   recipient_email: string | null;
   
@@ -174,6 +178,9 @@ export interface DeliveryStats {
   delivered: number;
   failed: number;
   returned: number;
+  /** Box mail: put in a PO box, and waiting at the post office counter */
+  in_po_box: number;
+  awaiting_collection: number;
   today_deliveries: number;
   today_completed: number;
 }
@@ -185,7 +192,9 @@ export interface CreateDeliveryOrderInput {
   sender_branch?: string;
   sender_phone?: string;
   recipient_name: string;
-  recipient_address_uac: string;
+  /** An address, or a PO box (recipient_po_box_id), not both */
+  recipient_address_uac?: string | null;
+  recipient_po_box_id?: string | null;
   recipient_phone?: string;
   recipient_email?: string;
   package_type: PackageType;
@@ -225,4 +234,45 @@ export interface AssignDeliveryInput {
   route_sequence?: number;
   estimated_delivery_time?: string;
   notes?: string;
+}
+
+// PO boxes (apartados) at post offices
+
+export interface PostOffice {
+  id: string;
+  code: string;
+  name: string;
+  city: string;
+  region: string;
+  address_uac: string | null;
+  phone: string | null;
+  active: boolean;
+}
+
+export type PoBoxStatus = 'available' | 'active' | 'suspended' | 'closed';
+
+export interface PoBox {
+  id: string;
+  post_office_id: string;
+  box_number: string;
+  status: PoBoxStatus;
+  holder_name: string | null;
+  holder_organization: string | null;
+  holder_phone: string | null;
+  holder_email: string | null;
+  /** Set by the database when the holder's email belongs to a ConEG account */
+  holder_user_id: string | null;
+  paid_until: string | null;
+  opened_at: string | null;
+  notes: string | null;
+  post_office?: Pick<PostOffice, 'id' | 'code' | 'name' | 'city'> | null;
+}
+
+export interface PoBoxCollector {
+  id: string;
+  po_box_id: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  user_id: string | null;
 }
