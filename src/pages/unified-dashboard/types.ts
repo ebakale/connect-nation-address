@@ -1,10 +1,13 @@
 // Types and constants.
 // Part of UnifiedDashboard (../UnifiedDashboard.tsx).
+import type { AddressParts } from '@/lib/addressPlace';
 
 
 export interface SearchResult {
   uac: string;
   readable: string;
+  /** The address's parts, so the map viewer need not guess them from the text */
+  parts?: AddressParts;
   coordinates: {
     lat: number;
     lng: number;

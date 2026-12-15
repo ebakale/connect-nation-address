@@ -1,6 +1,6 @@
 // Plain helpers shared by the citizen app's tabs.
 import type { CitizenAddress } from '@/types/car';
-import { formatPlace } from '@/lib/addressPlace';
+import { formatPlace, type AddressParts } from '@/lib/addressPlace';
 
 /** The shape AddressMapViewer and AddressSearch use for one place. */
 export interface MapAddress {
@@ -9,6 +9,8 @@ export interface MapAddress {
   coordinates: { lat: number; lng: number };
   type: string;
   verified: boolean;
+  /** The address's parts, so the map viewer need not guess them from the text */
+  parts?: AddressParts;
 }
 
 export const toMapAddress = (a: CitizenAddress): MapAddress | null =>
@@ -19,6 +21,7 @@ export const toMapAddress = (a: CitizenAddress): MapAddress | null =>
         coordinates: { lat: a.latitude, lng: a.longitude },
         type: a.address_type ?? 'residential',
         verified: a.status === 'CONFIRMED',
+        parts: { place: formatPlace(a), building: a.building, city: a.city, region: a.region, country: a.country },
       }
     : null;
 

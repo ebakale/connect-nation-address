@@ -44,13 +44,16 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // The address on one line, skipping parts that are empty
+  const oneLine = [formatPlace(address), address.building, address.city, address.region, address.country].filter(Boolean).join(', ');
+
   const formatCoordinates = (lat: number, lng: number) => {
     return `${lat.toFixed(6)}° N, ${lng.toFixed(6)}° E`;
   };
 
   const getDirections = () => {
     const { lat, lng } = address.coordinates;
-    const addressString = `${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`;
+    const addressString = oneLine;
     
     // Detect user's device/browser and open appropriate map app
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -130,10 +133,10 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
         <div className="space-y-2">
           <p className="text-sm font-medium text-muted-foreground">{t('readableAddress')}</p>
           <div className="space-y-1">
-            <p className="font-semibold">{address.country}</p>
-            <p className="text-sm">{address.region}</p>
-            <p className="text-sm">{address.city}</p>
-            <p className="text-sm">{formatPlace(address)}, {address.building}</p>
+            {address.country && <p className="font-semibold">{address.country}</p>}
+            {address.region && <p className="text-sm">{address.region}</p>}
+            {address.city && <p className="text-sm">{address.city}</p>}
+            <p className="text-sm">{[formatPlace(address), address.building].filter(Boolean).join(', ')}</p>
           </div>
         </div>
 
@@ -162,7 +165,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
           <div className="flex justify-center">
             <QRCodeGenerator 
               uac={address.uac}
-              addressText={`${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`}
+              addressText={oneLine}
               variant="button"
               size="sm"
             />
@@ -188,7 +191,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
           </div>
           <QRCodeGenerator 
             uac={address.uac}
-            addressText={`${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`}
+            addressText={oneLine}
             variant="icon"
             size="sm"
           />

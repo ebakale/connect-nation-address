@@ -98,7 +98,7 @@ export const SaveLocationButton: React.FC<SaveLocationButtonProps> = ({
 
   const handleOpenDialog = () => {
     // Pre-fill the name with the address
-    const defaultName = `${formatPlace(address)}${address.building ? ', ' + address.building : ''}, ${address.city}`;
+    const defaultName = [formatPlace(address), address.building, address.city].filter(Boolean).join(', ');
     setFormData(prev => ({
       ...prev,
       name: defaultName
@@ -185,7 +185,7 @@ export const SaveLocationButton: React.FC<SaveLocationButtonProps> = ({
               <p className="text-muted-foreground text-xs">
                 {t('dashboard:uac')}: {address.uac}<br />
                 {formatPlace(address)}{address.building ? ', ' + address.building : ''}<br />
-                {address.city}, {address.region}, {address.country}
+                {[address.city, address.region, address.country].filter(Boolean).join(', ')}
               </p>
             </div>
 

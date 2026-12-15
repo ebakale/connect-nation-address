@@ -41,3 +41,16 @@ export const formatPlace = (place: AddressPlace | null | undefined): string => {
 /** A full one-line address: place, building, town and region, skipping what is missing */
 export const formatAddressLine = (address: AddressPlace & { building?: string | null; city?: string | null; region?: string | null }): string =>
   [clean(address.building), formatPlace(address), clean(address.city), clean(address.region)].filter(Boolean).join(', ');
+
+/**
+ * An address's parts, carried alongside its one-line text so that screens
+ * never have to take the text apart again (it can contain commas of its own).
+ */
+export interface AddressParts {
+  /** The place line, as formatPlace gives it */
+  place: string;
+  building?: string | null;
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
+}

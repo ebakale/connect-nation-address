@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { OSMMapView } from './OSMMapView';
 import AddressDirections from './AddressDirections';
+import type { AddressParts } from '@/lib/addressPlace';
 import AddressCard from './AddressCard';
 import { SaveLocationButton } from './SaveLocationButton';
 
@@ -23,6 +24,8 @@ interface SearchResult {
   };
   type: string;
   verified: boolean;
+  /** The address's parts; without them only the one-line text is shown */
+  parts?: AddressParts;
 }
 
 interface AddressMapViewerProps {
@@ -65,6 +68,17 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
     window.open(url, '_blank');
   };
 
+  // The address's parts as given. Without them, show the one-line text as the
+  // place and leave the rest empty: taking the text apart guessed wrongly (a
+  // building number read as the town, the town as the region).
+  const parts = {
+    street: address.parts?.place || address.readable,
+    building: address.parts?.building ?? '',
+    city: address.parts?.city ?? '',
+    region: address.parts?.region ?? '',
+    country: address.parts?.country ?? '',
+  };
+
   // Convert SearchResult to MapLocation format
   const mapLocation = {
     id: address.uac,
@@ -73,11 +87,11 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
     name: address.readable,
     type: address.type as 'residential' | 'commercial' | 'landmark' | 'government',
     verified: address.verified,
-    street: address.readable.split(', ')[0] || 'Unknown',
-    building: '',
-    city: address.readable.split(', ')[1] || 'Unknown',
-    region: address.readable.split(', ')[2] || 'Unknown',
-    country: address.readable.split(', ')[3] || 'Equatorial Guinea',
+    street: parts.street,
+    building: parts.building,
+    city: parts.city,
+    region: parts.region,
+    country: parts.country,
     latitude: address.coordinates.lat,
     longitude: address.coordinates.lng,
     address_type: address.type,
@@ -124,11 +138,11 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
           <AddressCard 
             address={{
               uac: address.uac,
-              country: address.readable.split(', ')[3] || 'Unknown',
-              region: address.readable.split(', ')[2] || 'Unknown',
-              city: address.readable.split(', ')[1] || 'Unknown',
-              street: address.readable.split(', ')[0] || 'Unknown',
-              building: '',
+              country: parts.country,
+              region: parts.region,
+              city: parts.city,
+              street: parts.street,
+              building: parts.building,
               coordinates: address.coordinates,
               metadata: {
                 type: address.type,
@@ -177,10 +191,11 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
                 <SaveLocationButton
                   address={{
                     uac: address.uac,
-                    street: address.readable.split(',')[0] || '',
-                    city: address.readable.split(',')[1]?.trim() || '',
-                    region: address.readable.split(',')[2]?.trim() || '',
-                    country: address.readable.split(',')[3]?.trim() || '',
+                    street: parts.street,
+                    building: parts.building || undefined,
+                    city: parts.city,
+                    region: parts.region,
+                    country: parts.country,
                     latitude: address.coordinates.lat,
                     longitude: address.coordinates.lng,
                     addressType: address.type

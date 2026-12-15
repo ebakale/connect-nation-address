@@ -13,7 +13,7 @@ import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { QRCodeScanner } from '@/components/QRCodeScanner';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
 import { useDetailParam } from '@/hooks/useDetailParam';
-import { formatPlace } from '@/lib/addressPlace';
+import { formatPlace, type AddressParts } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 import { readShortCode } from '@/lib/shortCode';
 
@@ -25,6 +25,7 @@ interface SearchResult {
   uac: string;
   shortCode?: string | null;
   readable: string;
+  parts?: AddressParts;
   coordinates: {
     lat: number;
     lng: number;
@@ -83,6 +84,13 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
     },
     type: searchResult.address_type || 'unknown',
     verified: searchResult.verified || false,
+    parts: {
+      place: formatPlace(searchResult),
+      building: searchResult.building ?? null,
+      city: searchResult.city ?? null,
+      region: searchResult.region ?? null,
+      country: searchResult.country ?? null,
+    },
   });
 
   // Convert search result to AddressData format for the modal
