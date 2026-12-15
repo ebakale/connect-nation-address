@@ -64,7 +64,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
   const handleApprove = async (ignoreDuplicates = false) => {
     // Validate metadata before attempting approval
     if (!hasCompleteMetadata) {
-      toast.error(t('business:incompleteBusinessMetadata'));
+      toast.error(t('business:approval.incompleteBusinessMetadata'));
       return;
     }
     
@@ -93,7 +93,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
       }
 
       if (result?.success) {
-        toast.success(t('business:approvalSuccess'));
+        toast.success(t('business:approval.approvalSuccess'));
         onUpdate();
       } else {
         toast.error(result?.error || t('address:approvalFailed'));
@@ -165,18 +165,18 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
               <div className="flex items-center gap-2 mb-2">
                 <Building2 className="h-5 w-5 text-gold" />
                 <CardTitle className="text-lg break-words">
-                  {orgData.organization_name || t('unknownBusiness')}
+                  {orgData.organization_name || t('business:approval.unknownBusiness')}
                 </CardTitle>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Badge variant="secondary" className="bg-gold/10 text-gold">
-                  {t('business')}
+                  {t('business:approval.business')}
                 </Badge>
                 {orgData.business_category && (
                   <Badge variant="outline">{orgData.business_category}</Badge>
                 )}
                 {orgData.is_public_service && (
-                  <Badge variant="default">{t('publicService')}</Badge>
+                  <Badge variant="default">{t('business:approval.publicService')}</Badge>
                 )}
               </div>
             </div>
@@ -216,13 +216,13 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
             {orgData.employee_count && (
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-muted-foreground" />
-                <span>{orgData.employee_count} {t('employees')}</span>
+                <span>{orgData.employee_count} {t('business:approval.employees')}</span>
               </div>
             )}
             {orgData.customer_capacity && (
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-muted-foreground" />
-                <span>{t('capacity')}: {orgData.customer_capacity}</span>
+                <span>{t('business:approval.capacity')}: {orgData.customer_capacity}</span>
               </div>
             )}
           </div>
@@ -231,19 +231,19 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           <div className="flex flex-wrap gap-2">
             {orgData.parking_available && (
               <Badge variant="outline" className="text-xs">
-                🅿️ {t('parking')} {orgData.parking_capacity && `(${orgData.parking_capacity})`}
+                🅿️ {t('business:approval.parking')} {orgData.parking_capacity && `(${orgData.parking_capacity})`}
               </Badge>
             )}
             {orgData.wheelchair_accessible && (
               <Badge variant="outline" className="text-xs">
                 <Accessibility className="h-3 w-3 mr-1" />
-                {t('accessible')}
+                {t('business:approval.accessible')}
               </Badge>
             )}
             {orgData.appointment_required && (
               <Badge variant="outline" className="text-xs">
                 <Clock className="h-3 w-3 mr-1" />
-                {t('appointmentRequired')}
+                {t('business:approval.appointmentRequired')}
               </Badge>
             )}
           </div>
@@ -251,7 +251,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           {/* Services */}
           {orgData.services_offered && orgData.services_offered.length > 0 && (
             <div className="space-y-1">
-              <p className="text-sm font-medium">{t('servicesOffered')}:</p>
+              <p className="text-sm font-medium">{t('business:approval.servicesOffered')}:</p>
               <div className="flex flex-wrap gap-1">
                 {orgData.services_offered.map((service: string, idx: number) => (
                   <Badge key={idx} variant="secondary" className="text-xs">
@@ -280,10 +280,10 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           {!hasCompleteMetadata && (
             <div className="p-3 bg-amber-50 dark:bg-amber-950 rounded-md border border-amber-200 dark:border-amber-800">
               <p className="text-sm font-medium text-amber-900 dark:text-amber-100 mb-1">
-                ⚠️ {t('business:incompleteMetadataWarning')}
+                ⚠️ {t('business:approval.incompleteMetadataWarning')}
               </p>
               <p className="text-xs text-amber-700 dark:text-amber-300">
-                {t('business:incompleteMetadataMessage')}
+                {t('business:approval.incompleteMetadataMessage')}
               </p>
             </div>
           )}
@@ -294,10 +294,10 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
                 onClick={() => handleApprove(false)}
                 disabled={isProcessing || !hasCompleteMetadata}
                 className="flex-1 bg-gold hover:bg-gold/90"
-                title={!hasCompleteMetadata ? t('business:cannotApproveIncomplete') : ''}
+                title={!hasCompleteMetadata ? t('business:approval.cannotApproveIncomplete') : ''}
               >
                 <CheckCircle className="h-4 w-4 mr-2" />
-                {t('business:approveBusiness')}
+                {t('business:approval.approveBusiness')}
               </Button>
               <Button
                 onClick={() => setShowRejectDialog(true)}
@@ -333,7 +333,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
                 className="flex-1"
               >
                 <Eye className="h-4 w-4 mr-2" />
-                {t('business:viewDetails')}
+                {t('business:approval.viewDetails')}
               </Button>
             </div>
           </div>
@@ -347,7 +347,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           onClose={() => setShowDuplicateDialog(false)}
           duplicateAnalysis={duplicateAnalysis}
           onProceedAnyway={handleProceedWithDuplicates}
-          actionLabel={t('address:proceedAnyway')}
+          actionLabel={t('address:duplicates.proceedAnyway')}
         />
       )}
 
@@ -399,25 +399,25 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
       <Dialog open={showDetails} onOpenChange={setShowDetails}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{t('business:businessDetails')}</DialogTitle>
+            <DialogTitle>{t('business:approval.businessDetails')}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <h4 className="font-semibold mb-2">{t('business:organizationInfo')}</h4>
+              <h4 className="font-semibold mb-2">{t('business:approval.organizationInfo')}</h4>
               <dl className="grid grid-cols-2 gap-2 text-sm">
-                <dt className="text-muted-foreground">{t('business:name')}:</dt>
+                <dt className="text-muted-foreground">{t('business:approval.name')}:</dt>
                 <dd>{orgData.organization_name}</dd>
-                <dt className="text-muted-foreground">{t('business:category')}:</dt>
+                <dt className="text-muted-foreground">{t('business:approval.category')}:</dt>
                 <dd>{orgData.business_category}</dd>
                 {orgData.business_registration_number && (
                   <>
-                    <dt className="text-muted-foreground">{t('business:registrationNumber')}:</dt>
+                    <dt className="text-muted-foreground">{t('business:approval.registrationNumber')}:</dt>
                     <dd>{orgData.business_registration_number}</dd>
                   </>
                 )}
                 {orgData.tax_identification_number && (
                   <>
-                    <dt className="text-muted-foreground">{t('business:taxId')}:</dt>
+                    <dt className="text-muted-foreground">{t('business:approval.taxId')}:</dt>
                     <dd>{orgData.tax_identification_number}</dd>
                   </>
                 )}

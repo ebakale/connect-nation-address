@@ -1,4 +1,12 @@
 {
+  "saveAndApprove": "Save and Approve",
+  "buildingHouseNumber": "Building/House Number",
+  "editAddressRequest": "Edit Address Request",
+  "map": "Map",
+  "requiresManualReview": "Requires manual review",
+  "noSpecificReason": "No specific reason given",
+  "requestRejected": "Request rejected",
+  "pleaseProvideReason": "Please give a reason for rejecting the request",
   "addressCheck": {
     "title": "Rule check",
     "run": "Check against the rules",
