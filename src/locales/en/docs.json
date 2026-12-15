@@ -417,6 +417,10 @@
       "contactYourSupervisorOrSystem": "Contact your supervisor or system administrator for additional support and training."
     },
     "citizen": {
+      "shortCodeTitle": "Your short address code",
+      "shortCodeWhat": "Every address has a short code such as MAL-4821-7, shown under its full code. It is easier to say on the phone: \"Malabo, 48 21, 7\".",
+      "shortCodeUse": "Give it to the emergency services, couriers or visitors. It finds your address exactly like the full code, and never changes.",
+      "shortCodeCheck": "The last digit is a check: if one digit is wrong or two are swapped, the search says so instead of finding another address.",
       "citizenUserGuide": "Citizen User Guide",
       "completeGuideForCitizensUsing": "Complete guide for citizens using the National Address System (Updated Dec 2025)",
       "gettingStarted": "Getting Started",
@@ -670,6 +674,7 @@
       "visitThePublicPortalHelp": "Visit the Public Portal help section or contact the National Address Registry support team for assistance with searches, requests, or your account."
     },
     "emergencyDispatcher": {
+      "shortCodeCallers": "Callers may give a short address code such as MAL-4821-7 (\"Malabo, 48 21, 7\"). Type it in the address code field of the call form, with or without dashes; the form warns you if a digit is wrong.",
       "takingPhoneCalls": "Taking a phone call",
       "takingPhoneCallsIntro": "Most emergencies arrive by phone. Enter each call as an incident so it is dispatched and tracked like a report from the app.",
       "phoneCallStep1": "Press New call at the top of the Dispatch screen.",

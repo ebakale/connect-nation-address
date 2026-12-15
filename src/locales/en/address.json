@@ -1016,5 +1016,14 @@
     "landmarkHint": "Most streets have no name. If this one has none, describe how to find the place from something everyone knows.",
     "needStreetOrLandmark": "Give the street name, or a landmark if the street has no name.",
     "streetOrLandmark": "Street or landmark"
+  },
+  "shortCode": {
+    "label": "Short code",
+    "sayIt": "Say it: {{spoken}}",
+    "copy": "Copy short code",
+    "copied": "Short code copied",
+    "hint": "Easier to say on the phone. It always points to this address and never changes.",
+    "searchHint": "Full or short address code (e.g. MAL-4821-7), street or town",
+    "wrongDigit": "This looks like a short address code, but a digit is wrong. Check it with the person who gave it."
   }
 }

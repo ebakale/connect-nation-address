@@ -8,6 +8,7 @@ import { useAddresses } from '@/hooks/useAddresses';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 export interface SelectedAddress {
   uac: string;
@@ -271,9 +272,12 @@ export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Badge variant="outline" className="font-mono text-xs">
-                      {address.uac}
-                    </Badge>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline" className="font-mono text-xs">
+                        {address.uac}
+                      </Badge>
+                      <ShortAddressCode uac={address.uac} shortCode={address.short_code} />
+                    </span>
                     <div className="flex gap-1">
                       {address.verified && (
                         <Badge variant="secondary" className="text-xs">

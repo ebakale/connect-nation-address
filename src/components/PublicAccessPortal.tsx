@@ -28,9 +28,12 @@ import { BusinessDirectory } from "@/components/BusinessDirectory";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Building2 } from "lucide-react";
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 interface PublicAddress {
   uac: string;
+  /** Short code to say aloud, e.g. MAL-4821-7 */
+  shortCode?: string | null;
   street: string | null;
   neighbourhood?: string | null;
   landmark?: string | null;
@@ -497,6 +500,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                               </Badge>
                             )}
                             <span className="text-xs font-mono text-primary">{address.uac}</span>
+                            <ShortAddressCode uac={address.uac} shortCode={address.shortCode} />
                           </div>
                         </div>
                       </AccordionTrigger>

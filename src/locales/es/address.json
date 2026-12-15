@@ -1489,5 +1489,14 @@
     "landmarkHint": "La mayoría de las calles no tienen nombre. Si esta no lo tiene, describa cómo encontrar el lugar a partir de algo que todos conozcan.",
     "needStreetOrLandmark": "Indique el nombre de la calle o, si no tiene nombre, un punto de referencia.",
     "streetOrLandmark": "Calle o punto de referencia"
+  },
+  "shortCode": {
+    "label": "Código corto",
+    "sayIt": "Se dice: {{spoken}}",
+    "copy": "Copiar código corto",
+    "copied": "Código corto copiado",
+    "hint": "Más fácil de decir por teléfono. Siempre lleva a esta dirección y nunca cambia.",
+    "searchHint": "Código de dirección completo o corto (p. ej. MAL-4821-7), calle o ciudad",
+    "wrongDigit": "Parece un código corto de dirección, pero hay una cifra equivocada. Compruébelo con quien se lo dio."
   }
 }

@@ -273,6 +273,24 @@ export type Database = {
         }
         Relationships: []
       }
+      address_short_codes: {
+        Row: {
+          code: string
+          created_at: string
+          uac: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          uac: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          uac?: string
+        }
+        Relationships: []
+      }
       addresses: {
         Row: {
           address_type: string
@@ -306,6 +324,7 @@ export type Database = {
           rejected_by: string | null
           rejection_notes: string | null
           rejection_reason: string | null
+          short_code: string | null
           street: string | null
           uac: string
           updated_at: string
@@ -347,6 +366,7 @@ export type Database = {
           rejected_by?: string | null
           rejection_notes?: string | null
           rejection_reason?: string | null
+          short_code?: string | null
           street?: string | null
           uac: string
           updated_at?: string
@@ -387,6 +407,7 @@ export type Database = {
           rejected_by?: string | null
           rejection_notes?: string | null
           rejection_reason?: string | null
+          short_code?: string | null
           street?: string | null
           uac?: string
           updated_at?: string
@@ -4724,6 +4745,10 @@ export type Database = {
         }
         Returns: string
       }
+      address_short_codes_for: {
+        Args: { p_uacs: string[] }
+        Returns: { short_code: string; uac: string }[]
+      }
       anonymize_archived_records: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -4812,6 +4837,7 @@ export type Database = {
       close_current_primary:
         | { Args: { p_person_id: string; p_until: string }; Returns: undefined }
         | { Args: { p_person_id: string; p_until: string }; Returns: undefined }
+      damm_check_digit: { Args: { p_digits: string }; Returns: number }
       debug_verification_access: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -5070,6 +5096,7 @@ export type Database = {
         Args: { p_duplicate_id: string; p_main_id: string; p_reason?: string }
         Returns: undefined
       }
+      normalize_address_short_code: { Args: { p_text: string }; Returns: string }
       po_box_hand_over: {
         Args: {
           p_collected_by: string
@@ -5115,6 +5142,7 @@ export type Database = {
         Returns: Database["public"]["Tables"]["delivery_orders"]["Row"]
       }
       record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
+      resolve_address_code: { Args: { p_text: string }; Returns: string }
       return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
       take_customs_duty: { Args: { p_order_id: string; p_method: string; p_payer_name?: string; p_reference?: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
@@ -5194,6 +5222,7 @@ export type Database = {
           neighbourhood: string
           public: boolean
           region: string
+          short_code: string | null
           street: string
           uac: string
           verified: boolean

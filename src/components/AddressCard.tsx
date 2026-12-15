@@ -6,9 +6,11 @@ import { MapPin, Copy, ExternalLink, Check, Navigation } from 'lucide-react';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 interface AddressData {
   uac: string;
+  shortCode?: string | null;
   country: string;
   region: string;
   city: string;
@@ -115,6 +117,13 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
+          <ShortAddressCode
+            uac={address.uac}
+            shortCode={address.shortCode}
+            city={address.city}
+            variant="block"
+            className="mt-3 border-t border-border pt-3"
+          />
         </div>
 
         {/* Readable Address */}

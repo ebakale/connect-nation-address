@@ -14,6 +14,8 @@ import { QRCodeScanner } from '@/components/QRCodeScanner';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
 import { useDetailParam } from '@/hooks/useDetailParam';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { readShortCode } from '@/lib/shortCode';
 
 // Examples in the search box: a code in the national format and a real street in Malabo
 const EXAMPLE_UAC = 'GQ-BN-MAL-8A103R-UK';
@@ -21,6 +23,7 @@ const EXAMPLE_STREET = 'Avenida de la Independencia, Malabo';
 
 interface SearchResult {
   uac: string;
+  shortCode?: string | null;
   readable: string;
   coordinates: {
     lat: number;
@@ -59,6 +62,8 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  // The last search looked like a short code (MAL-4821-7) with a wrong digit
+  const [wrongDigit, setWrongDigit] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<AddressData | null>(null);
   const { searchAddresses } = useAddresses();
   // The address shown in detail lives in the page address (?address=<UAC>)
@@ -70,6 +75,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
   // Convert search result to SearchResult format
   const convertToSearchResult = (searchResult: any): SearchResult => ({
     uac: searchResult.uac || '',
+    shortCode: searchResult.short_code ?? null,
     readable: `${formatPlace(searchResult)}${searchResult.building ? ', ' + searchResult.building : ''}, ${searchResult.city || ''}, ${searchResult.region || ''}, ${searchResult.country || ''}`,
     coordinates: {
       lat: searchResult.latitude || 0,
@@ -115,6 +121,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
 
     setIsSearching(true);
     setShowResults(true);
+    setWrongDigit(readShortCode(query).kind === 'invalid');
     
     try {
       // Search addresses from database using the RPC function
@@ -284,6 +291,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
                           <span className="text-xs sm:text-sm font-mono font-semibold text-primary break-all">
                             {result.uac}
                           </span>
+                          <ShortAddressCode uac={result.uac} shortCode={result.shortCode} />
                           {result.verified && (
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-success/10 text-success whitespace-nowrap">
                               {t('verified')}
@@ -322,7 +330,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
               <div className="p-4 sm:p-6 text-center text-muted-foreground">
                 <Search className="h-6 w-6 sm:h-8 sm:w-8 mx-auto mb-2 opacity-50" />
                 <p className="text-sm sm:text-base">{t('noAddressesFound', { query })}</p>
-                <p className="text-xs sm:text-sm mt-1">{t('tryDifferentSearch')}</p>
+                <p className="text-xs sm:text-sm mt-1">{wrongDigit ? t('address:shortCode.wrongDigit') : t('tryDifferentSearch')}</p>
                 {onRegisterAddress && (
                   <div className="mt-4">
                     <p className="text-xs sm:text-sm mb-2">{t('addressNotFound')}</p>

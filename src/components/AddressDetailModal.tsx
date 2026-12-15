@@ -18,6 +18,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 interface AddressDetailModalProps {
   isOpen: boolean;
@@ -112,6 +113,8 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
         </DialogHeader>
         
         <div className="space-y-6">
+          <ShortAddressCode uac={address.uac} city={address.city} variant="block" className="rounded-lg bg-muted/50 p-3" />
+
           {/* Status Badges */}
           <div className="flex flex-wrap gap-2">
             <Badge className={getTypeColor(address.address_type)}>

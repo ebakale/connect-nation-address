@@ -105,7 +105,7 @@ const searchRecords = async (text: string, areas: StaffMenuArea[]): Promise<Staf
         kind: 'address' as const,
         id: a.uac,
         title: a.uac,
-        detail: [formatPlace(a), a.city].filter(Boolean).join(', '),
+        detail: [a.short_code, formatPlace(a), a.city].filter(Boolean).join(', '),
         to: targets.address(a.uac),
       })),
     ),

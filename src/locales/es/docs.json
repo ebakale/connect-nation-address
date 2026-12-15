@@ -417,6 +417,10 @@
       "contactYourSupervisorOrSystem": "Contacte con su supervisor o con el administrador del sistema para obtener más ayuda y formación."
     },
     "citizen": {
+      "shortCodeTitle": "Su código corto de dirección",
+      "shortCodeWhat": "Cada dirección tiene un código corto como MAL-4821-7, que aparece bajo su código completo. Es más fácil de decir por teléfono: «Malabo, 48 21, 7».",
+      "shortCodeUse": "Déselo a los servicios de emergencia, a los repartidores o a sus visitas. Encuentra su dirección igual que el código completo y nunca cambia.",
+      "shortCodeCheck": "La última cifra es de control: si una cifra está mal o dos están invertidas, la búsqueda lo indica en lugar de encontrar otra dirección.",
       "citizenUserGuide": "Guía del ciudadano",
       "completeGuideForCitizensUsing": "Guía completa para los ciudadanos que usan el Sistema Nacional de Direcciones (actualizada dic. 2025)",
       "gettingStarted": "Primeros pasos",
@@ -670,6 +674,7 @@
       "visitThePublicPortalHelp": "Consulte la ayuda del Portal Público o contacte con el equipo de soporte del Registro Nacional de Direcciones si necesita ayuda con búsquedas, solicitudes o su cuenta."
     },
     "emergencyDispatcher": {
+      "shortCodeCallers": "Quien llama puede dar un código corto de dirección como MAL-4821-7 («Malabo, 48 21, 7»). Escríbalo en el campo de código de dirección del formulario de llamada, con o sin guiones; el formulario avisa si una cifra está mal.",
       "takingPhoneCalls": "Atender una llamada telefónica",
       "takingPhoneCallsIntro": "La mayoría de las emergencias llegan por teléfono. Registre cada llamada como incidente para que se despache y siga igual que un aviso desde la aplicación.",
       "phoneCallStep1": "Pulse Nueva llamada en la parte superior de la pantalla de Despacho.",

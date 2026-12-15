@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 export interface SelectedRecipientAddress {
   uac: string;
@@ -403,9 +404,12 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Badge variant="outline" className="font-mono text-xs">
-                      {address.uac}
-                    </Badge>
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline" className="font-mono text-xs">
+                        {address.uac}
+                      </Badge>
+                      <ShortAddressCode uac={address.uac} shortCode={address.short_code} />
+                    </span>
                     <div className="flex gap-1">
                       {address.verified && (
                         <Badge variant="secondary" className="text-xs">

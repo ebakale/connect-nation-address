@@ -1333,5 +1333,14 @@
     "landmarkHint": "La plupart des rues n'ont pas de nom. Si celle-ci n'en a pas, décrivez comment trouver le lieu à partir d'un repère connu de tous.",
     "needStreetOrLandmark": "Indiquez le nom de la rue ou, si elle n'en a pas, un point de repère.",
     "streetOrLandmark": "Rue ou point de repère"
+  },
+  "shortCode": {
+    "label": "Code court",
+    "sayIt": "À dire : {{spoken}}",
+    "copy": "Copier le code court",
+    "copied": "Code court copié",
+    "hint": "Plus facile à dire au téléphone. Il mène toujours à cette adresse et ne change jamais.",
+    "searchHint": "Code d’adresse complet ou court (ex. MAL-4821-7), rue ou ville",
+    "wrongDigit": "Cela ressemble à un code d’adresse court, mais un chiffre est faux. Vérifiez-le auprès de la personne qui vous l’a donné."
   }
 }

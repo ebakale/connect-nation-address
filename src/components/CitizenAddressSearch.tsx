@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 interface SearchResult {
   person_id?: string;
@@ -255,6 +256,7 @@ export const CitizenAddressSearch = () => {
                             <Badge variant="outline" className="font-mono">
                               {address.uac}
                             </Badge>
+                            <ShortAddressCode uac={address.uac} />
                             <Badge 
                               variant={address.privacy_level === 'PUBLIC' ? 'default' : 'secondary'}
                             >

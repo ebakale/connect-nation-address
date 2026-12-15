@@ -22,6 +22,8 @@ interface SearchRequest {
 interface SearchResponse {
   results: Array<{
     uac: string
+    /** Short code to say aloud, e.g. MAL-4821-7 */
+    shortCode?: string | null
     street: string
     city: string
     region: string
@@ -189,6 +191,7 @@ serve(async (req) => {
 
     const formattedResults = filteredResults.map(address => ({
       uac: address.uac,
+      shortCode: address.short_code ?? null,
       street: address.street,
       city: address.city,
       region: address.region,

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Home, Search, FileText, MapPin, QrCode, Building2, Users, Shield } from "lucide-react";
+import { Home, Search, FileText, MapPin, QrCode, Building2, Users, Shield, Phone } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function CitizenGuide() {
@@ -23,6 +23,19 @@ export function CitizenGuide() {
           <p><strong>{t('guides.citizen.access')}</strong>{' '}{t('guides.citizen.visitThePublicPortalNo')}</p>
           <p><strong>{t('guides.citizen.registration')}</strong>{' '}{t('guides.citizen.createAFreeAccountTo')}</p>
         </div>
+      </Card>
+
+      {/* Short address code */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Phone className="h-5 w-5" />
+          {t('guides.citizen.shortCodeTitle')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.citizen.shortCodeWhat')}</li>
+          <li>{t('guides.citizen.shortCodeUse')}</li>
+          <li>{t('guides.citizen.shortCodeCheck')}</li>
+        </ul>
       </Card>
 
       {/* Unified Address Request - NEW */}

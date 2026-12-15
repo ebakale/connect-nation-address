@@ -23,6 +23,7 @@ import type { CitizenAddress } from '@/types/car';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
 import { statusLabel, toMapAddress } from './helpers';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 const SIGNED_IN_VIEWS = ['mine', 'requests', 'household', 'businesses', 'saved', 'search'] as const;
 type View = (typeof SIGNED_IN_VIEWS)[number];
@@ -43,6 +44,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
       <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3">
         <div className="min-w-0 flex-1 space-y-1">
           <p className="break-all font-mono text-sm font-semibold">{address.uac}</p>
+          <ShortAddressCode uac={address.uac} city={address.city} />
           {formatPlace(address) && <p className="truncate text-xs text-muted-foreground">{formatPlace(address)}, {address.city}</p>}
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="muted">{kind}</Badge>

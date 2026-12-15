@@ -102,12 +102,13 @@ serve(async (req) => {
       contactInfo = [callerName, callerPhone].filter(Boolean).join(' – ') || null;
       placeDescription = typeof body.placeDescription === 'string' && body.placeDescription.trim() ? body.placeDescription.trim() : null;
 
-      // An address code gives the exact place
+      // An address code gives the exact place: the full code or the short one said on the phone
       if (typeof body.uac === 'string' && body.uac.trim()) {
+        const { data: resolved } = await supabase.rpc('resolve_address_code', { p_text: body.uac.trim() });
         const { data: address } = await supabase
           .from('addresses')
           .select('uac, latitude, longitude, street, city, region, country')
-          .eq('uac', body.uac.trim().toUpperCase())
+          .eq('uac', typeof resolved === 'string' ? resolved : body.uac.trim().toUpperCase())
           .maybeSingle();
         if (!address) return badRequest('No address has that code');
         knownAddress = address;

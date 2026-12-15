@@ -19,6 +19,8 @@ import { useEnhancedGeolocation } from '@/hooks/useEnhancedGeolocation';
 import { supabase } from '@/integrations/supabase/client';
 import GoogleMapsDirectionsView from '@/components/GoogleMapsDirectionsView';
 import { formatPlace } from '@/lib/addressPlace';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { useShortCode } from '@/hooks/useShortCodes';
 
 interface AddressData {
   uac: string;
@@ -60,6 +62,7 @@ export const EnhancedAddressDetailModal: React.FC<EnhancedAddressDetailModalProp
   const [directionsOrigin, setDirectionsOrigin] = useState<{ lat: number; lng: number; name: string } | undefined>(undefined);
   const { toast } = useToast();
   const { t } = useTranslation(['common', 'dashboard']);
+  const shortCode = useShortCode(address?.uac);
   const { location, getCurrentPosition } = useEnhancedGeolocation({
     enableHighAccuracy: true,
     enableCaching: true
@@ -159,7 +162,7 @@ export const EnhancedAddressDetailModal: React.FC<EnhancedAddressDetailModalProp
 ${addressText}
 
 🔖 UAC: ${address.uac}
-📊 Coordinates: ${address.latitude.toFixed(5)}, ${address.longitude.toFixed(5)}
+${shortCode ? `🗣️ Short code: ${shortCode}\n` : ''}📊 Coordinates: ${address.latitude.toFixed(5)}, ${address.longitude.toFixed(5)}
 ✅ Verified: ${address.verified ? 'Yes' : 'No'}
 📈 Completeness: ${address.completenessScore}%
 ${calculatedDistance ? `📏 Distance: ${formatDistance(calculatedDistance)}` : ''}
@@ -278,6 +281,8 @@ Shared from Equatorial Guinea Address Portal`;
                     </Button>
                   </div>
                 </div>
+
+                <ShortAddressCode uac={address.uac} city={address.city} variant="block" />
 
                 <div>
                   <Label className="text-xs font-medium text-muted-foreground">{t('common:gpsCoordinates')}</Label>

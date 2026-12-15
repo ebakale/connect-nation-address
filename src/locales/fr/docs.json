@@ -417,6 +417,10 @@
       "contactYourSupervisorOrSystem": "Contactez votre superviseur ou l'administrateur système pour obtenir plus d'aide et de formation."
     },
     "citizen": {
+      "shortCodeTitle": "Votre code d’adresse court",
+      "shortCodeWhat": "Chaque adresse a un code court comme MAL-4821-7, affiché sous son code complet. Il est plus facile à dire au téléphone : « Malabo, 48 21, 7 ».",
+      "shortCodeUse": "Donnez-le aux services d’urgence, aux livreurs ou à vos visiteurs. Il trouve votre adresse exactement comme le code complet et ne change jamais.",
+      "shortCodeCheck": "Le dernier chiffre est un contrôle : si un chiffre est faux ou si deux sont inversés, la recherche le signale au lieu de trouver une autre adresse.",
       "citizenUserGuide": "Guide du citoyen",
       "completeGuideForCitizensUsing": "Guide complet pour les citoyens qui utilisent le Système national d'adresses (mis à jour déc. 2025)",
       "gettingStarted": "Premiers pas",
@@ -670,6 +674,7 @@
       "visitThePublicPortalHelp": "Consultez l'aide du Portail public ou contactez l'équipe d'assistance du Registre national des adresses pour toute question sur les recherches, les demandes ou votre compte."
     },
     "emergencyDispatcher": {
+      "shortCodeCallers": "L’appelant peut donner un code d’adresse court comme MAL-4821-7 (« Malabo, 48 21, 7 »). Saisissez-le dans le champ code d’adresse du formulaire d’appel, avec ou sans tirets ; le formulaire signale un chiffre faux.",
       "takingPhoneCalls": "Prendre un appel téléphonique",
       "takingPhoneCallsIntro": "La plupart des urgences arrivent par téléphone. Enregistrez chaque appel comme incident pour qu'il soit traité et suivi comme un signalement de l'application.",
       "phoneCallStep1": "Appuyez sur Nouvel appel en haut de l'écran Répartition.",

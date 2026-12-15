@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { getCityCodes } from "@/lib/uacGenerator";
+import { readShortCode } from '@/lib/shortCode';
 
 interface CallIntakeDialogProps {
   open: boolean;
@@ -178,10 +179,14 @@ const CallIntakeDialog = ({ open, onOpenChange, onCreated, defaultCity }: CallIn
                 id="call-uac"
                 value={form.uac}
                 onChange={(e) => set('uac')(e.target.value)}
-                placeholder="GQ-BN-MAL-…"
+                placeholder="MAL-4821-7 · GQ-BN-MAL-…"
                 className="font-mono"
                 autoComplete="off"
+                aria-describedby={readShortCode(form.uac).kind === 'invalid' ? 'call-uac-wrong' : undefined}
               />
+              {readShortCode(form.uac).kind === 'invalid' && (
+                <p id="call-uac-wrong" className="text-xs text-destructive">{t('address:shortCode.wrongDigit')}</p>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="call-place">{t('callIntake.placeDescription')}</Label>

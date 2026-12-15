@@ -203,6 +203,7 @@ export function EmergencyDispatcherGuide() {
           <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.guidingUnits')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
             <li>{t('guides.emergencyDispatcher.shareUacForAddressVerification')}</li>
+            <li>{t('guides.emergencyDispatcher.shortCodeCallers')}</li>
             <li>{t('guides.emergencyDispatcher.provideAdditionalLandmarksIfNeeded')}</li>
             <li>{t('guides.emergencyDispatcher.monitorUnitProgressOnMap')}</li>
             <li>{t('guides.emergencyDispatcher.redirectUnitsIfRouteIssues')}</li>

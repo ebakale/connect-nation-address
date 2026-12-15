@@ -738,6 +738,29 @@ When several people report the same emergency, the reports are merged into one i
 **Uniqueness**: Guaranteed at national level via `uac_sequence_counters` table
 **Persistence**: Never reused, archived on deletion
 
+**Where the format comes from**: only the first two parts follow an ISO standard: the country code (`GQ`, ISO 3166-1) and the region code (`BN`, ISO 3166-2:GQ). The town letters, the number and the check letters are this system's own; no ISO standard prescribes an address code.
+
+### Short Address Codes (to say aloud)
+
+Every address also has a short code, e.g. `MAL-4821-7`, that is easy to say on the phone: "Malabo · 48 21 · 7".
+
+**Format**: `[TOWN]-[NUMBER]-[CHECK]`
+- Town: the three letters of the full code (`MAL`, `BAT`, `EBE`…)
+- Number: four random digits, never starting with 0; when a town has used two thirds of them, its new codes get five digits
+- Check: one digit (Damm algorithm) that catches any single wrong digit and any two swapped neighbouring digits
+
+**Rules**:
+- The full code stays the official one (records, exports, the API); the short code is an alias of it
+- Given automatically with the full code, and to every address that existed before
+- Never changes and is never given to another address, even if the address is deleted (table `address_short_codes`)
+- If the full code is ever corrected, the short code follows it
+
+**Where it is accepted**: every address search, the citizen address lookup, the emergency call form, postal recipient pickers and postal bulk import. It can be typed with or without dashes and spaces, in any case, or with the town's name instead of its letters (`Malabo 4821-7`). A short code finds a private address exactly as its full code does; a code with a wrong digit finds nothing, and the search says a digit is wrong.
+
+**Where it is shown**: next to the full code on address cards and details, search results, the citizen app's address list, postal order destinations and labels, and shared address messages. The public search API returns it as `shortCode`.
+
+**Database**: `resolve_address_code(text)` gives the full code for a full or short code; `normalize_address_short_code(text)` writes a short code the standard way (null if it is not one or a digit is wrong); `address_short_codes_for(text[])` gives the short codes of a list of full codes.
+
 ### Auto-Publishing Policy
 
 Upon address approval, the system automatically sets publication status:

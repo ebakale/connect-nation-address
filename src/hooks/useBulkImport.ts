@@ -140,11 +140,12 @@ export const useBulkImport = () => {
           continue;
         }
 
-        // Validate UAC exists
+        // Validate UAC exists (a short code such as MAL-4821-7 is read as its full code)
+        const { data: resolvedUac } = await supabase.rpc('resolve_address_code', { p_text: row.recipient_address_uac });
         const { data: addressData } = await supabase
           .from('addresses')
           .select('uac')
-          .eq('uac', row.recipient_address_uac)
+          .eq('uac', resolvedUac || row.recipient_address_uac)
           .maybeSingle();
 
         if (!addressData) {
@@ -170,7 +171,7 @@ export const useBulkImport = () => {
             sender_name: row.sender_name,
             sender_phone: row.sender_phone || null,
             recipient_name: row.recipient_name,
-            recipient_address_uac: row.recipient_address_uac,
+            recipient_address_uac: addressData.uac,
             recipient_phone: row.recipient_phone || null,
             recipient_email: row.recipient_email || null,
             package_type: row.package_type as PackageType,

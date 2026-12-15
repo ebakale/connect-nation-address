@@ -207,10 +207,12 @@ export const useCitizenAddresses = () => {
   // Lookup address by UAC
   const lookupAddressByUAC = async (uac: string) => {
     try {
+      // The full code, or the short one (MAL-4821-7) people say aloud
+      const { data: resolved } = await supabase.rpc('resolve_address_code', { p_text: uac });
       const { data, error } = await supabase
         .from('addresses')
         .select('*')
-        .eq('uac', uac)
+        .eq('uac', resolved || uac)
         .single();
 
       if (error) {
