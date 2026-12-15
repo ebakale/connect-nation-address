@@ -70,7 +70,9 @@ BEGIN
     FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
     WHERE n.nspname = 'public' AND p.proname = fn;
     IF def IS NULL THEN
-      RAISE EXCEPTION '% not found', fn;
+      -- Not every database has all four (approve_nar_address_creation may be missing)
+      RAISE NOTICE '% not found, skipped', fn;
+      CONTINUE;
     END IF;
     IF def ~ 'approval-guard' THEN
       CONTINUE; -- already patched
@@ -85,11 +87,23 @@ BEGIN
   END LOOP;
 END $$;
 
-REVOKE EXECUTE ON FUNCTION public.approve_address_request(uuid, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.approve_address_request(uuid, uuid) TO authenticated, service_role;
-REVOKE EXECUTE ON FUNCTION public.approve_address_request_with_duplicate_check(uuid, uuid, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.approve_address_request_with_duplicate_check(uuid, uuid, boolean) TO authenticated, service_role;
-REVOKE EXECUTE ON FUNCTION public.approve_business_address_request(uuid, uuid, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.approve_business_address_request(uuid, uuid, boolean) TO authenticated, service_role;
-REVOKE EXECUTE ON FUNCTION public.approve_nar_address_creation(uuid, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.approve_nar_address_creation(uuid, uuid) TO authenticated, service_role;
+-- Who may call them: signed-in users and the backend, not anonymous visitors.
+-- Functions this database does not have are skipped.
+DO $$
+DECLARE
+  sig text;
+BEGIN
+  FOREACH sig IN ARRAY ARRAY[
+    'public.approve_address_request(uuid, uuid)',
+    'public.approve_address_request_with_duplicate_check(uuid, uuid, boolean)',
+    'public.approve_business_address_request(uuid, uuid, boolean)',
+    'public.approve_nar_address_creation(uuid, uuid)'
+  ] LOOP
+    IF to_regprocedure(sig) IS NULL THEN
+      RAISE NOTICE '% not found, skipped', sig;
+      CONTINUE;
+    END IF;
+    EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM PUBLIC, anon', sig);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO authenticated, service_role', sig);
+  END LOOP;
+END $$;
