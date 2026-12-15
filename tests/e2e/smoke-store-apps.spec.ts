@@ -75,7 +75,7 @@ test.describe('Smoke: ConEG Staff', () => {
   test('staff land on their work', async ({ page }) => {
     await signInAs(page, ['postal_agent']);
     await page.goto('/');
-    await expect(page).toHaveURL(/\/postal/);
+    await expect(page).toHaveURL(/\/work$/);
   });
 
   test('people without a staff role are pointed to ConEG', async ({ page }) => {
