@@ -12,6 +12,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { carQuality } from '@/lib/carQuality';
 
 interface QualityMetrics {
   totalCitizenAddresses: number;
@@ -102,23 +103,8 @@ export function CARQualityMetrics() {
     }
   };
 
-  const calculateVerificationRate = () => {
-    if (!metrics || metrics.totalCitizenAddresses === 0) return 0;
-    return Math.round((metrics.confirmedAddresses / metrics.totalCitizenAddresses) * 100);
-  };
-
-  const calculateRejectionRate = () => {
-    if (!metrics || metrics.totalCitizenAddresses === 0) return 0;
-    return Math.round((metrics.rejectedAddresses / metrics.totalCitizenAddresses) * 100);
-  };
-
-  const getQualityScore = () => {
-    const verificationRate = calculateVerificationRate();
-    const rejectionRate = calculateRejectionRate();
-    const duplicateScore = metrics ? Math.max(0, 100 - (metrics.duplicatePersonRecords * 5)) : 0;
-    
-    return Math.round((verificationRate * 0.4) + ((100 - rejectionRate) * 0.3) + (duplicateScore * 0.3));
-  };
+  // The same score as on the quality dashboard: see src/lib/carQuality.ts
+  const quality = carQuality(metrics);
 
   const getQualityColor = (score: number) => {
     if (score >= 90) return "text-green-600";
@@ -177,7 +163,6 @@ export function CARQualityMetrics() {
     );
   }
 
-  const qualityScore = getQualityScore();
 
   return (
     <div className="space-y-6">
@@ -211,18 +196,18 @@ export function CARQualityMetrics() {
         <CardContent>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className={`text-3xl font-bold ${getQualityColor(qualityScore)}`} aria-label={t('admin:quality.overallSystemQuality')}>
-                {formatPercent(qualityScore)}
+              <div className={`text-3xl font-bold ${quality ? getQualityColor(quality.overall) : 'text-muted-foreground'}`} aria-label={t('admin:quality.overallSystemQuality')}>
+                {quality ? formatPercent(quality.overall) : '—'}
               </div>
-              <p className={`text-sm font-medium ${getQualityColor(qualityScore)}`}>
-                {getQualityLabel(qualityScore)}
+              <p className={`text-sm font-medium ${quality ? getQualityColor(quality.overall) : 'text-muted-foreground'}`}>
+                {quality ? getQualityLabel(quality.overall) : t('admin:quality.noScoreYet')}
               </p>
             </div>
             <div className="text-right text-sm text-muted-foreground">
               <div>{t('admin:quality.basedOnVerificationRates')}</div>
             </div>
           </div>
-          <Progress value={qualityScore} className="h-3" />
+          <Progress value={quality?.overall ?? 0} className="h-3" />
         </CardContent>
       </Card>
 
@@ -248,7 +233,7 @@ export function CARQualityMetrics() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">
-              {calculateVerificationRate()}%
+              {quality ? `${quality.confirmed}%` : '—'}
             </div>
             <p className="text-xs text-muted-foreground">
               {metrics.confirmedAddresses} {t('admin:quality.confirmed')}
@@ -278,7 +263,7 @@ export function CARQualityMetrics() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-red-600">
-              {calculateRejectionRate()}%
+              {quality ? `${quality.rejected}%` : '—'}
             </div>
             <p className="text-xs text-muted-foreground">
               {metrics.rejectedAddresses} {t('admin:quality.rejected')}

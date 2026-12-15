@@ -252,6 +252,7 @@
     }
   },
   "quality": {
+    "noScoreYet": "No score yet: no citizen addresses recorded",
     "trendsNotEnoughHistory": "Not enough history yet. A snapshot is saved each day this dashboard is opened; the trend appears from the second day.",
     "title": "Quality Dashboard",
     "description": "Monitor address data quality and system metrics",

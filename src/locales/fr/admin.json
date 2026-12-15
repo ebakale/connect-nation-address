@@ -312,6 +312,7 @@
     }
   },
   "quality": {
+    "noScoreYet": "Pas encore de score : aucune adresse de citoyen enregistrée",
     "trendsNotEnoughHistory": "Pas encore assez d’historique. Un relevé est enregistré chaque jour où ce tableau de bord est ouvert ; la tendance apparaît dès le deuxième jour.",
     "title": "Tableau de Bord Qualité",
     "description": "Surveiller la qualité des données d'adresses et les métriques du système",
@@ -1431,6 +1432,8 @@
     "insights": { "privatePercentage": "{{percent}}% gardent adresses privées", "publicSearchable": "{{count}} adresses permettent recherche publique", "regionOnly": "{{count}} visibles uniquement dans la région" }
   },
   "carAdministrativeOverview": {
+    "errorTitle": "Erreur",
+    "failedToLoadStatistics": "Impossible de charger les statistiques CAR",
     "systemOverview": "Aperçu",
     "citizenSearch": "Recherche",
     "verifiers": "Vérificateurs",

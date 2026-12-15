@@ -384,6 +384,7 @@
     }
   },
   "quality": {
+    "noScoreYet": "Aún no hay puntuación: no hay direcciones de ciudadanos registradas",
     "trendsNotEnoughHistory": "Aún no hay suficiente historial. Cada día que se abre este panel se guarda una instantánea; la tendencia aparece a partir del segundo día.",
     "title": "Panel de Calidad",
     "description": "Monitorear la calidad de los datos de direcciones y métricas del sistema",
@@ -1610,6 +1611,8 @@
     "insights": { "privatePercentage": "{{percent}}% mantienen direcciones privadas", "publicSearchable": "{{count}} direcciones permiten búsqueda pública", "regionOnly": "{{count}} visibles solo dentro de la región" }
   },
   "carAdministrativeOverview": {
+    "errorTitle": "Error",
+    "failedToLoadStatistics": "No se pudieron cargar las estadísticas de CAR",
     "systemOverview": "Resumen",
     "citizenSearch": "Búsqueda",
     "verifiers": "Verificadores",

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { carQuality, QUALITY_WEIGHTS } from '@/lib/carQuality';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -336,6 +337,10 @@ export function QualityDashboard() {
       />
     );
   }
+
+  // The same score as on the CAR quality screen: see src/lib/carQuality.ts
+  const carQ = carQuality(carMetrics);
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -704,32 +709,11 @@ export function QualityDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  {(() => {
-                    const verificationRate = carMetrics.totalCitizenAddresses > 0 
-                      ? (carMetrics.confirmedAddresses / carMetrics.totalCitizenAddresses) * 100 
-                      : 0;
-                    const rejectionRate = carMetrics.totalCitizenAddresses > 0 
-                      ? (carMetrics.rejectedAddresses / carMetrics.totalCitizenAddresses) * 100 
-                      : 0;
-                    const duplicateScore = Math.max(0, 100 - (carMetrics.duplicatePersonRecords * 5));
-                    return Math.round((verificationRate * 0.4) + ((100 - rejectionRate) * 0.3) + (duplicateScore * 0.3));
-                  })()}%
+                  {carQ ? `${carQ.overall}%` : '—'}
                 </div>
-                <Progress 
-                  value={(() => {
-                    const verificationRate = carMetrics.totalCitizenAddresses > 0 
-                      ? (carMetrics.confirmedAddresses / carMetrics.totalCitizenAddresses) * 100 
-                      : 0;
-                    const rejectionRate = carMetrics.totalCitizenAddresses > 0 
-                      ? (carMetrics.rejectedAddresses / carMetrics.totalCitizenAddresses) * 100 
-                      : 0;
-                    const duplicateScore = Math.max(0, 100 - (carMetrics.duplicatePersonRecords * 5));
-                    return Math.round((verificationRate * 0.4) + ((100 - rejectionRate) * 0.3) + (duplicateScore * 0.3));
-                  })()} 
-                  className="mt-2" 
-                />
+                <Progress value={carQ?.overall ?? 0} className="mt-2" />
                 <p className="text-xs text-muted-foreground mt-2 break-words">
-                  {t('admin:quality.basedOnVerificationRates')}
+                  {carQ ? t('admin:quality.basedOnVerificationRates') : t('admin:quality.noScoreYet')}
                 </p>
               </CardContent>
             </Card>
@@ -863,51 +847,28 @@ export function QualityDashboard() {
                 <div>
                   <div className="flex justify-between text-sm mb-1">
                     <span>{t('admin:quality.verificationSuccess')}</span>
-                    <span className="font-medium">
-                      {carMetrics.totalCitizenAddresses > 0 
-                        ? Math.round((carMetrics.confirmedAddresses / carMetrics.totalCitizenAddresses) * 100)
-                        : 0}%
-                    </span>
+                    <span className="font-medium">{carQ ? `${carQ.confirmed}%` : '—'}</span>
                   </div>
-                  <Progress 
-                    value={carMetrics.totalCitizenAddresses > 0 
-                      ? (carMetrics.confirmedAddresses / carMetrics.totalCitizenAddresses) * 100
-                      : 0} 
-                    className="h-2" 
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: 40 })}</p>
+                  <Progress value={carQ?.confirmed ?? 0} className="h-2" />
+                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: QUALITY_WEIGHTS.confirmed })}</p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-sm mb-1">
                     <span>{t('admin:quality.rejectionControl')}</span>
-                    <span className="font-medium">
-                      {carMetrics.totalCitizenAddresses > 0 
-                        ? Math.round((1 - (carMetrics.rejectedAddresses / carMetrics.totalCitizenAddresses)) * 100)
-                        : 100}%
-                    </span>
+                    <span className="font-medium">{carQ ? `${carQ.notRejected}%` : '—'}</span>
                   </div>
-                  <Progress 
-                    value={carMetrics.totalCitizenAddresses > 0 
-                      ? (1 - (carMetrics.rejectedAddresses / carMetrics.totalCitizenAddresses)) * 100
-                      : 100} 
-                    className="h-2" 
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: 30 })}</p>
+                  <Progress value={carQ?.notRejected ?? 0} className="h-2" />
+                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: QUALITY_WEIGHTS.notRejected })}</p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-sm mb-1">
                     <span>{t('admin:quality.duplicateFree')}</span>
-                    <span className="font-medium">
-                      {Math.max(0, 100 - (carMetrics.duplicatePersonRecords * 5))}%
-                    </span>
+                    <span className="font-medium">{carQ ? `${carQ.duplicateFree}%` : '—'}</span>
                   </div>
-                  <Progress 
-                    value={Math.max(0, 100 - (carMetrics.duplicatePersonRecords * 5))} 
-                    className="h-2" 
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: 30 })}</p>
+                  <Progress value={carQ?.duplicateFree ?? 0} className="h-2" />
+                  <p className="text-xs text-muted-foreground mt-1">{t('admin:quality.weightLabel', { percent: QUALITY_WEIGHTS.duplicateFree })}</p>
                 </div>
               </CardContent>
             </Card>
