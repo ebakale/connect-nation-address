@@ -178,6 +178,10 @@
   },
   "approval": {
     "approveBusiness": "Approuver l'Entreprise",
+    "incompleteBusinessMetadata": "Approbation impossible : les informations de l’entreprise sont incomplètes. Le nom de l’organisation et la catégorie sont obligatoires.",
+    "incompleteMetadataWarning": "Informations d’entreprise incomplètes",
+    "incompleteMetadataMessage": "Il manque à cette demande d’entreprise des informations obligatoires (nom de l’organisation ou catégorie). Elle ne peut pas être approuvée. Rejetez-la et demandez à l’utilisateur de la soumettre à nouveau avec toutes les informations.",
+    "cannotApproveIncomplete": "Approbation impossible sans les informations complètes de l’entreprise",
     "approvalSuccess": "Adresse commerciale approuvée avec succès",
     "rejectBusinessRequest": "Rejeter la Demande d'Entreprise",
     "viewDetails": "Voir les Détails",

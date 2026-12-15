@@ -1,4 +1,9 @@
 {
+  "requestRejected": "Demande rejetée",
+  "pleaseProvideReason": "Veuillez indiquer le motif du rejet de la demande",
+  "rejectionError": "Erreur lors du rejet de la demande",
+  "approvalError": "Erreur lors de l’approbation de l’adresse de l’entreprise",
+  "approvalFailed": "Impossible d’approuver l’adresse de l’entreprise",
   "noBusinessRequests": "Aucune demande d’adresse d’entreprise en attente",
   "business": "Entreprises",
   "businessRequests": "Demandes d’entreprises",

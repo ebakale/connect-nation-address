@@ -1,4 +1,9 @@
 {
+  "requestRejected": "Solicitud rechazada",
+  "pleaseProvideReason": "Indique el motivo del rechazo de la solicitud",
+  "rejectionError": "Error al rechazar la solicitud",
+  "approvalError": "Error al aprobar la dirección de la empresa",
+  "approvalFailed": "No se pudo aprobar la dirección de la empresa",
   "noBusinessRequests": "No hay solicitudes de dirección de empresas pendientes",
   "business": "Empresas",
   "businessRequests": "Solicitudes de empresas",
