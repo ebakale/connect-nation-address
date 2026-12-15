@@ -50,11 +50,14 @@ import { BreadcrumbNavigation } from "@/components/BreadcrumbNavigation";
 import { BusinessViewDialog } from "@/components/BusinessViewDialog";
 import { BusinessEditDialog } from "@/components/BusinessEditDialog";
 import { EmptyState } from "@/components/ui/empty-state";
+import { formatPlace } from '@/lib/addressPlace';
 
 type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"]["Row"] & {
   addresses?: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -115,6 +118,8 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
           addresses!organization_addresses_address_id_fkey (
             uac,
             street,
+            neighbourhood,
+            landmark,
             city,
             region,
             country,
@@ -389,7 +394,7 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
                             </div>
                             <p className="text-sm">
                               {business.addresses.building && `${business.addresses.building}, `}
-                              {business.addresses.street}
+                              {formatPlace(business.addresses)}
                             </p>
                             <p className="text-sm text-muted-foreground">
                               {business.addresses.city}, {business.addresses.region}, {business.addresses.country}

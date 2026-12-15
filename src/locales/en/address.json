@@ -1005,5 +1005,16 @@
     "cancel": "Cancel",
     "rejectAsDuplicate": "Reject as Duplicate",
     "proceedAnyway": "Proceed Anyway"
+  },
+  "place": {
+    "street": "Street (if it has a name)",
+    "streetPlaceholder": "e.g. Calle de Argelia",
+    "neighbourhood": "Neighbourhood (barrio)",
+    "neighbourhoodPlaceholder": "e.g. Ela Nguema",
+    "landmark": "Landmark or directions",
+    "landmarkPlaceholder": "e.g. Behind the Ela Nguema market, house with the blue gate",
+    "landmarkHint": "Most streets have no name. If this one has none, describe how to find the place from something everyone knows.",
+    "needStreetOrLandmark": "Give the street name, or a landmark if the street has no name.",
+    "streetOrLandmark": "Street or landmark"
   }
 }

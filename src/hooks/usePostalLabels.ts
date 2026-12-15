@@ -7,6 +7,7 @@ import QRCode from 'qrcode';
 import jsPDF from 'jspdf';
 import type { PostalLabel, LabelType } from '@/types/postalEnhanced';
 import type { DeliveryOrder } from '@/types/postal';
+import { formatPlace } from '@/lib/addressPlace';
 
 export const usePostalLabels = () => {
   const { t } = useTranslation('postal');
@@ -172,7 +173,7 @@ export const usePostalLabels = () => {
               <div class="recipient-name">${order.recipient_name || 'N/A'}</div>
               <div class="uac-box">${order.recipient_address_uac || 'N/A'}</div>
               ${order.recipient_address ? 
-                `<div class="address">${order.recipient_address.street}, ${order.recipient_address.city}</div>` : ''}
+                `<div class="address">${formatPlace(order.recipient_address)}, ${order.recipient_address.city}</div>` : ''}
               ${order.recipient_phone ? `<div class="sender-phone">Tel: ${order.recipient_phone}</div>` : ''}
             </div>
             ${qrDataUrl ? `<img class="qr-code" src="${qrDataUrl}" alt="QR Code" />` : ''}
@@ -282,7 +283,7 @@ export const usePostalLabels = () => {
     if (order.recipient_address) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
-      const addressLine = `${order.recipient_address.street}, ${order.recipient_address.city}`;
+      const addressLine = `${formatPlace(order.recipient_address)}, ${order.recipient_address.city}`;
       doc.text(addressLine, 5, 82, { maxWidth: 60 });
     }
 

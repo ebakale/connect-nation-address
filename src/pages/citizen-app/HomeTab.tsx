@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { statusTone } from '@/lib/statusTone';
 import { ActionRow, SectionTitle, type CitizenAppContext } from './parts';
 import { statusLabel, toMapAddress } from './helpers';
+import { formatPlace } from '@/lib/addressPlace';
 
 export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
   const { t } = useTranslation();
@@ -43,9 +44,9 @@ export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
             {home.status && <Badge variant={statusTone(home.status)}>{statusLabel(home.status)}</Badge>}
           </div>
           <p className="break-all font-mono text-2xl font-semibold tracking-wide">{home.uac}</p>
-          {home.street && (
+          {formatPlace(home) && (
             <p className="text-sm opacity-90">
-              {[home.building, home.street].filter(Boolean).join(', ')} · {[home.city, home.region].filter(Boolean).join(', ')}
+              {[home.building, formatPlace(home)].filter(Boolean).join(', ')} · {[home.city, home.region].filter(Boolean).join(', ')}
             </p>
           )}
           <div className="flex gap-2 pt-1">

@@ -18,6 +18,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { MapPin, Camera, Upload, X, Image } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import CameraCapture from '@/components/CameraCapture';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 interface AddressRequestFormProps {
   mode?: 'standalone' | 'embedded';
   onCancel?: () => void;
@@ -37,6 +39,8 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
     region: '',
     city: '',
     street: '',
+    neighbourhood: '',
+    landmark: '',
     building: '',
     latitude: '',
     longitude: '',
@@ -46,6 +50,7 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
     claimant_type: 'owner' // new field to distinguish claimants
   });
 
+  const [triedToSave, setTriedToSave] = useState(false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string>("");
   const [proofOfOwnership, setProofOfOwnership] = useState<File | null>(null);
@@ -273,10 +278,12 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
     }
 
     // Validate required fields
-    if (!formData.region || !formData.city || !formData.street || !formData.justification) {
+    // A street, or a landmark when the street has no name
+    setTriedToSave(true);
+    if (!formData.region || !formData.city || !hasStreetOrLandmark(formData) || !formData.justification) {
       toast({
         title: t('error'),
-        description: t('fillAllRequired'),
+        description: hasStreetOrLandmark(formData) ? t('fillAllRequired') : t('place.needStreetOrLandmark'),
         variant: "destructive"
       });
       return;
@@ -310,6 +317,7 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
 
       const requestData = {
         ...formData,
+        ...placeForSaving(formData),
         requester_id: user.id,
         latitude: formData.latitude ? parseFloat(formData.latitude) : null,
         longitude: formData.longitude ? parseFloat(formData.longitude) : null,
@@ -356,11 +364,14 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
 
   const handleVerificationSuccess = () => {
     // Reset form and complete the process
+    setTriedToSave(false);
     setFormData({
       country: 'Equatorial Guinea',
       region: '',
       city: '',
       street: '',
+      neighbourhood: '',
+      landmark: '',
       building: '',
       latitude: '',
       longitude: '',
@@ -492,17 +503,13 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
                 </SelectContent>
               </Select>
             </div>
-            <div>
-              <Label htmlFor="street">{t('streetAddress')} *</Label>
-              <Input
-                id="street"
-                value={formData.street}
-                onChange={(e) => setFormData(prev => ({ ...prev, street: e.target.value }))}
-                placeholder={t('streetPlaceholder')}
-                required
-              />
-            </div>
           </div>
+
+          <AddressPlaceFields
+            value={formData}
+            onChange={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+            showMissing={triedToSave}
+          />
 
           <div>
             <Label htmlFor="building">{t('buildingApartment')}</Label>

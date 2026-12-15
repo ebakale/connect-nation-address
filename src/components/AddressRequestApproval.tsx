@@ -14,13 +14,18 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 interface AddressRequest {
   id: string;
   requester_id?: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -182,7 +187,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
         const { error: updateError } = await supabase
           .from('address_requests')
           .update({
-            street: updatedData.street,
+            ...placeForSaving(updatedData),
             city: updatedData.city,
             region: updatedData.region,
             country: updatedData.country,
@@ -375,7 +380,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                       <MapPin className="h-3 w-3" />
                       <span>
                         {request.building && `${request.building}, `}
-                        {request.street}, {request.city}
+                        {formatPlace(request)}, {request.city}
                       </span>
                     </div>
                   </div>
@@ -391,7 +396,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                   </div>
                   <p className="text-sm pl-6">
                     {request.building && `${request.building}, `}
-                    {request.street}, {request.city}, {request.region}, {request.country}
+                    {formatPlace(request)}, {request.city}, {request.region}, {request.country}
                   </p>
                   <p className="text-xs text-muted-foreground pl-6">
                     {request.latitude}, {request.longitude}
@@ -797,8 +802,12 @@ interface EditRequestFormProps {
 function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
   const { t } = useTranslation('address');
   const [formData, setFormData] = useState<EditableRequest>(request);
+  const [triedToSave, setTriedToSave] = useState(false);
 
   const handleSave = () => {
+    setTriedToSave(true);
+    // A street, or a landmark when the street has no name
+    if (!hasStreetOrLandmark(formData)) return;
     onSave(formData);
   };
 
@@ -827,14 +836,6 @@ function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
             id="city"
             value={formData.city}
             onChange={(e) => setFormData(prev => ({ ...prev, city: e.target.value }))}
-          />
-        </div>
-        <div>
-          <Label htmlFor="street">{t('street')}</Label>
-          <Input
-            id="street"
-            value={formData.street}
-            onChange={(e) => setFormData(prev => ({ ...prev, street: e.target.value }))}
           />
         </div>
         <div>
@@ -880,6 +881,12 @@ function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
           />
         </div>
       </div>
+      <AddressPlaceFields
+        idPrefix="edit-"
+        value={{ street: formData.street ?? '', neighbourhood: formData.neighbourhood ?? '', landmark: formData.landmark ?? '' }}
+        onChange={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+        showMissing={triedToSave}
+      />
       <div>
         <Label htmlFor="description">{t('description')}</Label>
         <Textarea

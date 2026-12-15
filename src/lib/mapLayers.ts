@@ -4,6 +4,7 @@
 // side panel. Row-level security still decides what each person may read.
 import { supabase } from '@/integrations/supabase/client';
 import type { StaffMenuArea } from '@/lib/staffMenu';
+import { formatPlace } from '@/lib/addressPlace';
 
 export type MapLayerKey = 'incidents' | 'units' | 'deliveries' | 'addresses';
 
@@ -78,7 +79,7 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
       if (!bounds || zoom < ADDRESS_MIN_ZOOM) return [];
       const { data, error } = await supabase
         .from('addresses')
-        .select('uac, street, city, latitude, longitude, verified')
+        .select('uac, street, neighbourhood, landmark, city, latitude, longitude, verified')
         .gte('latitude', bounds.south).lte('latitude', bounds.north)
         .gte('longitude', bounds.west).lte('longitude', bounds.east)
         .limit(MAX_POINTS);
@@ -88,7 +89,7 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
         lat: a.latitude,
         lng: a.longitude,
         title: a.uac,
-        detail: [a.street, a.city].filter(Boolean).join(', '),
+        detail: [formatPlace(a), a.city].filter(Boolean).join(', '),
         color: a.verified ? '#0A3776' : '#64748b',
         to: `/dashboard?view=address-search&address=${encodeURIComponent(a.uac)}`,
       }));

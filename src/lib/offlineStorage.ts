@@ -15,7 +15,9 @@ export interface OfflineAddress extends OfflineOperation {
   user_id: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;

@@ -17,13 +17,16 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   address: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     building?: string | null;
     city: string;
     region: string;
@@ -156,7 +159,7 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
                   {t('location')}
                 </h4>
                 <div className="space-y-1 text-sm">
-                  <p><strong>{t('street')}:</strong> {address.street}</p>
+                  <p><strong>{t('place.streetOrLandmark')}:</strong> {formatPlace(address)}</p>
                   {address.building && <p><strong>{t('building')}:</strong> {address.building}</p>}
                   <p><strong>{t('city')}:</strong> {address.city}</p>
                   <p><strong>{t('region')}:</strong> {address.region}</p>

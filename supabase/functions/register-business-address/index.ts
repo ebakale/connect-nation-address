@@ -6,6 +6,10 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+/** Trimmed text, or null when empty or not text */
+const optionalText = (value: unknown) =>
+  typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -66,7 +70,10 @@ serve(async (req) => {
         requester_id: user.id,
         latitude: requestData.latitude,
         longitude: requestData.longitude,
-        street: requestData.street,
+        // A street, or a landmark when the street has no name
+        street: optionalText(requestData.street),
+        neighbourhood: optionalText(requestData.neighbourhood),
+        landmark: optionalText(requestData.landmark),
         city: requestData.city,
         region: requestData.region,
         country: requestData.country,

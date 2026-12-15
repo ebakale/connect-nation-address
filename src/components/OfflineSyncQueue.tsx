@@ -6,6 +6,7 @@ import { CloudOff, RefreshCw, Check, AlertCircle, Upload, Clock } from 'lucide-r
 import { useOffline } from '@/hooks/useOffline';
 import { offlineStorage } from '@/lib/offlineStorage';
 import { cn } from '@/lib/utils';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface QueueItem {
   id: string;
@@ -31,7 +32,7 @@ export const OfflineSyncQueue = () => {
         ...addresses.map((a) => ({
           id: a.id,
           type: 'address' as const,
-          label: `${a.street}, ${a.city}`,
+          label: `${formatPlace(a)}, ${a.city}`,
           createdAt: a.created_at,
           status: syncInProgress ? 'syncing' as const : 'queued' as const,
         })),

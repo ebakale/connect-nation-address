@@ -11,13 +11,17 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 interface RejectedAddress {
   id: string;
   requester_id?: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -40,7 +44,10 @@ interface AddressResubmissionDialogProps {
 }
 
 const resubmissionSchema = z.object({
-  street: z.string().trim().min(1, "Street address is required").max(200, "Street address must be less than 200 characters"),
+  // A street, or a landmark when the street has no name (checked below)
+  street: z.string().trim().max(200, "Street address must be less than 200 characters"),
+  neighbourhood: z.string().trim().max(100, "Neighbourhood must be less than 100 characters"),
+  landmark: z.string().trim().max(300, "Landmark must be less than 300 characters"),
   city: z.string().trim().min(1, "City is required").max(100, "City must be less than 100 characters"),
   region: z.string().trim().min(1, "Region is required").max(100, "Region must be less than 100 characters"),
   country: z.string().trim().min(1, "Country is required").max(100, "Country must be less than 100 characters"),
@@ -51,7 +58,7 @@ const resubmissionSchema = z.object({
   longitude: z.number().min(-180, "Invalid longitude").max(180, "Invalid longitude"),
   photo_url: z.string().url("Invalid photo URL").optional().or(z.literal("")),
   justification: z.string().trim().min(10, "Justification must be at least 10 characters").max(1000, "Justification must be less than 1000 characters"),
-});
+}).refine(hasStreetOrLandmark, { path: ['landmark'], message: 'street-or-landmark' });
 
 export function AddressResubmissionDialog({ 
   open, 
@@ -63,6 +70,8 @@ export function AddressResubmissionDialog({
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     street: "",
+    neighbourhood: "",
+    landmark: "",
     city: "",
     region: "",
     country: "",
@@ -81,6 +90,8 @@ export function AddressResubmissionDialog({
     if (rejectedAddress && open) {
       setFormData({
         street: rejectedAddress.street || "",
+        neighbourhood: rejectedAddress.neighbourhood || "",
+        landmark: rejectedAddress.landmark || "",
         city: rejectedAddress.city || "",
         region: rejectedAddress.region || "",
         country: rejectedAddress.country || "",
@@ -131,12 +142,15 @@ export function AddressResubmissionDialog({
     setLoading(true);
     try {
       if (!rejectedAddress.requester_id) throw new Error('Missing requester for this address request');
+      const place = placeForSaving(formData);
       const { data, error } = await supabase.rpc('resubmit_address_request', {
         p_original_request_id: rejectedAddress.id,
         p_user_id: rejectedAddress.requester_id,
         p_latitude: formData.latitude,
         p_longitude: formData.longitude,
-        p_street: formData.street,
+        p_street: place.street,
+        p_neighbourhood: place.neighbourhood ?? undefined,
+        p_landmark: place.landmark ?? undefined,
         p_city: formData.city,
         p_region: formData.region,
         p_country: formData.country,
@@ -198,19 +212,13 @@ export function AddressResubmissionDialog({
           </Alert>
 
           {/* Resubmission Form */}
+          <AddressPlaceFields
+            idPrefix="resubmit-"
+            value={formData}
+            onChange={(field, value) => handleInputChange(field, value)}
+            showMissing={!!errors.landmark}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="street">{t('street')} *</Label>
-              <Input
-                id="street"
-                value={formData.street}
-                onChange={(e) => handleInputChange('street', e.target.value)}
-                placeholder={t('streetPlaceholder')}
-                className={errors.street ? "border-destructive" : ""}
-              />
-              {errors.street && <p className="text-sm text-destructive">{errors.street}</p>}
-            </div>
-
             <div className="space-y-2">
               <Label htmlFor="city">{t('city')} *</Label>
               <Input

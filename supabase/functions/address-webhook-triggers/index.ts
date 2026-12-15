@@ -244,7 +244,7 @@ function getChanges(oldRecord: any, newRecord: any): Record<string, { from: any;
   const changes: Record<string, { from: any; to: any }> = {};
   
   const keysToCheck = [
-    'verified', 'public', 'flagged', 'street', 'city', 'region', 'country', 
+    'verified', 'public', 'flagged', 'street', 'neighbourhood', 'landmark', 'city', 'region', 'country', 
     'building', 'latitude', 'longitude', 'description', 'address_type'
   ];
 

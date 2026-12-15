@@ -30,13 +30,16 @@ import {
   Building,
   RefreshCw
 } from 'lucide-react';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface UACRecord {
   uac: string;
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   address_type: string;
   verified: boolean;
@@ -68,7 +71,7 @@ export const UACManager: React.FC = () => {
       setLoading(true);
       const { data: addresses, error } = await supabase
         .from('addresses')
-        .select('uac, country, region, city, street, building, address_type, verified, public, created_at')
+        .select('uac, country, region, city, street, neighbourhood, landmark, building, address_type, verified, public, created_at')
         .order('created_at', { ascending: false })
         .limit(100);
 
@@ -138,7 +141,7 @@ export const UACManager: React.FC = () => {
 
   const filteredRecords = uacRecords.filter(record =>
     record.uac.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    record.street.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    formatPlace(record).toLowerCase().includes(searchTerm.toLowerCase()) ||
     record.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
     record.region.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -333,7 +336,7 @@ export const UACManager: React.FC = () => {
                             <div className="font-mono text-sm font-medium break-all">{record.uac}</div>
                             <div className="text-sm text-muted-foreground break-words">
                               {record.building && `${record.building}, `}
-                              {record.street}
+                              {formatPlace(record)}
                             </div>
                           </div>
                           <div className="flex items-center gap-2 mt-2 sm:mt-0">
@@ -363,7 +366,7 @@ export const UACManager: React.FC = () => {
                                 <Building className="h-4 w-4" />
                                 <div className="break-words">
                                   {record.building && `${record.building}, `}
-                                  {record.street}
+                                  {formatPlace(record)}
                                 </div>
                               </div>
                             </div>

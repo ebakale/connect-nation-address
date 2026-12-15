@@ -485,7 +485,7 @@ The system provides a unified flow for all address-related requests:
    - Visit physical location
    - Capture GPS coordinates (latitude, longitude)
    - Take multiple photos (building, street, landmarks)
-   - Record address details (street, building, landmarks)
+   - Record address details (street if it has a name, neighbourhood, landmark, building)
    - Submit to address_requests table (status: pending)
 
 2. VERIFICATION (Verifier)
@@ -925,9 +925,11 @@ This eliminates manual publishing steps while respecting residential privacy.
    - Wait for GPS lock (accuracy < 10m)
    - Take 3-5 photos (building, street, landmarks)
    - Fill in address details:
-     - Street name/description
+     - Street name, if the street has one
+     - Neighbourhood (barrio), if known
+     - Landmark or directions: required when the street has no name
+       (e.g. "behind the Ela Nguema market, house with the blue gate")
      - Building number/name
-     - Landmarks and references
      - Access notes
    - Review and submit
 
@@ -1103,7 +1105,8 @@ user_role_metadata (id, user_role_id, scope_type, scope_value)
 person (id, auth_user_id, national_id, created_at)
 
 -- NAR module
-addresses (id, uac, latitude, longitude, street, city, region, country, 
+addresses (id, uac, latitude, longitude, street, neighbourhood, landmark,
+           city, region, country,  -- a street or a landmark is required
            verified, public, address_type, business_address_type, photo_url,
            completeness_score, iso_compliance_score, created_at)
 address_requests (id, requester_id, latitude, longitude, status, 

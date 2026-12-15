@@ -18,10 +18,13 @@ import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { useEnhancedGeolocation } from '@/hooks/useEnhancedGeolocation';
 import { supabase } from '@/integrations/supabase/client';
 import GoogleMapsDirectionsView from '@/components/GoogleMapsDirectionsView';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressData {
   uac: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -151,7 +154,7 @@ export const EnhancedAddressDetailModal: React.FC<EnhancedAddressDetailModalProp
   const shareAddress = (method: 'whatsapp' | 'email' | 'sms' | 'copy') => {
     if (!address) return;
 
-    const addressText = `${address.building ? address.building + ', ' : ''}${address.street}, ${address.city}, ${address.region}, ${address.country}`;
+    const addressText = `${address.building ? address.building + ', ' : ''}${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`;
     const shareMessage = `📍 Address Information
 ${addressText}
 
@@ -201,7 +204,7 @@ Shared from Equatorial Guinea Address Portal`;
 
   if (!address) return null;
 
-  const addressText = `${address.building ? address.building + ', ' : ''}${address.street}, ${address.city}, ${address.region}, ${address.country}`;
+  const addressText = `${address.building ? address.building + ', ' : ''}${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`;
 
   // Show in-app directions view when triggered
   if (showInAppDirections) {
@@ -380,7 +383,7 @@ Shared from Equatorial Guinea Address Portal`;
                         try {
                           const { data: sourceAddress, error } = await supabase
                             .from('addresses')
-                            .select('latitude, longitude, street, city')
+                            .select('latitude, longitude, street, neighbourhood, landmark, city')
                             .eq('uac', customFromUAC)
                             .single();
 
@@ -396,7 +399,7 @@ Shared from Equatorial Guinea Address Portal`;
                           setDirectionsOrigin({
                             lat: sourceAddress.latitude,
                             lng: sourceAddress.longitude,
-                            name: `${sourceAddress.street}, ${sourceAddress.city}`
+                            name: `${formatPlace(sourceAddress)}, ${sourceAddress.city}`
                           });
                           setShowInAppDirections(true);
                         } catch (err) {
@@ -434,6 +437,8 @@ Shared from Equatorial Guinea Address Portal`;
                   address={{
                     uac: address.uac,
                     street: address.street,
+                    neighbourhood: address.neighbourhood,
+                    landmark: address.landmark,
                     city: address.city,
                     region: address.region,
                     country: address.country,

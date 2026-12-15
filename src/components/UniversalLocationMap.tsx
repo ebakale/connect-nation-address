@@ -5,12 +5,15 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { MapPin, RefreshCw, AlertTriangle, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface UniversalLocationMapProps {
   latitude: number;
   longitude: number;
   address: {
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -43,8 +46,10 @@ export const UniversalLocationMap: React.FC<UniversalLocationMapProps> = ({
     id: address.uac || 'address',
     latitude,
     longitude,
-    name: address.building || address.street,
+    name: address.building || formatPlace(address),
     street: address.street,
+    neighbourhood: address.neighbourhood,
+    landmark: address.landmark,
     city: address.city,
     region: address.region,
     uac: address.uac,

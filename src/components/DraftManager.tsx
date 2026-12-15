@@ -12,13 +12,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { AddressCaptureForm } from "./AddressCaptureForm";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface DraftAddress {
   id: string;
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   address_type: string;
   latitude: number;
@@ -36,7 +39,9 @@ interface AddressRequest {
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   address_type: string;
   latitude: number | null;
@@ -77,7 +82,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
         // Field agents see their pending address requests within their scope
         let query = supabase
           .from('address_requests')
-          .select('id, country, region, city, street, building, latitude, longitude, address_type, description, photo_url, status, created_at, updated_at')
+          .select('id, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, photo_url, status, created_at, updated_at')
           .eq('requester_id', user.id)
           .eq('status', 'pending');
 
@@ -99,7 +104,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
         // Registrars see their draft addresses within their scope
         let query = supabase
           .from('addresses')
-          .select('id, uac, country, region, city, street, building, latitude, longitude, address_type, description, verified, public, photo_url, created_at, updated_at')
+          .select('id, uac, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, verified, public, photo_url, created_at, updated_at')
           .eq('created_by_authority', user.id)
           .or('verified.is.false,public.is.false');
 
@@ -145,6 +150,8 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
           latitude: draft.latitude,
           longitude: draft.longitude,
           street: draft.street,
+          neighbourhood: draft.neighbourhood,
+          landmark: draft.landmark,
           city: draft.city,
           region: draft.region,
           country: draft.country,
@@ -261,7 +268,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
                 <div className="flex justify-between items-start">
                   <div>
                     <CardTitle className="text-lg">
-                      {request.street}{request.building && `, ${request.building}`}
+                      {formatPlace(request)}{request.building && `, ${request.building}`}
                     </CardTitle>
                     <CardDescription>
                       {request.city}, {request.region}, {request.country}
@@ -310,7 +317,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
                 <div className="flex justify-between items-start">
                   <div>
                     <CardTitle className="text-lg">
-                      {draft.street}{draft.building && `, ${draft.building}`}
+                      {formatPlace(draft)}{draft.building && `, ${draft.building}`}
                     </CardTitle>
                     <CardDescription>
                       {draft.city}, {draft.region}, {draft.country}

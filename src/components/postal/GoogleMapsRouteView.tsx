@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import GoogleMapsDirectionsView from '@/components/GoogleMapsDirectionsView';
 import { supabase } from '@/integrations/supabase/client';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface GoogleMapsRouteViewProps {
   deliveryUAC: string;
@@ -43,7 +44,7 @@ export const GoogleMapsRouteView: React.FC<GoogleMapsRouteViewProps> = ({
       try {
         const { data: address, error: fetchError } = await supabase
           .from('addresses')
-          .select('latitude, longitude, street, city, region, verified')
+          .select('latitude, longitude, street, neighbourhood, landmark, city, region, verified')
           .eq('uac', deliveryUAC)
           .single();
 
@@ -61,7 +62,7 @@ export const GoogleMapsRouteView: React.FC<GoogleMapsRouteViewProps> = ({
 
         const searchResult: SearchResult = {
           uac: deliveryUAC,
-          readable: `${address.street}, ${address.city}, ${address.region}`,
+          readable: `${formatPlace(address)}, ${address.city}, ${address.region}`,
           coordinates: {
             lat: Number(address.latitude),
             lng: Number(address.longitude),

@@ -79,8 +79,10 @@ export type Database = {
           id: string
           intended_occupant_id: string | null
           justification: string
+          landmark: string | null
           latitude: number | null
           longitude: number | null
+          neighbourhood: string | null
           photo_url: string | null
           proof_of_ownership_url: string | null
           region: string
@@ -97,7 +99,7 @@ export type Database = {
           reviewed_by: string | null
           reviewer_notes: string | null
           status: string
-          street: string
+          street: string | null
           updated_at: string
           verification_analysis: Json | null
           verification_recommendations: string[] | null
@@ -122,8 +124,10 @@ export type Database = {
           id?: string
           intended_occupant_id?: string | null
           justification: string
+          landmark?: string | null
           latitude?: number | null
           longitude?: number | null
+          neighbourhood?: string | null
           photo_url?: string | null
           proof_of_ownership_url?: string | null
           region: string
@@ -140,7 +144,7 @@ export type Database = {
           reviewed_by?: string | null
           reviewer_notes?: string | null
           status?: string
-          street: string
+          street?: string | null
           updated_at?: string
           verification_analysis?: Json | null
           verification_recommendations?: string[] | null
@@ -164,8 +168,10 @@ export type Database = {
           id?: string
           intended_occupant_id?: string | null
           justification?: string
+          landmark?: string | null
           latitude?: number | null
           longitude?: number | null
+          neighbourhood?: string | null
           photo_url?: string | null
           proof_of_ownership_url?: string | null
           region?: string
@@ -182,7 +188,7 @@ export type Database = {
           reviewed_by?: string | null
           reviewer_notes?: string | null
           status?: string
-          street?: string
+          street?: string | null
           updated_at?: string
           verification_analysis?: Json | null
           verification_recommendations?: string[] | null
@@ -289,8 +295,10 @@ export type Database = {
           format_validation: Json | null
           id: string
           iso_compliance_score: number | null
+          landmark: string | null
           latitude: number
           longitude: number
+          neighbourhood: string | null
           photo_url: string | null
           public: boolean
           region: string
@@ -298,7 +306,7 @@ export type Database = {
           rejected_by: string | null
           rejection_notes: string | null
           rejection_reason: string | null
-          street: string
+          street: string | null
           uac: string
           updated_at: string
           user_id: string | null
@@ -328,8 +336,10 @@ export type Database = {
           format_validation?: Json | null
           id?: string
           iso_compliance_score?: number | null
+          landmark?: string | null
           latitude: number
           longitude: number
+          neighbourhood?: string | null
           photo_url?: string | null
           public?: boolean
           region: string
@@ -337,7 +347,7 @@ export type Database = {
           rejected_by?: string | null
           rejection_notes?: string | null
           rejection_reason?: string | null
-          street: string
+          street?: string | null
           uac: string
           updated_at?: string
           user_id?: string | null
@@ -366,8 +376,10 @@ export type Database = {
           format_validation?: Json | null
           id?: string
           iso_compliance_score?: number | null
+          landmark?: string | null
           latitude?: number
           longitude?: number
+          neighbourhood?: string | null
           photo_url?: string | null
           public?: boolean
           region?: string
@@ -375,7 +387,7 @@ export type Database = {
           rejected_by?: string | null
           rejection_notes?: string | null
           rejection_reason?: string | null
-          street?: string
+          street?: string | null
           uac?: string
           updated_at?: string
           user_id?: string | null
@@ -4013,8 +4025,10 @@ export type Database = {
           effective_from: string | null
           effective_to: string | null
           id: string | null
+          landmark: string | null
           latitude: number | null
           longitude: number | null
+          neighbourhood: string | null
           nar_public: boolean | null
           nar_verified: boolean | null
           notes: string | null
@@ -4532,12 +4546,14 @@ export type Database = {
           p_country: string
           p_description?: string
           p_justification?: string
+          p_landmark?: string
           p_latitude: number
           p_longitude: number
+          p_neighbourhood?: string
           p_original_request_id: string
           p_photo_url?: string
           p_region: string
-          p_street: string
+          p_street: string | null
           p_user_id: string
         }
         Returns: string
@@ -4556,8 +4572,10 @@ export type Database = {
           country: string
           created_at: string
           description: string
+          landmark: string
           latitude: number
           longitude: number
+          neighbourhood: string
           public: boolean
           region: string
           street: string

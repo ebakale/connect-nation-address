@@ -8,6 +8,7 @@ import { MapPin, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader } from '@googlemaps/js-api-loader';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressMapDialogProps {
   isOpen: boolean;
@@ -16,7 +17,9 @@ interface AddressMapDialogProps {
     id: string;
     latitude: number;
     longitude: number;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -103,7 +106,7 @@ export function AddressMapDialog({ isOpen, onClose, address }: AddressMapDialogP
           content: `
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; margin-bottom: 4px;">
-                ${address.building ? `${address.building}, ` : ''}${address.street}
+                ${address.building ? `${address.building}, ` : ''}${formatPlace(address)}
               </h3>
               <p style="font-size: 14px; color: #666; margin-bottom: 4px;">
                 ${address.city}, ${address.region}, ${address.country}
@@ -163,7 +166,7 @@ export function AddressMapDialog({ isOpen, onClose, address }: AddressMapDialogP
             <div className="mb-3 p-2 sm:p-3 bg-muted rounded-lg">
               <h3 className="font-medium text-sm sm:text-base break-words">
                 {address.building && `${address.building}, `}
-                {address.street}
+                {formatPlace(address)}
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground break-words">
                 {address.city}, {address.region}, {address.country}

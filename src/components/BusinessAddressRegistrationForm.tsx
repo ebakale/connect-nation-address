@@ -21,6 +21,8 @@ import { BusinessMapLocationPicker } from "./BusinessMapLocationPicker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Building2, MapPin, Phone, Clock, Accessibility } from "lucide-react";
 import { BreadcrumbNavigation } from "@/components/BreadcrumbNavigation";
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 const BUSINESS_CATEGORIES = [
   "RETAIL", "OFFICE", "RESTAURANT", "HOTEL", "HOSPITAL", "SCHOOL", 
@@ -63,6 +65,8 @@ export const BusinessAddressRegistrationForm = () => {
     latitude: null as number | null,
     longitude: null as number | null,
     street: "",
+    neighbourhood: "",
+    landmark: "",
     city: "",
     region: "",
     country: "Equatorial Guinea",
@@ -144,6 +148,8 @@ export const BusinessAddressRegistrationForm = () => {
     }));
   };
 
+  const [triedToSave, setTriedToSave] = useState(false);
+
   const handleSubmit = async () => {
     if (!user) {
       toast.error(t('common:pleaseLogin'));
@@ -160,13 +166,20 @@ export const BusinessAddressRegistrationForm = () => {
       return;
     }
 
+    // A street, or a landmark when the street has no name
+    setTriedToSave(true);
+    if (!hasStreetOrLandmark(formData)) {
+      toast.error(t('address:place.needStreetOrLandmark'));
+      return;
+    }
+
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('register-business-address', {
         body: {
           latitude: formData.latitude,
           longitude: formData.longitude,
-          street: formData.street,
+          ...placeForSaving(formData),
           city: formData.city,
           region: formData.region,
           country: formData.country,
@@ -314,15 +327,13 @@ export const BusinessAddressRegistrationForm = () => {
           <TabsContent value="location" className="space-y-4 mt-6">
             <BusinessMapLocationPicker onLocationSelect={handleLocationSelect} />
 
+            <AddressPlaceFields
+              idPrefix="business-"
+              value={formData}
+              onChange={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+              showMissing={triedToSave}
+            />
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="street">{t('common:street')}</Label>
-                <Input
-                  id="street"
-                  value={formData.street}
-                  onChange={(e) => setFormData(prev => ({ ...prev, street: e.target.value }))}
-                />
-              </div>
               <div>
                 <Label htmlFor="building">{t('common:building')}</Label>
                 <Input

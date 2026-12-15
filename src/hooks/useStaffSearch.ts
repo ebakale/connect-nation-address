@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { StaffMenuArea } from '@/lib/staffMenu';
+import { formatPlace } from '@/lib/addressPlace';
 
 export type StaffSearchKind = 'address' | 'order' | 'pickup' | 'incident';
 
@@ -104,7 +105,7 @@ const searchRecords = async (text: string, areas: StaffMenuArea[]): Promise<Staf
         kind: 'address' as const,
         id: a.uac,
         title: a.uac,
-        detail: [a.street, a.city].filter(Boolean).join(', '),
+        detail: [formatPlace(a), a.city].filter(Boolean).join(', '),
         to: targets.address(a.uac),
       })),
     ),

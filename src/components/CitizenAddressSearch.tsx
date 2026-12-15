@@ -11,6 +11,7 @@ import { Search, User, MapPin, Shield, AlertTriangle, Loader2, Users } from "luc
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface SearchResult {
   person_id?: string;
@@ -25,7 +26,9 @@ interface SearchResult {
   addresses: Array<{
     uac: string;
     unit_uac?: string;
-    street?: string;
+    street?: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city?: string;
     region?: string;
     country?: string;
@@ -259,12 +262,12 @@ export const CitizenAddressSearch = () => {
                             </Badge>
                           </div>
 
-                          {address.street && (
+                          {formatPlace(address) && (
                             <div className="flex items-start gap-2">
                               <MapPin className="h-4 w-4 mt-0.5 text-muted-foreground flex-shrink-0" />
                               <div className="text-sm break-words">
                                 {address.building && <div className="font-medium">{address.building}</div>}
-                                <div>{address.street}</div>
+                                <div>{formatPlace(address)}</div>
                                 <div className="text-muted-foreground">
                                   {address.city}, {address.region}
                                 </div>
@@ -273,7 +276,7 @@ export const CitizenAddressSearch = () => {
                             </div>
                           )}
 
-                          {!address.street && address.city && (
+                          {!formatPlace(address) && address.city && (
                             <div className="flex items-start gap-2">
                               <MapPin className="h-4 w-4 mt-0.5 text-muted-foreground flex-shrink-0" />
                               <div className="text-sm text-muted-foreground">

@@ -6,12 +6,15 @@ import {
   loadGoogleMaps, 
   isGoogleMapsLoaded 
 } from '@/services/googleMapsService';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressLocationMapProps {
   latitude: number;
   longitude: number;
   address: {
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -103,7 +106,7 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">Requested Address</h3>
               <p style="font-size: 12px; margin: 0;">
-                ${address.building ? `${address.building}, ` : ''}${address.street}<br/>
+                ${address.building ? `${address.building}, ` : ''}${formatPlace(address)}<br/>
                 ${address.city}, ${address.region}<br/>
                 ${address.country}
               </p>
@@ -137,7 +140,7 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
       }
       mapInitialized.current = false;
     };
-  }, [isApiReady, latitude, longitude, address.street, address.city, address.region, address.country, address.building]);
+  }, [isApiReady, latitude, longitude, address.street, address.neighbourhood, address.landmark, address.city, address.region, address.country, address.building]);
 
   // Effect to handle map style changes
   useEffect(() => {

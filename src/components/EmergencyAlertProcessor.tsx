@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { toast } from "sonner";
 import { cn } from '@/lib/utils';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface EmergencyAlertData {
   message: string;
@@ -27,7 +28,9 @@ interface EmergencyAlertProcessorProps {
   className?: string;
   prefilledAddress?: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     latitude: number;
@@ -95,7 +98,7 @@ const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress, className }: Eme
     try {
       const alertData: EmergencyAlertData = {
         emergencyType: formData.emergencyType,
-        message: `${formData.message}${prefilledAddress ? `\n\nAddress: ${prefilledAddress.street}, ${prefilledAddress.city}\nUAC: ${prefilledAddress.uac}` : ''}`,
+        message: `${formData.message}${prefilledAddress ? `\n\nAddress: ${formatPlace(prefilledAddress)}, ${prefilledAddress.city}\nUAC: ${prefilledAddress.uac}` : ''}`,
         latitude: useLat,
         longitude: useLng,
         contactInfo: formData.contactInfo || undefined
@@ -231,7 +234,7 @@ const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress, className }: Eme
                   <MapPin className="h-4 w-4" />
                   {t('emergency:usingSearchAddress', { defaultValue: 'Using Address from Search' })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">{prefilledAddress.street}, {prefilledAddress.city}</p>
+                <p className="text-xs text-muted-foreground mt-1">{formatPlace(prefilledAddress)}, {prefilledAddress.city}</p>
                 <p className="text-xs text-muted-foreground/70">
                   UAC: {prefilledAddress.uac} | {prefilledAddress.latitude.toFixed(4)}, {prefilledAddress.longitude.toFixed(4)}
                 </p>

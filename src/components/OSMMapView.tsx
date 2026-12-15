@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPin, Building2, Home, Landmark, Eye } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 export interface OSMMapLocation {
   id: string;
@@ -18,7 +19,9 @@ export interface OSMMapLocation {
   address_type?: string;
   business_address_type?: string;
   uac?: string;
-  street?: string;
+  street?: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city?: string;
   region?: string;
 }
@@ -132,7 +135,7 @@ export const OSMMapView: React.FC<OSMMapViewProps> = ({
                 <div className="flex items-center gap-2 mb-2">
                   {getTypeIcon(location.address_type)}
                   <span className="font-semibold">
-                    {location.name || location.street || 'Address'}
+                    {location.name || formatPlace(location) || 'Address'}
                   </span>
                 </div>
                 {location.uac && (
@@ -140,8 +143,8 @@ export const OSMMapView: React.FC<OSMMapViewProps> = ({
                     UAC: {location.uac}
                   </p>
                 )}
-                {location.street && (
-                  <p className="text-sm">{location.street}</p>
+                {formatPlace(location) && (
+                  <p className="text-sm">{formatPlace(location)}</p>
                 )}
                 {location.city && (
                   <p className="text-sm text-muted-foreground">

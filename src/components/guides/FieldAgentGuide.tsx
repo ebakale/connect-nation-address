@@ -101,6 +101,8 @@ export function FieldAgentGuide() {
             <h3 className="font-semibold mb-2">{t('guides.fieldAgent.step3FillAddressDetails')}</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
               <li><strong>{t('guides.fieldAgent.street')}</strong>{' '}{t('guides.fieldAgent.enterTheStreetNameOr')}</li>
+              <li><strong>{t('guides.fieldAgent.neighbourhood')}</strong>{' '}{t('guides.fieldAgent.neighbourhoodHint')}</li>
+              <li><strong>{t('guides.fieldAgent.landmark')}</strong>{' '}{t('guides.fieldAgent.landmarkHint')}</li>
               <li><strong>{t('guides.fieldAgent.building')}</strong>{' '}{t('guides.fieldAgent.buildingNameNumberOrDescription')}</li>
               <li><strong>{t('guides.fieldAgent.city')}</strong>{' '}{t('guides.fieldAgent.selectFromDropdownOrType')}</li>
               <li><strong>{t('guides.fieldAgent.region')}</strong>{' '}{t('guides.fieldAgent.selectTheAdministrativeRegion')}</li>

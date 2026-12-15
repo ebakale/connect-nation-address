@@ -11,6 +11,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Search, Building, Home, MapPin, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useCitizenAddresses } from '@/hooks/useCAR';
 import { cn } from '@/lib/utils';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressLookupStepProps {
   onAddressFound: (uac: string, details: any) => void;
@@ -277,7 +278,7 @@ export function AddressLookupStep({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <MapPin className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                              <span className="font-medium text-sm truncate">{result.street}</span>
+                              <span className="font-medium text-sm truncate">{formatPlace(result)}</span>
                             </div>
                             <p className="text-xs text-muted-foreground ml-5.5 mt-0.5">
                               {result.city}, {result.region}
@@ -330,7 +331,7 @@ function AddressDetail({ address }: { address: any }) {
     <div className="space-y-1 text-sm">
       <div className="flex items-center gap-2">
         <MapPin className="h-3 w-3 text-muted-foreground" />
-        <span className="font-medium">{address.street}</span>
+        <span className="font-medium">{formatPlace(address)}</span>
       </div>
       <p className="text-muted-foreground pl-5">
         {address.city}, {address.region}

@@ -13,12 +13,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Loader } from '@googlemaps/js-api-loader';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface FieldAddress {
   id: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   city: string;
   region: string;
@@ -225,7 +228,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
       const marker = new google.maps.Marker({
         position: { lat: address.latitude, lng: address.longitude },
         map: map.current,
-        title: `${address.street}${address.building ? `, ${address.building}` : ''}`,
+        title: `${formatPlace(address)}${address.building ? `, ${address.building}` : ''}`,
         icon: {
           url: `data:image/svg+xml,${encodeURIComponent(`
             <svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
@@ -242,7 +245,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
         content: `
           <div style="padding: 8px;">
             <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">
-              ${address.street}${address.building ? `, ${address.building}` : ''}
+              ${formatPlace(address)}${address.building ? `, ${address.building}` : ''}
             </h3>
             <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
               ${address.city}, ${address.region}
@@ -291,7 +294,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
         const marker = new google.maps.Marker({
           position: { lat: Number(request.latitude), lng: Number(request.longitude) },
           map: map.current,
-          title: `${request.street}${request.building ? `, ${request.building}` : ''} (${t('dashboard:fieldMap.pending')})`,
+          title: `${formatPlace(request)}${request.building ? `, ${request.building}` : ''} (${t('dashboard:fieldMap.pending')})`,
           icon: {
             url: `data:image/svg+xml,${encodeURIComponent(`
               <svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
@@ -308,7 +311,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
           content: `
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">
-                ${request.street}${request.building ? `, ${request.building}` : ''}
+                ${formatPlace(request)}${request.building ? `, ${request.building}` : ''}
               </h3>
               <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
                 ${request.city}, ${request.region}

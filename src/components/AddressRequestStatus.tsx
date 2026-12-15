@@ -13,6 +13,7 @@ import { format } from 'date-fns';
 import { AddressResubmissionDialog } from '@/components/AddressResubmissionDialog';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { EmptyState } from '@/components/ui/empty-state';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressRequestData {
   id: string;
@@ -20,7 +21,9 @@ interface AddressRequestData {
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   latitude?: number | null;
   longitude?: number | null;
@@ -96,7 +99,7 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
       // Fetch requests with their approved address UACs
       const { data: requestsData, error } = await supabase
         .from('address_requests')
-        .select('id, requester_id, country, region, city, street, building, latitude, longitude, address_type, description, justification, status, reviewer_notes, rejection_reason, rejection_notes, rejected_by, rejected_at, photo_url, created_at, updated_at, approved_address_id')
+        .select('id, requester_id, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, justification, status, reviewer_notes, rejection_reason, rejection_notes, rejected_by, rejected_at, photo_url, created_at, updated_at, approved_address_id')
         .eq('requester_id', user.id)
         .order('created_at', { ascending: false });
       
@@ -152,7 +155,7 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
   const formatAddress = (request: AddressRequestData) => {
     const parts = [
       request.building,
-      request.street,
+      formatPlace(request),
       request.city,
       request.region,
       request.country

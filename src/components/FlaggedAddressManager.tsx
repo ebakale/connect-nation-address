@@ -13,12 +13,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 interface FlaggedAddress {
   id: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -106,6 +111,20 @@ export function FlaggedAddressManager({ addresses, onUpdate }: FlaggedAddressMan
     setProcessing(requestId);
     try {
       if (updatedData) {
+        // Save the corrections first: approval copies the request as it is
+        const { error: editError } = await supabase
+          .from('address_requests')
+          .update({
+            ...placeForSaving(updatedData),
+            city: updatedData.city,
+            region: updatedData.region,
+            country: updatedData.country,
+            building: updatedData.building || null,
+            address_type: updatedData.address_type,
+            description: updatedData.description || null,
+          })
+          .eq('id', requestId);
+        if (editError) throw editError;
         const { error: updateError } = await supabase.rpc('approve_address_request_with_duplicate_check', {
           p_request_id: requestId,
           p_approved_by: undefined,
@@ -187,7 +206,7 @@ export function FlaggedAddressManager({ addresses, onUpdate }: FlaggedAddressMan
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Flag className="h-4 w-4" />
-                    {address.street}, {address.city}
+                    {formatPlace(address)}, {address.city}
                     <div className="transition-transform duration-200 ml-2">
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4 text-muted-foreground" />
@@ -232,7 +251,7 @@ export function FlaggedAddressManager({ addresses, onUpdate }: FlaggedAddressMan
                       </div>
                       <p className="text-sm pl-6">
                         {address.building && `${address.building}, `}
-                        {address.street}, {address.city}, {address.region}, {address.country}
+                        {formatPlace(address)}, {address.city}, {address.region}, {address.country}
                       </p>
                       <p className="text-xs text-muted-foreground pl-6">
                         {t('coordinates')}: {address.latitude}, {address.longitude}
@@ -411,24 +430,25 @@ interface EditFlaggedAddressFormProps {
 function EditFlaggedAddressForm({ address, onSave, onCancel }: EditFlaggedAddressFormProps) {
   const { t } = useTranslation('address');
   const [formData, setFormData] = useState<EditableFlaggedAddress>(address);
+  const [triedToSave, setTriedToSave] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setTriedToSave(true);
+    // A street, or a landmark when the street has no name
+    if (!hasStreetOrLandmark(formData)) return;
     onSave(formData);
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <AddressPlaceFields
+        idPrefix="flagged-"
+        value={{ street: formData.street ?? '', neighbourhood: formData.neighbourhood ?? '', landmark: formData.landmark ?? '' }}
+        onChange={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+        showMissing={triedToSave}
+      />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Label htmlFor="street">{t('street')}</Label>
-          <Input
-            id="street"
-            value={formData.street}
-            onChange={(e) => setFormData(prev => ({ ...prev, street: e.target.value }))}
-            required
-          />
-        </div>
         <div>
           <Label htmlFor="city">{t('city')}</Label>
           <Input

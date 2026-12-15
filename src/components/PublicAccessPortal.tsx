@@ -27,10 +27,13 @@ import { useTranslation } from "react-i18next";
 import { BusinessDirectory } from "@/components/BusinessDirectory";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Building2 } from "lucide-react";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface PublicAddress {
   uac: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -271,7 +274,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
   };
 
   const handleShare = (address: PublicAddress, method: 'whatsapp' | 'email' | 'copy') => {
-    const addressText = `${address.building ? address.building + ', ' : ''}${address.street}, ${address.city}, ${address.region}, ${address.country}`;
+    const addressText = `${address.building ? address.building + ', ' : ''}${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`;
     const shareMessage = `Address: ${addressText}\nUAC: ${address.uac}\nCoordinates: ${address.latitude}, ${address.longitude}\nVerified: ${address.verified ? 'Yes' : 'No'}`;
     
     switch (method) {
@@ -474,7 +477,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                           <div className="flex-1 min-w-0">
                             <h3 className="text-sm sm:text-base font-semibold text-foreground break-words">
                               {address.building && `${address.building}, `}
-                              {address.street}
+                              {formatPlace(address)}
                             </h3>
                             <p className="text-xs sm:text-sm text-muted-foreground break-words">
                               {address.city}, {address.region}
@@ -668,7 +671,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                                           <h4 className="text-sm font-medium">{t('common:qrCode')}</h4>
                                           <QRCodeGenerator 
                                             uac={address.uac}
-                                            addressText={`${address.building ? address.building + ', ' : ''}${address.street}, ${address.city}, ${address.region}`}
+                                            addressText={`${address.building ? address.building + ', ' : ''}${formatPlace(address)}, ${address.city}, ${address.region}`}
                                             variant="button"
                                             size="md"
                                           />

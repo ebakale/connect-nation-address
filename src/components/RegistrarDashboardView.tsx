@@ -24,6 +24,7 @@ import { AnalyticsReports } from "./AnalyticsReports";
 import { ProvinceManagement } from "./ProvinceManagement";
 import { CARQualityMetrics } from "./CARQualityMetrics";
 import { CARCoverageAnalytics } from "./CARCoverageAnalytics";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface RegistrarStats {
   totalAddresses: number;
@@ -35,7 +36,9 @@ interface RegistrarStats {
 
 interface PendingRequest {
   id: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   created_at: string;
@@ -116,7 +119,7 @@ export const RegistrarDashboardView = () => {
     try {
       let query = supabase
         .from('address_requests')
-        .select('id, street, city, region, created_at')
+        .select('id, street, neighbourhood, landmark, city, region, created_at')
         .eq('status', 'pending');
 
       // Apply geographical scope filter
@@ -261,7 +264,7 @@ export const RegistrarDashboardView = () => {
                       <div key={request.id} className="flex items-center justify-between">
                         <div className="space-y-1">
                           <p className="text-sm font-medium leading-none">
-                            {request.street}, {request.city}
+                            {formatPlace(request)}, {request.city}
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {request.region} • {new Date(request.created_at).toLocaleDateString()}

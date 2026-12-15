@@ -28,7 +28,9 @@ export interface PendingRequest {
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   justification: string;
   status: string;

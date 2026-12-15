@@ -218,7 +218,9 @@ async function analyzeAddressRequest(supabase: any, request: any) {
   const prompt = `Analyze this address request for verification:
 
 Address Details:
-- Street: ${request.street}
+- Street: ${request.street || 'No street name (common outside central Malabo and Bata)'}
+- Neighbourhood: ${request.neighbourhood || 'Not specified'}
+- Landmark / directions: ${request.landmark || 'Not specified'}
 - City: ${request.city}
 - Region: ${request.region}
 - Country: ${request.country}
@@ -309,7 +311,8 @@ function createBasicAnalysis(request: any, duplicateCheck?: any) {
   }
 
   // Check address completeness
-  if (!request.street || !request.city || !request.region || !request.country) {
+  // A street, or a landmark when the street has no name
+  if (!(request.street || request.landmark) || !request.city || !request.region || !request.country) {
     score -= 20;
     recommendations.push('Incomplete address information');
   }
@@ -334,8 +337,8 @@ function createBasicAnalysis(request: any, duplicateCheck?: any) {
   return {
     overallScore: Math.max(0, score),
     coordinateValidity: request.latitude && request.longitude ? 85 : 20,
-    addressConsistency: request.street && request.city ? 80 : 50,
-    completeness: (request.street && request.city && request.region) ? 90 : 60,
+    addressConsistency: (request.street || request.landmark) && request.city ? 80 : 50,
+    completeness: ((request.street || request.landmark) && request.city && request.region) ? 90 : 60,
     fraudRisk: 20, // Low default risk
     recommendations,
     reasoning: 'Basic rule-based analysis (AI analysis unavailable)',

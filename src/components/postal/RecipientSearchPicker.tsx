@@ -9,13 +9,16 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 export interface SelectedRecipientAddress {
   uac: string;
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string;
   latitude?: number;
   longitude?: number;
@@ -43,7 +46,9 @@ interface PersonSearchResult {
   addresses: Array<{
     uac: string;
     unit_uac?: string;
-    street?: string;
+    street?: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city?: string;
     region?: string;
     country?: string;
@@ -91,11 +96,11 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
   searchAddressesRef.current = searchAddresses;
 
   // Format address for display
-  const formatSelectedAddressDisplay = (address: { uac: string; street?: string; city?: string; recipientName?: string }) => {
+  const formatSelectedAddressDisplay = (address: { uac: string; street?: string | null; neighbourhood?: string | null; landmark?: string | null; city?: string; recipientName?: string }) => {
     if (address.recipientName) {
       return `${address.recipientName} - ${address.uac}`;
     }
-    return `${address.uac} - ${address.street || ''}, ${address.city || ''}`;
+    return `${address.uac} - ${formatPlace(address)}, ${address.city || ''}`;
   };
 
   // Debounced search - use ref to avoid infinite loop
@@ -152,6 +157,8 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
       region: address.region,
       city: address.city,
       street: address.street,
+      neighbourhood: address.neighbourhood,
+      landmark: address.landmark,
       building: address.building,
       latitude: address.latitude,
       longitude: address.longitude,
@@ -266,7 +273,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
   const formatAddress = (address: any) => {
     const parts: string[] = [];
     if (address.building) parts.push(address.building);
-    if (address.street) parts.push(address.street);
+    if (formatPlace(address)) parts.push(formatPlace(address));
     if (address.city) parts.push(address.city);
     if (address.region) parts.push(address.region);
     return parts.join(', ') || 'N/A';

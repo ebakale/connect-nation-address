@@ -4,6 +4,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
 import EmergencyAlertProcessor from '@/components/EmergencyAlertProcessor';
 import { EMERGENCY_NUMBERS, EMERGENCY_SERVICES } from '@/lib/emergencyNumbers';
+import { formatPlace } from '@/lib/addressPlace';
 
 type PrefilledAddress = React.ComponentProps<typeof EmergencyAlertProcessor>['prefilledAddress'];
 
@@ -25,7 +26,7 @@ const EmergencyPage = () => {
               <MapPin className="h-5 w-5 text-site-navy shrink-0 mt-0.5" aria-hidden="true" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-site-ink">{t('site.emergency.prefilled')}</p>
-                <p className="text-sm text-slate-600 truncate">{address.street}, {address.city}</p>
+                <p className="text-sm text-slate-600 truncate">{formatPlace(address)}, {address.city}</p>
                 <p className="text-xs text-slate-500 mt-0.5">UAC: {address.uac}</p>
               </div>
               <Link to="/search" className="text-xs font-semibold text-site-navy hover:underline shrink-0">

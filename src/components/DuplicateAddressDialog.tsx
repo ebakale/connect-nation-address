@@ -6,11 +6,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { MapPin, Building, AlertTriangle, Eye, ExternalLink, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AddressMapDialog } from './AddressMapDialog';
+import { formatPlace } from '@/lib/addressPlace';
 
 export interface DuplicateMatch {
   id: string;
   uac: string;
-  street?: string;
+  street?: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city?: string;
   region?: string;
   latitude?: number;
@@ -103,8 +106,8 @@ export function DuplicateAddressDialog({
                   {match.public ? t('duplicates.public') : t('duplicates.private')}
                 </Badge>
               </div>
-              {match.street && (
-                <p className="text-sm text-muted-foreground break-words">{match.street}</p>
+              {formatPlace(match) && (
+                <p className="text-sm text-muted-foreground break-words">{formatPlace(match)}</p>
               )}
               {match.city && match.region && (
                 <p className="text-xs text-muted-foreground">{match.city}, {match.region}</p>

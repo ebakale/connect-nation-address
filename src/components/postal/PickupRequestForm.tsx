@@ -19,6 +19,7 @@ import { CalendarIcon, Package, MapPin, Home, Search } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
+import { formatPlace } from '@/lib/addressPlace';
 interface PickupRequestFormProps {
   open: boolean;
   onClose: () => void;
@@ -26,7 +27,9 @@ interface PickupRequestFormProps {
 
 interface AddressDetail {
   uac: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -100,7 +103,7 @@ export const PickupRequestForm = ({ open, onClose }: PickupRequestFormProps) => 
         const uacs = currentAddresses.map(a => a.uac);
         const { data, error } = await supabase
           .from('addresses')
-          .select('uac, street, city, region, country, latitude, longitude, address_type, verified, public, building')
+          .select('uac, street, neighbourhood, landmark, city, region, country, latitude, longitude, address_type, verified, public, building')
           .in('uac', uacs);
 
         if (error) throw error;
@@ -140,11 +143,13 @@ export const PickupRequestForm = ({ open, onClose }: PickupRequestFormProps) => 
         region: detail.region,
         city: detail.city,
         street: detail.street,
+        neighbourhood: detail.neighbourhood,
+        landmark: detail.landmark,
         building: detail.building,
         latitude: detail.latitude,
         longitude: detail.longitude,
         address_type: detail.address_type,
-        description: `${detail.street}, ${detail.city}`,
+        description: `${formatPlace(detail)}, ${detail.city}`,
         verified: detail.verified,
         public: detail.public
       });
@@ -258,7 +263,7 @@ export const PickupRequestForm = ({ open, onClose }: PickupRequestFormProps) => 
                                 </Badge>
                               )}
                               <span className="text-muted-foreground text-sm truncate max-w-[200px]">
-                                {addr.street}, {addr.city}
+                                {formatPlace(addr)}, {addr.city}
                               </span>
                             </div>
                           </SelectItem>

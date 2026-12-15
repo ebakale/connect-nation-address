@@ -12,12 +12,15 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useUserRole } from '@/hooks/useUserRole';
 import { toast } from 'sonner';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface FieldAddress {
   id: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -30,7 +33,9 @@ interface PendingSubmission {
   id: string;
   latitude: number | null;
   longitude: number | null;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -98,7 +103,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
       setLoading(true);
       let query = supabase
         .from('addresses')
-        .select('id, latitude, longitude, street, city, region, country, verified, address_type, uac')
+        .select('id, latitude, longitude, street, neighbourhood, landmark, city, region, country, verified, address_type, uac')
         .not('latitude', 'is', null)
         .not('longitude', 'is', null);
 
@@ -127,7 +132,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
         if (user) {
           const { data: pendingData, error: pendingError } = await supabase
             .from('address_requests')
-            .select('id, latitude, longitude, street, city, region, country, status, address_type')
+            .select('id, latitude, longitude, street, neighbourhood, landmark, city, region, country, status, address_type')
             .eq('requester_id', user.id)
             .eq('status', 'pending')
             .not('latitude', 'is', null)
@@ -329,7 +334,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
             >
               <Popup>
                 <div className="p-1 min-w-[180px]">
-                  <p className="font-medium text-sm">{address.street}</p>
+                  <p className="font-medium text-sm">{formatPlace(address)}</p>
                   <p className="text-xs text-muted-foreground">
                     {address.city}, {address.region}
                   </p>
@@ -356,7 +361,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
             >
               <Popup>
                 <div className="p-1 min-w-[180px]">
-                  <p className="font-medium text-sm">{submission.street}</p>
+                  <p className="font-medium text-sm">{formatPlace(submission)}</p>
                   <p className="text-xs text-muted-foreground">
                     {submission.city}, {submission.region}
                   </p>

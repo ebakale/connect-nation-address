@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AlertTriangle, FileX } from "lucide-react";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressRejectionDialogProps {
   isOpen: boolean;
@@ -89,7 +90,7 @@ export const AddressRejectionDialog = ({
           <div className="p-3 bg-muted rounded-lg">
             <p className="font-medium text-sm">
               {item?.building && `${item.building}, `}
-              {item?.street}, {item?.city}, {item?.region}
+              {formatPlace(item)}, {item?.city}, {item?.region}
             </p>
             {item?.uac && (
               <p className="text-xs text-muted-foreground mt-1">UAC: {item.uac}</p>

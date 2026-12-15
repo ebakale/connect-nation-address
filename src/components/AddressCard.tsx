@@ -5,13 +5,16 @@ import { Badge } from '@/components/ui/badge';
 import { MapPin, Copy, ExternalLink, Check, Navigation } from 'lucide-react';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressData {
   uac: string;
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building: string;
   coordinates: {
     lat: number;
@@ -45,7 +48,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
 
   const getDirections = () => {
     const { lat, lng } = address.coordinates;
-    const addressString = `${address.street}, ${address.city}, ${address.region}, ${address.country}`;
+    const addressString = `${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`;
     
     // Detect user's device/browser and open appropriate map app
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -121,7 +124,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
             <p className="font-semibold">{address.country}</p>
             <p className="text-sm">{address.region}</p>
             <p className="text-sm">{address.city}</p>
-            <p className="text-sm">{address.street}, {address.building}</p>
+            <p className="text-sm">{formatPlace(address)}, {address.building}</p>
           </div>
         </div>
 
@@ -150,7 +153,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
           <div className="flex justify-center">
             <QRCodeGenerator 
               uac={address.uac}
-              addressText={`${address.street}, ${address.city}, ${address.region}, ${address.country}`}
+              addressText={`${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`}
               variant="button"
               size="sm"
             />
@@ -176,7 +179,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
           </div>
           <QRCodeGenerator 
             uac={address.uac}
-            addressText={`${address.street}, ${address.city}, ${address.region}, ${address.country}`}
+            addressText={`${formatPlace(address)}, ${address.city}, ${address.region}, ${address.country}`}
             variant="icon"
             size="sm"
           />

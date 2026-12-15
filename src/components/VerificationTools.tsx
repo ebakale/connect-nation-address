@@ -17,11 +17,14 @@ import { FlaggedAddressManager } from "@/components/FlaggedAddressManager";
 import { useTranslation } from 'react-i18next';
 import { useGoogleMapsPreload } from '@/hooks/useGoogleMapsPreload';
 
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressDetails {
   id: string;
   uac: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -132,6 +135,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
         .select(`
           id,
           street,
+          neighbourhood,
+          landmark,
           city,
           region,
           country,
@@ -186,7 +191,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
       let query = supabase
         .from('addresses')
         .select('*')
-        .or(`uac.ilike.%${searchQuery}%,street.ilike.%${searchQuery}%,city.ilike.%${searchQuery}%`);
+        .or(`uac.ilike.%${searchQuery}%,street.ilike.%${searchQuery}%,neighbourhood.ilike.%${searchQuery}%,landmark.ilike.%${searchQuery}%,city.ilike.%${searchQuery}%`);
 
       // Apply geographical scope filter for non-national scope users
       if (!hasNationalScope && geographicScope) {
@@ -383,7 +388,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                           <div className="min-w-0 flex-1">
                             <h4 className="font-medium text-sm sm:text-base break-words">{address.uac}</h4>
                             <p className="text-xs sm:text-sm text-muted-foreground break-words">
-                              {address.street}, {address.city}, {address.region}
+                              {formatPlace(address)}, {address.city}, {address.region}
                             </p>
                             <div className="flex items-center gap-2 mt-1">
                               <MapPin className="h-3 w-3 flex-shrink-0" />
@@ -451,7 +456,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                           <div>
                             <p className="font-medium text-lg">{selectedAddress.uac}</p>
                             <p className="text-muted-foreground">
-                              {selectedAddress.street}, {selectedAddress.city}, {selectedAddress.region}
+                              {formatPlace(selectedAddress)}, {selectedAddress.city}, {selectedAddress.region}
                             </p>
                             <p className="text-sm text-muted-foreground mt-1">
                               {t('admin:coordinates')}: {selectedAddress.latitude}, {selectedAddress.longitude}
@@ -650,7 +655,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                           <div className="space-y-2">
                             <Label className="text-sm">{t('admin:addressComponents')}</Label>
                             <div className="p-2 bg-muted rounded text-sm">
-                              {selectedAddress.street}, {selectedAddress.city}
+                              {formatPlace(selectedAddress)}, {selectedAddress.city}
                             </div>
                           </div>
                         </div>
@@ -675,6 +680,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                                     longitude: selectedAddress.longitude,
                                     address: {
                                       street: selectedAddress.street,
+                                      neighbourhood: selectedAddress.neighbourhood,
+                                      landmark: selectedAddress.landmark,
                                       city: selectedAddress.city,
                                       region: selectedAddress.region,
                                       country: selectedAddress.country
@@ -1174,6 +1181,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                     longitude={selectedAddress.longitude}
                     address={{
                       street: selectedAddress.street,
+                      neighbourhood: selectedAddress.neighbourhood,
+                      landmark: selectedAddress.landmark,
                       city: selectedAddress.city,
                       region: selectedAddress.region,
                       country: selectedAddress.country,
@@ -1273,6 +1282,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
               longitude={selectedAddress.longitude}
               address={{
                 street: selectedAddress.street,
+                neighbourhood: selectedAddress.neighbourhood,
+                landmark: selectedAddress.landmark,
                 city: selectedAddress.city,
                 region: selectedAddress.region,
                 country: selectedAddress.country,

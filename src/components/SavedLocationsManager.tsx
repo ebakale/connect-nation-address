@@ -295,6 +295,8 @@ export const SavedLocationsManager: React.FC<SavedLocationsManagerProps> = ({
           address={{
             uac: selectedAddress.uac,
             street: selectedAddress.street,
+            neighbourhood: selectedAddress.neighbourhood,
+            landmark: selectedAddress.landmark,
             city: selectedAddress.city,
             region: selectedAddress.region,
             country: selectedAddress.country,

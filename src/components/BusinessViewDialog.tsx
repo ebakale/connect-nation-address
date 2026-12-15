@@ -10,6 +10,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { OSM_CONFIG, createMarkerIcon } from '@/lib/osmConfig';
 import { useEffect } from 'react';
+import { formatPlace } from '@/lib/addressPlace';
 
 // Component to force map to recalculate size after dialog opens
 const MapInvalidator: React.FC = () => {
@@ -29,7 +30,9 @@ const MapInvalidator: React.FC = () => {
 type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"]["Row"] & {
   addresses?: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -154,7 +157,7 @@ export function BusinessViewDialog({ business, open, onOpenChange }: BusinessVie
                         <div className="text-sm">
                           <strong>{business.organization_name}</strong>
                           <br />
-                          {business.addresses!.street}, {business.addresses!.city}
+                          {formatPlace(business.addresses!)}, {business.addresses!.city}
                         </div>
                       </Popup>
                     </Marker>
@@ -189,7 +192,7 @@ export function BusinessViewDialog({ business, open, onOpenChange }: BusinessVie
                   <span className="font-medium">UAC:</span> {business.addresses.uac}
                 </div>
                 <div>
-                  <span className="font-medium">{t('address:street')}:</span> {business.addresses.street}
+                  <span className="font-medium">{t('address:place.streetOrLandmark')}:</span> {formatPlace(business.addresses)}
                   {business.addresses.building && `, ${business.addresses.building}`}
                 </div>
                 <div>

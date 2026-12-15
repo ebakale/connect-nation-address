@@ -35,7 +35,10 @@ interface AddressSearchParams {
 interface AddressCreateParams {
   latitude: number;
   longitude: number;
-  street: string;
+  /** A street, or a landmark when the street has no name */
+  street?: string;
+  neighbourhood?: string;
+  landmark?: string;
   city: string;
   region: string;
   country: string;
@@ -45,6 +48,10 @@ interface AddressCreateParams {
   photo_url?: string;
   justification: string;
 }
+
+/** Trimmed text, or null when empty or not text */
+const optionalText = (value: unknown) =>
+  typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 
 const API_MASTER_KEY = Deno.env.get('API_MASTER_KEY');
 
@@ -195,7 +202,7 @@ async function handleAddressSearch(req: Request, supabase: any): Promise<Respons
     if (searchParams.uac) {
       query = query.eq('uac', searchParams.uac.toUpperCase());
     } else if (searchParams.query) {
-      query = query.or(`street.ilike.%${searchParams.query}%,city.ilike.%${searchParams.query}%,building.ilike.%${searchParams.query}%`);
+      query = query.or(`street.ilike.%${searchParams.query}%,neighbourhood.ilike.%${searchParams.query}%,landmark.ilike.%${searchParams.query}%,city.ilike.%${searchParams.query}%,building.ilike.%${searchParams.query}%`);
     }
 
     // Apply pagination
@@ -236,7 +243,7 @@ async function handleAddressCreate(req: Request, supabase: any): Promise<Respons
     const body: AddressCreateParams = await req.json();
 
     // Validate required fields
-    const requiredFields = ['latitude', 'longitude', 'street', 'city', 'region', 'country', 'justification'];
+    const requiredFields = ['latitude', 'longitude', 'city', 'region', 'country', 'justification'];
     for (const field of requiredFields) {
       if (!body[field as keyof AddressCreateParams]) {
         return createResponse({
@@ -244,6 +251,12 @@ async function handleAddressCreate(req: Request, supabase: any): Promise<Respons
           error: `Missing required field: ${field}`
         }, 400);
       }
+    }
+    if (!optionalText(body.street) && !optionalText(body.landmark)) {
+      return createResponse({
+        success: false,
+        error: 'Give a street, or a landmark when the street has no name'
+      }, 400);
     }
 
     // Create address request (external systems create requests, not direct addresses)
@@ -253,7 +266,9 @@ async function handleAddressCreate(req: Request, supabase: any): Promise<Respons
         user_id: '00000000-0000-0000-0000-000000000000', // System user for API requests
         latitude: body.latitude,
         longitude: body.longitude,
-        street: body.street,
+        street: optionalText(body.street),
+        neighbourhood: optionalText(body.neighbourhood),
+        landmark: optionalText(body.landmark),
         city: body.city,
         region: body.region,
         country: body.country,
@@ -350,9 +365,9 @@ async function handleAddressLookup(req: Request, supabase: any): Promise<Respons
 async function handleAddressValidate(req: Request, supabase: any): Promise<Response> {
   try {
     const body = await req.json();
-    const { latitude, longitude, street, city, region, country } = body;
+    const { latitude, longitude, street, neighbourhood, landmark, city, region, country } = body;
 
-    if (!latitude || !longitude || !street || !city || !region || !country) {
+    if (!latitude || !longitude || !(optionalText(street) || optionalText(landmark)) || !city || !region || !country) {
       return createResponse({
         success: false,
         error: 'Missing required fields for validation'
@@ -365,6 +380,8 @@ async function handleAddressValidate(req: Request, supabase: any): Promise<Respo
         latitude,
         longitude,
         street,
+        neighbourhood,
+        landmark,
         city,
         region,
         country

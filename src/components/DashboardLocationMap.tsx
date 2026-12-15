@@ -27,6 +27,7 @@ import {
   MAP_CONFIG,
   STANDARD_LEGEND
 } from '@/lib/mapConfig';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface MapLocation {
   uac: string;
@@ -73,7 +74,9 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<{
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     building?: string | null;
     city: string;
     region: string;
@@ -140,7 +143,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
         
         const { data, error } = await supabase
           .from('addresses')
-          .select('uac, latitude, longitude, street, city, address_type, verified')
+          .select('uac, latitude, longitude, street, neighbourhood, landmark, city, address_type, verified')
           .eq('verified', true)
           .neq('address_type', 'residential')
           .eq('public', true)
@@ -164,7 +167,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
             filteredLocations.push({
               uac: addr.uac,
               coordinates: [addr.longitude, addr.latitude] as [number, number],
-              name: `${addr.street}, ${addr.city}`,
+              name: `${formatPlace(addr)}, ${addr.city}`,
               type: addr.address_type,
               verified: addr.verified
             });
@@ -288,7 +291,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
     try {
       const { data, error } = await supabase
         .from('addresses')
-        .select('uac, street, building, city, region, country, latitude, longitude, address_type, verified, public, description, created_at, updated_at')
+        .select('uac, street, neighbourhood, landmark, building, city, region, country, latitude, longitude, address_type, verified, public, description, created_at, updated_at')
         .eq('uac', uac)
         .maybeSingle();
 
@@ -302,6 +305,8 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
       setSelectedAddress({
         uac: data.uac,
         street: data.street,
+        neighbourhood: data.neighbourhood,
+        landmark: data.landmark,
         building: data.building,
         city: data.city,
         region: data.region,

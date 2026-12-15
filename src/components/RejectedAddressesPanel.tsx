@@ -18,13 +18,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface RejectedAddress {
   id: string;
   requester_id?: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -255,7 +258,7 @@ export function RejectedAddressesPanel({ onUpdate, citizenView = false }: Reject
                   
                   <CardTitle className="text-sm flex items-center gap-2">
                     <MapPin className="h-4 w-4" />
-                    {address.street}, {address.city}
+                    {formatPlace(address)}, {address.city}
                     <div className="transition-transform duration-200 ml-2">
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4 text-muted-foreground" />

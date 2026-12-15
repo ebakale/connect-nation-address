@@ -14,6 +14,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface OrganizationAddress {
   id: string;
@@ -47,7 +48,9 @@ interface OrganizationAddress {
   created_at?: string | null;
   addresses: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     building?: string | null;
     city: string;
     region: string;
@@ -92,6 +95,8 @@ export function BusinessDirectory() {
           addresses!organization_addresses_address_id_fkey (
             uac,
             street,
+            neighbourhood,
+            landmark,
             building,
             city,
             region,
@@ -272,7 +277,7 @@ export function BusinessDirectory() {
                             )}
                             <p className="text-sm break-words">
                               {business.addresses.building && `${business.addresses.building}, `}
-                              {business.addresses.street}
+                              {formatPlace(business.addresses)}
                             </p>
                             <p className="text-sm text-muted-foreground">
                               {business.addresses.city}, {business.addresses.region}, {business.addresses.country}

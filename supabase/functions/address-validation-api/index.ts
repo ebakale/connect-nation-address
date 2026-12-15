@@ -10,6 +10,9 @@ interface ValidationRequest {
   latitude?: number
   longitude?: number
   street?: string
+  neighbourhood?: string
+  /** How to find the place when the street has no name */
+  landmark?: string
   city?: string
   region?: string
   country?: string
@@ -53,7 +56,7 @@ serve(async (req) => {
       )
     }
 
-    const { latitude, longitude, street, city, region, country, building }: ValidationRequest = await req.json()
+    const { latitude, longitude, street, landmark, city, region, country, building }: ValidationRequest = await req.json()
 
     console.log('Validating address:', { latitude, longitude, street, city, region, country, building })
 
@@ -74,8 +77,9 @@ serve(async (req) => {
     }
 
     // Required field validation
-    if (!street || street.trim().length === 0) {
-      errors.push('Street address is required')
+    // A street, or a landmark when the street has no name
+    if (!street?.trim() && !landmark?.trim()) {
+      errors.push('A street or a landmark is required')
     }
 
     if (!city || city.trim().length === 0) {
@@ -93,7 +97,7 @@ serve(async (req) => {
     // Calculate completeness score
     const { data: completenessData, error: completenessError } = await supabaseClient
       .rpc('calculate_completeness_score', {
-        p_street: street,
+        p_street: street?.trim() ? street : landmark,
         p_city: city,
         p_region: region,
         p_country: country,

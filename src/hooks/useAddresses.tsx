@@ -10,7 +10,9 @@ export interface Address {
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   latitude: number;
   longitude: number;
@@ -32,7 +34,9 @@ export interface CreateAddressData {
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string;
   latitude: number;
   longitude: number;
@@ -60,7 +64,7 @@ export const useAddresses = () => {
     try {
       const { data, error } = await supabase
         .from('addresses')
-        .select('id, uac, country, region, city, street, building, latitude, longitude, address_type, description, verified, public, flagged, flag_reason, photo_url, created_at, updated_at, created_by_authority, authority_type, creation_source')
+        .select('id, uac, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, verified, public, flagged, flag_reason, photo_url, created_at, updated_at, created_by_authority, authority_type, creation_source')
         .order('created_at', { ascending: false });
 
       if (error) throw error;

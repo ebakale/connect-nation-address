@@ -13,6 +13,8 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import CameraCapture from "@/components/CameraCapture";
 import { useTranslation } from 'react-i18next';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 interface AddressCaptureFormProps {
   onSave?: () => void;
@@ -25,7 +27,9 @@ interface AddressCaptureFormProps {
     country: string;
     region: string;
     city: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     building?: string | null;
     address_type: string;
     latitude: number;
@@ -47,6 +51,8 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
     region: initialData?.region || defaultRegion || "",
     city: initialData?.city || defaultCity || "",
     street: initialData?.street || "",
+    neighbourhood: initialData?.neighbourhood || "",
+    landmark: initialData?.landmark || "",
     building: initialData?.building || "",
     latitude: initialData?.latitude?.toString() || "",
     longitude: initialData?.longitude?.toString() || "",
@@ -63,6 +69,7 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
   
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [triedToSave, setTriedToSave] = useState(false);
 
   // Regions and cities of Equatorial Guinea (kept in sync with AddressRequestForm)
   const regions = [
@@ -188,14 +195,17 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.region || !formData.city || !formData.street) {
+    setTriedToSave(true);
+    // A street, or a landmark when the street has no name
+    if (!formData.region || !formData.city || !hasStreetOrLandmark(formData)) {
       toast({
         title: t('toasts.missingInformation'),
-        description: t('toasts.fillRequiredFields'),
+        description: hasStreetOrLandmark(formData) ? t('toasts.fillRequiredFields') : t('place.needStreetOrLandmark'),
         variant: "destructive"
       });
       return;
     }
+    const place = placeForSaving(formData);
 
     // Upload photo if selected
     let photoUrl: string | null = photoPreview;
@@ -206,6 +216,7 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
 
     const baseAddressData = {
       ...formData,
+      ...place,
       latitude: parseFloat(formData.latitude),
       longitude: parseFloat(formData.longitude),
       photo_url: photoUrl || null
@@ -244,7 +255,7 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
               country: formData.country,
               region: formData.region,
               city: formData.city,
-              street: formData.street,
+              ...place,
               building: formData.building || null,
               address_type: formData.address_type,
               latitude: parseFloat(formData.latitude) || null,
@@ -381,17 +392,13 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
                 </SelectContent>
               </Select>
             </div>
-            <div>
-              <Label htmlFor="street">{t('streetAddress')} *</Label>
-              <Input
-                id="street"
-                value={formData.street}
-                onChange={(e) => setFormData(prev => ({ ...prev, street: e.target.value }))}
-                placeholder={t('streetAddressPlaceholder')}
-                required
-              />
-            </div>
           </div>
+
+          <AddressPlaceFields
+            value={formData}
+            onChange={(field, value) => setFormData(prev => ({ ...prev, [field]: value }))}
+            showMissing={triedToSave}
+          />
 
           <div>
             <Label htmlFor="building">{t('buildingApartmentOptional')}</Label>

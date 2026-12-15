@@ -113,7 +113,9 @@ export interface CitizenAddress {
   flagged_at?: string | null;
   flagged_by?: string | null;
   // NAR integration fields (from citizen_address_with_details view)
-  street?: string;
+  street?: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city?: string;
   region?: string;
   country?: string;

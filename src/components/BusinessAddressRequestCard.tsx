@@ -10,13 +10,16 @@ import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { DuplicateAddressDialog } from "./DuplicateAddressDialog";
 import { AddressMapDialog } from "./AddressMapDialog";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface BusinessAddressRequest {
   id: string;
   requester_id?: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -184,7 +187,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
               <MapPin className="h-4 w-4 mt-1 flex-shrink-0 text-muted-foreground" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm break-words">
-                  {request.street}, {request.city}, {request.region}
+                  {formatPlace(request)}, {request.city}, {request.region}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {request.latitude.toFixed(6)}, {request.longitude.toFixed(6)}
@@ -415,6 +418,8 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           latitude: request.latitude,
           longitude: request.longitude,
           street: request.street,
+          neighbourhood: request.neighbourhood,
+          landmark: request.landmark,
           city: request.city,
           region: request.region,
           country: request.country,

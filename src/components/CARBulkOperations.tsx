@@ -13,6 +13,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface BulkOperation {
   id: string;
@@ -165,7 +166,7 @@ export function CARBulkOperations() {
           record.unit_uac || '',
           record.occupant,
           record.status,
-          record.street || '',
+          formatPlace(record),
           record.city || '',
           record.region || '',
           record.country || '',

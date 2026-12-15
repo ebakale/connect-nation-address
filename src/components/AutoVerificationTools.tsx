@@ -18,6 +18,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AutoVerificationResult {
   requestId: string;
@@ -53,7 +54,9 @@ interface BatchResult {
 
 interface PendingRequest {
   id: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -83,7 +86,7 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
     try {
       const { data, error } = await supabase
         .from('address_requests')
-        .select('id, street, city, region, country, latitude, longitude, created_at, justification')
+        .select('id, street, neighbourhood, landmark, city, region, country, latitude, longitude, created_at, justification')
         .eq('status', 'pending')
         .order('created_at', { ascending: true })
         .limit(20);
@@ -255,7 +258,7 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-sm truncate">
-                              {request.street}, {request.city}
+                              {formatPlace(request)}, {request.city}
                             </p>
                             <p className="text-xs text-muted-foreground truncate">
                               {request.region}, {request.country}

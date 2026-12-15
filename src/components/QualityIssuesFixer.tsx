@@ -16,6 +16,9 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useToast } from "@/hooks/use-toast";
+import { formatPlace } from '@/lib/addressPlace';
+import { AddressPlaceFields } from "@/components/AddressPlaceFields";
+import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 interface QualityIssue {
   id: string;
@@ -41,6 +44,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [editingIssue, setEditingIssue] = useState<QualityIssue | null>(null);
   const [editFormData, setEditFormData] = useState<any>({});
+  const [editTriedToSave, setEditTriedToSave] = useState(false);
   const { roleMetadata, loading: roleLoading } = useUserRole();
   const { toast } = useToast();
 
@@ -117,7 +121,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
           id: `low_quality_${address.id}`,
           type: 'low_quality',
           title: `Low Quality Address - ${address.completeness_score}%`,
-          description: `${address.street}, ${address.city}, ${address.region}`,
+          description: `${formatPlace(address)}, ${address.city}, ${address.region}`,
           severity: (address.completeness_score ?? 0) < 50 ? 'high' : (address.completeness_score ?? 0) < 70 ? 'medium' : 'low',
           data: address
         });
@@ -130,7 +134,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
           id: `pending_${request.id}`,
           type: 'pending_verification',
           title: `Pending Verification - ${daysPending} days`,
-          description: `${request.street}, ${request.city}, ${request.region}`,
+          description: `${formatPlace(request)}, ${request.city}, ${request.region}`,
           severity: daysPending > 7 ? 'high' : daysPending > 3 ? 'medium' : 'low',
           data: request
         });
@@ -197,7 +201,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
             id: `duplicate_${address.id}`,
             type: 'duplicate',
             title: `Duplicate Addresses - ${duplicates.length + 1} found`,
-            description: `${address.street}, ${address.city}, ${address.region}`,
+            description: `${formatPlace(address)}, ${address.city}, ${address.region}`,
             severity: duplicates.length > 2 ? 'high' : 'medium',
             data: {
               primary: address,
@@ -240,11 +244,17 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
   const handleEditIssue = (issue: QualityIssue) => {
     setEditingIssue(issue);
     setEditFormData(issue.data);
+    setEditTriedToSave(false);
     setShowEditDialog(true);
   };
 
   const handleSaveEdit = async () => {
     if (!editingIssue) return;
+    // A street, or a landmark when the street has no name
+    if (!hasStreetOrLandmark(editFormData)) {
+      setEditTriedToSave(true);
+      return;
+    }
 
     try {
       setFixingIssues(true);
@@ -254,7 +264,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
         const { error } = await supabase
           .from('addresses')
           .update({
-            street: editFormData.street,
+            ...placeForSaving(editFormData),
             city: editFormData.city,
             region: editFormData.region,
             building: editFormData.building,
@@ -686,15 +696,13 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
           
           {editingIssue && (
             <div className="space-y-4">
+              <AddressPlaceFields
+                idPrefix="quality-"
+                value={{ street: editFormData.street ?? '', neighbourhood: editFormData.neighbourhood ?? '', landmark: editFormData.landmark ?? '' }}
+                onChange={(field, value) => setEditFormData({ ...editFormData, [field]: value })}
+                showMissing={editTriedToSave}
+              />
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="street">Street Address</Label>
-                  <Input
-                    id="street"
-                    value={editFormData.street || ''}
-                    onChange={(e) => setEditFormData({...editFormData, street: e.target.value})}
-                  />
-                </div>
                 <div className="space-y-2">
                   <Label htmlFor="building">Building/Unit</Label>
                   <Input
@@ -934,7 +942,7 @@ function DuplicateIssueCard({ issue, selected, onSelect, onMerge, fixing }: Dupl
           <div className="mt-4 p-3 border rounded-lg bg-muted/50">
             <h5 className="font-medium text-sm mb-2">Primary Address (will be kept):</h5>
             <div className="text-sm text-muted-foreground mb-3">
-              <p>📍 {issue.data.primary.street}, {issue.data.primary.city}</p>
+              <p>📍 {formatPlace(issue.data.primary)}, {issue.data.primary.city}</p>
               <p>🆔 UAC: {issue.data.primary.uac}</p>
               <p>✅ Verified: {issue.data.primary.verified ? 'Yes' : 'No'}</p>
             </div>
@@ -943,7 +951,7 @@ function DuplicateIssueCard({ issue, selected, onSelect, onMerge, fixing }: Dupl
             <div className="space-y-2">
               {issue.data.duplicates.map((duplicate: any, index: number) => (
                 <div key={duplicate.id} className="text-sm text-muted-foreground pl-4 border-l-2 border-red-200">
-                  <p>📍 {duplicate.street}, {duplicate.city}</p>
+                  <p>📍 {formatPlace(duplicate)}, {duplicate.city}</p>
                   <p>🆔 UAC: {duplicate.uac}</p>
                   <p>✅ Verified: {duplicate.verified ? 'Yes' : 'No'}</p>
                 </div>

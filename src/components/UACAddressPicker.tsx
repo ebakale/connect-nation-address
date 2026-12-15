@@ -7,13 +7,16 @@ import { Badge } from '@/components/ui/badge';
 import { useAddresses } from '@/hooks/useAddresses';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { formatPlace } from '@/lib/addressPlace';
 
 export interface SelectedAddress {
   uac: string;
   country: string;
   region: string;
   city: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   building?: string | null;
   latitude: number;
   longitude: number;
@@ -37,8 +40,8 @@ interface UACAddressPickerProps {
 }
 
 // Helper to format address for display in input
-const formatSelectedAddressDisplay = (address: { uac: string; street: string; city: string }) => {
-  return `${address.uac} - ${address.street}, ${address.city}`;
+const formatSelectedAddressDisplay = (address: { uac: string; street: string | null; neighbourhood?: string | null; landmark?: string | null; city: string }) => {
+  return `${address.uac} - ${formatPlace(address)}, ${address.city}`;
 };
 
 export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
@@ -116,6 +119,8 @@ export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
       region: address.region,
       city: address.city,
       street: address.street,
+      neighbourhood: address.neighbourhood,
+      landmark: address.landmark,
       building: address.building,
       latitude: address.latitude,
       longitude: address.longitude,
@@ -163,7 +168,7 @@ export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
   };
 
   const formatAddress = (address: any) => {
-    const parts = [address.street];
+    const parts = [formatPlace(address)];
     if (address.building) parts.unshift(address.building);
     if (address.city) parts.push(address.city);
     if (address.region) parts.push(address.region);

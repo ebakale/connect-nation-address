@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { useUserRole } from "@/hooks/useUserRole";
+import { formatPlace } from '@/lib/addressPlace';
 
 interface PersonRecord {
   id: string;
@@ -177,7 +178,7 @@ export function CARPersonRecordManager() {
     try {
       const { data, error } = await supabase
         .from('citizen_address_with_details')
-        .select('id, uac, status, address_kind, scope, effective_from, effective_to, street, city, region')
+        .select('id, uac, status, address_kind, scope, effective_from, effective_to, street, neighbourhood, landmark, city, region')
         .eq('person_id', personId)
         .order('effective_from', { ascending: false });
 
@@ -465,7 +466,7 @@ export function CARPersonRecordManager() {
                             </div>
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            <p>{address.street}, {address.city}, {address.region}</p>
+                            <p>{formatPlace(address)}, {address.city}, {address.region}</p>
                             <p className="mt-1">
                               {t('personRecordManager.personDetails.effectiveFrom')}: {address.effective_from ? new Date(address.effective_from).toLocaleDateString() : '—'}
                               {address.effective_to && ` - ${new Date(address.effective_to).toLocaleDateString()}`}

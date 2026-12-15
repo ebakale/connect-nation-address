@@ -1322,5 +1322,16 @@
     "cancel": "Annuler",
     "rejectAsDuplicate": "Rejeter comme Doublon",
     "proceedAnyway": "Procéder Quand Même"
+  },
+  "place": {
+    "street": "Rue (si elle a un nom)",
+    "streetPlaceholder": "p. ex. Calle de Argelia",
+    "neighbourhood": "Quartier (barrio)",
+    "neighbourhoodPlaceholder": "p. ex. Ela Nguema",
+    "landmark": "Point de repère ou indications",
+    "landmarkPlaceholder": "p. ex. Derrière le marché d'Ela Nguema, maison au portail bleu",
+    "landmarkHint": "La plupart des rues n'ont pas de nom. Si celle-ci n'en a pas, décrivez comment trouver le lieu à partir d'un repère connu de tous.",
+    "needStreetOrLandmark": "Indiquez le nom de la rue ou, si elle n'en a pas, un point de repère.",
+    "streetOrLandmark": "Rue ou point de repère"
   }
 }

@@ -7,11 +7,14 @@ import { Bookmark, Plus } from 'lucide-react';
 import { useSavedLocations } from '@/hooks/useSavedLocations';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface SaveLocationButtonProps {
   address: {
     uac: string;
-    street: string;
+    street: string | null;
+    neighbourhood?: string | null;
+    landmark?: string | null;
     city: string;
     region: string;
     country: string;
@@ -60,6 +63,8 @@ export const SaveLocationButton: React.FC<SaveLocationButtonProps> = ({
 
     const addressComponents = {
       street: address.street,
+      neighbourhood: address.neighbourhood,
+      landmark: address.landmark,
       city: address.city,
       region: address.region,
       country: address.country,
@@ -93,7 +98,7 @@ export const SaveLocationButton: React.FC<SaveLocationButtonProps> = ({
 
   const handleOpenDialog = () => {
     // Pre-fill the name with the address
-    const defaultName = `${address.street}${address.building ? ', ' + address.building : ''}, ${address.city}`;
+    const defaultName = `${formatPlace(address)}${address.building ? ', ' + address.building : ''}, ${address.city}`;
     setFormData(prev => ({
       ...prev,
       name: defaultName
@@ -179,7 +184,7 @@ export const SaveLocationButton: React.FC<SaveLocationButtonProps> = ({
               <p className="font-medium mb-1">{t('dashboard:addressDetails')}:</p>
               <p className="text-muted-foreground text-xs">
                 {t('dashboard:uac')}: {address.uac}<br />
-                {address.street}{address.building ? ', ' + address.building : ''}<br />
+                {formatPlace(address)}{address.building ? ', ' + address.building : ''}<br />
                 {address.city}, {address.region}, {address.country}
               </p>
             </div>

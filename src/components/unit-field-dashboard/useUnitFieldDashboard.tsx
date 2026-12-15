@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { formatLocation, calculateDistance } from './utils';
 import { UnitInfo, IncidentAssignment, FieldAction } from './types';
+import { formatPlace } from '@/lib/addressPlace';
 
 export const useUnitFieldDashboard = ({ 
   unitIncidents, 
@@ -850,7 +851,7 @@ export const useUnitFieldDashboard = ({
 
       const { data: nearbyAddresses } = await supabase
         .from('addresses')
-        .select('uac, latitude, longitude, street, building')
+        .select('uac, latitude, longitude, street, neighbourhood, landmark, building')
         .gte('latitude', latitude - deltaLat)
         .lte('latitude', latitude + deltaLat)
         .gte('longitude', longitude - deltaLon)
@@ -875,7 +876,7 @@ export const useUnitFieldDashboard = ({
 
       let locationDescription = `GPS: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
       if (nearestUAC) {
-        locationDescription = `${nearestUAC.street || 'Near'} ${nearestUAC.building || ''} (${nearestUAC.uac})`.trim();
+        locationDescription = `${formatPlace(nearestUAC) || 'Near'} ${nearestUAC.building || ''} (${nearestUAC.uac})`.trim();
       }
 
 

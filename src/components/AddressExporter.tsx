@@ -9,13 +9,16 @@ import { Download, ExternalLink, Search } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface Address {
   id: string;
   uac: string;
   latitude: number;
   longitude: number;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -73,8 +76,8 @@ export const AddressExporter: React.FC = () => {
     
     const rows = addresses.map(addr => [
       addr.uac,
-      addr.building || addr.street,
-      `${addr.building ? addr.building + ', ' : ''}${addr.street}, ${addr.city}, ${addr.region}`,
+      addr.building || formatPlace(addr),
+      `${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}`,
       addr.latitude.toString(),
       addr.longitude.toString(),
       addr.description || '',
@@ -104,10 +107,10 @@ export const AddressExporter: React.FC = () => {
     
     const placemarks = addresses.map(addr => `
     <Placemark>
-      <name>${addr.uac} - ${addr.building || addr.street}</name>
+      <name>${addr.uac} - ${addr.building || formatPlace(addr)}</name>
       <description><![CDATA[
         <strong>${t('uacLabel')}:</strong> ${addr.uac}<br/>
-        <strong>${t('addressLabel')}:</strong> ${addr.building ? addr.building + ', ' : ''}${addr.street}, ${addr.city}, ${addr.region}<br/>
+        <strong>${t('addressLabel')}:</strong> ${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}<br/>
         <strong>${t('typeLabel')}:</strong> ${addr.address_type}<br/>
         ${addr.description ? '<strong>' + t('descriptionLabel') + ':</strong> ' + addr.description + '<br/>' : ''}
         <strong>${t('status')}:</strong> ${addr.verified ? t('verified') : t('unverified')} | ${addr.public ? t('public') : t('private')}
@@ -135,8 +138,8 @@ export const AddressExporter: React.FC = () => {
       total_addresses: addresses.length,
       addresses: addresses.map(addr => ({
         uac: addr.uac,
-        name: addr.building || addr.street,
-        address: `${addr.building ? addr.building + ', ' : ''}${addr.street}, ${addr.city}, ${addr.region}, ${addr.country}`,
+        name: addr.building || formatPlace(addr),
+        address: `${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}, ${addr.country}`,
         coordinates: {
           latitude: addr.latitude,
           longitude: addr.longitude
@@ -173,8 +176,8 @@ export const AddressExporter: React.FC = () => {
       // Create a simple CSV for Google My Maps import
       const headers = [t('googleMyMapsHeaders.name'), t('googleMyMapsHeaders.description'), t('googleMyMapsHeaders.latitude'), t('googleMyMapsHeaders.longitude')];
       const rows = addresses.map(addr => [
-        `${addr.uac} - ${addr.building || addr.street}`,
-        `${addr.building ? addr.building + ', ' : ''}${addr.street}, ${addr.city}, ${addr.region}. ${t('typeLabel')}: ${addr.address_type}${addr.description ? '. ' + addr.description : ''}`,
+        `${addr.uac} - ${addr.building || formatPlace(addr)}`,
+        `${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}. ${t('typeLabel')}: ${addr.address_type}${addr.description ? '. ' + addr.description : ''}`,
         addr.latitude.toString(),
         addr.longitude.toString()
       ]);

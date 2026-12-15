@@ -7,6 +7,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { EyeOff, Globe, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressUnpublishingQueueProps {
   onClose?: () => void;
@@ -119,7 +120,7 @@ export const AddressUnpublishingQueue = ({ onClose }: AddressUnpublishingQueuePr
                   <CardTitle className="text-sm sm:text-base break-words">{address.uac}</CardTitle>
                   <CardDescription className="text-xs sm:text-sm break-words">
                     {address.building && `${address.building}, `}
-                    {address.street}, {address.city}, {address.region}
+                    {formatPlace(address)}, {address.city}, {address.region}
                   </CardDescription>
                 </div>
                 <div className="flex gap-1 flex-wrap">

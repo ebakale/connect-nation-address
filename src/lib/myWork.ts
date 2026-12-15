@@ -6,6 +6,7 @@
 import { AlertTriangle, MapPin, Package, PackageCheck, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import type { StaffMenuArea } from '@/lib/staffMenu';
+import { formatPlace } from '@/lib/addressPlace';
 
 export interface WorkItem {
   id: string;
@@ -213,14 +214,14 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
       load: async () => {
         const { list, count } = rows(await supabase
           .from('address_requests')
-          .select('id, street, city, region, created_at', { count: 'exact' })
+          .select('id, street, neighbourhood, landmark, city, region, created_at', { count: 'exact' })
           .eq('status', 'pending')
           .order('created_at', { ascending: true })
           .limit(SHOWN));
         return {
           count,
           items: list.map((r) => ({
-            id: r.id, title: r.street, detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at, to,
+            id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at, to,
           })),
         };
       },

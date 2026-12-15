@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { usePerson } from '@/hooks/useCAR';
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressPrivacy {
   id: string;
@@ -19,7 +20,9 @@ interface AddressPrivacy {
   privacy_level: 'PRIVATE' | 'REGION_ONLY' | 'PUBLIC';
   searchable_by_public: boolean;
   status: string | null;
-  street?: string;
+  street?: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city?: string;
   region?: string;
   country?: string;
@@ -64,7 +67,7 @@ export function AddressPrivacySettings() {
       const uacs = citizenAddresses.map(ca => ca.uac);
       const { data: narAddresses } = await supabase
         .from('addresses')
-        .select('uac, street, city, region, country')
+        .select('uac, street, neighbourhood, landmark, city, region, country')
         .in('uac', uacs);
 
       const formattedAddresses = citizenAddresses.map(addr => {
@@ -78,6 +81,8 @@ export function AddressPrivacySettings() {
           searchable_by_public: addr.searchable_by_public || false,
           status: addr.status,
           street: narAddr?.street,
+          neighbourhood: narAddr?.neighbourhood,
+          landmark: narAddr?.landmark,
           city: narAddr?.city,
           region: narAddr?.region,
           country: narAddr?.country,
@@ -217,9 +222,9 @@ export function AddressPrivacySettings() {
                         {address.uac}
                       </Badge>
                     </div>
-                    {address.street && (
+                    {formatPlace(address) && (
                       <div className="text-sm text-muted-foreground">
-                        <div>{address.street}</div>
+                        <div>{formatPlace(address)}</div>
                         <div>{address.city}, {address.region}, {address.country}</div>
                       </div>
                     )}

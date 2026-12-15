@@ -21,6 +21,7 @@ import { useAddresses } from '@/hooks/useAddresses';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import GoogleMapsDirectionsView from './GoogleMapsDirectionsView';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface SearchResult {
   uac: string;
@@ -134,7 +135,7 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
       const results = await searchAddresses(query);
       const formattedResults: SearchResult[] = results.map(result => ({
         uac: result.uac || '',
-        readable: `${result.street || ''}${result.building ? ', ' + result.building : ''}, ${result.city || ''}, ${result.region || ''}, ${result.country || ''}`,
+        readable: `${formatPlace(result)}${result.building ? ', ' + result.building : ''}, ${result.city || ''}, ${result.region || ''}, ${result.country || ''}`,
         coordinates: {
           lat: result.latitude || 0,
           lng: result.longitude || 0,

@@ -7,6 +7,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Globe, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
+import { formatPlace } from '@/lib/addressPlace';
 
 interface AddressPublishingQueueProps {
   onClose?: () => void;
@@ -115,7 +116,7 @@ export const AddressPublishingQueue = ({ onClose }: AddressPublishingQueueProps)
                   <CardTitle className="text-base sm:text-lg break-words">{address.uac}</CardTitle>
                   <CardDescription className="break-words">
                     {address.building && `${address.building}, `}
-                    {address.street}, {address.city}, {address.region}
+                    {formatPlace(address)}, {address.city}, {address.region}
                   </CardDescription>
                 </div>
                 <div className="flex gap-2 flex-wrap">

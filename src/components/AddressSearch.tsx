@@ -13,6 +13,7 @@ import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { QRCodeScanner } from '@/components/QRCodeScanner';
 import { EnhancedAddressDetailModal } from '@/components/EnhancedAddressDetailModal';
 import { useDetailParam } from '@/hooks/useDetailParam';
+import { formatPlace } from '@/lib/addressPlace';
 
 // Examples in the search box: a code in the national format and a real street in Malabo
 const EXAMPLE_UAC = 'GQ-BN-MAL-8A103R-UK';
@@ -31,7 +32,9 @@ interface SearchResult {
 
 interface AddressData {
   uac: string;
-  street: string;
+  street: string | null;
+  neighbourhood?: string | null;
+  landmark?: string | null;
   city: string;
   region: string;
   country: string;
@@ -67,7 +70,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({ onSelectAddress, classNam
   // Convert search result to SearchResult format
   const convertToSearchResult = (searchResult: any): SearchResult => ({
     uac: searchResult.uac || '',
-    readable: `${searchResult.street || ''}${searchResult.building ? ', ' + searchResult.building : ''}, ${searchResult.city || ''}, ${searchResult.region || ''}, ${searchResult.country || ''}`,
+    readable: `${formatPlace(searchResult)}${searchResult.building ? ', ' + searchResult.building : ''}, ${searchResult.city || ''}, ${searchResult.region || ''}, ${searchResult.country || ''}`,
     coordinates: {
       lat: searchResult.latitude || 0,
       lng: searchResult.longitude || 0,
