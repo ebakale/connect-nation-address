@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { DeliveryOrder, DeliveryStatus, CreateDeliveryOrderInput, DeliveryStats } from '@/types/postal';
 import { useAuth } from './useAuth';
@@ -121,8 +122,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
       if (request !== latestRequest.current) return;
       console.error('Error fetching delivery orders:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load delivery orders',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.ordersLoadFailed'),
         variant: 'destructive',
       });
     } finally {
@@ -220,8 +221,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
       if (error) throw error;
       
       toast({
-        title: 'Success',
-        description: 'Delivery order created successfully',
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.orderCreated'),
       });
       
       await fetchOrders();
@@ -231,8 +232,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
     } catch (error) {
       console.error('Error creating order:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to create delivery order',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.orderCreateFailed'),
         variant: 'destructive',
       });
       return null;
@@ -277,8 +278,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
       }
       
       toast({
-        title: 'Success',
-        description: 'Order status updated successfully',
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.orderStatusSaved'),
       });
       
       await fetchOrders();
@@ -288,8 +289,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
     } catch (error) {
       console.error('Error updating order status:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to update order status',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.orderStatusFailed'),
         variant: 'destructive',
       });
       return false;

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { useUserRole } from './useUserRole';
@@ -72,8 +73,8 @@ export const useAddresses = () => {
     } catch (error) {
       console.error('Error fetching addresses:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to fetch addresses',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressesLoadFailed'),
         variant: 'destructive',
       });
     } finally {
@@ -84,8 +85,8 @@ export const useAddresses = () => {
   const createAddress = async (addressData: CreateAddressData): Promise<boolean> => {
     if (!hasVerifierAccess && !hasAdminAccess) {
       toast({
-        title: 'Access Denied',
-        description: 'You do not have permission to create addresses directly. Please submit an address request.',
+        title: i18n.t('common:notices.noAccessTitle'),
+        description: i18n.t('common:notices.noCreatePermission'),
         variant: 'destructive',
       });
       return false;
@@ -101,8 +102,8 @@ export const useAddresses = () => {
       if (error) throw error;
 
       toast({
-        title: 'Success',
-        description: 'Address creation request submitted',
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.addressRequestSent'),
       });
 
       await fetchAddresses();
@@ -110,8 +111,8 @@ export const useAddresses = () => {
     } catch (error) {
       console.error('Error creating address:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to create address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressCreateFailed'),
         variant: 'destructive',
       });
       return false;
@@ -134,8 +135,8 @@ export const useAddresses = () => {
   const updateAddressStatus = async (addressId: string, updates: { verified?: boolean; public?: boolean }) => {
     if (!hasVerifierAccess) {
       toast({
-        title: 'Access Denied',
-        description: 'You do not have permission to update addresses',
+        title: i18n.t('common:notices.noAccessTitle'),
+        description: i18n.t('common:notices.noUpdatePermission'),
         variant: 'destructive',
       });
       return;
@@ -150,16 +151,16 @@ export const useAddresses = () => {
       if (error) throw error;
 
       toast({
-        title: 'Success',
-        description: 'Address updated successfully',
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.addressSaved'),
       });
 
       await fetchAddresses();
     } catch (error) {
       console.error('Error updating address:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to update address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressSaveFailed'),
         variant: 'destructive',
       });
     }
@@ -168,8 +169,8 @@ export const useAddresses = () => {
   const deleteAddress = async (addressId: string) => {
     if (!hasVerifierAccess) {
       toast({
-        title: 'Access Denied',
-        description: 'You do not have permission to delete addresses',
+        title: i18n.t('common:notices.noAccessTitle'),
+        description: i18n.t('common:notices.noDeletePermission'),
         variant: 'destructive',
       });
       return;
@@ -184,16 +185,16 @@ export const useAddresses = () => {
       if (error) throw error;
 
       toast({
-        title: 'Success',
-        description: 'Address deleted successfully',
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.addressDeleted'),
       });
 
       await fetchAddresses();
     } catch (error) {
       console.error('Error deleting address:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to delete address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressDeleteFailed'),
         variant: 'destructive',
       });
     }

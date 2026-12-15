@@ -12,10 +12,13 @@ import { SystemManualPDF } from './SystemManualPDF';
 import { StrategicOverviewPDF } from './StrategicOverviewPDF';
 import { QualityDashboard } from './QualityDashboard';
 import ApiWebhookManager from './ApiWebhookManager';
+import { IntegrationAPIManager } from './IntegrationAPIManager';
+import { ExternalSystemsManager } from './ExternalSystemsManager';
+import { IntegrationHealthMonitor } from './IntegrationHealthMonitor';
 import { GoogleMapsImporter } from './GoogleMapsImporter';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 import { TranslationAuditTool } from './TranslationAuditTool';
 import { SmsLookupLog } from './SmsLookupLog';
@@ -24,7 +27,8 @@ const AdminPanel: React.FC = () => {
   const { t, i18n } = useTranslation('admin');
   const { user } = useUnifiedAuth();
   const { loading, hasAdminAccess, hasNDAAAccess, hasSystemAdminAccess } = useUserRole();
-  const [activeTab, setActiveTab] = useState('users');
+  // The open tab is in the page address (?tab=...), so links and reloads keep it
+  const [searchParams, setSearchParams] = useSearchParams();
 
   if (!user || !hasAdminAccess) {
     return (
@@ -63,6 +67,13 @@ const AdminPanel: React.FC = () => {
     { value: 'documentation', label: t('admin:documentation') },
     { value: 'api-webhooks', label: t('admin:apiWebhooks'), condition: hasNDAAAccess },
   ];
+  const requestedTab = searchParams.get('tab');
+  const activeTab = adminTabs.some((x) => x.value === requestedTab && x.condition !== false) ? requestedTab! : 'users';
+  const setActiveTab = (value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 'users') next.delete('tab'); else next.set('tab', value);
+    setSearchParams(next, { replace: true });
+  };
 
   return (
     <div className="space-y-6 overflow-hidden">
@@ -164,8 +175,23 @@ const AdminPanel: React.FC = () => {
         </TabsContent>
         
         {hasNDAAAccess && (
-          <TabsContent value="api-webhooks">
-            <ApiWebhookManager />
+          // Connections with other systems, one section after another (these were on a
+          // separate System Integration page that no menu led to)
+          <TabsContent value="api-webhooks" className="space-y-10">
+            <section className="space-y-4">
+              <ApiWebhookManager />
+            </section>
+            <section className="space-y-4 border-t pt-6">
+              <h3 className="text-lg font-semibold">{t('dashboard:apiManagement')}</h3>
+              <IntegrationAPIManager />
+            </section>
+            <section className="space-y-4 border-t pt-6">
+              <ExternalSystemsManager />
+            </section>
+            <section className="space-y-4 border-t pt-6">
+              <h3 className="text-lg font-semibold">{t('dashboard:monitoring')}</h3>
+              <IntegrationHealthMonitor />
+            </section>
           </TabsContent>
         )}
       </Tabs>

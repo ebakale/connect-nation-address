@@ -67,8 +67,8 @@ export const QRCodeGenerator: React.FC<QRCodeGeneratorProps> = ({
     } catch (error) {
       console.error('Error generating QR code:', error);
       toast({
-        title: "Error",
-        description: "Failed to generate QR code",
+        title: t('common:notices.errorTitle'),
+        description: t('common:notices.qrFailed'),
         variant: "destructive",
       });
     }
@@ -87,8 +87,8 @@ export const QRCodeGenerator: React.FC<QRCodeGeneratorProps> = ({
     link.click();
     
     toast({
-      title: "Downloaded",
-      description: "QR code saved to your device",
+      title: t('common:notices.qrSavedTitle'),
+      description: t('common:notices.qrSaved'),
     });
   };
 
@@ -116,8 +116,8 @@ export const QRCodeGenerator: React.FC<QRCodeGeneratorProps> = ({
     link.click();
     
     toast({
-      title: "QR Code Downloaded",
-      description: "Image saved to your device. You can now share it from your files.",
+      title: t('common:notices.qrSavedTitle'),
+      description: t('common:notices.qrSharedSaved'),
     });
   };
 
@@ -135,8 +135,8 @@ export const QRCodeGenerator: React.FC<QRCodeGeneratorProps> = ({
     const shareText = `Address QR Code - UAC: ${uac}\n${addressText ? `Address: ${addressText}\n` : ''}Scan the QR code to navigate to this address.`;
     navigator.clipboard.writeText(shareText).then(() => {
       toast({
-        title: "Copied",
-        description: "Address information copied to clipboard",
+        title: t('common:notices.copiedTitle'),
+        description: t('common:notices.addressCopied'),
       });
     });
   };

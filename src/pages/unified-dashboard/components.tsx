@@ -3,8 +3,6 @@
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 // Sections below are downloaded only when they are opened.
-export const SystemIntegration = lazyWithRetry(() =>
-  import("@/components/SystemIntegration").then((m) => ({ default: m.SystemIntegration })));
 
 export const RegistrarDashboardView = lazyWithRetry(() =>
   import("@/components/RegistrarDashboardView").then((m) => ({ default: m.RegistrarDashboardView })));

@@ -64,9 +64,11 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
     totalMembers: 0,
     availableMembers: 0,
     activeIncidents: 0,
-    responseTime: 0
+    /** Minutes from dispatch to response; null when no incident has both */
+    responseTime: null as number | null
   });
   const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState('incidents');
   const [recentMessages, setRecentMessages] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -109,13 +111,13 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
             const responseTime = new Date(incident.responded_at!).getTime();
             return acc + ((responseTime - dispatchTime) / (1000 * 60)); // minutes
           }, 0) / respondedIncidents.length
-        : 0;
+        : null;
 
       setUnitStats({
         totalMembers,
         availableMembers,
         activeIncidents: incidents?.length || 0,
-        responseTime: Math.round(avgResponseTime)
+        responseTime: avgResponseTime === null ? null : Math.round(avgResponseTime)
       });
 
     } catch (error) {
@@ -174,7 +176,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
       setUnreadCount(prev => Math.max(0, prev - 1));
 
       toast({
-        title: t('fieldDashboard.messageAcknowledged'),
+        title: t('communications.messageAcknowledged'),
         description: t('unitLeadDashboard.messageMarkedAsAcknowledged')
       });
     } catch (error) {
@@ -258,7 +260,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
             <div className="flex items-center gap-2">
               <Activity className="h-5 w-5 text-green-600" />
               <div>
-                <p className="text-sm text-muted-foreground">{t('available')}</p>
+                <p className="text-sm text-muted-foreground">{t('common:status.available')}</p>
                 <p className="text-2xl font-bold">{unitStats.availableMembers}</p>
               </div>
             </div>
@@ -283,7 +285,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
               <Clock className="h-5 w-5 text-gold" />
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.avgResponse')}</p>
-                <p className="text-2xl font-bold">{unitStats.responseTime}m</p>
+                <p className="text-2xl font-bold">{unitStats.responseTime === null ? '—' : `${unitStats.responseTime}m`}</p>
               </div>
             </div>
           </CardContent>
@@ -291,7 +293,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
       </div>
 
       {/* Main Content Tabs */}
-      <Tabs defaultValue="incidents" className="w-full">
+      <Tabs value={tab} onValueChange={setTab} className="w-full">
         <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 gap-1">
           <TabsTrigger value="incidents">{t('activeIncidents')}</TabsTrigger>
           <TabsTrigger value="team">{t('teamManagement')}</TabsTrigger>
@@ -331,7 +333,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
                       {incident.location_address && (
                         <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
                           <MapPin className="h-4 w-4" />
-                          <span>{t('address')}: {sanitizeAddressDisplay(incident.location_address)}</span>
+                          <span>{t('common:address')}: {sanitizeAddressDisplay(incident.location_address)}</span>
                         </div>
                       )}
                     </div>
@@ -348,6 +350,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
         <TabsContent value="team">
           <UnitMemberManager 
             unit={userUnit} 
+            onMessage={() => setTab('communications')}
             onUpdate={() => {
               fetchUnitData();
               onRefresh?.();
@@ -388,7 +391,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
                 <RequestBackupDialog unitId={userUnit.id} unitCode={userUnit.unit_code}>
                   <Button className="w-full text-xs" variant="outline">
                     <Navigation className="h-4 w-4 mr-2" />
-                    {t('requestBackup')}
+                    {t('requestBackupDialog.requestBackup')}
                   </Button>
                 </RequestBackupDialog>
               </div>
@@ -404,7 +407,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
                   <h4 className="font-medium">{t('unitLeadDashboard.recentCommunications')}</h4>
                   {unreadCount > 0 && (
                     <Badge variant="destructive">
-                      {unreadCount} {t('fieldDashboard.unread')}
+                      {unreadCount} {t('communications.unread')}
                     </Badge>
                   )}
                 </div>

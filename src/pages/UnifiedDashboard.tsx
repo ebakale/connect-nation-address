@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Suspense } from 'react';
@@ -6,7 +7,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
 
@@ -228,11 +229,8 @@ const UnifiedDashboard = () => {
         );
 
       case 'integration':
-        return (
-          <div className="max-w-7xl">
-            <SystemIntegration />
-          </div>
-        );
+        // Older links: integrations are managed in Admin › API & Webhooks
+        return <Navigate to="/dashboard?view=admin-panel&tab=api-webhooks" replace />;
 
       case 'registrar-dashboard':
         return (

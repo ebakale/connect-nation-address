@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -49,8 +50,8 @@ export const useSavedLocations = () => {
     } catch (error: any) {
       console.error('Error loading saved locations:', error);
       toast({
-        title: "Error",
-        description: "Failed to load saved locations",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.placesLoadFailed'),
         variant: "destructive",
       });
     } finally {
@@ -79,15 +80,15 @@ export const useSavedLocations = () => {
 
       setSavedLocations(prev => [data, ...prev]);
       toast({
-        title: "Success",
-        description: "Location saved successfully",
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.placeSaved'),
       });
       return data;
     } catch (error: any) {
       console.error('Error saving location:', error);
       toast({
-        title: "Error",
-        description: "Failed to save location",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.placeSaveFailed'),
         variant: "destructive",
       });
       return null;
@@ -110,15 +111,15 @@ export const useSavedLocations = () => {
         prev.map(location => location.id === id ? data : location)
       );
       toast({
-        title: "Success",
-        description: "Location updated successfully",
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.placeUpdated'),
       });
       return data;
     } catch (error: any) {
       console.error('Error updating location:', error);
       toast({
-        title: "Error",
-        description: "Failed to update location",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.placeUpdateFailed'),
         variant: "destructive",
       });
       return null;
@@ -137,14 +138,14 @@ export const useSavedLocations = () => {
 
       setSavedLocations(prev => prev.filter(location => location.id !== id));
       toast({
-        title: "Success",
-        description: "Location deleted successfully",
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.placeDeleted'),
       });
     } catch (error: any) {
       console.error('Error deleting location:', error);
       toast({
-        title: "Error",
-        description: "Failed to delete location",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.placeDeleteFailed'),
         variant: "destructive",
       });
     }

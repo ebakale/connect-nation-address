@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -39,8 +40,8 @@ export const useRecentSearches = () => {
     } catch (error: any) {
       console.error('Error loading recent searches:', error);
       toast({
-        title: "Error",
-        description: "Failed to load recent searches",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.searchesLoadFailed'),
         variant: "destructive",
       });
     } finally {
@@ -104,14 +105,14 @@ export const useRecentSearches = () => {
 
       setRecentSearches(prev => prev.filter(search => search.id !== searchId));
       toast({
-        title: "Search removed",
-        description: "Search has been removed from your history",
+        title: i18n.t('common:notices.searchRemovedTitle'),
+        description: i18n.t('common:notices.searchRemoved'),
       });
     } catch (error: any) {
       console.error('Error deleting search:', error);
       toast({
-        title: "Error",
-        description: "Failed to remove search from history",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.searchRemoveFailed'),
         variant: "destructive",
       });
     }
@@ -129,14 +130,14 @@ export const useRecentSearches = () => {
 
       setRecentSearches([]);
       toast({
-        title: "Search history cleared",
-        description: "All recent searches have been removed",
+        title: i18n.t('common:notices.historyClearedTitle'),
+        description: i18n.t('common:notices.historyCleared'),
       });
     } catch (error: any) {
       console.error('Error clearing search history:', error);
       toast({
-        title: "Error",
-        description: "Failed to clear search history",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.historyClearFailed'),
         variant: "destructive",
       });
     }
