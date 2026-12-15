@@ -367,20 +367,10 @@ export const RegistrarDashboardView = () => {
             </TabsContent>
             
             <TabsContent value="car-analytics" className="space-y-4">
-              <Tabs defaultValue="car-insights" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="car-insights">{t('admin:carInsights.title')}</TabsTrigger>
-                  <TabsTrigger value="quality-metrics">{t('dashboard:qualityMetrics')}</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="car-insights" className="space-y-4">
-                  <CARCoverageAnalytics />
-                </TabsContent>
-                
-                <TabsContent value="quality-metrics" className="space-y-4">
-                  <CARQualityMetrics />
-                </TabsContent>
-              </Tabs>
+              <CARCoverageAnalytics />
+              <div className="border-t pt-6">
+                <CARQualityMetrics />
+              </div>
             </TabsContent>
           </Tabs>
         </TabsContent>

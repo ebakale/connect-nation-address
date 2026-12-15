@@ -378,6 +378,9 @@
   "managePoliceUnits": "Gérer les Unités de Police",
   "policeSettings": "Paramètres de Police",
   "policeAnalytics": {
+    "resolvedByUnit": "Incidents attribués à chaque unité et la part désormais résolue ou close",
+    "resolvedCount_one": "{{count}} résolu",
+    "resolvedCount_other": "{{count}} résolus",
     "title": "Tableau de Bord d'Analyses de Police",
     "description": "Analyses complètes et métriques de performance",
     "loadingAnalytics": "Chargement des analyses...",

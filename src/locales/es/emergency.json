@@ -660,6 +660,9 @@
   "managePoliceUnits": "Gestionar Unidades Policiales",
   "policeSettings": "Configuración Policial",
   "policeAnalytics": {
+    "resolvedByUnit": "Incidentes asignados a cada unidad y la parte ya resuelta o cerrada",
+    "resolvedCount_one": "{{count}} resuelto",
+    "resolvedCount_other": "{{count}} resueltos",
     "title": "Panel de Análisis Policial",
     "description": "Análisis integral y métricas de rendimiento",
     "loadingAnalytics": "Cargando análisis...",

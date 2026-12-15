@@ -655,6 +655,9 @@
   "managePoliceUnits": "Manage Police Units",
   "policeSettings": "Police Settings",
   "policeAnalytics": {
+    "resolvedByUnit": "Incidents each unit was assigned to, and the share now resolved or closed",
+    "resolvedCount_one": "{{count}} resolved",
+    "resolvedCount_other": "{{count}} resolved",
     "title": "Police Analytics Dashboard",
     "description": "Comprehensive analytics and performance metrics",
     "loadingAnalytics": "Loading analytics...",

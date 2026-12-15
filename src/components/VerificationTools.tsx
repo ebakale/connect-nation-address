@@ -54,17 +54,14 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
   const [flaggedLoading, setFlaggedLoading] = useState(false);
   const [mapDialogOpen, setMapDialogOpen] = useState(false);
   const [verificationMapOpen, setVerificationMapOpen] = useState(false);
+  // Result of the automatic coordinate check (analyze-coordinates)
   const [coordVerificationResults, setCoordVerificationResults] = useState<{
-    accuracy: number;
-    distance: number;
-    confidence: string;
+    score: number;
+    precisionMeters: number;
+    confidence: 'high' | 'medium' | 'low';
   } | null>(null);
-  const [photoAnalysis, setPhotoAnalysis] = useState<{
-    resolution: string;
-    quality: number;
-    hasAddressVisible: boolean;
-    gpsMatch: boolean;
-  } | null>(null);
+  // The verifier looked at the pin on the map and confirmed it
+  const [coordsCheckedOnMap, setCoordsCheckedOnMap] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
   const { roleMetadata, loading: roleLoading } = useUserRole();
@@ -692,9 +689,9 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                                 if (error) throw error;
                                 
                                 setCoordVerificationResults({
-                                  accuracy: data.overallScore,
-                                  distance: data.accuracy.estimatedError,
-                                  confidence: data.overallScore > 85 ? "High" : data.overallScore > 70 ? "Medium" : "Low"
+                                  score: data.overallScore,
+                                  precisionMeters: data.accuracy.estimatedError,
+                                  confidence: data.overallScore > 85 ? 'high' : data.overallScore > 70 ? 'medium' : 'low'
                                 });
 
                                 // Auto-flag if accuracy is below 70%
@@ -758,15 +755,15 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                         {coordVerificationResults && (
                           <div className="grid grid-cols-3 gap-2 mt-3">
                             <div className="p-2 bg-primary/5 rounded text-center">
-                              <div className="text-lg font-bold text-primary">{coordVerificationResults.accuracy}%</div>
+                              <div className="text-lg font-bold text-primary">{coordVerificationResults.score}%</div>
                               <div className="text-xs text-primary">{t('admin:accuracy')}</div>
                             </div>
                             <div className="p-2 bg-green-50 rounded text-center">
-                              <div className="text-lg font-bold text-green-600">{coordVerificationResults.distance}m</div>
-                              <div className="text-xs text-green-600">{t('admin:distance')}</div>
+                              <div className="text-lg font-bold text-green-600">±{coordVerificationResults.precisionMeters} m</div>
+                              <div className="text-xs text-green-600">{t('admin:verifyTools.precision')}</div>
                             </div>
                             <div className="p-2 bg-gold/5 rounded text-center">
-                              <div className="text-lg font-bold text-gold">{coordVerificationResults.confidence}</div>
+                              <div className="text-lg font-bold text-gold">{t(`admin:verifyTools.confidence.${coordVerificationResults.confidence}`)}</div>
                               <div className="text-xs text-gold">{t('admin:confidence')}</div>
                             </div>
                           </div>
@@ -779,32 +776,19 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                           <CardTitle className="text-sm">{t('admin:verificationStatus')}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm">{t('admin:overallScore')}</span>
-                            <Badge variant={
-                              coordVerificationResults && photoAnalysis 
-                                ? (coordVerificationResults.accuracy + photoAnalysis.quality) / 2 > 80 
-                                  ? "default" 
-                                  : "secondary"
-                                : "outline"
-                            }>
-                              {coordVerificationResults && photoAnalysis 
-                                ? Math.round((coordVerificationResults.accuracy + photoAnalysis.quality) / 2)
-                                : "--"}%
-                            </Badge>
-                          </div>
-                          
                           <div className="space-y-2 text-xs">
                             <div className="flex items-center justify-between">
                               <span>{t('admin:coordinates')}</span>
-                              <span className={coordVerificationResults ? "text-green-600" : "text-muted-foreground"}>
-                                {coordVerificationResults ? t('admin:verified') : t('admin:pending')}
+                              <span className={coordVerificationResults || coordsCheckedOnMap ? "text-green-600" : "text-muted-foreground"}>
+                                {coordVerificationResults
+                                  ? t('admin:verifyTools.checkedScore', { score: coordVerificationResults.score })
+                                  : coordsCheckedOnMap ? t('admin:verifyTools.checkedOnMap') : t('admin:pending')}
                               </span>
                             </div>
                             <div className="flex items-center justify-between">
-                              <span>{t('admin:photoQuality')}</span>
-                              <span className={photoAnalysis ? "text-green-600" : "text-muted-foreground"}>
-                                {photoAnalysis ? t('admin:analyzed') : selectedAddress.photo_url ? t('admin:pending') : t('admin:noPhoto')}
+                              <span>{t('admin:addressPhoto')}</span>
+                              <span className={selectedAddress.photo_url ? "text-green-600" : "text-muted-foreground"}>
+                                {selectedAddress.photo_url ? t('admin:verifyTools.photoAttached') : t('admin:noPhoto')}
                               </span>
                             </div>
                           </div>
@@ -892,7 +876,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                             className="w-full"
                             onClick={() => {
                               setCoordVerificationResults(null);
-                              setPhotoAnalysis(null);
+                              setCoordsCheckedOnMap(false);
                               toast({
                                 title: "Reset Complete",
                                 description: "Verification data has been cleared",
@@ -928,90 +912,21 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                         </CardContent>
                       </Card>
 
-                      {/* Photo Quality Assessment */}
+                      {/* Address photo: the verifier judges it by eye */}
                       {selectedAddress.photo_url && (
                         <div className="border rounded-lg p-4 space-y-3">
                           <h3 className="font-medium flex items-center gap-2">
                             <Camera className="h-4 w-4" />
-                            {t('admin:photoQualityAssessment')}
+                            {t('admin:addressPhoto')}
                           </h3>
-                          
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <img 
-                                src={selectedAddress.photo_url} 
-                                alt="Address photo" 
-                                className="w-full h-32 object-cover rounded border"
-                              />
-                              <Button
-                                size="sm"
-                                className="w-full"
-                                onClick={async () => {
-                                  try {
-                                    const { data, error } = await supabase.functions.invoke('analyze-photo-quality', {
-                                      body: {
-                                        imageUrl: selectedAddress.photo_url,
-                                        expectedLocation: {
-                                          latitude: selectedAddress.latitude,
-                                          longitude: selectedAddress.longitude
-                                        }
-                                      }
-                                    });
-
-                                    if (error) throw error;
-                                    
-                                    setPhotoAnalysis({
-                                      resolution: `${data.resolution.width}x${data.resolution.height}`,
-                                      quality: data.overallScore,
-                                      hasAddressVisible: data.content.hasBuilding || data.content.hasStreetSign,
-                                      gpsMatch: data.metadata.hasGPS && data.metadata.coordinates.latitude
-                                    });
-                                    
-                                    toast({
-                                      title: "Photo Analysis Complete",
-                                      description: `Quality: ${data.overallScore}% | ${data.resolution.width}x${data.resolution.height}`,
-                                    });
-                                  } catch (error) {
-                                    console.error('Photo analysis failed:', error);
-                                    toast({
-                                      title: "Analysis Failed", 
-                                      description: "Could not analyze photo quality. Please try again.",
-                                      variant: "destructive",
-                                    });
-                                  }
-                                }}
-                              >
-                                <Eye className="h-4 w-4 mr-2" />
-                                {t('admin:analyzePhoto')}
-                              </Button>
-                            </div>
-                            
-                            {photoAnalysis && (
-                              <div className="space-y-3">
-                                <div className="grid grid-cols-2 gap-2 text-sm">
-                                  <div className="p-2 bg-muted rounded">
-                                    <div className="font-medium">{t('admin:resolution')}</div>
-                                    <div className="text-muted-foreground">{photoAnalysis.resolution}</div>
-                                  </div>
-                                  <div className="p-2 bg-muted rounded">
-                                    <div className="font-medium">{t('admin:quality')}</div>
-                                    <div className="text-muted-foreground">{photoAnalysis.quality}%</div>
-                                  </div>
-                                </div>
-                                
-                                <div className="space-y-1">
-                                  <div className="flex items-center gap-2 text-sm">
-                                    <div className={`w-2 h-2 rounded-full ${photoAnalysis.hasAddressVisible ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                                    {t('admin:addressNumberVisible')}
-                                  </div>
-                                  <div className="flex items-center gap-2 text-sm">
-                                    <div className={`w-2 h-2 rounded-full ${photoAnalysis.gpsMatch ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                                    {t('admin:gpsCoordinatesMatch')}
-                                  </div>
-                                </div>
-                              </div>
-                            )}
-                          </div>
+                          <a href={selectedAddress.photo_url} target="_blank" rel="noopener noreferrer" className="block">
+                            <img
+                              src={selectedAddress.photo_url}
+                              alt={t('admin:addressPhoto')}
+                              className="w-full max-h-72 object-contain rounded border bg-muted"
+                            />
+                          </a>
+                          <p className="text-sm text-muted-foreground">{t('admin:verifyTools.photoHint')}</p>
                         </div>
                       )}
                      </div>
@@ -1030,14 +945,10 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                   <Target className="h-12 w-12 mx-auto mb-4 opacity-50" />
                   <p className="text-lg font-medium">{t('admin:advancedVerificationTools')}</p>
                   <p className="text-sm">{t('admin:selectAddressFromAllAddresses')}</p>
-                  <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2 max-w-md mx-auto text-xs">
+                  <div className="mt-4 grid grid-cols-3 gap-2 max-w-md mx-auto text-xs">
                     <div className="p-2 bg-muted rounded">
                       <Crosshair className="h-4 w-4 mx-auto mb-1" />
                       {t('admin:coordinateVerificationTool')}
-                    </div>
-                    <div className="p-2 bg-muted rounded">
-                      <Camera className="h-4 w-4 mx-auto mb-1" />
-                      {t('admin:photoAnalysisTool')}
                     </div>
                     <div className="p-2 bg-muted rounded">
                       <Map className="h-4 w-4 mx-auto mb-1" />
@@ -1236,16 +1147,11 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                   <Button
                     size="sm"
                     onClick={() => {
-                      const accuracy = Math.floor(Math.random() * 20) + 80;
-                      const distance = Math.floor(Math.random() * 25);
-                      const confidence = accuracy > 90 ? "High" : accuracy > 80 ? "Medium" : "Low";
-                      
-                      setCoordVerificationResults({ accuracy, distance, confidence });
+                      setCoordsCheckedOnMap(true);
                       setVerificationMapOpen(false);
-                      
                       toast({
-                        title: "Verification Complete",
-                        description: `Coordinates verified with ${confidence.toLowerCase()} confidence`,
+                        title: t('admin:verifyTools.checkedOnMapTitle'),
+                        description: t('admin:verifyTools.checkedOnMapBody'),
                       });
                     }}
                     className="flex-1"

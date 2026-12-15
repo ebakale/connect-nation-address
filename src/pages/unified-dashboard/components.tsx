@@ -17,6 +17,10 @@ export const CARBulkOperations = lazyWithRetry(() =>
 
 export const CARQualityMetrics = lazyWithRetry(() =>
   import("@/components/CARQualityMetrics").then((m) => ({ default: m.CARQualityMetrics })));
+export const CARCoverageAnalytics = lazyWithRetry(() =>
+  import("@/components/CARCoverageAnalytics").then((m) => ({ default: m.CARCoverageAnalytics })));
+export const CARPrivacyAnalytics = lazyWithRetry(() =>
+  import("@/components/CARPrivacyAnalytics").then((m) => ({ default: m.CARPrivacyAnalytics })));
 
 export const CARAdministrativeOverview = lazyWithRetry(() =>
   import("@/components/CARAdministrativeOverview").then((m) => ({ default: m.CARAdministrativeOverview })));

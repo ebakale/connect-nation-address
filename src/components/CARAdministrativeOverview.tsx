@@ -7,16 +7,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { 
   Users, Database, MapPin, CheckCircle, Clock, AlertTriangle,
-  TrendingUp, Activity, BarChart3, Shield, Building2, Lock
+  TrendingUp, Activity, BarChart3, Shield, Building2
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { CitizenAddressSearch } from "./CitizenAddressSearch";
-import { CARQualityMetrics } from "./CARQualityMetrics";
-import { CARCoverageAnalytics } from "./CARCoverageAnalytics";
 import { CARVerifierDirectory } from "./CARVerifierDirectory";
 import { CARPersonRecordManager } from "./CARPersonRecordManager";
-import { CARPrivacyAnalytics } from "./CARPrivacyAnalytics";
 import { useTranslation } from 'react-i18next';
 import * as XLSX from 'xlsx';
 
@@ -230,12 +227,11 @@ export function CARAdministrativeOverview() {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="overview" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1">
           <TabsTrigger value="overview">{t('admin:carAdministrativeOverview.systemOverview')}</TabsTrigger>
           <TabsTrigger value="search">{t('admin:carAdministrativeOverview.citizenSearch')}</TabsTrigger>
           <TabsTrigger value="verifiers">{t('admin:carAdministrativeOverview.verifiers')}</TabsTrigger>
           <TabsTrigger value="persons">{t('admin:carAdministrativeOverview.persons')}</TabsTrigger>
-          <TabsTrigger value="analytics">{t('admin:carAdministrativeOverview.analytics')}</TabsTrigger>
           <TabsTrigger value="health">{t('admin:carAdministrativeOverview.systemHealth')}</TabsTrigger>
           <TabsTrigger value="management">{t('admin:carAdministrativeOverview.managementTools')}</TabsTrigger>
         </TabsList>
@@ -350,6 +346,63 @@ export function CARAdministrativeOverview() {
                 </CardContent>
               </Card>
             </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.regionalDistribution')}</CardTitle>
+                <CardDescription>{t('admin:carAdministrativeOverview.topRegionsByAddressCount')}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {stats.addressesByRegion.map((region, index) => (
+                    <div key={region.region} className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium">
+                          {index + 1}
+                        </div>
+                        <span className="text-sm font-medium">{region.region}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Progress 
+                          value={(region.count / stats.totalAddresses) * 100} 
+                          className="w-20" 
+                        />
+                        <Badge variant="secondary">{region.count}</Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.recentActivity')}</CardTitle>
+                  <CardDescription>{t('admin:carAdministrativeOverview.lastSevenDays')}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-green-600">{stats.recentActivity}</div>
+                  <p className="text-sm text-muted-foreground">{t('admin:carAdministrativeOverview.newAddressesAdded')}</p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.activeRatio')}</CardTitle>
+                  <CardDescription>{t('admin:carAdministrativeOverview.activeVsTotalAddresses')}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-gold">
+                    {stats.totalAddresses > 0 ? Math.round((stats.activeAddresses / stats.totalAddresses) * 100) : 0}%
+                  </div>
+                  <Progress 
+                    value={stats.totalAddresses > 0 ? (stats.activeAddresses / stats.totalAddresses) * 100 : 0} 
+                    className="mt-2" 
+                  />
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </TabsContent>
 
@@ -363,104 +416,6 @@ export function CARAdministrativeOverview() {
 
         <TabsContent value="persons">
           <CARPersonRecordManager />
-        </TabsContent>
-
-        <TabsContent value="analytics">
-          <Tabs defaultValue="overview" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
-              <TabsTrigger value="overview">{t('dashboard:overview')}</TabsTrigger>
-              <TabsTrigger value="quality-metrics">{t('dashboard:qualityMetrics')}</TabsTrigger>
-              <TabsTrigger value="coverage">{t('dashboard:coverage')}</TabsTrigger>
-              <TabsTrigger value="privacy" className="flex items-center gap-1">
-                <Lock className="h-3 w-3" />
-                {t('admin:carAdministrativeOverview.privacy')}
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="overview">
-              <div className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.regionalDistribution')}</CardTitle>
-                    <CardDescription>{t('admin:carAdministrativeOverview.topRegionsByAddressCount')}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {stats.addressesByRegion.map((region, index) => (
-                        <div key={region.region} className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium">
-                              {index + 1}
-                            </div>
-                            <span className="text-sm font-medium">{region.region}</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Progress 
-                              value={(region.count / stats.totalAddresses) * 100} 
-                              className="w-20" 
-                            />
-                            <Badge variant="secondary">{region.count}</Badge>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.recentActivity')}</CardTitle>
-                      <CardDescription>{t('admin:carAdministrativeOverview.lastSevenDays')}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-3xl font-bold text-green-600">{stats.recentActivity}</div>
-                      <p className="text-sm text-muted-foreground">{t('admin:carAdministrativeOverview.newAddressesAdded')}</p>
-                    </CardContent>
-                  </Card>
-
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.verificationRate')}</CardTitle>
-                      <CardDescription>{t('admin:carAdministrativeOverview.narLinkageSuccess')}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-3xl font-bold text-primary">{stats.verificationRate}%</div>
-                      <Progress value={stats.verificationRate} className="mt-2" />
-                    </CardContent>
-                  </Card>
-
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">{t('admin:carAdministrativeOverview.activeRatio')}</CardTitle>
-                      <CardDescription>{t('admin:carAdministrativeOverview.activeVsTotalAddresses')}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-3xl font-bold text-gold">
-                        {stats.totalAddresses > 0 ? Math.round((stats.activeAddresses / stats.totalAddresses) * 100) : 0}%
-                      </div>
-                      <Progress 
-                        value={stats.totalAddresses > 0 ? (stats.activeAddresses / stats.totalAddresses) * 100 : 0} 
-                        className="mt-2" 
-                      />
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="quality-metrics">
-              <CARQualityMetrics />
-            </TabsContent>
-
-            <TabsContent value="coverage">
-              <CARCoverageAnalytics />
-            </TabsContent>
-
-            <TabsContent value="privacy">
-              <CARPrivacyAnalytics />
-            </TabsContent>
-          </Tabs>
         </TabsContent>
 
         <TabsContent value="health">

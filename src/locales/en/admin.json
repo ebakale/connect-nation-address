@@ -1,4 +1,18 @@
 {
+  "verifyTools": {
+    "precision": "Precision",
+    "confidence": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "checkedScore": "Checked ({{score}}%)",
+    "checkedOnMap": "Checked on the map",
+    "checkedOnMapTitle": "Coordinates checked",
+    "checkedOnMapBody": "You confirmed the pin is on the right building.",
+    "photoAttached": "Attached",
+    "photoHint": "Check by eye that the photo shows this building and, if visible, its number. Open it full size by clicking it."
+  },
   "title": "Administration",
   "bulkImportUsers": "Bulk Import Users",
   "admin": "Administrator",
@@ -214,6 +228,7 @@
     }
   },
   "quality": {
+    "trendsNotEnoughHistory": "Not enough history yet. A snapshot is saved each day this dashboard is opened; the trend appears from the second day.",
     "title": "Quality Dashboard",
     "description": "Monitor address data quality and system metrics",
     "refreshData": "Refresh Data",
@@ -349,7 +364,7 @@
     "normal": "Normal",
     "addressesFailedVerification": "Addresses failed verification",
     "processingTrendsTitle": "Processing Trends",
-    "processingTrendsDescription": "Verification activity over time",
+    "processingTrendsDescription": "Confirmed and pending registry addresses, day by day, over the last four weeks",
     "weekLabel": "Week {{week}}",
     "currentLabel": "Current",
     "cityPerformanceTitle": "City Performance",
@@ -671,7 +686,7 @@
   "rejectAddress": "Reject Address",
   "selectAddressFirst": "Please select an address first to use verification tools",
   "advancedVerificationTools": "Advanced Verification Tools",
-  "comprehensiveCoordinatePhotoVerification": "Comprehensive coordinate and photo verification",
+  "comprehensiveCoordinatePhotoVerification": "Check the coordinates and the photo",
   "coordinateVerification": "Coordinate Verification",
   "reportedCoordinates": "Reported Coordinates",
   "addressComponents": "Address Components",

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+// Health of external integrations, from integration_health_metrics
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery } from '@tanstack/react-query';
@@ -23,7 +23,6 @@ import {
   RefreshCw,
   Loader2
 } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
 interface HealthMetric {
   endpoint: string;
@@ -34,15 +33,8 @@ interface HealthMetric {
   requestsLast24h: number;
 }
 
-interface PerformanceDataPoint {
-  time: string;
-  requests: number;
-  responseTime: number;
-}
-
 export const IntegrationHealthMonitor = () => {
   const { t } = useTranslation(['dashboard', 'common']);
-  const [performanceData, setPerformanceData] = useState<PerformanceDataPoint[]>([]);
 
   // Fetch health metrics from database
   const { data: healthMetrics = [], isLoading, refetch } = useQuery({
@@ -67,36 +59,6 @@ export const IntegrationHealthMonitor = () => {
     },
     refetchInterval: 60000, // Refresh every minute
   });
-
-  // Generate performance data from metrics
-  useEffect(() => {
-    if (healthMetrics.length > 0) {
-      // Create time-series data from current metrics
-      const now = new Date();
-      const data: PerformanceDataPoint[] = [];
-      
-      for (let i = 5; i >= 0; i--) {
-        const time = new Date(now.getTime() - i * 4 * 60 * 60 * 1000);
-        const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        
-        // Aggregate metrics for this time period
-        const totalRequests = healthMetrics.reduce((sum, m) => sum + m.requestsLast24h, 0);
-        const avgResponse = healthMetrics.length > 0
-          ? Math.round(healthMetrics.reduce((sum, m) => sum + m.avgResponseTime, 0) / healthMetrics.length)
-          : 0;
-
-        // Add some variation for realistic display
-        const variation = 0.8 + Math.random() * 0.4;
-        data.push({
-          time: timeStr,
-          requests: Math.round((totalRequests / 6) * variation),
-          responseTime: Math.round(avgResponse * variation)
-        });
-      }
-      
-      setPerformanceData(data);
-    }
-  }, [healthMetrics]);
 
   // Calculate overall metrics from health data
   const overallUptime = healthMetrics.length > 0
@@ -172,48 +134,6 @@ export const IntegrationHealthMonitor = () => {
           </CardContent>
         </Card>
       </div>
-
-      {/* Performance Chart */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('dashboard:performanceMetrics')}</CardTitle>
-          <CardDescription>{t('dashboard:requestsAndResponseTime24h')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {performanceData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={performanceData}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis dataKey="time" tick={{ fontSize: 12 }} />
-                <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
-                <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Legend />
-                <Line
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="requests"
-                  stroke="hsl(var(--primary))"
-                  strokeWidth={2}
-                  name={t('dashboard:requests')}
-                />
-                <Line
-                  yAxisId="right"
-                  type="monotone"
-                  dataKey="responseTime"
-                  stroke="hsl(142 76% 36%)"
-                  strokeWidth={2}
-                  name={t('dashboard:responseTimeMs')}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-              {t('dashboard:noPerformanceData')}
-            </div>
-          )}
-        </CardContent>
-      </Card>
 
       {/* Endpoint Health Status */}
       <Card>

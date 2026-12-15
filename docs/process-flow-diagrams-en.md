@@ -87,7 +87,6 @@ All submissions go to address_requests table
   ↓
 System performs auto-verification checks
   ├── Coordinate validation (within country bounds)
-  ├── Photo quality analysis (via analyze-photo-quality)
   ├── Duplicate detection (via check_address_duplicates())
   └── Completeness score calculation
   ↓

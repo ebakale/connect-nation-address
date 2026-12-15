@@ -820,7 +820,7 @@ This eliminates manual publishing steps while respecting residential privacy.
 
 ### Photo Evidence Management
 - Secure cloud storage (Supabase Storage)
-- Photo quality analysis via edge function
+- Verifiers check photos by eye on the verification screen (click to open full size)
 - Automatic compression and optimization
 - Multiple photos per address (min 3)
 - Photo viewer with zoom and gallery
@@ -939,6 +939,14 @@ Anyone can text an address code, full (`GQ-BN-MAL-001A00-AB`) or short (`MAL 482
 - CAR adoption metrics
 - People in care analytics
 - Export to PDF/CSV
+
+Every figure shown comes from recorded data; nothing is estimated or made up.
+
+- **Registry (CAR) analytics**: CAR Administration → Analytics shows coverage, quality and privacy on one page. The registrar dashboard shows coverage and quality under Analytics → CAR Analytics.
+- **Processing trends** (Quality dashboard): confirmed and pending registry addresses day by day over the last four weeks, from the daily snapshots in `car_quality_metrics`. A snapshot is saved each day the dashboard is opened, so the chart appears from the second day.
+- **Police unit performance**: for each unit, the incidents it was assigned to and the share now resolved or closed. The ten busiest units are listed.
+- **Integration health**: current figures per endpoint from `integration_health_metrics`; there is no history chart.
+- **Verification tools**: "Auto-verify" checks the pin's precision and compares the address with the map (`analyze-coordinates`); if no map service is configured it says it could not check rather than guessing. "Approve coordinates" on the map records that the verifier checked the pin. The address photo is shown for the verifier to judge by eye; there is no automatic photo analysis.
 
 ---
 
@@ -1293,7 +1301,6 @@ auto_update_incident_status() → TRIGGER
 - `address-validation-api` - Coordinate validation
 - `auto-verify-address` - Automated verification
 - `analyze-coordinates` - GPS accuracy check
-- `analyze-photo-quality` - Image quality analysis
 - `generate-missing-uacs` - Batch UAC generation
 - `address-webhook-triggers` - Partner notifications
 - `register-business-address` - Business registration
@@ -1310,11 +1317,8 @@ auto_update_incident_status() → TRIGGER
 - `unit-communications` - Inter-unit messaging
 
 **Analytics & Reporting**:
-- `unified-address-analytics` - System analytics
 - `unified-address-statistics` - Statistical reports
 - `coverage-analytics-api` - Coverage metrics
-- `track-search-analytics` - Search tracking
-- `advanced-analytics-api` - Advanced reporting
 
 **Administration**:
 - `admin-user-operations` - User management

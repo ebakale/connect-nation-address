@@ -1,4 +1,18 @@
 {
+  "verifyTools": {
+    "precision": "Precisión",
+    "confidence": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Baja"
+    },
+    "checkedScore": "Comprobadas ({{score}} %)",
+    "checkedOnMap": "Comprobadas en el mapa",
+    "checkedOnMapTitle": "Coordenadas comprobadas",
+    "checkedOnMapBody": "Ha confirmado que el marcador está en el edificio correcto.",
+    "photoAttached": "Adjunta",
+    "photoHint": "Compruebe a simple vista que la foto muestra este edificio y, si se ve, su número. Haga clic para verla a tamaño completo."
+  },
   "title": "Administración",
   "bulkImportUsers": "Importación Masiva de Usuarios",
   "admin": "Administrador",
@@ -346,6 +360,7 @@
     }
   },
   "quality": {
+    "trendsNotEnoughHistory": "Aún no hay suficiente historial. Cada día que se abre este panel se guarda una instantánea; la tendencia aparece a partir del segundo día.",
     "title": "Panel de Calidad",
     "description": "Monitorear la calidad de los datos de direcciones y métricas del sistema",
     "refreshData": "Actualizar Datos",
@@ -475,7 +490,7 @@
     "normal": "Normal",
     "addressesFailedVerification": "Direcciones que fallaron la verificación",
     "processingTrendsTitle": "Tendencias de Procesamiento",
-    "processingTrendsDescription": "Actividad de verificación a lo largo del tiempo",
+    "processingTrendsDescription": "Direcciones del registro confirmadas y pendientes, día a día, en las últimas cuatro semanas",
     "weekLabel": "Semana {{week}}",
     "currentLabel": "Actual",
     "cityPerformanceTitle": "Rendimiento por Ciudad",
@@ -1139,7 +1154,7 @@
   "addressesRejectedSuccessfully": "direcciones rechazadas exitosamente",
   "bulkVerificationFailed": "Error en verificación masiva",
   "advancedVerificationTools": "Herramientas de Verificación Avanzadas",
-  "comprehensiveCoordinatePhotoVerification": "Verificación integral de coordenadas y calidad de fotos",
+  "comprehensiveCoordinatePhotoVerification": "Compruebe las coordenadas y la foto",
   "coordinateVerification": "Verificación de Coordenadas",
   "reportedCoordinates": "Coordenadas Reportadas",
   "addressComponents": "Componentes de Dirección",

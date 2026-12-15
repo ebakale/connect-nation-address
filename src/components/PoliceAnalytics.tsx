@@ -40,7 +40,8 @@ interface AnalyticsData {
     busy: number;
     performance: Array<{
       unit: string;
-      efficiency: number;
+      resolved: number;
+      resolutionRate: number | null;
       incidents: number;
     }>;
   };
@@ -363,7 +364,7 @@ const PoliceAnalytics: React.FC = () => {
           <Card>
             <CardHeader>
               <CardTitle>{t('policeAnalytics.unitPerformance')}</CardTitle>
-              <CardDescription>{t('policeAnalytics.efficiencyIncidentHandling')}</CardDescription>
+              <CardDescription>{t('policeAnalytics.resolvedByUnit')}</CardDescription>
             </CardHeader>
             <CardContent>
               {analytics.units.performance.length > 0 ? (
@@ -377,8 +378,8 @@ const PoliceAnalytics: React.FC = () => {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold">{unit.efficiency}%</div>
-                        <div className="text-sm text-muted-foreground">{t('policeAnalytics.efficiency')}</div>
+                        <div className="text-lg font-bold">{unit.resolutionRate === null ? '—' : `${unit.resolutionRate}%`}</div>
+                        <div className="text-sm text-muted-foreground">{t('policeAnalytics.resolvedCount', { count: unit.resolved })}</div>
                       </div>
                     </div>
                   ))}

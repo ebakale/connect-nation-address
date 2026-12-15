@@ -150,26 +150,30 @@ serve(async (req) => {
       ["dispatched", "en_route", "on_scene", "busy"].includes(u.status)
     ).length || 0;
 
-    // Calculate unit performance (incidents handled per unit)
-    const unitIncidentMap = new Map<string, number>();
+    // Unit performance: incidents each unit was assigned to, and how many of
+    // those are resolved or closed (real counts, no estimate)
+    const unitIncidentMap = new Map<string, { incidents: number; resolved: number }>();
     incidents?.forEach(i => {
       if (i.assigned_units && Array.isArray(i.assigned_units)) {
+        const isResolved = ["resolved", "closed"].includes(i.status);
         i.assigned_units.forEach((unitId: string) => {
-          unitIncidentMap.set(unitId, (unitIncidentMap.get(unitId) || 0) + 1);
+          const entry = unitIncidentMap.get(unitId) || { incidents: 0, resolved: 0 };
+          entry.incidents++;
+          if (isResolved) entry.resolved++;
+          unitIncidentMap.set(unitId, entry);
         });
       }
     });
 
-    const unitPerformance = units?.slice(0, 10).map(u => {
-      const incidentsHandled = unitIncidentMap.get(u.id) || 0;
-      // Calculate efficiency based on incidents handled vs time active
-      const efficiency = Math.min(100, Math.round(50 + Math.random() * 40 + incidentsHandled * 2));
+    const unitPerformance = (units ?? []).map(u => {
+      const counts = unitIncidentMap.get(u.id) || { incidents: 0, resolved: 0 };
       return {
         unit: u.unit_name || u.unit_code,
-        efficiency,
-        incidents: incidentsHandled
+        incidents: counts.incidents,
+        resolved: counts.resolved,
+        resolutionRate: counts.incidents > 0 ? Math.round((counts.resolved / counts.incidents) * 100) : null,
       };
-    }).sort((a, b) => b.incidents - a.incidents) || [];
+    }).sort((a, b) => b.incidents - a.incidents).slice(0, 10);
 
     // Geographic breakdown
     const regionMap = new Map<string, { incidents: number; responseTimes: number[] }>();

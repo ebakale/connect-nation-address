@@ -1,4 +1,19 @@
 {
+  "comprehensiveCoordinatePhotoVerification": "Vérifiez les coordonnées et la photo",
+  "verifyTools": {
+    "precision": "Précision",
+    "confidence": {
+      "high": "Élevée",
+      "medium": "Moyenne",
+      "low": "Faible"
+    },
+    "checkedScore": "Vérifiées ({{score}} %)",
+    "checkedOnMap": "Vérifiées sur la carte",
+    "checkedOnMapTitle": "Coordonnées vérifiées",
+    "checkedOnMapBody": "Vous avez confirmé que le repère est sur le bon bâtiment.",
+    "photoAttached": "Jointe",
+    "photoHint": "Vérifiez à l’œil que la photo montre ce bâtiment et, s’il est visible, son numéro. Cliquez dessus pour l’ouvrir en grand."
+  },
   "title": "Administration",
   "bulkImportUsers": "Importation en Masse d'Utilisateurs",
   "admin": "Administrateur",
@@ -255,6 +270,7 @@
     }
   },
   "quality": {
+    "trendsNotEnoughHistory": "Pas encore assez d’historique. Un relevé est enregistré chaque jour où ce tableau de bord est ouvert ; la tendance apparaît dès le deuxième jour.",
     "title": "Tableau de Bord Qualité",
     "description": "Surveiller la qualité des données d'adresses et les métriques du système",
     "refreshData": "Actualiser les Données",
@@ -390,7 +406,7 @@
     "normal": "Normal",
     "addressesFailedVerification": "Adresses ayant échoué la vérification",
     "processingTrendsTitle": "Tendances de traitement",
-    "processingTrendsDescription": "Activité de vérification dans le temps",
+    "processingTrendsDescription": "Adresses du registre confirmées et en attente, jour par jour, sur les quatre dernières semaines",
     "weekLabel": "Semaine {{week}}",
     "currentLabel": "Actuel",
     "cityPerformanceTitle": "Performance par ville",

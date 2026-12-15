@@ -154,7 +154,7 @@
         "8": {
           "action": "Carlos utilise le bouton \"Analyse d'Auto-Vérification\"",
           "screen": "Le système exécute la validation des coordonnées, affiche les recommandations",
-          "notes": "Expliquez la vérification assistée par ML (amélioration optionnelle)."
+          "notes": "Expliquez les contrôles : précision du repère et comparaison avec la carte. Un score faible signale l’adresse pour qu’une personne la vérifie."
         },
         "9": {
           "action": "Il examine la photo géolocalisée montrant la façade de la propriété",

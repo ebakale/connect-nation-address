@@ -87,7 +87,6 @@ Todas las solicitudes van a tabla address_requests
   ↓
 Sistema realiza verificaciones automáticas
   ├── Validación de coordenadas (dentro de límites del país)
-  ├── Análisis de calidad de fotos (via analyze-photo-quality)
   ├── Detección de duplicados (via check_address_duplicates())
   └── Cálculo de puntaje de completitud
   ↓

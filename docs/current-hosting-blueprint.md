@@ -154,13 +154,11 @@ The Biakam National Address System is hosted on Supabase, a managed Backend-as-a
 - `address-webhook-triggers` - Partner notifications
 - `auto-verify-address` - Automated verification
 - `analyze-coordinates` - GPS accuracy check
-- `analyze-photo-quality` - Image quality analysis
 - `backfill-dependent-addresses` - Data migration
 - `generate-missing-uacs` - Batch UAC generation
 - `import-google-maps-addresses` - Import from Google
 - `register-business-address` - Business registration
 - `search-citizen-addresses` - CAR search endpoint
-- `ml-address-validation` - ML-based validation
 
 **Postal Delivery Module** (9 functions):
 - `postal-analytics-api` - Delivery statistics and metrics
@@ -187,11 +185,8 @@ The Biakam National Address System is hosted on Supabase, a managed Backend-as-a
 - `sms-fallback-service` - SMS notifications
 
 **Analytics & Reporting** (6 functions):
-- `unified-address-analytics` - System analytics
 - `unified-address-statistics` - Statistical reports
 - `coverage-analytics-api` - Coverage metrics
-- `track-search-analytics` - Search tracking
-- `advanced-analytics-api` - Advanced reporting
 - `government-integration-api` - Government data
 
 **Administration** (8 functions):

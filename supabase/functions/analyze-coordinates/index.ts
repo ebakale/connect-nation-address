@@ -144,17 +144,11 @@ function validateCoordinates(lat: number, lng: number) {
 async function getReverseGeocode(lat: number, lng: number) {
   const mapboxToken = Deno.env.get('MAPBOX_PUBLIC_TOKEN');
   
+  // Without a map service there is nothing to compare against: say so
+  // rather than inventing an address.
   if (!mapboxToken) {
-    console.warn('Mapbox token not found, using mock data');
-    return {
-      address: {
-        street: 'Mock Street',
-        city: 'Malabo',
-        region: 'Bioko Norte',
-        country: 'Equatorial Guinea'
-      },
-      confidence: 75
-    };
+    console.warn('Mapbox token not found: the address cannot be checked against the map');
+    return { address: null, confidence: 0 };
   }
 
   try {
@@ -198,15 +192,8 @@ async function getReverseGeocode(lat: number, lng: number) {
     console.error('Reverse geocoding error:', error);
   }
 
-  // Fallback for Equatorial Guinea region
-  return {
-    address: {
-      city: lat > 1.0 ? 'Malabo' : 'Bata',
-      region: lat > 1.0 ? 'Bioko Norte' : 'Litoral',
-      country: 'Equatorial Guinea'
-    },
-    confidence: 60
-  };
+  // Nothing found: no address to compare against
+  return { address: null, confidence: 0 };
 }
 
 function analyzeAccuracy(lat: number, lng: number) {
@@ -342,7 +329,9 @@ function generateRecommendations(accuracy: any, consistency: any, validation: an
     recommendations.push("Address information doesn't match coordinate location - please verify both");
   }
 
-  if (crossReference.confidence < 70) {
+  if (!crossReference.reverseGeocode) {
+    recommendations.push("Could not check the address against the map - verify it manually");
+  } else if (crossReference.confidence < 70) {
     recommendations.push("Low confidence in reverse geocoding - consider manual verification");
   }
 

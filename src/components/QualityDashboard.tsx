@@ -87,6 +87,8 @@ export function QualityDashboard() {
     duplicatePersonRecords: 0,
     averageVerificationTimeHours: 0
   });
+  // Daily snapshots of the registry counts over the last four weeks
+  const [carHistory, setCarHistory] = useState<{ date: string; confirmed: number; pending: number }[]>([]);
   const { toast } = useToast();
 
   // Get geographical scope from role metadata
@@ -224,6 +226,18 @@ export function QualityDashboard() {
           averageVerificationTimeHours: data.average_verification_time_hours ?? 0
         });
       }
+
+      const since = new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const { data: history } = await supabase
+        .from('car_quality_metrics')
+        .select('date_measured, confirmed_addresses, pending_verification_addresses')
+        .gte('date_measured', since)
+        .order('date_measured', { ascending: true });
+      setCarHistory((history ?? []).map((h) => ({
+        date: h.date_measured as string,
+        confirmed: h.confirmed_addresses ?? 0,
+        pending: h.pending_verification_addresses ?? 0,
+      })));
     } catch (error) {
       console.error('Error fetching CAR metrics:', error);
     }
@@ -1040,13 +1054,17 @@ export function QualityDashboard() {
                 <CardDescription>{t('admin:quality.processingTrendsDescription')}</CardDescription>
               </CardHeader>
               <CardContent>
+                {carHistory.length < 2 ? (
+                  <p className="h-[300px] flex items-center justify-center text-center text-sm text-muted-foreground">
+                    {t('admin:quality.trendsNotEnoughHistory')}
+                  </p>
+                ) : (
                 <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={[
-                    { name: t('admin:quality.weekLabel', { week: 1 }), confirmed: Math.round(carMetrics.confirmedAddresses * 0.7), pending: Math.round(carMetrics.pendingVerificationAddresses * 1.2) },
-                    { name: t('admin:quality.weekLabel', { week: 2 }), confirmed: Math.round(carMetrics.confirmedAddresses * 0.8), pending: Math.round(carMetrics.pendingVerificationAddresses * 1.1) },
-                    { name: t('admin:quality.weekLabel', { week: 3 }), confirmed: Math.round(carMetrics.confirmedAddresses * 0.9), pending: Math.round(carMetrics.pendingVerificationAddresses * 1.05) },
-                    { name: t('admin:quality.currentLabel'), confirmed: carMetrics.confirmedAddresses, pending: carMetrics.pendingVerificationAddresses },
-                  ]}>
+                  <LineChart data={carHistory.map((h) => ({
+                    name: new Date(h.date + 'T00:00:00').toLocaleDateString(i18n.resolvedLanguage, { day: 'numeric', month: 'short' }),
+                    confirmed: h.confirmed,
+                    pending: h.pending,
+                  }))}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="name" />
                     <YAxis />
@@ -1056,6 +1074,7 @@ export function QualityDashboard() {
                     <Line type="monotone" dataKey="pending" stroke="hsl(var(--secondary))" name={t('admin:quality.pending')} />
                   </LineChart>
                 </ResponsiveContainer>
+                )}
               </CardContent>
             </Card>
         </TabsContent>

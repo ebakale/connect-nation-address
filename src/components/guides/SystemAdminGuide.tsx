@@ -135,9 +135,7 @@ export function SystemAdminGuide() {
                     <li>{t('guides.systemAdmin.addressWebhookTriggers')}</li>
                     <li>{t('guides.systemAdmin.adminAddressRequests')}</li>
                     <li>{t('guides.systemAdmin.autoVerifyAddress')}</li>
-                    <li>{t('guides.systemAdmin.mlAddressValidation')}</li>
                     <li>{t('guides.systemAdmin.unifiedAddressStatistics')}</li>
-                    <li>{t('guides.systemAdmin.unifiedAddressAnalytics')}</li>
                   </ul>
                 </div>
                 <div>

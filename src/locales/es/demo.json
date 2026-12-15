@@ -154,7 +154,7 @@
         "8": {
           "action": "Carlos usa el botón \"Análisis de Auto-Verificación\"",
           "screen": "El sistema ejecuta validación de coordenadas, muestra recomendaciones",
-          "notes": "Explique la verificación asistida por ML (mejora opcional)."
+          "notes": "Explique las comprobaciones: precisión del marcador y comparación con el mapa. Las puntuaciones bajas marcan la dirección para que una persona la revise."
         },
         "9": {
           "action": "Revisa la foto geoetiquetada mostrando la fachada de la propiedad",
