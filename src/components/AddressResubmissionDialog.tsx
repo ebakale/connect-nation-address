@@ -268,7 +268,7 @@ export function AddressResubmissionDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address_type">{t('addressType')} *</Label>
+              <Label htmlFor="address_type">{t('addressTypeLabel')} *</Label>
               <Select
                 value={formData.address_type}
                 onValueChange={(value) => handleInputChange('address_type', value)}

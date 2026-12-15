@@ -113,7 +113,7 @@ export const AddressExporter: React.FC = () => {
         <strong>${t('addressLabel')}:</strong> ${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}<br/>
         <strong>${t('typeLabel')}:</strong> ${addr.address_type}<br/>
         ${addr.description ? '<strong>' + t('descriptionLabel') + ':</strong> ' + addr.description + '<br/>' : ''}
-        <strong>${t('status')}:</strong> ${addr.verified ? t('verified') : t('unverified')} | ${addr.public ? t('public') : t('private')}
+        <strong>${t('statusLabel')}:</strong> ${addr.verified ? t('verified') : t('unverified')} | ${addr.public ? t('public') : t('private')}
       ]]></description>
       <Point>
         <coordinates>${addr.longitude},${addr.latitude},0</coordinates>

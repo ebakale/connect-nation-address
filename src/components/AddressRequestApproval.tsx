@@ -484,7 +484,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                       )}
                       {request.requires_manual_review && (
                         <div className="text-sm text-yellow-700">
-                          <span className="font-medium">{t('status')}:</span> {t('requiresManualReview')}
+                          <span className="font-medium">{t('statusLabel')}:</span> {t('requiresManualReview')}
                         </div>
                       )}
                     </div>
@@ -847,7 +847,7 @@ function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
           />
         </div>
         <div>
-          <Label htmlFor="address_type">{t('addressType')}</Label>
+          <Label htmlFor="address_type">{t('addressTypeLabel')}</Label>
           <Select value={formData.address_type} onValueChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))}>
             <SelectTrigger>
               <SelectValue />
