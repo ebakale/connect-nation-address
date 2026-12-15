@@ -16,6 +16,7 @@ import type { BoxHolderInput } from '@/hooks/usePoBoxes';
 import { isRentExpired, poBoxLineParams, poBoxTone } from '@/lib/poBox';
 import type { PoBox, PoBoxStatus } from '@/types/postal';
 import { PoBoxCollectorsEditor } from './PoBoxCollectorsEditor';
+import { PoBoxSmsSwitch } from './PoBoxSmsSwitch';
 import { CounterPaymentDialog } from './CounterPaymentDialog';
 import { takeBoxRent, useCounterTariff } from '@/hooks/useCounterPayments';
 import { formatFcfa } from '@/lib/counterReceipt';
@@ -185,6 +186,8 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
               </div>
               <p className="text-xs text-muted-foreground">{t('poBox.manage.actionsHint')}</p>
             </div>
+            <Separator />
+            <PoBoxSmsSwitch key={box.id} box={box} onChanged={refresh} />
             <Separator />
             <div className="space-y-2">
               <h3 className="text-sm font-semibold">{t('poBox.collectors.title')}</h3>

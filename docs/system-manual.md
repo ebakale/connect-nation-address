@@ -868,6 +868,17 @@ Incoming international mail is received at the post office and, when needed, hel
 - **Postage**: mail from abroad has no postage to pay here; it was paid where it was posted.
 - **Recipients**: citizens see where an item comes from and its customs state in My deliveries, including the duty and the office to pay at. The public tracking page also finds an item by its international tracking number; the duty amount and office are shown only after the recipient's phone check.
 
+### Text Messages When Mail Arrives
+
+Recipients get a text message (SMS) at the moments that matter to them. Messages are queued by the database and sent by the `send-sms` edge function, which the database scheduler (pg_cron with pg_net) calls every minute.
+
+- **When**: mail ready to collect (put in a PO box, or waiting at the counter); an item from abroad held at customs, with a customs duty to pay (with the amount and office), or cleared by customs; out for delivery; delivered. At most one message per order and moment: never repeated.
+- **To whom**: the phone on the order; for PO box mail without one, the box holder's phone. National numbers get +240.
+- **Language**: that of the recipient's ConEG account (the box holder, or a citizen with a home at the address) when there is one; otherwise Spanish. Spanish messages avoid á, í, ó and ú so each fits one standard SMS (160 characters).
+- **Switching off**: citizens in their delivery preferences (per address); box holders on their PO box (counter staff can also do it for them). Messages not sent are still recorded, with the reason.
+- **History**: an order's details show postal staff each message, its text and status (waiting, sent, failed, not sent) and the reason one was not sent. Citizens cannot read this list.
+- **Sending**: through Twilio. Set the secrets `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and either `TWILIO_MESSAGING_SERVICE_SID` or `TWILIO_FROM` (a number or sender name). Until then, messages are recorded as "SMS not set up". A failed send is retried up to three times; a number Twilio refuses is not retried; messages older than two days are not sent. Queuing a message never blocks the postal work that triggered it.
+
 ### Analytics and Reporting
 - Address registration statistics
 - Verification queue metrics

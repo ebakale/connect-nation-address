@@ -1059,5 +1059,40 @@
       "seized": "La aduana se ha quedado con este envío.",
       "returned": "Se devolvió al remitente."
     }
+  },
+
+  "sms": {
+    "title": "Mensajes de texto",
+    "events": {
+      "ready_to_collect": "Listo para recoger",
+      "held_at_customs": "Retenido en aduana",
+      "duty_due": "Arancel de aduana a pagar",
+      "customs_released": "Despachado de aduana",
+      "out_for_delivery": "En reparto",
+      "delivered": "Entregado"
+    },
+    "status": {
+      "pending": "Pendiente de envío",
+      "sending": "Enviando",
+      "sent": "Enviado",
+      "failed": "Fallido",
+      "skipped": "No enviado"
+    },
+    "reasons": {
+      "noPhone": "sin número de teléfono",
+      "badPhone": "el número de teléfono no es válido",
+      "offForBox": "desactivado para este apartado",
+      "offInPreferences": "desactivado en las preferencias de entrega del destinatario",
+      "notSetUp": "los mensajes de texto aún no están configurados",
+      "tooOld": "demasiado tarde para enviarlo"
+    },
+    "box": {
+      "label": "Avisar al titular por SMS cuando llegue correo",
+      "hint": "Los mensajes van al {{phone}}, salvo que el envío tenga su propio teléfono.",
+      "noPhone": "El titular no tiene teléfono: solo se avisa en los envíos que lo indiquen.",
+      "turnedOn": "Mensajes de texto activados",
+      "turnedOff": "Mensajes de texto desactivados",
+      "failed": "No se pudieron cambiar los mensajes de texto"
+    }
   }
 }

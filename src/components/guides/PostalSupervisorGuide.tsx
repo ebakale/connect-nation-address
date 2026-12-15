@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { BarChart3, Users, Package, FileText, Shield, Clock, DollarSign, RotateCcw, Truck, Landmark, Receipt, Globe } from "lucide-react";
+import { BarChart3, Users, Package, FileText, Shield, Clock, DollarSign, RotateCcw, Truck, Landmark, Receipt, Globe, MessageSquare } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PostalSupervisorGuide() {
@@ -381,6 +381,18 @@ export function PostalSupervisorGuide() {
             <li>{t('guides.postalSupervisor.internationalVoid')}</li>
           </ul>
         </div>
+      </Card>
+
+      {/* Text messages to recipients */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <MessageSquare className="h-5 w-5" />
+          {t('guides.postalSupervisor.sms')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.postalSupervisor.smsSetup')}</li>
+          <li>{t('guides.postalSupervisor.smsOptOut')}</li>
+        </ul>
       </Card>
 
       {/* Best Practices */}

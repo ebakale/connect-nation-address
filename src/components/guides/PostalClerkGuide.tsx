@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Package, FileText, MapPin, CheckCircle, AlertCircle, Search, Upload, DollarSign, Inbox, Landmark, Receipt, Globe } from "lucide-react";
+import { Package, FileText, MapPin, CheckCircle, AlertCircle, Search, Upload, DollarSign, Inbox, Landmark, Receipt, Globe, MessageSquare } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PostalClerkGuide() {
@@ -204,6 +204,19 @@ export function PostalClerkGuide() {
             <li>{t('guides.postalClerk.internationalFind')}</li>
           </ul>
         </div>
+      </Card>
+
+      {/* Text messages to recipients */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <MessageSquare className="h-5 w-5" />
+          {t('guides.postalClerk.sms')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.postalClerk.smsWhen')}</li>
+          <li>{t('guides.postalClerk.smsWho')}</li>
+          <li>{t('guides.postalClerk.smsSee')}</li>
+        </ul>
       </Card>
 
       {/* COD Orders */}

@@ -1073,5 +1073,40 @@
       "seized": "Customs kept this item.",
       "returned": "It was sent back to the sender."
     }
+  },
+
+  "sms": {
+    "title": "Text messages",
+    "events": {
+      "ready_to_collect": "Ready to collect",
+      "held_at_customs": "Held at customs",
+      "duty_due": "Customs duty to pay",
+      "customs_released": "Cleared customs",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered"
+    },
+    "status": {
+      "pending": "Waiting to send",
+      "sending": "Sending",
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Not sent"
+    },
+    "reasons": {
+      "noPhone": "no phone number",
+      "badPhone": "the phone number is not valid",
+      "offForBox": "switched off for this PO box",
+      "offInPreferences": "switched off in the recipient's delivery preferences",
+      "notSetUp": "text messages are not set up yet",
+      "tooOld": "too late to send"
+    },
+    "box": {
+      "label": "Text the holder when mail arrives",
+      "hint": "Messages go to {{phone}}, unless the order has its own phone number.",
+      "noPhone": "No phone number for the holder: messages go only to orders that have one.",
+      "turnedOn": "Text messages switched on",
+      "turnedOff": "Text messages switched off",
+      "failed": "Couldn't change text messages"
+    }
   }
 }

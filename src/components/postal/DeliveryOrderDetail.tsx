@@ -14,6 +14,7 @@ import { PoBoxCounterActions } from './PoBoxCounterActions';
 import { OrderOffices } from './OrderOffices';
 import { OrderPostage } from './OrderPostage';
 import { OrderInternational } from './OrderInternational';
+import { OrderMessages } from './OrderMessages';
 import { handOverBoxOrder, receiveBoxOrder } from '@/hooks/usePoBoxes';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
@@ -606,6 +607,9 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
               )}
             </div>
           </div>
+
+          {/* Text messages sent to the recipient */}
+          <OrderMessages orderId={order.id} version={`${order.status}|${order.updated_at}`} />
         </div>
       </DetailPanel>
 

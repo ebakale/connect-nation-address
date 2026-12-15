@@ -71,3 +71,6 @@ verify_jwt = false
 
 [functions.address-search-api]
 verify_jwt = false
+
+[functions.send-sms]
+verify_jwt = false

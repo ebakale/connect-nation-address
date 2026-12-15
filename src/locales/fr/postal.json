@@ -1059,5 +1059,40 @@
       "seized": "La douane a gardé cet envoi.",
       "returned": "Il a été retourné à l'expéditeur."
     }
+  },
+
+  "sms": {
+    "title": "SMS",
+    "events": {
+      "ready_to_collect": "Prêt à retirer",
+      "held_at_customs": "Retenu en douane",
+      "duty_due": "Droits de douane à payer",
+      "customs_released": "Dédouané",
+      "out_for_delivery": "En cours de livraison",
+      "delivered": "Livré"
+    },
+    "status": {
+      "pending": "En attente d'envoi",
+      "sending": "Envoi en cours",
+      "sent": "Envoyé",
+      "failed": "Échec",
+      "skipped": "Non envoyé"
+    },
+    "reasons": {
+      "noPhone": "pas de numéro de téléphone",
+      "badPhone": "le numéro de téléphone n'est pas valide",
+      "offForBox": "désactivé pour cette boîte postale",
+      "offInPreferences": "désactivé dans les préférences de livraison du destinataire",
+      "notSetUp": "les SMS ne sont pas encore configurés",
+      "tooOld": "trop tard pour l'envoyer"
+    },
+    "box": {
+      "label": "Prévenir le titulaire par SMS à l'arrivée du courrier",
+      "hint": "Les SMS partent vers le {{phone}}, sauf si l'envoi a son propre numéro.",
+      "noPhone": "Le titulaire n'a pas de téléphone : seuls les envois qui en indiquent un sont signalés.",
+      "turnedOn": "SMS activés",
+      "turnedOff": "SMS désactivés",
+      "failed": "Impossible de modifier les SMS"
+    }
   }
 }

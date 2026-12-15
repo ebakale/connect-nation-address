@@ -7,11 +7,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useMyPoBoxes } from '@/hooks/usePoBoxes';
 import { isRentExpired, poBoxLineParams } from '@/lib/poBox';
 import { PoBoxCollectorsEditor } from '@/components/postal/PoBoxCollectorsEditor';
+import { PoBoxSmsSwitch } from '@/components/postal/PoBoxSmsSwitch';
 import { SectionTitle } from '@/pages/citizen-app/parts';
 
 export const MyPoBoxes = ({ userId }: { userId?: string }) => {
   const { t } = useTranslation('postal');
-  const { boxes } = useMyPoBoxes(userId);
+  const { boxes, refresh } = useMyPoBoxes(userId);
 
   if (boxes.length === 0) return null;
 
@@ -41,6 +42,7 @@ export const MyPoBoxes = ({ userId }: { userId?: string }) => {
               {(expired || box.status === 'suspended') && (
                 <p className="text-sm text-warning-foreground">{t('poBox.mine.atCounterHint')}</p>
               )}
+              {isHolder && <PoBoxSmsSwitch box={box} onChanged={refresh} />}
               {isHolder && (
                 <div className="space-y-2">
                   <h3 className="text-sm font-semibold">{t('poBox.collectors.title')}</h3>

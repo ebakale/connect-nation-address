@@ -3043,6 +3043,7 @@ export type Database = {
           opened_at: string | null
           paid_until: string | null
           post_office_id: string
+          sms_notifications: boolean
           status: string
           updated_at: string
           updated_by: string | null
@@ -3060,6 +3061,7 @@ export type Database = {
           opened_at?: string | null
           paid_until?: string | null
           post_office_id: string
+          sms_notifications?: boolean
           status?: string
           updated_at?: string
           updated_by?: string | null
@@ -3077,6 +3079,7 @@ export type Database = {
           opened_at?: string | null
           paid_until?: string | null
           post_office_id?: string
+          sms_notifications?: boolean
           status?: string
           updated_at?: string
           updated_by?: string | null
@@ -4014,6 +4017,62 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      sms_outbox: {
+        Row: {
+          attempts: number
+          body: string | null
+          claimed_at: string | null
+          created_at: string
+          event: string
+          id: string
+          language: string
+          last_error: string | null
+          order_id: string
+          phone: string | null
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+        }
+        Insert: {
+          attempts?: number
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          event: string
+          id?: string
+          language?: string
+          last_error?: string | null
+          order_id: string
+          phone?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          event?: string
+          id?: string
+          language?: string
+          last_error?: string | null
+          order_id?: string
+          phone?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sms_outbox_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       system_config: {
         Row: {
@@ -4971,6 +5030,7 @@ export type Database = {
       record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
       return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
       take_customs_duty: { Args: { p_order_id: string; p_method: string; p_payer_name?: string; p_reference?: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
+      set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
       postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }
       take_postage: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_order_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       take_po_box_rent: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_box_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }

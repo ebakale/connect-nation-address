@@ -276,6 +276,8 @@ export type PoBoxStatus = 'available' | 'active' | 'suspended' | 'closed';
 
 export interface PoBox {
   id: string;
+  /** Text the holder when box mail arrives (default on) */
+  sms_notifications?: boolean;
   post_office_id: string;
   box_number: string;
   status: PoBoxStatus;
@@ -355,4 +357,23 @@ export interface InternationalItem {
   customs_reference: string | null;
   customs_note: string | null;
   customs_decided_at: string | null;
+}
+
+// Text messages about orders (see the arrival SMS migration)
+export type SmsEvent = 'ready_to_collect' | 'held_at_customs' | 'duty_due' | 'customs_released' | 'out_for_delivery' | 'delivered';
+
+export interface SmsMessage {
+  id: string;
+  order_id: string;
+  event: SmsEvent;
+  /** International form, e.g. +240222123456; null when there was none */
+  phone: string | null;
+  language: 'es' | 'fr' | 'en';
+  body: string | null;
+  /** skipped: not sent on purpose (no phone, switched off, SMS not set up…) */
+  status: 'pending' | 'sending' | 'sent' | 'failed' | 'skipped';
+  attempts: number;
+  last_error: string | null;
+  created_at: string;
+  sent_at: string | null;
 }
