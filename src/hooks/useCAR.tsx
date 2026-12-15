@@ -1,5 +1,6 @@
 // Custom hooks for Citizen Address Repository (CAR) operations
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { useToast } from './use-toast';
@@ -51,8 +52,8 @@ export const usePerson = () => {
       } catch (error: any) {
         console.error('Error ensuring person record:', error);
         toast({
-          title: 'Error',
-          description: 'Could not initialize your profile. Please try again.',
+          title: i18n.t('common:notices.errorTitle'),
+          description: i18n.t('common:notices.profileSetupFailed'),
           variant: 'destructive'
         });
       } finally {
@@ -96,8 +97,8 @@ export const useCitizenAddresses = () => {
     } catch (error: any) {
       console.error('Error fetching addresses:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load addresses',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressesLoadFailed'),
         variant: 'destructive'
       });
     } finally {
@@ -127,16 +128,16 @@ export const useCitizenAddresses = () => {
       await fetchAddresses();
       
       toast({
-        title: 'Success',
-        description: 'Primary address updated successfully'
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.primarySaved')
       });
 
       return data;
     } catch (error: any) {
       console.error('Error setting primary address:', error);
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to update primary address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.primaryFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -160,16 +161,16 @@ export const useCitizenAddresses = () => {
       await fetchAddresses();
       
       toast({
-        title: 'Success',
-        description: 'Secondary address added successfully'
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.secondaryAdded')
       });
 
       return data;
     } catch (error: any) {
       console.error('Error adding secondary address:', error);
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to add secondary address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.secondaryFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -189,14 +190,14 @@ export const useCitizenAddresses = () => {
       await fetchAddresses();
       
       toast({
-        title: 'Success',
-        description: 'Address retired successfully'
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.addressRetired')
       });
     } catch (error: any) {
       console.error('Error retiring address:', error);
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to retire address',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.addressRetireFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -299,8 +300,8 @@ export const useAddressEvents = (citizenAddressId?: string) => {
     } catch (error: any) {
       console.error('Error fetching address events:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load address events',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.historyLoadFailed'),
         variant: 'destructive'
       });
     } finally {
@@ -386,8 +387,8 @@ export const useAddressReviewQueue = () => {
     } catch (error: any) {
       console.error('Error fetching review queue:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load review queue',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.reviewQueueLoadFailed'),
         variant: 'destructive'
       });
     } finally {
@@ -407,14 +408,14 @@ export const useAddressReviewQueue = () => {
       await fetchQueue();
       
       toast({
-        title: 'Success',
-        description: `Address ${status.toLowerCase()} successfully`
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.statusSaved')
       });
     } catch (error: any) {
       console.error('Error updating address status:', error);
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to update address status',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.statusSaveFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -461,8 +462,8 @@ export const useDependents = () => {
     } catch (error: any) {
       console.error('Error fetching dependents:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load dependents',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.dependentsLoadFailed'),
         variant: 'destructive'
       });
     } finally {

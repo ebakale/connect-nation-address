@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
+import i18n from '@/i18n/config';
 
 export interface LegalDocumentType {
   value: string;
@@ -33,16 +34,16 @@ export const useResidencyVerification = () => {
   const { toast } = useToast();
 
   const documentTypes: LegalDocumentType[] = [
-    { value: 'property_deed', label: 'Property Deed', required: true, description: 'Official document proving property ownership' },
-    { value: 'land_certificate', label: 'Land Certificate', required: true, description: 'Government-issued land ownership certificate' },
-    { value: 'lease_agreement', label: 'Lease Agreement', required: false, description: 'Legal contract for property rental' },
-    { value: 'tenancy_agreement', label: 'Tenancy Agreement', required: false, description: 'Formal rental agreement' },
-    { value: 'utility_bill', label: 'Utility Bill', required: false, description: 'Recent utility bill showing address' },
-    { value: 'bank_statement', label: 'Bank Statement', required: false, description: 'Bank statement showing address' },
-    { value: 'tax_certificate', label: 'Tax Certificate', required: true, description: 'Property tax payment certificate' },
-    { value: 'inheritance_document', label: 'Inheritance Document', required: true, description: 'Legal document proving inheritance' },
-    { value: 'court_order', label: 'Court Order', required: true, description: 'Court-issued property ownership order' },
-    { value: 'government_id', label: 'Government ID', required: false, description: 'National identification document' },
+    { value: 'property_deed', label: i18n.t('address:residencyForm.docs.property_deed'), required: true, description: i18n.t('address:residencyForm.docsHelp.property_deed') },
+    { value: 'land_certificate', label: i18n.t('address:residencyForm.docs.land_certificate'), required: true, description: i18n.t('address:residencyForm.docsHelp.land_certificate') },
+    { value: 'lease_agreement', label: i18n.t('address:residencyForm.docs.lease_agreement'), required: false, description: i18n.t('address:residencyForm.docsHelp.lease_agreement') },
+    { value: 'tenancy_agreement', label: i18n.t('address:residencyForm.docs.tenancy_agreement'), required: false, description: i18n.t('address:residencyForm.docsHelp.tenancy_agreement') },
+    { value: 'utility_bill', label: i18n.t('address:residencyForm.docs.utility_bill'), required: false, description: i18n.t('address:residencyForm.docsHelp.utility_bill') },
+    { value: 'bank_statement', label: i18n.t('address:residencyForm.docs.bank_statement'), required: false, description: i18n.t('address:residencyForm.docsHelp.bank_statement') },
+    { value: 'tax_certificate', label: i18n.t('address:residencyForm.docs.tax_certificate'), required: true, description: i18n.t('address:residencyForm.docsHelp.tax_certificate') },
+    { value: 'inheritance_document', label: i18n.t('address:residencyForm.docs.inheritance_document'), required: true, description: i18n.t('address:residencyForm.docsHelp.inheritance_document') },
+    { value: 'court_order', label: i18n.t('address:residencyForm.docs.court_order'), required: true, description: i18n.t('address:residencyForm.docsHelp.court_order') },
+    { value: 'government_id', label: i18n.t('address:residencyForm.docs.government_id'), required: false, description: i18n.t('address:residencyForm.docsHelp.government_id') },
   ];
 
   const fetchLegalFramework = async () => {
@@ -77,8 +78,8 @@ export const useResidencyVerification = () => {
     } catch (error) {
       console.error('Error fetching verifications:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to fetch verification requests',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('address:residencyForm.loadFailed'),
         variant: 'destructive'
       });
     } finally {
@@ -124,17 +125,12 @@ export const useResidencyVerification = () => {
 
       await fetchVerifications();
       
-      toast({
-        title: 'Verification Request Created',
-        description: 'Your residency/ownership verification request has been submitted for review.'
-      });
-
       return verificationId;
     } catch (error: any) {
       console.error('Error creating verification request:', error);
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to create verification request',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('address:residencyForm.sendFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -161,15 +157,11 @@ export const useResidencyVerification = () => {
 
       if (error) throw error;
 
-      toast({
-        title: 'Consent Recorded',
-        description: `Your ${consentType} consent has been recorded.`
-      });
     } catch (error: any) {
       console.error('Error recording consent:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to record consent',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('address:residencyForm.consentFailed'),
         variant: 'destructive'
       });
     }

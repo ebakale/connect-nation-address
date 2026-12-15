@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useResidencyVerification } from '@/hooks/useResidencyVerification';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface ResidencyVerificationFormProps {
   citizenAddressId: string;
@@ -35,6 +36,7 @@ export const ResidencyVerificationForm = ({
   
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('address');
   
   const [formData, setFormData] = useState({
     verificationType: editingVerification?.verification_type || 'residency',
@@ -63,8 +65,8 @@ export const ResidencyVerificationForm = ({
     const file = files[0];
     if (file.size > 10 * 1024 * 1024) { // 10MB limit
       toast({
-        title: 'File Too Large',
-        description: 'Please select a file smaller than 10MB',
+        title: t('address:residencyForm.fileTooLargeTitle'),
+        description: t('address:residencyForm.fileTooLarge'),
         variant: 'destructive'
       });
       return;
@@ -73,8 +75,8 @@ export const ResidencyVerificationForm = ({
     const allowedTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       toast({
-        title: 'Invalid File Type',
-        description: 'Please select a PDF or image file',
+        title: t('address:residencyForm.fileTypeTitle'),
+        description: t('address:residencyForm.fileType'),
         variant: 'destructive'
       });
       return;
@@ -116,8 +118,8 @@ export const ResidencyVerificationForm = ({
 
     if (!allConsentsGiven) {
       toast({
-        title: 'Consent Required',
-        description: 'Please provide all required consents to proceed',
+        title: t('address:residencyForm.consentTitle'),
+        description: t('address:residencyForm.consent'),
         variant: 'destructive'
       });
       return;
@@ -125,8 +127,8 @@ export const ResidencyVerificationForm = ({
 
     if (!primaryDocument && !editingVerification?.primary_document_url) {
       toast({
-        title: 'Document Required',
-        description: 'Please upload the primary verification document',
+        title: t('address:residencyForm.documentTitle'),
+        description: t('address:residencyForm.document'),
         variant: 'destructive'
       });
       return;
@@ -201,32 +203,20 @@ export const ResidencyVerificationForm = ({
       }
 
       toast({
-        title: editingVerification ? 'Verification Request Updated' : 'Verification Request Submitted',
-        description: editingVerification 
-          ? 'Your verification request has been updated and is under review.'
-          : 'Your residency/ownership verification request has been submitted for review. You will be notified of any updates.',
+        title: editingVerification ? t('address:residencyForm.updatedTitle') : t('address:residencyForm.sentTitle'),
+        description: editingVerification ? t('address:residencyForm.updated') : t('address:residencyForm.sent'),
       });
 
       onSuccess?.();
     } catch (error: any) {
       console.error('Error submitting verification:', error);
       
-      let errorMessage = 'Failed to submit verification request';
-      if (editingVerification) {
-        errorMessage = 'Failed to update verification request';
-      }
-      
-      // Provide more specific error messages
-      if (error.message?.includes('storage')) {
-        errorMessage = 'Failed to upload document. Please try again.';
-      } else if (error.message?.includes('database')) {
-        errorMessage = 'Database error occurred. Please contact support.';
-      } else if (error.message) {
-        errorMessage = error.message;
-      }
+      // A plain message for people; the details are in the console
+      let errorMessage = editingVerification ? t('address:residencyForm.updateFailed') : t('address:residencyForm.sendFailed');
+      if (error.message?.includes('storage')) errorMessage = t('address:residencyForm.uploadFailed');
       
       toast({
-        title: 'Error',
+        title: t('common:notices.errorTitle'),
         description: errorMessage,
         variant: 'destructive'
       });
@@ -243,13 +233,10 @@ export const ResidencyVerificationForm = ({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Shield className="w-5 h-5" />
-          {editingVerification ? 'Edit Verification Request' : 'Residency/Ownership Verification'}
+          {editingVerification ? t('address:residencyForm.editTitle') : t('address:residencyForm.title')}
         </CardTitle>
         <CardDescription>
-          {editingVerification 
-            ? 'Update your verification request with corrected information or new documents.'
-            : 'Submit legal documents to verify your residency or ownership of this address. All information is processed securely according to legal requirements.'
-          }
+          {editingVerification ? t('address:residencyForm.editIntro') : t('address:residencyForm.intro')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -257,19 +244,19 @@ export const ResidencyVerificationForm = ({
           {/* Legal Framework Information */}
           {legalFramework && (
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
-              <h3 className="font-medium text-primary mb-2">Legal Framework</h3>
+              <h3 className="font-medium text-primary mb-2">{t('address:residencyForm.legalTitle')}</h3>
               <p className="text-sm text-primary mb-2">
-                Jurisdiction: {legalFramework.jurisdiction}
+                {t('address:residencyForm.jurisdiction', { name: legalFramework.jurisdiction })}
               </p>
               <p className="text-sm text-primary">
-                Data Retention Period: {legalFramework.data_retention_period} days
+                {t('address:residencyForm.retention', { days: legalFramework.data_retention_period })}
               </p>
             </div>
           )}
 
           {/* Verification Type */}
           <div className="space-y-2">
-            <Label htmlFor="verificationType">Verification Type *</Label>
+            <Label htmlFor="verificationType">{t('address:residencyForm.typeLabel')} *</Label>
             <Select 
               value={formData.verificationType} 
               onValueChange={(value) => setFormData(prev => ({ ...prev, verificationType: value }))}
@@ -278,15 +265,15 @@ export const ResidencyVerificationForm = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="residency">Residency Verification</SelectItem>
-                <SelectItem value="ownership">Ownership Verification</SelectItem>
+                <SelectItem value="residency">{t('address:residencyForm.typeResidency')}</SelectItem>
+                <SelectItem value="ownership">{t('address:residencyForm.typeOwnership')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {/* Claimant Relationship */}
           <div className="space-y-2">
-            <Label htmlFor="claimantRelationship">Your Relationship to this Address *</Label>
+            <Label htmlFor="claimantRelationship">{t('address:residencyForm.relationLabel')} *</Label>
             <Select 
               value={formData.claimantRelationship} 
               onValueChange={(value) => setFormData(prev => ({ ...prev, claimantRelationship: value }))}
@@ -295,18 +282,18 @@ export const ResidencyVerificationForm = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="owner">Property Owner</SelectItem>
-                <SelectItem value="tenant">Tenant</SelectItem>
-                <SelectItem value="family_member">Family Member</SelectItem>
-                <SelectItem value="authorized_representative">Authorized Representative</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
+                <SelectItem value="owner">{t('address:residencyForm.relation.owner')}</SelectItem>
+                <SelectItem value="tenant">{t('address:residencyForm.relation.tenant')}</SelectItem>
+                <SelectItem value="family_member">{t('address:residencyForm.relation.family_member')}</SelectItem>
+                <SelectItem value="authorized_representative">{t('address:residencyForm.relation.authorized_representative')}</SelectItem>
+                <SelectItem value="other">{t('address:residencyForm.relation.other')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {/* Primary Document Type */}
           <div className="space-y-2">
-            <Label htmlFor="primaryDocumentType">Primary Document Type *</Label>
+            <Label htmlFor="primaryDocumentType">{t('address:residencyForm.docTypeLabel')} *</Label>
             <Select 
               value={formData.primaryDocumentType} 
               onValueChange={(value) => setFormData(prev => ({ ...prev, primaryDocumentType: value }))}
@@ -331,9 +318,9 @@ export const ResidencyVerificationForm = ({
 
           {/* Required Documents */}
           <div className="space-y-2">
-            <Label>Required Documents</Label>
+            <Label>{t('address:residencyForm.requiredLabel')}</Label>
             <div className="bg-gray-50 border rounded-lg p-4">
-              <h4 className="font-medium mb-2">For your selection, you must provide:</h4>
+              <h4 className="font-medium mb-2">{t('address:residencyForm.requiredIntro')}</h4>
               <ul className="space-y-1">
                 {getRequiredDocuments(formData.verificationType, formData.claimantRelationship).map((docType, index) => (
                   <li key={index} className="flex items-center gap-2 text-sm">
@@ -350,9 +337,9 @@ export const ResidencyVerificationForm = ({
           {/* Primary Document Upload */}
           <div className="space-y-4">
             <div>
-              <Label htmlFor="primaryDocument">Primary Document *</Label>
+              <Label htmlFor="primaryDocument">{t('address:residencyForm.docTypeLabel')} *</Label>
               <p className="text-sm text-muted-foreground mb-2">
-                Upload your {selectedDocumentType?.label.toLowerCase()} (PDF or image, max 10MB)
+                {t('address:residencyForm.uploadHint', { document: selectedDocumentType?.label ?? '' })}
               </p>
               <div className="flex items-center gap-4">
                 <Button
@@ -361,7 +348,7 @@ export const ResidencyVerificationForm = ({
                   onClick={() => primaryFileRef.current?.click()}
                 >
                   <Upload className="w-4 h-4 mr-2" />
-                  Choose File
+                  {t('address:residencyForm.chooseFile')}
                 </Button>
                 <input
                   ref={primaryFileRef}
@@ -377,7 +364,7 @@ export const ResidencyVerificationForm = ({
                 )}
                 {editingVerification?.primary_document_url && !primaryDocument && (
                   <span className="text-sm text-primary">
-                    ✓ Document already uploaded
+                    ✓ {t('address:residencyForm.alreadyUploaded')}
                   </span>
                 )}
               </div>
@@ -388,7 +375,7 @@ export const ResidencyVerificationForm = ({
 
           {/* Privacy Consents */}
           <div className="space-y-4">
-            <Label>Privacy and Data Processing Consents *</Label>
+            <Label>{t('address:residencyForm.consentsLabel')} *</Label>
             
             <div className="space-y-3">
               <div className="flex items-start space-x-2">
@@ -400,8 +387,8 @@ export const ResidencyVerificationForm = ({
                   }
                 />
                 <Label htmlFor="dataProcessing" className="text-sm leading-5">
-                  <span className="font-medium">Data Processing Consent *</span><br />
-                  I consent to the processing of my personal data and submitted documents for the purpose of address verification in accordance with applicable data protection laws.
+                  <span className="font-medium">{t('address:residencyForm.processingTitle')} *</span><br />
+                  {t('address:residencyForm.processing')}
                 </Label>
               </div>
 
@@ -414,8 +401,8 @@ export const ResidencyVerificationForm = ({
                   }
                 />
                 <Label htmlFor="dataRetention" className="text-sm leading-5">
-                  <span className="font-medium">Data Retention Consent *</span><br />
-                  I understand and consent to my data being retained for {legalFramework?.data_retention_period || 2555} days for legal compliance and verification purposes.
+                  <span className="font-medium">{t('address:residencyForm.keepingTitle')} *</span><br />
+                  {t('address:residencyForm.keeping', { days: legalFramework?.data_retention_period || 2555 })}
                 </Label>
               </div>
 
@@ -428,8 +415,8 @@ export const ResidencyVerificationForm = ({
                   }
                 />
                 <Label htmlFor="dataSharing" className="text-sm leading-5">
-                  <span className="font-medium">Authorized Data Sharing</span><br />
-                  I consent to sharing of verified address information with authorized government agencies and emergency services for public safety purposes.
+                  <span className="font-medium">{t('address:residencyForm.sharingTitle')}</span><br />
+                  {t('address:residencyForm.sharing')}
                 </Label>
               </div>
 
@@ -442,8 +429,8 @@ export const ResidencyVerificationForm = ({
                   }
                 />
                 <Label htmlFor="qualityAssurance" className="text-sm leading-5">
-                  <span className="font-medium">Quality Assurance</span><br />
-                  I consent to my data being used for system improvement and quality assurance purposes (anonymized data only).
+                  <span className="font-medium">{t('address:residencyForm.qualityTitle')}</span><br />
+                  {t('address:residencyForm.quality')}
                 </Label>
               </div>
             </div>
@@ -451,12 +438,12 @@ export const ResidencyVerificationForm = ({
 
           {/* Additional Notes */}
           <div className="space-y-2">
-            <Label htmlFor="additionalNotes">Additional Notes</Label>
+            <Label htmlFor="additionalNotes">{t('address:residencyForm.notesLabel')}</Label>
             <Textarea
               id="additionalNotes"
               value={formData.additionalNotes}
               onChange={(e) => setFormData(prev => ({ ...prev, additionalNotes: e.target.value }))}
-              placeholder="Any additional information that might help with verification..."
+              placeholder={t('address:residencyForm.notesPlaceholder')}
               rows={3}
             />
           </div>
@@ -468,26 +455,17 @@ export const ResidencyVerificationForm = ({
               disabled={loading || uploading}
               className="flex-1"
             >
-              {uploading ? 'Uploading...' : loading ? 'Processing...' : editingVerification ? 'Update Request' : 'Submit Request'}
+              {uploading ? t('address:residencyForm.uploading') : loading ? t('address:residencyForm.working') : editingVerification ? t('address:residencyForm.update') : t('address:residencyForm.send')}
             </Button>
             {onCancel && (
               <Button 
                 type="button" 
                 variant="outline" 
-                onClick={() => {
-                  console.log('Cancel button clicked, loading:', loading, 'uploading:', uploading);
-                  console.log('onCancel prop exists:', !!onCancel);
-                  if (onCancel) {
-                    console.log('Calling onCancel function');
-                    onCancel();
-                  } else {
-                    console.log('onCancel prop is missing!');
-                  }
-                }}
+                onClick={onCancel}
                 disabled={loading || uploading}
                 className={loading || uploading ? 'opacity-50 cursor-not-allowed' : ''}
               >
-                Cancel
+                {t('common:buttons.cancel')}
               </Button>
             )}
           </div>

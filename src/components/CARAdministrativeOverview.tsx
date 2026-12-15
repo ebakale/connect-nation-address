@@ -32,11 +32,14 @@ interface CARStats {
   verificationRate: number;
 }
 
+// Worked out from the registry's own data; null when there is nothing to measure yet
 interface SystemHealth {
-  averageProcessingTime: number;
-  systemLoad: number;
-  dataIntegrity: number;
-  narLinkage: number;
+  /** Days from a residency request to its decision */
+  averageProcessingTime: number | null;
+  /** Share of current citizen addresses with no problem found (see fetchCARStatistics) */
+  dataIntegrity: number | null;
+  /** Share of current citizen addresses whose national address is verified */
+  narLinkage: number | null;
 }
 
 /** A tab another page adds to this row, placed before Management */
@@ -77,10 +80,9 @@ export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarA
   });
   
   const [systemHealth, setSystemHealth] = useState<SystemHealth>({
-    averageProcessingTime: 0,
-    systemLoad: 75,
-    dataIntegrity: 98,
-    narLinkage: 95
+    averageProcessingTime: null,
+    dataIntegrity: null,
+    narLinkage: null
   });
   
   const [loading, setLoading] = useState(true);
@@ -116,7 +118,7 @@ export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarA
       // Get addresses with NAR details for verification stats
       const { data: detailedAddresses, error: detailError } = await supabase
         .from('citizen_address_with_details')
-        .select('status, nar_verified, region, address_kind, created_at');
+        .select('status, nar_verified, region, address_kind, created_at, person_id');
 
       if (detailError) throw detailError;
 
@@ -158,6 +160,23 @@ export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarA
       // Calculate verification rate
       const verifiedCount = detailedAddresses?.filter(addr => addr.nar_verified).length || 0;
       const verificationRate = totalAddresses > 0 ? Math.round((verifiedCount / totalAddresses) * 100) : 0;
+
+      // Health of the current addresses (the view lists only current ones; an address
+      // whose code is not in the national registry has no nar_verified value)
+      const current = detailedAddresses ?? [];
+      const primariesPerPerson = current
+        .filter((a) => a.address_kind === 'PRIMARY' && a.person_id)
+        .reduce((acc, a) => acc.set(a.person_id!, (acc.get(a.person_id!) ?? 0) + 1), new Map<string, number>());
+      const sound = current.filter((a) =>
+        a.nar_verified !== null && a.nar_verified !== undefined &&
+        !(a.address_kind === 'PRIMARY' && a.person_id && (primariesPerPerson.get(a.person_id) ?? 0) > 1)
+      ).length;
+      const share = (n: number) => (current.length ? Math.round((n / current.length) * 100) : null);
+      setSystemHealth((prev) => ({
+        ...prev,
+        dataIntegrity: share(sound),
+        narLinkage: share(current.filter((a) => a.nar_verified === true).length),
+      }));
 
       setStats({
         totalAddresses,
@@ -457,16 +476,9 @@ export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarA
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm">{t('admin:carAdministrativeOverview.averageProcessingTime')}</span>
-                    <Badge variant="outline">{systemHealth.averageProcessingTime} {t('admin:carAdministrativeOverview.days')}</Badge>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm">{t('admin:carAdministrativeOverview.systemLoad')}</span>
-                      <span className={`text-sm font-medium ${getHealthColor(100 - systemHealth.systemLoad)}`}>
-                        {getHealthStatus(100 - systemHealth.systemLoad)}
-                      </span>
-                    </div>
-                    <Progress value={systemHealth.systemLoad} className="h-2" />
+                    <Badge variant="outline">
+                      {systemHealth.averageProcessingTime === null ? '—' : `${systemHealth.averageProcessingTime} ${t('admin:carAdministrativeOverview.days')}`}
+                    </Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -479,20 +491,20 @@ export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarA
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-sm">{t('admin:carAdministrativeOverview.dataIntegrity')}</span>
-                      <span className={`text-sm font-medium ${getHealthColor(systemHealth.dataIntegrity)}`}>
-                        {systemHealth.dataIntegrity}%
+                      <span className={`text-sm font-medium ${systemHealth.dataIntegrity === null ? 'text-muted-foreground' : getHealthColor(systemHealth.dataIntegrity)}`}>
+                        {systemHealth.dataIntegrity === null ? '—' : `${systemHealth.dataIntegrity}% · ${getHealthStatus(systemHealth.dataIntegrity)}`}
                       </span>
                     </div>
-                    <Progress value={systemHealth.dataIntegrity} className="h-2" />
+                    <Progress value={systemHealth.dataIntegrity ?? 0} className="h-2" />
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-sm">{t('admin:carAdministrativeOverview.narLinkageHealth')}</span>
-                      <span className={`text-sm font-medium ${getHealthColor(systemHealth.narLinkage)}`}>
-                        {systemHealth.narLinkage}%
+                      <span className={`text-sm font-medium ${systemHealth.narLinkage === null ? 'text-muted-foreground' : getHealthColor(systemHealth.narLinkage)}`}>
+                        {systemHealth.narLinkage === null ? '—' : `${systemHealth.narLinkage}% · ${getHealthStatus(systemHealth.narLinkage)}`}
                       </span>
                     </div>
-                    <Progress value={systemHealth.narLinkage} className="h-2" />
+                    <Progress value={systemHealth.narLinkage ?? 0} className="h-2" />
                   </div>
                 </CardContent>
               </Card>

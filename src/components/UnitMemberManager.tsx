@@ -35,9 +35,11 @@ interface UnitInfo {
 interface UnitMemberManagerProps {
   unit: UnitInfo;
   onUpdate: () => void;
+  /** Opens the unit's messages (the Communications tab of the unit lead's page) */
+  onMessage?: () => void;
 }
 
-export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUpdate }) => {
+export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUpdate, onMessage }) => {
   const { user } = useAuth();
   const { t } = useTranslation('emergency');
   const [selectedMember, setSelectedMember] = useState<any>(null);
@@ -101,15 +103,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
     }
   };
 
-  const sendMessage = async (memberId: string) => {
-    try {
-      // This would typically open a communication interface
-      toast.success(t('unitMemberManager.openingCommunication'));
-    } catch (error) {
-      console.error('Error opening communication:', error);
-    }
-  };
-
   return (
     <div className="space-y-6">
       <Card>
@@ -157,20 +150,19 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
 
                     <div className="flex items-center gap-2">
                       {/* Status Indicator */}
-                      <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-green-500" />
-                        <span className="text-xs text-muted-foreground">{t('common:status.available')}</span>
-                      </div>
-
                       {/* Quick Actions */}
                       <div className="flex gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => sendMessage(member.officer_id)}
-                        >
-                          <MessageSquare className="h-4 w-4" />
-                        </Button>
+                        {onMessage && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={onMessage}
+                            aria-label={t('communications.unitCommunications')}
+                            title={t('communications.unitCommunications')}
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                          </Button>
+                        )}
                         
                         <Dialog open={isAssignmentDialogOpen && selectedMember?.id === member.id}
                                 onOpenChange={(open) => {
@@ -286,31 +278,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
         </CardContent>
       </Card>
 
-      {/* Unit Performance Summary */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5" />
-            {t('unitMemberManager.performanceSummary')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-green-600">100%</p>
-              <p className="text-sm text-muted-foreground">{t('unitMemberManager.teamAvailability')}</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-primary">8.5m</p>
-              <p className="text-sm text-muted-foreground">{t('unitMemberManager.avgResponseTime')}</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-gold">12</p>
-              <p className="text-sm text-muted-foreground">{t('unitMemberManager.incidentsToday')}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 };
