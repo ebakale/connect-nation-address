@@ -142,7 +142,7 @@ const BoxMailCounter = ({ officeId }: { officeId: string }) => {
 /** The office's boxes, with who holds them and until when they are paid */
 const BoxList = ({ officeId }: { officeId: string }) => {
   const { t } = useTranslation('postal');
-  const { boxes, loading, addBoxes, assignHolder, setStatus, renew, release } = usePoBoxes(officeId);
+  const { boxes, loading, refresh, addBoxes, assignHolder, setStatus, renew, release } = usePoBoxes(officeId);
   const [filter, setFilter] = useState<BoxFilter>('all');
   const [search, setSearch] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
@@ -207,7 +207,7 @@ const BoxList = ({ officeId }: { officeId: string }) => {
 
       {openBox && (
         <PoBoxDialog box={openBox} onClose={() => setOpenId(null)}
-          assignHolder={assignHolder} setStatus={setStatus} renew={renew} release={release} />
+          assignHolder={assignHolder} setStatus={setStatus} renew={renew} release={release} refresh={refresh} />
       )}
       {adding && <AddBoxesDialog onClose={() => setAdding(false)} addBoxes={addBoxes} />}
     </div>

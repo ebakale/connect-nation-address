@@ -1,5 +1,7 @@
 // One box at the counter: give it to a holder, change the holder's details,
 // renew, suspend, close or free it, and keep its list of collectors.
+// When supervisors have set a yearly rent, renewing means taking the rent at
+// the counter, with a receipt; otherwise the paid-until date is set by hand.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -14,6 +16,9 @@ import type { BoxHolderInput } from '@/hooks/usePoBoxes';
 import { isRentExpired, poBoxLineParams, poBoxTone } from '@/lib/poBox';
 import type { PoBox, PoBoxStatus } from '@/types/postal';
 import { PoBoxCollectorsEditor } from './PoBoxCollectorsEditor';
+import { CounterPaymentDialog } from './CounterPaymentDialog';
+import { takeBoxRent, useCounterTariff } from '@/hooks/useCounterPayments';
+import { formatFcfa } from '@/lib/counterReceipt';
 
 
 /** A date a year after the later of today and the current paid-until date */
@@ -31,11 +36,17 @@ interface PoBoxDialogProps {
   setStatus: (boxId: string, status: Exclude<PoBoxStatus, 'available'>) => Promise<void>;
   renew: (boxId: string, paidUntil: string) => Promise<void>;
   release: (boxId: string) => Promise<void>;
+  /** Reload the boxes after rent was taken */
+  refresh: () => void;
 }
 
-export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, release }: PoBoxDialogProps) => {
-  const { t } = useTranslation('postal');
+export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, release, refresh }: PoBoxDialogProps) => {
+  const { t, i18n } = useTranslation('postal');
   const inUse = box.status === 'active' || box.status === 'suspended';
+  const { boxRent, loading: tariffLoading } = useCounterTariff();
+  // With a rent set, the paid-until date only moves forward by taking the rent
+  const rentSet = boxRent != null;
+  const [takingRent, setTakingRent] = useState(false);
   const [form, setForm] = useState<BoxHolderInput>({
     holder_name: box.holder_name ?? '',
     holder_organization: box.holder_organization ?? '',
@@ -62,8 +73,10 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.holder_name.trim()) return;
-    run(() => assignHolder(box.id, { ...form, holder_name: form.holder_name.trim() }),
-      inUse ? t('poBox.manage.saved') : t('poBox.manage.given'), !inUse);
+    // A new holder pays the first year's rent next, when a rent is set
+    const giving = !inUse;
+    run(() => assignHolder(box.id, { ...form, holder_name: form.holder_name.trim(), paid_until: rentSet ? box.paid_until ?? '' : form.paid_until }),
+      giving && rentSet ? t('payments.givenTakeRent') : inUse ? t('poBox.manage.saved') : t('poBox.manage.given'), giving && !rentSet);
   };
 
   const set = (key: keyof BoxHolderInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -112,10 +125,17 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
                   {box.holder_user_id ? t('poBox.holder.linked') : t('poBox.holder.emailHint')}
                 </p>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="po-box-paid-until">{t('poBox.paidUntil')}</Label>
-                <Input id="po-box-paid-until" type="date" value={form.paid_until} onChange={set('paid_until')} />
-              </div>
+              {!tariffLoading && (rentSet ? (
+                <div className="space-y-2">
+                  <Label>{t('poBox.paidUntil')}</Label>
+                  <p className="text-sm py-2">{box.paid_until ?? t('payments.notPaidYet')}</p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <Label htmlFor="po-box-paid-until">{t('poBox.paidUntil')}</Label>
+                  <Input id="po-box-paid-until" type="date" value={form.paid_until} onChange={set('paid_until')} />
+                </div>
+              ))}
             </div>
             <div className="space-y-2">
               <Label htmlFor="po-box-notes">{t('poBox.holder.notes')}</Label>
@@ -133,10 +153,16 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
             <div className="space-y-2">
               <h3 className="text-sm font-semibold">{t('poBox.manage.actions')}</h3>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" disabled={busy}
-                  onClick={() => run(() => renew(box.id, oneYearOn(box.paid_until)), t('poBox.manage.renewed'))}>
-                  {t('poBox.manage.renewYear')}
-                </Button>
+                {rentSet ? (
+                  <Button size="sm" disabled={busy} onClick={() => setTakingRent(true)}>
+                    {t('payments.takeRent', { price: formatFcfa(boxRent, i18n.language) })}
+                  </Button>
+                ) : (
+                  <Button size="sm" variant="outline" disabled={busy}
+                    onClick={() => run(() => renew(box.id, oneYearOn(box.paid_until)), t('poBox.manage.renewed'))}>
+                    {t('poBox.manage.renewYear')}
+                  </Button>
+                )}
                 {box.status === 'active' ? (
                   <Button size="sm" variant="outline" disabled={busy}
                     onClick={() => run(() => setStatus(box.id, 'suspended'), t('poBox.manage.suspended'))}>
@@ -167,6 +193,16 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
           </>
         )}
       </DialogContent>
+      {takingRent && (
+        <CounterPaymentDialog
+          title={t('payments.takeRentTitle')}
+          item={t('payments.rentFor', { box: t('poBox.line', poBoxLineParams(box)) })}
+          price={boxRent}
+          defaultPayer={box.holder_name ?? ''}
+          take={(input) => takeBoxRent(box.id, input)}
+          onClose={(paid) => { setTakingRent(false); if (paid) refresh(); }}
+        />
+      )}
     </Dialog>
   );
 };

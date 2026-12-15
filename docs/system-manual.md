@@ -845,6 +845,17 @@ Much mail in Equatorial Guinea goes to a PO box at a post office rather than to 
 - **Mail to a box**: an order goes to an address or to a box, never both. Box mail is never given to a delivery agent. At the counter the clerk puts it in the box (status "Placed in PO box") or keeps it at the counter ("Waiting at the counter"). It always waits at the counter when the box is not in use, its rent has run out or there is cash on delivery to collect.
 - **Hand-over**: the clerk checks ID, records who collected it and the last 4 digits of their ID, and the order becomes delivered with a "Collected at the counter" proof.
 
+### Counter Payments: Tariffs and Receipts
+
+Postage and PO box rent are paid at the counter. **Location**: Work menu → Postal → Payments.
+
+- **Prices**: postal supervisors keep one national price list, in CFA francs: postage per package type and weight band (each band covers weights up to its limit; one band per type can have no limit), and the yearly PO box rent. A package with no weight recorded pays the lightest band. Anyone signed in can read the prices.
+- **Postage**: the new-order form has a weight field and shows the postage. Once the order is created, the clerk records the payment: cash, mobile money (with its reference) or free, with a reason (for example government mail). The database works out the price itself; the app never sends an amount. An order's postage is taken once. Orders still to pay show "Postage unpaid" to counter staff, and can be paid later from the order's details.
+- **Box rent**: once a yearly rent is set, renewing a box means taking the rent: the box is paid a year past its current paid-until date, or a year from today if it had run out. The paid-until date can then no longer be moved forward by hand. Before a rent is set, dates are entered by hand as before.
+- **Receipts**: every payment gets a receipt number in sequence for its office and year (for example MAL-2026-000123), and can be printed. Postage is receipted at the office that accepted the order (or the clerk's own office). Payments are only written by the database's payment functions; counter staff can read them, delivery agents and citizens cannot.
+- **Takings**: for an office and a day, every receipt with the totals in cash and mobile money and the number of free ones.
+- **Voiding**: a supervisor can void a receipt, with a reason. It stays on record marked void and is no longer counted; the order's postage can be taken again, and voided box rent puts back the box's previous paid-until date (unless the date changed since).
+
 ### Analytics and Reporting
 - Address registration statistics
 - Verification queue metrics

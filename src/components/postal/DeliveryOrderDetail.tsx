@@ -12,6 +12,7 @@ import { LabelPreview } from './LabelPreview';
 import { OrderDestination } from './OrderDestination';
 import { PoBoxCounterActions } from './PoBoxCounterActions';
 import { OrderOffices } from './OrderOffices';
+import { OrderPostage } from './OrderPostage';
 import { handOverBoxOrder, receiveBoxOrder } from '@/hooks/usePoBoxes';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
@@ -346,6 +347,8 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 </div>
               )}
             </div>
+            {/* Postage is taken by counter staff */}
+            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && <OrderPostage order={order} />}
           </div>
 
           {/* COD Information */}

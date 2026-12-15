@@ -1101,6 +1101,99 @@ export type Database = {
           },
         ]
       }
+      counter_payments: {
+        Row: {
+          amount: number
+          currency: string
+          id: string
+          kind: string
+          method: string
+          order_id: string | null
+          paid_until_after: string | null
+          paid_until_before: string | null
+          payer_name: string | null
+          po_box_id: string | null
+          post_office_id: string
+          price: number
+          receipt_number: string
+          received_at: string
+          received_by: string
+          reference: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          waiver_reason: string | null
+        }
+        Insert: {
+          amount: number
+          currency?: string
+          id?: string
+          kind: string
+          method: string
+          order_id?: string | null
+          paid_until_after?: string | null
+          paid_until_before?: string | null
+          payer_name?: string | null
+          po_box_id?: string | null
+          post_office_id: string
+          price: number
+          receipt_number: string
+          received_at?: string
+          received_by: string
+          reference?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          waiver_reason?: string | null
+        }
+        Update: {
+          amount?: number
+          currency?: string
+          id?: string
+          kind?: string
+          method?: string
+          order_id?: string | null
+          paid_until_after?: string | null
+          paid_until_before?: string | null
+          payer_name?: string | null
+          po_box_id?: string | null
+          post_office_id?: string
+          price?: number
+          receipt_number?: string
+          received_at?: string
+          received_by?: string
+          reference?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          waiver_reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "counter_payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+        
+          {
+            foreignKeyName: "counter_payments_po_box_id_fkey"
+            columns: ["po_box_id"]
+            isOneToOne: false
+            referencedRelation: "po_boxes"
+            referencedColumns: ["id"]
+          },
+        
+          {
+            foreignKeyName: "counter_payments_post_office_id_fkey"
+            columns: ["post_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       coverage_analytics: {
         Row: {
           addresses_published: number | null
@@ -2975,6 +3068,57 @@ export type Database = {
         Relationships: [
         ]
       }
+      postage_rates: {
+        Row: {
+          created_at: string
+          id: string
+          max_weight_grams: number | null
+          package_type: Database["public"]["Enums"]["package_type"]
+          price: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          max_weight_grams?: number | null
+          package_type: Database["public"]["Enums"]["package_type"]
+          price: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          max_weight_grams?: number | null
+          package_type?: Database["public"]["Enums"]["package_type"]
+          price?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      postal_fees: {
+        Row: {
+          code: string
+          price: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          code: string
+          price: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          price?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       postal_labels: {
         Row: {
           barcode_data: string
@@ -4737,6 +4881,10 @@ export type Database = {
         Returns: string
       }
       post_office_for_address: { Args: { p_uac: string }; Returns: string }
+      postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }
+      take_postage: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_order_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
+      take_po_box_rent: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_box_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
+      void_counter_payment: { Args: { p_payment_id: string; p_reason: string }; Returns: undefined }
       order_hold_office: { Args: { p_order_id: string }; Returns: string }
       is_postal_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_privacy_consent: {

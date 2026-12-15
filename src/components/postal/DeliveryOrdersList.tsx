@@ -50,7 +50,9 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
   );
   const officeById = useMemo(() => new Map(offices.map((o) => [o.id, o])), [offices]);
   const { orders, loading, stats, fetchOrders, markAsReadyForAssignment } = useDeliveryOrders(officeScope);
-  const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalAgent } = usePostalRole();
+  const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalAgent, isPostalSupervisor, isAdmin } = usePostalRole();
+  // Counter staff see which orders still owe postage
+  const isCounterStaff = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
   
   // Initialize filter based on role
   const [statusFilter, setStatusFilter] = useState<DeliveryStatus | 'all'>(() => 
@@ -255,6 +257,10 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                       <Badge variant="outline" className="text-xs">
                         {t(`package.types.${order.package_type}`)}
                       </Badge>
+                      {isCounterStaff && order.status !== 'cancelled'
+                        && !order.counter_payments?.some((p) => p.kind === 'postage' && !p.voided_at) && (
+                        <Badge variant="warning" className="text-xs">{t('payments.unpaid')}</Badge>
+                      )}
                       {order.delivery_office_id && officeById.get(order.delivery_office_id) && (
                         <Badge variant="muted" className="text-xs font-mono" title={t('offices.deliveredBy', { name: officeById.get(order.delivery_office_id)!.name })}>
                           {officeById.get(order.delivery_office_id)!.code}

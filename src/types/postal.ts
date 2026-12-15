@@ -46,6 +46,8 @@ export interface DeliveryOrder {
   // The post office that accepted the order, and the one that delivers it
   origin_office_id?: string | null;
   delivery_office_id?: string | null;
+  /** Payments for the order; only counter staff can read them */
+  counter_payments?: Pick<CounterPayment, 'id' | 'kind' | 'voided_at'>[];
   
   // Package info
   package_type: PackageType;
@@ -291,4 +293,39 @@ export interface PoBoxCollector {
   phone: string | null;
   email: string | null;
   user_id: string | null;
+}
+
+// Tariffs and counter payments (see the counter tariffs migration)
+export interface PostageRate {
+  id: string;
+  package_type: PackageType;
+  /** Weights up to this many grams; null means no upper limit */
+  max_weight_grams: number | null;
+  /** In CFA francs (XAF) */
+  price: number;
+}
+
+export type PaymentMethod = 'cash' | 'mobile_money' | 'waived';
+
+export interface CounterPayment {
+  id: string;
+  receipt_number: string;
+  post_office_id: string;
+  kind: 'postage' | 'po_box_rent';
+  order_id: string | null;
+  po_box_id: string | null;
+  /** The tariff price, and what was taken (0 when waived) */
+  price: number;
+  amount: number;
+  currency: string;
+  method: PaymentMethod;
+  waiver_reason: string | null;
+  payer_name: string | null;
+  reference: string | null;
+  paid_until_before: string | null;
+  paid_until_after: string | null;
+  received_by: string;
+  received_at: string;
+  voided_at: string | null;
+  void_reason: string | null;
 }

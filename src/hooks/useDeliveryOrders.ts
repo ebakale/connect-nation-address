@@ -58,7 +58,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
             route_sequence,
             notes,
             assigned_by
-          )
+          ),
+          counter_payments ( id, kind, voided_at )
         `)
         .order('created_at', { ascending: false });
       

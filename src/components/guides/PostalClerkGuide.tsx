@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Package, FileText, MapPin, CheckCircle, AlertCircle, Search, Upload, DollarSign, Inbox, Landmark } from "lucide-react";
+import { Package, FileText, MapPin, CheckCircle, AlertCircle, Search, Upload, DollarSign, Inbox, Landmark, Receipt } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PostalClerkGuide() {
@@ -167,6 +167,23 @@ export function PostalClerkGuide() {
             <li>{t('guides.postalClerk.postOfficesOrder')}</li>
             <li>{t('guides.postalClerk.postOfficesLists')}</li>
             <li>{t('guides.postalClerk.postOfficesHold')}</li>
+          </ul>
+        </div>
+      </Card>
+
+      {/* Postage, rent and receipts */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Receipt className="h-5 w-5" />
+          {t('guides.postalClerk.payments')}
+        </h2>
+        <div className="space-y-3">
+          <p>{t('guides.postalClerk.paymentsIntro')}</p>
+          <ul className="list-disc list-inside space-y-1 ml-4">
+            <li>{t('guides.postalClerk.paymentsPostage')}</li>
+            <li>{t('guides.postalClerk.paymentsWaived')}</li>
+            <li>{t('guides.postalClerk.paymentsRent')}</li>
+            <li>{t('guides.postalClerk.paymentsTakings')}</li>
           </ul>
         </div>
       </Card>

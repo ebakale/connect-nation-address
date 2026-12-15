@@ -13,6 +13,10 @@ import { FilterTabs, FilterList, FilterTrigger } from '@/components/ui/filter-ta
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { CODSection } from './CODSection';
 import { PoBoxPicker } from './PoBoxPicker';
+import { CounterPaymentDialog } from './CounterPaymentDialog';
+import { postagePrice, takePostage } from '@/hooks/useCounterPayments';
+import { formatFcfa } from '@/lib/counterReceipt';
+import type { DeliveryOrder } from '@/types/postal';
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import { officeForAddress, useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 
@@ -26,8 +30,11 @@ interface DeliveryOrderFormProps {
 }
 
 export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => {
-  const { t } = useTranslation('postal');
+  const { t, i18n } = useTranslation('postal');
   const { createOrder } = useDeliveryOrders();
+  // Postage: shown while filling in, taken once the order exists
+  const [postage, setPostage] = useState<number | null>(null);
+  const [created, setCreated] = useState<DeliveryOrder | null>(null);
   const [loading, setLoading] = useState(false);
   const [validatedAddress, setValidatedAddress] = useState<SelectedRecipientAddress | null>(null);
   // Mail goes to a street address, or to a PO box at a post office
@@ -60,6 +67,12 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
     cod_required: false,
   });
 
+  useEffect(() => {
+    let live = true;
+    postagePrice(formData.package_type, formData.weight_grams).then((p) => { if (live) setPostage(p); });
+    return () => { live = false; };
+  }, [formData.package_type, formData.weight_grams]);
+
   const packageTypes: PackageType[] = [
     'letter', 'small_parcel', 'medium_parcel', 'large_parcel',
     'document', 'registered_mail', 'express', 'government_document'
@@ -87,9 +100,27 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
     
     setLoading(false);
     if (result) {
+      // Take the postage now, when there is a price for it
+      if (postage != null) {
+        setCreated(result);
+        return;
+      }
       onClose();
     }
   };
+
+  if (created) {
+    return (
+      <CounterPaymentDialog
+        title={t('payments.takePostage')}
+        item={t('payments.postageFor', { order: created.order_number })}
+        price={postage}
+        defaultPayer={created.sender_name}
+        take={(input) => takePostage(created.id, input)}
+        onClose={onClose}
+      />
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -211,6 +242,20 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="order-weight">{t('package.weight')}</Label>
+                <Input
+                  id="order-weight"
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  value={formData.weight_grams ?? ''}
+                  onChange={(e) => setFormData({ ...formData, weight_grams: e.target.value ? Math.max(1, Math.round(Number(e.target.value))) : undefined })}
+                />
+                <p className="text-xs text-muted-foreground">
+                  {postage == null ? t('payments.noRateShort') : t('payments.postageIs', { price: formatFcfa(postage, i18n.language) })}
+                </p>
               </div>
               <div className="space-y-2">
                 <Label>{t('priority.title')}</Label>
