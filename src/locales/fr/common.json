@@ -736,6 +736,11 @@
     "hint": "Saisissez un UAC, un numéro d’ordre ou d’incident, ou un nom. {{shortcut}} ouvre la recherche depuis n’importe où."
   },
   "myWork": {
+    "registryFigures": "Le registre en un coup d'œil",
+    "narAddresses": "Adresses enregistrées",
+    "carAddresses": "Adresses des citoyens",
+    "publishedAddresses": "Adresses publiées",
+    "figuresInArea": "À {{area}}",
     "heading": "En attente pour vous",
     "intro": "Tout ce qui attend dans vos domaines, du plus ancien et urgent au plus récent.",
     "summary_one": "{{count}} élément vous attend.",

@@ -1700,7 +1700,7 @@
   "usingSearchAddress": "Usando la dirección de la búsqueda",
   "disclaimer": "Al enviar, confirma que se trata de una emergencia real.",
   "supervision": "Supervisión",
-  "supervisionDescription": "Incidentes, solicitudes de refuerzo, su equipo y sus resultados.",
+  "supervisionDescription": "Los incidentes y solicitudes de refuerzo del día, y los resultados de su zona.",
   "wholeCountry": "Todo el país",
   "supervisionSections": {
     "today": "Hoy",

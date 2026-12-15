@@ -48,9 +48,9 @@ export const usePoliceDashboard = () => {
   const [selectedIncident, setSelectedIncident] = useState<EmergencyIncident | null>(null);
   const [dashboardStats, setDashboardStats] = useState<DashboardStats>({
     activeIncidents: 0,
-    availableUnits: 0,
-    avgResponseTime: 0,
-    operatorsOnline: 0,
+    availableUnits: null,
+    avgResponseTime: null,
+    operatorsOnline: null,
     totalIncidents: 0,
     resolvedIncidents: 0
   });
@@ -383,7 +383,8 @@ export const usePoliceDashboard = () => {
       // Calculate stats using both active and resolved incidents
       const allIncidents = [...incidents, ...validResolvedIncidents];
       const stats = calculateDashboardStats(allIncidents);
-      setDashboardStats(stats);
+      // Unit and operator counts come from fetchLiveCounts
+      setDashboardStats((prev) => ({ ...stats, availableUnits: prev.availableUnits, operatorsOnline: prev.operatorsOnline }));
     } catch (error) {
       console.error('Error fetching resolved incidents:', error);
     }
@@ -477,15 +478,48 @@ export const usePoliceDashboard = () => {
       role: { isPoliceDispatcher, isPoliceSupervisor, isPoliceOperator }
     });
     
+    // Minutes from the report to the first response, for incidents that have both
+    const responseMinutes = relevantIncidents
+      .filter((i) => i.reported_at && i.responded_at)
+      .map((i) => (new Date(i.responded_at as string).getTime() - new Date(i.reported_at).getTime()) / 60000)
+      .filter((m) => Number.isFinite(m) && m >= 0);
+    const avgResponseTime = responseMinutes.length
+      ? Math.round(responseMinutes.reduce((sum, m) => sum + m, 0) / responseMinutes.length)
+      : null;
+
     return {
       activeIncidents,
-      availableUnits: 8, // This would come from units table
-      avgResponseTime: 12, // This would be calculated from response times
-      operatorsOnline: 5, // This would come from active sessions
+      availableUnits: null,
+      avgResponseTime,
+      operatorsOnline: null,
       totalIncidents,
       resolvedIncidents
     };
   };
+
+  // Units free to send (in the person's city, or the whole country for country-wide
+  // staff and admins) and operators with an open session
+  const fetchLiveCounts = useCallback(async () => {
+    // Wait for the roles, so the first count already has the right area
+    if (loading || !hasPoliceAccess) return;
+    const nationwide = isNationalPoliceSupervisor || isAdmin;
+    let units = supabase.from('emergency_units').select('id', { count: 'exact', head: true }).eq('status', 'available');
+    if (!nationwide && userCity) units = units.ilike('coverage_city', userCity);
+    const sessions = supabase.from('emergency_operator_sessions').select('id', { count: 'exact', head: true })
+      .eq('status', 'active').is('session_end', null);
+    const [u, o] = await Promise.all([units, sessions]);
+    setDashboardStats((prev) => ({
+      ...prev,
+      availableUnits: u.error ? null : u.count ?? 0,
+      operatorsOnline: o.error ? null : o.count ?? 0,
+    }));
+  }, [loading, hasPoliceAccess, isNationalPoliceSupervisor, isAdmin, userCity]);
+
+  useEffect(() => {
+    fetchLiveCounts();
+    const timer = setInterval(fetchLiveCounts, 60_000);
+    return () => clearInterval(timer);
+  }, [fetchLiveCounts]);
 
   useEffect(() => {
     fetchUserUnit();

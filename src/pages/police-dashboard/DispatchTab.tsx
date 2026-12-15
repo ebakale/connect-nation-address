@@ -74,19 +74,19 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
             </Card>
             <Card className="p-3 sm:p-4 border-l-4 border-l-success">
               <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-success">{dashboardStats.availableUnits}</p>
+                <p className="text-lg sm:text-2xl font-bold text-success">{dashboardStats.availableUnits ?? '—'}</p>
                 <p className="text-xs text-muted-foreground">{t('units')}</p>
               </div>
             </Card>
             <Card className="p-3 sm:p-4 border-l-4 border-l-primary">
               <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-info">{dashboardStats.avgResponseTime}m</p>
+                <p className="text-lg sm:text-2xl font-bold text-info">{dashboardStats.avgResponseTime === null ? '—' : `${dashboardStats.avgResponseTime}m`}</p>
                 <p className="text-xs text-muted-foreground">{t('response')}</p>
               </div>
             </Card>
             <Card className="p-3 sm:p-4 border-l-4 border-l-gold">
               <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-gold">{dashboardStats.operatorsOnline}</p>
+                <p className="text-lg sm:text-2xl font-bold text-gold">{dashboardStats.operatorsOnline ?? '—'}</p>
                 <p className="text-xs text-muted-foreground">{t('online')}</p>
               </div>
             </Card>

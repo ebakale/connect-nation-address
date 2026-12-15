@@ -737,6 +737,11 @@
     "hint": "Type a UAC, an order or incident number, or a name. {{shortcut}} opens this from anywhere."
   },
   "myWork": {
+    "registryFigures": "Registry at a glance",
+    "narAddresses": "Registered addresses",
+    "carAddresses": "Citizen addresses",
+    "publishedAddresses": "Published addresses",
+    "figuresInArea": "In {{area}}",
     "heading": "Waiting for you",
     "intro": "Everything waiting in your areas, oldest and most urgent first.",
     "summary_one": "{{count}} item is waiting for you.",

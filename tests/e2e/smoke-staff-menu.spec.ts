@@ -22,8 +22,9 @@ test.describe('Smoke: staff menu', () => {
   test('a registrar who is also a postal supervisor gets both areas in one menu', async ({ page }) => {
     // Before, the postal role outranked registrar and /dashboard sent them to /postal
     await signInAs(page, ['registrar', 'postal_supervisor']);
+    // The old Overview page is now My work
     await page.goto('/dashboard?view=overview');
-    await expect(page).toHaveURL(/\/dashboard\?view=overview$/);
+    await expect(page).toHaveURL(/\/work$/);
     await expect(areaLabel(page, 'Registry')).toBeVisible();
     await expect(areaLabel(page, 'Postal')).toBeVisible();
     await expect(areaLabel(page, 'Emergency')).toHaveCount(0);
@@ -38,7 +39,11 @@ test.describe('Smoke: staff menu', () => {
 
   test('staff with no registry work are sent from /dashboard to their own area', async ({ page }) => {
     await signInAs(page, ['police_dispatcher']);
+    // /dashboard on its own is home, My work, for every staff member
     await page.goto('/dashboard');
+    await expect(page).toHaveURL(/\/work$/);
+    // A registry view they have no part in sends them to their own area
+    await page.goto('/dashboard?view=verification-queue');
     await expect(page).toHaveURL(/\/police\?tab=dispatch$/);
     // Their own settings still open here
     await page.goto('/dashboard?view=profile');

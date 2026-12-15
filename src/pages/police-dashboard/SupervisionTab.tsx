@@ -1,24 +1,23 @@
 // Supervision: one page for police supervisors, in place of the former
 // Coordination, Leadership, Management and police Admin pages.
 // A supervisor sees their city or region; a country-wide supervisor (formerly
-// police admin) sees the whole country and also manages police staff,
-// settings and the audit log.
+// police admin) sees the whole country and also manages settings and the audit log.
+// Units, the supervisor's team, officers and police accounts are on Units & staff
+// (/units-profiles). The open section is in the page address (?section=...).
 // Part of PoliceDashboard (../PoliceDashboard.tsx).
-import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
-import { AlertTriangle, Clock, CheckCircle, MessageSquare } from 'lucide-react';
+import { AlertTriangle, Clock, CheckCircle, MessageSquare, Users } from 'lucide-react';
 import IncidentList from '@/components/IncidentList';
 import { UnitStatusManager } from '@/components/UnitStatusManager';
 import { RequestBackupDialog } from '@/components/RequestBackupDialog';
 import { BackupRequestsSentPanel } from '@/components/BackupRequestsSentPanel';
-import { UnitLeadershipDashboard } from '@/components/UnitLeadershipDashboard';
 import { UnitPerformanceAnalytics } from '@/components/UnitPerformanceAnalytics';
 import { ResponseTimeTracker } from '@/components/ResponseTimeTracker';
-import UserManager from '@/components/UserManager';
 import SystemConfiguration from '@/components/SystemConfiguration';
 import PoliceAnalytics from '@/components/PoliceAnalytics';
 import AuditLogViewer from '@/components/AuditLogViewer';
@@ -39,17 +38,14 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
     userCity,
     userUnit,
   } = police;
-  const [section, setSection] = useState('today');
+  const [searchParams, setSearchParams] = useSearchParams();
 
   if (!isPoliceSupervisor && !isAdmin) return null;
 
   const area = isNationalPoliceSupervisor ? t('wholeCountry') : userUnit?.coverage_city || userCity;
   const sections = [
     { value: 'today', label: t('supervisionSections.today') },
-    { value: 'team', label: t('supervisionSections.team') },
     { value: 'performance', label: t('supervisionSections.performance') },
-    // Police staff accounts: country-wide supervisors (system admins use the Admin panel)
-    ...(isNationalPoliceSupervisor ? [{ value: 'staff', label: t('supervisionSections.staff') }] : []),
     ...(isNationalPoliceSupervisor || isAdmin
       ? [
           { value: 'settings', label: t('supervisionSections.settings') },
@@ -57,6 +53,14 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
         ]
       : []),
   ];
+  const requested = searchParams.get('section');
+  const section = sections.some((x) => x.value === requested) ? requested! : 'today';
+  // Replaces the address, so Back leaves the page rather than stepping through sections
+  const setSection = (value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 'today') next.delete('section'); else next.set('section', value);
+    setSearchParams(next, { replace: true });
+  };
   const activeIncidents = areaIncidents.filter((i) => !['resolved', 'closed'].includes(i.status)).length;
   const resolutionRate = dashboardStats.totalIncidents > 0
     ? ((dashboardStats.resolvedIncidents / dashboardStats.totalIncidents) * 100).toFixed(1)
@@ -80,8 +84,8 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
         <TabsContent value="today" className="space-y-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Stat label={t('myAreaIncidents')} value={activeIncidents} icon={AlertTriangle} tone="text-destructive" />
-            <Stat label={t('availableUnits')} value={dashboardStats.availableUnits} icon={CheckCircle} tone="text-success" />
-            <Stat label={t('avgResponseTime')} value={`${dashboardStats.avgResponseTime}m`} icon={Clock} tone="text-info" />
+            <Stat label={t('availableUnits')} value={dashboardStats.availableUnits ?? '—'} icon={CheckCircle} tone="text-success" />
+            <Stat label={t('avgResponseTime')} value={dashboardStats.avgResponseTime === null ? '—' : `${dashboardStats.avgResponseTime}m`} icon={Clock} tone="text-info" />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -120,6 +124,12 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
                       {t('requestRegionalBackup')}
                     </Button>
                   </RequestBackupDialog>
+                  <Button asChild variant="outline" className="mt-2 w-full">
+                    <Link to="/units-profiles?tab=team">
+                      <Users className="mr-2 h-4 w-4" />
+                      {t('dashboard:unitsProfiles.title')}
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
 
@@ -135,11 +145,6 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
               )}
             </div>
           </div>
-        </TabsContent>
-
-        {/* Team: units and the officers in them */}
-        <TabsContent value="team">
-          <UnitLeadershipDashboard />
         </TabsContent>
 
         {/* Performance: response times and results */}
@@ -172,11 +177,6 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
           {(isNationalPoliceSupervisor || isAdmin) && <PoliceAnalytics />}
         </TabsContent>
 
-        {isNationalPoliceSupervisor && (
-          <TabsContent value="staff">
-            <UserManager />
-          </TabsContent>
-        )}
         {(isNationalPoliceSupervisor || isAdmin) && (
           <>
             <TabsContent value="settings">

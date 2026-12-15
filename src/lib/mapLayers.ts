@@ -155,7 +155,7 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
           title: u.unit_code,
           detail: [u.unit_name, humanize(u.status ?? '')].filter(Boolean).join(' · '),
           color: u.status === 'available' ? '#0f766e' : '#64748b',
-          to: ids.has('emergency:units') ? '/units-profiles?tab=units' : undefined,
+          to: ids.has('emergency:units-staff') ? '/units-profiles?tab=units' : undefined,
         }));
       },
     });

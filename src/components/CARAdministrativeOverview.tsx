@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +39,27 @@ interface SystemHealth {
   narLinkage: number;
 }
 
-export function CARAdministrativeOverview() {
+/** A tab another page adds to this row, placed before Management */
+export interface CarAdminExtraTab {
+  value: string;
+  label: string;
+  content: ReactNode;
+}
+
+const OWN_TABS = ['overview', 'search', 'persons', 'verifiers', 'health', 'management'];
+
+// CAR administration in one row of tabs. The open tab is in the page address
+// (?tab=...), so a reload or a shared link opens the same tab.
+export function CARAdministrativeOverview({ extraTabs = [] }: { extraTabs?: CarAdminExtraTab[] }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabs = [...OWN_TABS.slice(0, -1), ...extraTabs.map((x) => x.value), 'management'];
+  const requestedTab = searchParams.get('tab');
+  const activeTab = requestedTab && tabs.includes(requestedTab) ? requestedTab : 'overview';
+  const openTab = (value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 'overview') next.delete('tab'); else next.set('tab', value);
+    setSearchParams(next, { replace: true });
+  };
   const { toast } = useToast();
   const { t } = useTranslation(['admin']);
   const [stats, setStats] = useState<CARStats>({
@@ -226,13 +247,14 @@ export function CARAdministrativeOverview() {
 
   return (
     <div className="space-y-6">
-      <Tabs defaultValue="overview" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1">
+      <Tabs value={activeTab} onValueChange={openTab} className="space-y-4">
+        <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
           <TabsTrigger value="overview">{t('admin:carAdministrativeOverview.systemOverview')}</TabsTrigger>
           <TabsTrigger value="search">{t('admin:carAdministrativeOverview.citizenSearch')}</TabsTrigger>
-          <TabsTrigger value="verifiers">{t('admin:carAdministrativeOverview.verifiers')}</TabsTrigger>
           <TabsTrigger value="persons">{t('admin:carAdministrativeOverview.persons')}</TabsTrigger>
+          <TabsTrigger value="verifiers">{t('admin:carAdministrativeOverview.verifiers')}</TabsTrigger>
           <TabsTrigger value="health">{t('admin:carAdministrativeOverview.systemHealth')}</TabsTrigger>
+          {extraTabs.map((x) => <TabsTrigger key={x.value} value={x.value}>{x.label}</TabsTrigger>)}
           <TabsTrigger value="management">{t('admin:carAdministrativeOverview.managementTools')}</TabsTrigger>
         </TabsList>
 
@@ -478,6 +500,10 @@ export function CARAdministrativeOverview() {
           </div>
         </TabsContent>
 
+        {extraTabs.map((x) => (
+          <TabsContent key={x.value} value={x.value}>{x.content}</TabsContent>
+        ))}
+
         <TabsContent value="management">
           <div className="space-y-4">
             <Alert>
@@ -601,14 +627,14 @@ export function CARAdministrativeOverview() {
                         XLSX.writeFile(workbook, fileName);
                         
                         toast({
-                          title: "Export Successful",
-                          description: `Exported ${enrichedData.length} CAR records with person details to Excel`
+                          title: t('admin:carAdministrativeOverview.exportDone'),
+                          description: t('admin:carAdministrativeOverview.exportDoneCount', { count: enrichedData.length })
                         });
                       } catch (error: any) {
                         console.error('Export error:', error);
                         toast({
-                          title: "Export Failed",
-                          description: error.message || "Failed to export CAR data",
+                          title: t('admin:carAdministrativeOverview.exportFailed'),
+                          description: t('admin:carAdministrativeOverview.exportFailedDetail'),
                           variant: "destructive"
                         });
                       }
@@ -640,13 +666,13 @@ export function CARAdministrativeOverview() {
                         await fetchCARStatistics();
                         
                         toast({
-                          title: "Integrity Check Complete",
-                          description: "System health metrics updated"
+                          title: t('admin:carAdministrativeOverview.integrityDone'),
+                          description: t('admin:carAdministrativeOverview.integrityDoneDetail')
                         });
                       } catch (error) {
                         toast({
-                          title: "Check Failed",
-                          description: "Failed to run integrity check",
+                          title: t('admin:carAdministrativeOverview.integrityFailed'),
+                          description: t('admin:carAdministrativeOverview.integrityFailedDetail'),
                           variant: "destructive"
                         });
                       }
@@ -667,13 +693,13 @@ export function CARAdministrativeOverview() {
                         if (error) throw error;
                         
                         toast({
-                          title: "Optimization Complete",
-                          description: "Coverage analytics recalculated"
+                          title: t('admin:carAdministrativeOverview.optimizeDone'),
+                          description: t('admin:carAdministrativeOverview.optimizeDoneDetail')
                         });
                       } catch (error) {
                         toast({
-                          title: "Optimization Failed",
-                          description: "Failed to optimize performance",
+                          title: t('admin:carAdministrativeOverview.optimizeFailed'),
+                          description: t('admin:carAdministrativeOverview.optimizeFailedDetail'),
                           variant: "destructive"
                         });
                       }
@@ -705,13 +731,13 @@ export function CARAdministrativeOverview() {
                         await fetchCARStatistics();
                         
                         toast({
-                          title: "Bulk Verification Complete",
-                          description: "Auto-approved addresses linked to verified NAR records"
+                          title: t('admin:carAdministrativeOverview.bulkVerifyDone'),
+                          description: t('admin:carAdministrativeOverview.bulkVerifyDoneDetail')
                         });
                       } catch (error) {
                         toast({
-                          title: "Verification Failed",
-                          description: "Failed to run bulk verification",
+                          title: t('admin:carAdministrativeOverview.bulkVerifyFailed'),
+                          description: t('admin:carAdministrativeOverview.bulkVerifyFailedDetail'),
                           variant: "destructive"
                         });
                       }
@@ -732,13 +758,13 @@ export function CARAdministrativeOverview() {
                         if (error) throw error;
                         
                         toast({
-                          title: "Review Queue",
-                          description: `Found ${data?.length || 0} items requiring manual review`
+                          title: t('admin:carAdministrativeOverview.reviewQueueTitle'),
+                          description: t('admin:carAdministrativeOverview.reviewQueueCount', { count: data?.length || 0 })
                         });
                       } catch (error) {
                         toast({
-                          title: "Failed to Load",
-                          description: "Failed to load review queue",
+                          title: t('admin:carAdministrativeOverview.reviewQueueTitle'),
+                          description: t('admin:carAdministrativeOverview.reviewQueueFailed'),
                           variant: "destructive"
                         });
                       }

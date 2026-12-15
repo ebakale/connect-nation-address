@@ -736,6 +736,11 @@
     "hint": "Escriba un UAC, un número de orden o de incidente, o un nombre. {{shortcut}} abre la búsqueda desde cualquier lugar."
   },
   "myWork": {
+    "registryFigures": "El registro de un vistazo",
+    "narAddresses": "Direcciones registradas",
+    "carAddresses": "Direcciones de ciudadanos",
+    "publishedAddresses": "Direcciones publicadas",
+    "figuresInArea": "En {{area}}",
     "heading": "Pendiente para usted",
     "intro": "Todo lo pendiente en sus áreas, primero lo más antiguo y urgente.",
     "summary_one": "Tiene {{count}} elemento pendiente.",

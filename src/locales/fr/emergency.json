@@ -1528,7 +1528,7 @@
   "usingSearchAddress": "Adresse issue de la recherche",
   "disclaimer": "En envoyant, vous confirmez qu'il s'agit d'une urgence réelle.",
   "supervision": "Supervision",
-  "supervisionDescription": "Incidents, demandes de renfort, votre équipe et ses résultats.",
+  "supervisionDescription": "Les incidents et demandes de renfort du jour, et les résultats de votre zone.",
   "wholeCountry": "Tout le pays",
   "supervisionSections": {
     "today": "Aujourd'hui",

@@ -33,7 +33,7 @@ const fieldAgentSteps: OnboardingStep[] = [
 
 const adminSteps: OnboardingStep[] = [
   { icon: Sparkles, title: 'Welcome, Administrator', description: 'You have full access to manage the address system.' },
-  { icon: Shield, title: 'Admin Panel', description: 'Manage users, roles, and system configuration.', action: 'admin' },
+  { icon: Shield, title: 'Admin Panel', description: 'Manage users, roles, and system configuration.', action: 'admin-panel' },
   { icon: BarChart3, title: 'Analytics', description: 'View system-wide statistics, coverage maps, and trends.', action: 'analytics' },
   { icon: CheckCircle, title: 'Verification Queue', description: 'Review and approve pending address submissions.', action: 'verification-queue' },
 ];
@@ -47,7 +47,7 @@ const verifierSteps: OnboardingStep[] = [
 const registrarSteps: OnboardingStep[] = [
   { icon: Sparkles, title: 'Welcome, Registrar', description: 'You manage the official address registry for your jurisdiction.' },
   { icon: Building2, title: 'Registrar Dashboard', description: 'View your jurisdiction overview and pending tasks.', action: 'registrar-dashboard' },
-  { icon: CheckCircle, title: 'Publishing Queue', description: 'Review verified addresses and publish them to the national registry.', action: 'publishing-queue' },
+  { icon: CheckCircle, title: 'Publishing Queue', description: 'Review verified addresses and publish them to the national registry.', action: 'registrar-dashboard' },
 ];
 
 export const OnboardingWalkthrough = ({ onNavigate }: { onNavigate?: (view: string) => void }) => {

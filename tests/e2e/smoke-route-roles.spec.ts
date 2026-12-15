@@ -64,9 +64,13 @@ test.describe('Smoke: role-restricted pages', () => {
     await page.goto('/police');
     await expect(menuLink(page, 'Supervision')).toHaveAttribute('aria-current', 'page');
     await expect(page.getByText('Whole country').first()).toBeVisible();
-    for (const name of ['Police staff', 'Settings', 'Audit log']) {
+    for (const name of ['Settings', 'Audit log']) {
       await expect(page.getByRole('tab', { name })).toBeVisible();
     }
+    // Police staff accounts are on Units & staff
+    await expect(page.getByRole('tab', { name: 'Police staff' })).toHaveCount(0);
+    await menuLink(page, 'Units & staff').first().click();
+    await expect(page.getByRole('tab', { name: 'Accounts' })).toBeVisible();
   });
 
   test('old links to the supervisor pages open Supervision', async ({ page }) => {
@@ -80,7 +84,12 @@ test.describe('Smoke: role-restricted pages', () => {
   test('a supervisor can open unit and officer management', async ({ page }) => {
     await signInAs(page, ['police_supervisor']);
     await page.goto('/units-profiles');
-    await expect(page.getByRole('banner').getByRole('heading', { name: 'Unit Management' })).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('heading', { name: 'Units & staff' })).toBeVisible();
+    for (const name of ['Units', 'My team', 'Officers']) {
+      await expect(page.getByRole('tab', { name, exact: true })).toBeVisible();
+    }
+    // A city supervisor does not manage accounts
+    await expect(page.getByRole('tab', { name: 'Accounts' })).toHaveCount(0);
     await expect(accessDenied(page)).toHaveCount(0);
   });
 });

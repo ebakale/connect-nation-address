@@ -3,9 +3,9 @@
 import { useMemo } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useQueries } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { ChevronRight, Inbox, RefreshCw } from 'lucide-react';
+import { ChevronRight, Database, Globe, Home, Inbox, RefreshCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,7 +14,8 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useStaffMenuState } from '@/hooks/useStaffMenu';
-import { hasStaffWork } from '@/lib/staffMenu';
+import { hasRegistryWork, hasStaffWork } from '@/lib/staffMenu';
+import { supabase } from '@/integrations/supabase/client';
 import { buildWorkQueues, type WorkContext, type WorkItem, type WorkQueue, type WorkQueueResult } from '@/lib/myWork';
 import { cn } from '@/lib/utils';
 
@@ -73,6 +74,8 @@ const MyWorkPage = () => {
           </Button>
         </div>
 
+        {hasRegistryWork(areas) && <RegistryFigures />}
+
         {queues.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
@@ -89,6 +92,52 @@ const MyWorkPage = () => {
         )}
       </div>
     </StaffLayout>
+  );
+};
+
+// Totals for the registry, for people who work in it (this used to be on the Overview page).
+// Staff limited to an area see that area's figures.
+const RegistryFigures = () => {
+  const { t } = useTranslation(['common']);
+  const { roles, roleMetadata } = useUserRole();
+  const national = roles.includes('admin') || roles.includes('ndaa_admin');
+  const scope = national ? undefined : roleMetadata.find((m) => ['city', 'region', 'province'].includes(m.scope_type));
+  const { data, isError } = useQuery({
+    queryKey: ['my-work', 'registry-figures', scope?.scope_type, scope?.scope_value],
+    queryFn: async () => {
+      const { data, error } = await supabase.functions.invoke('unified-address-statistics', {
+        body: scope ? { scope_type: scope.scope_type, scope_value: scope.scope_value } : {},
+      });
+      if (error) throw error;
+      return data as { totalNARAddresses?: number; totalCARAddresses?: number; publishedAddresses?: number };
+    },
+    staleTime: REFRESH_MS,
+  });
+  if (isError) return null;
+  const figures = [
+    { key: 'narAddresses', icon: Database, value: data?.totalNARAddresses },
+    { key: 'carAddresses', icon: Home, value: data?.totalCARAddresses },
+    { key: 'publishedAddresses', icon: Globe, value: data?.publishedAddresses },
+  ];
+  return (
+    <section aria-label={t('myWork.registryFigures')} data-testid="registry-figures">
+      <h3 className="mb-2 text-sm font-medium text-muted-foreground">
+        {t('myWork.registryFigures')}{scope ? ` · ${t('myWork.figuresInArea', { area: scope.scope_value })}` : ''}
+      </h3>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {figures.map(({ key, icon: Icon, value }) => (
+          <Card key={key}>
+            <CardContent className="flex items-center gap-3 p-4">
+              <Icon className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <div>
+                <p className="text-xs text-muted-foreground">{t(`myWork.${key}`)}</p>
+                {data ? <p className="text-xl font-bold">{(value ?? 0).toLocaleString()}</p> : <Skeleton className="mt-1 h-6 w-16" />}
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </section>
   );
 };
 
