@@ -528,7 +528,14 @@
       "swat": "SWAT Team",
       "emergency": "Emergency Response Unit",
       "special": "Special Operations Unit",
-      "dispatch": "Dispatch Unit"
+      "dispatch": "Dispatch Unit",
+      "fireEngine": "Fire engine",
+      "fireRescue": "Rescue unit",
+      "waterTanker": "Water tanker",
+      "fireCommand": "Fire command",
+      "ambulance": "Ambulance",
+      "advancedAmbulance": "Advanced life support ambulance",
+      "rapidMedical": "Rapid medical car"
     },
     "statuses": {
       "available": "Available",
@@ -1736,5 +1743,69 @@
       "badCoordinates": "The map position should be two numbers, latitude then longitude, such as 3.7500, 8.7833.",
       "failed": "The incident could not be created. Try again."
     }
+  },
+
+  "responseServices": {
+    "label": "Service",
+    "unitType": "Type of unit",
+    "names": {
+      "police": "Police",
+      "fire": "Fire brigade",
+      "ambulance": "Ambulance service"
+    },
+    "short": {
+      "police": "Police",
+      "fire": "Fire",
+      "ambulance": "Ambulance"
+    },
+    "suggested": "Suggested for this emergency: {{services}}",
+    "responderRole": "Responder",
+    "createUnit": "Create unit",
+    "createUnitHint": "A police, fire brigade or ambulance unit, dispatched from this centre.",
+    "editUnit": "Edit unit",
+    "editUnitHint": "Update the unit's service, type, coverage and radio.",
+    "deleteUnit": "Delete unit",
+    "deleteUnitConfirm": "Delete the unit \"{{name}}\"? This cannot be undone.",
+    "unitCreated": "Unit created",
+    "unitCreateFailed": "Couldn't create the unit",
+    "unitUpdated": "Unit updated",
+    "unitUpdateFailed": "Couldn't update the unit",
+    "unitDeleted": "Unit deleted",
+    "unitDeleteFailed": "Couldn't delete the unit"
+  },
+
+  "merge": {
+    "title": "Same emergency",
+    "possibleDuplicate": "Possible duplicate",
+    "suggestionRule": "same type, within 500 m and 30 minutes",
+    "distance": "{{metres}} m away",
+    "mergeThisInto": "Merge this report into {{number}}",
+    "mergeHere": "Merge {{number}} into this one",
+    "otherLabel": "Merge this report into another incident",
+    "mergeButton": "Merge",
+    "notFound": "No incident with that number.",
+    "notOpen": "{{number}} is closed or already merged.",
+    "confirmTitle": "Merge {{duplicate}} into {{main}}?",
+    "confirmClosed": "{{duplicate}} is closed as merged. Its caller details, message and location stay on it, listed under the main incident.",
+    "confirmUnits": "Its units move to {{main}}, which keeps the more urgent priority.",
+    "confirmReporter": "Its reporter is told and gets the updates for {{main}}.",
+    "confirmUndo": "You can undo this while the main incident is open.",
+    "reasonLabel": "Reason (optional)",
+    "confirmButton": "Merge reports",
+    "cancel": "Cancel",
+    "merged": "{{duplicate}} merged into {{main}}",
+    "failed": "Couldn't change the merge",
+    "mergedInto": "This report was merged into {{number}}.",
+    "mergedBadge": "Merged",
+    "reasonShown": "Reason: {{reason}}",
+    "followsMain": "Its reporter gets the updates for that incident.",
+    "mainClosed": "The main incident is closed: the merge can no longer be undone.",
+    "reportsHere_one": "{{count}} other report of this emergency",
+    "reportsHere_other": "{{count}} other reports of this emergency",
+    "caller": "Caller: {{contact}}",
+    "undo": "Undo merge",
+    "undoTitle": "Undo the merge of {{number}}?",
+    "undoText": "The report reopens as it was, with its units, and its reporter no longer gets the main incident's updates.",
+    "undone": "{{number}} is a separate report again"
   }
 }

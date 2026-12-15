@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Edit, Save, X, Users } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
+import { serviceOf, servicesFor, sortUnitsFor } from '@/lib/emergencyServices';
 
 export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) => {
   const {
@@ -32,6 +33,9 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
     unitNames,
     userNames,
   } = view;
+  // Fire units for fires, ambulances for medical calls: the services this emergency calls for come first
+  const suggested = servicesFor(incident.emergency_type);
+  const unitChoices = sortUnitsFor(availableUnits.filter((unit) => !editData.assigned_units.includes(unit.unit_code)), incident.emergency_type);
   return (
     <Card>
       <CardHeader>
@@ -123,11 +127,13 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
                       <SelectValue placeholder={t('incidentDetails.selectUnitToAssign')} />
                     </SelectTrigger>
                      <SelectContent className="bg-background border border-input z-50">
-                       {availableUnits
-                         .filter(unit => !editData.assigned_units.includes(unit.unit_code))
+                       {unitChoices
                          .map((unit) => (
                            <SelectItem key={unit.unit_code} value={unit.unit_code}>
                              <div className="flex items-center gap-2">
+                               <Badge variant={suggested.includes(serviceOf(unit)) ? 'default' : 'outline'} className="text-xs">
+                                 {t(`responseServices.short.${serviceOf(unit)}`)}
+                               </Badge>
                                <span className="font-medium">{unit.unit_code}</span>
                                <span className="text-muted-foreground">- {unit.unit_name}</span>
                                <Badge variant={unit.status === 'available' ? 'default' : 'secondary'} className="text-xs">
@@ -140,6 +146,9 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
                   </Select>
                   <Button onClick={addUnit} size="sm" disabled={!newUnit} className="whitespace-nowrap w-full sm:w-auto">{t('add')}</Button>
                 </div>
+                <p className="text-xs text-muted-foreground">
+                  {t('responseServices.suggested', { services: suggested.map((s) => t(`responseServices.names.${s}`)).join(', ') })}
+                </p>
                <div className="flex flex-wrap gap-2">
                  {editData.assigned_units.map((unit, index) => (
                    <Badge key={index} variant="outline" className="cursor-pointer"

@@ -13,6 +13,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
+import { serviceOf, unitTypeKey } from '@/lib/emergencyServices';
 import { useTranslation } from 'react-i18next';
 
 interface OfficerInfo {
@@ -33,6 +34,7 @@ interface UnitInfo {
   unit_code: string;
   unit_name: string;
   unit_type: string;
+  service?: string | null;
   status: string;
   radio_frequency?: string | null;
   vehicle_id?: string | null;
@@ -450,9 +452,10 @@ export const UnitsOverview: React.FC<UnitsOverviewProps> = ({ onClose }) => {
                       {unit.unit_code}
                     </CardTitle>
                     <p className="text-sm text-muted-foreground font-medium">{unit.unit_name}</p>
-                    <div className="flex gap-2 mt-2">
+                    <div className="flex flex-wrap gap-2 mt-2">
+                       <Badge variant="secondary">{t(`responseServices.names.${serviceOf(unit)}`)}</Badge>
                        <Badge variant="outline">
-                         {t(`unitManagement.unitTypes.${unit.unit_type}`, { defaultValue: unit.unit_type.charAt(0).toUpperCase() + unit.unit_type.slice(1) })}
+                         {t(`unitManagement.unitTypes.${unitTypeKey(unit.unit_type)}`, { defaultValue: unit.unit_type.charAt(0).toUpperCase() + unit.unit_type.slice(1) })}
                        </Badge>
                       <Badge variant={getStatusBadgeVariant(unit.status)}>
                         {t(`unitsOverview.unitStatus.${unit.status}`, { defaultValue: unit.status.charAt(0).toUpperCase() + unit.status.slice(1) })}

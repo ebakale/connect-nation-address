@@ -659,7 +659,7 @@
       "objective": "Navigate to incident, manage response, and capture evidence with GPS data",
       "presenterNotes": "Field officers have everything they need on mobile: navigation to exact coordinates, evidence capture with geolocation, status updates, and emergency backup requests. The \"Officer Down\" button provides critical safety functionality with immediate system-wide broadcast.",
       "actors": {
-        "officer": { "role": "Police Operator", "name": "Officer Miguel Rodríguez" },
+        "officer": { "role": "Responder", "name": "Officer Miguel Rodríguez" },
         "dispatcher": { "role": "Dispatcher", "name": "Elena García" }
       },
       "modules": ["PoliceDashboard (Field tab)", "UnitFieldDashboard", "Evidence Capture", "Navigation"],

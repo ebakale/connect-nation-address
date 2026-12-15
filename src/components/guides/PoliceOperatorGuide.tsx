@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Radio, MapPin, Camera, MessageSquare, AlertCircle, Navigation, ImagePlus, Ruler } from "lucide-react";
+import { Radio, MapPin, Camera, MessageSquare, AlertCircle, Navigation, ImagePlus, Ruler, Flame } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PoliceOperatorGuide() {
@@ -415,6 +415,15 @@ export function PoliceOperatorGuide() {
 
           <p className="mt-4 text-sm text-muted-foreground">{t('guides.policeOperator.viewYourPerformanceStatisticsIn')}</p>
         </div>
+      </Card>
+
+      {/* Responders of every service */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Flame className="h-5 w-5" />
+          {t('guides.policeOperator.responderTitle')}
+        </h2>
+        <p>{t('guides.policeOperator.responderAllServices')}</p>
       </Card>
 
       {/* Support */}

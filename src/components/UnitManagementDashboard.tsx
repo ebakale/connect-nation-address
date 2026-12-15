@@ -11,6 +11,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
+import { serviceOf, unitTypeKey } from '@/lib/emergencyServices';
+import { UnitServiceFields } from '@/components/emergency/UnitServiceFields';
 import { useTranslation } from 'react-i18next';
 import { 
   Users, MapPin, Radio, Car, Crown, User, Plus, Edit, 
@@ -23,6 +25,7 @@ interface EmergencyUnit {
   unit_code: string;
   unit_name: string;
   unit_type: string;
+  service?: string | null;
   status: string;
   radio_frequency?: string | null;
   vehicle_id?: string | null;
@@ -79,6 +82,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     unit_code: '',
     unit_name: '',
     unit_type: 'patrol',
+    service: 'police',
     radio_frequency: '',
     vehicle_id: ''
   });
@@ -93,6 +97,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     unit_code: '',
     unit_name: '',
     unit_type: 'patrol',
+    service: 'police',
     radio_frequency: '',
     vehicle_id: ''
   });
@@ -208,6 +213,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           unit_code: newUnit.unit_code,
           unit_name: newUnit.unit_name,
           unit_type: newUnit.unit_type,
+          service: newUnit.service,
           radio_frequency: newUnit.radio_frequency || null,
           vehicle_id: newUnit.vehicle_id || null,
           coverage_city: userCity, // Set coverage city based on supervisor's scope
@@ -224,6 +230,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
         unit_code: '',
         unit_name: '',
         unit_type: 'patrol',
+        service: 'police',
         radio_frequency: '',
         vehicle_id: ''
       });
@@ -345,6 +352,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           unit_code: editUnit.unit_code,
           unit_name: editUnit.unit_name,
           unit_type: editUnit.unit_type,
+          service: editUnit.service,
           radio_frequency: editUnit.radio_frequency || null,
           vehicle_id: editUnit.vehicle_id || null
         })
@@ -376,6 +384,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
       unit_code: unit.unit_code,
       unit_name: unit.unit_name,
       unit_type: unit.unit_type,
+      service: serviceOf(unit),
       radio_frequency: unit.radio_frequency || '',
       vehicle_id: unit.vehicle_id || ''
     });
@@ -486,24 +495,11 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                   placeholder="UNIT-001"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="unit_type">{t('unitManagement.unitType')}</Label>
-                <Select
-                  value={newUnit.unit_type}
-                  onValueChange={(value) => setNewUnit({ ...newUnit, unit_type: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="patrol">{t('unitManagement.unitTypes.patrol')}</SelectItem>
-                    <SelectItem value="rapid_response">{t('unitManagement.rapidResponseTeam')}</SelectItem>
-                    <SelectItem value="traffic">{t('unitManagement.unitTypes.traffic')}</SelectItem>
-                    <SelectItem value="investigation">{t('unitManagement.unitTypes.investigation')}</SelectItem>
-                    <SelectItem value="special">{t('unitManagement.unitTypes.special')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+              <UnitServiceFields
+                idPrefix="create"
+                value={newUnit}
+                onChange={(next) => setNewUnit({ ...newUnit, ...next })}
+              />
               <div className="space-y-2">
                 <Label htmlFor="vehicle_id">{t('unitManagement.vehicleId')}</Label>
                 <Input
@@ -556,24 +552,11 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                   placeholder="UNIT-001"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="edit_unit_type">{t('unitManagement.unitType')}</Label>
-                <Select
-                  value={editUnit.unit_type}
-                  onValueChange={(value) => setEditUnit({ ...editUnit, unit_type: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="patrol">{t('unitManagement.unitTypes.patrol')}</SelectItem>
-                    <SelectItem value="rapid_response">{t('unitManagement.rapidResponseTeam')}</SelectItem>
-                    <SelectItem value="traffic">{t('unitManagement.unitTypes.traffic')}</SelectItem>
-                    <SelectItem value="investigation">{t('unitManagement.unitTypes.investigation')}</SelectItem>
-                    <SelectItem value="special">{t('unitManagement.unitTypes.special')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+              <UnitServiceFields
+                idPrefix="edit"
+                value={editUnit}
+                onChange={(next) => setEditUnit({ ...editUnit, ...next })}
+              />
               <div className="space-y-2">
                 <Label htmlFor="edit_vehicle_id">{t('unitManagement.vehicleId')}</Label>
                 <Input
@@ -692,8 +675,9 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                       </div>
                       
                       <div className="flex items-center gap-3">
+                        <Badge variant="secondary">{t(`emergency:responseServices.short.${serviceOf(unit)}`)}</Badge>
                         <Badge variant="outline">
-                          {t(`unitManagement.unitTypes.${unit.unit_type}`, { defaultValue: unit.unit_type.charAt(0).toUpperCase() + unit.unit_type.slice(1).replace('_', ' ') })}
+                          {t(`emergency:unitManagement.unitTypes.${unitTypeKey(unit.unit_type)}`, { defaultValue: unit.unit_type.charAt(0).toUpperCase() + unit.unit_type.slice(1).replace('_', ' ') })}
                         </Badge>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Users className="h-4 w-4" />

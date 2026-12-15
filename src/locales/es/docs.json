@@ -788,7 +788,15 @@
       "monitorUnitProgressOnMap": "Seguir el avance de la unidad en el mapa",
       "redirectUnitsIfRouteIssues": "Redirigir las unidades si hay problemas en la ruta",
       "needHelp": "¿Necesita ayuda?",
-      "contactYourSupervisorOrSystem": "Contacte con su supervisor o con el administrador del sistema para obtener ayuda con la gestión de emergencias."
+      "contactYourSupervisorOrSystem": "Contacte con su supervisor o con el administrador del sistema para obtener ayuda con la gestión de emergencias.",
+      "servicesTitle": "Policía, bomberos y ambulancias",
+      "servicesWho": "Las unidades de policía, bomberos y ambulancias se despachan todas desde aquí.",
+      "servicesSuggested": "Al asignar unidades, aparecen primero los servicios que pide la emergencia: bomberos y ambulancias para un incendio, ambulancias para una urgencia médica, ambulancias y policía para un accidente. Puede enviar cualquier unidad igualmente.",
+      "mergeTitle": "Varios avisos de una misma emergencia",
+      "mergeFlag": "Los avisos abiertos del mismo tipo a menos de 500 m y 30 minutos entre sí se marcan como \"Posible duplicado\".",
+      "mergeHow": "En los detalles del incidente, en \"Misma emergencia\", fusione el aviso de más en el incidente principal, o en otro incidente por su número.",
+      "mergeEffect": "El aviso de más se cierra como fusionado. Sus unidades pasan al incidente principal, que conserva la prioridad más urgente. Se avisa a quien lo comunicó, que recibe las novedades del incidente principal.",
+      "mergeUndo": "¿Se equivocó? Deshaga la fusión mientras el incidente principal siga abierto."
     },
     "ndaAdmin": {
       "ndaaAdminUserGuide": "Guía del administrador NDAA",
@@ -942,7 +950,7 @@
       "forTechnicalAssistanceOrEscalations": "Para asistencia técnica o incidencias graves, contacte con el equipo de desarrollo del sistema. Para cuestiones de política, consulte a la dirección de la NDAA."
     },
     "policeOperator": {
-      "policeOperatorFieldUnitUser": "Guía del operador de policía (unidad de campo)",
+      "policeOperatorFieldUnitUser": "Guía del interviniente (unidad de campo)",
       "completeGuideForRespondingTo": "Guía completa para responder a incidentes y gestionar las operaciones de campo",
       "gettingStarted": "Primeros pasos",
       "yourRole": "Su función:",
@@ -1185,7 +1193,9 @@
       "viewYourPerformanceStatisticsIn": "Consulte sus estadísticas en el panel Rendimiento de la unidad",
       "needHelp": "¿Necesita ayuda?",
       "contactYourUnitLeadSupervisor": "Contacte con su jefe de unidad, su supervisor o el despacho para obtener apoyo y orientación operativa.",
-      "supervisorsAdmins": "Supervisores y administradores"
+      "supervisorsAdmins": "Supervisores y administradores",
+      "responderTitle": "Intervinientes de todos los servicios",
+      "responderAllServices": "El rol de Interviniente es para el personal de campo de la policía, los bomberos y las ambulancias. El servicio de su unidad aparece en su unidad."
     },
     "policeSupervisor": {
       "policeSupervisorUserGuide": "Guía del supervisor de policía",
@@ -1218,7 +1228,7 @@
       "designateUnitLead": "Designe al jefe de la unidad",
       "saveUnitBecomesActive": "Guarde; la unidad queda activa",
       "assigningOfficersToUnits": "Asignación de agentes a unidades:",
-      "onlyPoliceOperatorsCanBe": "Solo los operadores de policía pueden asignarse a unidades",
+      "onlyPoliceOperatorsCanBe": "Solo los intervinientes pueden asignarse a unidades",
       "dispatchersAndSupervisorsHaveSystem": "Los despachadores y supervisores tienen acceso a todo el sistema",
       "setOfficerRoleOfficerOr": "Defina el rol del agente: agente o jefe de unidad",
       "officersSeeOnlyTheirUnit": "Los agentes solo ven los incidentes de su unidad",
@@ -1384,7 +1394,10 @@
       "supervisionPageIntro": "Su trabajo está en una sola página, Supervisión: los incidentes y solicitudes de refuerzo del día, su equipo y las cifras de rendimiento.",
       "supervisorScope": "Un supervisor cubre una ciudad o región, o todo el país. Un supervisor nacional (antes llamado administrador policial) ve todas las ciudades y además tiene:",
       "countryWideStaff": "Personal policial: dar de alta a agentes, despachadores y supervisores, y cambiar o retirar sus roles policiales. Los demás roles siguen en manos de los administradores del sistema.",
-      "countryWideSettings": "La configuración y el registro de auditoría del módulo policial."
+      "countryWideSettings": "La configuración y el registro de auditoría del módulo policial.",
+      "servicesTitle": "Unidades de bomberos y ambulancias",
+      "servicesUnits": "Al crear una unidad, elija su servicio (policía, bomberos o ambulancias) y su tipo. El personal de todos los servicios entra con el rol de Interviniente.",
+      "mergeSupervisor": "Los supervisores fusionan avisos y deshacen fusiones, igual que los despachadores. Cada fusión y cada anulación queda en el historial de ambos incidentes."
     },
     "postalAgent": {
       "postalDeliveryAgentUserGuide": "Guía del agente de entrega postal",

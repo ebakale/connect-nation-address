@@ -8,10 +8,12 @@ const corsHeaders = {
 
 interface NotificationRequest {
   incidentId: string;
-  type: 'acknowledgment' | 'status_update' | 'resolution';
+  type: 'acknowledgment' | 'status_update' | 'resolution' | 'merged';
   oldStatus?: string;
   newStatus?: string;
   message?: string;
+  /** Set when this report was merged into another incident: updates are about that one */
+  mainIncidentNumber?: string;
 }
 
 serve(async (req) => {
@@ -28,7 +30,7 @@ serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    const { incidentId, type, oldStatus, newStatus, message }: NotificationRequest = await req.json();
+    const { incidentId, type, oldStatus, newStatus, message, mainIncidentNumber }: NotificationRequest = await req.json();
 
     console.log(`Processing ${type} notification for incident ${incidentId}`);
 
@@ -112,8 +114,22 @@ If you have any follow-up questions or concerns about this incident, please cont
         priority = 2; // Higher priority for resolution notifications
         break;
 
+      case 'merged':
+        title = `Report Joined - ${incident.incident_number}`;
+        notificationMessage = `Several people reported the same emergency. Your report ${incident.incident_number} has been joined with incident ${mainIncidentNumber ?? ''}, which emergency services are already handling.
+
+You will receive the updates for incident ${mainIncidentNumber ?? ''}. Thank you for your report.`;
+        break;
+
       default:
         throw new Error(`Unknown notification type: ${type}`);
+    }
+
+    // A merged report: the update is about the incident it joined
+    if (mainIncidentNumber && type !== 'merged') {
+      notificationMessage = `Your report ${incident.incident_number} was joined with incident ${mainIncidentNumber}.
+
+${notificationMessage.replaceAll(incident.incident_number, mainIncidentNumber)}`;
     }
 
     // Create in-app notification only for registered users
@@ -154,7 +170,13 @@ If you have any follow-up questions or concerns about this incident, please cont
       
       const smsMessage = `${title}
 
-${type === 'acknowledgment' 
+${type === 'merged'
+  ? `Your report #${incident.incident_number} was joined with incident #${mainIncidentNumber ?? ''}, already being handled. You will receive its updates.`
+  : mainIncidentNumber && type === 'status_update'
+  ? `Incident #${mainIncidentNumber} (your report #${incident.incident_number}) status: ${newStatus?.toUpperCase()}. ${getStatusDescription(newStatus || incident.status)}`
+  : mainIncidentNumber
+  ? `Incident #${mainIncidentNumber} (your report #${incident.incident_number}) has been resolved. Thank you for your report.`
+  : type === 'acknowledgment' 
   ? `Your emergency report has been received. Incident #${incident.incident_number}. Emergency services are responding.`
   : type === 'status_update'
   ? `Incident #${incident.incident_number} status: ${newStatus?.toUpperCase()}. ${getStatusDescription(newStatus || incident.status)}`

@@ -533,7 +533,14 @@
       "swat": "Equipo SWAT",
       "emergency": "Unidad de Respuesta de Emergencia",
       "special": "Unidad de Operaciones Especiales",
-      "dispatch": "Unidad de Despacho"
+      "dispatch": "Unidad de Despacho",
+      "fireEngine": "Autobomba",
+      "fireRescue": "Unidad de rescate",
+      "waterTanker": "Camión cisterna",
+      "fireCommand": "Mando de bomberos",
+      "ambulance": "Ambulancia",
+      "advancedAmbulance": "Ambulancia de soporte vital avanzado",
+      "rapidMedical": "Vehículo médico de intervención rápida"
     },
     "statuses": {
       "available": "Disponible",
@@ -1736,5 +1743,69 @@
       "badCoordinates": "La posición debe ser dos números, latitud y longitud, por ejemplo 3.7500, 8.7833.",
       "failed": "No se pudo crear el incidente. Inténtelo de nuevo."
     }
+  },
+
+  "responseServices": {
+    "label": "Servicio",
+    "unitType": "Tipo de unidad",
+    "names": {
+      "police": "Policía",
+      "fire": "Bomberos",
+      "ambulance": "Servicio de ambulancias"
+    },
+    "short": {
+      "police": "Policía",
+      "fire": "Bomberos",
+      "ambulance": "Ambulancia"
+    },
+    "suggested": "Recomendado para esta emergencia: {{services}}",
+    "responderRole": "Interviniente",
+    "createUnit": "Crear unidad",
+    "createUnitHint": "Una unidad de policía, bomberos o ambulancia, despachada desde este centro.",
+    "editUnit": "Editar unidad",
+    "editUnitHint": "Actualice el servicio, el tipo, la cobertura y la radio de la unidad.",
+    "deleteUnit": "Eliminar unidad",
+    "deleteUnitConfirm": "¿Eliminar la unidad \"{{name}}\"? No se puede deshacer.",
+    "unitCreated": "Unidad creada",
+    "unitCreateFailed": "No se pudo crear la unidad",
+    "unitUpdated": "Unidad actualizada",
+    "unitUpdateFailed": "No se pudo actualizar la unidad",
+    "unitDeleted": "Unidad eliminada",
+    "unitDeleteFailed": "No se pudo eliminar la unidad"
+  },
+
+  "merge": {
+    "title": "Misma emergencia",
+    "possibleDuplicate": "Posible duplicado",
+    "suggestionRule": "mismo tipo, a menos de 500 m y 30 minutos",
+    "distance": "a {{metres}} m",
+    "mergeThisInto": "Fusionar este aviso en {{number}}",
+    "mergeHere": "Fusionar {{number}} en este",
+    "otherLabel": "Fusionar este aviso en otro incidente",
+    "mergeButton": "Fusionar",
+    "notFound": "No hay ningún incidente con ese número.",
+    "notOpen": "{{number}} está cerrado o ya fusionado.",
+    "confirmTitle": "¿Fusionar {{duplicate}} en {{main}}?",
+    "confirmClosed": "{{duplicate}} se cierra como fusionado. Sus datos de contacto, mensaje y ubicación se conservan y aparecen en el incidente principal.",
+    "confirmUnits": "Sus unidades pasan a {{main}}, que conserva la prioridad más urgente.",
+    "confirmReporter": "Se avisa a quien lo comunicó, que recibirá las novedades de {{main}}.",
+    "confirmUndo": "Puede deshacerlo mientras el incidente principal siga abierto.",
+    "reasonLabel": "Motivo (opcional)",
+    "confirmButton": "Fusionar avisos",
+    "cancel": "Cancelar",
+    "merged": "{{duplicate}} fusionado en {{main}}",
+    "failed": "No se pudo cambiar la fusión",
+    "mergedInto": "Este aviso se fusionó en {{number}}.",
+    "mergedBadge": "Fusionado",
+    "reasonShown": "Motivo: {{reason}}",
+    "followsMain": "Quien lo comunicó recibe las novedades de ese incidente.",
+    "mainClosed": "El incidente principal está cerrado: la fusión ya no se puede deshacer.",
+    "reportsHere_one": "{{count}} aviso más de esta emergencia",
+    "reportsHere_other": "{{count}} avisos más de esta emergencia",
+    "caller": "Llamante: {{contact}}",
+    "undo": "Deshacer fusión",
+    "undoTitle": "¿Deshacer la fusión de {{number}}?",
+    "undoText": "El aviso se reabre como estaba, con sus unidades, y quien lo comunicó deja de recibir las novedades del incidente principal.",
+    "undone": "{{number}} vuelve a ser un aviso separado"
   }
 }

@@ -5,6 +5,7 @@ import { IncidentHeader } from './incident-detail-dialog/IncidentHeader';
 import { AddNoteCard } from './incident-detail-dialog/AddNoteCard';
 import { EmergencyInfoCard } from './incident-detail-dialog/EmergencyInfoCard';
 import { AssignmentCard } from './incident-detail-dialog/AssignmentCard';
+import { MergeCard } from './incident-detail-dialog/MergeCard';
 import { EvidenceCard } from './incident-detail-dialog/EvidenceCard';
 import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionButtons';
 import { TimelineCard } from './incident-detail-dialog/TimelineCard';
@@ -29,6 +30,9 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
         incidentNumber={incident.incident_number}
         onEvidenceUploaded={() => setEvidenceRefresh(prev => prev + 1)}
       />
+
+      {/* Several reports of the same emergency */}
+      <MergeCard incident={incident} onChanged={props.onUpdate} />
 
       {/* Add Note Section - Available for all incidents including resolved */}
       <AddNoteCard view={view} />

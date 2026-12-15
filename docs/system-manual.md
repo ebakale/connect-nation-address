@@ -292,8 +292,8 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: Dispatch center jurisdiction
 **Primary Dashboard**: Police Dashboard (`/police`)
 
-#### 8. Police Operator
-**Purpose**: Field response and incident handling
+#### 8. Responder (police_operator)
+**Purpose**: Field response and incident handling, for crews of every service: police, fire brigade and ambulances. The role keeps its database name, `police_operator`; screens call it "Responder".
 
 **Permissions**:
 - ✅ View assigned incidents
@@ -697,6 +697,23 @@ The system provides a unified flow for all address-related requests:
    - Notify reporter (if applicable)
    - Archive incident data
 ```
+
+#### Fire Brigade and Ambulances
+
+Police, fire brigade and ambulance units are dispatched from the same dispatch centre.
+
+- **Services**: every unit has a service (`emergency_units.service`: `police`, `fire` or `ambulance`) and a type of unit for that service (fire engine, rescue unit, water tanker, fire command; ambulance, advanced life support ambulance, rapid medical car). Units that existed before services were added are police units.
+- **Suggested units**: when a dispatcher assigns units, the services the emergency calls for come first: fire brigade and ambulances for a fire or a rescue, ambulances for a medical call, ambulances and police for an accident, all three for a natural disaster, police otherwise. Any unit can still be sent.
+- **Crews**: field crews of every service use the Responder role (`police_operator`).
+
+#### Several Reports of One Emergency (Merging)
+
+When several people report the same emergency, the reports are merged into one incident.
+
+- **Possible duplicates**: open reports of the same type within 500 m and 30 minutes of each other are marked "Possible duplicate" in the incident list, and listed in the incident's details (`possible_duplicate_incidents()`).
+- **Merging** (dispatchers, supervisors and administrators; `merge_incidents()`): the extra report (the duplicate) is closed as merged and points to the main incident (`merged_into_id`). Its units move to the main incident, which keeps the more urgent priority. Its caller details, message and location stay on it and are listed under the main incident. Its reporter is told and from then on receives the main incident's status updates. A report into which others were merged cannot itself be merged away; merge the other incident into it instead.
+- **Undo** (`unmerge_incident()`): while the main incident is open, the report reopens with its previous status and units; units that came with it leave the main incident.
+- **History**: each merge and undo is recorded in `emergency_incident_merges` and in both incidents' activity logs. A merged report cannot be changed (status, units, priority) until the merge is undone; notes can still be added.
 
 **SLA**: 
 - Critical incidents: 3 minutes response

@@ -788,7 +788,15 @@
       "monitorUnitProgressOnMap": "Suivre la progression de l'unité sur la carte",
       "redirectUnitsIfRouteIssues": "Réorienter les unités en cas de problème d'itinéraire",
       "needHelp": "Besoin d'aide ?",
-      "contactYourSupervisorOrSystem": "Contactez votre superviseur ou l'administrateur système pour obtenir de l'aide sur la gestion des urgences."
+      "contactYourSupervisorOrSystem": "Contactez votre superviseur ou l'administrateur système pour obtenir de l'aide sur la gestion des urgences.",
+      "servicesTitle": "Police, pompiers et ambulances",
+      "servicesWho": "Les unités de police, de pompiers et d'ambulances sont toutes envoyées depuis ici.",
+      "servicesSuggested": "Quand vous affectez des unités, les services que demande l'urgence apparaissent en premier : pompiers et ambulances pour un incendie, ambulances pour une urgence médicale, ambulances et police pour un accident. Vous pouvez quand même envoyer n'importe quelle unité.",
+      "mergeTitle": "Plusieurs signalements d'une même urgence",
+      "mergeFlag": "Les signalements ouverts du même type à moins de 500 m et 30 minutes l'un de l'autre sont marqués « Doublon possible ».",
+      "mergeHow": "Dans les détails de l'incident, sous « Même urgence », fusionnez le signalement en trop dans l'incident principal, ou dans un autre incident par son numéro.",
+      "mergeEffect": "Le signalement en trop est clos comme fusionné. Ses unités passent à l'incident principal, qui garde la priorité la plus urgente. La personne qui l'a signalé est prévenue et reçoit les nouvelles de l'incident principal.",
+      "mergeUndo": "Une erreur ? Annulez la fusion tant que l'incident principal est ouvert."
     },
     "ndaAdmin": {
       "ndaaAdminUserGuide": "Guide de l'administrateur NDAA",
@@ -942,7 +950,7 @@
       "forTechnicalAssistanceOrEscalations": "Pour une assistance technique ou un problème grave, contactez l'équipe de développement du système. Pour les questions de politique, consultez la direction de la NDAA."
     },
     "policeOperator": {
-      "policeOperatorFieldUnitUser": "Guide de l'opérateur de police (unité de terrain)",
+      "policeOperatorFieldUnitUser": "Guide de l'intervenant (unité de terrain)",
       "completeGuideForRespondingTo": "Guide complet pour intervenir sur les incidents et gérer les opérations de terrain",
       "gettingStarted": "Premiers pas",
       "yourRole": "Votre rôle :",
@@ -1185,7 +1193,9 @@
       "viewYourPerformanceStatisticsIn": "Consultez vos statistiques dans le tableau de bord Performance de l'unité",
       "needHelp": "Besoin d'aide ?",
       "contactYourUnitLeadSupervisor": "Contactez votre chef d'unité, votre superviseur ou le centre de répartition pour obtenir un soutien opérationnel.",
-      "supervisorsAdmins": "Superviseurs et administrateurs"
+      "supervisorsAdmins": "Superviseurs et administrateurs",
+      "responderTitle": "Intervenants de tous les services",
+      "responderAllServices": "Le rôle Intervenant est destiné aux équipes de terrain de la police, des pompiers et des ambulances. Le service de votre unité figure sur votre unité."
     },
     "policeSupervisor": {
       "policeSupervisorUserGuide": "Guide du superviseur de police",
@@ -1218,7 +1228,7 @@
       "designateUnitLead": "Désignez le chef d'unité",
       "saveUnitBecomesActive": "Enregistrez ; l'unité devient active",
       "assigningOfficersToUnits": "Affectation des agents aux unités :",
-      "onlyPoliceOperatorsCanBe": "Seuls les opérateurs de police peuvent être affectés à une unité",
+      "onlyPoliceOperatorsCanBe": "Seuls les intervenants peuvent être affectés à une unité",
       "dispatchersAndSupervisorsHaveSystem": "Les répartiteurs et superviseurs ont accès à tout le système",
       "setOfficerRoleOfficerOr": "Définissez le rôle de l'agent : agent ou chef d'unité",
       "officersSeeOnlyTheirUnit": "Les agents ne voient que les incidents de leur unité",
@@ -1384,7 +1394,10 @@
       "supervisionPageIntro": "Votre travail est sur une seule page, Supervision : les incidents et demandes de renfort du jour, votre équipe et les chiffres de performance.",
       "supervisorScope": "Un superviseur couvre une ville ou une région, ou tout le pays. Un superviseur national (auparavant appelé administrateur de police) voit toutes les villes et dispose en plus de :",
       "countryWideStaff": "Personnel de police : ajouter des agents, des répartiteurs et des superviseurs, et modifier ou retirer leurs rôles de police. Les autres rôles restent aux administrateurs système.",
-      "countryWideSettings": "Les paramètres et le journal d'audit du module de police."
+      "countryWideSettings": "Les paramètres et le journal d'audit du module de police.",
+      "servicesTitle": "Unités de pompiers et d'ambulances",
+      "servicesUnits": "En créant une unité, choisissez son service (police, pompiers ou ambulances) et son type. Les équipes de tous les services se connectent avec le rôle Intervenant.",
+      "mergeSupervisor": "Les superviseurs fusionnent des signalements et annulent des fusions, comme les répartiteurs. Chaque fusion et chaque annulation est inscrite dans l'historique des deux incidents."
     },
     "postalAgent": {
       "postalDeliveryAgentUserGuide": "Guide de l'agent de livraison postale",

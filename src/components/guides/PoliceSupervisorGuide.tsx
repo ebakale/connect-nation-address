@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Shield, Users, BarChart, MapPin, Radio, ImageIcon } from "lucide-react";
+import { Shield, Users, BarChart, MapPin, Radio, ImageIcon, Flame } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PoliceSupervisorGuide() {
@@ -311,6 +311,18 @@ export function PoliceSupervisorGuide() {
             <li>{t('guides.policeSupervisor.countryWideSettings')}</li>
           </ul>
         </div>
+      </Card>
+
+      {/* Fire and ambulance units, and merging reports */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Flame className="h-5 w-5" />
+          {t('guides.policeSupervisor.servicesTitle')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.policeSupervisor.servicesUnits')}</li>
+          <li>{t('guides.policeSupervisor.mergeSupervisor')}</li>
+        </ul>
       </Card>
 
       <Card className="p-6 bg-muted">

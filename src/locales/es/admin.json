@@ -777,7 +777,7 @@
     "auditor": "Auditor - Acceso de cumplimiento y forense",
     "data_steward": "Administrador de Datos - Calidad de datos y análisis",
     "support": "Soporte/Mesa de Ayuda - Soporte al usuario y aprovisionamiento de cuentas",
-    "police_operator": "Operador de Policía - Respuesta de emergencia y gestión de incidentes",
+    "police_operator": "Interviniente - Respuesta en el terreno: policía, bomberos y ambulancias",
     "police_supervisor": "Supervisor de Policía - Supervisión de operaciones de emergencia",
     "police_dispatcher": "Despachador de Policía - Enrutamiento de llamadas de emergencia y coordinación",
     "dataCompleteness": "Completitud de datos",

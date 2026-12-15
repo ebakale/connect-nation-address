@@ -11,12 +11,15 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Radio, Users, Plus, Edit, Trash2, UserPlus, UserMinus, MapPin, Activity } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { UnitServiceFields } from '@/components/emergency/UnitServiceFields';
+import { serviceOf } from '@/lib/emergencyServices';
 
 interface EmergencyUnit {
   id: string;
   unit_name: string;
   unit_code: string;
   unit_type: string;
+  service?: string | null;
   status: string;
   coverage_region: string;
   coverage_city: string;
@@ -74,6 +77,7 @@ const UnitManagement: React.FC = () => {
     unit_name: '',
     unit_code: '',
     unit_type: 'patrol',
+    service: 'police',
     coverage_region: '',
     coverage_city: '',
     vehicle_id: '',
@@ -211,12 +215,13 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Police unit created successfully');
+      toast.success(t('emergency:responseServices.unitCreated'));
       setShowCreateDialog(false);
       setUnitForm({
         unit_name: '',
         unit_code: '',
         unit_type: 'patrol',
+    service: 'police',
         coverage_region: '',
         coverage_city: '',
         vehicle_id: '',
@@ -225,7 +230,7 @@ const UnitManagement: React.FC = () => {
       fetchUnits();
     } catch (error) {
       console.error('Error creating unit:', error);
-      toast.error('Failed to create police unit');
+      toast.error(t('emergency:responseServices.unitCreateFailed'));
     }
   };
 
@@ -240,13 +245,13 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Police unit updated successfully');
+      toast.success(t('emergency:responseServices.unitUpdated'));
       setShowEditDialog(false);
       setSelectedUnit(null);
       fetchUnits();
     } catch (error) {
       console.error('Error updating unit:', error);
-      toast.error('Failed to update police unit');
+      toast.error(t('emergency:responseServices.unitUpdateFailed'));
     }
   };
 
@@ -261,13 +266,13 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Police unit deleted successfully');
+      toast.success(t('emergency:responseServices.unitDeleted'));
       setShowDeleteDialog(false);
       setSelectedUnit(null);
       fetchUnits();
     } catch (error) {
       console.error('Error deleting unit:', error);
-      toast.error('Failed to delete police unit');
+      toast.error(t('emergency:responseServices.unitDeleteFailed'));
     }
   };
 
@@ -338,6 +343,7 @@ const UnitManagement: React.FC = () => {
       unit_name: unit.unit_name,
       unit_code: unit.unit_code,
       unit_type: unit.unit_type,
+      service: serviceOf(unit),
       coverage_region: unit.coverage_region || '',
       coverage_city: unit.coverage_city || '',
       vehicle_id: unit.vehicle_id || '',
@@ -386,8 +392,8 @@ const UnitManagement: React.FC = () => {
           </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Create Police Unit</DialogTitle>
-              <DialogDescription>Create a new police unit (patrol, rapid response, traffic, investigation)</DialogDescription>
+              <DialogTitle>{t('emergency:responseServices.createUnit')}</DialogTitle>
+              <DialogDescription>{t('emergency:responseServices.createUnitHint')}</DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -408,25 +414,11 @@ const UnitManagement: React.FC = () => {
                   placeholder="UNIT-001"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="unit_type">{t('emergency:unitManagement.policeUnitType')}</Label>
-                <Select value={unitForm.unit_type} onValueChange={(value) => setUnitForm({ ...unitForm, unit_type: value })}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="patrol">{t('emergency:unitManagement.unitTypes.patrol')}</SelectItem>
-                    <SelectItem value="rapid_response">{t('emergency:unitManagement.unitTypes.rapidResponse')}</SelectItem>
-                    <SelectItem value="traffic">{t('emergency:unitManagement.unitTypes.traffic')}</SelectItem>
-                    <SelectItem value="investigation">{t('emergency:unitManagement.unitTypes.investigation')}</SelectItem>
-                    <SelectItem value="k9">{t('emergency:unitManagement.unitTypes.k9')}</SelectItem>
-                    <SelectItem value="swat">{t('emergency:unitManagement.unitTypes.swat')}</SelectItem>
-                    <SelectItem value="emergency">{t('emergency:unitManagement.unitTypes.emergency')}</SelectItem>
-                    <SelectItem value="special">{t('emergency:unitManagement.unitTypes.special')}</SelectItem>
-                    <SelectItem value="dispatch">{t('emergency:unitManagement.unitTypes.dispatch')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+              <UnitServiceFields
+                idPrefix="create"
+                value={unitForm}
+                onChange={(next) => setUnitForm({ ...unitForm, ...next })}
+              />
               <div className="space-y-2">
                 <Label htmlFor="coverage_region">Coverage Region</Label>
                 <Select 
@@ -534,7 +526,7 @@ const UnitManagement: React.FC = () => {
                       <span className="truncate">{unit.unit_name} ({unit.unit_code})</span>
                     </CardTitle>
                     <CardDescription className="text-xs sm:text-sm">
-                      {t(`emergency:unitManagement.unitTypes.${normalizeUnitTypeKey(unit.unit_type)}`, { defaultValue: humanizeUnitType(unit.unit_type) })} {t('emergency:unitManagement.unit')} • 
+                      {t(`emergency:responseServices.names.${serviceOf(unit)}`)} · {t(`emergency:unitManagement.unitTypes.${normalizeUnitTypeKey(unit.unit_type)}`, { defaultValue: humanizeUnitType(unit.unit_type) })} • 
                       {unit.coverage_city}, {unit.coverage_region}
                     </CardDescription>
                   </div>
@@ -675,8 +667,8 @@ const UnitManagement: React.FC = () => {
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Police Unit</DialogTitle>
-            <DialogDescription>Update police unit information and settings</DialogDescription>
+            <DialogTitle>{t('emergency:responseServices.editUnit')}</DialogTitle>
+            <DialogDescription>{t('emergency:responseServices.editUnitHint')}</DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
@@ -695,25 +687,11 @@ const UnitManagement: React.FC = () => {
                 onChange={(e) => setUnitForm({ ...unitForm, unit_code: e.target.value })}
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit_unit_type">{t('emergency:unitManagement.policeUnitType')}</Label>
-              <Select value={unitForm.unit_type} onValueChange={(value) => setUnitForm({ ...unitForm, unit_type: value })}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="patrol">{t('emergency:unitManagement.unitTypes.patrol')}</SelectItem>
-                  <SelectItem value="rapid_response">{t('emergency:unitManagement.unitTypes.rapidResponse')}</SelectItem>
-                  <SelectItem value="traffic">{t('emergency:unitManagement.unitTypes.traffic')}</SelectItem>
-                  <SelectItem value="investigation">{t('emergency:unitManagement.unitTypes.investigation')}</SelectItem>
-                  <SelectItem value="k9">{t('emergency:unitManagement.unitTypes.k9')}</SelectItem>
-                  <SelectItem value="swat">{t('emergency:unitManagement.unitTypes.swat')}</SelectItem>
-                  <SelectItem value="emergency">{t('emergency:unitManagement.unitTypes.emergency')}</SelectItem>
-                  <SelectItem value="special">{t('emergency:unitManagement.unitTypes.special')}</SelectItem>
-                  <SelectItem value="dispatch">{t('emergency:unitManagement.unitTypes.dispatch')}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            <UnitServiceFields
+              idPrefix="edit"
+              value={unitForm}
+              onChange={(next) => setUnitForm({ ...unitForm, ...next })}
+            />
             <div className="space-y-2">
               <Label htmlFor="edit_coverage_region">Coverage Region</Label>
               <Select 
@@ -852,9 +830,9 @@ const UnitManagement: React.FC = () => {
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Police Unit</AlertDialogTitle>
+            <AlertDialogTitle>{t('emergency:responseServices.deleteUnit')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete police unit "{selectedUnit?.unit_name}"? This action cannot be undone.
+              {t('emergency:responseServices.deleteUnitConfirm', { name: selectedUnit?.unit_name })}
               All unit members will be unassigned.
             </AlertDialogDescription>
           </AlertDialogHeader>

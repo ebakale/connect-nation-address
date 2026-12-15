@@ -173,7 +173,7 @@
     "verifier": "Verifier (NAR/CAR)",
     "field_agent": "Field Agent",
     "citizen": "Citizen",
-    "police_operator": "Police Operator",
+    "police_operator": "Responder",
     "police_supervisor": "Police Supervisor",
     "police_dispatcher": "Police Dispatcher",
     "police_admin": "Police Administrator"

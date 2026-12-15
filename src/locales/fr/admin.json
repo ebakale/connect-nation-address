@@ -630,7 +630,7 @@
     "auditor": "Auditeur - Accès de conformité et médico-légal",
     "data_steward": "Gestionnaire de Données - Qualité des données et analytique",
     "support": "Support/Assistance - Support utilisateur et approvisionnement de comptes",
-    "police_operator": "Opérateur de Police - Réponse d'urgence et gestion d'incidents",
+    "police_operator": "Intervenant - Intervention sur le terrain : police, pompiers et ambulances",
     "police_supervisor": "Superviseur de Police - Supervision des opérations d'urgence",
     "police_dispatcher": "Répartiteur de Police - Routage d'appels d'urgence et coordination"
   },

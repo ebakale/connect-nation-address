@@ -17,6 +17,9 @@ export interface EmergencyIncident {
   dispatcher_notes?: string | null;
   language_code?: string | null;
   reporter_id?: string | null;
+  /** Set when this report was merged into another incident */
+  merged_into_id?: string | null;
+  merged_at?: string | null;
   // Unencrypted fields for immediate police access
   location_latitude?: number | null;
   location_longitude?: number | null;

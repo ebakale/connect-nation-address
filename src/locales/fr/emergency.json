@@ -248,7 +248,14 @@
       "swat": "Équipe SWAT",
       "emergency": "Unité de Réponse d'Urgence",
       "special": "Unité d'Opérations Spéciales",
-      "dispatch": "Unité de Répartition"
+      "dispatch": "Unité de Répartition",
+      "fireEngine": "Fourgon pompe",
+      "fireRescue": "Unité de secours",
+      "waterTanker": "Camion-citerne",
+      "fireCommand": "Commandement pompiers",
+      "ambulance": "Ambulance",
+      "advancedAmbulance": "Ambulance de réanimation",
+      "rapidMedical": "Véhicule médical d'intervention rapide"
     },
     "statuses": {
       "available": "Disponible",
@@ -1564,5 +1571,69 @@
       "badCoordinates": "La position doit être deux nombres, latitude puis longitude, par exemple 3.7500, 8.7833.",
       "failed": "L'incident n'a pas pu être créé. Réessayez."
     }
+  },
+
+  "responseServices": {
+    "label": "Service",
+    "unitType": "Type d'unité",
+    "names": {
+      "police": "Police",
+      "fire": "Sapeurs-pompiers",
+      "ambulance": "Service d'ambulances"
+    },
+    "short": {
+      "police": "Police",
+      "fire": "Pompiers",
+      "ambulance": "Ambulance"
+    },
+    "suggested": "Recommandé pour cette urgence : {{services}}",
+    "responderRole": "Intervenant",
+    "createUnit": "Créer une unité",
+    "createUnitHint": "Une unité de police, de pompiers ou d'ambulance, envoyée depuis ce centre.",
+    "editUnit": "Modifier l'unité",
+    "editUnitHint": "Mettez à jour le service, le type, la zone et la radio de l'unité.",
+    "deleteUnit": "Supprimer l'unité",
+    "deleteUnitConfirm": "Supprimer l'unité « {{name}} » ? Cette action est irréversible.",
+    "unitCreated": "Unité créée",
+    "unitCreateFailed": "Impossible de créer l'unité",
+    "unitUpdated": "Unité mise à jour",
+    "unitUpdateFailed": "Impossible de mettre à jour l'unité",
+    "unitDeleted": "Unité supprimée",
+    "unitDeleteFailed": "Impossible de supprimer l'unité"
+  },
+
+  "merge": {
+    "title": "Même urgence",
+    "possibleDuplicate": "Doublon possible",
+    "suggestionRule": "même type, à moins de 500 m et 30 minutes",
+    "distance": "à {{metres}} m",
+    "mergeThisInto": "Fusionner ce signalement dans {{number}}",
+    "mergeHere": "Fusionner {{number}} dans celui-ci",
+    "otherLabel": "Fusionner ce signalement dans un autre incident",
+    "mergeButton": "Fusionner",
+    "notFound": "Aucun incident avec ce numéro.",
+    "notOpen": "{{number}} est clos ou déjà fusionné.",
+    "confirmTitle": "Fusionner {{duplicate}} dans {{main}} ?",
+    "confirmClosed": "{{duplicate}} est clos comme fusionné. Ses coordonnées, son message et sa position sont conservés et listés sous l'incident principal.",
+    "confirmUnits": "Ses unités passent à {{main}}, qui garde la priorité la plus urgente.",
+    "confirmReporter": "La personne qui l'a signalé est prévenue et reçoit les nouvelles de {{main}}.",
+    "confirmUndo": "Vous pouvez l'annuler tant que l'incident principal est ouvert.",
+    "reasonLabel": "Motif (facultatif)",
+    "confirmButton": "Fusionner les signalements",
+    "cancel": "Annuler",
+    "merged": "{{duplicate}} fusionné dans {{main}}",
+    "failed": "Impossible de modifier la fusion",
+    "mergedInto": "Ce signalement a été fusionné dans {{number}}.",
+    "mergedBadge": "Fusionné",
+    "reasonShown": "Motif : {{reason}}",
+    "followsMain": "La personne qui l'a signalé reçoit les nouvelles de cet incident.",
+    "mainClosed": "L'incident principal est clos : la fusion ne peut plus être annulée.",
+    "reportsHere_one": "{{count}} autre signalement de cette urgence",
+    "reportsHere_other": "{{count}} autres signalements de cette urgence",
+    "caller": "Appelant : {{contact}}",
+    "undo": "Annuler la fusion",
+    "undoTitle": "Annuler la fusion de {{number}} ?",
+    "undoText": "Le signalement est rouvert tel qu'il était, avec ses unités, et la personne qui l'a signalé ne reçoit plus les nouvelles de l'incident principal.",
+    "undone": "{{number}} est de nouveau un signalement distinct"
   }
 }

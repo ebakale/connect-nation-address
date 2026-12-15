@@ -64,7 +64,7 @@ serve(async (req) => {
     // Load current incident to enforce state-based restrictions
     const { data: incidentRow, error: incidentError } = await supabase
       .from('emergency_incidents')
-      .select('status')
+      .select('status, merged_into_id')
       .eq('id', incidentId)
       .single();
     if (incidentError || !incidentRow) {
@@ -74,6 +74,15 @@ serve(async (req) => {
       );
     }
     const isResolved = ['resolved', 'closed'].includes(incidentRow.status);
+
+    // A report merged into another incident is handled there; undo the merge to change it
+    const blockedOnMerged = ['updateStatus', 'assignUnits', 'assignOperator', 'updatePriority', 'markComplete'];
+    if (incidentRow.merged_into_id && blockedOnMerged.includes(action)) {
+      return new Response(
+        JSON.stringify({ error: 'This report was merged into another incident: undo the merge first' }),
+        { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     // Block modifications on resolved/closed incidents (server-side hard stop)
     const blockedOnResolved = ['assignUnits', 'assignOperator', 'updatePriority', 'markComplete'];
@@ -144,6 +153,14 @@ serve(async (req) => {
         });
 
         console.log('Reporter notification response:', reporterNotificationResponse);
+
+        // People whose reports were merged into this incident follow its progress
+        await notifyMergedReporters(supabase, incidentId, {
+          type: notificationType,
+          oldStatus: data.oldStatus ?? incidentRow.status,
+          newStatus: targetStatus,
+          message: data.message || undefined,
+        });
 
         result = { success: true, message: 'Incident status updated' };
         break;
@@ -339,6 +356,26 @@ serve(async (req) => {
         break;
       }
 
+      case 'notifyMerged': {
+        // After merge_incidents: tell the reporter their report joined the main incident
+        if (!['police_dispatcher', 'police_supervisor', 'admin'].includes(userRole)) {
+          throw new Error('Only dispatchers and supervisors merge reports');
+        }
+        if (!incidentRow.merged_into_id) {
+          throw new Error('This report is not merged');
+        }
+        const { data: mainRow } = await supabase
+          .from('emergency_incidents')
+          .select('incident_number')
+          .eq('id', incidentRow.merged_into_id)
+          .single();
+        await supabase.functions.invoke('notify-incident-reporter', {
+          body: { incidentId, type: 'merged', mainIncidentNumber: mainRow?.incident_number },
+        });
+        result = { success: true, message: 'Reporter told about the merge' };
+        break;
+      }
+
       default:
         throw new Error('Invalid action');
     }
@@ -356,6 +393,28 @@ serve(async (req) => {
     );
   }
 });
+
+// Tell the reporters of reports merged into an incident about its progress
+async function notifyMergedReporters(
+  client: ReturnType<typeof createClient>,
+  mainId: string,
+  update: { type: string; oldStatus?: string; newStatus?: string; message?: string },
+) {
+  const [{ data: merged, error }, { data: mainRow }] = await Promise.all([
+    client.from('emergency_incidents').select('id').eq('merged_into_id', mainId),
+    client.from('emergency_incidents').select('incident_number').eq('id', mainId).single(),
+  ]);
+  if (error) {
+    console.error('Could not list merged reports:', error);
+    return;
+  }
+  for (const report of merged ?? []) {
+    const { error: notifyError } = await client.functions.invoke('notify-incident-reporter', {
+      body: { incidentId: report.id, ...update, mainIncidentNumber: mainRow?.incident_number },
+    });
+    if (notifyError) console.error('Could not notify a merged reporter:', notifyError);
+  }
+}
 
 // Whether the user is a police supervisor for the whole country (formerly
 // police_admin): see public.is_national_police_supervisor() in the migrations

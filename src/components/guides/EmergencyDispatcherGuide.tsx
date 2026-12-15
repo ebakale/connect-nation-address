@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Radio, AlertTriangle, Users, ImageIcon, Navigation, PhoneIncoming } from "lucide-react";
+import { Radio, AlertTriangle, Users, ImageIcon, Navigation, PhoneIncoming, Flame, Copy } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function EmergencyDispatcherGuide() {
@@ -208,6 +208,32 @@ export function EmergencyDispatcherGuide() {
             <li>{t('guides.emergencyDispatcher.redirectUnitsIfRouteIssues')}</li>
           </ul>
         </div>
+      </Card>
+
+      {/* Fire and ambulance units */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Flame className="h-5 w-5" />
+          {t('guides.emergencyDispatcher.servicesTitle')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.emergencyDispatcher.servicesWho')}</li>
+          <li>{t('guides.emergencyDispatcher.servicesSuggested')}</li>
+        </ul>
+      </Card>
+
+      {/* Several reports of one emergency */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Copy className="h-5 w-5" />
+          {t('guides.emergencyDispatcher.mergeTitle')}
+        </h2>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.emergencyDispatcher.mergeFlag')}</li>
+          <li>{t('guides.emergencyDispatcher.mergeHow')}</li>
+          <li>{t('guides.emergencyDispatcher.mergeEffect')}</li>
+          <li>{t('guides.emergencyDispatcher.mergeUndo')}</li>
+        </ul>
       </Card>
 
       <Card className="p-6 bg-muted">

@@ -659,7 +659,7 @@
       "objective": "Naviguer vers l'incident, gérer la réponse et capturer des preuves avec des données GPS",
       "presenterNotes": "Les officiers de terrain ont tout ce dont ils ont besoin sur mobile: navigation vers les coordonnées exactes, capture de preuves avec géolocalisation, mises à jour de statut et demandes de renfort d'urgence. Le bouton \"Officier à Terre\" fournit une fonctionnalité de sécurité critique avec diffusion immédiate à l'ensemble du système.",
       "actors": {
-        "officer": { "role": "Opérateur de Police", "name": "Officier Miguel Rodríguez" },
+        "officer": { "role": "Intervenant", "name": "Officier Miguel Rodríguez" },
         "dispatcher": { "role": "Répartiteur", "name": "Elena García" }
       },
       "modules": ["PoliceDashboard (onglet Terrain)", "Tableau de Bord de Terrain de l'Unité", "Capture de Preuves", "Navigation"],

@@ -41,8 +41,13 @@ const UserManager: React.FC = () => {
   const ITEMS_PER_PAGE = 5;
 
   // Helper function to format role display with verification domain
+  // Field crews of every service (police, fire, ambulance) are responders
+  const roleTitle = (role: string) => role === 'police_operator'
+    ? t('emergency:responseServices.responderRole')
+    : role.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
   const formatRoleDisplay = (roleData: { role: string; metadata: Array<{ scope_type: string; scope_value: string }> }) => {
-    const roleName = roleData.role.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    const roleName = roleTitle(roleData.role);
     
     // Find verification domain and geographic scope
     const verificationDomain = roleData.metadata.find(m => m.scope_type === 'verification_domain');
@@ -599,7 +604,7 @@ const UserManager: React.FC = () => {
                                   !user.roles.some(userRole => userRole.role === role)
                                 ).map((role) => (
                                    <SelectItem key={role} value={role}>
-                                    {role.replace('_', ' ')}
+                                    {roleTitle(role)}
                                      {(role === 'police_dispatcher' || role === 'police_supervisor' || 
                                        role === 'registrar' || role === 'verifier' || role === 'field_agent' ||
                                        role === 'postal_dispatcher' || role === 'postal_supervisor') && (
@@ -700,7 +705,7 @@ const UserManager: React.FC = () => {
                               !user.roles.some(userRole => userRole.role === role)
                             ).map((role) => (
                               <SelectItem key={role} value={role}>
-                                {role.replace('_', ' ')}
+                                {roleTitle(role)}
                                  {(role === 'police_dispatcher' || role === 'police_supervisor' || 
                                    role === 'registrar' || role === 'verifier' || role === 'field_agent' ||
                                    role === 'postal_dispatcher' || role === 'postal_supervisor') && (
@@ -1096,7 +1101,7 @@ const UserManager: React.FC = () => {
                 <SelectContent>
                   {(policeStaffMode ? policeRoles : addressingRoles).map((role) => (
                     <SelectItem key={role} value={role}>
-                      {role.replace('_', ' ')}
+                      {roleTitle(role)}
                     </SelectItem>
                   ))}
                 </SelectContent>

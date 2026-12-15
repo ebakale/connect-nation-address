@@ -28,7 +28,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const [newUnit, setNewUnit] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const logsPerPage = 5;
-  const [availableUnits, setAvailableUnits] = useState<{ unit_code: string; unit_name: string; status: string; coverage_city?: string }[]>([]);
+  const [availableUnits, setAvailableUnits] = useState<{ unit_code: string; unit_name: string; status: string; coverage_city?: string; service?: string | null }[]>([]);
   const [unitNames, setUnitNames] = useState<Record<string, string>>({});
   const [userNames, setUserNames] = useState<Record<string, string>>({});
   const [reporterInfo, setReporterInfo] = useState<{ name?: string; email?: string; contact?: string }>({});
@@ -165,12 +165,12 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     try {
       const { data: units, error } = await supabase
         .from('emergency_units')
-        .select('id, unit_code, unit_name, status, coverage_city');
+        .select('id, unit_code, unit_name, status, coverage_city, service');
       
       if (error) throw error;
       
       const unitNameMap: Record<string, string> = {};
-      let unitsData: { unit_code: string; unit_name: string; status: string; coverage_city?: string }[] = [];
+      let unitsData: { unit_code: string; unit_name: string; status: string; coverage_city?: string; service?: string | null }[] = [];
       
       units?.forEach((unit: any) => {
         // Map both unit_code and ID to unit_name for compatibility
@@ -181,6 +181,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
           unit_name: unit.unit_name,
           status: unit.status,
           coverage_city: unit.coverage_city || undefined,
+          service: unit.service,
         });
       });
 

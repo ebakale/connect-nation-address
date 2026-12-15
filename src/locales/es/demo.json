@@ -659,7 +659,7 @@
       "objective": "Navegar al incidente, gestionar respuesta y capturar evidencia con datos GPS",
       "presenterNotes": "Los oficiales de campo tienen todo lo que necesitan en móvil: navegación a coordenadas exactas, captura de evidencia con geolocalización, actualizaciones de estado y solicitudes de respaldo de emergencia. El botón \"Oficial Caído\" proporciona funcionalidad crítica de seguridad con transmisión inmediata a todo el sistema.",
       "actors": {
-        "officer": { "role": "Operador de Policía", "name": "Oficial Miguel Rodríguez" },
+        "officer": { "role": "Interviniente", "name": "Oficial Miguel Rodríguez" },
         "dispatcher": { "role": "Despachador", "name": "Elena García" }
       },
       "modules": ["PoliceDashboard (pestaña Campo)", "Panel de Campo de Unidad", "Captura de Evidencia", "Navegación"],

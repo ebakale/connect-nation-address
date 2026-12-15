@@ -788,7 +788,15 @@
       "monitorUnitProgressOnMap": "Monitor unit progress on map",
       "redirectUnitsIfRouteIssues": "Redirect units if route issues occur",
       "needHelp": "Need Help?",
-      "contactYourSupervisorOrSystem": "Contact your supervisor or system administrator for emergency management support."
+      "contactYourSupervisorOrSystem": "Contact your supervisor or system administrator for emergency management support.",
+      "servicesTitle": "Police, fire brigade and ambulances",
+      "servicesWho": "Police, fire brigade and ambulance units are all dispatched from here.",
+      "servicesSuggested": "When you assign units, the services the emergency calls for come first: fire units and ambulances for a fire, ambulances for a medical call, ambulances and police for an accident. You can still send any unit.",
+      "mergeTitle": "Several reports of one emergency",
+      "mergeFlag": "Open reports of the same type within 500 m and 30 minutes of each other are marked \"Possible duplicate\".",
+      "mergeHow": "In the incident's details, under \"Same emergency\", merge the extra report into the main incident, or into another incident by its number.",
+      "mergeEffect": "The extra report is closed as merged. Its units move to the main incident, which keeps the more urgent priority. Its caller is told and gets the main incident's updates.",
+      "mergeUndo": "Made a mistake? Undo the merge while the main incident is still open."
     },
     "ndaAdmin": {
       "ndaaAdminUserGuide": "NDAA Admin User Guide",
@@ -942,7 +950,7 @@
       "forTechnicalAssistanceOrEscalations": "For technical assistance or escalations, contact the system development team. For policy questions, consult with the NDAA directorate."
     },
     "policeOperator": {
-      "policeOperatorFieldUnitUser": "Police Operator (Field Unit) User Guide",
+      "policeOperatorFieldUnitUser": "Responder (Field Unit) User Guide",
       "completeGuideForRespondingTo": "Complete guide for responding to incidents and managing field operations",
       "gettingStarted": "Getting Started",
       "yourRole": "Your Role:",
@@ -1185,7 +1193,9 @@
       "viewYourPerformanceStatisticsIn": "View your performance statistics in the Unit Performance dashboard",
       "needHelp": "Need Help?",
       "contactYourUnitLeadSupervisor": "Contact your unit lead, supervisor, or dispatch for operational support and guidance.",
-      "supervisorsAdmins": "Supervisors/Admins"
+      "supervisorsAdmins": "Supervisors/Admins",
+      "responderTitle": "Responders of every service",
+      "responderAllServices": "The Responder role is for field crews of the police, the fire brigade and the ambulances. Your unit's service shows on your unit."
     },
     "policeSupervisor": {
       "policeSupervisorUserGuide": "Police Supervisor User Guide",
@@ -1218,7 +1228,7 @@
       "designateUnitLead": "Designate unit lead",
       "saveUnitBecomesActive": "Save - unit becomes active",
       "assigningOfficersToUnits": "Assigning Officers to Units:",
-      "onlyPoliceOperatorsCanBe": "Only police operators can be assigned to units",
+      "onlyPoliceOperatorsCanBe": "Only responders can be assigned to units",
       "dispatchersAndSupervisorsHaveSystem": "Dispatchers and supervisors have system-wide access",
       "setOfficerRoleOfficerOr": "Set officer role: Officer or Unit Lead",
       "officersSeeOnlyTheirUnit": "Officers see only their unit's incidents",
@@ -1384,7 +1394,10 @@
       "supervisionPageIntro": "Your work is on one page, Supervision: today's incidents and backup requests, your team, and performance figures.",
       "supervisorScope": "A supervisor covers one city or region, or the whole country. A country-wide supervisor (formerly called police admin) sees every city and also has:",
       "countryWideStaff": "Police staff: add officers, dispatchers and supervisors, and change or remove their police roles. Other roles stay with system administrators.",
-      "countryWideSettings": "Settings and the audit log of the police module."
+      "countryWideSettings": "Settings and the audit log of the police module.",
+      "servicesTitle": "Fire and ambulance units",
+      "servicesUnits": "When you create a unit, choose its service (police, fire brigade or ambulance) and its type. Crews of every service sign in with the Responder role.",
+      "mergeSupervisor": "Supervisors merge reports and undo merges, as dispatchers do. Each merge and undo is written in both incidents' history."
     },
     "postalAgent": {
       "postalDeliveryAgentUserGuide": "Postal Delivery Agent User Guide",

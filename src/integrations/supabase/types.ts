@@ -1754,6 +1754,63 @@ export type Database = {
           },
         ]
       }
+      emergency_incident_merges: {
+        Row: {
+          duplicate_id: string
+          id: string
+          main_id: string
+          merged_at: string
+          merged_by: string
+          moved_units: string[]
+          previous_status: string
+          previous_units: string[]
+          reason: string | null
+          undone_at: string | null
+          undone_by: string | null
+        }
+        Insert: {
+          duplicate_id: string
+          id?: string
+          main_id: string
+          merged_at?: string
+          merged_by: string
+          moved_units?: string[]
+          previous_status: string
+          previous_units?: string[]
+          reason?: string | null
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Update: {
+          duplicate_id?: string
+          id?: string
+          main_id?: string
+          merged_at?: string
+          merged_by?: string
+          moved_units?: string[]
+          previous_status?: string
+          previous_units?: string[]
+          reason?: string | null
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emergency_incident_merges_duplicate_id_fkey"
+            columns: ["duplicate_id"]
+            isOneToOne: false
+            referencedRelation: "emergency_incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "emergency_incident_merges_main_id_fkey"
+            columns: ["main_id"]
+            isOneToOne: false
+            referencedRelation: "emergency_incidents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       emergency_incidents: {
         Row: {
           assigned_operator_id: string | null
@@ -1791,6 +1848,9 @@ export type Database = {
           location_address: string | null
           location_latitude: number | null
           location_longitude: number | null
+          merged_at: string | null
+          merged_by: string | null
+          merged_into_id: string | null
           officer_down_at: string | null
           priority_level: number
           region: string | null
@@ -1840,6 +1900,9 @@ export type Database = {
           location_address?: string | null
           location_latitude?: number | null
           location_longitude?: number | null
+          merged_at?: string | null
+          merged_by?: string | null
+          merged_into_id?: string | null
           officer_down_at?: string | null
           priority_level?: number
           region?: string | null
@@ -1888,6 +1951,9 @@ export type Database = {
           location_address?: string | null
           location_latitude?: number | null
           location_longitude?: number | null
+          merged_at?: string | null
+          merged_by?: string | null
+          merged_into_id?: string | null
           officer_down_at?: string | null
           priority_level?: number
           region?: string | null
@@ -2045,6 +2111,7 @@ export type Database = {
           location_longitude: number | null
           location_updated_at: string | null
           radio_frequency: string | null
+          service: string
           status: string
           unit_code: string
           unit_name: string
@@ -2065,6 +2132,7 @@ export type Database = {
           location_longitude?: number | null
           location_updated_at?: string | null
           radio_frequency?: string | null
+          service?: string
           status?: string
           unit_code: string
           unit_name: string
@@ -2084,6 +2152,7 @@ export type Database = {
           location_longitude?: number | null
           location_updated_at?: string | null
           radio_frequency?: string | null
+          service?: string
           status?: string
           unit_code?: string
           unit_name?: string
@@ -4718,6 +4787,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      can_merge_incidents: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_view_citizen_address: {
         Args: {
           p_privacy_level: Database["public"]["Enums"]["address_privacy_level"]
@@ -4996,6 +5066,10 @@ export type Database = {
         Args: { _household_id: string; _user_id: string }
         Returns: boolean
       }
+      merge_incidents: {
+        Args: { p_duplicate_id: string; p_main_id: string; p_reason?: string }
+        Returns: undefined
+      }
       po_box_hand_over: {
         Args: {
           p_collected_by: string
@@ -5007,6 +5081,19 @@ export type Database = {
       po_box_receive_order: {
         Args: { p_keep_at_counter?: boolean; p_order_id: string }
         Returns: string
+      }
+      possible_duplicate_incidents: {
+        Args: { p_incident_id: string }
+        Returns: {
+          distance_m: number
+          emergency_type: string
+          id: string
+          incident_number: string
+          location_address: string | null
+          priority_level: number
+          reported_at: string
+          status: string
+        }[]
       }
       post_office_for_address: { Args: { p_uac: string }; Returns: string }
       receive_international_item: {
@@ -5034,6 +5121,7 @@ export type Database = {
       postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }
       take_postage: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_order_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       take_po_box_rent: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_box_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
+      unmerge_incident: { Args: { p_duplicate_id: string }; Returns: undefined }
       void_counter_payment: { Args: { p_payment_id: string; p_reason: string }; Returns: undefined }
       order_hold_office: { Args: { p_order_id: string }; Returns: string }
       is_postal_staff: { Args: Record<PropertyKey, never>; Returns: boolean }

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { 
   AlertTriangle} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +13,7 @@ import IncidentDetailDialog from "./IncidentDetailDialog";
 import { DetailPanel } from "@/components/staff/DetailPanel";
 import { useDetailParam } from "@/hooks/useDetailParam";
 import { statusToneClass } from '@/lib/statusTone';
+import { possibleDuplicateIds } from '@/lib/incidentDuplicates';
 
 interface EmergencyIncident {
   id: string;
@@ -29,6 +30,8 @@ interface EmergencyIncident {
   dispatcher_notes?: string | null;
   language_code?: string | null;
   reporter_id?: string | null;
+  /** Set when this report was merged into another incident */
+  merged_into_id?: string | null;
   encrypted_message?: string;
   encrypted_address?: string;
   encrypted_latitude?: string;
@@ -74,6 +77,8 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   // The open incident lives in the page address (?incident=<id>)
   const detail = useDetailParam('incident');
   const openIncident = detail.id ? incidents.find((i) => i.id === detail.id) ?? null : null;
+  // Open reports that may be the same emergency as another in the list
+  const duplicateIds = useMemo(() => possibleDuplicateIds(incidents), [incidents]);
   
   // Pagination constants
   const incidentsPerPage = 5;
@@ -392,13 +397,18 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                 <Badge className={getStatusColor(incident.status)} variant="outline">
                   {t(`emergency:statusLabels.${incident.status}`) || incident.status.replace('_', ' ').toUpperCase()}
                 </Badge>
+                {duplicateIds.has(incident.id) && (
+                  <Badge variant="warning" className="whitespace-nowrap">{t('emergency:merge.possibleDuplicate')}</Badge>
+                )}
               </div>
             </div>
 
             {/* Bottom row - Unit assignment and action hint */}
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
-                {isResolved ? (
+                {incident.merged_into_id ? (
+                  <span className="font-medium">{t('emergency:merge.mergedBadge')}</span>
+                ) : isResolved ? (
                   <span className="text-green-600 font-medium">
                     ✓ {t('emergency:incidentResolved')}
                   </span>
