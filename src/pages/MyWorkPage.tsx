@@ -5,7 +5,8 @@ import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { ChevronRight, Database, Globe, Home, Inbox, RefreshCw } from 'lucide-react';
+import { ChevronRight, Database, Globe, Home, Inbox, RefreshCw, Sparkles } from 'lucide-react';
+import { showOnboarding } from '@/lib/tour';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,10 +69,16 @@ const MyWorkPage = () => {
                 : t('myWork.intro')}
             </p>
           </div>
-          <Button variant="outline" size="sm" onClick={() => results.forEach((r) => r.refetch())}>
-            <RefreshCw className={cn('mr-2 h-4 w-4', results.some((r) => r.isFetching) && 'animate-spin')} aria-hidden="true" />
-            {t('myWork.refresh')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="ghost" size="sm" onClick={showOnboarding} className="text-muted-foreground">
+              <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
+              {t('tour.showAgain')}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => results.forEach((r) => r.refetch())}>
+              <RefreshCw className={cn('mr-2 h-4 w-4', results.some((r) => r.isFetching) && 'animate-spin')} aria-hidden="true" />
+              {t('myWork.refresh')}
+            </Button>
+          </div>
         </div>
 
         {hasRegistryWork(areas) && <RegistryFigures />}

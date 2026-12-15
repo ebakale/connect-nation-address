@@ -180,10 +180,6 @@ export const useUnifiedDashboard = () => {
     else navigate('/work');
   };
 
-  const handleSidebarNavigation = (viewId: string) => {
-    setActiveView(viewId);
-  };
-
   const menuLabel = staffAreas.flatMap((a) => a.items).find((i) => i.to === `/dashboard?view=${activeView}`)?.label;
   const getViewTitle = () => {
     if (menuLabel) return t(menuLabel);
@@ -270,7 +266,6 @@ export const useUnifiedDashboard = () => {
     location,
     scopeFromMetadata,
     userRoles,
-    handleSidebarNavigation,
     goBack,
     getViewTitle,
     getViewDescription,

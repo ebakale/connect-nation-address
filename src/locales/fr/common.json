@@ -1,4 +1,27 @@
 {
+  "tour": {
+    "skip": "Passer la visite",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Commencer",
+    "goThere": "Y aller",
+    "showAgain": "Revoir la visite",
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "inMenu": "Dans le menu : {{items}}",
+    "welcomeTitle": "Bienvenue dans ConEG Travail",
+    "welcomeText": "Une courte visite des endroits où se trouve votre travail. Le menu de gauche ne montre que ce que vos rôles permettent : tout ce que vous y voyez est à votre disposition.",
+    "workTitle": "Mon travail",
+    "workText": "Tout ce qui vous attend, de tous les domaines où vous travaillez, sur une seule page. Commencez ici chaque jour.",
+    "mapTitle": "Carte",
+    "mapText": "Une seule carte pour les adresses, les incidents et les livraisons. Activez ou masquez les couches selon vos besoins.",
+    "fieldTitle": "Mode terrain",
+    "fieldText": "Un affichage simple pour le téléphone, pour travailler dans la rue. Il fonctionne sans connexion et envoie vos mises à jour au retour du réseau.",
+    "registryText": "Vérifier, approuver et saisir les adresses du registre national et du registre des citoyens.",
+    "administrationText": "Utilisateurs et rôles, paramètres du système et chiffres de toute la plateforme.",
+    "emergencyText": "Appels d'urgence : les recevoir, envoyer des unités, les suivre, et gérer les unités et le personnel.",
+    "postalText": "Poste : commandes et livraisons, boîtes postales, paiements au guichet et courrier de l'étranger.",
+    "yoursText": "Vos propres adresses et livraisons dans l'application ConEG, votre carnet d'adresses et votre profil."
+  },
   "buttons": {
     "save": "Enregistrer",
     "cancel": "Annuler",

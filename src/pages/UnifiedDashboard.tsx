@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
 import { StaffLayout } from '@/components/staff/StaffLayout';
-import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
+import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView } from './unified-dashboard/components';
@@ -17,7 +17,6 @@ const UnifiedDashboard = () => {
     activeView,
     getViewTitle,
     goBack,
-    handleSidebarNavigation,
     loading,
     selectedAddress,
     setActiveView,
@@ -188,11 +187,11 @@ const UnifiedDashboard = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.dispatchEvent(new Event('show-onboarding'))}
+                onClick={showOnboarding}
                 className="gap-2 text-muted-foreground"
               >
-                <Sparkles className="h-4 w-4" />
-                Show Tour Again
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                {t('common:tour.showAgain')}
               </Button>
             </div>
           </div>
@@ -261,7 +260,6 @@ const UnifiedDashboard = () => {
         {renderActiveView()}
       </Suspense>
 
-      <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />
       <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </StaffLayout>
   );
