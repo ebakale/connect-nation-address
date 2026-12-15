@@ -1700,7 +1700,7 @@
   "usingSearchAddress": "Using Address from Search",
   "disclaimer": "By submitting, you confirm this is a genuine emergency.",
   "supervision": "Supervision",
-  "supervisionDescription": "Incidents, backup requests, your team and their results.",
+  "supervisionDescription": "Today's incidents and backup requests, and your area's results.",
   "wholeCountry": "Whole country",
   "supervisionSections": {
     "today": "Today",

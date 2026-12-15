@@ -322,7 +322,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
   - Handle escalated requests from dispatchers
 
 **Geographic Scope**: One city or region, or the whole country (see below)
-**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): today's incidents and backup requests, the team, and performance
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): today's incidents and backup requests, and performance. Units, the supervisor's team and officer profiles are on **Units & staff** (`/units-profiles`)
 
 #### 10. Country-wide Police Supervisor
 **Purpose**: A police supervisor whose scope is the whole country. This replaces the former Police Admin role: the police module now has three roles (officer, dispatcher, supervisor).
@@ -334,7 +334,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Reassign incidents in any city
 
 **Geographic Scope**: National (role scope `national`)
-**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`), with the Police staff, Settings and Audit log sections
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`), with the Settings and Audit log sections; police staff accounts are on Units & staff → Accounts (`/units-profiles?tab=accounts`)
 
 ### Administrative Roles
 

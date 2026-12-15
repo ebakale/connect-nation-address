@@ -1,21 +1,40 @@
 import React from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { UnitManagementDashboard } from '@/components/UnitManagementDashboard';
 import { OfficerProfileDashboard } from '@/components/OfficerProfileDashboard';
+import { UnitLeadershipDashboard } from '@/components/UnitLeadershipDashboard';
+import UserManager from '@/components/UserManager';
 import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
 import { useTranslation } from 'react-i18next';
 import { ROUTE_ROLES } from '@/lib/routeAccess';
 import { StaffLayout } from '@/components/staff/StaffLayout';
 
-// Police units and officer profiles, inside the ConEG Work layout. The staff menu
-// picks which one (?tab=units or ?tab=officers).
+// Units & staff: everything about police units and the people in them, in one place
+// inside the ConEG Work layout. The open tab is in the page address (?tab=...), so
+// links, reloads and the back button keep it.
+//   Units     – every unit: create, edit, assign officers
+//   My team   – the units the person leads: members, incidents, performance, messages
+//   Officers  – officer profiles and performance
+//   Accounts  – police staff sign-in accounts (country-wide supervisors only;
+//               system admins manage accounts in the Admin panel)
 export const UnitsAndProfilesPage: React.FC = () => {
-  const { loading, hasAnyRole } = useUserRole();
-  const navigate = useNavigate();
+  const { loading, hasAnyRole, isNationalPoliceSupervisor } = useUserRole();
   const { t } = useTranslation(['common', 'dashboard']);
-  const [searchParams] = useSearchParams();
-  const tab = searchParams.get('tab') === 'officers' ? 'officers' : 'units';
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const tabs = [
+    { value: 'units', label: t('dashboard:unitsProfiles.tabUnits') },
+    { value: 'team', label: t('dashboard:unitsProfiles.tabTeam') },
+    { value: 'officers', label: t('dashboard:unitsProfiles.tabOfficers') },
+    ...(isNationalPoliceSupervisor ? [{ value: 'accounts', label: t('dashboard:unitsProfiles.tabAccounts') }] : []),
+  ];
+  const requested = searchParams.get('tab');
+  const tab = tabs.some((x) => x.value === requested) ? requested! : 'units';
+  // Switching tabs replaces the address, so Back leaves the page rather than stepping through tabs
+  const openTab = (value: string) => setSearchParams({ tab: value }, { replace: true });
 
   if (loading) {
     return (
@@ -26,9 +45,7 @@ export const UnitsAndProfilesPage: React.FC = () => {
   }
 
   // Admins, police supervisors and police admins (see ROUTE_ROLES)
-  const hasManagementAccess = hasAnyRole(ROUTE_ROLES.unitsProfiles);
-
-  if (!hasManagementAccess) {
+  if (!hasAnyRole(ROUTE_ROLES.unitsProfiles)) {
     return (
       <div className="container mx-auto px-4 py-8">
         <Card>
@@ -44,16 +61,15 @@ export const UnitsAndProfilesPage: React.FC = () => {
   }
 
   return (
-    <StaffLayout
-      title={tab === 'units' ? t('dashboard:unitsProfiles.unitManagement') : t('dashboard:unitsProfiles.officerProfilesPerformance')}
-      activeItemId={`emergency:${tab}`}
-    >
+    <StaffLayout title={t('dashboard:unitsProfiles.title')} activeItemId="emergency:units-staff">
       <div className="mx-auto max-w-7xl">
-        {tab === 'units' ? (
-          <UnitManagementDashboard onClose={() => navigate('/police')} />
-        ) : (
-          <OfficerProfileDashboard onClose={() => navigate('/police')} />
-        )}
+        <Tabs value={tab} onValueChange={openTab} className="space-y-4">
+          <ResponsiveTabsList tabs={tabs} value={tab} onValueChange={openTab} />
+          <TabsContent value="units"><UnitManagementDashboard /></TabsContent>
+          <TabsContent value="team"><UnitLeadershipDashboard /></TabsContent>
+          <TabsContent value="officers"><OfficerProfileDashboard /></TabsContent>
+          {isNationalPoliceSupervisor && <TabsContent value="accounts"><UserManager /></TabsContent>}
+        </Tabs>
       </div>
     </StaffLayout>
   );

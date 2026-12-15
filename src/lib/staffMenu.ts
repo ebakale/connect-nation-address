@@ -86,7 +86,6 @@ export function buildStaffMenu({
       key: 'registry',
       label: 'common:staffMenu.registry',
       items: [
-        item('registry:overview', 'common:staffMenu.overview', Home, view('overview')),
         registrar && item('registry:registrar-dashboard', 'dashboard:registrarDashboard', Crown, view('registrar-dashboard')),
         canVerifyNAR && !registrar && !adminAccess &&
           item('registry:verification-queue', 'dashboard:verificationQueue', CheckCircle, view('verification-queue')),
@@ -99,7 +98,8 @@ export function buildStaffMenu({
         fieldAgent && item('registry:field-drafts', 'dashboard:myDrafts', Clock, view('field-drafts')),
         fieldAgent && item('registry:field-map', 'dashboard:fieldMap.fieldMap', MapPin, view('field-map')),
         registrar && item('registry:unified-address-request', 'dashboard:registerAddress', Home, view('unified-address-request')),
-        registrar && item('registry:address-search', 'dashboard:addressSearch', Search, view('address-search')),
+        // Everyone with address work can look an address up (this used to sit on the Overview page)
+        item('registry:address-search', 'dashboard:addressSearch', Search, view('address-search')),
       ].filter(Boolean) as StaffMenuItem[],
     });
   }
@@ -128,8 +128,8 @@ export function buildStaffMenu({
         inPolice && policeOperator && !policeSupervisor && item('emergency:field', 'emergency:myUnit', Radio, tab('field')),
         inPolice && (policeDispatcher || admin) && item('emergency:dispatch', 'emergency:dispatchCenter', Activity, tab('dispatch')),
         inPolice && (policeSupervisor || admin) && item('emergency:supervision', 'emergency:supervision', Users, tab('supervision')),
-        canManageUnits && item('emergency:units', 'dashboard:unitsProfiles.unitManagement', Shield, '/units-profiles?tab=units'),
-        canManageUnits && item('emergency:officers', 'dashboard:unitsProfiles.officerProfilesPerformance', User, '/units-profiles?tab=officers'),
+        // Units, the person's team, officers and police accounts, in one place
+        canManageUnits && item('emergency:units-staff', 'dashboard:unitsProfiles.title', Shield, '/units-profiles?tab=units'),
       ].filter(Boolean) as StaffMenuItem[],
     });
   }

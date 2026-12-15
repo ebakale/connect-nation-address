@@ -3,6 +3,7 @@
 // person's tools. On phones the menu opens from the button at the top left.
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
 import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
 import {
@@ -39,6 +40,8 @@ export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayo
         <main data-staff-main className="flex-1 overflow-x-hidden p-4 animate-fade-in transition-[margin] sm:p-6">
           <DetailPanelDockProvider>{children}</DetailPanelDockProvider>
         </main>
+        {/* First-time tour, from this person's menu */}
+        <OnboardingWalkthrough />
       </div>
     </div>
   </SidebarProvider>

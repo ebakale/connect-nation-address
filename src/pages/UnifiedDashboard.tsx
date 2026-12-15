@@ -3,12 +3,11 @@ import { Badge } from '@/components/ui/badge';
 import { Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
 import { StaffLayout } from '@/components/staff/StaffLayout';
-import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
+import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
-import { OverviewView } from './unified-dashboard/OverviewView';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
 
 // Main dashboard for citizens, field agents, verifiers, registrars and admins. State and actions live in useUnifiedDashboard; larger views are their own files in ./unified-dashboard.
@@ -17,7 +16,7 @@ const UnifiedDashboard = () => {
   const {
     activeView,
     getViewTitle,
-    handleSidebarNavigation,
+    goBack,
     loading,
     selectedAddress,
     setActiveView,
@@ -64,10 +63,9 @@ const UnifiedDashboard = () => {
 
   const renderActiveView = () => {
     switch (activeView) {
-      case 'overview':
-        return (
-          <OverviewView dashboard={dashboard} />
-        );
+      case 'home':
+        // On its way to My work (see useUnifiedDashboard)
+        return <SectionLoader />;
 
       case 'address-search':
         return (
@@ -96,8 +94,8 @@ const UnifiedDashboard = () => {
           <div className="max-w-4xl">
             <UnifiedAddressRequestFlow
               initialMode="citizen"
-              onComplete={() => setActiveView('overview')}
-              onCancel={() => setActiveView('overview')}
+              onComplete={goBack}
+              onCancel={goBack}
             />
           </div>
         );
@@ -113,7 +111,7 @@ const UnifiedDashboard = () => {
         return (
           <div className="max-w-4xl">
             <AddressCaptureForm 
-              onCancel={() => setActiveView('overview')}
+              onCancel={goBack}
             />
           </div>
         );
@@ -189,11 +187,11 @@ const UnifiedDashboard = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.dispatchEvent(new Event('show-onboarding'))}
+                onClick={showOnboarding}
                 className="gap-2 text-muted-foreground"
               >
-                <Sparkles className="h-4 w-4" />
-                Show Tour Again
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                {t('common:tour.showAgain')}
               </Button>
             </div>
           </div>
@@ -219,9 +217,8 @@ const UnifiedDashboard = () => {
         );
 
       case 'car-analytics':
-        // Redirect to car-admin for consolidated interface
-        setActiveView('car-admin');
-        return null;
+        // Older links: the figures are part of CAR Administration
+        return <CarAdminView dashboard={dashboard} />;
 
       case 'admin-panel':
         return (
@@ -263,7 +260,6 @@ const UnifiedDashboard = () => {
         {renderActiveView()}
       </Suspense>
 
-      <OnboardingWalkthrough onNavigate={handleSidebarNavigation} />
       <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </StaffLayout>
   );

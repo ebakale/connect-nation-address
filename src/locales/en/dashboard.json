@@ -32,6 +32,11 @@
     "awaitingReview": "Awaiting Review"
   },
   "unitsProfiles": {
+    "title": "Units & staff",
+    "tabUnits": "Units",
+    "tabTeam": "My team",
+    "tabOfficers": "Officers",
+    "tabAccounts": "Accounts",
     "supervisorManagement": "Supervisor Management",
     "manageUnitsAndProfiles": "Manage emergency units and officer profiles",
     "unitManagement": "Unit Management",

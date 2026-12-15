@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
-import { DashboardStats, PendingRequest, SearchResult } from './types';
+import { DashboardStats, SearchResult } from './types';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { SHARED_DASHBOARD_VIEWS, firstWorkPlace, hasRegistryWork } from '@/lib/staffMenu';
 
@@ -49,12 +49,12 @@ export const useUnifiedDashboard = () => {
   const isPureCitizen = isCitizen && !hasAdminAccess && !isVerifier && !isFieldAgent && !isRegistrar && !isCarAdmin && !isResidencyVerifier;
 
   // The view is in the page address (?view=...), so the staff menu can link to it
-  // and the back button works. Without one, each role starts where it works most.
+  // and the back button works. Without one (or with the old Overview) the person's
+  // home is My work, which lists what is waiting for them.
   const [searchParams, setSearchParams] = useSearchParams();
-  const defaultView = isRegistrar && !hasAdminAccess ? 'registrar-dashboard'
-    : isResidencyVerifier ? 'residency-verification'
-    : 'overview';
-  const activeView = searchParams.get('view') || defaultView;
+  const requestedView = searchParams.get('view');
+  const goesHome = !requestedView || requestedView === 'overview';
+  const activeView = goesHome ? 'home' : requestedView;
   const setActiveView = useCallback((view: string) => setSearchParams({ view }), [setSearchParams]);
 
   // Staff with no registry work (police or postal only) belong in their own area;
@@ -66,13 +66,17 @@ export const useUnifiedDashboard = () => {
       navigate('/citizen', { replace: true });
       return;
     }
+    if (goesHome) {
+      navigate('/work', { replace: true });
+      return;
+    }
     const view = searchParams.get('view');
     const sharedView = !!view && (SHARED_DASHBOARD_VIEWS as readonly string[]).includes(view);
     const workPlace = firstWorkPlace(staffAreas);
     if (!hasRegistryWork(staffAreas) && !sharedView && workPlace) {
       navigate(workPlace, { replace: true });
     }
-  }, [loading, isPureCitizen, staffAreas, searchParams, navigate]);
+  }, [loading, isPureCitizen, staffAreas, searchParams, navigate, goesHome]);
 
   // Stats state
   const [stats, setStats] = useState<DashboardStats>({
@@ -83,21 +87,6 @@ export const useUnifiedDashboard = () => {
     verifiedAddresses: 0,
     publicAddresses: 0
   });
-
-  // Unified stats for NAR/CAR integration
-  const [unifiedStats, setUnifiedStats] = useState({
-    totalNARAddresses: 0,
-    totalCARAddresses: 0,
-    pendingCARVerifications: 0,
-    pendingResidencyVerifications: 0,
-    publishedAddresses: 0,
-    activeUsers: 0
-  });
-
-  // Pending requests state
-  const [pendingRequests, setPendingRequests] = useState<PendingRequest[]>([]);
-  const [showPendingRequests, setShowPendingRequests] = useState(false);
-  const [userProfile, setUserProfile] = useState<{full_name: string | null; email: string | null} | null>(null);
 
   const [selectedAddress, setSelectedAddress] = useState<SearchResult | null>(null);
   const [showMapView, setShowMapView] = useState(false);
@@ -171,118 +160,7 @@ export const useUnifiedDashboard = () => {
       }
     };
 
-    const fetchUnifiedStats = async () => {
-      try {
-        // Build request body with geographic scope if user has restricted access
-        const requestBody = (!hasAdminAccess && geographicScope) ? {
-          scope_type: geographicScope.scope_type,
-          scope_value: geographicScope.scope_value
-        } : {};
-
-        const { data, error } = await supabase.functions.invoke('unified-address-statistics', {
-          body: requestBody
-        })
-        
-        if (error) {
-          console.error('Error fetching statistics:', error)
-          return
-        }
-        
-        setUnifiedStats({
-          totalNARAddresses: data.totalNARAddresses || 0,
-          totalCARAddresses: data.totalCARAddresses || 0,
-          pendingCARVerifications: data.pendingCARVerifications || 0,
-          pendingResidencyVerifications: data.pendingResidencyVerifications || 0,
-          publishedAddresses: data.publishedAddresses || 0,
-          activeUsers: data.activeUsers || 0
-        })
-      } catch (error) {
-        console.error('Failed to fetch unified statistics:', error)
-      }
-    };
-
-    const fetchPendingRequests = async () => {
-      try {
-        // Build query with geographical scope filter
-        let query = supabase
-          .from('address_requests')
-          .select('*')
-          .eq('status', 'pending');
-
-        // Apply geographical scope filter for verifiers and field agents
-        if (!hasAdminAccess && geographicScope) {
-          if (geographicScope.scope_type === 'city') {
-            query = query.ilike('city', geographicScope.scope_value);
-          } else if (geographicScope.scope_type === 'region' || geographicScope.scope_type === 'province') {
-            query = query.ilike('region', geographicScope.scope_value);
-          }
-        }
-
-        const { data: requests, error: requestsError } = await query
-          .order('created_at', { ascending: false })
-          .limit(10);
-
-        if (requestsError) throw requestsError;
-
-        if (!requests || requests.length === 0) {
-          setPendingRequests([]);
-          return;
-        }
-
-        // Get user IDs from requests
-        const userIds = requests.map(r => (r as any).user_id).filter(Boolean);
-
-        // Get profiles for these users
-        const { data: profiles, error: profilesError } = await supabase
-          .from('profiles')
-          .select('user_id, full_name, email')
-          .in('user_id', userIds);
-
-        if (profilesError) throw profilesError;
-
-        // Combine the data
-        const combinedData = requests.map(request => {
-          const profile = profiles?.find(p => p.user_id === (request as any).user_id);
-          return {
-            ...request,
-            profiles: {
-              full_name: profile?.full_name || t('dashboard:unknownUser'),
-              email: profile?.email || t('dashboard:unknownEmail')
-            }
-          };
-        });
-
-        setPendingRequests(combinedData);
-      } catch (error) {
-        console.error('Error fetching pending requests:', error);
-      }
-    };
-
-    const fetchUserProfile = async () => {
-      if (!user) return;
-      
-      try {
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('full_name, email')
-          .eq('user_id', user.id)
-          .maybeSingle();
-
-        if (error && error.code !== 'PGRST116') {
-          throw error;
-        }
-
-        setUserProfile(data || { full_name: t('dashboard:user'), email: user.email || '' });
-      } catch (error) {
-        console.error('Error fetching user profile:', error);
-        setUserProfile({ full_name: t('dashboard:user'), email: user.email || '' });
-      }
-    };
-
     fetchStats();
-    fetchUnifiedStats();
-    fetchPendingRequests();
-    fetchUserProfile();
   }, [hasAdminAccess, isVerifier, isFieldAgent, user, geographicScope]);
 
   const scopeFromMetadata = getGeographicScope();
@@ -295,15 +173,16 @@ export const useUnifiedDashboard = () => {
   if (isResidencyVerifier) userRoles.push(t('dashboard:residencyVerifier'));
   if (isCitizen) userRoles.push(t('dashboard:citizen'));
 
-  // Debug logging for registrar users
-  console.log('Debug - User roles:', { isRegistrar, hasAdminAccess, activeView });
-
-  const handleSidebarNavigation = (viewId: string) => {
-    console.log('Debug - Navigating to view:', viewId);
-    setActiveView(viewId);
+  // Leaving a form: back to wherever the person came from, or home when they arrived by link
+  const goBack = () => {
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate('/work');
   };
 
+  const menuLabel = staffAreas.flatMap((a) => a.items).find((i) => i.to === `/dashboard?view=${activeView}`)?.label;
   const getViewTitle = () => {
+    if (menuLabel) return t(menuLabel);
     switch (activeView) {
       case 'address-data': return t('dashboard:addressData');
       case 'address-search': return t('dashboard:addressSearch');
@@ -376,14 +255,6 @@ export const useUnifiedDashboard = () => {
     isPureCitizen,
     stats,
     setStats,
-    unifiedStats,
-    setUnifiedStats,
-    pendingRequests,
-    setPendingRequests,
-    showPendingRequests,
-    setShowPendingRequests,
-    userProfile,
-    setUserProfile,
     activeView,
     setActiveView,
     selectedAddress,
@@ -395,7 +266,7 @@ export const useUnifiedDashboard = () => {
     location,
     scopeFromMetadata,
     userRoles,
-    handleSidebarNavigation,
+    goBack,
     getViewTitle,
     getViewDescription,
   };

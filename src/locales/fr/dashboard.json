@@ -34,6 +34,11 @@
   "manageYourCitizenAddresses": "Gérez vos adresses citoyennes et vérifications",
   "viewManageYourVerifications": "Voir et gérer vos demandes de vérification",
   "unitsProfiles": {
+    "title": "Unités et personnel",
+    "tabUnits": "Unités",
+    "tabTeam": "Mon équipe",
+    "tabOfficers": "Agents",
+    "tabAccounts": "Comptes",
     "supervisorManagement": "Gestion des Superviseurs",
     "manageUnitsAndProfiles": "Gérer les unités d'urgence et les profils d'officiers",
     "unitManagement": "Gestion des Unités",

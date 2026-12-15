@@ -1,4 +1,27 @@
 {
+  "tour": {
+    "skip": "Skip tour",
+    "back": "Back",
+    "next": "Next",
+    "done": "Get started",
+    "goThere": "Go there now",
+    "showAgain": "Show the tour again",
+    "stepOf": "Step {{current}} of {{total}}",
+    "inMenu": "In the menu: {{items}}",
+    "welcomeTitle": "Welcome to ConEG Work",
+    "welcomeText": "A short tour of where your work is. The menu on the left only shows what your roles allow, so everything here is yours to use.",
+    "workTitle": "My work",
+    "workText": "Everything waiting for you, from every area you work in, on one page. Start here each day.",
+    "mapTitle": "Map",
+    "mapText": "One map for addresses, incidents and deliveries. Turn layers on and off to see what you need.",
+    "fieldTitle": "Field mode",
+    "fieldText": "A simple phone layout for working out on the street. It keeps working without a connection and sends your updates when you are back online.",
+    "registryText": "Check, approve and capture addresses in the national and citizen registries.",
+    "administrationText": "Users and roles, system settings, and figures for the whole platform.",
+    "emergencyText": "Emergency calls: taking them, sending units, following them up, and managing units and staff.",
+    "postalText": "Post: orders and deliveries, PO boxes, counter payments and mail from abroad.",
+    "yoursText": "Your own addresses and deliveries in the ConEG app, your address book and your profile."
+  },
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
@@ -737,6 +760,11 @@
     "hint": "Type a UAC, an order or incident number, or a name. {{shortcut}} opens this from anywhere."
   },
   "myWork": {
+    "registryFigures": "Registry at a glance",
+    "narAddresses": "Registered addresses",
+    "carAddresses": "Citizen addresses",
+    "publishedAddresses": "Published addresses",
+    "figuresInArea": "In {{area}}",
     "heading": "Waiting for you",
     "intro": "Everything waiting in your areas, oldest and most urgent first.",
     "summary_one": "{{count}} item is waiting for you.",

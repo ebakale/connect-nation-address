@@ -26,9 +26,12 @@ export interface EmergencyIncident {
 
 export interface DashboardStats {
   activeIncidents: number;
-  availableUnits: number;
-  avgResponseTime: number;
-  operatorsOnline: number;
+  /** null: not counted yet */
+  availableUnits: number | null;
+  /** Average minutes from report to response; null when no incident has both times */
+  avgResponseTime: number | null;
+  /** null: not counted yet */
+  operatorsOnline: number | null;
   totalIncidents: number;
   resolvedIncidents: number;
 }
