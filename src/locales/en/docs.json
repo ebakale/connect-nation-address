@@ -417,6 +417,7 @@
       "contactYourSupervisorOrSystem": "Contact your supervisor or system administrator for additional support and training."
     },
     "citizen": {
+      "shortCodeSms": "No app or data? Text the code (e.g. MAL 4821 7) to the ConEG number: the reply gives the address and a map link. Send AYUDA, AIDE or HELP to learn how.",
       "shortCodeTitle": "Your short address code",
       "shortCodeWhat": "Every address has a short code such as MAL-4821-7, shown under its full code. It is easier to say on the phone: \"Malabo, 48 21, 7\".",
       "shortCodeUse": "Give it to the emergency services, couriers or visitors. It finds your address exactly like the full code, and never changes.",
@@ -2258,6 +2259,10 @@
       "asARegistrarYouHave": "As a registrar, you have high-level access within your scope. Contact the NDAA Admin for cross-regional issues or the system administrator for technical support."
     },
     "systemAdmin": {
+      "smsLookupsTitle": "SMS address lookups",
+      "smsLookupsWhat": "Anyone can text an address code to the ConEG number and get the address back. System tools → SMS address lookups shows the last 7 days: counts per outcome and each text, with a filter by phone.",
+      "smsLookupsMisuse": "Each phone may make 10 lookups an hour and 30 a day. Many \"Not found\" or \"Over the limit\" from one phone may mean someone is trying codes to find homes.",
+      "smsLookupsSetup": "Setup: the Twilio number's incoming-message webhook must point to the sms-inbound function, and the TWILIO_AUTH_TOKEN secret must be set; without it every text is refused. Lookups are kept 90 days.",
       "systemAdminUserGuide": "System Admin User Guide",
       "completeGuideForSystemAdministrators": "Complete guide for system administrators managing the technical infrastructure (Updated Dec 2025)",
       "yourRole": "Your Role",

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Settings, Database, Users, Activity, AlertTriangle, Globe, Shield, Map, Clock, Zap } from "lucide-react";
+import { Settings, Database, Users, Activity, AlertTriangle, Globe, Shield, Map, Clock, Zap, MessageSquare } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function SystemAdminGuide() {
@@ -362,6 +362,20 @@ export function SystemAdminGuide() {
               <li><strong>{t('guides.systemAdmin.backupVerification')}</strong>{' '}{t('guides.systemAdmin.regularlyTestBackupRestorationProcedures')}</li>
               <li><strong>{t('guides.systemAdmin.retentionMonitoring')}</strong>{' '}{t('guides.systemAdmin.verifyCleanupJobsRunSuccessfully')}</li>
               <li><strong>{t('guides.systemAdmin.mapProvider')}</strong>{' '}{t('guides.systemAdmin.monitorForGoogleMapsQuota')}</li>
+            </ul>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <div className="flex items-start gap-3">
+          <MessageSquare className="h-6 w-6 text-primary mt-1" />
+          <div>
+            <h2 className="text-xl font-semibold mb-3">{t('guides.systemAdmin.smsLookupsTitle')}</h2>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+              <li>{t('guides.systemAdmin.smsLookupsWhat')}</li>
+              <li>{t('guides.systemAdmin.smsLookupsMisuse')}</li>
+              <li>{t('guides.systemAdmin.smsLookupsSetup')}</li>
             </ul>
           </div>
         </div>

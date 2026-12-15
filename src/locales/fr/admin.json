@@ -1596,5 +1596,29 @@
       "title": "Besoin d'aide ?",
       "description": "Contactez les administrateurs système pour les problèmes techniques, les changements de permissions ou les intégrations avec le système NAR."
     }
+  },
+  "smsLookups": {
+    "title": "Recherches d’adresse par SMS",
+    "description": "Messages envoyés au numéro ConEG pour chercher une adresse, sur les 7 derniers jours. Chaque téléphone peut faire 10 recherches par heure et 30 par jour ; les recherches sont gardées 90 jours.",
+    "phone": "Téléphone",
+    "refresh": "Actualiser",
+    "failed": "Impossible de charger les recherches.",
+    "lastWeek": "7 derniers jours",
+    "phones_one": "{{count}} téléphone",
+    "phones_other": "{{count}} téléphones",
+    "loading": "Chargement…",
+    "none": "Aucune recherche ces 7 derniers jours.",
+    "when": "Quand",
+    "text": "Message reçu",
+    "outcome": "Résultat",
+    "address": "Adresse trouvée",
+    "outcomes": {
+      "found": "Trouvée",
+      "not_found": "Introuvable",
+      "wrong_digit": "Chiffre faux",
+      "unreadable": "Sans code",
+      "help": "Aide",
+      "limited": "Au-delà de la limite"
+    }
   }
 }

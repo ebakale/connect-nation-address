@@ -1770,5 +1770,29 @@
       "title": "¿Necesita ayuda?",
       "description": "Contacte con los administradores del sistema para problemas técnicos, cambios de permisos o integraciones con el sistema NAR."
     }
+  },
+  "smsLookups": {
+    "title": "Consultas de direcciones por SMS",
+    "description": "Mensajes enviados al número de ConEG para consultar una dirección, en los últimos 7 días. Cada teléfono puede hacer 10 consultas por hora y 30 al día; las consultas se guardan 90 días.",
+    "phone": "Teléfono",
+    "refresh": "Actualizar",
+    "failed": "No se pudieron cargar las consultas.",
+    "lastWeek": "Últimos 7 días",
+    "phones_one": "{{count}} teléfono",
+    "phones_other": "{{count}} teléfonos",
+    "loading": "Cargando…",
+    "none": "No hay consultas en los últimos 7 días.",
+    "when": "Cuándo",
+    "text": "Mensaje recibido",
+    "outcome": "Resultado",
+    "address": "Dirección encontrada",
+    "outcomes": {
+      "found": "Encontrada",
+      "not_found": "No encontrada",
+      "wrong_digit": "Cifra equivocada",
+      "unreadable": "Sin código",
+      "help": "Ayuda",
+      "limited": "Por encima del límite"
+    }
   }
 }

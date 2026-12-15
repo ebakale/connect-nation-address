@@ -4108,6 +4108,36 @@ export type Database = {
         }
         Relationships: []
       }
+      sms_lookups: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          outcome: string
+          phone: string
+          query: string
+          uac: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          language?: string
+          outcome: string
+          phone: string
+          query: string
+          uac?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          outcome?: string
+          phone?: string
+          query?: string
+          uac?: string | null
+        }
+        Relationships: []
+      }
       sms_outbox: {
         Row: {
           attempts: number
@@ -4859,6 +4889,7 @@ export type Database = {
         Args: { p_flagged_by?: string; p_reason: string; p_request_id: string }
         Returns: boolean
       }
+      forget_old_sms_lookups: { Args: Record<PropertyKey, never>; Returns: number }
       generate_delivery_order_number: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -5144,6 +5175,12 @@ export type Database = {
       record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
       resolve_address_code: { Args: { p_text: string }; Returns: string }
       return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
+      sms_address_lookup: {
+        Args: { p_phone: string; p_text: string }
+        Returns: string
+      }
+      sms_language: { Args: { p_text: string }; Returns: string }
+      sms_plain: { Args: { p: string }; Returns: string }
       take_customs_duty: { Args: { p_order_id: string; p_method: string; p_payer_name?: string; p_reference?: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
       postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }

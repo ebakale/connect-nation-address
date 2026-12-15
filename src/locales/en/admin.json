@@ -1274,5 +1274,29 @@
   "analyzed": "Analyzed",
   "addressDetails": "Address Details",
   "viewOnMap": "View on Map",
-  "search": "Search"
+  "search": "Search",
+  "smsLookups": {
+    "title": "SMS address lookups",
+    "description": "Texts sent to the ConEG number to look up an address, over the last 7 days. Each phone may make 10 lookups an hour and 30 a day; lookups are kept 90 days.",
+    "phone": "Phone",
+    "refresh": "Refresh",
+    "failed": "The lookups could not be loaded.",
+    "lastWeek": "Last 7 days",
+    "phones_one": "{{count}} phone",
+    "phones_other": "{{count}} phones",
+    "loading": "Loading…",
+    "none": "No lookups in the last 7 days.",
+    "when": "When",
+    "text": "Text received",
+    "outcome": "Outcome",
+    "address": "Address found",
+    "outcomes": {
+      "found": "Found",
+      "not_found": "Not found",
+      "wrong_digit": "Wrong digit",
+      "unreadable": "No code",
+      "help": "Help",
+      "limited": "Over the limit"
+    }
+  }
 }

@@ -35,6 +35,7 @@ export function CitizenGuide() {
           <li>{t('guides.citizen.shortCodeWhat')}</li>
           <li>{t('guides.citizen.shortCodeUse')}</li>
           <li>{t('guides.citizen.shortCodeCheck')}</li>
+          <li>{t('guides.citizen.shortCodeSms')}</li>
         </ul>
       </Card>
 

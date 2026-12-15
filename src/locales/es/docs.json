@@ -417,6 +417,7 @@
       "contactYourSupervisorOrSystem": "Contacte con su supervisor o con el administrador del sistema para obtener más ayuda y formación."
     },
     "citizen": {
+      "shortCodeSms": "¿Sin aplicación ni datos? Envíe el código por SMS (p. ej. MAL 4821 7) al número de ConEG: la respuesta trae la dirección y un enlace al mapa. Envíe AYUDA para saber cómo.",
       "shortCodeTitle": "Su código corto de dirección",
       "shortCodeWhat": "Cada dirección tiene un código corto como MAL-4821-7, que aparece bajo su código completo. Es más fácil de decir por teléfono: «Malabo, 48 21, 7».",
       "shortCodeUse": "Déselo a los servicios de emergencia, a los repartidores o a sus visitas. Encuentra su dirección igual que el código completo y nunca cambia.",
@@ -2258,6 +2259,10 @@
       "asARegistrarYouHave": "Como registrador, tiene acceso de alto nivel dentro de su ámbito. Contacte con el administrador NDAA para cuestiones que afecten a varias regiones, o con el administrador del sistema para soporte técnico."
     },
     "systemAdmin": {
+      "smsLookupsTitle": "Consultas de direcciones por SMS",
+      "smsLookupsWhat": "Cualquiera puede enviar un código de dirección por SMS al número de ConEG y recibir la dirección. Herramientas del sistema → Consultas de direcciones por SMS muestra los últimos 7 días: totales por resultado y cada mensaje, con un filtro por teléfono.",
+      "smsLookupsMisuse": "Cada teléfono puede hacer 10 consultas por hora y 30 al día. Muchos «No encontrada» o «Por encima del límite» desde un mismo teléfono pueden indicar que alguien prueba códigos para localizar viviendas.",
+      "smsLookupsSetup": "Configuración: el webhook de mensajes entrantes del número de Twilio debe apuntar a la función sms-inbound, y el secreto TWILIO_AUTH_TOKEN debe estar definido; sin él se rechaza todo mensaje. Las consultas se guardan 90 días.",
       "systemAdminUserGuide": "Guía del administrador del sistema",
       "completeGuideForSystemAdministrators": "Guía completa para los administradores del sistema que gestionan la infraestructura técnica (actualizada dic. 2025)",
       "yourRole": "Su función",

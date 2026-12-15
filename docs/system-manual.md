@@ -919,6 +919,17 @@ Recipients get a text message (SMS) at the moments that matter to them. Messages
 - **History**: an order's details show postal staff each message, its text and status (waiting, sent, failed, not sent) and the reason one was not sent. Citizens cannot read this list.
 - **Sending**: through Twilio. Set the secrets `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and either `TWILIO_MESSAGING_SERVICE_SID` or `TWILIO_FROM` (a number or sender name). Until then, messages are recorded as "SMS not set up". A failed send is retried up to three times; a number Twilio refuses is not retried; messages older than two days are not sent. Queuing a message never blocks the postal work that triggered it.
 
+### Looking Up an Address by SMS
+
+Anyone can text an address code, full (`GQ-BN-MAL-001A00-AB`) or short (`MAL 4821 7`), to the ConEG number and get the address back, with no app or data connection.
+
+- **Reply**: what an exact code search in the app shows: the short code, street and building or landmark, neighbourhood, town and region, and a Google Maps link to the exact position. Only approved addresses are found, private ones included (the code is what people share to be found). Replies use plain letters (no accents) and fit two standard SMS.
+- **What can be sent**: the code with or without dashes or spaces, in any case, alone or with words such as "Dirección", "adresse" or "where is"; the town's name may replace its three letters (`Malabo 4821 7`). A short code with a wrong check digit gets "a digit is wrong"; a text with no code gets a short explanation. "AYUDA", "AIDE" or "HELP" explains how it works.
+- **Language**: French or English when the text has a word in that language (e.g. "adresse", "aide", "address", "where", "help"); otherwise Spanish.
+- **Limits**: each phone may make 10 lookups an hour and 30 a day. Past that it gets one "try again later" an hour, then no reply. Help texts don't count.
+- **Log**: every text is recorded (phone, text, outcome, address found) and kept 90 days; a daily job removes older ones. System admins see the last 7 days, with counts per outcome and a filter by phone, under Admin → System tools → SMS address lookups. Nobody else can read it.
+- **Setup**: in Twilio, set the number's "A message comes in" webhook to HTTP POST `https://<project>.supabase.co/functions/v1/sms-inbound`. The `sms-inbound` edge function checks each request's Twilio signature with the secret `TWILIO_AUTH_TOKEN` (the one used for sending) and refuses unsigned ones; without that secret it refuses everything. If Twilio calls another address (a proxy, a custom domain), set the secret `SMS_INBOUND_URL` to it. The replies are sent by Twilio as the answer to the incoming text; they don't go through the `send-sms` queue.
+
 ### Analytics and Reporting
 - Address registration statistics
 - Verification queue metrics

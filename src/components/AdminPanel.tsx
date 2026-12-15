@@ -18,6 +18,7 @@ import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
 import { useState } from 'react';
 import { Shield } from 'lucide-react';
 import { TranslationAuditTool } from './TranslationAuditTool';
+import { SmsLookupLog } from './SmsLookupLog';
 
 const AdminPanel: React.FC = () => {
   const { t, i18n } = useTranslation('admin');
@@ -100,6 +101,7 @@ const AdminPanel: React.FC = () => {
               </div>
             </div>
             {hasSystemAdminAccess && <GoogleMapsImporter />}
+            {hasSystemAdminAccess && <SmsLookupLog />}
           </div>
         </TabsContent>
         
