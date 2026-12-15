@@ -2,54 +2,22 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
-import { 
-  Zap, 
-  AlertTriangle, 
-  FileText, 
-  Clock,
-  Target,
-  Shield,
-  MapPin,
-  CheckSquare
-} from "lucide-react";
+import { Zap, FileText, Clock, Target, Shield, CheckSquare } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import type { CheckLevel } from '@/lib/addressCheck';
 
-interface AutoVerificationResult {
-  requestId: string;
-  analysis: {
-    overallScore: number;
-    coordinateValidity: number;
-    addressConsistency: number;
-    completeness: number;
-    fraudRisk: number;
-    recommendations: string[];
-    reasoning: string;
-    method: string;
-  };
-  decision: {
-    action: 'approve' | 'flag' | 'manual_review';
-    requiresManualReview: boolean;
-    confidence: string;
-    reasoning: string;
-  };
-}
+type ResultLevel = CheckLevel | 'error';
 
 interface BatchResult {
-  processed: number;
-  approved: number;
-  flagged: number;
-  manualReview: number;
-  results: Array<{
-    requestId: string;
-    action: string;
-    score: number;
-  }>;
+  checked: number;
+  ok: number;
+  review: number;
+  problem: number;
+  results: Array<{ requestId: string; level: ResultLevel }>;
 }
 
 interface PendingRequest {
@@ -72,9 +40,7 @@ interface AutoVerificationToolsProps {
 
 export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) {
   const { t } = useTranslation('address');
-  const [processing, setProcessing] = useState(false);
   const [batchProcessing, setBatchProcessing] = useState(false);
-  const [lastResult, setLastResult] = useState<AutoVerificationResult | null>(null);
   const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
   const [pendingRequests, setPendingRequests] = useState<PendingRequest[]>([]);
   const [selectedRequests, setSelectedRequests] = useState<string[]>([]);
@@ -116,13 +82,13 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
       if (error) throw error;
 
       setBatchResult(data);
-      toast.success(t('batchProcessed', { approved: data.approved, flagged: data.flagged }));
+      toast.success(t('addressCheck.tools.done', { checked: data.checked, ok: data.ok, review: data.review, problem: data.problem }));
       setSelectedRequests([]);
       loadPendingRequests();
       onUpdate?.();
     } catch (error) {
       console.error('Batch verification failed:', error);
-      toast.error(t('batchVerificationFailed'));
+      toast.error(t('addressCheck.tools.failed'));
     } finally {
       setBatchProcessing(false);
     }
@@ -144,21 +110,10 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
     );
   };
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-green-600";
-    if (score >= 60) return "text-yellow-600";
-    return "text-red-600";
-  };
-
-  const getActionBadge = (action: string) => {
-    switch (action) {
-      case 'approve':
-        return <Badge className="bg-green-100 text-green-700">{t('autoApproved')}</Badge>;
-      case 'flag':
-        return <Badge variant="destructive">{t('flagged')}</Badge>;
-      default:
-        return <Badge variant="outline">{t('manualReview')}</Badge>;
-    }
+  const levelBadge = (level: ResultLevel) => {
+    if (level === 'error') return <Badge variant="outline">{t('addressCheck.tools.errors')}</Badge>;
+    const variant = level === 'ok' ? 'default' : level === 'review' ? 'secondary' : 'destructive';
+    return <Badge variant={variant}>{t(`addressCheck.levels.${level}`)}</Badge>;
   };
 
   return (
@@ -168,7 +123,7 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Zap className="h-5 w-5 text-primary" />
-            {t('autoVerificationTools')}
+            {t('addressCheck.tools.title')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -181,12 +136,12 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
               {batchProcessing ? (
                 <>
                   <Clock className="h-4 w-4 animate-spin" />
-                  {t('processingBatch')}
+                  {t('addressCheck.tools.running')}
                 </>
               ) : (
                 <>
                   <Target className="h-4 w-4" />
-                  {t('runAutoVerification')} {selectedRequests.length > 0 && `(${selectedRequests.length} ${t('selected')})`}
+                  {selectedRequests.length > 0 ? t('addressCheck.tools.runSelected', { count: selectedRequests.length }) : t('addressCheck.tools.run')}
                 </>
               )}
             </Button>
@@ -195,20 +150,15 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
               <Shield className="h-4 w-4" />
               <span>
                 {selectedRequests.length > 0 
-                  ? t('processSelected', { count: selectedRequests.length })
-                  : t('processAll', { count: pendingRequests.length })
+                  ? t('addressCheck.tools.scopeSelected', { count: selectedRequests.length })
+                  : t('addressCheck.tools.scopeAll')
                 }
               </span>
             </div>
           </div>
 
           <div className="p-3 bg-primary/5 border border-primary/20 rounded-lg text-xs">
-            <h4 className="font-medium text-primary mb-2">{t('autoVerificationCriteria')}</h4>
-            <div className="text-primary space-y-1">
-              <p>• <strong>{t('autoApprove')}:</strong> {t('scoreGreaterEqual85')}</p>
-              <p>• <strong>{t('flagForRejection')}:</strong> {t('scoreLess50')}</p>
-              <p>• <strong>{t('manualReview')}:</strong> {t('allOtherCases')}</p>
-            </div>
+            <p className="text-primary">{t('addressCheck.tools.explain')}</p>
           </div>
         </CardContent>
       </Card>
@@ -304,139 +254,33 @@ export function AutoVerificationTools({ onUpdate }: AutoVerificationToolsProps) 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-5 w-5" />
-              {t('batchVerificationResults')}
+              {t('addressCheck.tools.results')}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              {([['ok', 'text-green-600'], ['review', 'text-yellow-600'], ['problem', 'text-red-600']] as const).map(([level, tone]) => (
+                <div key={level} className="text-center">
+                  <div className={`text-2xl font-bold ${tone}`}>{batchResult[level]}</div>
+                  <div className="text-sm text-muted-foreground">{t(`addressCheck.levels.${level}`)}</div>
+                </div>
+              ))}
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">{batchResult.approved}</div>
-                <div className="text-sm text-muted-foreground">{t('autoApproved')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-red-600">{batchResult.flagged}</div>
-                <div className="text-sm text-muted-foreground">{t('flagged')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-yellow-600">{batchResult.manualReview}</div>
-                <div className="text-sm text-muted-foreground">{t('manualReview')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-primary">{batchResult.processed}</div>
-                <div className="text-sm text-muted-foreground">{t('totalProcessed')}</div>
+                <div className="text-2xl font-bold text-primary">{batchResult.checked}</div>
+                <div className="text-sm text-muted-foreground">{t('addressCheck.tools.checked')}</div>
               </div>
             </div>
 
             {batchResult.results.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="font-medium">{t('individualResults')}:</h4>
-                <div className="max-h-40 overflow-y-auto space-y-1">
-                  {batchResult.results.map((result, index) => (
-                    <div key={index} className="flex items-center justify-between text-sm p-2 bg-muted rounded">
-                      <span className="font-mono text-xs">{result.requestId.slice(0, 8)}...</span>
-                      <div className="flex items-center gap-2">
-                        <span className={getScoreColor(result.score)}>
-                          {result.score}%
-                        </span>
-                        {getActionBadge(result.action)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="max-h-40 overflow-y-auto space-y-1">
+                {batchResult.results.map((result) => (
+                  <div key={result.requestId} className="flex items-center justify-between text-sm p-2 bg-muted rounded">
+                    <span className="font-mono text-xs">{result.requestId.slice(0, 8)}...</span>
+                    {levelBadge(result.level)}
+                  </div>
+                ))}
               </div>
             )}
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Last Single Verification Result */}
-      {lastResult && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MapPin className="h-5 w-5" />
-              {t('verificationAnalysis')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="font-medium">{t('overallDecision')}:</span>
-              {getActionBadge(lastResult.decision.action)}
-            </div>
-
-            <Separator />
-
-            <div className="space-y-3">
-              <div>
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm font-medium">{t('overallScore')}</span>
-                  <span className={`text-sm font-bold ${getScoreColor(lastResult.analysis.overallScore)}`}>
-                    {lastResult.analysis.overallScore}%
-                  </span>
-                </div>
-                <Progress value={lastResult.analysis.overallScore} className="h-2" />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-muted-foreground">{t('coordinateValidity')}</span>
-                    <span className="text-xs">{lastResult.analysis.coordinateValidity}%</span>
-                  </div>
-                  <Progress value={lastResult.analysis.coordinateValidity} className="h-1" />
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-muted-foreground">{t('addressConsistency')}</span>
-                    <span className="text-xs">{lastResult.analysis.addressConsistency}%</span>
-                  </div>
-                  <Progress value={lastResult.analysis.addressConsistency} className="h-1" />
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-muted-foreground">{t('completeness')}</span>
-                    <span className="text-xs">{lastResult.analysis.completeness}%</span>
-                  </div>
-                  <Progress value={lastResult.analysis.completeness} className="h-1" />
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs text-muted-foreground">{t('fraudRisk')}</span>
-                    <span className="text-xs text-red-600">{lastResult.analysis.fraudRisk}%</span>
-                  </div>
-                  <Progress value={lastResult.analysis.fraudRisk} className="h-1" />
-                </div>
-              </div>
-            </div>
-
-            {lastResult.analysis.recommendations.length > 0 && (
-              <>
-                <Separator />
-                <div>
-                  <h4 className="font-medium mb-2 flex items-center gap-2">
-                    <AlertTriangle className="h-4 w-4 text-yellow-600" />
-                    {t('recommendations')}
-                  </h4>
-                  <ul className="text-sm space-y-1">
-                    {lastResult.analysis.recommendations.map((rec, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <span className="text-yellow-600">•</span>
-                        <span>{rec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </>
-            )}
-
-            <div className="text-xs text-muted-foreground">
-              <div>{t('method')}: {lastResult.analysis.method}</div>
-              <div>{t('confidence')}: {lastResult.decision.confidence}</div>
-              <div>{t('reasoning')}: {lastResult.decision.reasoning}</div>
-            </div>
           </CardContent>
         </Card>
       )}

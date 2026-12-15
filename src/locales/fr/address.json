@@ -1,4 +1,83 @@
 {
+  "noBusinessRequests": "Aucune demande d’adresse d’entreprise en attente",
+  "business": "Entreprises",
+  "businessRequests": "Demandes d’entreprises",
+  "addressCheck": {
+    "title": "Vérification par règles",
+    "run": "Vérifier selon les règles",
+    "running": "Vérification...",
+    "done": "Vérification terminée : {{level}}",
+    "failed": "Impossible de vérifier cette demande",
+    "checkedOn": "Vérifié le {{date}}",
+    "personDecides": "Ces vérifications vous aident à décider ; elles n'approuvent ni ne rejettent jamais une demande.",
+    "levels": {
+      "ok": "Rien à signaler",
+      "review": "À examiner de plus près",
+      "problem": "Problème trouvé"
+    },
+    "status": {
+      "pass": "Conforme",
+      "warn": "À examiner",
+      "fail": "Problème"
+    },
+    "areas": {
+      "bioko": "Bioko",
+      "mainland": "le continent (Río Muni)",
+      "annobon": "Annobón"
+    },
+    "checks": {
+      "place": {
+        "pass": "Rue ou point de repère indiqué",
+        "fail": "Ni rue ni point de repère : personne ne pourrait trouver le lieu"
+      },
+      "town": {
+        "pass": "Ville indiquée",
+        "fail": "Pas de ville"
+      },
+      "region": {
+        "pass": "La région est l'une des régions du pays",
+        "warn": "Région non reconnue : {{region}}",
+        "fail": "Pas de région"
+      },
+      "country": {
+        "pass": "Le pays est la Guinée équatoriale",
+        "fail": "Pays manquant ou autre que la Guinée équatoriale"
+      },
+      "gps": {
+        "pass": "La position GPS est en Guinée équatoriale",
+        "fail": "Pas de position GPS, ou elle est hors de la Guinée équatoriale"
+      },
+      "gpsRegion": {
+        "pass": "La position GPS est sur l'île ou le continent de sa région",
+        "fail": "La position GPS est sur {{at}}, pas dans la région indiquée"
+      },
+      "duplicates": {
+        "pass": "Aucune autre adresse à proximité ni dans la même rue",
+        "warn": "Doublon possible : {{near}} adresse(s) à proximité, {{same}} dans la même rue"
+      },
+      "duplicatesUnchecked": {
+        "warn": "Impossible de rechercher les doublons"
+      },
+      "reason": {
+        "pass": "Motif de la demande indiqué",
+        "warn": "Ni motif ni description"
+      }
+    },
+    "tools": {
+      "title": "Vérifier les demandes selon les règles",
+      "run": "Vérifier les demandes",
+      "runSelected": "Vérifier les {{count}} sélectionnées",
+      "running": "Vérification...",
+      "scopeSelected": "Vérifie les {{count}} demandes sélectionnées",
+      "scopeAll": "Vérifie jusqu'à 10 demandes en attente pas encore vérifiées",
+      "explain": "Pour chaque demande, on vérifie la rue ou le point de repère, la ville, la région et le pays, que la position GPS soit dans le pays et dans sa région, les doublons possibles et le motif. Rien n'est approuvé ni rejeté : vous décidez de chaque demande dans la liste d'examen.",
+      "results": "Résultats",
+      "checked": "Vérifiées",
+      "errors": "Impossible à vérifier",
+      "done": "{{checked}} vérifiées : {{ok}} rien à signaler, {{review}} à examiner, {{problem}} avec un problème",
+      "failed": "Impossible de vérifier les demandes"
+    }
+  },
   "title": "Mes Adresses (CAR)",
   "labels": {
     "searchByName": "Rechercher par Nom",

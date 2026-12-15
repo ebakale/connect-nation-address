@@ -152,7 +152,7 @@ The Biakam National Address System is hosted on Supabase, a managed Backend-as-a
 - `address-search-api` - Public search endpoint (supports unauthenticated access for public addresses)
 - `address-validation-api` - Coordinate validation
 - `address-webhook-triggers` - Partner notifications
-- `auto-verify-address` - Automated verification
+- `auto-verify-address` - Rule check of address requests for the reviewer (no AI; never approves)
 - `analyze-coordinates` - GPS accuracy check
 - `backfill-dependent-addresses` - Data migration
 - `generate-missing-uacs` - Batch UAC generation
@@ -613,7 +613,7 @@ Maps & Geolocation:
     - Capacitor Geolocation (GPS)
 
 AI & Analysis:
-  - OpenAI API (address validation suggestions)
+  - OpenAI API (image generation for platform materials only)
   - Custom ML models (photo quality analysis)
   - Translation suggestions
 

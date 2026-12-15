@@ -85,14 +85,16 @@ All submissions go to address_requests table
   ├── Photos uploaded
   └── Address details recorded
   ↓
-System performs auto-verification checks
-  ├── Coordinate validation (within country bounds)
+Reviewer can run the rule check (it never approves or rejects)
+  ├── Street or landmark, town, region and country given
+  ├── GPS inside the country, and on the island or mainland of its region
   ├── Duplicate detection (via check_address_duplicates())
-  └── Completeness score calculation
+  └── A reason or description given
   ↓
-Auto-verification result?
-  ├── PASS (score ≥ 70) → Standard review queue
-  └── FAIL (score < 70) → Flagged for manual review
+Rule check result (the request stays in the review queue)
+  ├── Nothing found
+  ├── Needs a closer look
+  └── Problem found
   ↓
 Verifier reviews request in Review Queue
   ├── Views only requests within geographic scope

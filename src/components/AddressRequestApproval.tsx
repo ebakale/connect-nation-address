@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, User, Building, Calendar, CheckCircle, Zap, Eye, Edit, AlertTriangle, Info, Shield, ChevronDown, ChevronUp } from "lucide-react";
+import { MapPin, User, Building, Calendar, CheckCircle, Zap, Eye, Edit, AlertTriangle, Info, ChevronDown, ChevronUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { AddressRejectionDialog } from "./AddressRejectionDialog";
@@ -17,6 +17,8 @@ import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
+import { isOldAutoCheck, readAddressCheck } from "@/lib/addressCheck";
+import { AddressCheckResult } from "@/components/AddressCheckResult";
 
 interface AddressRequest {
   id: string;
@@ -42,7 +44,11 @@ interface AddressRequest {
   requires_manual_review?: boolean;
   verification_analysis?: any;
   verification_recommendations?: string[];
+  auto_verification_analysis?: unknown;
 }
+
+// The analysis to show: not one written by the old automatic AI check
+const analysisOf = (r: AddressRequest) => (isOldAutoCheck(r.verification_analysis) ? null : r.verification_analysis);
 
 type EditableRequest = AddressRequest;
 
@@ -300,11 +306,12 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
 
       if (error) throw error;
 
-      toast.success(t('autoVerificationResult', { action: data.decision.action, score: data.analysis.overallScore }));
+      const level = readAddressCheck(data?.check)?.level;
+      toast.success(t('addressCheck.done', { level: level ? t(`addressCheck.levels.${level}`) : '' }));
       onUpdate();
     } catch (error) {
       console.error('Auto-verification failed:', error);
-      toast.error(t('autoVerificationFailed'));
+      toast.error(t('addressCheck.failed'));
     } finally {
       setAutoVerifying(null);
     }
@@ -449,7 +456,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
               )}
 
               {/* Verification Analysis Section */}
-              {(request.flagged || request.requires_manual_review || request.verification_analysis) && (
+              {(request.flagged || request.requires_manual_review || analysisOf(request) || readAddressCheck(request.auto_verification_analysis)) && (
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 text-yellow-600" />
@@ -457,17 +464,8 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                       {t('analysisResults')}
                     </span>
                   </div>
-                  {/* Prominent Review Score Display - Show whenever available */}
-                  {request.verification_analysis?.overallScore !== undefined ? (
-                    <div className={`px-3 py-1 rounded-full text-[10px] font-bold border-2 w-fit ${
-                      request.verification_analysis.overallScore >= 0.8 
-                        ? 'bg-green-100 text-green-800 border-green-300' :
-                      request.verification_analysis.overallScore >= 0.6 
-                        ? 'bg-yellow-100 text-yellow-800 border-yellow-300' : 
-                        'bg-red-100 text-red-800 border-red-300'
-                    }`}>
-                      {t('reviewScore')}: {request.verification_analysis.overallScore.toFixed(1)}%
-                    </div>
+                  {readAddressCheck(request.auto_verification_analysis) ? (
+                    <AddressCheckResult check={readAddressCheck(request.auto_verification_analysis)!} />
                   ) : (
                     <div className="px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-600 border-2 border-gray-300 whitespace-nowrap w-fit">
                       {t('pendingAnalysis')}
@@ -475,7 +473,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                   )}
                   
                   {/* Show basic status information when detailed analysis isn't available */}
-                  {!request.verification_analysis && (
+                  {!analysisOf(request) && (
                     <div className="space-y-2">
                       {request.flagged && (
                         <div className="text-sm text-yellow-700">
@@ -491,24 +489,24 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                   )}
                   
                   {/* Show detailed analysis when available */}
-                  {request.verification_analysis && (
+                  {analysisOf(request) && (
                     <div className="space-y-3">
 
                       {/* Duplicate Analysis */}
-                      {request.verification_analysis.duplicateCheck && (
+                      {analysisOf(request).duplicateCheck && (
                         <div className="bg-orange-50 border border-orange-200 p-3 rounded">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2">
                               <Info className="h-4 w-4 text-orange-600" />
                               <span className="text-sm font-medium text-orange-800">{t('duplicateCheckResults')}</span>
                             </div>
-                            {request.verification_analysis.duplicateCheck?.has_duplicates && (
+                            {analysisOf(request).duplicateCheck?.has_duplicates && (
                               <Button
                                 variant="outline"
                                 size="sm"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  setDuplicateAnalysis(request.verification_analysis.duplicateCheck);
+                                  setDuplicateAnalysis(analysisOf(request).duplicateCheck);
                                   setSelectedRequest(request);
                                   setDuplicateDialogOpen(true);
                                 }}
@@ -520,17 +518,17 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                             )}
                           </div>
                           
-                          {request.verification_analysis.duplicateCheck?.has_duplicates ? (
+                          {analysisOf(request).duplicateCheck?.has_duplicates ? (
                             <div className="space-y-2">
                               <p className="text-xs text-orange-700 font-medium">{t('potentialDuplicatesDetected')}</p>
-                              {request.verification_analysis.duplicateCheck?.coordinate_duplicates?.count > 0 && (
+                              {analysisOf(request).duplicateCheck?.coordinate_duplicates?.count > 0 && (
                                 <div className="text-xs text-orange-600">
-                                  • {request.verification_analysis.duplicateCheck.coordinate_duplicates.count} {t('addressesFoundWithinRadius')}
+                                  • {analysisOf(request).duplicateCheck.coordinate_duplicates.count} {t('addressesFoundWithinRadius')}
                                 </div>
                               )}
-                              {request.verification_analysis.duplicateCheck?.address_duplicates?.count > 0 && (
+                              {analysisOf(request).duplicateCheck?.address_duplicates?.count > 0 && (
                                 <div className="text-xs text-orange-600">
-                                  • {request.verification_analysis.duplicateCheck.address_duplicates.count} {t('exactAddressMatches')}
+                                  • {analysisOf(request).duplicateCheck.address_duplicates.count} {t('exactAddressMatches')}
                                 </div>
                               )}
                               <p className="text-xs text-orange-600 italic mt-1">
@@ -544,11 +542,11 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                       )}
 
                       {/* Quality Metrics */}
-                      {request.verification_analysis.qualityMetrics && (
+                      {analysisOf(request).qualityMetrics && (
                         <div className="bg-gray-50 border border-gray-200 p-3 rounded">
                           <span className="text-sm font-medium text-gray-800 block mb-2">{t('qualityAssessment')}</span>
                           <div className="grid grid-cols-2 gap-2 text-xs">
-                            {Object.entries(request.verification_analysis.qualityMetrics).map(([key, value]) => {
+                            {Object.entries(analysisOf(request).qualityMetrics).map(([key, value]) => {
                               const score = typeof value === 'number' ? value : 0;
                               const percentage = (score * 100).toFixed(1);
                               const isLow = score < 0.6;
@@ -570,11 +568,11 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                       )}
 
                       {/* Recommended Actions */}
-                      {(request.verification_analysis.recommendations || request.verification_recommendations) && (
+                      {(analysisOf(request).recommendations || request.verification_recommendations) && (
                         <div className="bg-primary/5 border border-primary/20 p-3 rounded text-xs">
                           <h4 className="font-medium text-primary mb-2">{t('recommendedActions')}</h4>
                           <ul className="text-primary space-y-1">
-                            {(request.verification_analysis.recommendations || request.verification_recommendations || []).map((rec, index) => (
+                            {(analysisOf(request).recommendations || request.verification_recommendations || []).map((rec, index) => (
                               <li key={index} className="flex items-start gap-2">
                                 <span className="text-primary">•</span>
                                 <span>{translateRecommendation(rec, t)}</span>
@@ -584,56 +582,13 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                         </div>
                       )}
 
-                      {/* AI Decision */}
-                      {request.verification_analysis.decision && (
-                        <div className="bg-primary/5 border border-primary/20 p-3 rounded">
-                          <div className="flex items-center gap-2 mb-2">
-                            <Shield className="h-4 w-4 text-primary" />
-                            <span className="text-sm font-medium text-primary">AI Analysis Decision</span>
-                          </div>
-                          <div className="space-y-1 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-primary">Recommended Action:</span>
-                              <span className={`font-medium ${
-                                request.verification_analysis.decision.action === 'approve' ? 'text-green-600' :
-                                request.verification_analysis.decision.action === 'reject' ? 'text-red-600' : 'text-yellow-600'
-                              }`}>
-                                {request.verification_analysis.decision.action.toUpperCase()}
-                              </span>
-                            </div>
-                            {request.verification_analysis.decision.confidence && (
-                              <div className="flex justify-between">
-                                <span className="text-primary">Confidence Level:</span>
-                                <span className="font-medium text-primary">
-                                  {(request.verification_analysis.decision.confidence * 100).toFixed(1)}%
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Risk Factors */}
-                      {request.verification_analysis.riskFactors && request.verification_analysis.riskFactors.length > 0 && (
-                        <div className="bg-red-50 border border-red-200 p-3 rounded">
-                          <span className="text-sm font-medium text-red-800 block mb-2">Risk Factors Identified</span>
-                          <ul className="space-y-1">
-                            {request.verification_analysis.riskFactors.map((risk: string, index: number) => (
-                              <li key={index} className="text-xs text-red-700 flex items-start gap-1">
-                                <span className="text-red-500 mt-0.5">⚠</span>
-                                <span>{risk}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
                     </div>
                   )}
 
                   {/* Flag Reason (if manually flagged) */}
                   {request.flag_reason && (
                     <div className="bg-yellow-100 border border-yellow-300 p-3 rounded">
-                      <span className="text-sm font-medium text-yellow-800 block mb-1">Manual Flag Reason</span>
+                      <span className="text-sm font-medium text-yellow-800 block mb-1">{t('manualFlagReason')}</span>
                       <p className="text-xs text-yellow-700">{request.flag_reason}</p>
                     </div>
                   )}
@@ -686,14 +641,12 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                   {autoVerifying === request.id ? (
                     <>
                       <Zap className="h-3 w-3 sm:h-4 sm:w-4 animate-pulse" />
-                      <span className="hidden sm:inline text-xs">{t('autoVerifying')}</span>
-                      <span className="sm:hidden text-xs">{t('verifying')}</span>
+                      <span className="text-xs">{t('addressCheck.running')}</span>
                     </>
                    ) : (
                      <>
                        <Zap className="h-3 w-3 sm:h-4 sm:w-4" />
-                       <span className="hidden md:inline text-xs whitespace-nowrap">{t('autoVerify')}</span>
-                       <span className="md:hidden text-xs">{t('verifying')}</span>
+                       <span className="text-xs whitespace-nowrap">{t('addressCheck.run')}</span>
                      </>
                    )}
                 </Button>

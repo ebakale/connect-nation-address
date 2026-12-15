@@ -1,4 +1,83 @@
 {
+  "noBusinessRequests": "No hay solicitudes de dirección de empresas pendientes",
+  "business": "Empresas",
+  "businessRequests": "Solicitudes de empresas",
+  "addressCheck": {
+    "title": "Comprobación de reglas",
+    "run": "Comprobar con las reglas",
+    "running": "Comprobando...",
+    "done": "Comprobación hecha: {{level}}",
+    "failed": "No se pudo comprobar esta solicitud",
+    "checkedOn": "Comprobado el {{date}}",
+    "personDecides": "Estas comprobaciones le ayudan a decidir; nunca aprueban ni rechazan una solicitud.",
+    "levels": {
+      "ok": "Nada que señalar",
+      "review": "Hay que revisarla",
+      "problem": "Hay un problema"
+    },
+    "status": {
+      "pass": "Correcto",
+      "warn": "A revisar",
+      "fail": "Problema"
+    },
+    "areas": {
+      "bioko": "Bioko",
+      "mainland": "el continente (Río Muni)",
+      "annobon": "Annobón"
+    },
+    "checks": {
+      "place": {
+        "pass": "Calle o punto de referencia indicado",
+        "fail": "Sin calle ni punto de referencia: nadie podría encontrar el lugar"
+      },
+      "town": {
+        "pass": "Ciudad indicada",
+        "fail": "Sin ciudad"
+      },
+      "region": {
+        "pass": "La región es una de las del país",
+        "warn": "Región no reconocida: {{region}}",
+        "fail": "Sin región"
+      },
+      "country": {
+        "pass": "El país es Guinea Ecuatorial",
+        "fail": "Falta el país o no es Guinea Ecuatorial"
+      },
+      "gps": {
+        "pass": "La posición GPS está dentro de Guinea Ecuatorial",
+        "fail": "Sin posición GPS, o está fuera de Guinea Ecuatorial"
+      },
+      "gpsRegion": {
+        "pass": "La posición GPS está en la isla o el continente de su región",
+        "fail": "La posición GPS está en {{at}}, no en la región indicada"
+      },
+      "duplicates": {
+        "pass": "Ninguna otra dirección cerca ni con la misma calle",
+        "warn": "Posible duplicado: {{near}} dirección(es) cerca, {{same}} con la misma calle"
+      },
+      "duplicatesUnchecked": {
+        "warn": "No se pudieron buscar duplicados"
+      },
+      "reason": {
+        "pass": "Motivo de la solicitud indicado",
+        "warn": "Sin motivo ni descripción"
+      }
+    },
+    "tools": {
+      "title": "Comprobar solicitudes con las reglas",
+      "run": "Comprobar solicitudes",
+      "runSelected": "Comprobar {{count}} seleccionadas",
+      "running": "Comprobando...",
+      "scopeSelected": "Comprueba las {{count}} solicitudes seleccionadas",
+      "scopeAll": "Comprueba hasta 10 solicitudes pendientes aún sin comprobar",
+      "explain": "En cada solicitud se comprueba la calle o el punto de referencia, la ciudad, la región y el país, que la posición GPS esté dentro del país y en su región, los posibles duplicados y el motivo. No se aprueba ni se rechaza nada: usted decide cada solicitud en la lista de revisión.",
+      "results": "Resultados",
+      "checked": "Comprobadas",
+      "errors": "No se pudieron comprobar",
+      "done": "{{checked}} comprobadas: {{ok}} sin nada que señalar, {{review}} a revisar, {{problem}} con un problema",
+      "failed": "No se pudieron comprobar las solicitudes"
+    }
+  },
   "title": "Mis Direcciones (CAR)",
   "labels": {
     "searchByName": "Buscar por Nombre",

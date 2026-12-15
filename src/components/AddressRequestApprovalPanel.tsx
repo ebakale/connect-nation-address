@@ -174,8 +174,7 @@ export function AddressRequestApprovalPanel() {
               </TabsTrigger>
               <TabsTrigger value="auto-verify" className="flex-col sm:flex-row text-xs sm:text-sm">
                 <Zap className="h-4 w-4 sm:mr-2" />
-                <span className="hidden sm:inline">{t('autoVerification')}</span>
-                <span className="sm:hidden">{t('autoShort')}</span>
+                <span>{t('addressCheck.title')}</span>
               </TabsTrigger>
               <TabsTrigger value="business" className="relative flex-col sm:flex-row text-xs sm:text-sm">
                 <Building2 className="h-4 w-4 sm:mr-2" />
@@ -212,7 +211,7 @@ export function AddressRequestApprovalPanel() {
             </TabsContent>
             
             <TabsContent value="auto-verify" className="mt-6">
-              <AutoVerificationTools onUpdate={fetchData} />
+              <AutoVerificationTools onUpdate={fetchAddressRequests} />
             </TabsContent>
             
             <TabsContent value="business" className="mt-6">

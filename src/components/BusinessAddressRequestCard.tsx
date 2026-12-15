@@ -8,6 +8,8 @@ import { CheckCircle, XCircle, MapPin, Building2, Phone, Mail, Users, Clock, Acc
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
+import { readAddressCheck } from '@/lib/addressCheck';
+import { AddressCheckResult } from '@/components/AddressCheckResult';
 import { DuplicateAddressDialog } from "./DuplicateAddressDialog";
 import { AddressMapDialog } from "./AddressMapDialog";
 import { formatPlace } from '@/lib/addressPlace';
@@ -30,6 +32,7 @@ interface BusinessAddressRequest {
   justification: string;
   created_at: string;
   verification_analysis?: any;
+  auto_verification_analysis?: unknown;
 }
 
 interface BusinessAddressRequestCardProps {
@@ -143,11 +146,11 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
 
       if (error) throw error;
 
-      toast.success(t('address:autoVerificationComplete'));
+      toast.success(t('address:addressCheck.done', { level: readAddressCheck(data?.check) ? t(`address:addressCheck.levels.${readAddressCheck(data?.check)!.level}`) : '' }));
       onUpdate(); // Refresh to show updated analysis
     } catch (error) {
       console.error('Error auto-verifying:', error);
-      toast.error(t('address:autoVerificationError'));
+      toast.error(t('address:addressCheck.failed'));
     } finally {
       setIsAutoVerifying(false);
     }
@@ -267,70 +270,9 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
             </div>
           )}
 
-          {/* Verification Analysis */}
-          {request.verification_analysis && Object.keys(request.verification_analysis).length > 0 && (
-            <div className="p-3 bg-primary/5 dark:bg-primary/20 rounded-md border border-primary/20 dark:border-primary/40">
-              <p className="text-sm font-medium mb-2 text-primary dark:text-primary">
-                {t('address:verificationAnalysis')}
-              </p>
-              
-              {/* Overall Score */}
-              {request.verification_analysis.overallScore !== undefined && (
-                <div className="mb-2">
-                  <Badge 
-                    variant={
-                      request.verification_analysis.overallScore >= 80 ? 'default' :
-                      request.verification_analysis.overallScore >= 50 ? 'secondary' : 'destructive'
-                    }
-                  >
-                    {t('address:score')}: {request.verification_analysis.overallScore.toFixed(0)}%
-                  </Badge>
-                </div>
-              )}
-
-              {/* Quality Metrics */}
-              {(request.verification_analysis.coordinateValidity !== undefined || 
-                request.verification_analysis.addressConsistency !== undefined ||
-                request.verification_analysis.completeness !== undefined) && (
-                <div className="text-xs text-primary dark:text-primary space-y-1 mb-2">
-                  {request.verification_analysis.coordinateValidity !== undefined && (
-                    <p>{t('address:coordinateValidity')}: {request.verification_analysis.coordinateValidity}%</p>
-                  )}
-                  {request.verification_analysis.addressConsistency !== undefined && (
-                    <p>{t('address:addressConsistency')}: {request.verification_analysis.addressConsistency}%</p>
-                  )}
-                  {request.verification_analysis.completeness !== undefined && (
-                    <p>{t('address:completeness')}: {request.verification_analysis.completeness}%</p>
-                  )}
-                  {request.verification_analysis.fraudRisk !== undefined && (
-                    <p>{t('address:fraudRisk')}: {request.verification_analysis.fraudRisk}%</p>
-                  )}
-                </div>
-              )}
-
-              {/* Duplicate Check */}
-              {request.verification_analysis.duplicateCheck?.has_duplicates && (
-                <div className="text-xs text-amber-700 dark:text-amber-300 space-y-1 mb-2">
-                  <p className="font-medium">{t('address:duplicateCheck')}:</p>
-                  {request.verification_analysis.duplicateCheck.coordinate_duplicates?.count > 0 && (
-                    <p>• {request.verification_analysis.duplicateCheck.coordinate_duplicates.count} {t('address:coordinateDuplicates')}</p>
-                  )}
-                  {request.verification_analysis.duplicateCheck.address_duplicates?.count > 0 && (
-                    <p>• {request.verification_analysis.duplicateCheck.address_duplicates.count} {t('address:addressDuplicates')}</p>
-                  )}
-                </div>
-              )}
-
-              {/* Recommendations */}
-              {request.verification_analysis.recommendations && request.verification_analysis.recommendations.length > 0 && (
-                <div className="text-xs text-primary dark:text-primary space-y-1">
-                  <p className="font-medium">{t('address:recommendations')}:</p>
-                  {request.verification_analysis.recommendations.map((rec: string, idx: number) => (
-                    <p key={idx}>• {rec}</p>
-                  ))}
-                </div>
-              )}
-            </div>
+          {/* Rule check (verification_analysis holds the organisation details, not a check) */}
+          {readAddressCheck(request.auto_verification_analysis) && (
+            <AddressCheckResult check={readAddressCheck(request.auto_verification_analysis)!} />
           )}
 
           {/* Actions */}
@@ -375,7 +317,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
                 className="flex-1"
               >
                 <Zap className="h-4 w-4 mr-2" />
-                {isAutoVerifying ? t('address:autoVerifying') : t('address:autoVerify')}
+                {isAutoVerifying ? t('address:addressCheck.running') : t('address:addressCheck.run')}
               </Button>
               <Button
                 onClick={() => setShowMapDialog(true)}

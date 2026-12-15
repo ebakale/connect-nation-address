@@ -85,14 +85,16 @@ Todas las solicitudes van a tabla address_requests
   ├── Fotos subidas
   └── Detalles de dirección registrados
   ↓
-Sistema realiza verificaciones automáticas
-  ├── Validación de coordenadas (dentro de límites del país)
+El revisor puede lanzar la comprobación de reglas (nunca aprueba ni rechaza)
+  ├── Calle o punto de referencia, ciudad, región y país indicados
+  ├── GPS dentro del país, y en la isla o el continente de su región
   ├── Detección de duplicados (via check_address_duplicates())
-  └── Cálculo de puntaje de completitud
+  └── Motivo o descripción indicados
   ↓
-¿Resultado de auto-verificación?
-  ├── APROBADO (puntaje ≥ 70) → Cola de revisión estándar
-  └── FALLIDO (puntaje < 70) → Marcado para revisión manual
+Resultado de la comprobación (la solicitud sigue en la cola de revisión)
+  ├── Nada que señalar
+  ├── Hay que revisarla
+  └── Hay un problema
   ↓
 Verificador revisa solicitud en Cola de Revisión
   ├── Ve solo solicitudes dentro de su alcance geográfico

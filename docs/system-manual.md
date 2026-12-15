@@ -59,9 +59,9 @@ The official government-maintained registry of all verified addresses in Equator
 
 **Pathway 2: Citizen Request Workflow (Authenticated Only)**
 1. **Citizen Request** - Citizens submit address creation requests via authenticated Citizen Portal
-2. **Auto-Verification** - System performs automated quality checks
-3. **Manual Review** - Verifiers review flagged or complex requests
-4. **Approval** - Registrars approve and auto-publish based on address type
+2. **Rule check** - A reviewer can check the request against clear rules; the result helps them decide and never approves or rejects anything
+3. **Review** - A verifier, registrar or administrator reviews every request
+4. **Approval** - Only verifiers, registrars and administrators (including NDAA administrators) can approve; the address is published based on its type
 5. **Notification** - Citizens receive approval notification
    
 **⚠️ Important**: Address request submission requires authentication and is only available in the Citizen Portal, not the Public Portal.
@@ -522,16 +522,18 @@ The system provides a unified flow for all address-related requests:
    - Uploads optional documentation
    - Submits request (status: pending)
 
-2. AUTO-VERIFICATION (System)
+2. RULE CHECK (reviewer runs it; System)
    ↓
-   - Validate GPS coordinates
-   - Check for duplicate addresses
-   - Analyze completeness
-   - Calculate auto-verification score
-   - Flag for manual review if needed
-   - Status: AUTO_VERIFIED or FLAGGED
+   - Street or landmark, town, region and country given
+   - GPS position inside Equatorial Guinea, and on the island or
+     mainland of the region given (Bioko, mainland, Annobón)
+   - Possible duplicates (check_address_duplicates())
+   - A reason or description given
+   - Result: "Nothing found", "Needs a closer look" or "Problem found",
+     with each check listed. The request stays pending: the check never
+     approves, rejects or flags it. No AI service is used.
 
-3. MANUAL REVIEW (Verifier - if flagged)
+3. REVIEW (Verifier, registrar or administrator - every request)
    ↓
    - Review flagged requests
    - Validate accuracy and quality
@@ -1299,7 +1301,7 @@ auto_update_incident_status() → TRIGGER
 **Address Management**:
 - `address-search-api` - Public search endpoint
 - `address-validation-api` - Coordinate validation
-- `auto-verify-address` - Automated verification
+- `auto-verify-address` - Rule check of address requests for the reviewer (staff only; never approves)
 - `analyze-coordinates` - GPS accuracy check
 - `generate-missing-uacs` - Batch UAC generation
 - `address-webhook-triggers` - Partner notifications

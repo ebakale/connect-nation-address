@@ -1,4 +1,80 @@
 {
+  "addressCheck": {
+    "title": "Rule check",
+    "run": "Check against the rules",
+    "running": "Checking...",
+    "done": "Check done: {{level}}",
+    "failed": "Could not check this request",
+    "checkedOn": "Checked {{date}}",
+    "personDecides": "These checks help you decide; they never approve or reject a request.",
+    "levels": {
+      "ok": "Nothing found",
+      "review": "Needs a closer look",
+      "problem": "Problem found"
+    },
+    "status": {
+      "pass": "Passed",
+      "warn": "To look at",
+      "fail": "Problem"
+    },
+    "areas": {
+      "bioko": "Bioko",
+      "mainland": "the mainland (Río Muni)",
+      "annobon": "Annobón"
+    },
+    "checks": {
+      "place": {
+        "pass": "Street or landmark given",
+        "fail": "No street and no landmark: nobody could find the place"
+      },
+      "town": {
+        "pass": "Town given",
+        "fail": "No town"
+      },
+      "region": {
+        "pass": "Region is one of the country's regions",
+        "warn": "Region not recognised: {{region}}",
+        "fail": "No region"
+      },
+      "country": {
+        "pass": "Country is Equatorial Guinea",
+        "fail": "Country is missing or is not Equatorial Guinea"
+      },
+      "gps": {
+        "pass": "GPS position is inside Equatorial Guinea",
+        "fail": "No GPS position, or it is outside Equatorial Guinea"
+      },
+      "gpsRegion": {
+        "pass": "GPS position is on the island or mainland of its region",
+        "fail": "GPS position is on {{at}}, not in the region given"
+      },
+      "duplicates": {
+        "pass": "No other address nearby or with the same street",
+        "warn": "Possible duplicate: {{near}} address(es) nearby, {{same}} with the same street"
+      },
+      "duplicatesUnchecked": {
+        "warn": "Could not search for duplicates"
+      },
+      "reason": {
+        "pass": "Reason for the request given",
+        "warn": "No reason or description given"
+      }
+    },
+    "tools": {
+      "title": "Check requests against the rules",
+      "run": "Check requests",
+      "runSelected": "Check {{count}} selected",
+      "running": "Checking...",
+      "scopeSelected": "Checks the {{count}} requests you selected",
+      "scopeAll": "Checks up to 10 pending requests not checked yet",
+      "explain": "Each request is checked for a street or landmark, town, region and country, a GPS position inside the country and in its region, possible duplicates and a reason. Nothing is approved or rejected: you decide each request in the review list.",
+      "results": "Results",
+      "checked": "Checked",
+      "errors": "Could not check",
+      "done": "{{checked}} checked: {{ok}} nothing found, {{review}} to look at, {{problem}} with a problem",
+      "failed": "Could not check the requests"
+    }
+  },
   "title": "My Addresses (CAR)",
   "labels": {
     "searchByName": "Search by Name",
