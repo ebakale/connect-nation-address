@@ -2576,6 +2576,75 @@ export type Database = {
         }
         Relationships: []
       }
+      international_items: {
+        Row: {
+          contents: string
+          customs_decided_at: string | null
+          customs_decided_by: string | null
+          customs_note: string | null
+          customs_reference: string | null
+          customs_status: string
+          declared_currency: string
+          declared_value: number | null
+          duty_amount: number | null
+          order_id: string
+          origin_country: string
+          received_at: string
+          received_by: string
+          received_office_id: string
+          tracking_number: string
+        }
+        Insert: {
+          contents: string
+          customs_decided_at?: string | null
+          customs_decided_by?: string | null
+          customs_note?: string | null
+          customs_reference?: string | null
+          customs_status: string
+          declared_currency?: string
+          declared_value?: number | null
+          duty_amount?: number | null
+          order_id: string
+          origin_country: string
+          received_at?: string
+          received_by: string
+          received_office_id: string
+          tracking_number: string
+        }
+        Update: {
+          contents?: string
+          customs_decided_at?: string | null
+          customs_decided_by?: string | null
+          customs_note?: string | null
+          customs_reference?: string | null
+          customs_status?: string
+          declared_currency?: string
+          declared_value?: number | null
+          duty_amount?: number | null
+          order_id?: string
+          origin_country?: string
+          received_at?: string
+          received_by?: string
+          received_office_id?: string
+          tracking_number?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "international_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "international_items_received_office_id_fkey"
+            columns: ["received_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_compliance_framework: {
         Row: {
           applicable_laws: string[]
@@ -4881,6 +4950,27 @@ export type Database = {
         Returns: string
       }
       post_office_for_address: { Args: { p_uac: string }; Returns: string }
+      receive_international_item: {
+        Args: {
+          p_tracking_number: string
+          p_origin_country: string
+          p_sender_name: string
+          p_recipient_name: string
+          p_recipient_phone: string | null
+          p_recipient_address_uac: string | null
+          p_recipient_po_box_id: string | null
+          p_package_type: Database["public"]["Enums"]["package_type"]
+          p_weight_grams: number | null
+          p_contents: string
+          p_declared_value: number | null
+          p_declared_currency: string
+          p_hold_for_customs: boolean
+        }
+        Returns: Database["public"]["Tables"]["delivery_orders"]["Row"]
+      }
+      record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
+      return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
+      take_customs_duty: { Args: { p_order_id: string; p_method: string; p_payer_name?: string; p_reference?: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }
       take_postage: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_order_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
       take_po_box_rent: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_box_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
@@ -5066,6 +5156,7 @@ export type Database = {
         | "cancelled"
         | "in_po_box"
         | "awaiting_collection"
+        | "held_at_customs"
       dependent_relationship:
         | "CHILD"
         | "ADOPTED_CHILD"
@@ -5392,6 +5483,7 @@ export const Constants = {
         "cancelled",
         "in_po_box",
         "awaiting_collection",
+        "held_at_customs",
       ],
       dependent_relationship: [
         "CHILD",

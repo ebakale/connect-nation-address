@@ -5,7 +5,7 @@
 // This only decides what the menu shows. Pages still check access themselves
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
-  Activity, BarChart3, Banknote, Building2, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox, Landmark,
+  Activity, BarChart3, Banknote, Building2, Globe, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox, Landmark,
   Map as MapIcon, MapPin, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
@@ -148,6 +148,7 @@ export function buildStaffMenu({
         (postalClerk || postalManager) && item('postal:po-boxes', 'postal:poBox.title', Inbox, tab('po-boxes')),
         (postalClerk || postalManager) && item('postal:offices', 'postal:offices.title', Landmark, tab('offices')),
         (postalClerk || postalManager) && item('postal:payments', 'postal:payments.title', Banknote, tab('payments')),
+        (postalClerk || postalManager) && item('postal:international', 'postal:international.title', Globe, tab('international')),
         postalManager && item('postal:pickups', 'postal:pickup.title', Building2, tab('pickups')),
         postalManager && item('postal:returns', 'postal:returns.title', Undo2, tab('returns')),
         (postalSupervisor || admin) && item('postal:cod', 'postal:cod.title', Wallet, tab('cod')),

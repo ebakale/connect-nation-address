@@ -9,6 +9,7 @@ import {
   MapPin, 
   XCircle,
   RotateCcw,
+  Globe,
   ArrowLeft,
   Calendar,
   User,
@@ -29,6 +30,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { statusTone } from '@/lib/statusTone';
+import { CustomsNotice, type CustomsNoticeItem } from './CustomsNotice';
 
 interface TrackingData {
   order_number: string;
@@ -59,6 +61,8 @@ interface TrackingData {
   // COD info
   cod_required?: boolean;
   cod_amount?: number | null;
+  /** Mail from abroad (the duty and office only after the phone check) */
+  international?: CustomsNoticeItem | null;
   // True when no matching phone was given: personal details are withheld
   details_locked?: boolean;
   status_logs: Array<{
@@ -122,6 +126,8 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
         return <Inbox className={`h-5 w-5 ${iconClass}`} />;
       case 'awaiting_collection':
         return <Building2 className={`h-5 w-5 ${iconClass}`} />;
+      case 'held_at_customs':
+        return <Globe className={`h-5 w-5 ${iconClass}`} />;
       default:
         return <MapPin className={`h-5 w-5 ${iconClass}`} />;
     }
@@ -153,7 +159,10 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
     return `${grams} g`;
   };
 
-  const flow = !data.to_po_box ? STATUS_FLOW : data.status === 'in_po_box' ? BOX_PLACED_FLOW : BOX_FLOW;
+  const baseFlow = !data.to_po_box ? STATUS_FLOW : data.status === 'in_po_box' ? BOX_PLACED_FLOW : BOX_FLOW;
+  // Mail from abroad that was held starts at customs
+  const wasHeld = !!data.international && data.international.customs_status !== 'not_held';
+  const flow = wasHeld ? ['held_at_customs', ...baseFlow] : baseFlow;
   const currentStatusIndex = flow.indexOf(data.status);
   const isTerminal = TERMINAL_STATUSES.includes(data.status);
 
@@ -209,6 +218,8 @@ export const DeliveryTrackingResult: React.FC<DeliveryTrackingResultProps> = ({ 
           </div>
         </CardContent>
       </Card>
+
+      {data.international && <CustomsNotice item={data.international} />}
 
       {/* Package Details Card */}
       <Card>

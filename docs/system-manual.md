@@ -856,6 +856,18 @@ Postage and PO box rent are paid at the counter. **Location**: Work menu → Pos
 - **Takings**: for an office and a day, every receipt with the totals in cash and mobile money and the number of free ones.
 - **Voiding**: a supervisor can void a receipt, with a reason. It stays on record marked void and is no longer counted; the order's postage can be taken again, and voided box rent puts back the box's previous paid-until date (unless the date changed since).
 
+### Mail from Abroad and Customs
+
+Incoming international mail is received at the post office and, when needed, held for customs. **Location**: Work menu → Postal → From abroad (counter staff: clerks, dispatchers, supervisors, admins).
+
+- **Receiving**: the clerk enters the item's international tracking number (UPU S10 format, 13 characters such as RR123456785FR; the check digit is verified, so a mistyped number is refused), the country of origin, the recipient (an address or a PO box), and the contents and declared value from the customs declaration (CN22/CN23). The item becomes an ordinary delivery order accepted at the clerk's office. The same item cannot be received twice.
+- **Customs hold**: an item received with "Hold for customs" gets the status *Held at customs* and cannot be moved on by hand. Items not held go straight into the normal flow (delivery or PO box).
+- **Customs decisions**: customs officers keep working on paper; postal staff record their decision: *released* (no duty: the order goes back to pending intake), *duty to pay* (with the amount in FCFA, which can be corrected), or *seized* (with a reason: the order is cancelled). The customs reference can be recorded.
+- **Duty**: paid at the counter like postage, in cash or by mobile money, with a receipt numbered for the office holding the item. Duty cannot be waived. Paying releases the item. Voiding a duty receipt (supervisors) puts the item back at customs if it has not moved on since.
+- **Overdue items**: items held for more than 30 days are marked overdue. A supervisor can return a held item to sender, with a reason. Nothing is returned automatically.
+- **Postage**: mail from abroad has no postage to pay here; it was paid where it was posted.
+- **Recipients**: citizens see where an item comes from and its customs state in My deliveries, including the duty and the office to pay at. The public tracking page also finds an item by its international tracking number; the duty amount and office are shown only after the recipient's phone check.
+
 ### Analytics and Reporting
 - Address registration statistics
 - Verification queue metrics

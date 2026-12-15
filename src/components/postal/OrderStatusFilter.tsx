@@ -27,6 +27,7 @@ const statusOptions: { value: DeliveryStatus | 'all'; labelKey: string; countKey
   { value: 'returned_to_sender', labelKey: 'status.returned_to_sender', countKey: 'returned' },
   { value: 'in_po_box', labelKey: 'status.in_po_box', countKey: 'in_po_box' },
   { value: 'awaiting_collection', labelKey: 'status.awaiting_collection', countKey: 'awaiting_collection' },
+  { value: 'held_at_customs', labelKey: 'status.held_at_customs', countKey: 'held_at_customs' },
 ];
 
 export function OrderStatusFilter({ activeFilter, onFilterChange, stats }: OrderStatusFilterProps) {

@@ -57,7 +57,9 @@ const Takings = ({ canVoid }: { canVoid: boolean }) => {
   const money = (n: number) => formatFcfa(n, i18n.language);
   const itemOf = (p: TakingsPayment) => p.kind === 'postage'
     ? t('payments.postageFor', { order: p.order?.order_number ?? '—' })
-    : t('payments.rentFor', { box: p.po_box ? t('payments.boxNumber', { number: p.po_box.box_number }) : '—' });
+    : p.kind === 'customs_duty'
+      ? t('international.dutyForOrder', { order: p.order?.order_number ?? '—' })
+      : t('payments.rentFor', { box: p.po_box ? t('payments.boxNumber', { number: p.po_box.box_number }) : '—' });
 
   const totals = useMemo(() => {
     const counted = payments.filter((p) => !p.voided_at);

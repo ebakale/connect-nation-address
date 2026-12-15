@@ -59,7 +59,8 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
             notes,
             assigned_by
           ),
-          counter_payments ( id, kind, voided_at )
+          counter_payments ( id, kind, voided_at ),
+          international_item:international_items ( * )
         `)
         .order('created_at', { ascending: false });
       
@@ -191,6 +192,7 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
         returned: orders.filter(o => o.status === 'returned_to_sender').length,
         in_po_box: orders.filter(o => o.status === 'in_po_box').length,
         awaiting_collection: orders.filter(o => o.status === 'awaiting_collection').length,
+        held_at_customs: orders.filter(o => o.status === 'held_at_customs').length,
         today_deliveries: todayOrders.length,
         today_completed: todayOrders.filter(o => o.status === 'delivered').length,
       };

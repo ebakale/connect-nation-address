@@ -4,7 +4,7 @@ import { DetailPanel } from '@/components/staff/DetailPanel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { DeliveryStatus } from '@/types/postal';
+import { DeliveryStatus, InternationalItem } from '@/types/postal';
 import { supabase } from '@/integrations/supabase/client';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
@@ -13,6 +13,7 @@ import { OrderDestination } from './OrderDestination';
 import { PoBoxCounterActions } from './PoBoxCounterActions';
 import { OrderOffices } from './OrderOffices';
 import { OrderPostage } from './OrderPostage';
+import { OrderInternational } from './OrderInternational';
 import { handOverBoxOrder, receiveBoxOrder } from '@/hooks/usePoBoxes';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
@@ -63,6 +64,8 @@ interface DeliveryOrder {
   recipient_po_box_id?: string | null;
   origin_office_id?: string | null;
   delivery_office_id?: string | null;
+  /** Set when the order came from abroad */
+  international_item?: InternationalItem | null;
   recipient_phone?: string | null;
   recipient_email?: string | null;
   package_type: string;
@@ -317,6 +320,14 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
 
           <Separator />
 
+          {/* Where mail from abroad came from, and its customs state */}
+          {order.international_item && (
+            <>
+              <OrderInternational item={order.international_item} order={order} onChanged={() => onOrderUpdated?.()} />
+              <Separator />
+            </>
+          )}
+
           {/* Package Information */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -348,7 +359,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
               )}
             </div>
             {/* Postage is taken by counter staff */}
-            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && <OrderPostage order={order} />}
+            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && !order.international_item && <OrderPostage order={order} />}
           </div>
 
           {/* COD Information */}

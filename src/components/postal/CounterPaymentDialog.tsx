@@ -24,11 +24,13 @@ interface CounterPaymentDialogProps {
   defaultPayer?: string;
   take: (input: PaymentInput) => Promise<CounterPayment>;
   onClose: (paid: boolean) => void;
+  /** Customs duty can't be waived at the counter */
+  allowWaive?: boolean;
 }
 
 const METHODS: PaymentMethod[] = ['cash', 'mobile_money', 'waived'];
 
-export const CounterPaymentDialog = ({ title, item, price, defaultPayer, take, onClose }: CounterPaymentDialogProps) => {
+export const CounterPaymentDialog = ({ title, item, price, defaultPayer, take, onClose, allowWaive = true }: CounterPaymentDialogProps) => {
   const { t, i18n } = useTranslation('postal');
   const printReceipt = useReceiptPrinter();
   const [method, setMethod] = useState<PaymentMethod>('cash');
@@ -96,7 +98,7 @@ export const CounterPaymentDialog = ({ title, item, price, defaultPayer, take, o
               <Label>{t('payments.method')}</Label>
               <FilterTabs value={method} onValueChange={(v) => setMethod(v as PaymentMethod)}>
                 <FilterList aria-label={t('payments.method')}>
-                  {METHODS.map((m) => <FilterTrigger key={m} value={m}>{t(`payments.methods.${m}`)}</FilterTrigger>)}
+                  {METHODS.filter((m) => allowWaive || m !== 'waived').map((m) => <FilterTrigger key={m} value={m}>{t(`payments.methods.${m}`)}</FilterTrigger>)}
                 </FilterList>
               </FilterTabs>
             </div>

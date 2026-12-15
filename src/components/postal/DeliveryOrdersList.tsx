@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { statusTone } from '@/lib/statusTone';
 import { OrderDestination } from './OrderDestination';
 import { ALL_OFFICES, OfficeFilter } from './OfficeFilter';
+import { countryName } from '@/lib/international';
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 interface DeliveryOrdersListProps {
@@ -36,7 +37,7 @@ const getRoleDefaultFilter = (
 };
 
 export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrdersListProps) => {
-  const { t } = useTranslation('postal');
+  const { t, i18n } = useTranslation('postal');
   // Lists open on the person's own office; they can switch to another or all.
   // The assignment view counts only the orders an office delivers.
   const { offices } = usePostOffices();
@@ -257,7 +258,13 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                       <Badge variant="outline" className="text-xs">
                         {t(`package.types.${order.package_type}`)}
                       </Badge>
-                      {isCounterStaff && order.status !== 'cancelled'
+                      {order.international_item && (
+                        <Badge variant="outline" className="text-xs">
+                          {t('international.fromCountry', { country: countryName(order.international_item.origin_country, i18n.language) })}
+                        </Badge>
+                      )}
+                      {/* Postage on mail from abroad was paid where it was posted */}
+                      {isCounterStaff && order.status !== 'cancelled' && !order.international_item
                         && !order.counter_payments?.some((p) => p.kind === 'postage' && !p.voided_at) && (
                         <Badge variant="warning" className="text-xs">{t('payments.unpaid')}</Badge>
                       )}

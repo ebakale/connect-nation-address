@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useUnifiedAuth } from './useUnifiedAuth';
+import type { CustomsNoticeItem } from '@/components/postal/CustomsNotice';
 
 export interface CitizenDelivery {
   id: string;
@@ -28,6 +29,8 @@ export interface CitizenDelivery {
   // COD info
   cod_required: boolean;
   cod_amount: number | null;
+  /** Mail from abroad: where it comes from and its customs state */
+  international_item?: CustomsNoticeItem | null;
   status_logs: Array<{
     status: string;
     changed_at: string;
@@ -65,7 +68,7 @@ export const useCitizenDeliveries = () => {
       // Fetch delivery orders (RLS will filter to user's UACs)
       let query = supabase
         .from('delivery_orders')
-        .select('*')
+        .select('*, international_item:international_items(tracking_number, origin_country, customs_status, duty_amount, office:post_offices(name, city))')
         .order('created_at', { ascending: false });
 
       // Apply filter
@@ -140,6 +143,9 @@ export const useCitizenDeliveries = () => {
         // COD info
         cod_required: order.cod_required ?? false,
         cod_amount: order.cod_amount,
+        international_item: order.international_item
+          ? { ...order.international_item, duty_amount: order.international_item.duty_amount == null ? null : Number(order.international_item.duty_amount) } as CustomsNoticeItem
+          : null,
         status_logs: (statusLogs || [])
           .filter(log => log.order_id === order.id)
           .map(log => ({

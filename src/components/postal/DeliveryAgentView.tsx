@@ -108,6 +108,7 @@ export const DeliveryAgentView = () => {
       cancelled: { variant: 'secondary', label: t('status.cancelled') },
       in_po_box: { variant: 'default', label: t('status.in_po_box') },
       awaiting_collection: { variant: 'secondary', label: t('status.awaiting_collection') },
+      held_at_customs: { variant: 'secondary', label: t('status.held_at_customs') },
     };
     const c = config[status];
     return <Badge variant={c.variant}>{c.label}</Badge>;

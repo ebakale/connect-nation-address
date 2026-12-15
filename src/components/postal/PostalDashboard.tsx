@@ -21,6 +21,7 @@ import { BulkImportDialog } from './BulkImportDialog';
 import { PoBoxManager } from './PoBoxManager';
 import { PostOfficesManager } from './PostOfficesManager';
 import { CounterPayments } from './CounterPayments';
+import { InternationalMail } from './InternationalMail';
 import { FixMissingNARAddress } from '@/components/admin/FixMissingNARAddress';
 interface PostalDashboardProps {
   /** The section to show, chosen in the staff menu (see PostalPage) */
@@ -137,6 +138,12 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
         {canManagePoBoxes && (
           <TabsContent value="payments" className="space-y-4">
             <CounterPayments />
+          </TabsContent>
+        )}
+
+        {canManagePoBoxes && (
+          <TabsContent value="international" className="space-y-4">
+            <InternationalMail />
           </TabsContent>
         )}
 

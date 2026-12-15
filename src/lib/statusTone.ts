@@ -11,6 +11,7 @@ const TONES: Record<StatusTone, readonly string[]> = {
     'pending', 'pending_intake', 'ready_for_assignment', 'scheduled', 'submitted', 'initiated',
     'self_declared', 'needs_review', 'document_review', 'field_verification', 'legal_review',
     'requires_additional_documents', 'awaiting_approval', 'draft', 'awaiting_collection',
+    'held_at_customs',
   ],
   // Someone is working on it
   info: [

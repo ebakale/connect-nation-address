@@ -12,7 +12,9 @@ export type DeliveryStatus =
   | 'cancelled'
   // Mail for a PO box: put in the box, or waiting at the post office counter
   | 'in_po_box'
-  | 'awaiting_collection';
+  | 'awaiting_collection'
+  // Mail from abroad waiting for customs, or for its duty to be paid
+  | 'held_at_customs';
 
 export type PackageType = 
   | 'letter'
@@ -46,6 +48,8 @@ export interface DeliveryOrder {
   // The post office that accepted the order, and the one that delivers it
   origin_office_id?: string | null;
   delivery_office_id?: string | null;
+  /** Set when the order came from abroad */
+  international_item?: InternationalItem | null;
   /** Payments for the order; only counter staff can read them */
   counter_payments?: Pick<CounterPayment, 'id' | 'kind' | 'voided_at'>[];
   
@@ -187,6 +191,7 @@ export interface DeliveryStats {
   /** Box mail: put in a PO box, and waiting at the post office counter */
   in_po_box: number;
   awaiting_collection: number;
+  held_at_customs: number;
   today_deliveries: number;
   today_completed: number;
 }
@@ -311,7 +316,7 @@ export interface CounterPayment {
   id: string;
   receipt_number: string;
   post_office_id: string;
-  kind: 'postage' | 'po_box_rent';
+  kind: 'postage' | 'po_box_rent' | 'customs_duty';
   order_id: string | null;
   po_box_id: string | null;
   /** The tariff price, and what was taken (0 when waived) */
@@ -328,4 +333,26 @@ export interface CounterPayment {
   received_at: string;
   voided_at: string | null;
   void_reason: string | null;
+}
+
+// Mail from abroad (see the international mail migration)
+export type CustomsStatus = 'not_held' | 'held' | 'duty_due' | 'released' | 'seized' | 'returned';
+
+export interface InternationalItem {
+  order_id: string;
+  /** UPU S10 number, e.g. RR473124829FR */
+  tracking_number: string;
+  /** ISO country code */
+  origin_country: string;
+  contents: string;
+  declared_value: number | null;
+  declared_currency: string;
+  received_office_id: string;
+  received_at: string;
+  customs_status: CustomsStatus;
+  /** In CFA francs, set by customs */
+  duty_amount: number | null;
+  customs_reference: string | null;
+  customs_note: string | null;
+  customs_decided_at: string | null;
 }

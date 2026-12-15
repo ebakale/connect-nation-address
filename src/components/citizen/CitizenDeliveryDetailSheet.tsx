@@ -11,6 +11,7 @@ import {
 import { format } from 'date-fns';
 import { statusTone } from '@/lib/statusTone';
 import { OrderDestination } from '@/components/postal/OrderDestination';
+import { CustomsNotice } from '@/components/postal/CustomsNotice';
 
 interface CitizenDeliveryDetailSheetProps {
   delivery: CitizenDelivery | null;
@@ -65,6 +66,8 @@ export const CitizenDeliveryDetailSheet = ({ delivery, open, onOpenChange }: Cit
         </SheetHeader>
 
         <div className="mt-6 space-y-6">
+          {delivery.international_item && <CustomsNotice item={delivery.international_item} />}
+
           {/* Status Timeline */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">

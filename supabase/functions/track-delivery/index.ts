@@ -15,6 +15,19 @@ function boxForTracking(box: any) {
   return { box_number: one.box_number, office_name: office?.name ?? '', town: office?.city ?? office?.name ?? '' };
 }
 
+// deno-lint-ignore no-explicit-any
+function intlForTracking(raw: any, verified: boolean) {
+  const item = Array.isArray(raw) ? raw[0] : raw;
+  if (!item) return null;
+  const office = Array.isArray(item.office) ? item.office[0] : item.office;
+  return {
+    tracking_number: item.tracking_number,
+    origin_country: item.origin_country,
+    customs_status: item.customs_status,
+    ...(verified ? { duty_amount: item.duty_amount == null ? null : Number(item.duty_amount), office: office ? { name: office.name, city: office.city } : null } : {}),
+  };
+}
+
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -38,10 +51,11 @@ Deno.serve(async (req) => {
 
     console.log(`Tracking request for order: ${order_number}`);
 
-    // Fetch order with full details for citizen view
-    const { data: order, error: orderError } = await supabase
-      .from('delivery_orders')
-      .select(`
+    // Fetch order with full details for citizen view: by our order number,
+    // or by the international tracking number of an item from abroad
+    const wanted = String(order_number).trim().toUpperCase();
+    const s10 = wanted.replace(/\s+/g, '');
+    const fields = `
         id,
         order_number,
         status,
@@ -65,10 +79,19 @@ Deno.serve(async (req) => {
         preferred_time_window,
         special_instructions,
         cod_required,
-        cod_amount
-      `)
-      .eq('order_number', order_number.trim().toUpperCase())
-      .single();
+        cod_amount,
+        international_item:international_items(tracking_number, origin_country, customs_status, duty_amount, office:post_offices(name, city))
+      `;
+    let { data: order, error: orderError } = await supabase
+      .from('delivery_orders').select(fields).eq('order_number', wanted).maybeSingle();
+    if (!order && /^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(s10)) {
+      const { data: item } = await supabase
+        .from('international_items').select('order_id').eq('tracking_number', s10).maybeSingle();
+      if (item) {
+        ({ data: order, error: orderError } = await supabase
+          .from('delivery_orders').select(fields).eq('id', item.order_id).maybeSingle());
+      }
+    }
 
     if (orderError || !order) {
       console.log(`Order not found: ${order_number}`);
@@ -137,6 +160,9 @@ Deno.serve(async (req) => {
       // Whether it goes to a PO box: the timeline differs; which box is private
       to_po_box: !!order.recipient_po_box_id,
       details_locked: !phoneVerified,
+      // Mail from abroad: where from and its customs state; the duty and
+      // where to pay it only for the verified recipient
+      international: intlForTracking(order.international_item, phoneVerified),
     };
 
     // Personal details: only after the recipient's phone was verified

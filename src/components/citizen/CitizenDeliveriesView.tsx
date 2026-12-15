@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
-import { Package, Truck, CheckCircle2, XCircle, Clock, RotateCcw, ChevronRight, Inbox, Building2 } from 'lucide-react';
+import { Package, Truck, CheckCircle2, XCircle, Clock, RotateCcw, ChevronRight, Inbox, Building2, Globe } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,6 +38,8 @@ const CitizenDeliveriesView: React.FC<CitizenDeliveriesViewProps> = ({ onRequest
         return <Inbox className="h-4 w-4 text-primary" />;
       case 'awaiting_collection':
         return <Building2 className="h-4 w-4 text-warning" />;
+      case 'held_at_customs':
+        return <Globe className="h-4 w-4 text-warning" />;
       default:
         return <Clock className="h-4 w-4 text-muted-foreground" />;
     }
