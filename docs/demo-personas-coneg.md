@@ -107,7 +107,7 @@ María ahora tiene una dirección oficial con código UAC que puede usar para:
 
 Pedro accede a su panel y selecciona "Crear grupo de hogar":
 - **Nombre del hogar:** Familia Obiang-Asumu
-- **Dirección UAC:** `GQ-LT-BAT-CEN-0312`
+- **Dirección UAC:** `GQ-LI-BAT-3C9E21-KM`
 - Se establece como **jefe de hogar**
 
 **💡 Punto clave:** *Un hogar puede tener múltiples miembros vinculados a la misma dirección*
@@ -142,7 +142,7 @@ Pedro registra a sus tres hijos:
 > **Pantalla:** Dashboard del Hogar
 
 Pedro ve su hogar completo:
-- 🏠 Dirección: `GQ-LT-BAT-CEN-0312`
+- 🏠 Dirección: `GQ-LI-BAT-3C9E21-KM`
 - 👤 Pedro Obiang — Jefe de hogar
 - 👤 Elena Asumu — Co-residente *(pendiente de confirmación)*
 - 👶 Juan, Sofía, Baby — Dependientes registrados
