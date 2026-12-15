@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -196,7 +197,7 @@ const OSMDashboardLocationMap: React.FC<OSMDashboardLocationMapProps> = ({
       if (error) throw error;
 
       if (!data) {
-        toast({ title: 'Address not found', description: 'No address details found for this UAC.' });
+        toast({ title: i18n.t('common:notices.addressNotFoundTitle'), description: i18n.t('common:notices.addressNotFound') });
         return;
       }
 
@@ -221,7 +222,7 @@ const OSMDashboardLocationMap: React.FC<OSMDashboardLocationMapProps> = ({
       setIsDetailOpen(true);
     } catch (err) {
       console.error('Failed to load address details:', err);
-      toast({ title: 'Error', description: 'Failed to load address details. Please try again.' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.addressLoadFailed') });
     }
   };
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -200,7 +201,7 @@ const UnitManagement: React.FC = () => {
       setOfficers(officers);
     } catch (error) {
       console.error('Error fetching officers:', error);
-      toast.error('Failed to fetch officers');
+      toast.error(i18n.t('common:notices.officersLoadFailed'));
     }
   };
 
@@ -291,7 +292,7 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Officer assigned to unit successfully');
+      toast.success(i18n.t('common:notices.officerAssigned'));
       setShowAssignDialog(false);
       setSelectedOfficerId('');
       setOfficerRole('officer');
@@ -299,7 +300,7 @@ const UnitManagement: React.FC = () => {
       fetchUnits();
     } catch (error) {
       console.error('Error assigning officer:', error);
-      toast.error('Failed to assign officer to unit');
+      toast.error(i18n.t('common:notices.officerAssignFailed'));
     }
   };
 
@@ -312,11 +313,11 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Officer removed from unit');
+      toast.success(i18n.t('common:notices.officerRemoved'));
       fetchUnits();
     } catch (error) {
       console.error('Error removing officer:', error);
-      toast.error('Failed to remove officer from unit');
+      toast.error(i18n.t('common:notices.officerRemoveFailed'));
     }
   };
 
@@ -329,11 +330,11 @@ const UnitManagement: React.FC = () => {
 
       if (error) throw error;
 
-      toast.success('Unit status updated');
+      toast.success(i18n.t('common:notices.unitStatusSaved'));
       fetchUnits();
     } catch (error) {
       console.error('Error updating unit status:', error);
-      toast.error('Failed to update unit status');
+      toast.error(i18n.t('common:notices.unitStatusFailed'));
     }
   };
 

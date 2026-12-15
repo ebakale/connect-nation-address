@@ -1,6 +1,7 @@
 // State, data loading and actions for UnitFieldDashboard.
 // Part of UnitFieldDashboard (../UnitFieldDashboard.tsx).
 import React, { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { Geolocation } from '@capacitor/geolocation';
@@ -211,7 +212,7 @@ export const useUnitFieldDashboard = ({
       toast({ title: t('unitStatusUpdated'), description: `${t('status')} changed to ${newStatus}` });
     } catch (error) {
       console.error('Error updating unit status:', error);
-      toast({ title: 'Error', description: 'Failed to update unit status', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.unitStatusFailed'), variant: 'destructive' });
     }
   };
 
@@ -242,12 +243,12 @@ export const useUnitFieldDashboard = ({
       }
 
       toast({ 
-        title: 'Shift updated', 
-        description: `You are now ${newStatus.replace('_', ' ')}` 
+        title: i18n.t('common:notices.shiftSavedTitle'), 
+        description: newStatus === 'on_duty' ? i18n.t('common:notices.shiftOn') : i18n.t('common:notices.shiftOff') 
       });
     } catch (error) {
       console.error('Error updating shift:', error);
-      toast({ title: 'Error', description: 'Failed to update shift status', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.shiftFailed'), variant: 'destructive' });
     }
   };
 
@@ -270,13 +271,13 @@ export const useUnitFieldDashboard = ({
       });
 
       toast({ 
-        title: 'EMERGENCY ALERT SENT', 
-        description: 'All operators have been notified', 
+        title: i18n.t('common:notices.alertSentTitle'), 
+        description: i18n.t('common:notices.alertSent'), 
         variant: 'destructive' 
       });
     } catch (error) {
       console.error('Error sending emergency alert:', error);
-      toast({ title: 'Error', description: 'Failed to send emergency alert', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.alertFailed'), variant: 'destructive' });
     }
 
     // Auto-disable after 30 seconds unless manually disabled
@@ -343,10 +344,10 @@ export const useUnitFieldDashboard = ({
       setCommunicationLog(prev => [newMessage, ...prev]);
       setQuickMessage('');
 
-      toast({ title: 'Message sent', description: 'Message sent to dispatch successfully' });
+      toast({ title: i18n.t('common:notices.messageSentTitle'), description: i18n.t('common:notices.messageSent') });
     } catch (error) {
       console.error('Error sending message:', error);
-      toast({ title: 'Error', description: 'Failed to send message', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.messageFailed'), variant: 'destructive' });
     }
   };
 
@@ -386,7 +387,7 @@ export const useUnitFieldDashboard = ({
       toast({ title: `${code} sent`, description: message });
     } catch (error) {
       console.error('Error sending radio code:', error);
-      toast({ title: 'Error', description: 'Failed to send radio code', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.radioCodeFailed'), variant: 'destructive' });
     }
   };
 
@@ -481,8 +482,8 @@ export const useUnitFieldDashboard = ({
           if (payload.new.from_user_id !== user.id) {
             setUnreadCount(prev => prev + 1);
             toast({ 
-              title: 'New message', 
-              description: `From ${payload.new.emergency_units?.unit_code || 'Dispatch'}: ${payload.new.message_content.substring(0, 50)}...`,
+              title: i18n.t('common:notices.newMessageTitle'), 
+              description: i18n.t('common:notices.messageFrom', { unit: payload.new.emergency_units?.unit_code || i18n.t('common:notices.dispatchName'), text: payload.new.message_content.substring(0, 50) }),
               duration: 5000
             });
           }
@@ -524,12 +525,12 @@ export const useUnitFieldDashboard = ({
   const handleEvidenceUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
     setEvidenceFiles(prev => [...prev, ...files]);
-    toast({ title: 'Evidence added', description: `${files.length} file(s) added to evidence` });
+    toast({ title: i18n.t('common:notices.evidenceAddedTitle'), description: i18n.t('common:notices.evidenceAdded', { count: files.length }) });
   };
 
   const getCurrentLocation = () => {
     if (!gpsEnabled || !('geolocation' in navigator)) {
-      toast({ title: 'GPS unavailable', description: 'Location services are not available', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.gpsUnavailableTitle'), description: i18n.t('common:notices.gpsUnavailable'), variant: 'destructive' });
       return;
     }
 
@@ -537,11 +538,11 @@ export const useUnitFieldDashboard = ({
       async (position) => {
         const { latitude, longitude } = position.coords;
         await updateUnitLocationCoordinates(latitude, longitude);
-        toast({ title: 'Location updated', description: 'GPS coordinates updated successfully' });
+        toast({ title: i18n.t('common:notices.locationSavedTitle'), description: i18n.t('common:notices.gpsSaved') });
       },
       (error) => {
         console.error('GPS error:', error);
-        toast({ title: 'GPS error', description: 'Failed to get current location', variant: 'destructive' });
+        toast({ title: i18n.t('common:notices.gpsErrorTitle'), description: i18n.t('common:notices.gpsFailed'), variant: 'destructive' });
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     );
@@ -747,14 +748,14 @@ export const useUnitFieldDashboard = ({
       setCurrentLocation('');
 
       toast({
-        title: "Location Updated",
-        description: "Unit location has been updated successfully"
+        title: i18n.t('common:notices.locationSavedTitle'),
+        description: i18n.t('common:notices.unitLocationSaved')
       });
     } catch (error) {
       console.error('Error updating location:', error);
       toast({
-        title: "Error",
-        description: "Failed to update location",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.locationFailed'),
         variant: "destructive"
       });
     } finally {
@@ -898,7 +899,7 @@ export const useUnitFieldDashboard = ({
       await fetchUnitInfo();
 
       toast({
-        title: 'Location Updated',
+        title: i18n.t('common:notices.locationSavedTitle'),
         description: nearestUAC
           ? `Located near ${nearestUAC.uac} (${minDistance.toFixed(0)}m away)`
           : 'GPS coordinates updated successfully'
@@ -918,7 +919,7 @@ export const useUnitFieldDashboard = ({
       } else if (typeof error?.message === 'string') {
         msg = error.message;
       }
-      toast({ title: 'GPS Error', description: msg, variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.gpsErrorTitle'), description: msg, variant: 'destructive' });
     } finally {
       setIsUpdatingLocation(false);
     }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -164,7 +165,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
       }
     } catch (error) {
       console.error('Error fetching managed units:', error);
-      toast({ title: 'Error', description: 'Failed to fetch units', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.unitsLoadFailed'), variant: 'destructive' });
     }
   };
 
@@ -188,7 +189,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
       setUnitMembers(data || []);
     } catch (error) {
       console.error('Error fetching unit members:', error);
-      toast({ title: 'Error', description: 'Failed to fetch unit members', variant: 'destructive' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.membersLoadFailed'), variant: 'destructive' });
     }
   };
 

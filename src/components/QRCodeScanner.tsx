@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import i18n from '@/i18n/config';
 import QrScanner from '@/lib/vendor/qr-scanner.min.js';
 
 import { Capacitor } from '@capacitor/core';
@@ -132,11 +133,11 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({
         console.log('QR code detected:', result.data);
         if (isValidUAC(result.data)) {
           onScanResult(result.data.trim().toUpperCase());
-          toast({ title: 'QR Code Scanned', description: `Found address: ${result.data}` });
+          toast({ title: i18n.t('common:notices.qrScannedTitle'), description: i18n.t('common:notices.qrScanned', { code: result.data }) });
           stopScanner();
           setIsOpen(false);
         } else {
-          toast({ title: 'Invalid QR Code', description: "This doesn't appear to be an address UAC", variant: 'destructive' });
+          toast({ title: i18n.t('common:notices.qrInvalidTitle'), description: i18n.t('common:notices.qrInvalid'), variant: 'destructive' });
         }
       },
       {
@@ -190,7 +191,7 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({
     setError(`${errorMessage} ${helpMessage}`);
     setIsScanning(false);
     toast({
-      title: "Camera Error",
+      title: i18n.t('common:notices.cameraErrorTitle'),
       description: errorMessage,
       variant: "destructive",
     });

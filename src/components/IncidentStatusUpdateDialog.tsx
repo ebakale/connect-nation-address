@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import i18n from '@/i18n/config';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -25,15 +27,9 @@ interface IncidentStatusUpdateDialogProps {
   hideResolvedOption?: boolean;
 }
 
-const statusOptions = [
-  { value: 'reported', label: 'Reported', description: 'Incident has been reported' },
-  { value: 'dispatched', label: 'Dispatched', description: 'Units have been assigned' },
-  { value: 'en_route', label: 'En Route', description: 'Units are traveling to scene' },
-  { value: 'on_scene', label: 'On Scene', description: 'Units have arrived at location' },
-  { value: 'investigating', label: 'Investigating', description: 'Active investigation in progress' },
-  { value: 'resolved', label: 'Resolved', description: 'Incident has been resolved' },
-  { value: 'closed', label: 'Closed', description: 'Incident is closed' }
-];
+// Labels and descriptions come from emergency:statusDialog.status.<value> / .help.<value>
+const STATUS_VALUES = ['reported', 'dispatched', 'en_route', 'on_scene', 'investigating', 'resolved', 'closed'] as const;
+const statusLabel = (value: string) => i18n.t(`emergency:statusDialog.status.${value}`, value.replace('_', ' '));
 
 export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProps> = ({
   incident,
@@ -46,14 +42,16 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
   const [message, setMessage] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
   const { toast } = useToast();
+  const { t } = useTranslation(['emergency', 'common']);
+  const statusOptions = STATUS_VALUES.map((value) => ({ value, label: statusLabel(value), description: t(`emergency:statusDialog.help.${value}`) }));
   const { user } = useAuth();
 
   const handleStatusUpdate = async () => {
     // Prevent status changes on resolved incidents
     if (incident.status === 'resolved' || incident.status === 'closed') {
       toast({
-        title: 'Cannot Update Status',
-        description: 'This incident is resolved and cannot be modified. Contact a supervisor to reopen if needed.',
+        title: i18n.t('common:notices.statusLockedTitle'),
+        description: i18n.t('common:notices.statusLocked'),
         variant: 'destructive'
       });
       return;
@@ -61,8 +59,8 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
 
     if (!selectedStatus || selectedStatus === incident.status) {
       toast({
-        title: 'No Change',
-        description: 'Please select a different status to update.',
+        title: i18n.t('common:notices.noChangeTitle'),
+        description: i18n.t('common:notices.noChange'),
         variant: 'destructive'
       });
       return;
@@ -70,8 +68,8 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
 
     if (!message.trim()) {
       toast({
-        title: 'Message Required',
-        description: 'Please provide a message describing the status change.',
+        title: i18n.t('common:notices.noteNeededTitle'),
+        description: i18n.t('common:notices.noteNeeded'),
         variant: 'destructive'
       });
       return;
@@ -112,8 +110,8 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
         });
 
       toast({
-        title: 'Status Updated',
-        description: `Incident status changed to ${statusOptions.find(s => s.value === selectedStatus)?.label}`,
+        title: i18n.t('common:notices.incidentStatusSavedTitle'),
+        description: i18n.t('common:notices.incidentStatusSaved', { status: statusLabel(selectedStatus) }),
       });
 
       setOpen(false);
@@ -126,8 +124,8 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
     } catch (error) {
       console.error('Error updating incident status:', error);
       toast({
-        title: 'Update Failed',
-        description: 'Failed to update incident status. Please try again.',
+        title: i18n.t('common:notices.updateFailedTitle'),
+        description: i18n.t('common:notices.incidentStatusFailed'),
         variant: 'destructive'
       });
     } finally {
@@ -157,10 +155,10 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Flag className="h-5 w-5" />
-            {incident.status === 'resolved' || incident.status === 'closed' ? 'Incident Status (Resolved)' : 'Update Incident Status'}
+            {incident.status === 'resolved' || incident.status === 'closed' ? t('emergency:statusDialog.titleDone') : t('emergency:statusDialog.title')}
           </DialogTitle>
           <DialogDescription id="incident-status-desc">
-            Change and log the incident status. Add a brief message for the audit trail.
+            {t('emergency:statusDialog.intro')}
           </DialogDescription>
         </DialogHeader>
 
@@ -176,14 +174,14 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
                   P{incident.priority_level}
                 </Badge>
                 <Badge variant="outline" className={getStatusColor(incident.status)}>
-                  {statusOptions.find(s => s.value === incident.status)?.label || incident.status}
+                  {statusLabel(incident.status)}
                 </Badge>
               </div>
             </div>
             
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <AlertCircle className="h-4 w-4" />
-              <span className="capitalize">{incident.emergency_type.replace('_', ' ')}</span>
+              <span className="capitalize">{t(`emergency:emergencyTypeLabels.${incident.emergency_type}`, incident.emergency_type.replace('_', ' '))}</span>
             </div>
             
             {incident.location_address && (
@@ -197,10 +195,10 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
           {/* Status Selection */}
           {!(incident.status === 'resolved' || incident.status === 'closed') ? (
             <div className="space-y-2">
-              <label className="text-sm font-medium">New Status</label>
+              <label className="text-sm font-medium">{t('emergency:statusDialog.newStatus')}</label>
               <Select value={selectedStatus} onValueChange={setSelectedStatus}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select new status" />
+                  <SelectValue placeholder={t('emergency:statusDialog.pickStatus')} />
                 </SelectTrigger>
                 <SelectContent className="bg-background z-50">
                   {(hideResolvedOption ? statusOptions.filter((s) => s.value !== 'resolved') : statusOptions).map((status) => (
@@ -220,17 +218,17 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
             </div>
           ) : (
             <div className="bg-muted/50 rounded-lg p-3 text-center">
-              <p className="text-sm text-muted-foreground mb-2">This incident is resolved and cannot be modified.</p>
-              <p className="text-xs text-muted-foreground">Contact a supervisor if this incident needs to be reopened.</p>
+              <p className="text-sm text-muted-foreground mb-2">{t('emergency:statusDialog.lockedLine')}</p>
+              <p className="text-xs text-muted-foreground">{t('emergency:statusDialog.lockedHelp')}</p>
             </div>
           )}
 
           {/* Message - Only show for non-resolved incidents */}
           {!(incident.status === 'resolved' || incident.status === 'closed') && (
             <div className="space-y-2">
-              <label className="text-sm font-medium">Status Update Message</label>
+              <label className="text-sm font-medium">{t('emergency:statusDialog.note')}</label>
               <Textarea
-                placeholder="Describe the status change, any relevant details, or actions taken..."
+                placeholder={t('emergency:statusDialog.notePlaceholder')}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}
@@ -245,7 +243,7 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
           {/* Action Buttons */}
           <div className="flex gap-2 pt-4">
             <Button variant="outline" onClick={() => setOpen(false)} className="flex-1">
-              {incident.status === 'resolved' || incident.status === 'closed' ? 'Close' : 'Cancel'}
+              {incident.status === 'resolved' || incident.status === 'closed' ? t('common:buttons.close') : t('common:buttons.cancel')}
             </Button>
             {!(incident.status === 'resolved' || incident.status === 'closed') && (
               <Button 
@@ -253,7 +251,7 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
                 disabled={isUpdating || selectedStatus === incident.status}
                 className="flex-1"
               >
-                {isUpdating ? 'Updating...' : 'Update Status'}
+                {isUpdating ? t('emergency:statusDialog.saving') : t('emergency:statusDialog.save')}
               </Button>
             )}
           </div>

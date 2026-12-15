@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import i18n from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/components/ui/use-toast';
@@ -24,13 +25,13 @@ export const FixMissingNARAddress: React.FC = () => {
       
       if (data.success) {
         toast({
-          title: 'Success',
+          title: i18n.t('common:notices.doneTitle'),
           description: data.message,
         });
         setCompleted(true);
       } else {
         toast({
-          title: 'Info',
+          title: i18n.t('common:notices.infoTitle'),
           description: data.message,
           variant: 'default',
         });
@@ -38,7 +39,7 @@ export const FixMissingNARAddress: React.FC = () => {
     } catch (error) {
       console.error('Error fixing NAR address:', error);
       toast({
-        title: 'Error',
+        title: i18n.t('common:notices.errorTitle'),
         description: error instanceof Error ? error.message : 'Failed to fix address',
         variant: 'destructive',
       });

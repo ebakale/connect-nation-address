@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -73,8 +74,8 @@ export const UserVerificationRequests = () => {
     } catch (error) {
       console.error('Error fetching user verifications:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to fetch verification requests',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.verificationsLoadFailed'),
         variant: 'destructive'
       });
     } finally {

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -120,7 +121,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
         allIssues.push({
           id: `low_quality_${address.id}`,
           type: 'low_quality',
-          title: `Low Quality Address - ${address.completeness_score}%`,
+          title: i18n.t('common:notices.lowQualityIssue', { score: address.completeness_score }),
           description: `${formatPlace(address)}, ${address.city}, ${address.region}`,
           severity: (address.completeness_score ?? 0) < 50 ? 'high' : (address.completeness_score ?? 0) < 70 ? 'medium' : 'low',
           data: address
@@ -133,7 +134,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
         allIssues.push({
           id: `pending_${request.id}`,
           type: 'pending_verification',
-          title: `Pending Verification - ${daysPending} days`,
+          title: i18n.t('common:notices.pendingIssue', { count: daysPending }),
           description: `${formatPlace(request)}, ${request.city}, ${request.region}`,
           severity: daysPending > 7 ? 'high' : daysPending > 3 ? 'medium' : 'low',
           data: request
@@ -200,7 +201,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
           allIssues.push({
             id: `duplicate_${address.id}`,
             type: 'duplicate',
-            title: `Duplicate Addresses - ${duplicates.length + 1} found`,
+            title: i18n.t('common:notices.duplicateIssue', { count: duplicates.length + 1 }),
             description: `${formatPlace(address)}, ${address.city}, ${address.region}`,
             severity: duplicates.length > 2 ? 'high' : 'medium',
             data: {
@@ -216,8 +217,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     } catch (error) {
       console.error('Error fetching quality issues:', error);
       toast({
-        title: "Error",
-        description: "Failed to fetch quality issues",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.qualityLoadFailed'),
         variant: "destructive",
       });
     } finally {
@@ -277,8 +278,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       }
 
       toast({
-        title: "Success",
-        description: "Issue fixed successfully",
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.issueFixed'),
       });
 
       setShowEditDialog(false);
@@ -288,8 +289,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     } catch (error) {
       console.error('Error fixing issue:', error);
       toast({
-        title: "Error",
-        description: "Failed to fix issue",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.issueFixFailed'),
         variant: "destructive",
       });
     } finally {
@@ -331,8 +332,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       }
 
       toast({
-        title: "Success",
-        description: `Issue ${action}ed successfully`,
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.issueActionDone'),
       });
 
       await fetchQualityIssues();
@@ -340,8 +341,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     } catch (error) {
       console.error('Error in single action:', error);
       toast({
-        title: "Error",
-        description: "Failed to complete action",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.actionFailed'),
         variant: "destructive",
       });
     } finally {
@@ -401,8 +402,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       }
 
       toast({
-        title: "Success",
-        description: `Bulk ${action} completed for ${selectedIssues.length} issues`,
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.bulkActionDone', { count: selectedIssues.length }),
       });
 
       setSelectedIssues([]);
@@ -411,8 +412,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     } catch (error) {
       console.error('Error in bulk action:', error);
       toast({
-        title: "Error",
-        description: "Failed to complete bulk action",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.bulkActionFailed'),
         variant: "destructive",
       });
     } finally {
@@ -475,8 +476,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
       console.log(`Successfully deleted ${deletedCount} duplicate addresses`);
 
       toast({
-        title: "Success",
-        description: `Merged ${deletedCount} duplicate addresses`,
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.merged', { count: deletedCount }),
       });
 
       await fetchQualityIssues();
@@ -484,8 +485,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
     } catch (error) {
       console.error('Error merging duplicates:', error);
       toast({
-        title: "Error",
-        description: "Failed to merge duplicate addresses",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.mergeFailed'),
         variant: "destructive",
       });
     } finally {

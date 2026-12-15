@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Search, MapPin, Check, Loader2, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -87,8 +88,8 @@ export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
     } catch (error) {
       console.error('Search error:', error);
       toast({
-        title: "Search Error",
-        description: "Failed to search addresses. Please try again.",
+        title: i18n.t('common:notices.searchFailedTitle'),
+        description: i18n.t('common:notices.searchFailed'),
         variant: "destructive",
       });
     } finally {
@@ -139,8 +140,8 @@ export const UACAddressPicker: React.FC<UACAddressPickerProps> = ({
     onAddressSelect?.(selectedAddr);
     
     toast({
-      title: "Address Selected",
-      description: `Selected: ${address.uac}`,
+      title: i18n.t('common:notices.addressPickedTitle'),
+      description: i18n.t('common:notices.addressPicked', { code: address.uac }),
     });
   };
 

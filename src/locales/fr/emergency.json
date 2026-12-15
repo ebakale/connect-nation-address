@@ -1,4 +1,35 @@
 {
+  "statusDialog": {
+    "status": {
+      "reported": "Signalé",
+      "dispatched": "Envoyé",
+      "en_route": "En route",
+      "on_scene": "Sur place",
+      "investigating": "En enquête",
+      "resolved": "Résolu",
+      "closed": "Clos"
+    },
+    "help": {
+      "reported": "L'incident a été signalé",
+      "dispatched": "Des unités ont été affectées",
+      "en_route": "Les unités sont en route",
+      "on_scene": "Les unités sont arrivées",
+      "investigating": "Enquête en cours",
+      "resolved": "L'incident a été résolu",
+      "closed": "L'incident est clos"
+    },
+    "titleDone": "Statut de l'incident (terminé)",
+    "title": "Modifier le statut de l'incident",
+    "intro": "Modifiez le statut de l'incident et ajoutez une courte note pour le registre.",
+    "newStatus": "Nouveau statut",
+    "pickStatus": "Choisissez le nouveau statut",
+    "lockedLine": "Cet incident est résolu et ne peut pas être modifié.",
+    "lockedHelp": "Demandez à un superviseur de le rouvrir si nécessaire.",
+    "note": "Note",
+    "notePlaceholder": "Ce qui a changé et ce qui a été fait",
+    "saving": "Enregistrement…",
+    "save": "Modifier le statut"
+  },
   "incidentsShown": "{{shown}} sur {{total}} incidents",
   "title": "Signaler Urgence",
   "emergency": "Urgence",

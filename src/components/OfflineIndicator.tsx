@@ -1,4 +1,5 @@
 import { useOffline } from '@/hooks/useOffline';
+import i18n from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Wifi, WifiOff, RefreshCw, Activity } from 'lucide-react';
@@ -10,7 +11,7 @@ export const OfflineIndicator = () => {
   const handleSync = async () => {
     const success = await forceSyncData();
     if (!success) {
-      toast.error('Sync failed. Check your connection.');
+      toast.error(i18n.t('common:notices.syncFailed'));
     }
   };
 

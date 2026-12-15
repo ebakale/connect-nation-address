@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -94,7 +95,7 @@ export function AddressPrivacySettings() {
       console.error('Error fetching addresses:', error);
       toast({
         title: t('common:error'),
-        description: error.message || "Failed to load addresses",
+        description: t('common:notices.addressesLoadFailed'),
         variant: "destructive",
       });
     } finally {
@@ -124,7 +125,7 @@ export function AddressPrivacySettings() {
 
       toast({
         title: t('common:success'),
-        description: "Privacy settings updated successfully",
+        description: i18n.t('common:notices.privacySaved'),
       });
 
       fetchAddresses();
@@ -132,7 +133,7 @@ export function AddressPrivacySettings() {
       console.error('Error updating privacy settings:', error);
       toast({
         title: t('common:error'),
-        description: error.message || "Failed to update privacy settings",
+        description: t('common:notices.privacySaveFailed'),
         variant: "destructive",
       });
     } finally {

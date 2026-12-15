@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -46,8 +47,8 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
   const handleSuggestTranslations = async () => {
     if (!issue || !values.en.trim()) {
       toast({
-        title: 'English text required',
-        description: 'Please enter the English translation first',
+        title: i18n.t('common:notices.englishNeededTitle'),
+        description: i18n.t('common:notices.englishNeeded'),
         variant: 'destructive'
       });
       return;
@@ -79,8 +80,8 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
       }));
 
       toast({
-        title: 'Translations suggested!',
-        description: 'AI-generated translations have been filled in. Review and adjust as needed.',
+        title: i18n.t('common:notices.suggestedTitle'),
+        description: i18n.t('common:notices.suggested'),
       });
 
     } catch (error) {
@@ -98,7 +99,7 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
       }
       
       toast({
-        title: 'Error generating suggestions',
+        title: i18n.t('common:notices.suggestFailedTitle'),
         description: errorMessage,
         variant: 'destructive'
       });
@@ -113,8 +114,8 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
     // Validate all fields are filled
     if (!values.en.trim() || !values.es.trim() || !values.fr.trim()) {
       toast({
-        title: 'Incomplete translations',
-        description: 'Please provide translations for all three languages (EN, ES, FR)',
+        title: i18n.t('common:notices.incompleteTitle'),
+        description: i18n.t('common:notices.incomplete'),
         variant: 'destructive'
       });
       return;
@@ -138,8 +139,8 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
       if (error) throw error;
 
       toast({
-        title: 'Translation fixed!',
-        description: `Successfully saved translation for ${issue.namespace}:${issue.key}`,
+        title: i18n.t('common:notices.translationSavedTitle'),
+        description: i18n.t('common:notices.translationSaved', { key: `${issue.namespace}:${issue.key}` }),
       });
 
       // Reload the page to apply the fix
@@ -152,7 +153,7 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
     } catch (error) {
       console.error('Error saving translation fix:', error);
       toast({
-        title: 'Error saving translation',
+        title: i18n.t('common:notices.translationSaveFailedTitle'),
         description: error instanceof Error ? error.message : 'Failed to save translation fix',
         variant: 'destructive'
       });
@@ -179,8 +180,8 @@ export function TranslationFixDialog({ issue, open, onOpenChange, onSuccess }: T
     URL.revokeObjectURL(url);
 
     toast({
-      title: 'Exported!',
-      description: 'Translation fix exported as JSON file',
+      title: i18n.t('common:notices.exportedTitle'),
+      description: i18n.t('common:notices.translationExported'),
     });
   };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import i18n from '@/i18n/config';
 import { toast } from 'sonner';
 
 // Field mode (src/pages/FieldPage.tsx) shows the connection in its own bar,
@@ -80,7 +81,7 @@ export const useOffline = () => {
 
       // Use ref — not stale captured state — to decide whether to sync
       if (hasBeenOfflineRef.current) {
-        if (!inFieldMode()) toast.success('Back online! Syncing data...');
+        if (!inFieldMode()) toast.success(i18n.t('common:notices.backOnline'));
         triggerBackgroundSync();
       }
     };
@@ -93,7 +94,7 @@ export const useOffline = () => {
         isOffline: true,
         hasBeenOffline: true
       }));
-      if (!inFieldMode()) toast.info('You are offline. Changes will sync when connection returns.');
+      if (!inFieldMode()) toast.info(i18n.t('common:notices.offline'));
     };
 
     window.addEventListener('online', handleOnline);
@@ -113,17 +114,17 @@ export const useOffline = () => {
 
   const forceSyncData = async () => {
     if (!navigator.onLine) {
-      toast.error('Cannot sync while offline');
+      toast.error(i18n.t('common:notices.syncOffline'));
       return false;
     }
 
     try {
       await triggerBackgroundSync();
-      toast.success('Data sync completed');
+      toast.success(i18n.t('common:notices.syncDone'));
       return true;
     } catch (error) {
       console.error('Manual sync failed:', error);
-      toast.error('Sync failed. Will retry automatically.');
+      toast.error(i18n.t('common:notices.syncRetry'));
       return false;
     }
   };

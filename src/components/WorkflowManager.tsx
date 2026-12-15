@@ -45,54 +45,54 @@ export const WorkflowManager: React.FC = () => {
 
   const policeWorkflows = [
     {
-      name: 'Emergency Incident Response',
-      description: 'Standard emergency response workflow from incident report to resolution',
+      name: t('admin:workflowNames.emergencyResponse'),
+      description: t('admin:workflowNames.emergencyResponseHelp'),
       steps: [
-        { stage: 'incident_report', role: 'Citizen/System', description: 'Emergency call received and incident created', status: 'completed' as const },
-        { stage: 'dispatch_coordination', role: 'Police Dispatcher', description: 'Unit selection and dispatch coordination', status: 'current' as const },
-        { stage: 'field_response', role: 'Police Operator', description: 'On-scene response and investigation', status: 'pending' as const },
-        { stage: 'supervision_followup', role: 'Police Supervisor', description: 'Oversight and performance evaluation', status: 'pending' as const }
+        { stage: 'incident_report', role: t('admin:roleLabels.citizenOrSystem'), description: t('admin:stepDescriptions.incident_report'), status: 'completed' as const },
+        { stage: 'dispatch_coordination', role: t('admin:roleLabels.policeDispatcher'), description: t('admin:stepDescriptions.dispatch_coordination'), status: 'current' as const },
+        { stage: 'field_response', role: t('admin:roleLabels.policeOperator'), description: t('admin:stepDescriptions.field_response'), status: 'pending' as const },
+        { stage: 'supervision_followup', role: t('admin:roleLabels.policeSupervisor'), description: t('admin:stepDescriptions.supervision_followup'), status: 'pending' as const }
       ]
     },
     {
-      name: 'Backup Request and Resource Allocation',
-      description: 'Process for requesting and coordinating additional resources',
+      name: t('admin:workflowNames.backupRequest'),
+      description: t('admin:workflowNames.backupRequestHelp'),
       steps: [
-        { stage: 'backup_request', role: 'Police Operator', description: 'Field unit requests additional support', status: 'completed' as const },
-        { stage: 'resource_coordination', role: 'Police Dispatcher', description: 'Evaluate request and identify resources', status: 'current' as const },
-        { stage: 'approval_deployment', role: 'Police Supervisor', description: 'Approve allocation and monitor deployment', status: 'pending' as const }
+        { stage: 'backup_request', role: t('admin:roleLabels.policeOperator'), description: t('admin:stepDescriptions.backup_request'), status: 'completed' as const },
+        { stage: 'resource_coordination', role: t('admin:roleLabels.policeDispatcher'), description: t('admin:stepDescriptions.resource_coordination'), status: 'current' as const },
+        { stage: 'approval_deployment', role: t('admin:roleLabels.policeSupervisor'), description: t('admin:stepDescriptions.approval_deployment'), status: 'pending' as const }
       ]
     },
     {
-      name: 'Cross-Module Emergency Address Verification',
-      description: 'Fast-track address verification for emergency incidents',
+      name: t('admin:workflowNames.emergencyAddressCheck'),
+      description: t('admin:workflowNames.emergencyAddressCheckHelp'),
       steps: [
-        { stage: 'emergency_location_issue', role: 'Police Dispatcher', description: 'Unverified location reported during emergency', status: 'completed' as const },
-        { stage: 'priority_verification', role: 'Address Verifier', description: 'Expedited address verification process', status: 'current' as const },
-        { stage: 'emergency_publication', role: 'Address Registrar', description: 'Immediate registry update and UAC generation', status: 'pending' as const }
+        { stage: 'emergency_location_issue', role: t('admin:roleLabels.policeDispatcher'), description: t('admin:stepDescriptions.emergency_location_issue'), status: 'completed' as const },
+        { stage: 'priority_verification', role: t('admin:roleLabels.addressVerifier'), description: t('admin:stepDescriptions.priority_verification'), status: 'current' as const },
+        { stage: 'emergency_publication', role: t('admin:roleLabels.addressRegistrar'), description: t('admin:stepDescriptions.emergency_publication'), status: 'pending' as const }
       ]
     }
   ];
 
   const carWorkflows = [
     {
-      name: 'Citizen Address Registration',
-      description: 'Complete CAR workflow from citizen self-declaration to address confirmation',
+      name: t('admin:workflowNames.citizenRegistration'),
+      description: t('admin:workflowNames.citizenRegistrationHelp'),
       steps: [
-        { stage: 'self_declaration', role: 'Citizen', description: 'Citizen declares primary/secondary address', status: 'completed' as const },
-        { stage: 'review_submission', role: 'CAR Verifier', description: 'Review submitted address information', status: 'current' as const },
-        { stage: 'verify_residency', role: 'CAR Verifier', description: 'Verify residency/ownership documentation', status: 'pending' as const },
-        { stage: 'confirm_address', role: 'CAR Verifier', description: 'Confirm address in citizen registry', status: 'pending' as const }
+        { stage: 'self_declaration', role: t('admin:roleLabels.citizen'), description: t('admin:stepDescriptions.self_declaration'), status: 'completed' as const },
+        { stage: 'review_submission', role: t('admin:roleLabels.carVerifier'), description: t('admin:stepDescriptions.review_submission'), status: 'current' as const },
+        { stage: 'verify_residency', role: t('admin:roleLabels.carVerifier'), description: t('admin:stepDescriptions.verify_residency'), status: 'pending' as const },
+        { stage: 'confirm_address', role: t('admin:roleLabels.carVerifier'), description: t('admin:stepDescriptions.confirm_address'), status: 'pending' as const }
       ]
     },
     {
-      name: 'Duplicate Person Resolution',
-      description: 'Process for identifying and merging duplicate person records',
+      name: t('admin:workflowNames.duplicatePersons'),
+      description: t('admin:workflowNames.duplicatePersonsHelp'),
       steps: [
-        { stage: 'detect_duplicate', role: 'System', description: 'Automated detection of potential duplicate person records', status: 'completed' as const },
-        { stage: 'manual_review', role: 'CAR Administrator', description: 'Manual review of flagged duplicate records', status: 'current' as const },
-        { stage: 'merge_records', role: 'CAR Administrator', description: 'Merge confirmed duplicate person records', status: 'pending' as const },
-        { stage: 'update_addresses', role: 'System', description: 'Update associated address records', status: 'pending' as const }
+        { stage: 'detect_duplicate', role: t('admin:roleLabels.system'), description: t('admin:stepDescriptions.detect_duplicate'), status: 'completed' as const },
+        { stage: 'manual_review', role: t('admin:roleLabels.carAdmin'), description: t('admin:stepDescriptions.manual_review'), status: 'current' as const },
+        { stage: 'merge_records', role: t('admin:roleLabels.carAdmin'), description: t('admin:stepDescriptions.merge_records'), status: 'pending' as const },
+        { stage: 'update_addresses', role: t('admin:roleLabels.system'), description: t('admin:stepDescriptions.update_addresses'), status: 'pending' as const }
       ]
     }
   ];
