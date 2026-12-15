@@ -9,17 +9,15 @@ import { buildStaffMenu, type StaffMenuArea } from '@/lib/staffMenu';
  * loads on its own, so another call's readiness says nothing about this menu.
  */
 export const useStaffMenuState = (): { areas: StaffMenuArea[]; ready: boolean } => {
-  const { role, roles, loading, rolesReady, isNARAuthority, narAuthorityData, canVerifyNAR, canVerifyCAR } = useUserRole();
+  const { role, roles, loading, rolesReady, canVerifyNAR, canVerifyCAR } = useUserRole();
   const areas = useMemo(
     () =>
       buildStaffMenu({
         // Offline only the cached highest role may be known
         roles: roles.length ? roles : role ? [role] : [],
-        isNARAuthority,
-        narAuthorityCanVerify: !!narAuthorityData?.can_verify_addresses,
         verifierDomains: { nar: canVerifyNAR, car: canVerifyCAR },
       }),
-    [role, roles, isNARAuthority, narAuthorityData?.can_verify_addresses, canVerifyNAR, canVerifyCAR],
+    [role, roles, canVerifyNAR, canVerifyCAR],
   );
   return { areas, ready: !loading && rolesReady };
 };

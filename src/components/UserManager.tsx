@@ -111,12 +111,12 @@ const UserManager: React.FC = () => {
   ] as const;
   
   const registryRoles = [
-    'field_agent', 'verifier', 'registrar', 'car_admin', 'ndaa_admin'
+    'field_agent', 'verifier', 'registrar', 'ndaa_admin'
   ] as const;
 
   const systemAdminRoles = ['admin', 'registrar', 'verifier', 'field_agent', 'citizen', 
        'property_claimant', 'partner', 'auditor', 'data_steward', 'support', 'moderator', 'user',
-       'car_admin', ...postalRoles, ...policeRoles] as const; // Only NDAA admins give the NDAA role
+       ...postalRoles, ...policeRoles] as const; // Only NDAA admins give the NDAA role
 
   const addressingRoles: readonly string[] = registryStaffMode
     ? registryRoles

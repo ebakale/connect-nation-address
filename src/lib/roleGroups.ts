@@ -19,9 +19,11 @@ export const ROLE_GROUPS = {
   field_agent:        { area: 'registry',       level: 'field' },
   verifier:           { area: 'registry',       level: 'desk' },
   registrar:          { area: 'registry',       level: 'desk' },
+  ndaa_admin:         { area: 'registry',       level: 'supervisor' },
+  // Retired: now verifiers for the citizen registry and NDAA admins; kept because
+  // the database type still lists them
   car_verifier:       { area: 'registry',       level: 'desk' },
   residency_verifier: { area: 'registry',       level: 'desk' },
-  ndaa_admin:         { area: 'registry',       level: 'supervisor' },
   car_admin:          { area: 'registry',       level: 'supervisor' },
   police_operator:    { area: 'emergency',      level: 'field' },
   police_dispatcher:  { area: 'emergency',      level: 'desk' },

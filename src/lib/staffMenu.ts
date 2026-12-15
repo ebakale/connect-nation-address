@@ -33,19 +33,15 @@ export interface StaffMenuArea {
 
 export interface StaffMenuInput {
   roles: readonly Role[];
-  /** From the NAR authority table, not from a role */
-  isNARAuthority?: boolean;
-  narAuthorityCanVerify?: boolean;
   /** Verifiers' domains; a verifier with none set may verify both */
   verifierDomains?: { nar: boolean; car: boolean };
 }
 
 /**
  * Registry roles: anyone holding one may open /dashboard for registry work.
- * The registry area of the role groups (./roleGroups.ts) plus admin, minus
- * car_verifier and residency_verifier, which have no registry screens yet.
+ * The registry area of the role groups (./roleGroups.ts) plus admin.
  */
-export const REGISTRY_ROLES = ['admin', 'ndaa_admin', 'registrar', 'verifier', 'field_agent', 'car_admin'] as const satisfies readonly Role[];
+export const REGISTRY_ROLES = ['admin', 'ndaa_admin', 'registrar', 'verifier', 'field_agent'] as const satisfies readonly Role[];
 
 /**
  * Registry dashboard views every staff member may open: their own settings, and
@@ -57,8 +53,6 @@ const item = (id: string, label: string, icon: LucideIcon, to: string): StaffMen
 
 export function buildStaffMenu({
   roles,
-  isNARAuthority = false,
-  narAuthorityCanVerify = false,
   verifierDomains = { nar: true, car: true },
 }: StaffMenuInput): StaffMenuArea[] {
   const has = (r: Role) => roles.includes(r);
@@ -69,7 +63,8 @@ export function buildStaffMenu({
   const registrar = has('registrar');
   const verifier = has('verifier');
   const fieldAgent = has('field_agent');
-  const carAdmin = has('car_admin');
+  // Registry admins run the citizen registry too (car_admin was merged into ndaa_admin)
+  const carAdmin = has('ndaa_admin');
   const canVerifyNAR = verifier && verifierDomains.nar;
   const canVerifyCAR = verifier && verifierDomains.car;
 
@@ -86,18 +81,16 @@ export function buildStaffMenu({
   const areas: StaffMenuArea[] = [];
 
   // Registry: address work in the national and citizen registries
-  if (hasAny(REGISTRY_ROLES) || isNARAuthority) {
-    const narVerifier = isNARAuthority && narAuthorityCanVerify;
+  if (hasAny(REGISTRY_ROLES)) {
     areas.push({
       key: 'registry',
       label: 'common:staffMenu.registry',
       items: [
         item('registry:overview', 'common:staffMenu.overview', Home, view('overview')),
-        isNARAuthority && item('registry:nar-authority-dashboard', 'dashboard:narAuthorityDashboard', Shield, view('nar-authority-dashboard')),
         registrar && item('registry:registrar-dashboard', 'dashboard:registrarDashboard', Crown, view('registrar-dashboard')),
-        (narVerifier || (canVerifyNAR && !registrar && !adminAccess)) &&
+        canVerifyNAR && !registrar && !adminAccess &&
           item('registry:verification-queue', 'dashboard:verificationQueue', CheckCircle, view('verification-queue')),
-        (narVerifier || (canVerifyNAR && !adminAccess)) &&
+        canVerifyNAR && !adminAccess &&
           item('registry:verification-tools', 'dashboard:verificationTools', FileCheck, view('verification-tools')),
         (carAdmin || canVerifyCAR || registrar) &&
           item('registry:residency-verification', 'dashboard:residencyVerification', ShieldCheck, view('residency-verification')),
@@ -105,8 +98,8 @@ export function buildStaffMenu({
         fieldAgent && item('registry:capture-address', 'dashboard:captureAddress', Camera, view('capture-address')),
         fieldAgent && item('registry:field-drafts', 'dashboard:myDrafts', Clock, view('field-drafts')),
         fieldAgent && item('registry:field-map', 'dashboard:fieldMap.fieldMap', MapPin, view('field-map')),
-        isNARAuthority && item('registry:unified-address-request', 'dashboard:registerAddress', Home, view('unified-address-request')),
-        isNARAuthority && item('registry:address-search', 'dashboard:addressSearch', Search, view('address-search')),
+        registrar && item('registry:unified-address-request', 'dashboard:registerAddress', Home, view('unified-address-request')),
+        registrar && item('registry:address-search', 'dashboard:addressSearch', Search, view('address-search')),
       ].filter(Boolean) as StaffMenuItem[],
     });
   }

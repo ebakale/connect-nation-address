@@ -89,7 +89,7 @@ export const useAddresses = () => {
 
     try {
       // For NAR addresses, they are created through the approval process
-      // This is for direct NAR authority creation
+      // This is for direct creation by registrars
       const { error } = await supabase.functions.invoke('request_nar_address_creation', {
         body: addressData
       });

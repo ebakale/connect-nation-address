@@ -129,14 +129,13 @@ CREATE TYPE app_role AS ENUM (
   'field_agent',        -- Field address capture
   'verifier',           -- Address/residency verification (domain-scoped)
   'registrar',          -- Publication authority
-  'ndaa_admin',         -- NAR administration
+  'ndaa_admin',         -- Registry administration (national and citizen registries)
   
   -- CAR Module Roles
   'citizen',            -- Personal address management
   'property_claimant',  -- Property ownership claims
-  'car_admin',          -- CAR module administration
-  'car_verifier',       -- CAR-specific verification (legacy, use verifier with domain)
-  'residency_verifier', -- Residency verification (legacy, use verifier with domain)
+  -- Retired (cannot be given out): car_admin, now ndaa_admin; car_verifier and
+  -- residency_verifier, now verifier with verification domain 'car'
   
   -- Emergency Module Roles
   'police_operator',    -- Field response
@@ -317,7 +316,7 @@ ON citizen_address FOR SELECT
 USING (
   has_role(auth.uid(), 'verifier'::app_role) OR
   has_role(auth.uid(), 'registrar'::app_role) OR
-  has_role(auth.uid(), 'car_admin'::app_role) OR
+  has_role(auth.uid(), 'ndaa_admin'::app_role) OR
   has_role(auth.uid(), 'admin'::app_role)
 );
 
@@ -327,7 +326,7 @@ ON citizen_address FOR UPDATE
 USING (
   has_role(auth.uid(), 'verifier'::app_role) OR
   has_role(auth.uid(), 'registrar'::app_role) OR
-  has_role(auth.uid(), 'car_admin'::app_role) OR
+  has_role(auth.uid(), 'ndaa_admin'::app_role) OR
   has_role(auth.uid(), 'admin'::app_role)
 );
 ```

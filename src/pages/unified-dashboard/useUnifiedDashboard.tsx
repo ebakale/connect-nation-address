@@ -34,7 +34,6 @@ export const useUnifiedDashboard = () => {
     isPostalRole,
     hasNDAAAccess,
     hasSystemAdminAccess,
-    isNARAuthority
   } = useUserRole();
   const { user, signOut } = useAuth();
   const { t } = useTranslation(['dashboard', 'common']);
@@ -47,13 +46,12 @@ export const useUnifiedDashboard = () => {
   );
 
   // Pure citizens (no admin/operational roles) go to the citizen app.
-  const isPureCitizen = isCitizen && !hasAdminAccess && !isVerifier && !isFieldAgent && !isRegistrar && !isCarAdmin && !isResidencyVerifier && !isNARAuthority;
+  const isPureCitizen = isCitizen && !hasAdminAccess && !isVerifier && !isFieldAgent && !isRegistrar && !isCarAdmin && !isResidencyVerifier;
 
   // The view is in the page address (?view=...), so the staff menu can link to it
   // and the back button works. Without one, each role starts where it works most.
   const [searchParams, setSearchParams] = useSearchParams();
-  const defaultView = isNARAuthority ? 'nar-authority-dashboard'
-    : isRegistrar && !hasAdminAccess ? 'registrar-dashboard'
+  const defaultView = isRegistrar && !hasAdminAccess ? 'registrar-dashboard'
     : isResidencyVerifier ? 'residency-verification'
     : 'overview';
   const activeView = searchParams.get('view') || defaultView;
@@ -293,7 +291,7 @@ export const useUnifiedDashboard = () => {
   if (isVerifier) userRoles.push(t('dashboard:verifier'));
   if (isRegistrar) userRoles.push(t('dashboard:registrar'));
   if (isFieldAgent) userRoles.push(t('dashboard:fieldAgentRole'));
-  if (isCarAdmin) userRoles.push(t('dashboard:carAdmin'));
+  if (hasNDAAAccess) userRoles.push(t('admin:roleLabels.ndaa_admin'));
   if (isResidencyVerifier) userRoles.push(t('dashboard:residencyVerifier'));
   if (isCitizen) userRoles.push(t('dashboard:citizen'));
 
@@ -324,7 +322,6 @@ export const useUnifiedDashboard = () => {
       case 'saved-addresses': return t('dashboard:savedAddresses');
       case 'profile': return t('dashboard:title');
       case 'registrar-dashboard': return t('dashboard:registrarDashboard');
-      case 'nar-authority-dashboard': return t('dashboard:narAuthorityDashboard');
       default: return t('dashboard:title');
     }
   };
@@ -346,7 +343,6 @@ export const useUnifiedDashboard = () => {
       case 'recent-searches': return t('dashboard:recentSearchesDesc');
       case 'saved-locations': return t('dashboard:savedLocationsDesc');
       case 'profile': return t('dashboard:welcomeMessage');
-      case 'nar-authority-dashboard': return t('dashboard:narAuthorityDashboardDesc');
       default: return t('dashboard:welcomeMessage');
     }
   };
@@ -372,7 +368,6 @@ export const useUnifiedDashboard = () => {
     isPostalRole,
     hasNDAAAccess,
     hasSystemAdminAccess,
-    isNARAuthority,
     user,
     signOut,
     t,

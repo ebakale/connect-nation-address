@@ -144,8 +144,7 @@ export function RegistrarGuide() {
                 <li>• <strong>{t('guides.registrar.registrar')}</strong>{' '}{t('guides.registrar.registryManagement')}</li>
                 <li>• <strong>{t('guides.registrar.verifier')}</strong>{' '}{t('guides.registrar.addressResidencyVerification')}</li>
                 <li>• <strong>field_agent:</strong>{' '}{t('guides.registrar.fieldAddressCapture')}</li>
-                <li>• <strong>nar_authority:</strong>{' '}{t('guides.registrar.directAddressCreation')}</li>
-                <li>• <strong>car_admin:</strong>{' '}{t('guides.registrar.carSystemAdministration')}</li>
+                <li>• <strong>ndaa_admin:</strong>{' '}{t('guides.registrar.registryAdministration')}</li>
                 <li>• <strong>data_steward:</strong>{' '}{t('guides.registrar.dataQualityManagement')}</li>
               </ul>
             </div>
@@ -233,37 +232,6 @@ export function RegistrarGuide() {
           <div className="bg-muted p-4 rounded-lg mt-4">
             <p className="text-sm"><strong>{t('guides.registrar.cleanupSchedule')}</strong>{' '}{t('guides.registrar.monthlyCronJobRunsOn')}</p>
           </div>
-        </div>
-      </Card>
-
-      {/* NAR Authority Management */}
-      <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4">{t('guides.registrar.narAuthorityManagement')}</h2>
-        <div className="space-y-3">
-          <p><strong>{t('guides.registrar.purpose')}</strong>{' '}{t('guides.registrar.narAuthoritiesAreSpecialUsers')}</p>
-
-          <h3 className="font-semibold mt-4">{t('guides.registrar.creatingNarAuthority')}</h3>
-          <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>{t('guides.registrar.navigateToNarAuthorityManager')}</li>
-            <li>{t('guides.registrar.clickCreateNewAuthority')}</li>
-            <li>{t('guides.registrar.selectUserToGrantAuthority')}</li>
-            <li>{t('guides.registrar.chooseAuthorityLevel')}
-              <ul className="list-disc list-inside ml-4 mt-1">
-                <li><strong>{t('guides.registrar.national')}</strong>{' '}{t('guides.registrar.createAddressesAnywhere')}</li>
-                <li><strong>{t('guides.registrar.regional')}</strong>{' '}{t('guides.registrar.limitedToSpecificRegion')}</li>
-                <li><strong>{t('guides.registrar.city')}</strong>{' '}{t('guides.registrar.limitedToSpecificCity')}</li>
-              </ul>
-            </li>
-            <li>{t('guides.registrar.setPermissions')}
-              <ul className="list-disc list-inside ml-4 mt-1">
-                <li>{t('guides.registrar.canCreateAddressesRecommendedYes')}</li>
-                <li>{t('guides.registrar.canVerifyAddressesRecommendedYes')}</li>
-                <li>{t('guides.registrar.canUpdateAddressesUseWith')}</li>
-              </ul>
-            </li>
-            <li>{t('guides.registrar.defineJurisdictionRegionCityIf')}</li>
-            <li>{t('guides.registrar.saveAuthorityIsActiveImmediately')}</li>
-          </ol>
         </div>
       </Card>
 

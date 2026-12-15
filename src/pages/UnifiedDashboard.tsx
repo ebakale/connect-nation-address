@@ -6,7 +6,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { OnboardingWalkthrough } from '@/components/OnboardingWalkthrough';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView, NARAuthorityDashboard } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, SystemIntegration, RegistrarDashboardView } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { OverviewView } from './unified-dashboard/OverviewView';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
@@ -241,13 +241,6 @@ const UnifiedDashboard = () => {
         return (
           <div className="max-w-7xl">
             <RegistrarDashboardView />
-          </div>
-        );
-
-      case 'nar-authority-dashboard':
-        return (
-          <div className="max-w-7xl">
-            <NARAuthorityDashboard />
           </div>
         );
 

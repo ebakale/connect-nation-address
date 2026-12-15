@@ -90,8 +90,8 @@ Deno.serve(async (req) => {
       .select('role')
       .eq('user_id', userId);
 
-    const isAdmin = userRoles?.some(r => ['admin', 'registrar', 'car_admin'].includes(r.role));
-    const isVerifier = userRoles?.some(r => ['verifier', 'car_verifier', 'car_admin', 'registrar'].includes(r.role));
+    const isAdmin = userRoles?.some(r => ['admin', 'ndaa_admin', 'registrar'].includes(r.role));
+    const isVerifier = userRoles?.some(r => ['verifier', 'ndaa_admin', 'registrar'].includes(r.role));
     const isPostalStaff = userRoles?.some(r => ['postal_clerk', 'postal_dispatcher', 'postal_supervisor', 'postal_agent'].includes(r.role));
     
     // Postal staff can access private addresses for delivery purposes

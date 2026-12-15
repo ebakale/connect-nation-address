@@ -12,9 +12,6 @@ export const RegistrarDashboardView = lazyWithRetry(() =>
 export const BusinessDirectory = lazyWithRetry(() =>
   import("@/components/BusinessDirectory").then((m) => ({ default: m.BusinessDirectory })));
 
-export const NARAuthorityDashboard = lazyWithRetry(() =>
-  import("@/components/NARAuthorityDashboard").then((m) => ({ default: m.NARAuthorityDashboard })));
-
 export const CARBulkOperations = lazyWithRetry(() =>
   import("@/components/CARBulkOperations").then((m) => ({ default: m.CARBulkOperations })));
 

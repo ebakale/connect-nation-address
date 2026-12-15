@@ -195,7 +195,7 @@ serve(async (req) => {
 
 // The roles each area's lead may give out, change or remove
 const POLICE_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor']
-const REGISTRY_ROLES = ['field_agent', 'verifier', 'registrar', 'car_verifier', 'residency_verifier', 'car_admin', 'ndaa_admin']
+const REGISTRY_ROLES = ['field_agent', 'verifier', 'registrar', 'ndaa_admin']
 const POSTAL_ROLES = ['postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor']
 
 // Whether the user is a police supervisor for the whole country (formerly

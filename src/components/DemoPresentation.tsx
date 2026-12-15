@@ -755,22 +755,6 @@ export const DemoPresentation: React.FC = () => {
                       </div>
                     </CardContent>
                   </Card>
-                  <Card className="border-indigo-200">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base">Administrador CAR (car_admin)</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      <p className="text-sm text-muted-foreground">Administrador del Registro Ciudadano de Direcciones (sin gestión de roles)</p>
-                      <div>
-                        <span className="text-xs font-medium text-blue-600">Portales:</span>
-                        <p className="text-xs">Portal CAR administrativo, Dashboard de calidad CAR</p>
-                      </div>
-                      <div>
-                        <span className="text-xs font-medium text-green-600">Permisos:</span>
-                        <p className="text-xs">Gestión de personas, Métricas de calidad, Directorio de verificadores (solo lectura), "Solicitar Verificador", Analíticas de privacidad, Gestión de hogares</p>
-                      </div>
-                    </CardContent>
-                  </Card>
                 </div>
               </div>
 

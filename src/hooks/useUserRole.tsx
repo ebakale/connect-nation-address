@@ -8,9 +8,8 @@ export type UserRole =
   | 'citizen' | 'property_claimant' | 'field_agent' 
   | 'verifier' | 'registrar' | 'ndaa_admin' 
   | 'partner' | 'auditor' | 'data_steward' | 'support'
-  | 'car_admin'
-  // In the database but given no screens of their own (verifiers' domains come from role metadata)
-  | 'car_verifier' | 'residency_verifier'
+  // Retired: merged into verifier (domain 'car') and ndaa_admin; no one can hold them
+  | 'car_verifier' | 'residency_verifier' | 'car_admin'
   | 'police_operator' | 'police_supervisor' | 'police_dispatcher'
   // Retired: merged into police_supervisor with a national scope; no one can hold it
   | 'police_admin'
@@ -31,13 +30,6 @@ export const useUserRole = () => {
   const [role, setRole] = useState<UserRole>(null);
   const [roleMetadata, setRoleMetadata] = useState<RoleMetadata[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isNARAuthority, setIsNARAuthority] = useState(false);
-  const [narAuthorityData, setNarAuthorityData] = useState<{
-    authority_level: string;
-    can_create_addresses: boolean | null;
-    can_verify_addresses: boolean | null;
-    can_update_addresses: boolean | null;
-  } | null>(null);
   const [isUnitLead, setIsUnitLead] = useState(false);
   // A police supervisor whose scope is the whole country (formerly police_admin)
   const [isNationalPoliceSupervisor, setIsNationalPoliceSupervisor] = useState(false);
@@ -95,7 +87,6 @@ export const useUserRole = () => {
           const priorityOrder: NonNullable<UserRole>[] = [
             'admin', 'ndaa_admin',
             'police_supervisor', 'police_dispatcher', 'police_operator',
-            'car_admin',
             'postal_supervisor', 'postal_dispatcher', 'postal_clerk', 'postal_agent',
             'registrar', 'verifier',
             'field_agent', 'property_claimant',
@@ -163,9 +154,6 @@ export const useUserRole = () => {
   const isSupport = role === 'support';
   const isUser = role === 'user';
   
-  // CAR role checks
-  const isCARAdmin = holds('car_admin');
-  
   // Verification domain checks (for unified verifier role)
   const getVerificationDomains = () => {
     return roleMetadata
@@ -197,7 +185,9 @@ export const useUserRole = () => {
   const isPostalRole = isPostalClerk || isPostalAgent || isPostalDispatcher || isPostalSupervisor;
 
   // Access level checks - clearly differentiated
-  const hasNDAAAccess = holds('ndaa_admin'); // Highest authority - National Digital Address Authority
+  const hasNDAAAccess = holds('ndaa_admin'); // Registry admin - National Digital Address Authority
+  // Registry admins also run the citizen registry (car_admin was merged into ndaa_admin)
+  const isCARAdmin = hasNDAAAccess;
   const hasSystemAdminAccess = holds('admin'); // System administration
   const hasAdminAccess = hasNDAAAccess || hasSystemAdminAccess; // General admin access (backwards compatibility)
   const hasRegistrarAccess = hasAdminAccess || role === 'registrar';
@@ -249,40 +239,6 @@ export const useUserRole = () => {
     
     checkUnitLeadStatus();
   }, [user?.id, isPoliceOperator]);
-  
-  // Fetch NAR authority status
-  useEffect(() => {
-    const fetchNARAuthorityStatus = async () => {
-      if (!user) {
-        setIsNARAuthority(false);
-        setNarAuthorityData(null);
-        return;
-      }
-
-      try {
-        const { data, error } = await supabase
-          .from('nar_authorities')
-          .select('authority_level, can_create_addresses, can_verify_addresses, can_update_addresses')
-          .eq('user_id', user.id)
-          .eq('is_active', true)
-          .maybeSingle();
-
-        if (!error && data) {
-          setIsNARAuthority(true);
-          setNarAuthorityData(data);
-        } else {
-          setIsNARAuthority(false);
-          setNarAuthorityData(null);
-        }
-      } catch (error) {
-        console.error('Error fetching NAR authority status:', error);
-        setIsNARAuthority(false);
-        setNarAuthorityData(null);
-      }
-    };
-
-    fetchNARAuthorityStatus();
-  }, [user]);
   
   // Operational Permissions based on the permission map
   const canSearchVerifiedAddresses = true; // All roles can search verified addresses
@@ -409,8 +365,6 @@ export const useUserRole = () => {
     hasAnyRole,
     roleMetadata,
     loading,
-    isNARAuthority,
-    narAuthorityData,
     // Role checks
     isAdmin,
     isModerator,
@@ -491,10 +445,10 @@ export const useUserRole = () => {
     // "What can I do?" rather than "What role am I?"
     capabilities: {
       // Address registry
-      manageAddresses:        hasAdminAccess || isVerifier || isRegistrar || isNARAuthority,
+      manageAddresses:        hasAdminAccess || isVerifier || isRegistrar,
       captureAddresses:       isFieldAgent || hasAdminAccess,
-      verifyAddresses:        canVerifyNAR || canVerifyAddresses || isNARAuthority,
-      publishAddresses:       canPublishAddresses || isNARAuthority,
+      verifyAddresses:        canVerifyNAR || canVerifyAddresses,
+      publishAddresses:       canPublishAddresses,
       searchAddresses:        canSearchVerifiedAddresses,
 
       // Citizen address repository
@@ -514,7 +468,7 @@ export const useUserRole = () => {
 
       // System
       manageUsers:            isAdmin || hasNDAAAccess,
-      viewAnalytics:          hasAdminAccess || isNARAuthority,
+      viewAnalytics:          hasAdminAccess,
       manageSystem:           isAdmin || hasNDAAAccess || hasSystemAdminAccess,
     }
   };

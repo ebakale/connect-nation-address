@@ -858,8 +858,9 @@ This eliminates manual publishing steps while respecting residential privacy.
 1. Navigate to User Manager
 2. Select user or create new
 3. Assign appropriate role(s):
-   - NAR roles: field_agent, verifier, registrar, ndaa_admin
-   - CAR roles: citizen (auto-assigned), car_admin
+   - Registry roles: field_agent, verifier (national registry, citizen
+                     registry or both), registrar, ndaa_admin (runs both registries)
+   - Citizen role: citizen (auto-assigned)
    - Police roles: police_operator, police_dispatcher,
                    police_supervisor (one city or region, or the whole country)
    - Admin roles: admin, data_steward, support, auditor

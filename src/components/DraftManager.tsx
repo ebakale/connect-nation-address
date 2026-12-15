@@ -96,7 +96,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
         setPendingRequests(data || []);
         setDrafts([]);
       } else {
-        // NAR authorities see their draft addresses within their scope
+        // Registrars see their draft addresses within their scope
         let query = supabase
           .from('addresses')
           .select('id, uac, country, region, city, street, building, latitude, longitude, address_type, description, verified, public, photo_url, created_at, updated_at')
@@ -153,7 +153,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
           description: draft.description,
           photo_url: draft.photo_url || null,
           status: 'pending',
-          justification: 'Submitted by NAR authority for approval'
+          justification: 'Submitted by a registrar for approval'
         });
 
       if (insertError) throw insertError;
@@ -302,7 +302,7 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
           ))}
         </div>
       ) : (
-        // NAR Authority view - draft addresses
+        // Registrar view - draft addresses
         <div className="grid gap-4">
           {drafts.map((draft) => (
             <Card key={draft.id}>

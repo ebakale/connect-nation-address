@@ -2486,52 +2486,6 @@ export type Database = {
         }
         Relationships: []
       }
-      nar_authorities: {
-        Row: {
-          authority_level: string
-          authorized_at: string | null
-          authorized_by: string | null
-          can_create_addresses: boolean | null
-          can_update_addresses: boolean | null
-          can_verify_addresses: boolean | null
-          created_at: string | null
-          id: string
-          is_active: boolean | null
-          jurisdiction_city: string | null
-          jurisdiction_region: string | null
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          authority_level: string
-          authorized_at?: string | null
-          authorized_by?: string | null
-          can_create_addresses?: boolean | null
-          can_update_addresses?: boolean | null
-          can_verify_addresses?: boolean | null
-          created_at?: string | null
-          id?: string
-          is_active?: boolean | null
-          jurisdiction_city?: string | null
-          jurisdiction_region?: string | null
-          user_id: string
-        }
-        Update: {
-          authority_level?: string
-          authorized_at?: string | null
-          authorized_by?: string | null
-          can_create_addresses?: boolean | null
-          can_update_addresses?: boolean | null
-          can_verify_addresses?: boolean | null
-          created_at?: string | null
-          id?: string
-          is_active?: boolean | null
-          jurisdiction_city?: string | null
-          jurisdiction_region?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
       nar_creation_log: {
         Row: {
           address_id: string

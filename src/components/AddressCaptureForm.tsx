@@ -37,10 +37,10 @@ interface AddressCaptureFormProps {
 
 export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion, defaultCity, initialData }: AddressCaptureFormProps) => {
   const { user } = useAuth();
-  const { role, isNARAuthority } = useUserRole();
+  const { role } = useUserRole();
   const { t } = useTranslation('address');
   
-  // Field agents submit requests for review; NAR authorities create directly
+  // Field agents submit requests for review; registrars create directly
   const isFieldAgent = role === 'field_agent';
   const [formData, setFormData] = useState({
     country: initialData?.country || "Equatorial Guinea",
@@ -268,7 +268,7 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
             throw error;
           }
         } else {
-          // NAR authorities create addresses directly. addresses.uac is required
+          // Registrars create addresses directly. addresses.uac is required
           // and nothing fills it in the database, so generate it the same way
           // approve_address_request does.
           const { data: uac, error: uacError } = await supabase.rpc('generate_uac', {
@@ -285,7 +285,7 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
             .insert({
               ...baseAddressData,
               uac,
-              verified: true, // NAR authorities create verified addresses
+              verified: true, // Registrars create verified addresses
               public: false, // Start as private, can be published by registrars
               created_by_authority: user?.id,
               authority_type: 'nar_authority',

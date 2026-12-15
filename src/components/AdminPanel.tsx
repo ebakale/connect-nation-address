@@ -13,13 +13,10 @@ import { StrategicOverviewPDF } from './StrategicOverviewPDF';
 import { QualityDashboard } from './QualityDashboard';
 import ApiWebhookManager from './ApiWebhookManager';
 import { GoogleMapsImporter } from './GoogleMapsImporter';
-import { NARCARTestPanel } from './NARCARTestPanel';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
 import { useState } from 'react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Shield, Hash } from 'lucide-react';
-import { NARAuthorityManager } from './NARAuthorityManager';
+import { Shield } from 'lucide-react';
 import { TranslationAuditTool } from './TranslationAuditTool';
 
 const AdminPanel: React.FC = () => {
@@ -58,7 +55,6 @@ const AdminPanel: React.FC = () => {
     { value: 'users', label: t('userManagement') },
     { value: 'permissions', label: t('permissions') },
     { value: 'workflows', label: t('workflows') },
-    { value: 'nar-authorities', label: t('narAuthorities') },
     { value: 'uac', label: t('uacSystem') },
     { value: 'quality', label: t('qualityTab') },
     { value: 'system-tools', label: t('systemTools') },
@@ -90,19 +86,6 @@ const AdminPanel: React.FC = () => {
           <WorkflowManager />
         </TabsContent>
         
-        <TabsContent value="nar-authorities">
-          <div className="space-y-6">
-            <Alert>
-              <Hash className="h-4 w-4" />
-              <AlertDescription>
-                <strong>Note:</strong> CAR-specific permissions are now managed in the dedicated CAR Admin interface. 
-                Access via the CAR Administration dashboard for comprehensive management.
-              </AlertDescription>
-            </Alert>
-            <NARAuthorityManager />
-          </div>
-        </TabsContent>
-        
         <TabsContent value="uac">
           <UACManager />
         </TabsContent>
@@ -117,7 +100,6 @@ const AdminPanel: React.FC = () => {
               </div>
             </div>
             {hasSystemAdminAccess && <GoogleMapsImporter />}
-            <NARCARTestPanel />
           </div>
         </TabsContent>
         

@@ -207,7 +207,7 @@ const ProcessFlowDiagramPDFEnglish: React.FC = () => {
 
     const roles = [
       'ADMIN → Full system access, manages users and configuration',
-      'REGISTRAR → Publishes addresses (sets public=true), manages NAR authorities',
+      'REGISTRAR → Publishes addresses (sets public=true)',
       'VERIFIER → Reviews and approves NAR requests (sets verified=true)',
       'CITIZEN → Submits address requests, declares CAR addresses',
       'CAR_ADMIN → Manages CAR permissions via car_permissions table',
