@@ -1698,5 +1698,43 @@
     "staff": "Police staff",
     "settings": "Settings",
     "audit": "Audit log"
+  },
+  "callIntake": {
+    "newCall": "New call",
+    "title": "New phone call",
+    "description": "Enter an emergency reported by phone. What the caller says and their details are stored encrypted, and the incident is assigned to you.",
+    "type": "Type of emergency",
+    "priority": "Priority",
+    "priorities": {
+      "1": "1 – Critical",
+      "2": "2 – High",
+      "3": "3 – Medium",
+      "4": "4 – Low",
+      "5": "5 – Minimal"
+    },
+    "what": "What the caller reports",
+    "whatPlaceholder": "What is happening, who is involved, any danger on scene",
+    "place": "Where",
+    "placeHint": "Give at least one: an address code, a description of the place or a town.",
+    "uac": "Address code (if the caller knows it)",
+    "placeDescription": "Description of the place",
+    "placeDescriptionPlaceholder": "Landmark, neighbourhood, directions",
+    "city": "Town",
+    "coordinates": "Map position (optional)",
+    "caller": "Caller",
+    "callerName": "Name",
+    "callerPhone": "Phone number",
+    "cancel": "Cancel",
+    "submit": "Create incident",
+    "submitting": "Creating…",
+    "created": "Incident {{number}} created",
+    "createdDescription": "It is assigned to you. Dispatch a unit from its details.",
+    "errors": {
+      "needType": "Choose the type of emergency.",
+      "needMessage": "Write what the caller reports.",
+      "needPlace": "Give an address code, a description of the place or a town.",
+      "badCoordinates": "The map position should be two numbers, latitude then longitude, such as 3.7500, 8.7833.",
+      "failed": "The incident could not be created. Try again."
+    }
   }
 }

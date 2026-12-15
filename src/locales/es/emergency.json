@@ -1698,5 +1698,43 @@
     "staff": "Personal policial",
     "settings": "Configuración",
     "audit": "Registro de auditoría"
+  },
+  "callIntake": {
+    "newCall": "Nueva llamada",
+    "title": "Nueva llamada telefónica",
+    "description": "Registre una emergencia recibida por teléfono. Lo que dice la persona que llama y sus datos se guardan cifrados, y el incidente queda asignado a usted.",
+    "type": "Tipo de emergencia",
+    "priority": "Prioridad",
+    "priorities": {
+      "1": "1 – Crítica",
+      "2": "2 – Alta",
+      "3": "3 – Media",
+      "4": "4 – Baja",
+      "5": "5 – Mínima"
+    },
+    "what": "Lo que informa la persona que llama",
+    "whatPlaceholder": "Qué ocurre, quiénes están implicados, si hay peligro en el lugar",
+    "place": "Dónde",
+    "placeHint": "Indique al menos uno: un código de dirección, una descripción del lugar o una localidad.",
+    "uac": "Código de dirección (si lo conoce)",
+    "placeDescription": "Descripción del lugar",
+    "placeDescriptionPlaceholder": "Referencia, barrio, indicaciones",
+    "city": "Localidad",
+    "coordinates": "Posición en el mapa (opcional)",
+    "caller": "Persona que llama",
+    "callerName": "Nombre",
+    "callerPhone": "Teléfono",
+    "cancel": "Cancelar",
+    "submit": "Crear incidente",
+    "submitting": "Creando…",
+    "created": "Incidente {{number}} creado",
+    "createdDescription": "Está asignado a usted. Envíe una unidad desde sus detalles.",
+    "errors": {
+      "needType": "Elija el tipo de emergencia.",
+      "needMessage": "Escriba lo que informa la persona que llama.",
+      "needPlace": "Indique un código de dirección, una descripción del lugar o una localidad.",
+      "badCoordinates": "La posición debe ser dos números, latitud y longitud, por ejemplo 3.7500, 8.7833.",
+      "failed": "No se pudo crear el incidente. Inténtelo de nuevo."
+    }
   }
 }

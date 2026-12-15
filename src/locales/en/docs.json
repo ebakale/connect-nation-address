@@ -666,6 +666,13 @@
       "visitThePublicPortalHelp": "Visit the Public Portal help section or contact the National Address Registry support team for assistance with searches, requests, or your account."
     },
     "emergencyDispatcher": {
+      "takingPhoneCalls": "Taking a phone call",
+      "takingPhoneCallsIntro": "Most emergencies arrive by phone. Enter each call as an incident so it is dispatched and tracked like a report from the app.",
+      "phoneCallStep1": "Press New call at the top of the Dispatch screen.",
+      "phoneCallStep2": "Choose the type of emergency and its priority, and write what the caller reports.",
+      "phoneCallStep3": "Say where: the caller's address code if they know it, otherwise a landmark or directions and the town. Add a map position if you have one.",
+      "phoneCallStep4": "Note the caller's name and phone number so the responding unit can call back.",
+      "phoneCallStep5": "Create the incident. It is assigned to you and opens straight away, so you can dispatch a unit.",
       "emergencyDispatcherUserGuide": "Emergency Dispatcher User Guide",
       "completeGuideForManagingEmergency": "Complete guide for managing emergency incidents and coordinating units",
       "gettingStarted": "Getting Started",

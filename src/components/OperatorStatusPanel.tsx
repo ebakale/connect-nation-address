@@ -10,7 +10,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from 'react-i18next';
-import EmergencyDispatchDialog from "./EmergencyDispatchDialog";
+import CallIntakeDialog from "./CallIntakeDialog";
 import BroadcastAlertDialog from "./BroadcastAlertDialog";
 
 interface OperatorSession {
@@ -26,9 +26,11 @@ interface OperatorSession {
 
 interface OperatorStatusPanelProps {
   operatorSession: OperatorSession | null;
+  /** Called after a phone call has been entered as an incident */
+  onCallCreated?: (incidentId: string) => void;
 }
 
-const OperatorStatusPanel = ({ operatorSession }: OperatorStatusPanelProps) => {
+const OperatorStatusPanel = ({ operatorSession, onCallCreated }: OperatorStatusPanelProps) => {
   const { user } = useAuth();
   const { t } = useTranslation('emergency');
   const [status, setStatus] = useState<string>('available');
@@ -278,7 +280,7 @@ const OperatorStatusPanel = ({ operatorSession }: OperatorStatusPanelProps) => {
             onClick={handleEmergencyDispatch}
           >
             <PhoneCall className="mr-2 h-4 w-4 text-red-600" />
-            {t('operatorStatus.emergencyDispatch')}
+            {t('emergency:callIntake.newCall')}
           </Button>
           <Button 
             size="sm" 
@@ -292,9 +294,10 @@ const OperatorStatusPanel = ({ operatorSession }: OperatorStatusPanelProps) => {
         </CardContent>
       </Card>
 
-      <EmergencyDispatchDialog 
-        open={showEmergencyDialog} 
-        onOpenChange={setShowEmergencyDialog} 
+      <CallIntakeDialog
+        open={showEmergencyDialog}
+        onOpenChange={setShowEmergencyDialog}
+        onCreated={onCallCreated}
       />
       
       <BroadcastAlertDialog 

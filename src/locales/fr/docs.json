@@ -666,6 +666,13 @@
       "visitThePublicPortalHelp": "Consultez l'aide du Portail public ou contactez l'équipe d'assistance du Registre national des adresses pour toute question sur les recherches, les demandes ou votre compte."
     },
     "emergencyDispatcher": {
+      "takingPhoneCalls": "Prendre un appel téléphonique",
+      "takingPhoneCallsIntro": "La plupart des urgences arrivent par téléphone. Enregistrez chaque appel comme incident pour qu'il soit traité et suivi comme un signalement de l'application.",
+      "phoneCallStep1": "Appuyez sur Nouvel appel en haut de l'écran Répartition.",
+      "phoneCallStep2": "Choisissez le type d'urgence et sa priorité, puis écrivez ce que signale l'appelant.",
+      "phoneCallStep3": "Indiquez où : le code d'adresse de l'appelant s'il le connaît, sinon un repère ou des indications et la localité. Ajoutez une position sur la carte si vous en avez une.",
+      "phoneCallStep4": "Notez le nom et le numéro de l'appelant pour que l'unité puisse le rappeler.",
+      "phoneCallStep5": "Créez l'incident. Il vous est attribué et s'ouvre aussitôt pour que vous puissiez envoyer une unité.",
       "emergencyDispatcherUserGuide": "Guide du répartiteur des urgences",
       "completeGuideForManagingEmergency": "Guide complet pour gérer les incidents d'urgence et coordonner les unités",
       "gettingStarted": "Premiers pas",

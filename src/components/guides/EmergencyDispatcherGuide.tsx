@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Radio, AlertTriangle, Users, ImageIcon, Navigation } from "lucide-react";
+import { Radio, AlertTriangle, Users, ImageIcon, Navigation, PhoneIncoming } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function EmergencyDispatcherGuide() {
@@ -47,6 +47,23 @@ export function EmergencyDispatcherGuide() {
             <li><strong>{t('guides.emergencyDispatcher.fieldNotes')}</strong>{' '}{t('guides.emergencyDispatcher.updatesFromRespondingOfficers')}</li>
             <li><strong>{t('guides.emergencyDispatcher.evidenceTab')}</strong>{' '}{t('guides.emergencyDispatcher.photosCapturedByFieldOfficers')}</li>
           </ul>
+        </div>
+      </Card>
+
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <PhoneIncoming className="h-5 w-5" />
+          {t('guides.emergencyDispatcher.takingPhoneCalls')}
+        </h2>
+        <div className="space-y-3">
+          <p>{t('guides.emergencyDispatcher.takingPhoneCallsIntro')}</p>
+          <ol className="list-decimal list-inside space-y-1 ml-4">
+            <li>{t('guides.emergencyDispatcher.phoneCallStep1')}</li>
+            <li>{t('guides.emergencyDispatcher.phoneCallStep2')}</li>
+            <li>{t('guides.emergencyDispatcher.phoneCallStep3')}</li>
+            <li>{t('guides.emergencyDispatcher.phoneCallStep4')}</li>
+            <li>{t('guides.emergencyDispatcher.phoneCallStep5')}</li>
+          </ol>
         </div>
       </Card>
 

@@ -268,10 +268,13 @@ export const usePoliceDashboard = () => {
         .order('priority_level', { ascending: false })
         .order('reported_at', { ascending: false });
 
-      // Filter by user's assigned city
+      // Filter by user's assigned city, keeping incidents assigned to them
+      // (a phone call they took may be in another town or have none)
       if (userCity) {
         console.log('🏙️ Dispatcher assigned city:', userCity);
-        query = query.eq('city', userCity);
+        query = user?.id
+          ? query.or(`city.eq."${userCity.replace(/"/g, '')}",assigned_operator_id.eq.${user.id}`)
+          : query.eq('city', userCity);
       } else {
         console.log('⚠️ No assigned city found for dispatcher');
       }

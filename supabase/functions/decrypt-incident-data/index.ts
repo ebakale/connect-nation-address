@@ -2,20 +2,67 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.55.0";
 
+// Lets police staff read the sensitive parts of emergency reports: what the
+// caller said, how to reach them and where they are. process-emergency-alert
+// stores these only encrypted (AES-256-GCM); every read is logged.
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Simple decryption function (matches the encryption in process-emergency-alert)
-function simpleDecrypt(encrypted: string): string {
-  const key = Deno.env.get('ENCRYPTION_KEY') || 'fallback-key-not-secure';
-  try {
-    return atob(encrypted + key).slice(0, -(key.length));
-  } catch {
-    return '[Decryption Error]';
-  }
+const STAFF_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor', 'admin'];
+const MAX_INCIDENTS = 100;
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+
+// The key is the first 32 characters of ENCRYPTION_KEY, as in process-emergency-alert
+let keyPromise: Promise<CryptoKey> | null = null;
+function getKey(): Promise<CryptoKey> {
+  const keyText = Deno.env.get('ENCRYPTION_KEY');
+  if (!keyText || keyText.length < 32) throw new Error('ENCRYPTION_KEY must be set and at least 32 characters');
+  keyPromise ??= crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(keyText.slice(0, 32)), { name: 'AES-GCM' }, false, ['decrypt'],
+  );
+  return keyPromise;
 }
+
+const isReadable = (text: string) => /^[\p{L}\p{N}\p{P}\p{S}\p{Zs}\n\r\t]*$/u.test(text);
+
+/**
+ * Reads one stored value. Values written by process-emergency-alert are
+ * base64(iv + AES-GCM ciphertext). Older rows may hold plain base64 text or
+ * plain text (the old phone-call dialog), which are returned as they are.
+ */
+async function readValue(stored: string | null): Promise<string | null> {
+  if (!stored) return null;
+  let bytes: Uint8Array | null = null;
+  try {
+    bytes = Uint8Array.from(atob(stored), (c) => c.charCodeAt(0));
+  } catch {
+    return isReadable(stored) ? stored : null;
+  }
+  if (bytes.length > 12 + 16) {
+    try {
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: bytes.slice(0, 12) }, await getKey(), bytes.slice(12),
+      );
+      return new TextDecoder().decode(plain);
+    } catch {
+      // Not AES-GCM with this key: fall through to the older formats
+    }
+  }
+  const decoded = new TextDecoder().decode(bytes);
+  if (isReadable(decoded)) return decoded;
+  return isReadable(stored) ? stored : null;
+}
+
+const toNumber = (text: string | null) => {
+  if (text === null) return null;
+  const n = parseFloat(text);
+  return Number.isFinite(n) ? n : null;
+};
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -23,137 +70,62 @@ serve(async (req) => {
   }
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
-    // Get the authorization header
-    const authHeader = req.headers.get('authorization');
-    if (!authHeader) {
-      return new Response(
-        JSON.stringify({ error: 'Authorization header required' }),
-        { 
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 401
-        }
-      );
+    const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+    if (!token) return json({ error: 'Authorization header required' }, 401);
+    const { data: { user }, error: userError } = await supabase.auth.getUser(token);
+    if (userError || !user) return json({ error: 'Invalid authorization' }, 401);
+
+    const { data: userRoles } = await supabase.from('user_roles').select('role').eq('user_id', user.id);
+    if (!userRoles?.some((r: { role: string }) => STAFF_ROLES.includes(r.role))) {
+      return json({ error: 'Insufficient permissions' }, 403);
     }
 
-    // Verify the user has police role
-    const { data: { user }, error: userError } = await supabase.auth.getUser(
-      authHeader.replace('Bearer ', '')
-    );
+    // One incident ({ incidentId }) or several at once ({ incidentIds })
+    const body = await req.json();
+    const ids: string[] = Array.isArray(body.incidentIds) ? body.incidentIds : body.incidentId ? [body.incidentId] : [];
+    const uniqueIds = [...new Set(ids.filter((id) => typeof id === 'string'))];
+    if (uniqueIds.length === 0) return json({ error: 'incidentId or incidentIds required' }, 400);
+    if (uniqueIds.length > MAX_INCIDENTS) return json({ error: `At most ${MAX_INCIDENTS} incidents at a time` }, 400);
 
-    if (userError || !user) {
-      return new Response(
-        JSON.stringify({ error: 'Invalid authorization' }),
-        { 
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 401
-        }
-      );
-    }
-
-    // Check user role
-    const { data: userRoles } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', user.id);
-
-    const hasPoliceRole = userRoles?.some(role => 
-      ['police_operator', 'police_dispatcher', 'police_supervisor', 'admin'].includes(role.role)
-    );
-
-    if (!hasPoliceRole) {
-      return new Response(
-        JSON.stringify({ error: 'Insufficient permissions' }),
-        { 
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 403
-        }
-      );
-    }
-
-    const { incidentId } = await req.json();
-
-    // Get the incident data
-    const { data: incident, error: incidentError } = await supabase
+    const { data: rows, error } = await supabase
       .from('emergency_incidents')
-      .select('*')
-      .eq('id', incidentId)
-      .single();
+      .select('id, encrypted_message, encrypted_contact_info, encrypted_latitude, encrypted_longitude, encrypted_address')
+      .in('id', uniqueIds);
+    if (error) throw error;
 
-    if (incidentError || !incident) {
-      return new Response(
-        JSON.stringify({ error: 'Incident not found' }),
-        { 
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 404
-        }
-      );
+    const incidents: Record<string, unknown> = {};
+    for (const row of rows ?? []) {
+      incidents[row.id] = {
+        message: await readValue(row.encrypted_message),
+        contact_info: await readValue(row.encrypted_contact_info),
+        latitude: toNumber(await readValue(row.encrypted_latitude)),
+        longitude: toNumber(await readValue(row.encrypted_longitude)),
+        address: await readValue(row.encrypted_address),
+      };
     }
 
-    // Decrypt sensitive data
-    const decryptedData = {
-      id: incident.id,
-      incident_number: incident.incident_number,
-      emergency_type: incident.emergency_type,
-      priority_level: incident.priority_level,
-      status: incident.status,
-      language_code: incident.language_code,
-      reported_at: incident.reported_at,
-      dispatched_at: incident.dispatched_at,
-      responded_at: incident.responded_at,
-      resolved_at: incident.resolved_at,
-      assigned_operator_id: incident.assigned_operator_id,
-      assigned_units: incident.assigned_units,
-      dispatcher_notes: incident.dispatcher_notes,
-      
-      // Decrypted sensitive fields
-      latitude: incident.encrypted_latitude ? parseFloat(simpleDecrypt(incident.encrypted_latitude)) : null,
-      longitude: incident.encrypted_longitude ? parseFloat(simpleDecrypt(incident.encrypted_longitude)) : null,
-      message: incident.encrypted_message ? simpleDecrypt(incident.encrypted_message) : '',
-      contact_info: incident.encrypted_contact_info ? simpleDecrypt(incident.encrypted_contact_info) : null,
-      address: incident.encrypted_address ? simpleDecrypt(incident.encrypted_address) : null,
-      location_accuracy: incident.location_accuracy
-    };
+    // Log every read for the audit trail
+    if (rows?.length) {
+      const at = new Date().toISOString();
+      const { error: logError } = await supabase.from('emergency_incident_logs').insert(
+        rows.map((row: { id: string }) => ({
+          incident_id: row.id,
+          user_id: user.id,
+          action: 'data_accessed',
+          details: { access_type: 'decrypt_sensitive_data', timestamp: at },
+        })),
+      );
+      if (logError) console.error('Failed to log decrypt access:', logError);
+    }
 
-    // Log access for audit trail
-    await supabase
-      .from('emergency_incident_logs')
-      .insert({
-        incident_id: incidentId,
-        user_id: user.id,
-        action: 'data_accessed',
-        details: {
-          access_type: 'decrypt_sensitive_data',
-          timestamp: new Date().toISOString()
-        }
-      });
-
-    return new Response(
-      JSON.stringify({ 
-        success: true,
-        incident: decryptedData
-      }),
-      { 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200
-      }
-    );
-
+    // Single-incident callers get { incident }, as before
+    return json(body.incidentId && !body.incidentIds
+      ? { success: true, incident: incidents[body.incidentId] ?? null }
+      : { success: true, incidents });
   } catch (error) {
     console.error('Error decrypting incident data:', error);
-    return new Response(
-      JSON.stringify({ 
-        error: 'Failed to decrypt incident data',
-        details: error instanceof Error ? error.message : String(error)
-      }),
-      { 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 500
-      }
-    );
+    return json({ error: 'Failed to decrypt incident data' }, 500);
   }
 });

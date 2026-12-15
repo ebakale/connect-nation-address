@@ -1526,5 +1526,43 @@
     "staff": "Personnel de police",
     "settings": "Paramètres",
     "audit": "Journal d'audit"
+  },
+  "callIntake": {
+    "newCall": "Nouvel appel",
+    "title": "Nouvel appel téléphonique",
+    "description": "Enregistrez une urgence reçue par téléphone. Ce que dit l'appelant et ses coordonnées sont chiffrés, et l'incident vous est attribué.",
+    "type": "Type d'urgence",
+    "priority": "Priorité",
+    "priorities": {
+      "1": "1 – Critique",
+      "2": "2 – Élevée",
+      "3": "3 – Moyenne",
+      "4": "4 – Basse",
+      "5": "5 – Minimale"
+    },
+    "what": "Ce que signale l'appelant",
+    "whatPlaceholder": "Ce qui se passe, les personnes concernées, tout danger sur place",
+    "place": "Où",
+    "placeHint": "Indiquez au moins un élément : un code d'adresse, une description du lieu ou une localité.",
+    "uac": "Code d'adresse (si l'appelant le connaît)",
+    "placeDescription": "Description du lieu",
+    "placeDescriptionPlaceholder": "Repère, quartier, indications",
+    "city": "Localité",
+    "coordinates": "Position sur la carte (facultatif)",
+    "caller": "Appelant",
+    "callerName": "Nom",
+    "callerPhone": "Téléphone",
+    "cancel": "Annuler",
+    "submit": "Créer l'incident",
+    "submitting": "Création…",
+    "created": "Incident {{number}} créé",
+    "createdDescription": "Il vous est attribué. Envoyez une unité depuis ses détails.",
+    "errors": {
+      "needType": "Choisissez le type d'urgence.",
+      "needMessage": "Écrivez ce que signale l'appelant.",
+      "needPlace": "Indiquez un code d'adresse, une description du lieu ou une localité.",
+      "badCoordinates": "La position doit être deux nombres, latitude puis longitude, par exemple 3.7500, 8.7833.",
+      "failed": "L'incident n'a pas pu être créé. Réessayez."
+    }
   }
 }

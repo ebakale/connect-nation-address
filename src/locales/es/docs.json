@@ -666,6 +666,13 @@
       "visitThePublicPortalHelp": "Consulte la ayuda del Portal Público o contacte con el equipo de soporte del Registro Nacional de Direcciones si necesita ayuda con búsquedas, solicitudes o su cuenta."
     },
     "emergencyDispatcher": {
+      "takingPhoneCalls": "Atender una llamada telefónica",
+      "takingPhoneCallsIntro": "La mayoría de las emergencias llegan por teléfono. Registre cada llamada como incidente para que se despache y siga igual que un aviso desde la aplicación.",
+      "phoneCallStep1": "Pulse Nueva llamada en la parte superior de la pantalla de Despacho.",
+      "phoneCallStep2": "Elija el tipo de emergencia y su prioridad, y escriba lo que informa la persona que llama.",
+      "phoneCallStep3": "Indique dónde: el código de dirección si lo conoce; si no, una referencia o indicaciones y la localidad. Añada la posición en el mapa si la tiene.",
+      "phoneCallStep4": "Anote el nombre y el teléfono de la persona que llama para que la unidad pueda devolver la llamada.",
+      "phoneCallStep5": "Cree el incidente. Queda asignado a usted y se abre al instante para que pueda enviar una unidad.",
       "emergencyDispatcherUserGuide": "Guía del despachador de emergencias",
       "completeGuideForManagingEmergency": "Guía completa para gestionar incidentes de emergencia y coordinar unidades",
       "gettingStarted": "Primeros pasos",

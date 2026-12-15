@@ -5,7 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
-import { Shield, AlertTriangle, MapPin, Bell, CheckCircle, Users, TrendingUp, MessageSquare } from 'lucide-react';
+import { Shield, AlertTriangle, MapPin, Bell, CheckCircle, Users, TrendingUp, MessageSquare, PhoneIncoming } from 'lucide-react';
+import { useState } from 'react';
+import CallIntakeDialog from '@/components/CallIntakeDialog';
+import { useDetailParam } from '@/hooks/useDetailParam';
 import IncidentMap from '@/components/IncidentMap';
 import IncidentList from '@/components/IncidentList';
 import OperatorStatusPanel from '@/components/OperatorStatusPanel';
@@ -37,16 +40,29 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
     userCity,
     userUnit,
   } = police;
+  // Phone calls: most emergencies arrive by phone, so taking one is one click away
+  const [callOpen, setCallOpen] = useState(false);
+  const incidentDetail = useDetailParam('incident');
+  // Refresh the list and open the new incident, ready to dispatch a unit
+  const openCreatedIncident = (incidentId: string) => {
+    fetchIncidents();
+    incidentDetail.open(incidentId);
+  };
   return (
     <>
       {(isPoliceDispatcher || isAdmin) && (
         <TabsContent value="dispatch" className="space-y-4">
           {/* Header Section */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
              <p className="text-sm text-muted-foreground">
                {userCity ? `${t('coverage')}: ${userCity}` : t('allAreas')}
              </p>
+             <Button variant="destructive" onClick={() => setCallOpen(true)}>
+               <PhoneIncoming className="mr-2 h-4 w-4" />
+               {t('emergency:callIntake.newCall')}
+             </Button>
           </div>
+          <CallIntakeDialog open={callOpen} onOpenChange={setCallOpen} onCreated={openCreatedIncident} defaultCity={userCity} />
 
           {/* Compact Key Metrics - Improved styling */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
@@ -234,6 +250,7 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                     )}
                     <OperatorStatusPanel 
                       operatorSession={operatorSession}
+                      onCallCreated={openCreatedIncident}
                     />
                   </CardContent>
                 </Card>

@@ -60,37 +60,6 @@ interface IncidentListProps {
   isResolvedIncidents?: boolean;
 }
 
-// Enhanced decryption function matching the edge function logic
-const simpleDecrypt = (encrypted: string): string => {
-  try {
-    // The edge function uses: atob(encrypted + key).slice(0, -(key.length))
-    // We'll try a simpler approach first - basic base64 decoding
-    const decoded = atob(encrypted);
-    
-    // Check if the decoded text contains readable characters (ASCII printable)
-    if (/^[\x20-\x7E\s]*$/.test(decoded)) {
-      return decoded;
-    }
-    
-    // If that doesn't work, try removing potential padding/key artifacts
-    // The edge function appends a key, so we might need to handle that
-    try {
-      // Try decoding with potential key removal (common fallback key length)
-      const withoutKey = atob(encrypted).slice(0, -15); // Remove potential key
-      if (/^[\x20-\x7E\s]*$/.test(withoutKey) && withoutKey.length > 0) {
-        return withoutKey;
-      }
-    } catch {}
-    
-    // If still not readable, the data might not be encrypted or corrupted
-    // Return a safe fallback
-    return `[Encrypted data - ${encrypted.length} chars]`;
-  } catch {
-    // If all decoding fails, show a placeholder
-    return '[Decryption error]';
-  }
-};
-
 const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate, showStatusFilter = true, showPriorityFilter = true, isResolvedIncidents = false }: IncidentListProps) => {
   const { user } = useAuth();
   const { t } = useTranslation(['common', 'emergency']);
@@ -102,7 +71,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   const [unitNames, setUnitNames] = useState<Record<string, string>>({});
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
-  const [decryptedInfo, setDecryptedInfo] = useState<Record<string, { message: string; address: string; coordinates?: { lat: number; lng: number }; uac?: string }>>({});
   // The open incident lives in the page address (?incident=<id>)
   const detail = useDetailParam('incident');
   const openIncident = detail.id ? incidents.find((i) => i.id === detail.id) ?? null : null;
@@ -164,51 +132,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
     }
   };
 
-  // Process incident info for display - prefer unencrypted data
   useEffect(() => {
-    const processIncidentInfo = () => {
-      const newDecryptedInfo: Record<string, { message: string; address: string; coordinates?: { lat: number; lng: number }; uac?: string }> = {};
-      
-      incidents.forEach(incident => {
-        // Use unencrypted data when available, fall back to decrypted if needed
-        const locationAddress = incident.location_address || 
-          (incident.encrypted_address ? simpleDecrypt(incident.encrypted_address) : '');
-        
-        // Use unencrypted message when available
-        const message = incident.incident_message ||
-          (incident.encrypted_message ? simpleDecrypt(incident.encrypted_message) : '');
-        
-        // Use unencrypted coordinates if available
-        let coordinates: { lat: number; lng: number } | undefined;
-        if (incident.location_latitude && incident.location_longitude) {
-          coordinates = { 
-            lat: incident.location_latitude, 
-            lng: incident.location_longitude 
-          };
-        } else if (incident.encrypted_latitude && incident.encrypted_longitude) {
-          try {
-            const lat = parseFloat(simpleDecrypt(incident.encrypted_latitude));
-            const lng = parseFloat(simpleDecrypt(incident.encrypted_longitude));
-            if (!isNaN(lat) && !isNaN(lng)) {
-              coordinates = { lat, lng };
-            }
-          } catch (error) {
-            console.warn('Failed to decrypt coordinates:', error);
-          }
-        }
-        
-        newDecryptedInfo[incident.id] = {
-          message,
-          address: locationAddress,
-          coordinates,
-          uac: incident.incident_uac
-        };
-      });
-      
-      setDecryptedInfo(newDecryptedInfo);
-    };
-
-    processIncidentInfo();
     fetchAvailableOfficers();
     fetchUnitNames();
   }, [incidents]);

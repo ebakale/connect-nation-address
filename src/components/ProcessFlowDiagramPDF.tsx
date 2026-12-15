@@ -125,11 +125,11 @@ const ProcessFlowDiagramPDF: React.FC = () => {
     pdf.setFont('helvetica', 'normal');
 
     const emergencySteps = [
-      'INICIO → Reportante envía via EmergencyDispatchDialog',
+      'INICIO → Aviso desde la app ciudadana o llamada registrada por un despachador (CallIntakeDialog)',
       '↓',
       'CREACIÓN INCIDENTE → Genera número INC-[timestamp]',
       '↓',
-      'CIFRADO DATOS → decrypt-incident-data edge function encripta',
+      'CIFRADO DATOS → process-emergency-alert cifra el aviso; el personal lo lee con decrypt-incident-data',
       '↓',
       'ESTADO: REPORTED → Estado inicial en tabla emergency_incidents',
       '↓',

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { openNavigation } from '@/lib/NavigationService';
 import { isUUID } from './utils';
+import { useIncidentSensitiveData } from '@/hooks/useIncidentSensitiveData';
 import { IncidentDetailDialogProps } from './types';
 
 export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = false, hideResolvedOption = false }: IncidentDetailDialogProps) => {
@@ -31,6 +32,8 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const [unitNames, setUnitNames] = useState<Record<string, string>>({});
   const [userNames, setUserNames] = useState<Record<string, string>>({});
   const [reporterInfo, setReporterInfo] = useState<{ name?: string; email?: string; contact?: string }>({});
+  // What the caller said, their contact and position, read through decrypt-incident-data
+  const sensitive = useIncidentSensitiveData([incident])[incident.id];
   const [userUnits, setUserUnits] = useState<string[]>([]);
   const [dispatchingUnit, setDispatchingUnit] = useState('');
   const [availableOfficers, setAvailableOfficers] = useState<{id: string, label: string, coverage_city?: string}[]>([]);
@@ -639,6 +642,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     userNames,
     setUserNames,
     reporterInfo,
+    sensitive,
     setReporterInfo,
     userUnits,
     setUserUnits,

@@ -6,7 +6,13 @@ import { MapPin, User, MessageSquare, AlertTriangle, Navigation } from 'lucide-r
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
 
 export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext }) => {
-  const { incident, reporterInfo, t } = view;
+  const { incident, reporterInfo, sensitive, t } = view;
+  // Plain fields when the report has them, otherwise the decrypted ones
+  const message = incident.incident_message || sensitive?.message;
+  const contact = incident.reporter_contact_info || reporterInfo.contact || sensitive?.contact_info;
+  const latitude = incident.location_latitude ?? sensitive?.latitude ?? null;
+  const longitude = incident.location_longitude ?? sensitive?.longitude ?? null;
+  const hasCoordinates = latitude != null && longitude != null;
   return (
     <Card className="border-destructive/20 bg-destructive/5">
       <CardHeader>
@@ -19,18 +25,18 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-      {incident.incident_message && (
+      {message && (
         <div>
           <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <MessageSquare className="h-4 w-4" />
             {t('incidentDetails.emergencyMessage')}
           </label>
-          <p className="mt-1 p-3 bg-white rounded border">{incident.incident_message}</p>
+          <p className="mt-1 p-3 bg-white rounded border">{message}</p>
         </div>
       )}
 
       {/* Reporter Information */}
-      {(incident.reporter_name || incident.reporter_email || incident.reporter_contact_info || reporterInfo.name || reporterInfo.email || reporterInfo.contact) && (
+      {(incident.reporter_name || incident.reporter_email || reporterInfo.name || reporterInfo.email || contact) && (
         <div>
           <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <User className="h-4 w-4" />
@@ -49,17 +55,17 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
                  <span className="font-mono text-xs sm:text-sm break-all overflow-hidden">{incident.reporter_email || reporterInfo.email}</span>
                </p>
              )}
-             {(incident.reporter_contact_info || reporterInfo.contact) && (
+             {contact && (
                <p className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                  <span className="text-sm font-medium shrink-0">{t('incidentDetails.contact')}:</span>
-                 <span className="font-mono text-xs sm:text-sm break-all overflow-hidden">{incident.reporter_contact_info || reporterInfo.contact}</span>
+                 <span className="font-mono text-xs sm:text-sm break-all overflow-hidden">{contact}</span>
                </p>
              )}
           </div>
         </div>
       )}
 
-      {incident.location_latitude && incident.location_longitude && (
+      {(hasCoordinates || incident.incident_uac || incident.location_address || incident.city) && (
         <div>
           <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <MapPin className="h-4 w-4" />
@@ -114,14 +120,16 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
             )}
 
              {/* Coordinates */}
+             {hasCoordinates && (
              <div className="bg-gray-50 border border-gray-200 p-3 rounded-lg">
                <p className="text-xs font-medium text-gray-600 mb-1">{t('incidentDetails.gpsCoordinates')}</p>
                 <p className="font-mono text-xs break-all overflow-hidden">
-                  {incident.location_latitude.toFixed(6)}, {incident.location_longitude.toFixed(6)}
+                  {latitude.toFixed(6)}, {longitude.toFixed(6)}
                 </p>
              </div>
+             )}
 
-            {/* Generated Address (fallback) */}
+            {/* Described or generated address */}
             {incident.location_address && !incident.street && (
               <div className="bg-gray-50 border border-gray-200 p-3 rounded-lg">
                 <p className="text-xs font-medium text-gray-600 mb-1">{t('incidentDetails.generatedAddress')}</p>
@@ -129,11 +137,12 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
               </div>
             )}
 
+            {hasCoordinates && (
             <Button 
               size="sm" 
               variant="outline"
               onClick={async () => {
-                const dest = `${incident.location_latitude},${incident.location_longitude}`;
+                const dest = `${latitude},${longitude}`;
 
                 try {
                   // Request location permission and get current position
@@ -195,6 +204,7 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
                <Navigation className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                {t('incidentDetails.navigate')}
              </Button>
+            )}
           </div>
         </div>
       )}
