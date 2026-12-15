@@ -8,6 +8,7 @@ import { DeliveryOrder } from '@/types/postal';
 import { Printer, Download, QrCode, Loader2 } from 'lucide-react';
 import QRCodeLib from 'qrcode';
 import { OrderDestination } from './OrderDestination';
+import { fetchPostOfficeCode } from '@/hooks/usePostOfficeStaff';
 
 interface LabelPreviewProps {
   open: boolean;
@@ -19,6 +20,14 @@ export const LabelPreview = ({ open, onClose, order }: LabelPreviewProps) => {
   const { t } = useTranslation('postal');
   const { generating, printLabel, downloadLabel } = usePostalLabels();
   const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
+  const [office, setOffice] = useState<{ code: string; name: string } | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    setOffice(null);
+    if (order?.delivery_office_id) fetchPostOfficeCode(order.delivery_office_id).then((o) => { if (live) setOffice(o); });
+    return () => { live = false; };
+  }, [order?.delivery_office_id]);
 
   useEffect(() => {
     if (open && order) {
@@ -90,6 +99,7 @@ export const LabelPreview = ({ open, onClose, order }: LabelPreviewProps) => {
                 <p className="text-xs text-muted-foreground">{t('labels.to')}</p>
                 <p className="text-lg font-bold">{order.recipient_name}</p>
                 <p className="text-sm"><OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} /></p>
+                {office && <p className="text-xs text-muted-foreground">{t('labels.deliveryOffice', { code: office.code, name: office.name })}</p>}
                 {order.recipient_phone && <p className="text-sm">{order.recipient_phone}</p>}
               </div>
 

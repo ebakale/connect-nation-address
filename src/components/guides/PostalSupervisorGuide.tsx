@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { BarChart3, Users, Package, FileText, Shield, Clock, DollarSign, RotateCcw, Truck } from "lucide-react";
+import { BarChart3, Users, Package, FileText, Shield, Clock, DollarSign, RotateCcw, Truck, Landmark } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function PostalSupervisorGuide() {
@@ -333,6 +333,22 @@ export function PostalSupervisorGuide() {
           <div className="bg-muted p-4 rounded-lg mt-4">
             <p className="text-sm"><strong>{t('guides.postalSupervisor.resolution')}</strong>{' '}{t('guides.postalSupervisor.documentAllEscalationResolutionsFor')}</p>
           </div>
+        </div>
+      </Card>
+
+      {/* Post offices and staff */}
+      <Card className="p-6">
+        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+          <Landmark className="h-5 w-5" />
+          {t('guides.postalSupervisor.postOffices')}
+        </h2>
+        <div className="space-y-3">
+          <p>{t('guides.postalSupervisor.postOfficesIntro')}</p>
+          <ul className="list-disc list-inside space-y-1 ml-4">
+            <li>{t('guides.postalSupervisor.postOfficesKeep')}</li>
+            <li>{t('guides.postalSupervisor.postOfficesStaff')}</li>
+            <li>{t('guides.postalSupervisor.postOfficesMove')}</li>
+          </ul>
         </div>
       </Card>
 

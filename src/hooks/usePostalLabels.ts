@@ -10,6 +10,7 @@ import type { DeliveryOrder } from '@/types/postal';
 import { formatPlace } from '@/lib/addressPlace';
 import { fetchPoBox } from '@/hooks/usePoBoxes';
 import { poBoxLineParams } from '@/lib/poBox';
+import { fetchPostOfficeCode } from './usePostOfficeStaff';
 
 export const usePostalLabels = () => {
   const { t } = useTranslation('postal');
@@ -64,6 +65,8 @@ export const usePostalLabels = () => {
     const trackingUrl = `${window.location.origin}/track?order=${order.order_number}`;
     const qrDataUrl = await generateQRCode(trackingUrl);
     const destination = escapeHtml(await destinationLine(order));
+    // The delivering office's code, for sorting
+    const office = order.delivery_office_id ? await fetchPostOfficeCode(order.delivery_office_id) : null;
     
     const priorityColors = ['#ff0000', '#ffa500', '#008000', '#0000ff', '#808080'];
     const priority = (order.priority_level || 3) - 1;
@@ -185,6 +188,7 @@ export const usePostalLabels = () => {
               <div class="section-title">${t('labels.to')}:</div>
               <div class="recipient-name">${order.recipient_name || 'N/A'}</div>
               <div class="uac-box">${destination}</div>
+              ${office ? `<div class="sender-phone">${escapeHtml(t('labels.deliveryOffice', { code: office.code, name: office.name }))}</div>` : ''}
               ${order.recipient_address ? 
                 `<div class="address">${formatPlace(order.recipient_address)}, ${order.recipient_address.city}</div>` : ''}
               ${order.recipient_phone ? `<div class="sender-phone">Tel: ${order.recipient_phone}</div>` : ''}

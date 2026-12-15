@@ -825,11 +825,21 @@ This eliminates manual publishing steps while respecting residential privacy.
 - Statistical data retained
 - Monthly cleanup via `anonymize_archived_records()`
 
+### Post Offices
+
+Post offices are records that orders, staff and PO boxes refer to. **Location**: Work menu → Postal → Post offices.
+
+- **Offices**: postal supervisors keep the list: code, name, town, province, street address, opening hours and phone. Closed offices stay on record but are not chosen for new mail. Citizens see the open offices, with their hours, under Deliveries in the citizen app.
+- **Staff**: a supervisor places each postal staff member (clerk, agent, dispatcher, supervisor) at one office. Order lists and the PO boxes screen open on the person's own office; they can switch to another office or all of them. Office membership does not hide orders: it is a default and a filter.
+- **Orders**: each order records the office that accepted it (the creator's office) and the office that delivers it. The delivering office is worked out by the database: the box's office for box mail; otherwise an open office in the recipient's town, or else in their province. The clerk can choose another office on the new-order form; dispatchers and supervisors can move an order until it goes to an agent. When an office is added or reopened, open orders in its area that had no office are given to it. The delivering office's code is printed on the label.
+- **Agents**: a delivery agent placed at an office only receives orders that office delivers; the database refuses others. Agents not placed at any office, and orders with no office, are not restricted.
+- **Hold at the post office**: in their delivery preferences a citizen who asks to have their mail held picks the office. Staff see that request on orders for that address (only the office, not the rest of the person's preferences).
+
 ### PO Boxes (Apartados)
 
 Much mail in Equatorial Guinea goes to a PO box at a post office rather than to a door.
 
-- **Post offices**: postal supervisors keep the list (code, name, town, province). Boxes belong to an office.
+- **Post offices**: see above. Boxes belong to an office.
 - **Boxes**: counter staff (postal clerk, dispatcher, supervisor) add boxes by number range and give a free box to a holder: a person or an organisation, recorded by name. When the holder's email belongs to a ConEG account, the box is linked to it and the holder sees the box's mail in the citizen app. A box is free, in use, suspended or closed, and has a paid-until date; payments themselves are not handled in the app.
 - **Allowed collectors**: the holder (or the counter) can name up to 5 people who may collect the mail. They go when the box changes holder or is freed.
 - **Mail to a box**: an order goes to an address or to a box, never both. Box mail is never given to a delivery agent. At the counter the clerk puts it in the box (status "Placed in PO box") or keeps it at the counter ("Waiting at the counter"). It always waits at the counter when the box is not in use, its rent has run out or there is cash on delivery to collect.

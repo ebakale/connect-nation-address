@@ -33,6 +33,8 @@ export const usePostOffices = (includeInactive = false) => {
       region: office.region.trim(),
       phone: office.phone?.trim() || null,
       address_uac: office.address_uac?.trim() || null,
+      street_address: office.street_address?.trim() || null,
+      opening_hours: office.opening_hours?.trim() || null,
       active: office.active ?? true,
     };
     const { error: err } = office.id

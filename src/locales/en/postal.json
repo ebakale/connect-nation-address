@@ -584,6 +584,7 @@
   },
   
   "labels": {
+    "deliveryOffice": "Office: {{code}} · {{name}}",
     "title": "Shipping Labels",
     "preview": "Label Preview",
     "from": "FROM",
@@ -844,6 +845,8 @@
       "region": "Province",
       "phone": "Phone",
       "address_uac": "Address code (UAC)",
+      "street_address": "Street address",
+      "opening_hours": "Opening hours",
       "active": "Open",
       "inactive": "Closed",
       "saved": "Post office saved",
@@ -855,5 +858,41 @@
       "youCollect": "You may collect for {{name}}",
       "atCounterHint": "Mail for this box waits at the post office counter until the box is in order again."
     }
+  },
+
+  "offices": {
+    "title": "Post offices",
+    "hint": "Where each office is, when it opens and who works there. Orders are delivered by the office of the recipient's town, or of their province when the town has none.",
+    "edit": "Edit post offices",
+    "yours": "Your office",
+    "noneHintSupervisor": "Add the post offices first. Orders and staff can then be linked to them.",
+    "noStaff": "No staff placed here yet",
+    "unnamed": "No name",
+    "staffTitle": "Who works where",
+    "staffHint": "Lists open on each person's own office. A delivery agent placed at an office only receives the orders that office delivers.",
+    "noPostalStaff": "Nobody has a postal role yet.",
+    "officeOf": "Office of {{name}}",
+    "noOffice": "No office",
+    "staffSaved": "Saved",
+    "staffFailed": "Couldn't place this person",
+    "filter": "Post office",
+    "all": "All post offices",
+    "deliveredBy": "Delivered by {{name}}",
+    "mixedSelection": "These orders are delivered by different offices, so only agents not placed at an office can take them all.",
+    "acceptedAt": "Accepted at",
+    "deliveredByLabel": "Delivered by",
+    "boxOffice": "The box's post office",
+    "automatic": "Automatic (from the address)",
+    "automaticNamed": "Automatic: {{name}}",
+    "unknown": "Not set",
+    "moveFailed": "Couldn't move the order",
+    "moved": "Now delivered by {{name}}",
+    "holdRequested": "The recipient asked to collect their mail at {{name}}.",
+    "holdAt": "Post office to hold my mail",
+    "choose": "Choose a post office",
+    "none": "There are no post offices to choose from yet.",
+    "areaHint": "The office delivers the mail for addresses in its town, and in its province where a town has no office of its own.",
+    "showAll": "Show all {{count}} post offices",
+    "showFewer": "Show fewer"
   }
 }

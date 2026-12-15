@@ -2,21 +2,26 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePostalAgents, PostalAgent } from '@/hooks/usePostalAgents';
+import { usePostalAgents, PostalAgent, agentServes } from '@/hooks/usePostalAgents';
 import { User, Package, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface DeliveryAgentSelectorProps {
   selectedAgentId: string | null;
   onSelectAgent: (agent: PostalAgent) => void;
+  /** The offices delivering the selected orders. An agent placed at an office
+   *  only delivers that office's orders (the database refuses others). */
+  officeIds?: string[];
 }
 
 export const DeliveryAgentSelector = ({ 
   selectedAgentId, 
-  onSelectAgent 
+  onSelectAgent,
+  officeIds = [],
 }: DeliveryAgentSelectorProps) => {
   const { t } = useTranslation('postal');
-  const { agents, loading } = usePostalAgents();
+  const { agents: allAgents, loading } = usePostalAgents();
+  const agents = allAgents.filter((a) => agentServes(a, officeIds));
 
   if (loading) {
     return (

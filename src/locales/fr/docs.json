@@ -1555,6 +1555,11 @@
       "poBoxesHandOver": "Remise : vérifiez la pièce d'identité, choisissez la personne parmi celles autorisées à retirer (ou saisissez son nom) et notez les 4 derniers chiffres de sa pièce. La commande est alors livrée.",
       "poBoxesManage": "Boîtes : ajoutez des boîtes par plage de numéros, attribuez une boîte libre à un titulaire, renouvelez la location, suspendez, fermez ou libérez une boîte, et gardez jusqu'à 5 personnes autorisées à retirer. Un titulaire dont l'e-mail a un compte ConEG voit le courrier de la boîte dans l'application.",
       "poBoxesOffices": "Les bureaux de poste sont ajoutés par les superviseurs postaux.",
+      "postOffices": "Bureaux de poste",
+      "postOfficesIntro": "Chaque envoi garde le bureau qui l'a reçu et celui qui le distribue. Bureaux de poste, dans le menu Travail, présente chaque bureau avec son adresse, ses horaires et son personnel.",
+      "postOfficesOrder": "Pour un nouvel envoi, « Déposé à » est votre propre bureau. « Distribué par » est déduit de la ville (ou de la province) du destinataire ; vous pouvez choisir un autre bureau. Le courrier pour une boîte postale va toujours au bureau de la boîte.",
+      "postOfficesLists": "Les listes d'envois s'ouvrent sur votre bureau. Le filtre de bureau permet d'en voir un autre, ou tous.",
+      "postOfficesHold": "Si l'envoi indique que le destinataire a demandé à retirer son courrier dans un bureau, tenez-en compte avant de l'envoyer.",
       "postalClerkUserGuide": "Guide de l'employé postal",
       "completeGuideForCreatingDelivery": "Guide complet pour créer des ordres de livraison, rechercher des destinataires, importer en masse et créer des ordres contre remboursement dans le Système postal public",
       "gettingStarted": "Premiers pas",
@@ -1846,6 +1851,11 @@
       "reviewEndOfDayReports": "✅ Examinez les rapports de fin de journée pour vous améliorer"
     },
     "postalSupervisor": {
+      "postOffices": "Bureaux et personnel",
+      "postOfficesIntro": "Ouvrez Bureaux de poste dans le menu Travail pour tenir la liste des bureaux et indiquer qui travaille où.",
+      "postOfficesKeep": "Modifier les bureaux : code, nom, ville, province, adresse, horaires et téléphone. Les citoyens voient les bureaux ouverts dans l'application. Un bureau distribue le courrier de sa ville, et de sa province là où une ville n'a pas de bureau.",
+      "postOfficesStaff": "Qui travaille où : affectez chaque membre du personnel postal à un bureau. Ses listes s'ouvrent sur ce bureau, et un livreur affecté à un bureau ne reçoit que les envois de ce bureau.",
+      "postOfficesMove": "Les répartiteurs et superviseurs peuvent passer un envoi à un autre bureau depuis ses détails tant qu'il n'est pas confié à un livreur.",
       "postalSupervisorUserGuide": "Guide du superviseur postal",
       "completeGuideForOverseeingPostal": "Guide complet pour superviser les opérations postales, gérer les remboursements, suivre les retours, évaluer les agents et produire des rapports",
       "gettingStarted": "Premiers pas",

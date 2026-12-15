@@ -7,17 +7,20 @@ import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DeliveryAgentSelector } from './DeliveryAgentSelector';
 import { useAssignOrders } from '@/hooks/useAssignOrders';
-import { PostalAgent } from '@/hooks/usePostalAgents';
+import { PostalAgent, agentServes } from '@/hooks/usePostalAgents';
 import { UserCheck, Package, Send, X } from 'lucide-react';
 
 interface OrderAssignmentPanelProps {
   selectedOrderIds: string[];
+  /** The offices that deliver the selected orders */
+  officeIds?: string[];
   onAssignmentComplete: () => void;
   onClearSelection: () => void;
 }
 
 export const OrderAssignmentPanel = ({
   selectedOrderIds,
+  officeIds = [],
   onAssignmentComplete,
   onClearSelection
 }: OrderAssignmentPanelProps) => {
@@ -43,6 +46,8 @@ export const OrderAssignmentPanel = ({
   };
 
   const orderCount = selectedOrderIds.length;
+  // The selection may change after an agent was picked
+  const agentFits = !selectedAgent || agentServes(selectedAgent, officeIds);
 
   return (
     <Card className="h-full flex flex-col">
@@ -73,10 +78,14 @@ export const OrderAssignmentPanel = ({
           <Label className="text-sm font-medium">
             {t('assignment.selectAgent')}
           </Label>
+          {officeIds.length > 1 && (
+            <p className="text-xs text-warning">{t('offices.mixedSelection')}</p>
+          )}
           <ScrollArea className="flex-1">
             <DeliveryAgentSelector
               selectedAgentId={selectedAgent?.id || null}
               onSelectAgent={setSelectedAgent}
+              officeIds={officeIds}
             />
           </ScrollArea>
         </div>
@@ -99,7 +108,7 @@ export const OrderAssignmentPanel = ({
         {/* Assign Button */}
         <Button
           onClick={handleAssign}
-          disabled={!selectedAgent || orderCount === 0 || assigning}
+          disabled={!selectedAgent || !agentFits || orderCount === 0 || assigning}
           className="w-full shrink-0"
         >
           <Send className="h-4 w-4 mr-2" />

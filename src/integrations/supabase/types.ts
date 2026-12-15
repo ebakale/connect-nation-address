@@ -1225,6 +1225,8 @@ export type Database = {
           recipient_email: string | null
           recipient_name: string
           recipient_po_box_id: string | null
+          origin_office_id: string | null
+          delivery_office_id: string | null
           recipient_phone: string | null
           requires_id_verification: boolean | null
           requires_signature: boolean | null
@@ -1267,6 +1269,8 @@ export type Database = {
           recipient_email?: string | null
           recipient_name: string
           recipient_po_box_id?: string | null
+          origin_office_id?: string | null
+          delivery_office_id?: string | null
           recipient_phone?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
@@ -1308,6 +1312,8 @@ export type Database = {
           recipient_email?: string | null
           recipient_name?: string
           recipient_po_box_id?: string | null
+          origin_office_id?: string | null
+          delivery_office_id?: string | null
           recipient_phone?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
@@ -1331,6 +1337,20 @@ export type Database = {
             referencedRelation: "po_boxes"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "delivery_orders_origin_office_id_fkey"
+            columns: ["origin_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "delivery_orders_delivery_office_id_fkey"
+            columns: ["delivery_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
         ]
       }
       delivery_preferences: {
@@ -1342,6 +1362,7 @@ export type Database = {
           alternate_recipient_phone: string | null
           created_at: string
           hold_at_post_office: boolean | null
+          preferred_post_office_id: string | null
           id: string
           notification_email: boolean | null
           notification_push: boolean | null
@@ -1364,6 +1385,7 @@ export type Database = {
           alternate_recipient_phone?: string | null
           created_at?: string
           hold_at_post_office?: boolean | null
+          preferred_post_office_id?: string | null
           id?: string
           notification_email?: boolean | null
           notification_push?: boolean | null
@@ -1385,6 +1407,7 @@ export type Database = {
           alternate_recipient_phone?: string | null
           created_at?: string
           hold_at_post_office?: boolean | null
+          preferred_post_office_id?: string | null
           id?: string
           notification_email?: boolean | null
           notification_push?: boolean | null
@@ -2915,8 +2938,10 @@ export type Database = {
           created_at: string
           id: string
           name: string
+          opening_hours: string | null
           phone: string | null
           region: string
+          street_address: string | null
           updated_at: string
         }
         Insert: {
@@ -2927,8 +2952,10 @@ export type Database = {
           created_at?: string
           id?: string
           name: string
+          opening_hours?: string | null
           phone?: string | null
           region: string
+          street_address?: string | null
           updated_at?: string
         }
         Update: {
@@ -2939,8 +2966,10 @@ export type Database = {
           created_at?: string
           id?: string
           name?: string
+          opening_hours?: string | null
           phone?: string | null
           region?: string
+          street_address?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -3072,6 +3101,38 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      postal_staff_offices: {
+        Row: {
+          assigned_by: string | null
+          created_at: string
+          post_office_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          assigned_by?: string | null
+          created_at?: string
+          post_office_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          assigned_by?: string | null
+          created_at?: string
+          post_office_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "postal_staff_offices_post_office_id_fkey"
+            columns: ["post_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
             referencedColumns: ["id"]
           },
         ]
@@ -4675,6 +4736,9 @@ export type Database = {
         Args: { p_keep_at_counter?: boolean; p_order_id: string }
         Returns: string
       }
+      post_office_for_address: { Args: { p_uac: string }; Returns: string }
+      order_hold_office: { Args: { p_order_id: string }; Returns: string }
+      is_postal_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_privacy_consent: {
         Args: {
           p_consent_details?: Json

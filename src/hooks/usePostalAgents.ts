@@ -7,7 +7,14 @@ export interface PostalAgent {
   full_name: string;
   phone?: string | null;
   activeAssignments: number;
+  /** The office the agent works at; null if not placed at one */
+  post_office_id: string | null;
 }
+
+/** Whether an agent can take orders delivered by these offices. An agent placed
+ *  at an office only delivers that office's orders; one at no office, any. */
+export const agentServes = (agent: Pick<PostalAgent, 'post_office_id'>, officeIds: string[]) =>
+  officeIds.length === 0 || !agent.post_office_id || (officeIds.length === 1 && agent.post_office_id === officeIds[0]);
 
 export const usePostalAgents = () => {
   const [agents, setAgents] = useState<PostalAgent[]>([]);
@@ -86,6 +93,12 @@ export const usePostalAgents = () => {
 
       if (profilesError) throw profilesError;
 
+      const { data: places } = await supabase
+        .from('postal_staff_offices')
+        .select('user_id, post_office_id')
+        .in('user_id', filteredAgentIds);
+      const officeOf = new Map((places ?? []).map(p => [p.user_id, p.post_office_id]));
+
       // Get active assignments count for each agent
       const { data: assignments, error: assignmentsError } = await supabase
         .from('delivery_assignments')
@@ -119,7 +132,8 @@ export const usePostalAgents = () => {
         id: p.user_id,
         full_name: p.full_name || 'Unknown Agent',
         phone: p.phone,
-        activeAssignments: assignmentCounts[p.user_id] || 0
+        activeAssignments: assignmentCounts[p.user_id] || 0,
+        post_office_id: officeOf.get(p.user_id) ?? null,
       }));
 
       // Sort by workload (least busy first)

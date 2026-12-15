@@ -81,6 +81,8 @@ export const useDeliveryPreferences = () => {
             alternate_recipient_phone: input.alternate_recipient_phone || null,
             alternate_recipient_authorized: input.alternate_recipient_authorized || false,
             hold_at_post_office: input.hold_at_post_office || false,
+            // The office only means something while mail is held
+            preferred_post_office_id: input.hold_at_post_office ? input.preferred_post_office_id || null : null,
             allow_neighbor_delivery: input.allow_neighbor_delivery || false,
             notification_email: input.notification_email !== false,
             notification_sms: input.notification_sms !== false,
@@ -115,6 +117,8 @@ export const useDeliveryPreferences = () => {
             alternate_recipient_phone: input.alternate_recipient_phone || null,
             alternate_recipient_authorized: input.alternate_recipient_authorized || false,
             hold_at_post_office: input.hold_at_post_office || false,
+            // The office only means something while mail is held
+            preferred_post_office_id: input.hold_at_post_office ? input.preferred_post_office_id || null : null,
             allow_neighbor_delivery: input.allow_neighbor_delivery || false,
             notification_email: input.notification_email !== false,
             notification_sms: input.notification_sms !== false,

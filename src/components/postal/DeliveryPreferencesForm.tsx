@@ -8,6 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useDeliveryPreferences } from '@/hooks/useDeliveryPreferences';
+import { usePostOffices } from '@/hooks/usePoBoxes';
 import { TimeWindow, DeliveryPreferences } from '@/types/postalEnhanced';
 import { Clock, User, MapPin, Bell, Save, Trash2 } from 'lucide-react';
 
@@ -22,6 +23,7 @@ export const DeliveryPreferencesForm = ({ open, onClose, addressUac }: DeliveryP
   const { getPreferencesByUAC, savePreferences, deletePreferences } = useDeliveryPreferences();
   const [saving, setSaving] = useState(false);
   const [existingPrefs, setExistingPrefs] = useState<DeliveryPreferences | null>(null);
+  const { offices } = usePostOffices();
   
   const [formData, setFormData] = useState({
     preferred_time_window: 'any' as TimeWindow,
@@ -31,6 +33,7 @@ export const DeliveryPreferencesForm = ({ open, onClose, addressUac }: DeliveryP
     alternate_recipient_name: '',
     alternate_recipient_phone: '',
     hold_at_post_office: false,
+    preferred_post_office_id: '',
     allow_neighbor_delivery: false,
     notification_email: true,
     notification_sms: true,
@@ -52,6 +55,7 @@ export const DeliveryPreferencesForm = ({ open, onClose, addressUac }: DeliveryP
             alternate_recipient_name: prefs.alternate_recipient_name || '',
             alternate_recipient_phone: prefs.alternate_recipient_phone || '',
             hold_at_post_office: prefs.hold_at_post_office || false,
+            preferred_post_office_id: prefs.preferred_post_office_id || '',
             allow_neighbor_delivery: prefs.allow_neighbor_delivery || false,
             notification_email: prefs.notification_email ?? true,
             notification_sms: prefs.notification_sms ?? true,
@@ -182,12 +186,32 @@ export const DeliveryPreferencesForm = ({ open, onClose, addressUac }: DeliveryP
             <h3 className="font-medium">{t('preferences.otherOptions')}</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 border rounded-md">
-                <Label>{t('preferences.holdAtPostOffice')}</Label>
+                <Label htmlFor="pref-hold">{t('preferences.holdAtPostOffice')}</Label>
                 <Switch
+                  id="pref-hold"
                   checked={formData.hold_at_post_office}
                   onCheckedChange={(v) => setFormData({ ...formData, hold_at_post_office: v })}
                 />
               </div>
+              {formData.hold_at_post_office && (
+                <div className="space-y-2 pl-4 border-l-2 border-primary/20">
+                  <Label htmlFor="pref-office">{t('offices.holdAt')}</Label>
+                  <Select
+                    value={formData.preferred_post_office_id}
+                    onValueChange={(v) => setFormData({ ...formData, preferred_post_office_id: v })}
+                  >
+                    <SelectTrigger id="pref-office">
+                      <SelectValue placeholder={t('offices.choose')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {offices.map((o) => (
+                        <SelectItem key={o.id} value={o.id}>{o.name} · {o.city}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {offices.length === 0 && <p className="text-xs text-muted-foreground">{t('offices.none')}</p>}
+                </div>
+              )}
               <div className="flex items-center justify-between p-3 border rounded-md">
                 <Label>{t('preferences.allowNeighborDelivery')}</Label>
                 <Switch

@@ -77,6 +77,8 @@ export interface DeliveryPreferences {
   alternate_recipient_phone: string | null;
   alternate_recipient_authorized: boolean | null;
   hold_at_post_office: boolean | null;
+  /** Which office holds the mail, when hold_at_post_office is on */
+  preferred_post_office_id: string | null;
   allow_neighbor_delivery: boolean | null;
   notification_email: boolean | null;
   notification_sms: boolean | null;
@@ -241,6 +243,7 @@ export interface UpdateDeliveryPreferencesInput {
   alternate_recipient_phone?: string;
   alternate_recipient_authorized?: boolean;
   hold_at_post_office?: boolean;
+  preferred_post_office_id?: string | null;
   allow_neighbor_delivery?: boolean;
   notification_email?: boolean;
   notification_sms?: boolean;

@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useBoxMail, usePoBoxes, usePostOffices } from '@/hooks/usePoBoxes';
+import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 import { isRentExpired, poBoxTone } from '@/lib/poBox';
 import { statusTone } from '@/lib/statusTone';
 import type { PoBox } from '@/types/postal';
@@ -29,14 +30,16 @@ export const PoBoxManager = () => {
   const { isPostalSupervisor, isAdmin } = usePostalRole();
   const canManageOffices = isPostalSupervisor || isAdmin;
   const { offices, loading: officesLoading, refresh: refreshOffices } = usePostOffices();
+  const { officeId: myOfficeId, loading: myOfficeLoading } = useMyPostOffice();
   const [officeId, setOfficeId] = useState<string | null>(null);
   const [view, setView] = useState<'counter' | 'boxes'>('counter');
   const [officesOpen, setOfficesOpen] = useState(false);
 
-  // The first office until the person picks one
+  // The person's own office, else the first one, until they pick one
   useEffect(() => {
-    if (!officeId && offices.length > 0) setOfficeId(offices[0].id);
-  }, [offices, officeId]);
+    if (officeId || myOfficeLoading || offices.length === 0) return;
+    setOfficeId(offices.some((o) => o.id === myOfficeId) ? myOfficeId : offices[0].id);
+  }, [offices, officeId, myOfficeId, myOfficeLoading]);
 
   return (
     <div className="space-y-4">

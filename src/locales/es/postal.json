@@ -651,6 +651,7 @@
     }
   },
   "labels": {
+    "deliveryOffice": "Oficina: {{code}} · {{name}}",
     "title": "Etiquetas",
     "preview": "Vista Previa de Etiqueta",
     "from": "DE",
@@ -830,6 +831,8 @@
       "region": "Provincia",
       "phone": "Teléfono",
       "address_uac": "Código de dirección (UAC)",
+      "street_address": "Dirección",
+      "opening_hours": "Horario",
       "active": "Abierta",
       "inactive": "Cerrada",
       "saved": "Oficina guardada",
@@ -841,5 +844,41 @@
       "youCollect": "Puede recoger por {{name}}",
       "atCounterHint": "El correo de este apartado espera en la ventanilla de la oficina hasta que el apartado vuelva a estar en regla."
     }
+  },
+
+  "offices": {
+    "title": "Oficinas de correos",
+    "hint": "Dónde está cada oficina, su horario y quién trabaja en ella. Los envíos los reparte la oficina de la localidad del destinatario, o la de su provincia si la localidad no tiene.",
+    "edit": "Editar oficinas",
+    "yours": "Su oficina",
+    "noneHintSupervisor": "Añada primero las oficinas de correos. Después se les podrán asignar envíos y personal.",
+    "noStaff": "Todavía no hay personal asignado",
+    "unnamed": "Sin nombre",
+    "staffTitle": "Quién trabaja dónde",
+    "staffHint": "Las listas se abren en la oficina de cada persona. Un repartidor asignado a una oficina solo recibe los envíos que reparte esa oficina.",
+    "noPostalStaff": "Nadie tiene todavía un rol postal.",
+    "officeOf": "Oficina de {{name}}",
+    "noOffice": "Sin oficina",
+    "staffSaved": "Guardado",
+    "staffFailed": "No se pudo asignar a esta persona",
+    "filter": "Oficina de correos",
+    "all": "Todas las oficinas",
+    "deliveredBy": "Reparte {{name}}",
+    "mixedSelection": "Estos envíos los reparten oficinas distintas, así que solo pueden llevarlos todos los repartidores sin oficina asignada.",
+    "acceptedAt": "Admitido en",
+    "deliveredByLabel": "Reparte",
+    "boxOffice": "La oficina del apartado",
+    "automatic": "Automático (según la dirección)",
+    "automaticNamed": "Automático: {{name}}",
+    "unknown": "Sin indicar",
+    "moveFailed": "No se pudo cambiar la oficina",
+    "moved": "Ahora lo reparte {{name}}",
+    "holdRequested": "El destinatario pidió recoger su correo en {{name}}.",
+    "holdAt": "Oficina donde guardar mi correo",
+    "choose": "Elija una oficina",
+    "none": "Todavía no hay oficinas para elegir.",
+    "areaHint": "La oficina reparte el correo de las direcciones de su localidad, y de su provincia donde una localidad no tiene oficina propia.",
+    "showAll": "Ver las {{count}} oficinas",
+    "showFewer": "Ver menos"
   }
 }

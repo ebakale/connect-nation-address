@@ -1,4 +1,5 @@
-// Post offices, kept by postal supervisors: the places where boxes are.
+// Post offices, kept by postal supervisors: where they are, when they open,
+// and the town and region whose mail they deliver.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -12,8 +13,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import type { PostOffice } from '@/types/postal';
 
-type OfficeForm = Pick<PostOffice, 'code' | 'name' | 'city' | 'region'> & { id?: string; phone: string; address_uac: string; active: boolean };
-const EMPTY: OfficeForm = { code: '', name: '', city: '', region: '', phone: '', address_uac: '', active: true };
+type OfficeForm = Pick<PostOffice, 'code' | 'name' | 'city' | 'region'> & {
+  id?: string; phone: string; address_uac: string; street_address: string; opening_hours: string; active: boolean;
+};
+const EMPTY: OfficeForm = { code: '', name: '', city: '', region: '', phone: '', address_uac: '', street_address: '', opening_hours: '', active: true };
 
 export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
   const { t } = useTranslation('postal');
@@ -36,7 +39,7 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
     }
   };
 
-  const field = (key: 'code' | 'name' | 'city' | 'region' | 'phone' | 'address_uac', required = false) => (
+  const field = (key: 'code' | 'name' | 'city' | 'region' | 'phone' | 'address_uac' | 'street_address' | 'opening_hours', required = false) => (
     <div className="space-y-2">
       <Label htmlFor={`office-${key}`}>{t(`poBox.offices.${key}`)}{required && ' *'}</Label>
       <Input
@@ -66,7 +69,10 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
               {field('region', true)}
               {field('phone')}
               {field('address_uac')}
+              {field('street_address')}
+              {field('opening_hours')}
             </div>
+            <p className="text-xs text-muted-foreground">{t('offices.areaHint')}</p>
             <div className="flex items-center gap-2">
               <Switch id="office-active" checked={form.active} onCheckedChange={(v) => setForm({ ...form, active: v })} />
               <Label htmlFor="office-active">{t('poBox.offices.active')}</Label>
@@ -94,9 +100,10 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
                         {!o.active && <Badge variant="muted" className="ml-2">{t('poBox.offices.inactive')}</Badge>}
                       </p>
                       <p className="text-xs text-muted-foreground">{[o.city, o.region, o.phone].filter(Boolean).join(' · ')}</p>
+                      {o.opening_hours && <p className="text-xs text-muted-foreground">{o.opening_hours}</p>}
                     </div>
                     <Button size="icon" variant="ghost" aria-label={t('poBox.offices.edit', { name: o.name })}
-                      onClick={() => setForm({ ...o, phone: o.phone ?? '', address_uac: o.address_uac ?? '' })}>
+                      onClick={() => setForm({ ...o, phone: o.phone ?? '', address_uac: o.address_uac ?? '', street_address: o.street_address ?? '', opening_hours: o.opening_hours ?? '' })}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                   </li>

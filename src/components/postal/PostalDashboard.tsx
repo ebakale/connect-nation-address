@@ -19,6 +19,7 @@ import { ReturnOrdersList } from './ReturnOrdersList';
 import { CODManagement } from './CODManagement';
 import { BulkImportDialog } from './BulkImportDialog';
 import { PoBoxManager } from './PoBoxManager';
+import { PostOfficesManager } from './PostOfficesManager';
 import { FixMissingNARAddress } from '@/components/admin/FixMissingNARAddress';
 interface PostalDashboardProps {
   /** The section to show, chosen in the staff menu (see PostalPage) */
@@ -123,6 +124,12 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
         {canManagePoBoxes && (
           <TabsContent value="po-boxes" className="space-y-4">
             <PoBoxManager />
+          </TabsContent>
+        )}
+
+        {canManagePoBoxes && (
+          <TabsContent value="offices" className="space-y-4">
+            <PostOfficesManager />
           </TabsContent>
         )}
 

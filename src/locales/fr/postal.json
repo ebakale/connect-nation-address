@@ -651,6 +651,7 @@
     }
   },
   "labels": {
+    "deliveryOffice": "Bureau : {{code}} · {{name}}",
     "title": "Étiquettes",
     "preview": "Aperçu de l'Étiquette",
     "from": "DE",
@@ -830,6 +831,8 @@
       "region": "Province",
       "phone": "Téléphone",
       "address_uac": "Code d'adresse (UAC)",
+      "street_address": "Adresse",
+      "opening_hours": "Heures d'ouverture",
       "active": "Ouvert",
       "inactive": "Fermé",
       "saved": "Bureau enregistré",
@@ -841,5 +844,41 @@
       "youCollect": "Vous pouvez retirer pour {{name}}",
       "atCounterHint": "Le courrier de cette boîte attend au guichet du bureau jusqu'à ce que la boîte soit de nouveau en règle."
     }
+  },
+
+  "offices": {
+    "title": "Bureaux de poste",
+    "hint": "Où se trouve chaque bureau, ses heures d'ouverture et qui y travaille. Les envois sont distribués par le bureau de la ville du destinataire, ou de sa province si la ville n'en a pas.",
+    "edit": "Modifier les bureaux",
+    "yours": "Votre bureau",
+    "noneHintSupervisor": "Ajoutez d'abord les bureaux de poste. Les envois et le personnel pourront ensuite y être rattachés.",
+    "noStaff": "Personne n'y est encore affecté",
+    "unnamed": "Sans nom",
+    "staffTitle": "Qui travaille où",
+    "staffHint": "Les listes s'ouvrent sur le bureau de chaque personne. Un livreur affecté à un bureau ne reçoit que les envois que ce bureau distribue.",
+    "noPostalStaff": "Personne n'a encore de rôle postal.",
+    "officeOf": "Bureau de {{name}}",
+    "noOffice": "Aucun bureau",
+    "staffSaved": "Enregistré",
+    "staffFailed": "Impossible d'affecter cette personne",
+    "filter": "Bureau de poste",
+    "all": "Tous les bureaux",
+    "deliveredBy": "Distribué par {{name}}",
+    "mixedSelection": "Ces envois sont distribués par des bureaux différents : seuls les livreurs sans bureau peuvent tous les prendre.",
+    "acceptedAt": "Déposé à",
+    "deliveredByLabel": "Distribué par",
+    "boxOffice": "Le bureau de la boîte postale",
+    "automatic": "Automatique (selon l'adresse)",
+    "automaticNamed": "Automatique : {{name}}",
+    "unknown": "Non indiqué",
+    "moveFailed": "Impossible de changer de bureau",
+    "moved": "Désormais distribué par {{name}}",
+    "holdRequested": "Le destinataire a demandé à retirer son courrier à {{name}}.",
+    "holdAt": "Bureau où garder mon courrier",
+    "choose": "Choisissez un bureau",
+    "none": "Il n'y a pas encore de bureau à choisir.",
+    "areaHint": "Le bureau distribue le courrier des adresses de sa ville, et de sa province là où une ville n'a pas de bureau.",
+    "showAll": "Voir les {{count}} bureaux",
+    "showFewer": "Voir moins"
   }
 }

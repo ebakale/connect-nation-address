@@ -1555,6 +1555,11 @@
       "poBoxesHandOver": "Hand over: check the person's ID, choose them from the people allowed to collect (or type their name) and note the last 4 digits of their ID. The order is then delivered.",
       "poBoxesManage": "Boxes: add boxes by number range, give a free box to a holder, renew the rent, suspend, close or free a box, and keep up to 5 people allowed to collect. A holder whose email has a ConEG account sees the box's mail in the app.",
       "poBoxesOffices": "Post offices are added by postal supervisors.",
+      "postOffices": "Post offices",
+      "postOfficesIntro": "Every order records the post office that accepted it and the one that delivers it. Post offices in the Work menu shows each office with its address, hours and staff.",
+      "postOfficesOrder": "On a new order, \"Accepted at\" is your own office. \"Delivered by\" is worked out from the recipient's town (or province); you can choose another office. Box mail always goes to the box's office.",
+      "postOfficesLists": "Order lists open on your office. Use the post office filter to see another office or all of them.",
+      "postOfficesHold": "If the order shows that the recipient asked to collect their mail at a post office, keep that in mind when sending it out.",
       "postalClerkUserGuide": "Postal Clerk User Guide",
       "completeGuideForCreatingDelivery": "Complete guide for creating delivery orders, searching recipients, bulk imports, and COD orders in the Government Postal System",
       "gettingStarted": "Getting Started",
@@ -1846,6 +1851,11 @@
       "reviewEndOfDayReports": "✅ Review end-of-day reports for optimization"
     },
     "postalSupervisor": {
+      "postOffices": "Post offices and staff",
+      "postOfficesIntro": "Open Post offices in the Work menu to keep the list of offices and say who works where.",
+      "postOfficesKeep": "Edit post offices: code, name, town, province, street address, opening hours and phone. Citizens see open offices in the app. An office delivers the mail of its town, and of its province where a town has no office.",
+      "postOfficesStaff": "Who works where: place each postal staff member at one office. Their lists open on it, and a delivery agent placed at an office only receives that office's orders.",
+      "postOfficesMove": "Dispatchers and supervisors can move an order to another office from the order details until it is given to an agent.",
       "postalSupervisorUserGuide": "Postal Supervisor User Guide",
       "completeGuideForOverseeingPostal": "Complete guide for overseeing postal operations, COD management, returns tracking, agent performance, and generating reports",
       "gettingStarted": "Getting Started",

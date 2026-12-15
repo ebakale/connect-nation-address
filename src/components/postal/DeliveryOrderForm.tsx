@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,12 @@ import { FilterTabs, FilterList, FilterTrigger } from '@/components/ui/filter-ta
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { CODSection } from './CODSection';
 import { PoBoxPicker } from './PoBoxPicker';
+import { usePostOffices } from '@/hooks/usePoBoxes';
+import { officeForAddress, useMyPostOffice } from '@/hooks/usePostOfficeStaff';
+
+// Choice values for the office pickers
+const AUTO = 'auto';
+const NONE = 'none';
 
 interface DeliveryOrderFormProps {
   open: boolean;
@@ -27,6 +33,22 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
   // Mail goes to a street address, or to a PO box at a post office
   const [destination, setDestination] = useState<'address' | 'po_box'>('address');
   const [poBox, setPoBox] = useState<PoBox | null>(null);
+  // Offices: accepted at the clerk's own office; delivered by the office the
+  // database works out from the address (or the box), unless the clerk picks one
+  const { offices } = usePostOffices();
+  const { officeId: myOfficeId } = useMyPostOffice();
+  const [originChoice, setOriginChoice] = useState<string | null>(null);
+  const [deliveryChoice, setDeliveryChoice] = useState<string>(AUTO);
+  const [suggestedOfficeId, setSuggestedOfficeId] = useState<string | null>(null);
+  const origin = originChoice ?? myOfficeId ?? NONE;
+  const officeName = (id: string | null | undefined) => offices.find((o) => o.id === id)?.name;
+
+  useEffect(() => {
+    let cancelled = false;
+    setSuggestedOfficeId(null);
+    if (validatedAddress?.uac) officeForAddress(validatedAddress.uac).then((id) => { if (!cancelled) setSuggestedOfficeId(id); });
+    return () => { cancelled = true; };
+  }, [validatedAddress?.uac]);
   const [formData, setFormData] = useState<CreateDeliveryOrderInput>({
     sender_name: '',
     recipient_name: '',
@@ -56,6 +78,9 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
       ...formData,
       recipient_address_uac: toBox ? null : formData.recipient_address_uac,
       recipient_po_box_id: toBox ? poBox!.id : null,
+      // Left out, the database fills them in (box mail always goes to the box's office)
+      ...(origin !== NONE ? { origin_office_id: origin } : {}),
+      ...(!toBox && deliveryChoice !== AUTO ? { delivery_office_id: deliveryChoice } : {}),
       // A box is collected at the counter: no doorstep options
       ...(toBox ? { safe_drop_authorized: false, safe_drop_location: undefined, preferred_time_window: undefined } : {}),
     });
@@ -276,6 +301,49 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
             onCodRequiredChange={(v) => setFormData({ ...formData, cod_required: v, cod_amount: v ? formData.cod_amount : undefined })}
             onCodAmountChange={(v) => setFormData({ ...formData, cod_amount: v ?? undefined })}
           />
+
+          {/* Post offices */}
+          {offices.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="font-medium text-foreground">{t('offices.title')}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="order-origin-office">{t('offices.acceptedAt')}</Label>
+                  <Select value={origin} onValueChange={setOriginChoice}>
+                    <SelectTrigger id="order-origin-office">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {!myOfficeId && <SelectItem value={NONE}>{t('offices.noOffice')}</SelectItem>}
+                      {offices.map((o) => <SelectItem key={o.id} value={o.id}>{o.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="order-delivery-office">{t('offices.deliveredByLabel')}</Label>
+                  {destination === 'po_box' ? (
+                    <p id="order-delivery-office" className="text-sm text-muted-foreground py-2">
+                      {poBox?.post_office?.name ?? t('offices.boxOffice')}
+                    </p>
+                  ) : (
+                    <Select value={deliveryChoice} onValueChange={setDeliveryChoice}>
+                      <SelectTrigger id="order-delivery-office">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={AUTO}>
+                          {suggestedOfficeId
+                            ? t('offices.automaticNamed', { name: officeName(suggestedOfficeId) ?? '' })
+                            : t('offices.automatic')}
+                        </SelectItem>
+                        {offices.map((o) => <SelectItem key={o.id} value={o.id}>{o.name}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Actions */}
           <div className="flex flex-col-reverse sm:flex-row gap-3 pt-4">

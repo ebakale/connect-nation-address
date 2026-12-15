@@ -1555,6 +1555,11 @@
       "poBoxesHandOver": "Entrega: compruebe el documento de identidad, elija a la persona entre los autorizados a recoger (o escriba su nombre) y anote los 4 últimos dígitos de su documento. El pedido queda entregado.",
       "poBoxesManage": "Apartados: añada apartados por rango de números, asigne un apartado libre a un titular, renueve el alquiler, suspenda, cierre o libere un apartado, y mantenga hasta 5 personas autorizadas a recoger. Un titular cuyo correo tiene cuenta ConEG ve el correo del apartado en la aplicación.",
       "poBoxesOffices": "Las oficinas de correos las añaden los supervisores postales.",
+      "postOffices": "Oficinas de correos",
+      "postOfficesIntro": "Cada envío guarda la oficina que lo admitió y la que lo reparte. Oficinas de correos, en el menú de Trabajo, muestra cada oficina con su dirección, horario y personal.",
+      "postOfficesOrder": "En un envío nuevo, «Admitido en» es su propia oficina. «Reparte» se calcula según la localidad (o provincia) del destinatario; puede elegir otra oficina. El correo para apartados va siempre a la oficina del apartado.",
+      "postOfficesLists": "Las listas de envíos se abren en su oficina. Use el filtro de oficina para ver otra o todas.",
+      "postOfficesHold": "Si el envío indica que el destinatario pidió recoger su correo en una oficina, téngalo en cuenta al enviarlo.",
       "postalClerkUserGuide": "Guía del empleado postal",
       "completeGuideForCreatingDelivery": "Guía completa para crear órdenes de entrega, buscar destinatarios, importar en lote y crear órdenes contra reembolso en el Sistema Postal Público",
       "gettingStarted": "Primeros pasos",
@@ -1846,6 +1851,11 @@
       "reviewEndOfDayReports": "✅ Revise los informes de fin de jornada para mejorar"
     },
     "postalSupervisor": {
+      "postOffices": "Oficinas y personal",
+      "postOfficesIntro": "Abra Oficinas de correos en el menú de Trabajo para mantener la lista de oficinas e indicar quién trabaja en cada una.",
+      "postOfficesKeep": "Editar oficinas: código, nombre, localidad, provincia, dirección, horario y teléfono. Los ciudadanos ven las oficinas abiertas en la aplicación. Una oficina reparte el correo de su localidad, y de su provincia donde una localidad no tiene oficina.",
+      "postOfficesStaff": "Quién trabaja dónde: asigne cada miembro del personal postal a una oficina. Sus listas se abren en ella, y un repartidor asignado a una oficina solo recibe los envíos de esa oficina.",
+      "postOfficesMove": "Los despachadores y supervisores pueden pasar un envío a otra oficina desde sus detalles mientras no se haya asignado a un repartidor.",
       "postalSupervisorUserGuide": "Guía del supervisor postal",
       "completeGuideForOverseeingPostal": "Guía completa para supervisar las operaciones postales, gestionar los reembolsos, seguir las devoluciones, evaluar a los agentes y elaborar informes",
       "gettingStarted": "Primeros pasos",

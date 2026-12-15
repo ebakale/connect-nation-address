@@ -1,4 +1,5 @@
-// Deliveries: parcels on their way, the person's pickup requests, and delivery preferences.
+// Deliveries: parcels on their way, the person's PO boxes and pickup requests,
+// delivery preferences, and the post offices.
 // "?new=pickup" opens the pickup form straight away (Home links here that way).
 import { useSearchParams } from 'react-router-dom';
 import { Settings, Truck } from 'lucide-react';
@@ -9,6 +10,7 @@ import { CitizenPickupRequestCard } from '@/components/postal/CitizenPickupReque
 import { usePickupRequests } from '@/hooks/usePickupRequests';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
 import { MyPoBoxes } from '@/components/citizen/MyPoBoxes';
+import { PostOfficesList } from '@/components/citizen/PostOfficesList';
 
 export const DeliveriesTab = ({ app }: { app: CitizenAppContext }) => {
   const { t } = useTranslation();
@@ -57,6 +59,8 @@ export const DeliveriesTab = ({ app }: { app: CitizenAppContext }) => {
           ))}
         </section>
       )}
+
+      <PostOfficesList />
 
       <PickupRequestForm
         open={pickupOpen}

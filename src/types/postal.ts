@@ -42,6 +42,10 @@ export interface DeliveryOrder {
   recipient_po_box_id?: string | null;
   recipient_phone: string | null;
   recipient_email: string | null;
+
+  // The post office that accepted the order, and the one that delivers it
+  origin_office_id?: string | null;
+  delivery_office_id?: string | null;
   
   // Package info
   package_type: PackageType;
@@ -196,6 +200,9 @@ export interface CreateDeliveryOrderInput {
   recipient_address_uac?: string | null;
   recipient_po_box_id?: string | null;
   recipient_phone?: string;
+  /** Left out, the database fills them in (see the post offices migration) */
+  origin_office_id?: string | null;
+  delivery_office_id?: string | null;
   recipient_email?: string;
   package_type: PackageType;
   weight_grams?: number;
@@ -245,8 +252,17 @@ export interface PostOffice {
   city: string;
   region: string;
   address_uac: string | null;
+  /** Where it is, in words */
+  street_address: string | null;
+  opening_hours: string | null;
   phone: string | null;
   active: boolean;
+}
+
+/** The office a postal staff member works at */
+export interface PostalStaffOffice {
+  user_id: string;
+  post_office_id: string;
 }
 
 export type PoBoxStatus = 'available' | 'active' | 'suspended' | 'closed';

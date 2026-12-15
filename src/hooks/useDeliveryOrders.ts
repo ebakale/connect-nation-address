@@ -1,11 +1,24 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { DeliveryOrder, DeliveryStatus, CreateDeliveryOrderInput, DeliveryStats } from '@/types/postal';
 import { useAuth } from './useAuth';
 import { toast } from '@/hooks/use-toast';
 import { useUserRole } from './useUserRole';
 
-export const useDeliveryOrders = () => {
+/** Limit orders to one post office: those it accepted or delivers, or only those it delivers */
+export interface OfficeScope {
+  officeId: string;
+  deliveredOnly?: boolean;
+}
+
+const officeFilter = (scope: OfficeScope) => scope.deliveredOnly
+  ? `delivery_office_id.eq.${scope.officeId}`
+  : `origin_office_id.eq.${scope.officeId},delivery_office_id.eq.${scope.officeId}`;
+
+export const useDeliveryOrders = (office?: OfficeScope | null) => {
+  const officeKey = office ? officeFilter(office) : null;
+  // Only the latest request's answer is shown, when filters change quickly
+  const latestRequest = useRef(0);
   const [orders, setOrders] = useState<DeliveryOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DeliveryStats | null>(null);
@@ -28,6 +41,7 @@ export const useDeliveryOrders = () => {
   const fetchOrders = useCallback(async (statusFilter?: DeliveryStatus | DeliveryStatus[]) => {
     if (!user) return;
     
+    const request = ++latestRequest.current;
     setLoading(true);
     try {
       let query = supabase
@@ -48,6 +62,8 @@ export const useDeliveryOrders = () => {
         `)
         .order('created_at', { ascending: false });
       
+      if (officeKey) query = query.or(officeKey);
+
       if (statusFilter) {
         if (Array.isArray(statusFilter)) {
           query = query.in('status', statusFilter);
@@ -57,6 +73,7 @@ export const useDeliveryOrders = () => {
       }
       
       const { data, error } = await query;
+      if (request !== latestRequest.current) return;
       
       if (error) throw error;
       
@@ -74,6 +91,7 @@ export const useDeliveryOrders = () => {
             .from('addresses')
             .select('uac, city, region')
             .in('uac', uacs);
+          if (request !== latestRequest.current) return;
           
           // Build a map of UAC to location
           const uacLocationMap = new Map<string, { city?: string; region?: string }>();
@@ -98,6 +116,7 @@ export const useDeliveryOrders = () => {
       
       setOrders(filteredData as DeliveryOrder[]);
     } catch (error) {
+      if (request !== latestRequest.current) return;
       console.error('Error fetching delivery orders:', error);
       toast({
         title: 'Error',
@@ -105,9 +124,9 @@ export const useDeliveryOrders = () => {
         variant: 'destructive',
       });
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
-  }, [user, getGeographicFilter, isPostalDispatcher, isPostalSupervisor]);
+  }, [user, getGeographicFilter, isPostalDispatcher, isPostalSupervisor, officeKey]);
 
   const fetchStats = useCallback(async () => {
     if (!user) return;
@@ -115,9 +134,11 @@ export const useDeliveryOrders = () => {
     try {
       const today = new Date().toISOString().split('T')[0];
       
-      const { data, error } = await supabase
+      let statsQuery = supabase
         .from('delivery_orders')
         .select('status, scheduled_date, completed_at, recipient_address_uac');
+      if (officeKey) statsQuery = statsQuery.or(officeKey);
+      const { data, error } = await statsQuery;
       
       if (error) throw error;
       
@@ -177,7 +198,7 @@ export const useDeliveryOrders = () => {
     } catch (error) {
       console.error('Error fetching stats:', error);
     }
-  }, [user, getGeographicFilter, isPostalDispatcher, isPostalSupervisor]);
+  }, [user, getGeographicFilter, isPostalDispatcher, isPostalSupervisor, officeKey]);
 
   const createOrder = async (input: CreateDeliveryOrderInput): Promise<DeliveryOrder | null> => {
     if (!user) return null;

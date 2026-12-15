@@ -11,6 +11,7 @@ import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
 import { LabelPreview } from './LabelPreview';
 import { OrderDestination } from './OrderDestination';
 import { PoBoxCounterActions } from './PoBoxCounterActions';
+import { OrderOffices } from './OrderOffices';
 import { handOverBoxOrder, receiveBoxOrder } from '@/hooks/usePoBoxes';
 import { 
   Package, MapPin, Clock, User, Phone, Mail, 
@@ -59,6 +60,8 @@ interface DeliveryOrder {
   recipient_name: string;
   recipient_address_uac: string | null;
   recipient_po_box_id?: string | null;
+  origin_office_id?: string | null;
+  delivery_office_id?: string | null;
   recipient_phone?: string | null;
   recipient_email?: string | null;
   package_type: string;
@@ -308,6 +311,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 </div>
               )}
             </div>
+            <OrderOffices order={order} onChanged={onOrderUpdated} />
           </div>
 
           <Separator />

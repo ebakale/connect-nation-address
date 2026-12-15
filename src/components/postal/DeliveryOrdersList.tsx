@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +17,9 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { statusTone } from '@/lib/statusTone';
 import { OrderDestination } from './OrderDestination';
+import { ALL_OFFICES, OfficeFilter } from './OfficeFilter';
+import { usePostOffices } from '@/hooks/usePoBoxes';
+import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 interface DeliveryOrdersListProps {
   showAssignmentPanel?: boolean;
 }
@@ -34,7 +37,19 @@ const getRoleDefaultFilter = (
 
 export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrdersListProps) => {
   const { t } = useTranslation('postal');
-  const { orders, loading, stats, fetchOrders, markAsReadyForAssignment } = useDeliveryOrders();
+  // Lists open on the person's own office; they can switch to another or all.
+  // The assignment view counts only the orders an office delivers.
+  const { offices } = usePostOffices();
+  const { officeId: myOfficeId } = useMyPostOffice();
+  const [officeChoice, setOfficeChoice] = useState<string | null>(null);
+  const officeValue = officeChoice ?? myOfficeId ?? ALL_OFFICES;
+  const officeId = officeValue === ALL_OFFICES ? null : officeValue;
+  const officeScope = useMemo(
+    () => (officeId ? { officeId, deliveredOnly: showAssignmentPanel } : null),
+    [officeId, showAssignmentPanel],
+  );
+  const officeById = useMemo(() => new Map(offices.map((o) => [o.id, o])), [offices]);
+  const { orders, loading, stats, fetchOrders, markAsReadyForAssignment } = useDeliveryOrders(officeScope);
   const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalAgent } = usePostalRole();
   
   // Initialize filter based on role
@@ -47,14 +62,14 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
   const [selectedOrderIds, setSelectedOrderIds] = useState<string[]>([]);
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
 
-  // Fetch orders when filter changes
+  // Fetch orders when a filter changes
   useEffect(() => {
     if (statusFilter === 'all') {
       fetchOrders();
     } else {
       fetchOrders(statusFilter);
     }
-  }, [statusFilter]);
+  }, [statusFilter, fetchOrders]);
 
   // Filter orders for assignment view - only show ready_for_assignment.
   // Mail for a PO box is sorted at the counter, never given to an agent.
@@ -129,8 +144,14 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     );
   }
 
+  // The offices that deliver the selected orders: agents are picked to match
+  const selectedOfficeIds = [...new Set(
+    displayOrders.filter((o) => selectedOrderIds.includes(o.id)).map((o) => o.delivery_office_id).filter((id): id is string => !!id),
+  )];
+
   const ordersList = (
     <div className="space-y-3 overflow-hidden">
+      <OfficeFilter offices={offices} value={officeValue} onChange={(v) => { setOfficeChoice(v); setSelectedOrderIds([]); }} myOfficeId={myOfficeId} />
       {/* Status Filter - hide in assignment mode since it's already filtered */}
       {!showAssignmentPanel && (
         <OrderStatusFilter
@@ -234,6 +255,11 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                       <Badge variant="outline" className="text-xs">
                         {t(`package.types.${order.package_type}`)}
                       </Badge>
+                      {order.delivery_office_id && officeById.get(order.delivery_office_id) && (
+                        <Badge variant="muted" className="text-xs font-mono" title={t('offices.deliveredBy', { name: officeById.get(order.delivery_office_id)!.name })}>
+                          {officeById.get(order.delivery_office_id)!.code}
+                        </Badge>
+                      )}
                       
                       {/* Quick Mark Ready Button for Clerks */}
                       {!showAssignmentPanel && canUpdateOrderStatus && order.status === 'pending_intake' && (
@@ -303,6 +329,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                   </SheetHeader>
                   <OrderAssignmentPanel
                     selectedOrderIds={selectedOrderIds}
+                    officeIds={selectedOfficeIds}
                     onAssignmentComplete={handleAssignmentComplete}
                     onClearSelection={() => setSelectedOrderIds([])}
                   />
@@ -324,6 +351,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
             <div className="sticky top-4">
               <OrderAssignmentPanel
                 selectedOrderIds={selectedOrderIds}
+                officeIds={selectedOfficeIds}
                 onAssignmentComplete={handleAssignmentComplete}
                 onClearSelection={() => setSelectedOrderIds([])}
               />
