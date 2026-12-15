@@ -662,7 +662,7 @@
       "mine": "Mes adresses",
       "requests": "Demandes",
       "saved": "Lieux enregistrés",
-      "household": "Foyer",
+      "household": "Personnes à ma charge",
       "businesses": "Entreprises",
       "search": "Rechercher",
       "history": "Historique"
@@ -672,7 +672,7 @@
     "addAddressHint": "Travail, résidence secondaire ou temporaire",
     "addressRequests": "Demandes d'adresse",
     "verificationRequests": "Vérification de résidence",
-    "householdNeedsHome": "Ajoutez d'abord un domicile pour gérer votre foyer.",
+    "householdNeedsHome": "Ajoutez d'abord votre domicile : les personnes à votre charge y vivent avec vous.",
     "accountViews": {
       "profile": "Profil",
       "notifications": "Notifications",

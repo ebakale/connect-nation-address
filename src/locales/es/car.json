@@ -36,6 +36,7 @@
       "dependencyReason": "Razón de Dependencia",
       "dependencyReasonPlaceholder": "Explicar por qué esta persona es dependiente",
       "expectedEndDate": "Fecha de Fin Esperada",
+      "expectedEndDateHelper": "¿Cuándo terminará esta dependencia? (p. ej., fecha de graduación)",
       "disabilityCertificate": "Número de Certificado de Discapacidad",
       "studentEnrollment": "Número de Matrícula Estudiantil",
       "universityName": "Nombre de Universidad/Escuela",

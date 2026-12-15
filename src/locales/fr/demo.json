@@ -263,21 +263,35 @@
       ]
     },
     "carRegistrationHousehold": {
-      "title": "Enregistrement CAR, Gestion du Foyer et Vérification d'Adresse",
-      "context": "Pedro Martínez a son adresse NAR approuvée et doit maintenant la déclarer comme sa résidence officielle (CAR). Il veut également enregistrer les membres de son foyer, y compris son épouse et deux enfants, et demander une vérification de résidence à des fins légales.",
-      "objective": "Déclarer une adresse CAR, créer un groupe de foyer avec membres et personnes à charge, et demander une vérification de résidence",
-      "presenterNotes": "L'enregistrement CAR connecte les citoyens à leurs adresses pour les services gouvernementaux. La gestion du foyer permet le regroupement familial avec des rôles appropriés (chef, membre, personne à charge). Le système de demande de vérification fournit une preuve officielle de résidence à des fins légales, bancaires et administratives. Notez comment les contrôles de confidentialité donnent aux citoyens le pouvoir sur la visibilité de leurs données.",
+      "title": "Enregistrement CAR, personnes à ma charge et vérification d’adresse",
+      "context": "Pedro Martínez a son adresse NAR approuvée et doit maintenant la déclarer comme résidence officielle (CAR). Il veut aussi enregistrer les personnes à sa charge, ses deux enfants et sa mère âgée, et demander une vérification de résidence pour des raisons juridiques. Sa femme Carmen a son propre compte.",
+      "objective": "Déclarer une adresse CAR, ajouter les personnes à sa charge et demander une vérification de résidence",
+      "presenterNotes": "L’enregistrement CAR relie les citoyens à leurs adresses pour les services publics. Personnes à ma charge permet d’indiquer les enfants et autres personnes qui dépendent du citoyen : elles vivent à son domicile et déménagent avec lui, et aucun document d’identité n’est demandé. Les demandes de vérification fournissent une preuve officielle de résidence à des fins juridiques, bancaires et administratives. Soulignez comment les réglages de confidentialité donnent au citoyen le contrôle de la visibilité de ses données.",
       "actors": {
-        "citizen": { "role": "Citoyen/Chef de Foyer", "name": "Pedro Martínez" },
-        "spouse": { "role": "Conjoint", "name": "Carmen Martínez" },
-        "verifier": { "role": "Vérificateur CAR", "name": "File du Système" }
+        "citizen": {
+          "role": "Citoyen",
+          "name": "Pedro Martínez"
+        },
+        "spouse": {
+          "role": "Conjoint",
+          "name": "Carmen Martínez"
+        },
+        "verifier": {
+          "role": "Vérificateur CAR",
+          "name": "File du Système"
+        }
       },
-      "modules": ["Tableau de Bord Citoyen", "Mes Adresses CAR", "Gestion du Foyer", "Demandes de Vérification"],
+      "modules": [
+        "Tableau de bord citoyen",
+        "Mes adresses CAR",
+        "Personnes à ma charge",
+        "Demandes de vérification"
+      ],
       "steps": {
         "1": {
           "action": "Pedro se connecte à son tableau de bord citoyen",
-          "screen": "UnifiedDashboard avec navigation citoyen montrant Mes Adresses CAR, Foyer, Demandes de Vérification",
-          "notes": "Soulignez les éléments de menu spécifiques au CAR disponibles pour les citoyens."
+          "screen": "Application citoyenne avec l’onglet Adresses : Mes adresses, Demandes, Personnes à ma charge",
+          "notes": "Montrez les vues CAR disponibles pour les citoyens."
         },
         "2": {
           "action": "Il clique sur \"Mes Adresses CAR\" dans la barre latérale",
@@ -305,54 +319,54 @@
           "notes": "Note: Le statut auto-déclaré signifie en attente de vérification."
         },
         "7": {
-          "action": "Pedro navigue vers \"Gestion du Foyer\"",
-          "screen": "Composant HouseholdManagement avec l'option \"Créer Foyer\"",
-          "notes": "Expliquez que les foyers regroupent les membres de la famille à la même adresse."
+          "action": "Pedro ouvre Adresses → « Personnes à ma charge »",
+          "screen": "Carte PeopleInMyCare vide, avec le bouton « Ajouter une personne »",
+          "notes": "Expliquez : les enfants et autres personnes qui dépendent de lui vivent à son domicile et déménagent avec lui."
         },
         "8": {
-          "action": "Il clique sur \"Créer Groupe de Foyer\"",
-          "screen": "CreateHouseholdDialog avec les champs nom du foyer et UAC principal",
-          "notes": "Montrez le formulaire de création de foyer."
+          "action": "Il clique sur « Ajouter une personne »",
+          "screen": "Fenêtre avec nom complet, date de naissance, genre, lien de parenté et type",
+          "notes": "Soulignez qu’aucun document d’identité n’est demandé."
         },
         "9": {
-          "action": "Pedro entre: Nom du Foyer: \"Famille Martínez\", Adresse Principale: son adresse CAR",
-          "screen": "Champs du formulaire remplis, bouton Créer activé",
-          "notes": "Soulignez le lien automatique à l'adresse CAR."
+          "action": "Pedro saisit son fils : nom, date de naissance, Lien : Enfant",
+          "screen": "Le type devient « Mineur (moins de 18 ans) » automatiquement d’après la date de naissance",
+          "notes": "Les moins de 18 ans sont toujours mineurs ; les adultes ont besoin d’une raison."
         },
         "10": {
-          "action": "Foyer créé. Pedro est automatiquement défini comme \"Chef de Foyer\"",
-          "screen": "Carte du foyer avec Pedro comme chef, boutons \"Ajouter Membre\" et \"Ajouter Personne à Charge\"",
-          "notes": "Expliquez le rôle de chef de foyer et ses permissions."
+          "action": "Il enregistre",
+          "screen": "Son fils apparaît avec l’étiquette « Vit avec vous »",
+          "notes": "La personne reçoit automatiquement le domicile de Pedro."
         },
         "11": {
-          "action": "Il clique sur \"Ajouter Membre\" pour ajouter son épouse Carmen",
-          "screen": "AddMemberDialog avec recherche de personne ou invitation par email",
-          "notes": "Les membres doivent avoir leurs propres comptes pour être ajoutés."
+          "action": "Pedro ajoute sa fille de la même façon",
+          "screen": "Deux enfants dans la liste, tous deux « Vit avec vous »",
+          "notes": "L’âge apparaît à côté du lien de parenté."
         },
         "12": {
-          "action": "Pedro entre l'email de Carmen pour l'invitation",
-          "screen": "Formulaire d'invitation par email avec sélecteur de relation: Conjoint",
-          "notes": "Montrez les types de relation: Conjoint, Parent, Frère/Sœur, etc."
+          "action": "Il ajoute sa mère : type « Parent âgé », raison « Vit avec nous et a besoin de soins »",
+          "screen": "Le formulaire demande une raison car elle est adulte",
+          "notes": "Les adultes à charge ont besoin d’une raison ; les étudiants aussi d’une date de fin."
         },
         "13": {
-          "action": "Invitation envoyée. Il clique maintenant sur \"Ajouter Personne à Charge\" pour les enfants",
-          "screen": "AddDependentDialog avec formulaire d'information sur la personne à charge",
-          "notes": "Les personnes à charge sont des mineurs ou des adultes sans leurs propres comptes."
+          "action": "Pedro vérifie la liste",
+          "screen": "Trois personnes à sa charge, toutes vivant avec lui",
+          "notes": "Carmen n’apparaît pas : les adultes ayant leur propre compte déclarent leur propre domicile."
         },
         "14": {
-          "action": "Pedro ajoute le premier enfant: Nom, Date de naissance, Relation: Fils",
-          "screen": "Formulaire de personne à charge avec nom_complet, date_naissance, relation_avec_tuteur",
-          "notes": "Expliquez les types de personnes à charge: Mineur, Adulte à Charge, Personne Âgée à Charge."
+          "action": "Carmen, depuis son propre compte, déclare le même domicile",
+          "screen": "Mes adresses de Carmen avec le domicile des Martínez",
+          "notes": "Chaque adulte gère ses propres adresses."
         },
         "15": {
-          "action": "Il ajoute le type de personne à charge: \"Mineur\" et enregistre",
-          "screen": "Message de succès, la personne à charge apparaît dans la liste des membres du foyer",
-          "notes": "Soulignez que la relation de tutelle est enregistrée."
+          "action": "Pedro lit la note sous la liste",
+          "screen": "« Quand vous déménagez, toutes les personnes de cette liste qui vivent avec vous déménagent aussi »",
+          "notes": "Si Pedro déménage, ses enfants et sa mère déménagent avec lui le même jour ; leur historique garde l’ancien domicile."
         },
         "16": {
-          "action": "Pedro répète pour le deuxième enfant (Fille)",
-          "screen": "Le foyer affiche maintenant 2 personnes à charge, 1 membre en attente (Carmen)",
-          "notes": "Montrez la structure complète du foyer."
+          "action": "Il ouvre la modification de son fils",
+          "screen": "Formulaire de modification avec les mêmes champs ; bouton Retirer de ma charge dans la liste",
+          "notes": "Retirer quelqu’un fait qu’il ne déménage plus avec Pedro ; son historique d’adresses reste."
         },
         "17": {
           "action": "Il navigue vers \"Demandes de Vérification\" pour demander une vérification de résidence",
@@ -376,11 +390,11 @@
         }
       },
       "outcomes": [
-        "Pedro a déclaré sa résidence officielle (CAR) liée à l'adresse NAR vérifiée",
-        "Foyer \"Famille Martínez\" créé avec 4 membres: Pedro (chef), Carmen (en attente), 2 enfants (personnes à charge)",
-        "Carmen recevra une invitation à rejoindre le foyer lorsqu'elle se connectera",
-        "Demande de vérification de résidence soumise à des fins légales",
-        "Tous les membres de la famille peuvent être localisés via l'adresse du foyer pour les services gouvernementaux"
+        "Pedro a déclaré sa résidence officielle (CAR) liée à une adresse NAR vérifiée",
+        "Trois personnes à sa charge (deux enfants et sa mère) vivent à son domicile",
+        "Carmen gère sa propre adresse depuis son compte",
+        "Demande de vérification de résidence envoyée pour des raisons juridiques",
+        "Si Pedro déménage, les personnes à sa charge qui vivent avec lui déménagent aussi"
       ]
     },
     "passportDeliveryCar": {

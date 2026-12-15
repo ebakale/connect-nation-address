@@ -1228,8 +1228,17 @@
   "unknownUser": "Utilisateur Inconnu",
   "unknownEmail": "Email Inconnu",
   "carInsights": {
+    "peopleInCare": "Personnes à charge",
+    "peopleInCareDesc": "Enfants et autres personnes qu’un citoyen a enregistrés à sa charge. Elles vivent au domicile du citoyen et déménagent avec lui.",
+    "guardians_one": "{{count}} citoyen qui en a la charge",
+    "guardians_other": "{{count}} citoyens qui en ont la charge",
+    "guardiansLabel": "Citoyens ayant des personnes à charge",
+    "avgPerGuardian": "Moyenne par citoyen",
+    "avgPerGuardianHint": "Personnes à charge par citoyen ayant des personnes à charge",
+    "inCareNow": "À charge actuellement",
+    "noLongerInCare": "Plus à charge",
     "title": "Analytiques CAR",
-    "description": "Adoption des adresses citoyennes et analytiques des ménages",
+    "description": "Adoption des adresses citoyennes et personnes à charge",
     "fetchError": "Échec du chargement des données analytiques CAR",
     "noData": "Aucune donnée CAR disponible",
     "selfDeclared": "Auto-déclaré",
@@ -1266,7 +1275,7 @@
     "activeDependents": "Personnes à Charge Actives",
     "avgPerHousehold": "Moy. par Ménage",
     "membersByRelationship": "Membres par Relation",
-    "dependentsByType": "Personnes à Charge par Type",
+    "dependentsByType": "Personnes à charge par type",
     "relationships": {
       "head": "Chef",
       "spouse": "Conjoint(e)",
@@ -1399,6 +1408,15 @@
   "viewOnMap": "Voir sur la Carte",
   "search": "Rechercher",
   "carAdminGuide": {
+    "peopleInCare": {
+      "title": "Personnes à la charge d’un citoyen",
+      "what": "Les citoyens indiquent les enfants et autres personnes qui dépendent d’eux (mineurs, étudiants majeurs, adultes handicapés, parents âgés) dans Adresses → Personnes à ma charge. Elles vivent au domicile du citoyen.",
+      "noDocuments": "Seuls le nom, la date de naissance, le lien de parenté et, pour un adulte, la raison sont enregistrés. Les numéros d’identité (acte de naissance, carte de santé, certificat de handicap, numéros scolaires ou universitaires) ne sont plus demandés ; ceux enregistrés auparavant ont été effacés.",
+      "moves": "Quand un citoyen déménage, les personnes à sa charge qui vivaient avec lui déménagent aussi (origine \"GUARDIAN_MOVED\") ; celles qui vivent ailleurs restent où elles sont.",
+      "groupsGone": "Les groupes de foyer (foyers nommés, membres, chefs, garde et succession) ne sont plus utilisés. Leurs données restent dans la base, inutilisées.",
+      "analyticsTitle": "Personnes à charge",
+      "analytics": "Combien de personnes sont à la charge de quelqu’un, par type ; combien de citoyens ont des personnes à charge, et la moyenne par citoyen."
+    },
     "title": "Guide de l'administrateur CAR",
     "subtitle": "Guide complet pour administrer le Répertoire des adresses des citoyens",
     "systemAdminNote": "Pour la gestion des permissions et les modifications de configuration du système, contactez l'administrateur système.",

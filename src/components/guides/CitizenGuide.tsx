@@ -215,54 +215,19 @@ export function CitizenGuide() {
         </div>
       </Card>
 
-      {/* Household Management - NEW */}
+      {/* People in my care */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Users className="h-5 w-5" />
-          {t('guides.citizen.householdManagement')}
+          {t('guides.citizen.careTitle')}
         </h2>
-        <div className="space-y-4">
-          <p>{t('guides.citizen.manageYourHouseholdGroupAnd')}</p>
-          
-          <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">{t('guides.citizen.creatingAHousehold')}</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>{t('guides.citizen.navigateToHouseholdManagementFrom')}</li>
-              <li>{t('guides.citizen.clickCreateHousehold')}</li>
-              <li>{t('guides.citizen.enterHouseholdNameAndPrimary')}</li>
-              <li>{t('guides.citizen.youBecomeTheHouseholdHead')}</li>
-            </ul>
-          </div>
-
-          <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">{t('guides.citizen.addingDependents')}</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>{t('guides.citizen.addMinorsUnder18As')}</li>
-              <li>{t('guides.citizen.specifyRelationshipChildGrandchildSibling')}</li>
-              <li>{t('guides.citizen.provideDateOfBirthAnd')}</li>
-              <li>{t('guides.citizen.systemTracksWhenDependentsReach')}</li>
-            </ul>
-          </div>
-
-          <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">{t('guides.citizen.householdMembers')}</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>{t('guides.citizen.addAdultHouseholdMembersSpouse')}</li>
-              <li>{t('guides.citizen.membersCanHaveTheirOwn')}</li>
-              <li>{t('guides.citizen.designatePrimaryVsSecondaryResidents')}</li>
-              <li>{t('guides.citizen.trackMoveInAndMove')}</li>
-            </ul>
-          </div>
-
-          <div className="border-l-4 border-primary pl-4">
-            <h3 className="font-semibold mb-2">{t('guides.citizen.sharedCustodySupport')}</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
-              <li>{t('guides.citizen.dependentsCanBelongToMultiple')}</li>
-              <li>{t('guides.citizen.setCustodyTypeSoleJoint')}</li>
-              <li>{t('guides.citizen.defineResidencePercentageIfShared')}</li>
-            </ul>
-          </div>
-        </div>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('guides.citizen.careWhat')}</li>
+          <li>{t('guides.citizen.careAdd')}</li>
+          <li>{t('guides.citizen.careMoves')}</li>
+          <li>{t('guides.citizen.careElsewhere')}</li>
+          <li>{t('guides.citizen.careRemove')}</li>
+        </ul>
       </Card>
 
       {/* Privacy Levels - NEW */}

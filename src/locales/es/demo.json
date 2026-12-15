@@ -263,21 +263,35 @@
       ]
     },
     "carRegistrationHousehold": {
-      "title": "Registro CAR, Gestión de Hogar y Verificación de Dirección",
-      "context": "Pedro Martínez tiene su dirección NAR aprobada y ahora necesita declararla como su residencia oficial (CAR). También quiere registrar a los miembros de su hogar incluyendo su esposa y dos hijos, y solicitar verificación de residencia para propósitos legales.",
-      "objective": "Declarar una dirección CAR, crear un grupo de hogar con miembros y dependientes, y solicitar verificación de residencia",
-      "presenterNotes": "El registro CAR conecta a los ciudadanos con sus direcciones para servicios gubernamentales. La gestión de hogares permite la agrupación familiar con roles adecuados (jefe, miembro, dependiente). El sistema de solicitud de verificación proporciona prueba oficial de residencia para propósitos legales, bancarios y administrativos. Note cómo los controles de privacidad dan a los ciudadanos poder sobre la visibilidad de sus datos.",
+      "title": "Registro CAR, personas a mi cargo y verificación de dirección",
+      "context": "Pedro Martínez tiene su dirección NAR aprobada y ahora debe declararla como su residencia oficial (CAR). También quiere registrar a las personas a su cargo, sus dos hijos y su madre mayor, y solicitar una verificación de residencia por motivos legales. Su esposa Carmen tiene su propia cuenta.",
+      "objective": "Declarar una dirección CAR, añadir a las personas a su cargo y solicitar una verificación de residencia",
+      "presenterNotes": "El registro CAR vincula a los ciudadanos con sus direcciones para los servicios públicos. Personas a mi cargo permite indicar los hijos y otras personas que dependen del ciudadano: viven en su domicilio y se mudan con él, y no se piden documentos de identidad. Las solicitudes de verificación dan una prueba oficial de residencia para fines legales, bancarios y administrativos. Destaque cómo los controles de privacidad dan al ciudadano el control sobre la visibilidad de sus datos.",
       "actors": {
-        "citizen": { "role": "Ciudadano/Jefe de Hogar", "name": "Pedro Martínez" },
-        "spouse": { "role": "Cónyuge", "name": "Carmen Martínez" },
-        "verifier": { "role": "Verificador CAR", "name": "Cola del Sistema" }
+        "citizen": {
+          "role": "Ciudadano",
+          "name": "Pedro Martínez"
+        },
+        "spouse": {
+          "role": "Cónyuge",
+          "name": "Carmen Martínez"
+        },
+        "verifier": {
+          "role": "Verificador CAR",
+          "name": "Cola del Sistema"
+        }
       },
-      "modules": ["Panel del Ciudadano", "Mis Direcciones CAR", "Gestión de Hogar", "Solicitudes de Verificación"],
+      "modules": [
+        "Panel del ciudadano",
+        "Mis direcciones CAR",
+        "Personas a mi cargo",
+        "Solicitudes de verificación"
+      ],
       "steps": {
         "1": {
           "action": "Pedro inicia sesión en su panel de ciudadano",
-          "screen": "UnifiedDashboard con navegación de ciudadano mostrando Mis Direcciones CAR, Hogar, Solicitudes de Verificación",
-          "notes": "Señale los elementos del menú específicos de CAR disponibles para ciudadanos."
+          "screen": "Aplicación ciudadana con la pestaña Direcciones: Mis direcciones, Solicitudes, Personas a mi cargo",
+          "notes": "Señale las vistas CAR disponibles para los ciudadanos."
         },
         "2": {
           "action": "Hace clic en \"Mis Direcciones CAR\" en la barra lateral",
@@ -305,54 +319,54 @@
           "notes": "Note: El estado auto-declarado significa esperando verificación."
         },
         "7": {
-          "action": "Pedro navega a \"Gestión de Hogar\"",
-          "screen": "Componente HouseholdManagement con opción \"Crear Hogar\"",
-          "notes": "Explique que los hogares agrupan miembros de familia en la misma dirección."
+          "action": "Pedro abre Direcciones → «Personas a mi cargo»",
+          "screen": "Tarjeta PeopleInMyCare vacía, con el botón «Añadir una persona»",
+          "notes": "Explique: los hijos y otras personas que dependen de él viven en su domicilio y se mudan con él."
         },
         "8": {
-          "action": "Hace clic en \"Crear Grupo de Hogar\"",
-          "screen": "CreateHouseholdDialog con campos de nombre de hogar y UAC primario",
-          "notes": "Muestre el formulario de creación de hogar."
+          "action": "Pulsa «Añadir una persona»",
+          "screen": "Diálogo con nombre completo, fecha de nacimiento, género, parentesco y tipo",
+          "notes": "Destaque que no se piden documentos de identidad."
         },
         "9": {
-          "action": "Pedro ingresa: Nombre del Hogar: \"Familia Martínez\", Dirección Principal: su dirección CAR",
-          "screen": "Campos del formulario completados, botón Crear habilitado",
-          "notes": "Señale la vinculación automática a la dirección CAR."
+          "action": "Pedro introduce a su hijo: nombre, fecha de nacimiento, Parentesco: Hijo",
+          "screen": "El tipo pasa a «Menor (menos de 18)» automáticamente según la fecha de nacimiento",
+          "notes": "Los menores de 18 son siempre menores; los adultos necesitan un motivo."
         },
         "10": {
-          "action": "Hogar creado. Pedro es establecido automáticamente como \"Jefe de Hogar\"",
-          "screen": "Tarjeta de hogar con Pedro como jefe, botones \"Agregar Miembro\" y \"Agregar Dependiente\"",
-          "notes": "Explique el rol de jefe de hogar y sus permisos."
+          "action": "Guarda",
+          "screen": "Su hijo aparece con la etiqueta «Vive con usted»",
+          "notes": "La persona recibe automáticamente el domicilio de Pedro."
         },
         "11": {
-          "action": "Hace clic en \"Agregar Miembro\" para agregar a su esposa Carmen",
-          "screen": "AddMemberDialog con búsqueda de persona o invitación por correo",
-          "notes": "Los miembros deben tener sus propias cuentas para ser agregados."
+          "action": "Pedro añade a su hija de la misma manera",
+          "screen": "Dos hijos en la lista, ambos «Vive con usted»",
+          "notes": "La edad aparece junto al parentesco."
         },
         "12": {
-          "action": "Pedro ingresa el correo de Carmen para invitación",
-          "screen": "Formulario de invitación por correo con selector de relación: Cónyuge",
-          "notes": "Muestre tipos de relación: Cónyuge, Padre, Hermano, etc."
+          "action": "Añade a su madre: tipo «Padre o madre mayor», motivo «Vive con nosotros y necesita cuidados»",
+          "screen": "El formulario pide un motivo porque es adulta",
+          "notes": "Los adultos a cargo necesitan un motivo; los estudiantes también una fecha de fin."
         },
         "13": {
-          "action": "Invitación enviada. Ahora hace clic en \"Agregar Dependiente\" para los hijos",
-          "screen": "AddDependentDialog con formulario de información de dependiente",
-          "notes": "Los dependientes son menores o adultos sin sus propias cuentas."
+          "action": "Pedro revisa la lista",
+          "screen": "Tres personas a su cargo, todas viviendo con él",
+          "notes": "Carmen no aparece: los adultos con cuenta propia declaran su propio domicilio."
         },
         "14": {
-          "action": "Pedro agrega primer hijo: Nombre, Fecha de nacimiento, Relación: Hijo",
-          "screen": "Formulario de dependiente con nombre_completo, fecha_nacimiento, relación_con_tutor",
-          "notes": "Explique tipos de dependientes: Menor, Dependiente Adulto, Dependiente Anciano."
+          "action": "Carmen, desde su propia cuenta, declara el mismo domicilio",
+          "screen": "Mis direcciones de Carmen con el domicilio de los Martínez",
+          "notes": "Cada adulto gestiona sus propias direcciones."
         },
         "15": {
-          "action": "Agrega tipo de dependiente: \"Menor\" y guarda",
-          "screen": "Mensaje de éxito, el dependiente aparece en la lista de miembros del hogar",
-          "notes": "Señale que la relación de tutor queda registrada."
+          "action": "Pedro lee la nota bajo la lista",
+          "screen": "«Cuando usted se muda, todas las personas de esta lista que viven con usted se mudan también»",
+          "notes": "Si Pedro se muda, sus hijos y su madre se mudan con él el mismo día; su historial conserva el domicilio anterior."
         },
         "16": {
-          "action": "Pedro repite para el segundo hijo (Hija)",
-          "screen": "El hogar ahora muestra 2 dependientes, 1 miembro pendiente (Carmen)",
-          "notes": "Muestre la estructura completa del hogar."
+          "action": "Abre la edición de su hijo",
+          "screen": "Formulario de edición con los mismos campos; botón Quitar de mi cargo en la lista",
+          "notes": "Quitar a alguien hace que deje de mudarse con Pedro; su historial de direcciones se conserva."
         },
         "17": {
           "action": "Navega a \"Solicitudes de Verificación\" para solicitar verificación de residencia",
@@ -376,11 +390,11 @@
         }
       },
       "outcomes": [
-        "Pedro ha declarado su residencia oficial (CAR) vinculada a dirección NAR verificada",
-        "Hogar \"Familia Martínez\" creado con 4 miembros: Pedro (jefe), Carmen (pendiente), 2 hijos (dependientes)",
-        "Carmen recibirá invitación para unirse al hogar cuando inicie sesión",
-        "Solicitud de verificación de residencia enviada para propósitos legales",
-        "Todos los miembros de familia pueden ser localizados vía dirección del hogar para servicios gubernamentales"
+        "Pedro ha declarado su residencia oficial (CAR) vinculada a una dirección NAR verificada",
+        "Tres personas a su cargo (dos hijos y su madre) viven en su domicilio",
+        "Carmen gestiona su propia dirección desde su cuenta",
+        "Solicitud de verificación de residencia enviada por motivos legales",
+        "Si Pedro se muda, las personas a su cargo que viven con él se mudan también"
       ]
     },
     "passportDeliveryCar": {

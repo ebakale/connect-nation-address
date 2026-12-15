@@ -26,15 +26,12 @@ interface CARStats {
   privacyPublic: number;
 }
 
-interface HouseholdStats {
-  totalHouseholds: number;
-  activeHouseholds: number;
-  verifiedHouseholds: number;
-  totalMembers: number;
-  totalDependents: number;
-  activeDependents: number;
-  membersByRelationship: Record<string, number>;
-  dependentsByType: Record<string, number>;
+// People in citizens' care (dependents); household groups are no longer used
+interface CareStats {
+  inCare: number;
+  noLongerInCare: number;
+  guardians: number;
+  byType: Record<string, number>;
 }
 
 interface AdoptionStats {
@@ -59,7 +56,7 @@ export function CARCoverageAnalytics() {
   const { t, i18n } = useTranslation('admin');
   
   const [carStats, setCarStats] = useState<CARStats | null>(null);
-  const [householdStats, setHouseholdStats] = useState<HouseholdStats | null>(null);
+  const [careStats, setCareStats] = useState<CareStats | null>(null);
   const [adoptionStats, setAdoptionStats] = useState<AdoptionStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -73,7 +70,7 @@ export function CARCoverageAnalytics() {
       setLoading(true);
       await Promise.all([
         fetchCARStats(),
-        fetchHouseholdStats(),
+        fetchCareStats(),
         fetchAdoptionStats()
       ]);
     } catch (error) {
@@ -110,54 +107,20 @@ export function CARCoverageAnalytics() {
     setCarStats(stats);
   };
 
-  const fetchHouseholdStats = async () => {
-    // Fetch households
-    const { data: households, error: householdsError } = await supabase
-      .from('household_groups')
-      .select('is_active, verified_by_car');
-
-    if (householdsError) throw householdsError;
-
-    // Fetch members
-    const { data: members, error: membersError } = await supabase
-      .from('household_members')
-      .select('relationship_to_head, membership_status');
-
-    if (membersError) throw membersError;
-
-    // Fetch dependents
-    const { data: dependents, error: dependentsError } = await supabase
+  const fetchCareStats = async () => {
+    const { data: dependents, error } = await supabase
       .from('household_dependents')
-      .select('dependent_type, is_active');
-
-    if (dependentsError) throw dependentsError;
-
-    // Calculate member relationship distribution
-    const membersByRelationship: Record<string, number> = {};
-    members?.forEach(m => {
-      const rel = m.relationship_to_head || 'OTHER';
-      membersByRelationship[rel] = (membersByRelationship[rel] || 0) + 1;
+      .select('dependent_type, is_active, guardian_person_id');
+    if (error) throw error;
+    const active = (dependents ?? []).filter((d) => d.is_active);
+    const byType: Record<string, number> = {};
+    active.forEach((d) => { byType[d.dependent_type] = (byType[d.dependent_type] || 0) + 1; });
+    setCareStats({
+      inCare: active.length,
+      noLongerInCare: (dependents?.length ?? 0) - active.length,
+      guardians: new Set(active.map((d) => d.guardian_person_id)).size,
+      byType,
     });
-
-    // Calculate dependent type distribution
-    const dependentsByType: Record<string, number> = {};
-    dependents?.forEach(d => {
-      const type = d.dependent_type || 'OTHER';
-      dependentsByType[type] = (dependentsByType[type] || 0) + 1;
-    });
-
-    const stats: HouseholdStats = {
-      totalHouseholds: households?.length || 0,
-      activeHouseholds: households?.filter(h => h.is_active).length || 0,
-      verifiedHouseholds: households?.filter(h => h.verified_by_car).length || 0,
-      totalMembers: members?.length || 0,
-      totalDependents: dependents?.length || 0,
-      activeDependents: dependents?.filter(d => d.is_active).length || 0,
-      membersByRelationship,
-      dependentsByType,
-    };
-
-    setHouseholdStats(stats);
   };
 
   const fetchAdoptionStats = async () => {
@@ -205,8 +168,8 @@ export function CARCoverageAnalytics() {
     });
   };
 
-  const avgHouseholdSize = householdStats && householdStats.activeHouseholds > 0
-    ? ((householdStats.totalMembers + householdStats.totalDependents) / householdStats.activeHouseholds).toFixed(1)
+  const avgPerGuardian = careStats && careStats.guardians > 0
+    ? (careStats.inCare / careStats.guardians).toFixed(1)
     : '0';
 
   // Chart data
@@ -227,16 +190,9 @@ export function CARCoverageAnalytics() {
     { name: t('carInsights.secondaryAddresses'), value: carStats.secondaryAddresses },
   ] : [];
 
-  const memberRelationshipData = householdStats 
-    ? Object.entries(householdStats.membersByRelationship).map(([key, value]) => ({
-        name: t(`carInsights.relationships.${key.toLowerCase()}`, { defaultValue: key }),
-        value
-      }))
-    : [];
-
-  const dependentTypeData = householdStats
-    ? Object.entries(householdStats.dependentsByType).map(([key, value]) => ({
-        name: t(`carInsights.dependentTypes.${key.toLowerCase()}`, { defaultValue: key }),
+  const dependentTypeData = careStats
+    ? Object.entries(careStats.byType).map(([key, value]) => ({
+        name: t(`car:dependents.dependentTypes.${key}`, { defaultValue: key }),
         value
       }))
     : [];
@@ -264,7 +220,7 @@ export function CARCoverageAnalytics() {
     );
   }
 
-  if (!carStats || !householdStats || !adoptionStats) {
+  if (!carStats || !careStats || !adoptionStats) {
     return (
       <Alert>
         <AlertTriangle className="h-4 w-4" />
@@ -335,26 +291,26 @@ export function CARCoverageAnalytics() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('carInsights.householdFormation')}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('carInsights.peopleInCare')}</CardTitle>
             <Home className="h-4 w-4 text-gold" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-gold">{householdStats.activeHouseholds}</div>
+            <div className="text-2xl font-bold text-gold">{careStats.inCare}</div>
             <p className="text-xs text-muted-foreground">
-              {householdStats.verifiedHouseholds} {t('carInsights.verifiedHouseholds')}
+              {t('carInsights.guardians', { count: careStats.guardians })}
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('carInsights.averageHouseholdSize')}</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('carInsights.avgPerGuardian')}</CardTitle>
             <Users className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-primary">{avgHouseholdSize}</div>
+            <div className="text-2xl font-bold text-primary">{avgPerGuardian}</div>
             <p className="text-xs text-muted-foreground">
-              {householdStats.totalMembers + householdStats.totalDependents} {t('carInsights.membersAndDependents')}
+              {t('carInsights.avgPerGuardianHint')}
             </p>
           </CardContent>
         </Card>
@@ -364,7 +320,7 @@ export function CARCoverageAnalytics() {
       <Tabs defaultValue="status" className="space-y-4">
         <TabsList className="flex flex-wrap h-auto gap-1">
           <TabsTrigger value="status">{t('carInsights.addressStatus')}</TabsTrigger>
-          <TabsTrigger value="households">{t('carInsights.householdAnalytics')}</TabsTrigger>
+          <TabsTrigger value="households">{t('carInsights.peopleInCare')}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="status" className="space-y-4">
@@ -489,90 +445,35 @@ export function CARCoverageAnalytics() {
 
         <TabsContent value="households" className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Household Summary */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Home className="h-4 w-4" />
-                  {t('carInsights.householdSummary')}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.totalHouseholds')}</p>
-                    <p className="text-2xl font-bold">{householdStats.totalHouseholds}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.activeHouseholds')}</p>
-                    <p className="text-2xl font-bold text-green-600">{householdStats.activeHouseholds}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.verifiedHouseholds')}</p>
-                    <p className="text-2xl font-bold text-primary">{householdStats.verifiedHouseholds}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.verificationRate')}</p>
-                    <p className="text-2xl font-bold text-gold">
-                      {householdStats.totalHouseholds > 0 
-                        ? Math.round((householdStats.verifiedHouseholds / householdStats.totalHouseholds) * 100) 
-                        : 0}%
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Members & Dependents */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Users2 className="h-4 w-4" />
-                  {t('carInsights.membersAndDependentsTitle')}
+                  {t('carInsights.peopleInCare')}
                 </CardTitle>
+                <CardDescription>{t('carInsights.peopleInCareDesc')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.totalMembers')}</p>
-                    <p className="text-2xl font-bold">{householdStats.totalMembers}</p>
+                    <p className="text-sm text-muted-foreground">{t('carInsights.inCareNow')}</p>
+                    <p className="text-2xl font-bold text-green-600">{careStats.inCare}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.totalDependents')}</p>
-                    <p className="text-2xl font-bold">{householdStats.totalDependents}</p>
+                    <p className="text-sm text-muted-foreground">{t('carInsights.guardiansLabel')}</p>
+                    <p className="text-2xl font-bold">{careStats.guardians}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.activeDependents')}</p>
-                    <p className="text-2xl font-bold text-green-600">{householdStats.activeDependents}</p>
+                    <p className="text-sm text-muted-foreground">{t('carInsights.avgPerGuardian')}</p>
+                    <p className="text-2xl font-bold text-primary">{avgPerGuardian}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">{t('carInsights.avgPerHousehold')}</p>
-                    <p className="text-2xl font-bold text-primary">{avgHouseholdSize}</p>
+                    <p className="text-sm text-muted-foreground">{t('carInsights.noLongerInCare')}</p>
+                    <p className="text-2xl font-bold">{careStats.noLongerInCare}</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-
-            {/* Members by Relationship */}
-            {memberRelationshipData.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t('carInsights.membersByRelationship')}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="h-64">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={memberRelationshipData}>
-                        <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                        <YAxis />
-                        <Tooltip />
-                        <Bar dataKey="value" fill="hsl(var(--primary))" radius={4} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
 
             {/* Dependents by Type */}
             {dependentTypeData.length > 0 && (

@@ -5175,6 +5175,10 @@ export type Database = {
       record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
       resolve_address_code: { Args: { p_text: string }; Returns: string }
       return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
+      set_dependent_home_to_mine: {
+        Args: { p_dependent_id: string }
+        Returns: string
+      }
       sms_address_lookup: {
         Args: { p_phone: string; p_text: string }
         Returns: string

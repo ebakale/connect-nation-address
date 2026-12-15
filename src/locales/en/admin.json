@@ -824,8 +824,17 @@
     "basedOnVerificationRates": "Based on verification, rejection & integrity"
   },
   "carInsights": {
+    "peopleInCare": "People in care",
+    "peopleInCareDesc": "Children and others registered by a citizen as in their care. They live at the citizen's home and move with them.",
+    "guardians_one": "{{count}} citizen caring for them",
+    "guardians_other": "{{count}} citizens caring for them",
+    "guardiansLabel": "Citizens caring for someone",
+    "avgPerGuardian": "Average per citizen",
+    "avgPerGuardianHint": "People in care per citizen caring for someone",
+    "inCareNow": "In care now",
+    "noLongerInCare": "No longer in care",
     "title": "CAR Analytics",
-    "description": "Citizen address adoption and household analytics",
+    "description": "Citizen address adoption and people in care",
     "fetchError": "Failed to load CAR insights data",
     "noData": "No CAR data available",
     "selfDeclared": "Self-declared",
@@ -862,7 +871,7 @@
     "activeDependents": "Active Dependents",
     "avgPerHousehold": "Avg. per Household",
     "membersByRelationship": "Members by Relationship",
-    "dependentsByType": "Dependents by Type",
+    "dependentsByType": "People in care by type",
     "relationships": {
       "head": "Head",
       "spouse": "Spouse",
@@ -994,6 +1003,15 @@
     }
   },
   "carAdminGuide": {
+    "peopleInCare": {
+      "title": "People in a citizen's care",
+      "what": "Citizens list the children and others who depend on them (minors, adult students, adults with a disability, elderly parents) under Addresses → People in my care. They live at the citizen's home address.",
+      "noDocuments": "Only name, date of birth, relationship and, for adults, the reason are recorded. Identity numbers (birth certificate, health card, disability certificate, school or university numbers) are no longer asked for; those stored before were erased.",
+      "moves": "When a citizen moves home, the people in their care who lived with them move too (source \"GUARDIAN_MOVED\"); those living elsewhere stay put.",
+      "groupsGone": "Household groups (named households, members, heads, custody and succession) are no longer used. Their data is kept in the database, unused.",
+      "analyticsTitle": "People in care",
+      "analytics": "How many people are in someone's care, by type; how many citizens care for someone, and the average per citizen."
+    },
     "title": "CAR Admin User Guide",
     "subtitle": "Complete guide for administering the Citizen Address Repository",
     "systemAdminNote": "For permission management and system configuration changes, contact the System Administrator.",

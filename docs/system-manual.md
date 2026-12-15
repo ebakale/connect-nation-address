@@ -105,7 +105,7 @@ Citizen-managed address declarations where residents can register their home and
 - Self-declaration of residence addresses
 - Link to verified NAR addresses via UAC
 - Multi-address support (primary, secondary)
-- Household management (dependents, members)
+- People in my care (dependents)
 - Auto-approval for verified NAR addresses
 - Verification request workflow
 - Privacy-protected personal information (PRIVATE, REGION_ONLY, PUBLIC)
@@ -118,12 +118,9 @@ Citizen-managed address declarations where residents can register their home and
 - `REJECTED` - Verification denied
 - Note: System automatically approves declarations linked to verified NAR addresses via `trigger_auto_approve_citizen_address()`
 
-**Household Management**:
-- Household groups with head-of-household
-- Dependent management (minors, elderly, disabled)
-- Member relationships tracking
-- Custody arrangements support
-- Household succession handling
+**People in My Care**:
+- Children and others who depend on a citizen (minors, adult students, adults with a disability, elderly parents)
+- They live at the citizen's home address and move with them
 
 ### 3. Emergency Management Module
 Real-time incident management and dispatch coordination for police and emergency services.
@@ -240,7 +237,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Declare residence addresses (CAR)
 - ✅ Request address verification
 - ✅ Manage address book (primary/secondary)
-- ✅ Manage household members and dependents
+- ✅ Manage the people in their care
 - ✅ Search verified NAR addresses (via Public or Citizen Portal)
 - ✅ Generate QR codes for addresses
 - ✅ View verification status
@@ -837,14 +834,17 @@ This eliminates manual publishing steps while respecting residential privacy.
 - Map integration
 - Expandable card detail view
 
-### Household Management
-- Create household groups
-- Designate head of household
-- Add members with relationships
-- Manage dependents (minors, elderly, disabled)
-- Custody arrangements for shared dependents
-- Household address synchronization
-- Succession planning
+### People in My Care
+
+Citizens list the people who depend on them under Addresses → People in my care (this replaced household groups).
+
+- **Who**: a minor, an adult student, an adult with a disability, an elderly parent or another adult dependent.
+- **What is recorded**: name, date of birth, relationship, gender (optional), and for adults the reason they depend on the citizen (for students, until when), plus an optional note. Under-18s are always minors; adults need a reason. No identity numbers are asked for: birth certificate, health card, disability certificate, school and university numbers are no longer stored, and those stored before were erased (the database keeps these columns empty).
+- **Where they live**: a person added to someone's care gets that citizen's home address. "Lives with me" brings back someone who lives elsewhere (`set_dependent_home_to_mine()`).
+- **Moving**: when a citizen's home changes, by any route, the people in their care who lived at the old home move to the new one the same day (trigger `move_dependents_with_guardian`, source `GUARDIAN_MOVED`); their history keeps the old home. Those living elsewhere stay put.
+- **Removing**: removing someone from one's care stops them moving with the citizen; their address history stays.
+- **Postal search**: postal staff can still find a person in care by name, shown as "Care of" their guardian.
+- **Household groups**: named households with members, heads, custody and succession are no longer used. The tables `household_groups` and `household_members` and their data are kept, unused.
 
 ### Rejected Items Retention Policy
 
@@ -937,7 +937,7 @@ Anyone can text an address code, full (`GQ-BN-MAL-001A00-AB`) or short (`MAL 482
 - Unit performance analytics
 - Geographic coverage maps
 - CAR adoption metrics
-- Household analytics
+- People in care analytics
 - Export to PDF/CSV
 
 ---
@@ -1227,10 +1227,7 @@ citizen_address (id, person_id, uac, unit_uac, address_kind, scope, status,
                  effective_to, household_group_id)
 citizen_address_event (id, person_id, citizen_address_id, event_type, 
                        actor_id, payload, at)
-household_groups (id, household_name, household_head_person_id, primary_uac,
-                  household_status, verified_by_car)
-household_members (id, household_group_id, person_id, relationship_to_head,
-                   household_role, membership_status)
+household_groups, household_members  -- no longer used; data kept
 household_dependents (id, guardian_person_id, full_name, date_of_birth,
                       dependent_type, relationship_to_guardian)
 residency_ownership_verifications (id, user_id, uac, verification_type,

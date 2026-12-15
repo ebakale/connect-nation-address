@@ -7,10 +7,6 @@ export type AddressStatus = 'SELF_DECLARED' | 'CONFIRMED' | 'REJECTED';
 
 // New household and dependent system types
 export type DependentType = 'MINOR' | 'ADULT_STUDENT' | 'ADULT_DISABLED' | 'ELDERLY_PARENT' | 'OTHER_ADULT';
-export type CustodyType = 'FULL' | 'SHARED' | 'PARTIAL' | 'TEMPORARY';
-export type HouseholdStatus = 'ACTIVE' | 'TRANSFERRED' | 'DISSOLVED' | 'MERGED';
-export type MembershipStatus = 'ACTIVE' | 'MOVED_OUT' | 'TEMPORARY' | 'VISITING';
-export type HouseholdRole = 'HEAD' | 'CO_HEAD' | 'MEMBER' | 'DEPENDENT' | 'TEMPORARY_RESIDENT';
 
 export interface Person {
   id: string;
@@ -28,15 +24,9 @@ export interface HouseholdDependent {
   date_of_birth: string;
   relationship_to_guardian: string;
   gender?: string | null;
-  birth_certificate_number?: string | null;
-  health_card_number?: string | null;
-  school_id_number?: string | null;
   dependent_type: DependentType;
   dependency_reason?: string | null;
   expected_dependency_end_date?: string | null;
-  disability_certificate_number?: string | null;
-  student_enrollment_number?: string | null;
-  university_name?: string | null;
   is_active: boolean;
   reached_majority_age: boolean;
   notified_at_18?: string | null;
@@ -46,45 +36,6 @@ export interface HouseholdDependent {
   updated_at: string;
   created_by: string;
   notes?: string | null;
-}
-
-export interface HouseholdMember {
-  id: string;
-  household_group_id: string;
-  person_id?: string | null;
-  dependent_id?: string | null;
-  relationship_to_head: string;
-  is_primary_household: boolean;
-  residence_percentage?: number | null;
-  custody_type?: CustodyType | null;
-  custody_schedule?: any;
-  membership_status: MembershipStatus;
-  household_role: HouseholdRole;
-  moved_in_date?: string | null;
-  moved_out_date?: string | null;
-  added_at: string;
-  added_by: string;
-  notes?: string | null;
-}
-
-export interface HouseholdGroup {
-  id: string;
-  household_head_person_id: string;
-  household_head_user_id: string;
-  household_name: string;
-  primary_uac: string;
-  primary_unit_uac?: string | null;
-  description?: string | null;
-  is_active: boolean;
-  verified_by_car: boolean;
-  verified_at?: string | null;
-  verified_by?: string | null;
-  household_status: HouseholdStatus;
-  previous_household_id?: string | null;
-  household_succession_date?: string | null;
-  created_at: string;
-  updated_at: string;
-  created_by: string;
 }
 
 export interface CitizenAddress {

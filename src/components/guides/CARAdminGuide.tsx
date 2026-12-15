@@ -34,48 +34,18 @@ export function CARAdminGuide() {
         </div>
       </Card>
 
-      {/* Household Management */}
+      {/* People in a citizen's care */}
       <Card className="p-6">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <Home className="h-5 w-5" />
-          {t('carAdminGuide.householdManagement.title')}
+          {t('carAdminGuide.peopleInCare.title')}
         </h2>
-        <div className="space-y-3">
-          <p>{t('carAdminGuide.householdManagement.description')}</p>
-
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.householdManagement.householdGroups.title')}:</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('carAdminGuide.householdManagement.householdGroups.item1')}</li>
-            <li>{t('carAdminGuide.householdManagement.householdGroups.item2')}</li>
-            <li>{t('carAdminGuide.householdManagement.householdGroups.item3')}</li>
-            <li>{t('carAdminGuide.householdManagement.householdGroups.item4')}</li>
-            <li>{t('carAdminGuide.householdManagement.householdGroups.item5')}</li>
-          </ul>
-
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.householdManagement.dependentManagement.title')}:</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('carAdminGuide.householdManagement.dependentManagement.item1')}</li>
-            <li>{t('carAdminGuide.householdManagement.dependentManagement.item2')}</li>
-            <li>{t('carAdminGuide.householdManagement.dependentManagement.item3')}</li>
-            <li>{t('carAdminGuide.householdManagement.dependentManagement.item4')}</li>
-            <li>{t('carAdminGuide.householdManagement.dependentManagement.item5')}</li>
-          </ul>
-
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.householdManagement.custodyTracking.title')}:</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('carAdminGuide.householdManagement.custodyTracking.item1')}</li>
-            <li>{t('carAdminGuide.householdManagement.custodyTracking.item2')}</li>
-            <li>{t('carAdminGuide.householdManagement.custodyTracking.item3')}</li>
-            <li>{t('carAdminGuide.householdManagement.custodyTracking.item4')}</li>
-          </ul>
-
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.householdManagement.succession.title')}:</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('carAdminGuide.householdManagement.succession.item1')}</li>
-            <li>{t('carAdminGuide.householdManagement.succession.item2')}</li>
-            <li>{t('carAdminGuide.householdManagement.succession.item3')}</li>
-          </ul>
-        </div>
+        <ul className="list-disc list-inside space-y-1 ml-4">
+          <li>{t('carAdminGuide.peopleInCare.what')}</li>
+          <li>{t('carAdminGuide.peopleInCare.noDocuments')}</li>
+          <li>{t('carAdminGuide.peopleInCare.moves')}</li>
+          <li>{t('carAdminGuide.peopleInCare.groupsGone')}</li>
+        </ul>
       </Card>
 
       {/* CAR Analytics */}
@@ -102,13 +72,9 @@ export function CARAdminGuide() {
             <li>{t('carAdminGuide.carAnalytics.addressStatus.item4')}</li>
           </ul>
 
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.carAnalytics.householdAnalytics.title')}:</h3>
+          <h3 className="font-semibold mt-4">{t('carAdminGuide.peopleInCare.analyticsTitle')}:</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>{t('carAdminGuide.carAnalytics.householdAnalytics.formation')}:</strong> {t('carAdminGuide.carAnalytics.householdAnalytics.formationDesc')}</li>
-            <li><strong>{t('carAdminGuide.carAnalytics.householdAnalytics.avgSize')}:</strong> {t('carAdminGuide.carAnalytics.householdAnalytics.avgSizeDesc')}</li>
-            <li><strong>{t('carAdminGuide.carAnalytics.householdAnalytics.verified')}:</strong> {t('carAdminGuide.carAnalytics.householdAnalytics.verifiedDesc')}</li>
-            <li><strong>{t('carAdminGuide.carAnalytics.householdAnalytics.dependentDist')}:</strong> {t('carAdminGuide.carAnalytics.householdAnalytics.dependentDistDesc')}</li>
-            <li><strong>{t('carAdminGuide.carAnalytics.householdAnalytics.memberRelations')}:</strong> {t('carAdminGuide.carAnalytics.householdAnalytics.memberRelationsDesc')}</li>
+            <li>{t('carAdminGuide.peopleInCare.analytics')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
@@ -264,14 +230,6 @@ export function CARAdminGuide() {
             <li>✅ {t('carAdminGuide.bestPractices.systemHealth.item4')}</li>
             <li>✅ {t('carAdminGuide.bestPractices.systemHealth.item5')}</li>
             <li>✅ {t('carAdminGuide.bestPractices.systemHealth.item6')}</li>
-          </ul>
-
-          <h3 className="font-semibold mt-4">{t('carAdminGuide.bestPractices.households.title')}:</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>✅ {t('carAdminGuide.bestPractices.households.item1')}</li>
-            <li>✅ {t('carAdminGuide.bestPractices.households.item2')}</li>
-            <li>✅ {t('carAdminGuide.bestPractices.households.item3')}</li>
-            <li>✅ {t('carAdminGuide.bestPractices.households.item4')}</li>
           </ul>
 
           <h3 className="font-semibold mt-4">{t('carAdminGuide.bestPractices.security.title')}:</h3>

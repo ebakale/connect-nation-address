@@ -263,21 +263,35 @@
       ]
     },
     "carRegistrationHousehold": {
-      "title": "CAR Registration, Household Management & Address Verification",
-      "context": "Pedro Martínez has his NAR address approved and now needs to declare it as his official residence (CAR). He also wants to register his household members including his spouse and two children, and request residency verification for legal purposes.",
-      "objective": "Declare a CAR address, create a household group with members and dependents, and request residency verification",
-      "presenterNotes": "CAR registration connects citizens to their addresses for government services. Household management enables family grouping with proper roles (head, member, dependent). The verification request system provides official proof of residence for legal, banking, and administrative purposes. Note how privacy controls give citizens power over their data visibility.",
+      "title": "CAR Registration, People in My Care & Address Verification",
+      "context": "Pedro Martínez has his NAR address approved and now needs to declare it as his official residence (CAR). He also wants to register the people in his care, his two children and his elderly mother, and request residency verification for legal purposes. His wife Carmen has her own account.",
+      "objective": "Declare a CAR address, add the people in his care, and request residency verification",
+      "presenterNotes": "CAR registration connects citizens to their addresses for government services. People in my care lets a citizen list children and others who depend on them: they live at the citizen's home and move with them, and no identity documents are asked for. The verification request system provides official proof of residence for legal, banking, and administrative purposes. Note how privacy controls give citizens power over their data visibility.",
       "actors": {
-        "citizen": { "role": "Citizen/Head of Household", "name": "Pedro Martínez" },
-        "spouse": { "role": "Spouse", "name": "Carmen Martínez" },
-        "verifier": { "role": "CAR Verifier", "name": "System Queue" }
+        "citizen": {
+          "role": "Citizen",
+          "name": "Pedro Martínez"
+        },
+        "spouse": {
+          "role": "Spouse",
+          "name": "Carmen Martínez"
+        },
+        "verifier": {
+          "role": "CAR Verifier",
+          "name": "System Queue"
+        }
       },
-      "modules": ["Citizen Dashboard", "My CAR Addresses", "Household Management", "Verification Requests"],
+      "modules": [
+        "Citizen Dashboard",
+        "My CAR Addresses",
+        "People in My Care",
+        "Verification Requests"
+      ],
       "steps": {
         "1": {
           "action": "Pedro logs into his citizen dashboard",
-          "screen": "UnifiedDashboard with citizen navigation showing My CAR Addresses, Household, Verification Requests",
-          "notes": "Point out the CAR-specific menu items available to citizens."
+          "screen": "Citizen app with the Addresses tab: My addresses, Requests, People in my care",
+          "notes": "Point out the CAR-specific views available to citizens."
         },
         "2": {
           "action": "He clicks \"My CAR Addresses\" in the sidebar",
@@ -305,54 +319,54 @@
           "notes": "Note: Self-declared status means awaiting verification."
         },
         "7": {
-          "action": "Pedro navigates to \"Household Management\"",
-          "screen": "HouseholdManagement component with \"Create Household\" option",
-          "notes": "Explain households group family members at same address."
+          "action": "Pedro opens Addresses → \"People in my care\"",
+          "screen": "PeopleInMyCare card, empty, with an \"Add a person\" button",
+          "notes": "Explain: children and others who depend on him live at his home and move with him."
         },
         "8": {
-          "action": "He clicks \"Create Household Group\"",
-          "screen": "CreateHouseholdDialog with household name, primary UAC fields",
-          "notes": "Show the household creation form."
+          "action": "He clicks \"Add a person\"",
+          "screen": "Dialog with full name, date of birth, gender, relationship and type",
+          "notes": "Point out that no identity documents are asked for."
         },
         "9": {
-          "action": "Pedro enters: Household Name: \"Martínez Family\", Primary Address: his CAR address",
-          "screen": "Form fields populated, Create button enabled",
-          "notes": "Point out automatic linking to CAR address."
+          "action": "Pedro enters his son: name, date of birth, Relationship: Child",
+          "screen": "Type set to \"Minor (Under 18)\" automatically from the date of birth",
+          "notes": "Under-18s are always minors; adults need a reason."
         },
         "10": {
-          "action": "Household created. Pedro is automatically set as \"Household Head\"",
-          "screen": "Household card with Pedro as head, \"Add Member\" and \"Add Dependent\" buttons",
-          "notes": "Explain the household head role and permissions."
+          "action": "He saves",
+          "screen": "His son appears with the badge \"Lives with you\"",
+          "notes": "The person gets Pedro's home address automatically."
         },
         "11": {
-          "action": "He clicks \"Add Member\" to add his spouse Carmen",
-          "screen": "AddMemberDialog with person search or email invite",
-          "notes": "Members must have their own accounts to be added."
+          "action": "Pedro adds his daughter the same way",
+          "screen": "Two children listed, both \"Lives with you\"",
+          "notes": "Ages are shown next to the relationship."
         },
         "12": {
-          "action": "Pedro enters Carmen's email for invitation",
-          "screen": "Email invitation form with relationship selector: Spouse",
-          "notes": "Show relationship types: Spouse, Parent, Sibling, etc."
+          "action": "He adds his mother: type \"Elderly Parent\", reason \"Lives with us and needs care\"",
+          "screen": "The form asks for a reason because she is an adult",
+          "notes": "Adults in someone's care need a reason; students also an end date."
         },
         "13": {
-          "action": "Invitation sent. He now clicks \"Add Dependent\" for children",
-          "screen": "AddDependentDialog with dependent information form",
-          "notes": "Dependents are minors or adults without their own accounts."
+          "action": "Pedro checks the list",
+          "screen": "Three people in his care, all living with him",
+          "notes": "Carmen is not listed: adults with their own account declare their own home."
         },
         "14": {
-          "action": "Pedro adds first child: Name, DOB, Relationship: Son",
-          "screen": "Dependent form with full_name, date_of_birth, relationship_to_guardian",
-          "notes": "Explain dependent types: Minor, Adult Dependent, Elderly Dependent."
+          "action": "Carmen, in her own account, declares the same home address",
+          "screen": "Carmen's My addresses showing the Martínez home",
+          "notes": "Each adult manages their own addresses."
         },
         "15": {
-          "action": "He adds dependent type: \"Minor\" and saves",
-          "screen": "Success message, dependent appears in household member list",
-          "notes": "Point out guardian relationship is recorded."
+          "action": "Pedro reads the note under the list",
+          "screen": "\"When you move home, everyone here who lives with you moves too\"",
+          "notes": "If Pedro moves, the children and his mother move with him the same day; their history keeps the old home."
         },
         "16": {
-          "action": "Pedro repeats for second child (Daughter)",
-          "screen": "Household now shows 2 dependents, 1 pending member (Carmen)",
-          "notes": "Show the complete household structure."
+          "action": "He opens the edit dialog for his son",
+          "screen": "Edit form with the same fields; Remove from my care button on the list",
+          "notes": "Removing someone stops them moving with Pedro; their address history stays."
         },
         "17": {
           "action": "He navigates to \"Verification Requests\" to request residency verification",
@@ -377,10 +391,10 @@
       },
       "outcomes": [
         "Pedro has declared his official residence (CAR) linked to verified NAR address",
-        "Household \"Martínez Family\" created with 4 members: Pedro (head), Carmen (pending), 2 children (dependents)",
-        "Carmen will receive invitation to join household when she logs in",
+        "Three people in his care (two children and his mother) live at his home address",
+        "Carmen manages her own address from her own account",
         "Residency verification request submitted for legal purposes",
-        "All family members can be located via household address for government services"
+        "If Pedro moves, the people in his care who live with him move too"
       ]
     },
     "passportDeliveryCar": {

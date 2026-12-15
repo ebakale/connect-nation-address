@@ -1426,8 +1426,17 @@
   "unknownUser": "Usuario Desconocido",
   "unknownEmail": "Correo Desconocido",
   "carInsights": {
+    "peopleInCare": "Personas a cargo",
+    "peopleInCareDesc": "Hijos y otras personas que un ciudadano ha registrado a su cargo. Viven en el domicilio del ciudadano y se mudan con él.",
+    "guardians_one": "{{count}} ciudadano a cargo",
+    "guardians_other": "{{count}} ciudadanos a cargo",
+    "guardiansLabel": "Ciudadanos con personas a cargo",
+    "avgPerGuardian": "Promedio por ciudadano",
+    "avgPerGuardianHint": "Personas a cargo por ciudadano con personas a cargo",
+    "inCareNow": "A cargo ahora",
+    "noLongerInCare": "Ya no a cargo",
     "title": "Analíticas CAR",
-    "description": "Adopción de direcciones ciudadanas y analíticas de hogares",
+    "description": "Adopción de direcciones ciudadanas y personas a cargo",
     "fetchError": "Error al cargar datos de analíticas CAR",
     "noData": "No hay datos CAR disponibles",
     "selfDeclared": "Auto-declarado",
@@ -1464,7 +1473,7 @@
     "activeDependents": "Dependientes Activos",
     "avgPerHousehold": "Promedio por Hogar",
     "membersByRelationship": "Miembros por Relación",
-    "dependentsByType": "Dependientes por Tipo",
+    "dependentsByType": "Personas a cargo por tipo",
     "relationships": {
       "head": "Jefe",
       "spouse": "Cónyuge",
@@ -1573,6 +1582,15 @@
   },
   "search": "Buscar",
   "carAdminGuide": {
+    "peopleInCare": {
+      "title": "Personas a cargo de un ciudadano",
+      "what": "Los ciudadanos indican los hijos y otras personas que dependen de ellos (menores, estudiantes adultos, adultos con discapacidad, padres mayores) en Direcciones → Personas a mi cargo. Viven en el domicilio del ciudadano.",
+      "noDocuments": "Solo se registran el nombre, la fecha de nacimiento, el parentesco y, para adultos, el motivo. Ya no se piden números de identidad (partida de nacimiento, tarjeta sanitaria, certificado de discapacidad, números escolares o universitarios); los guardados antes se borraron.",
+      "moves": "Cuando un ciudadano se muda, las personas a su cargo que vivían con él se mudan también (origen \"GUARDIAN_MOVED\"); quienes viven en otro lugar se quedan donde están.",
+      "groupsGone": "Los grupos de hogar (hogares con nombre, miembros, cabezas de familia, custodia y sucesión) ya no se usan. Sus datos se conservan en la base de datos, sin uso.",
+      "analyticsTitle": "Personas a cargo",
+      "analytics": "Cuántas personas están a cargo de alguien, por tipo; cuántos ciudadanos tienen personas a cargo y el promedio por ciudadano."
+    },
     "title": "Guía del administrador CAR",
     "subtitle": "Guía completa para administrar el Repositorio de Direcciones Ciudadanas",
     "systemAdminNote": "Para la gestión de permisos y los cambios de configuración del sistema, contacte con el administrador del sistema.",

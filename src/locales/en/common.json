@@ -663,7 +663,7 @@
       "mine": "My addresses",
       "requests": "Requests",
       "saved": "Saved places",
-      "household": "Household",
+      "household": "People in my care",
       "businesses": "Businesses",
       "search": "Search",
       "history": "History"
@@ -673,7 +673,7 @@
     "addAddressHint": "Work, a second home or a temporary residence",
     "addressRequests": "Address requests",
     "verificationRequests": "Residency verification",
-    "householdNeedsHome": "Add a home address first to manage your household.",
+    "householdNeedsHome": "Add your home address first: the people in your care live there with you.",
     "accountViews": {
       "profile": "Profile",
       "notifications": "Notifications",

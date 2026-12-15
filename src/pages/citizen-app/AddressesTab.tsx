@@ -17,7 +17,7 @@ import { SavedLocationsManager } from '@/components/SavedLocationsManager';
 import { AddSecondaryAddressForm } from '@/components/AddSecondaryAddressForm';
 import { SetPrimaryAddressForm } from '@/components/SetPrimaryAddressForm';
 import { AddressHistoryPanel } from '@/components/AddressHistoryPanel';
-import { HouseholdManagement } from '@/components/HouseholdManagement';
+import { PeopleInMyCare } from '@/components/PeopleInMyCare';
 import MyBusinesses from '@/pages/MyBusinesses';
 import type { CitizenAddress } from '@/types/car';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
@@ -118,7 +118,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
 
         <FilterContent value="household">
           {app.primaryAddress ? (
-            <HouseholdManagement />
+            <PeopleInMyCare />
           ) : (
             <ActionRow icon={Home} title={t('citizenApp.findOrRegister')} hint={t('citizenApp.householdNeedsHome')} onClick={app.openAddressFlow} />
           )}
