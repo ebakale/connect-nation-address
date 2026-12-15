@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { localAuth, LocalSession, LocalUser } from '@/lib/localAuth';
 import { toast } from 'sonner';
 
@@ -42,7 +43,7 @@ export const useLocalAuth = () => {
       const { user, error } = await localAuth.signUp(email, password, role, profile);
       if (error) throw error;
       
-      toast.success('Account created successfully!');
+      toast.success(i18n.t('common:notices.accountCreated'));
       return { user, error: null };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to create account';
@@ -56,7 +57,7 @@ export const useLocalAuth = () => {
       const { session, error } = await localAuth.signIn(email, password);
       if (error) throw error;
       
-      toast.success(`Welcome back, ${session?.user.profile.display_name}!`);
+      toast.success(i18n.t('common:notices.welcomeBack', { name: session?.user.profile.display_name }));
       return { session, error: null };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to sign in';
@@ -70,7 +71,7 @@ export const useLocalAuth = () => {
       const { error } = await localAuth.signOut();
       if (error) throw error;
       
-      toast.success('Signed out successfully');
+      toast.success(i18n.t('common:notices.signedOut'));
       return { error: null };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to sign out';

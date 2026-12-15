@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,8 +125,8 @@ export const ProvinceManagement = () => {
     } catch (error: any) {
       console.error("Error saving province:", error);
       toast({
-        title: "Error",
-        description: error.message || "Failed to save province",
+        title: i18n.t('common:notices.errorTitle'),
+        description: error.message || i18n.t('common:notices.provinceSaveFailed'),
         variant: "destructive"
       });
     } finally {
@@ -147,14 +148,14 @@ export const ProvinceManagement = () => {
 
       setProvinces(provinces.filter(p => p.id !== provinceId));
       toast({
-        title: "Success",
-        description: "Province deleted successfully"
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.provinceDeleted')
       });
     } catch (error: any) {
       console.error("Error deleting province:", error);
       toast({
-        title: "Error",
-        description: error.message || "Failed to delete province",
+        title: i18n.t('common:notices.errorTitle'),
+        description: error.message || i18n.t('common:notices.provinceDeleteFailed'),
         variant: "destructive"
       });
     } finally {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import i18n from '@/i18n/config';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
@@ -31,8 +32,8 @@ export default function CameraCapture({ onCapture, onClose }: CameraCaptureProps
         console.error("Camera error", e);
         setError("Unable to access camera. Please check permissions or use Upload.");
         toast({
-          title: "Camera unavailable",
-          description: "We couldn't access your camera. You can still upload a photo.",
+          title: i18n.t('common:notices.cameraUnavailableTitle'),
+          description: i18n.t('common:notices.cameraUnavailable'),
           variant: "destructive",
         });
       }

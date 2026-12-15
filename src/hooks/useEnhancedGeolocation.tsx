@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import i18n from '@/i18n/config';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
 import { offlineStorage } from '@/lib/offlineStorage';
@@ -73,7 +74,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
         const permission = await Geolocation.requestPermissions();
         if (permission.location !== 'granted') {
           setError('Location permission denied');
-          toast.error('Location access is required for this feature');
+          toast.error(i18n.t('common:notices.locationNeeded'));
           return false;
         }
         return true;
@@ -82,7 +83,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
       // Web platform
       if (!('geolocation' in navigator)) {
         setError('Geolocation is not supported by this browser');
-        toast.error('Geolocation is not supported by this browser');
+        toast.error(i18n.t('common:notices.locationUnsupported'));
         return false;
       }
 
@@ -93,7 +94,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
           // so only an explicit 'denied' should block us here.
           if (permission.state === 'denied') {
             setError('Location permission denied');
-            toast.error('Location access is blocked. Enable it in your browser site settings.');
+            toast.error(i18n.t('common:notices.locationBlocked'));
             return false;
           }
         } catch {
@@ -167,7 +168,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
       setLocation(locationData);
       await cacheLocation(locationData);
       
-      toast.success('Location updated successfully');
+      toast.success(i18n.t('common:notices.locationSaved'));
       return locationData;
 
     } catch (error: any) {
@@ -260,7 +261,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
       }
 
       setWatchId(id);
-      toast.success('Location tracking started');
+      toast.success(i18n.t('common:notices.trackingOn'));
       
     } catch (error) {
       console.error('Failed to start tracking:', error);
@@ -282,7 +283,7 @@ export const useEnhancedGeolocation = (options: LocationOptions = {}) => {
       
       setWatchId(null);
       setTracking(false);
-      toast.success('Location tracking stopped');
+      toast.success(i18n.t('common:notices.trackingOff'));
       
     } catch (error) {
       console.error('Failed to stop tracking:', error);

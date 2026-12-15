@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import i18n from '@/i18n/config';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -29,7 +30,7 @@ export const SendUnitMessageDialog: React.FC<SendUnitMessageDialogProps> = ({
 
   const handleSendMessage = async () => {
     if (!message.trim()) {
-      toast.error("Please enter a message");
+      toast.error(i18n.t('common:notices.messageEmpty'));
       return;
     }
 
@@ -51,12 +52,12 @@ export const SendUnitMessageDialog: React.FC<SendUnitMessageDialogProps> = ({
 
       if (error) throw error;
 
-      toast.success("Message sent to dispatch successfully");
+      toast.success(i18n.t('common:notices.messageSent'));
       setMessage('');
       setOpen(false);
     } catch (error) {
       console.error('Error sending message:', error);
-      toast.error("Failed to send message");
+      toast.error(i18n.t('common:notices.messageFailed'));
     } finally {
       setLoading(false);
     }

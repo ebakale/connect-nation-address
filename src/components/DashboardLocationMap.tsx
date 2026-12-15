@@ -1,5 +1,6 @@
 /// <reference types="google.maps" />
 import React, { useEffect, useRef, useState } from 'react';
+import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -298,7 +299,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
       if (error) throw error;
 
       if (!data) {
-        toast({ title: 'Address not found', description: 'No address details found for this UAC.' });
+        toast({ title: i18n.t('common:notices.addressNotFoundTitle'), description: i18n.t('common:notices.addressNotFound') });
         return;
       }
 
@@ -323,7 +324,7 @@ const DashboardLocationMap: React.FC<DashboardLocationMapProps> = ({
       setIsDetailOpen(true);
     } catch (err) {
       console.error('Failed to load address details:', err);
-      toast({ title: 'Error', description: 'Failed to load address details. Please try again.' });
+      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.addressLoadFailed') });
     }
   };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import i18n from '@/i18n/config';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -177,8 +178,8 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
     } catch (error) {
       console.error('Error fetching backup notifications:', error);
       toast({
-        title: "Error",
-        description: "Failed to load backup notifications",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.backupLoadFailed'),
         variant: "destructive",
       });
     } finally {

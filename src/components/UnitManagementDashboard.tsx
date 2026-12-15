@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -236,8 +237,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
       });
 
       toast({
-        title: "Success",
-        description: `Unit ${newUnit.unit_code} created successfully${userCity ? ` for ${userCity}` : ''}`
+        title: i18n.t('common:notices.doneTitle'),
+        description: userCity ? i18n.t('common:notices.unitCreatedIn', { code: newUnit.unit_code, city: userCity }) : i18n.t('common:notices.unitCreated', { code: newUnit.unit_code })
       });
     } catch (error) {
       console.error('Error creating unit:', error);
@@ -282,7 +283,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
       const leadStatus = (assignmentData.is_lead || shouldBeLead) ? ' as Unit Lead' : '';
 
       toast({
-        title: "Success",
+        title: i18n.t('common:notices.doneTitle'),
         description: `${roleTitle} assigned to unit successfully${leadStatus}`
       });
     } catch (error) {

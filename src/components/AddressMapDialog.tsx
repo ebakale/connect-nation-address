@@ -1,5 +1,6 @@
 /// <reference types="google.maps" />
 import { useEffect, useRef, useState } from "react";
+import i18n from '@/i18n/config';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,7 +90,7 @@ export function AddressMapDialog({ isOpen, onClose, address }: AddressMapDialogP
         const marker = new google.maps.Marker({
           position: { lat: address.latitude, lng: address.longitude },
           map: map.current,
-          title: 'Address Location',
+          title: i18n.t('common:notices.addressPinTitle'),
           icon: {
             url: `data:image/svg+xml,${encodeURIComponent(`
               <svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">

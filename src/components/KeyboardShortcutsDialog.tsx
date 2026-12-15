@@ -1,7 +1,9 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Keyboard } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
+// description and category are keys under common:shortcuts
 interface Shortcut {
   keys: string[];
   description: string;
@@ -9,10 +11,10 @@ interface Shortcut {
 }
 
 const shortcuts: Shortcut[] = [
-  { keys: ['Ctrl', 'K'], description: 'Open global search', category: 'Navigation' },
-  { keys: ['Ctrl', 'N'], description: 'New address request', category: 'Navigation' },
-  { keys: ['Ctrl', '/'], description: 'Show this help', category: 'General' },
-  { keys: ['Esc'], description: 'Close dialog / cancel', category: 'General' },
+  { keys: ['Ctrl', 'K'], description: 'search', category: 'navigation' },
+  { keys: ['Ctrl', 'N'], description: 'newRequest', category: 'navigation' },
+  { keys: ['Ctrl', '/'], description: 'help', category: 'general' },
+  { keys: ['Esc'], description: 'close', category: 'general' },
 ];
 
 interface KeyboardShortcutsDialogProps {
@@ -21,6 +23,7 @@ interface KeyboardShortcutsDialogProps {
 }
 
 export function KeyboardShortcutsDialog({ open, onOpenChange }: KeyboardShortcutsDialogProps) {
+  const { t } = useTranslation('common');
   const categories = [...new Set(shortcuts.map((s) => s.category))];
 
   return (
@@ -29,10 +32,10 @@ export function KeyboardShortcutsDialog({ open, onOpenChange }: KeyboardShortcut
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Keyboard className="h-5 w-5" />
-            Keyboard Shortcuts
+            {t('common:shortcuts.title')}
           </DialogTitle>
           <DialogDescription>
-            Speed up your workflow with these shortcuts.
+            {t('common:shortcuts.intro')}
           </DialogDescription>
         </DialogHeader>
 
@@ -40,7 +43,7 @@ export function KeyboardShortcutsDialog({ open, onOpenChange }: KeyboardShortcut
           {categories.map((category) => (
             <div key={category}>
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
-                {category}
+                {t(`common:shortcuts.${category}`)}
               </p>
               <div className="space-y-2">
                 {shortcuts
@@ -50,7 +53,7 @@ export function KeyboardShortcutsDialog({ open, onOpenChange }: KeyboardShortcut
                       key={shortcut.description}
                       className="flex items-center justify-between py-1.5"
                     >
-                      <span className="text-sm">{shortcut.description}</span>
+                      <span className="text-sm">{t(`common:shortcuts.${shortcut.description}`)}</span>
                       <div className="flex items-center gap-1">
                         {shortcut.keys.map((key) => (
                           <Badge

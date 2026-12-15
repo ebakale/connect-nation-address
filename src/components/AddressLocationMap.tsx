@@ -1,5 +1,6 @@
 /// <reference types="google.maps" />
 import React, { useEffect, useRef, useState } from 'react';
+import i18n from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { X, Satellite, Map as MapIcon, ExternalLink, Maximize2 } from 'lucide-react';
 import { 
@@ -88,7 +89,7 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
         const marker = new google.maps.Marker({
           position: { lat: latitude, lng: longitude },
           map: map.current,
-          title: 'Requested Address',
+          title: i18n.t('common:notices.requestedPinTitle'),
           icon: {
             url: `data:image/svg+xml,${encodeURIComponent(`
               <svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,7 @@
 /// <reference types="google.maps" />
 import { fetchApiKey, loadGoogleMaps } from '@/services/googleMapsService';
 
+import i18n from '@/i18n/config';
 // Unified map configuration
 export const MAP_CONFIG = {
   // Default map settings
@@ -100,7 +101,7 @@ export const createCurrentLocationMarker = (
   return new google.maps.Marker({
     position,
     map,
-    title: 'Your Location',
+    title: i18n.t('common:notices.yourPinTitle'),
     icon: {
       url: `data:image/svg+xml,${encodeURIComponent(`
         <svg width="${MAP_CONFIG.markers.currentLocationSize}" height="${MAP_CONFIG.markers.currentLocationSize}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

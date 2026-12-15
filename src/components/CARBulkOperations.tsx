@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -64,14 +65,14 @@ export function CARBulkOperations() {
       ));
       
       toast({
-        title: "Success",
-        description: "Auto-verification process completed"
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.autoVerifyDone')
       });
     } catch (error) {
       console.error('Error starting auto-verification:', error);
       toast({
-        title: "Error",
-        description: "Failed to start auto-verification",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.autoVerifyFailed'),
         variant: "destructive"
       });
     } finally {
@@ -108,14 +109,14 @@ export function CARBulkOperations() {
       ));
       
       toast({
-        title: "Success",
-        description: "Quality metrics updated successfully"
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.qualityUpdated')
       });
     } catch (error) {
       console.error('Error updating metrics:', error);
       toast({
-        title: "Error",
-        description: "Failed to update quality metrics",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.qualityUpdateFailed'),
         variant: "destructive"
       });
     } finally {
@@ -194,14 +195,14 @@ export function CARBulkOperations() {
       ));
       
       toast({
-        title: "Success",
-        description: `Exported ${data.length} records to CSV`
+        title: i18n.t('common:notices.doneTitle'),
+        description: i18n.t('common:notices.exported', { count: data.length })
       });
     } catch (error) {
       console.error('Error exporting data:', error);
       toast({
-        title: "Error",
-        description: "Failed to export CAR data",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.carExportFailed'),
         variant: "destructive"
       });
     } finally {

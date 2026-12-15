@@ -1,4 +1,35 @@
 {
+  "statusDialog": {
+    "status": {
+      "reported": "Reportado",
+      "dispatched": "Despachado",
+      "en_route": "En camino",
+      "on_scene": "En el lugar",
+      "investigating": "Investigando",
+      "resolved": "Resuelto",
+      "closed": "Cerrado"
+    },
+    "help": {
+      "reported": "Se ha informado del incidente",
+      "dispatched": "Se han asignado unidades",
+      "en_route": "Las unidades van en camino",
+      "on_scene": "Las unidades han llegado",
+      "investigating": "Investigación en curso",
+      "resolved": "El incidente se ha resuelto",
+      "closed": "El incidente está cerrado"
+    },
+    "titleDone": "Estado del incidente (terminado)",
+    "title": "Actualizar estado del incidente",
+    "intro": "Cambie el estado del incidente y añada una nota breve para el registro.",
+    "newStatus": "Nuevo estado",
+    "pickStatus": "Elija el nuevo estado",
+    "lockedLine": "Este incidente está resuelto y no se puede cambiar.",
+    "lockedHelp": "Pida a un supervisor que lo reabra si hace falta.",
+    "note": "Nota",
+    "notePlaceholder": "Qué cambió y qué se hizo",
+    "saving": "Guardando…",
+    "save": "Actualizar estado"
+  },
   "incidentsShown": "{{shown}} de {{total}} incidentes",
   "title": "Reportar Emergencia",
   "emergency": "Emergencia",

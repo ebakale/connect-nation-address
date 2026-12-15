@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -120,8 +121,8 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
   const importUsers = async () => {
     if (!csvContent.trim()) {
       toast({
-        title: "Error",
-        description: "Please paste CSV content or upload a file",
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.csvEmpty'),
         variant: "destructive"
       });
       return;
@@ -130,8 +131,8 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
     const users = parseCSV(csvContent);
     if (users.length === 0) {
       toast({
-        title: "Error", 
-        description: "No valid users found in CSV",
+        title: i18n.t('common:notices.errorTitle'), 
+        description: i18n.t('common:notices.csvNoUsers'),
         variant: "destructive"
       });
       return;
@@ -140,7 +141,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
     const validationErrors = validateUsers(users);
     if (validationErrors.length > 0) {
       toast({
-        title: "Validation Errors",
+        title: i18n.t('common:notices.csvErrorsTitle'),
         description: validationErrors.slice(0, 3).join('. ') + (validationErrors.length > 3 ? `... and ${validationErrors.length - 3} more` : ''),
         variant: "destructive"
       });
@@ -208,7 +209,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
     const failureCount = results.length - successCount;
 
     toast({
-      title: "Import Complete",
+      title: i18n.t('common:notices.importDoneTitle'),
       description: `${successCount} users created successfully. ${failureCount} failed.`,
       variant: successCount > 0 ? "default" : "destructive"
     });
@@ -220,8 +221,8 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
 
     if (!file.name.endsWith('.csv')) {
       toast({
-        title: "Invalid File",
-        description: "Please upload a CSV file",
+        title: i18n.t('common:notices.badFileTitle'),
+        description: i18n.t('common:notices.csvOnly'),
         variant: "destructive"
       });
       return;

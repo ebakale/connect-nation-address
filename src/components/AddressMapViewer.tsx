@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import i18n from '@/i18n/config';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
@@ -42,7 +43,7 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     toast({
-      title: "Copied to clipboard",
+      title: i18n.t('common:notices.copiedTitle'),
       description: `${label} has been copied to your clipboard`,
     });
   };
@@ -224,8 +225,8 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
               highlightUac={address.uac}
               onLocationSelect={(location) => {
                 toast({
-                  title: "Address Selected",
-                  description: `Selected ${location.uac}`,
+                  title: i18n.t('common:notices.addressPickedTitle'),
+                  description: i18n.t('common:notices.addressPicked', { code: location.uac }),
                 });
               }}
             />

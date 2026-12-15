@@ -1,4 +1,35 @@
 {
+  "statusDialog": {
+    "status": {
+      "reported": "Reported",
+      "dispatched": "Dispatched",
+      "en_route": "En route",
+      "on_scene": "On scene",
+      "investigating": "Investigating",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "help": {
+      "reported": "Incident has been reported",
+      "dispatched": "Units have been assigned",
+      "en_route": "Units are on their way",
+      "on_scene": "Units have arrived",
+      "investigating": "Investigation under way",
+      "resolved": "Incident has been resolved",
+      "closed": "Incident is closed"
+    },
+    "titleDone": "Incident status (finished)",
+    "title": "Update incident status",
+    "intro": "Change the incident status and add a short note for the record.",
+    "newStatus": "New status",
+    "pickStatus": "Choose the new status",
+    "lockedLine": "This incident is resolved and cannot be changed.",
+    "lockedHelp": "Ask a supervisor if it needs reopening.",
+    "note": "Note",
+    "notePlaceholder": "What changed, and what was done",
+    "saving": "Saving…",
+    "save": "Update status"
+  },
   "incidentsShown": "{{shown}} of {{total}} incidents",
   "title": "Report Emergency",
   "emergency": "Emergency",

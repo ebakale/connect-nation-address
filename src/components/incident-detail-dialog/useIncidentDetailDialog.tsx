@@ -1,6 +1,7 @@
 // State, data loading and actions for IncidentDetailDialog.
 // Part of IncidentDetailDialog (../IncidentDetailDialog.tsx).
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -440,7 +441,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
       loadIncidentLogs();
     } catch (error) {
       console.error('Error marking incident complete:', error);
-      toast.error('Failed to mark incident as complete');
+      toast.error(i18n.t('common:notices.incidentCompleteFailed'));
     }
   };
 
@@ -463,11 +464,11 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
 
   const handleDispatchIncident = async () => {
     if (!dispatchingUnit.trim()) {
-      toast.error('Please select a unit to dispatch');
+      toast.error(i18n.t('common:notices.pickUnit'));
       return;
     }
     if (incident.status === 'resolved' || incident.status === 'closed') {
-      toast.error('Cannot dispatch units to a resolved/closed incident');
+      toast.error(i18n.t('common:notices.dispatchClosed'));
       return;
     }
 
@@ -527,7 +528,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
         })
         .eq('id', incident.id);
 
-      toast.success(`Unit ${unitData.unit_name} (${unitCode}) dispatched to incident`);
+      toast.success(i18n.t('common:notices.unitDispatched', { name: unitData.unit_name, code: unitCode }));
       setDispatchingUnit('');
       
       // Trigger refresh of incident data

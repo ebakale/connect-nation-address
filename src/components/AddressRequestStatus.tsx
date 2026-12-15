@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -130,8 +131,8 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
     } catch (error) {
       console.error('Error fetching address requests:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to fetch address requests',
+        title: i18n.t('common:notices.errorTitle'),
+        description: i18n.t('common:notices.requestsLoadFailed'),
         variant: "destructive",
       });
     } finally {

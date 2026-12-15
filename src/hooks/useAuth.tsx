@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import i18n from '@/i18n/config';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from "sonner";
@@ -81,9 +82,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     if (error) {
-      toast.error("Sign Up Error: " + error.message);
+      toast.error(i18n.t('common:notices.signUpFailed', { reason: error.message }));
     } else {
-      toast.success("Please check your email to confirm your account.");
+      toast.success(i18n.t('common:notices.checkEmail'));
     }
 
     return { error };
@@ -98,16 +99,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (error) {
       // Provide more specific error messages
       if (error.message.includes('Invalid login credentials')) {
-        toast.error("Invalid email or password. Please check your credentials and try again.");
+        toast.error(i18n.t('common:notices.badLogin'));
       } else if (error.message.includes('Email not confirmed')) {
-        toast.error("Please confirm your email address before signing in. Check your inbox for the confirmation link.");
+        toast.error(i18n.t('common:notices.confirmEmailFirst'));
       } else if (error.message.includes('User not found')) {
-        toast.error("No account found with this email address. Please sign up first.");
+        toast.error(i18n.t('common:notices.noAccount'));
       } else {
-        toast.error("Sign In Error: " + error.message);
+        toast.error(i18n.t('common:notices.signInFailed', { reason: error.message }));
       }
     } else {
-      toast.success("Successfully signed in!");
+      toast.success(i18n.t('common:notices.signedIn'));
     }
 
     return { error };
@@ -119,7 +120,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       await supabase.auth.signOut({ scope: 'global' });
     } catch (error: any) {
       if (!/auth session missing/i.test(error?.message) && !/session_not_found/i.test(error?.message)) {
-        toast.error("Sign Out Error: " + (error?.message ?? 'Unknown error'));
+        toast.error(i18n.t('common:notices.signOutFailed', { reason: error?.message ?? '' }));
       }
     } finally {
       // Hard clear local token to prevent auto re-login
@@ -137,7 +138,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     if (error) {
-      toast.error("Google Sign In Error: " + error.message);
+      toast.error(i18n.t('common:notices.googleFailed', { reason: error.message }));
     }
 
     return { error };
@@ -149,9 +150,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     if (error) {
-      toast.error("Password Reset Error: " + error.message);
+      toast.error(i18n.t('common:notices.resetFailed', { reason: error.message }));
     } else {
-      toast.success("Password reset instructions sent to your email.");
+      toast.success(i18n.t('common:notices.resetSent'));
     }
 
     return { error };

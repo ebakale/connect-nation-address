@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -76,7 +77,7 @@ export const IntegrationAPIManager = () => {
       console.error('Error fetching API keys:', error);
       toast({
         title: t('common:error'),
-        description: 'Failed to load API keys',
+        description: i18n.t('common:notices.apiKeysLoadFailed'),
         variant: 'destructive',
       });
     } finally {
