@@ -1,5 +1,29 @@
 {
+  "loadingFlaggedAddresses": "Cargando direcciones marcadas...",
+  "unableToLoadFlaggedAddresses": "No se pudieron cargar las direcciones marcadas",
   "verifyTools": {
+    "messages": {
+      "statusUpdated": "Estado actualizado",
+      "nowPublic": "La dirección ahora es pública",
+      "nowPrivate": "La dirección ahora es privada",
+      "statusFailed": "No se pudo actualizar el estado",
+      "flagManuallyTitle": "Análisis hecho: hace falta revisión manual",
+      "flagManuallyBody": "La comprobación encontró problemas ({{score}} %), pero la dirección no se pudo marcar automáticamente. Márquela para revisión.",
+      "autoFlaggedTitle": "Dirección marcada para revisión",
+      "autoFlaggedBody": "Puntuación baja ({{score}} %). La dirección se ha marcado para que una persona la revise.",
+      "analysisDoneTitle": "Comprobación de coordenadas hecha",
+      "analysisDoneBody": "Puntuación {{score}} %, precisión ±{{meters}} m",
+      "analysisFailedTitle": "La comprobación falló",
+      "analysisFailedBody": "No se pudieron comprobar las coordenadas. Inténtelo de nuevo.",
+      "verifiedTitle": "Dirección verificada",
+      "verifiedBody": "La dirección ha sido verificada.",
+      "verifyFailed": "No se pudo verificar la dirección",
+      "flaggedTitle": "Dirección marcada",
+      "flaggedBody": "La dirección se ha marcado para revisión.",
+      "flagFailed": "No se pudo marcar la dirección",
+      "resetTitle": "Borrado",
+      "resetBody": "Se han borrado los resultados de la comprobación."
+    },
     "precision": "Precisión",
     "confidence": {
       "high": "Alta",

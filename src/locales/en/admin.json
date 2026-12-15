@@ -1,5 +1,29 @@
 {
+  "noAddressesFound": "No addresses found",
+  "loadingFlaggedAddresses": "Loading flagged addresses...",
   "verifyTools": {
+    "messages": {
+      "statusUpdated": "Status updated",
+      "nowPublic": "The address is now public",
+      "nowPrivate": "The address is now private",
+      "statusFailed": "Could not update the status",
+      "flagManuallyTitle": "Analysis done: manual review needed",
+      "flagManuallyBody": "The check found problems ({{score}}%), but the address could not be flagged automatically. Please flag it for review.",
+      "autoFlaggedTitle": "Address flagged for review",
+      "autoFlaggedBody": "Low score ({{score}}%). The address has been flagged for a person to review.",
+      "analysisDoneTitle": "Coordinate check done",
+      "analysisDoneBody": "Score {{score}}%, precision ±{{meters}} m",
+      "analysisFailedTitle": "Check failed",
+      "analysisFailedBody": "Could not check the coordinates. Please try again.",
+      "verifiedTitle": "Address verified",
+      "verifiedBody": "The address has been verified.",
+      "verifyFailed": "Could not verify the address",
+      "flaggedTitle": "Address flagged",
+      "flaggedBody": "The address has been flagged for review.",
+      "flagFailed": "Could not flag the address",
+      "resetTitle": "Cleared",
+      "resetBody": "The check results have been cleared."
+    },
     "precision": "Precision",
     "confidence": {
       "high": "High",

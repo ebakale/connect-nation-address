@@ -112,7 +112,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
     } catch (error) {
       console.error('Failed to load pending addresses:', error);
       toast({
-        title: t('admin:error'),
+        title: t('common:error'),
         description: t('admin:unableToLoadAddresses'),
         variant: "destructive",
       });
@@ -170,7 +170,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
     } catch (error) {
       console.error('Failed to load flagged addresses:', error);
       toast({
-        title: t('admin:error'),
+        title: t('common:error'),
         description: t('admin:unableToLoadFlaggedAddresses'),
         variant: "destructive",
       });
@@ -240,7 +240,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
       if (error) throw error;
 
       toast({
-        title: t('admin:success'),
+        title: t('common:success'),
         description: t('admin:successVerificationSaved'),
       });
 
@@ -248,7 +248,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
     } catch (error) {
       console.error('Failed to save verification record:', error);
       toast({
-        title: t('admin:error'),
+        title: t('common:error'),
         description: t('admin:errorVerificationFailed'),
         variant: "destructive",
       });
@@ -266,7 +266,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
       if (error) throw error;
 
       toast({
-        title: t('admin:success'),
+        title: t('common:success'),
         description: `${addressIds.length} ${verified ? t('admin:addressesVerifiedSuccessfully') : t('admin:addressesRejectedSuccessfully')}`,
       });
 
@@ -277,7 +277,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
     } catch (error) {
       console.error('Bulk verification failed:', error);
       toast({
-        title: t('admin:error'),
+        title: t('common:error'),
         description: t('admin:bulkVerificationFailed'),
         variant: "destructive",
       });
@@ -512,7 +512,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                         } catch (error) {
                           console.error('Verification failed:', error);
                           toast({
-                            title: t('admin:error'),
+                            title: t('common:error'),
                             description: t('admin:failedToVerifyAddress'),
                             variant: "destructive",
                           });
@@ -549,7 +549,7 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                         } catch (error) {
                           console.error('Rejection failed:', error);
                           toast({
-                            title: t('admin:error'),
+                            title: t('common:error'),
                             description: t('admin:failedToRejectAddress'),
                             variant: "destructive",
                           });
@@ -575,8 +575,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                           if (error) throw error;
 
                           toast({
-                            title: "Status Updated",
-                            description: `Address is now ${!selectedAddress.public ? 'public' : 'private'}`,
+                            title: t('admin:verifyTools.messages.statusUpdated'),
+                            description: !selectedAddress.public ? t('admin:verifyTools.messages.nowPublic') : t('admin:verifyTools.messages.nowPrivate'),
                           });
 
                           // Update selected address state
@@ -587,8 +587,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                         } catch (error) {
                           console.error('Status update failed:', error);
                           toast({
-                            title: "Error",
-                            description: "Failed to update status",
+                            title: t('common:error'),
+                            description: t('admin:verifyTools.messages.statusFailed'),
                             variant: "destructive",
                           });
                         }
@@ -707,28 +707,28 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                                   if (flagError) {
                                     console.error('Failed to flag address:', flagError);
                                     toast({
-                                      title: "Analysis Complete - Manual Review Required",
-                                      description: `${data.overallScore}% accuracy detected issues. Please manually flag for review.`,
+                                      title: t('admin:verifyTools.messages.flagManuallyTitle'),
+                                      description: t('admin:verifyTools.messages.flagManuallyBody', { score: data.overallScore }),
                                       variant: "destructive",
                                     });
                                   } else {
                                     toast({
-                                      title: "Address Flagged for Review",
-                                      description: `Low accuracy (${data.overallScore}%) detected. Address flagged for human review.`,
+                                      title: t('admin:verifyTools.messages.autoFlaggedTitle'),
+                                      description: t('admin:verifyTools.messages.autoFlaggedBody', { score: data.overallScore }),
                                       variant: "destructive",
                                     });
                                   }
                                 } else {
                                   toast({
-                                    title: "Coordinate Analysis Complete",
-                                    description: `${data.overallScore}% confidence with ±${data.accuracy.estimatedError}m accuracy`,
+                                    title: t('admin:verifyTools.messages.analysisDoneTitle'),
+                                    description: t('admin:verifyTools.messages.analysisDoneBody', { score: data.overallScore, meters: data.accuracy.estimatedError }),
                                   });
                                 }
                               } catch (error) {
                                 console.error('Coordinate analysis failed:', error);
                                 toast({
-                                  title: "Analysis Failed",
-                                  description: "Could not analyze coordinates. Please try again.",
+                                  title: t('admin:verifyTools.messages.analysisFailedTitle'),
+                                  description: t('admin:verifyTools.messages.analysisFailedBody'),
                                   variant: "destructive",
                                 });
                               }
@@ -814,16 +814,16 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                                 if (error) throw error;
 
                                 toast({
-                                  title: "Address Verified",
-                                  description: "Address has been successfully verified",
+                                  title: t('admin:verifyTools.messages.verifiedTitle'),
+                                  description: t('admin:verifyTools.messages.verifiedBody'),
                                 });
 
                                 setSelectedAddress(prev => prev ? {...prev, verified: true} : null);
                                 loadPendingAddresses();
                               } catch (error) {
                                 toast({
-                                  title: "Error",
-                                  description: "Failed to verify address",
+                                  title: t('common:error'),
+                                  description: t('admin:verifyTools.messages.verifyFailed'),
                                   variant: "destructive",
                                 });
                               }
@@ -851,16 +851,16 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                                 if (error) throw error;
 
                                 toast({
-                                  title: "Address Flagged",
-                                  description: "Address has been flagged for human review",
+                                  title: t('admin:verifyTools.messages.flaggedTitle'),
+                                  description: t('admin:verifyTools.messages.flaggedBody'),
                                   variant: "destructive",
                                 });
 
                                 loadPendingAddresses();
                               } catch (error) {
                                 toast({
-                                  title: "Error",
-                                  description: "Failed to flag address",
+                                  title: t('common:error'),
+                                  description: t('admin:verifyTools.messages.flagFailed'),
                                   variant: "destructive",
                                 });
                               }
@@ -878,8 +878,8 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
                               setCoordVerificationResults(null);
                               setCoordsCheckedOnMap(false);
                               toast({
-                                title: "Reset Complete",
-                                description: "Verification data has been cleared",
+                                title: t('admin:verifyTools.messages.resetTitle'),
+                                description: t('admin:verifyTools.messages.resetBody'),
                               });
                             }}
                           >
