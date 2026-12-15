@@ -1,4 +1,6 @@
 {
+  "averageCompleteness": "Average completeness",
+  "verifiedCount": "Verified",
   "noAddressesFound": "No addresses found",
   "loadingFlaggedAddresses": "Loading flagged addresses...",
   "verifyTools": {

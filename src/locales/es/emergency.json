@@ -1,4 +1,5 @@
 {
+  "incidentsShown": "{{shown}} de {{total}} incidentes",
   "title": "Reportar Emergencia",
   "emergency": "Emergencia",
   "management": "Gestión",

@@ -1,4 +1,6 @@
 {
+  "averageCompleteness": "Complétude moyenne",
+  "verifiedCount": "Vérifiées",
   "loadingFlaggedAddresses": "Chargement des adresses signalées...",
   "unableToLoadFlaggedAddresses": "Impossible de charger les adresses signalées",
   "accuracy": "Précision",

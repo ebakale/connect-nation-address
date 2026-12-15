@@ -30,11 +30,23 @@ const CitizenApp = () => {
   const { primaryAddress, secondaryAddresses, addressHistory, loading: carLoading, refetch } = useCitizenAddresses();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
 
   const [mapAddress, setMapAddress] = useState<MapAddress | null>(null);
   const [addressFlowOpen, setAddressFlowOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
+
+  // The map is a step in the page history, so the phone's Back button closes it
+  const mapInHistory = Boolean((location.state as { citizenMap?: boolean } | null)?.citizenMap);
+  const openMap = (address: MapAddress) => {
+    setMapAddress(address);
+    navigate(`${pathname}${location.search}`, { state: { citizenMap: true } });
+  };
+  const closeMap = () => (mapInHistory ? navigate(-1) : setMapAddress(null));
+  useEffect(() => {
+    if (!mapInHistory) setMapAddress(null);
+  }, [mapInHistory]);
 
   // Keeps notices clear of the tab bar (see "bottom tab bar" in index.css)
   useEffect(() => {
@@ -55,10 +67,10 @@ const CitizenApp = () => {
   if (mapAddress) {
     return (
       <div className="min-h-screen bg-background">
-        <MobileHeader title={mapAddress.readable} onBack={() => setMapAddress(null)} isAuthenticated={isAuthenticated} userName={userName} onSignOut={signOut} />
+        <MobileHeader title={mapAddress.readable} onBack={closeMap} isAuthenticated={isAuthenticated} userName={userName} onSignOut={signOut} />
         <div className="p-4">
           <MapErrorBoundary>
-            <AddressMapViewer address={mapAddress} onBack={() => setMapAddress(null)} />
+            <AddressMapViewer address={mapAddress} onBack={closeMap} />
           </MapErrorBoundary>
         </div>
       </div>
@@ -76,7 +88,7 @@ const CitizenApp = () => {
     refetchAddresses: refetch,
     openAddressFlow: () => (isAuthenticated ? setAddressFlowOpen(true) : navigate('/auth')),
     openPreferences: () => setPreferencesOpen(true),
-    showOnMap: setMapAddress,
+    showOnMap: openMap,
     signOut,
   };
 

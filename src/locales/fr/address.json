@@ -1,4 +1,5 @@
 {
+  "addressLocation": "Emplacement de l'adresse",
   "requestRejected": "Demande rejetée",
   "pleaseProvideReason": "Veuillez indiquer le motif du rejet de la demande",
   "rejectionError": "Erreur lors du rejet de la demande",

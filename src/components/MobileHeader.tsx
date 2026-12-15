@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Shield, LogOut, User, ArrowLeft } from 'lucide-react';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
+import { useTranslation } from 'react-i18next';
 
 interface MobileHeaderProps {
   title?: string;
@@ -25,6 +26,7 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
   onBack,
   rightContent,
 }) => {
+  const { t } = useTranslation('common');
   return (
     // Navy with a gold edge, like the public website's top bar
     <header className="sticky top-safe z-40 border-b-2 border-site-gold bg-site-ink text-white">
@@ -32,7 +34,7 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
         {/* Left: Back button or Logo */}
         <div className="flex items-center gap-2 min-w-0">
           {onBack ? (
-            <Button variant="ghost" size="icon-sm" onClick={onBack} className="shrink-0 text-white hover:bg-white/10 hover:text-white">
+            <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label={t('buttons.back')} className="shrink-0 text-white hover:bg-white/10 hover:text-white">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           ) : (
@@ -69,6 +71,8 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
                 variant="ghost"
                 size="icon-sm"
                 onClick={onSignOut}
+                aria-label={t('citizenApp.signOut')}
+                title={t('citizenApp.signOut')}
                 className="text-white/80 hover:bg-white/10 hover:text-white h-8 w-8"
               >
                 <LogOut className="h-3.5 w-3.5" />
@@ -77,7 +81,7 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
           ) : onSignIn ? (
             <Button onClick={onSignIn} size="sm" className="h-8 text-xs px-3 bg-site-gold text-site-ink hover:bg-site-gold/90">
               <User className="h-3.5 w-3.5 mr-1" />
-              Login
+              {t('citizenApp.signIn')}
             </Button>
           ) : null}
         </div>

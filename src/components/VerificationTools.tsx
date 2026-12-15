@@ -45,10 +45,13 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedAddress, setSelectedAddress] = useState<AddressDetails | null>(null);
   const [verificationNotes, setVerificationNotes] = useState("");
-  const [coordinatesAccuracy, setCoordinatesAccuracy] = useState<number>(95);
-  const [photoQualityScore, setPhotoQualityScore] = useState<number>(90);
   const [searchResults, setSearchResults] = useState<AddressDetails[]>([]);
   const [pendingAddresses, setPendingAddresses] = useState<AddressDetails[]>([]);
+  // Worked out from the addresses themselves; nothing to show until some have a score
+  const scored = pendingAddresses
+    .map((a) => (a as AddressDetails & { completeness_score?: number | null }).completeness_score)
+    .filter((v): v is number => typeof v === 'number');
+  const averageCompleteness = scored.length ? Math.round(scored.reduce((sum, v) => sum + v, 0) / scored.length) : null;
   const [flaggedAddresses, setFlaggedAddresses] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [flaggedLoading, setFlaggedLoading] = useState(false);
@@ -313,22 +316,22 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
         
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm">{t('admin:verifiedToday')}</CardTitle>
+            <CardTitle className="text-sm">{t('admin:verifiedCount')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-xl sm:text-2xl font-bold text-green-600">
-              {searchResults.filter(addr => addr.verified).length}
+              {pendingAddresses.filter(addr => addr.verified).length}
             </div>
           </CardContent>
         </Card>
         
         <Card className="sm:col-span-2 lg:col-span-1">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm">{t('admin:qualityScore')}</CardTitle>
+            <CardTitle className="text-sm">{t('admin:averageCompleteness')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-xl sm:text-2xl font-bold text-primary">
-              {Math.round((coordinatesAccuracy + photoQualityScore) / 2)}%
+              {averageCompleteness === null ? '—' : `${averageCompleteness}%`}
             </div>
           </CardContent>
         </Card>

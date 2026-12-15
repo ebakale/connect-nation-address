@@ -255,7 +255,8 @@ export function QualityDashboard() {
       
       if (error) throw error;
       
-      setAnalytics(data);
+      // An answer without the summary (an error, an older function) is shown as no data, not a crash
+      setAnalytics(data?.nationalSummary ? { ...data, regionalBreakdown: data.regionalBreakdown ?? [], cityBreakdown: data.cityBreakdown ?? [], qualityMetrics: data.qualityMetrics ?? { averageCompleteness: 0, lowQualityAddresses: 0, duplicateCount: 0, pendingVerification: 0 } } : null);
       
       // Also fetch real-time quality metrics and CAR metrics
       await fetchQualityMetrics();

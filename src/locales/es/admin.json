@@ -1,4 +1,6 @@
 {
+  "averageCompleteness": "Completitud media",
+  "verifiedCount": "Verificadas",
   "loadingFlaggedAddresses": "Cargando direcciones marcadas...",
   "unableToLoadFlaggedAddresses": "No se pudieron cargar las direcciones marcadas",
   "verifyTools": {

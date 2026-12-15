@@ -97,7 +97,7 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1">
               <TabsTrigger value="incidents" className="flex items-center gap-1">
                 <AlertTriangle className="h-3 w-3" />
-                 {t('incidents')}
+                 {t('emergency:policeAnalytics.incidents')}
               </TabsTrigger>
               <TabsTrigger value="map" className="flex items-center gap-1">
                 <MapPin className="h-3 w-3" />

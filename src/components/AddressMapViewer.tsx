@@ -119,12 +119,12 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={onBack}>
+              <Button variant="ghost" size="sm" onClick={onBack} aria-label={t('common:buttons.back')}>
                 <ArrowLeft className="h-4 w-4" />
               </Button>
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-primary" />
-                Address Location
+                {t('address:addressLocation')}
               </CardTitle>
             </div>
           </div>

@@ -19,6 +19,9 @@ import { Address } from "@/hooks/useAddresses";
 import { useTranslation } from 'react-i18next';
 import { useUserRole } from "@/hooks/useUserRole";
 
+// A share as a whole percentage; 0 when there is nothing to share out (no NaN)
+const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
+
 interface AddressStats {
   total: number;
   verified: number;
@@ -208,7 +211,7 @@ export const AnalyticsReports = () => {
     
     // Calculate percentages
     Object.values(typeStats).forEach(type => {
-      type.percentage = Math.round((type.count / totalAddresses) * 100);
+      type.percentage = pct(type.count, totalAddresses);
     });
     setTypeData(Object.values(typeStats));
 
@@ -296,10 +299,10 @@ export const AnalyticsReports = () => {
       [t('dashboard:summaryStatistics')],
       [t('dashboard:metric'), t('dashboard:count'), t('dashboard:percentage')],
       [t('dashboard:totalAddressesLabel'), addressStats.total.toString(), '100%'],
-      [t('dashboard:verifiedAddressesLabel'), addressStats.verified.toString(), `${Math.round((addressStats.verified/addressStats.total)*100)}%`],
-      [t('dashboard:pendingVerification'), addressStats.pending.toString(), `${Math.round((addressStats.pending/addressStats.total)*100)}%`],
-      [t('dashboard:publicAddressesLabel'), addressStats.public.toString(), `${Math.round((addressStats.public/addressStats.total)*100)}%`],
-      [t('dashboard:privateAddressesLabel'), addressStats.private.toString(), `${Math.round((addressStats.private/addressStats.total)*100)}%`],
+      [t('dashboard:verifiedAddressesLabel'), addressStats.verified.toString(), `${pct(addressStats.verified, addressStats.total)}%`],
+      [t('dashboard:pendingVerification'), addressStats.pending.toString(), `${pct(addressStats.pending, addressStats.total)}%`],
+      [t('dashboard:publicAddressesLabel'), addressStats.public.toString(), `${pct(addressStats.public, addressStats.total)}%`],
+      [t('dashboard:privateAddressesLabel'), addressStats.private.toString(), `${pct(addressStats.private, addressStats.total)}%`],
       [''],
       
       // Regional breakdown
@@ -310,7 +313,7 @@ export const AnalyticsReports = () => {
         region.addresses.toString(),
         region.verified.toString(),
         region.pending.toString(),
-        `${Math.round((region.verified/region.addresses)*100)}%`
+        `${pct(region.verified, region.addresses)}%`
       ]),
       [''],
       
@@ -420,7 +423,7 @@ export const AnalyticsReports = () => {
           <CardContent>
             <div className="text-xl sm:text-2xl font-bold text-green-600">{addressStats.verified.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
-              {Math.round((addressStats.verified / addressStats.total) * 100)}% {t('dashboard:verificationRate')}
+              {pct(addressStats.verified, addressStats.total)}% {t('dashboard:verificationRate')}
             </p>
           </CardContent>
         </Card>
@@ -513,7 +516,7 @@ export const AnalyticsReports = () => {
                       </div>
                       <div className="text-right">
                         <Badge variant="default">
-                          {region.addresses > 0 ? Math.round((region.verified / region.addresses) * 100) : 0}% {t('dashboard:verifiedText')}
+                          {pct(region.verified, region.addresses)}% {t('dashboard:verifiedText')}
                         </Badge>
                         <p className="text-xs text-muted-foreground mt-1">
                           {region.pending} {t('dashboard:pendingText')}

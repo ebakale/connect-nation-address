@@ -68,7 +68,8 @@ export const PostalReports = () => {
 
       if (!res.ok) throw new Error('Failed to fetch analytics');
       const analyticsData = await res.json();
-      setData(analyticsData);
+      // An answer without the summary is shown as no data, not a crash
+      setData(analyticsData?.summary ? analyticsData : null);
     } catch (error) {
       console.error('Error fetching analytics:', error);
       toast.error(t('reports.fetchError'));

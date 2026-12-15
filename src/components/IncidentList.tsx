@@ -280,7 +280,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
         <div>
           <h3 className="text-sm sm:text-lg font-semibold">{t('emergency:activeIncidents')}</h3>
           <p className="text-xs text-muted-foreground">
-            {filteredIncidents.length} {t('emergency:ofEmergencyIncidents')} {incidents.length}
+            {t('emergency:incidentsShown', { shown: filteredIncidents.length, total: incidents.length })}
           </p>
         </div>
         
@@ -333,7 +333,8 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
         </div>
       </div>
 
-      {/* Pagination info */}
+      {/* Pagination info: only when there is something to page through */}
+      {filteredIncidents.length > 0 && (
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>
           {t('emergency:showingRange', { 
@@ -346,6 +347,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
           {t('emergency:pageOf', { current: currentPage, total: totalPages })}
         </span>
       </div>
+      )}
 
       {/* Simplified incident list */}
       <div className="space-y-2">

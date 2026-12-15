@@ -1,4 +1,5 @@
 {
+  "incidentsShown": "{{shown}} sur {{total}} incidents",
   "title": "Signaler Urgence",
   "emergency": "Urgence",
   "incident": "incident",
