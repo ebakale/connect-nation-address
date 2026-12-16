@@ -59,6 +59,8 @@ WHERE sup.role = 'police_supervisor'::app_role
 
 DELETE FROM public.user_roles WHERE role = 'police_admin'::app_role;
 
+-- Dropped first so the file can be run again
+ALTER TABLE public.user_roles DROP CONSTRAINT IF EXISTS user_roles_police_admin_retired;
 ALTER TABLE public.user_roles
   ADD CONSTRAINT user_roles_police_admin_retired CHECK (role <> 'police_admin'::app_role);
 

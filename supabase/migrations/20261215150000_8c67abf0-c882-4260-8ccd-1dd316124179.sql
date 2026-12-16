@@ -13,48 +13,59 @@
 -- values) but a CHECK constraint keeps them from being given out again.
 
 -- 1. Verifier for the citizen registry instead of car_verifier / residency_verifier
-CREATE TEMP TABLE _former_car_verifiers AS
-SELECT DISTINCT o.user_id,
-       EXISTS (SELECT 1 FROM public.user_roles v
-               WHERE v.user_id = o.user_id AND v.role = 'verifier'::app_role) AS was_verifier
-FROM public.user_roles o
-WHERE o.role IN ('car_verifier'::app_role, 'residency_verifier'::app_role);
+-- One DO block: the Supabase SQL Editor runs each statement on its own, so a
+-- temporary table made by a separate statement is gone by the next one.
+-- Each insert skips what is already there, so the file can be run again.
+DO $$
+BEGIN
+  CREATE TEMP TABLE IF NOT EXISTS _former_car_verifiers ON COMMIT DROP AS
+  SELECT DISTINCT o.user_id,
+         EXISTS (SELECT 1 FROM public.user_roles v
+                 WHERE v.user_id = o.user_id AND v.role = 'verifier'::app_role) AS was_verifier
+  FROM public.user_roles o
+  WHERE o.role IN ('car_verifier'::app_role, 'residency_verifier'::app_role);
 
-INSERT INTO public.user_roles (user_id, role)
-SELECT user_id, 'verifier'::app_role FROM _former_car_verifiers
-ON CONFLICT (user_id, role) DO NOTHING;
+  INSERT INTO public.user_roles (user_id, role)
+  SELECT user_id, 'verifier'::app_role FROM _former_car_verifiers
+  ON CONFLICT (user_id, role) DO NOTHING;
 
--- New verifiers check the citizen registry only, in the region or city their
--- old role had
-INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
-SELECT v.id, 'verification_domain', 'car'
-FROM public.user_roles v
-JOIN _former_car_verifiers f ON f.user_id = v.user_id AND NOT f.was_verifier
-WHERE v.role = 'verifier'::app_role;
+  -- New verifiers check the citizen registry only, in the region or city their
+  -- old role had
+  INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
+  SELECT v.id, 'verification_domain', 'car'
+  FROM public.user_roles v
+  JOIN _former_car_verifiers f ON f.user_id = v.user_id AND NOT f.was_verifier
+  WHERE v.role = 'verifier'::app_role
+    AND NOT EXISTS (SELECT 1 FROM public.user_role_metadata m
+                    WHERE m.user_role_id = v.id AND m.scope_type = 'verification_domain');
 
-INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
-SELECT DISTINCT v.id, m.scope_type, m.scope_value
-FROM _former_car_verifiers f
-JOIN public.user_roles v ON v.user_id = f.user_id AND v.role = 'verifier'::app_role
-JOIN public.user_roles o ON o.user_id = f.user_id
-  AND o.role IN ('car_verifier'::app_role, 'residency_verifier'::app_role)
-JOIN public.user_role_metadata m ON m.user_role_id = o.id AND m.scope_type <> 'verification_domain'
-WHERE NOT f.was_verifier;
+  INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
+  SELECT DISTINCT v.id, m.scope_type, m.scope_value
+  FROM _former_car_verifiers f
+  JOIN public.user_roles v ON v.user_id = f.user_id AND v.role = 'verifier'::app_role
+  JOIN public.user_roles o ON o.user_id = f.user_id
+    AND o.role IN ('car_verifier'::app_role, 'residency_verifier'::app_role)
+  JOIN public.user_role_metadata m ON m.user_role_id = o.id AND m.scope_type <> 'verification_domain'
+  WHERE NOT f.was_verifier
+    AND NOT EXISTS (SELECT 1 FROM public.user_role_metadata x
+                    WHERE x.user_role_id = v.id AND x.scope_type = m.scope_type
+                      AND x.scope_value IS NOT DISTINCT FROM m.scope_value);
 
--- Existing verifiers keep their area; a verifier with no domain already checks
--- both registries, so a domain is added only when theirs leaves out the citizen registry
-INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
-SELECT v.id, 'verification_domain', 'car'
-FROM public.user_roles v
-JOIN _former_car_verifiers f ON f.user_id = v.user_id AND f.was_verifier
-WHERE v.role = 'verifier'::app_role
-  AND EXISTS (SELECT 1 FROM public.user_role_metadata m
-              WHERE m.user_role_id = v.id AND m.scope_type = 'verification_domain')
-  AND NOT EXISTS (SELECT 1 FROM public.user_role_metadata m
-                  WHERE m.user_role_id = v.id AND m.scope_type = 'verification_domain'
-                    AND m.scope_value IN ('car', 'both'));
+  -- Existing verifiers keep their area; a verifier with no domain already checks
+  -- both registries, so a domain is added only when theirs leaves out the citizen registry
+  INSERT INTO public.user_role_metadata (user_role_id, scope_type, scope_value)
+  SELECT v.id, 'verification_domain', 'car'
+  FROM public.user_roles v
+  JOIN _former_car_verifiers f ON f.user_id = v.user_id AND f.was_verifier
+  WHERE v.role = 'verifier'::app_role
+    AND EXISTS (SELECT 1 FROM public.user_role_metadata m
+                WHERE m.user_role_id = v.id AND m.scope_type = 'verification_domain')
+    AND NOT EXISTS (SELECT 1 FROM public.user_role_metadata m
+                    WHERE m.user_role_id = v.id AND m.scope_type = 'verification_domain'
+                      AND m.scope_value IN ('car', 'both'));
 
-DROP TABLE _former_car_verifiers;
+  DROP TABLE IF EXISTS _former_car_verifiers;
+END $$;
 
 -- 2. Registry admin instead of CAR admin
 INSERT INTO public.user_roles (user_id, role)
