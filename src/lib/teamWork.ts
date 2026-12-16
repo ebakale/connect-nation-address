@@ -7,6 +7,7 @@
 import { AlertTriangle, MapPin, Package, PackageCheck, ShieldCheck, Truck, Users, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import type { WorkRoles } from '@/lib/workRoles';
+import { agentServes } from '@/hooks/usePostalAgents';
 
 /** At most this many records are read per group; enough for a team overview */
 const READ_LIMIT = 1000;
@@ -20,6 +21,8 @@ export interface TeamItem {
   title: string;
   detail?: string;
   since?: string;
+  /** For deliveries: the office that delivers it, whose agents may take it */
+  officeId?: string | null;
 }
 
 export interface TeamRow {
@@ -66,9 +69,10 @@ const NONE = '__none__';
 
 const names = async (ids: string[]) => {
   if (!ids.length) return new Map<string, string>();
-  const { data, error } = await supabase.from('profiles').select('id, full_name, email').in('id', ids);
+  // profiles.user_id is the person; profiles.id is the profile record's own id
+  const { data, error } = await supabase.from('profiles').select('user_id, full_name, email').in('user_id', ids);
   fail(error);
-  return new Map((data ?? []).map((p) => [p.id, p.full_name || p.email || p.id.slice(0, 8)]));
+  return new Map((data ?? []).map((p) => [p.user_id, p.full_name || p.email || p.user_id.slice(0, 8)]));
 };
 
 const offices = async () => {
@@ -182,7 +186,7 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
         const [deliveries, pickups] = await Promise.all([
           supabase
             .from('delivery_assignments')
-            .select('agent_id, assigned_at, delivery_orders!inner(id, order_number, recipient_name, status)')
+            .select('agent_id, assigned_at, delivery_orders!inner(id, order_number, recipient_name, status, delivery_office_id)')
             .in('delivery_orders.status', ['assigned', 'out_for_delivery'])
             .limit(READ_LIMIT),
           supabase
@@ -195,8 +199,8 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
         fail(deliveries.error); fail(pickups.error);
         const work = [
           ...(deliveries.data ?? []).map((a) => {
-            const o = a.delivery_orders as unknown as { id: string; order_number: string; recipient_name: string };
-            return { agent: a.agent_id, since: a.assigned_at, item: { id: o.id, kind: 'delivery' as const, title: o.order_number, detail: o.recipient_name, since: a.assigned_at } };
+            const o = a.delivery_orders as unknown as { id: string; order_number: string; recipient_name: string; delivery_office_id: string | null };
+            return { agent: a.agent_id, since: a.assigned_at, item: { id: o.id, kind: 'delivery' as const, title: o.order_number, detail: o.recipient_name, since: a.assigned_at, officeId: o.delivery_office_id } };
           }),
           ...(pickups.data ?? []).map((p) => ({
             agent: p.assigned_agent_id as string, since: p.assigned_at ?? p.created_at,
@@ -248,7 +252,22 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
 };
 
 /** Who a record can be handed to */
-export interface ReassignTarget { id: string; label: string }
+export interface ReassignTarget {
+  id: string;
+  label: string;
+  /** For agents: the office they work at; null if not placed at one */
+  officeId?: string | null;
+}
+
+/**
+ * The targets that may take this record: any unit for an incident, any agent for
+ * a pickup, and for a delivery only agents of the office that delivers it (or
+ * placed at no office), as the database requires (check_agent_office).
+ */
+export const targetsFor = (item: TeamItem, targets: ReassignTarget[]) =>
+  item.kind === 'delivery'
+    ? targets.filter((x) => agentServes({ post_office_id: x.officeId ?? null }, item.officeId ? [item.officeId] : []))
+    : targets;
 
 export const loadReassignTargets = async (kind: TeamItem['kind']): Promise<ReassignTarget[]> => {
   if (kind === 'incident') {
@@ -259,8 +278,16 @@ export const loadReassignTargets = async (kind: TeamItem['kind']): Promise<Reass
   const { data: roles, error } = await supabase.from('user_roles').select('user_id').eq('role', 'postal_agent');
   fail(error);
   const ids = [...new Set((roles ?? []).map((r) => r.user_id))];
-  const who = await names(ids);
-  return ids.map((id) => ({ id, label: who.get(id) ?? id.slice(0, 8) })).sort((a, b) => a.label.localeCompare(b.label));
+  if (!ids.length) return [];
+  const [who, places] = await Promise.all([
+    names(ids),
+    supabase.from('postal_staff_offices').select('user_id, post_office_id').in('user_id', ids),
+  ]);
+  fail(places.error);
+  const officeOf = new Map((places.data ?? []).map((p) => [p.user_id, p.post_office_id]));
+  return ids
+    .map((id) => ({ id, label: who.get(id) ?? id.slice(0, 8), officeId: officeOf.get(id) ?? null }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 };
 
 /**

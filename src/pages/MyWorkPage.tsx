@@ -24,7 +24,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { buildWorkQueues, type WorkContext, type WorkItem, type WorkQueue, type WorkQueueResult } from '@/lib/myWork';
 import { cn } from '@/lib/utils';
 import { useWorkRoles } from '@/lib/workRoles';
-import { buildTeamGroups, loadReassignTargets, reassign, type TeamGroup, type TeamItem, type TeamRow } from '@/lib/teamWork';
+import { buildTeamGroups, loadReassignTargets, reassign, targetsFor, type TeamGroup, type TeamItem, type TeamRow } from '@/lib/teamWork';
 
 /** Waiting lists refresh on their own this often */
 const REFRESH_MS = 60_000;
@@ -375,6 +375,8 @@ const ReassignDialog = ({ row, onClose, onChanged }: { row: TeamRow; onClose: ()
               </div>
               {done.has(item.id) ? (
                 <p className="text-sm text-muted-foreground">{t('myWork.team.handedOver')}</p>
+              ) : targets && targetsFor(item, targets).filter((x) => x.id !== row.key).length === 0 ? (
+                <p className="text-sm text-muted-foreground">{t(`myWork.team.noTargets.${item.kind}`)}</p>
               ) : (
                 <div className="flex gap-2">
                   <Select value={choice[item.id] ?? ''} onValueChange={(v) => setChoice((prev) => ({ ...prev, [item.id]: v }))}>
@@ -382,7 +384,7 @@ const ReassignDialog = ({ row, onClose, onChanged }: { row: TeamRow; onClose: ()
                       <SelectValue placeholder={isLoading ? t('myWork.team.loadingTargets') : t('myWork.team.handTo')} />
                     </SelectTrigger>
                     <SelectContent>
-                      {(targets ?? []).filter((x) => x.id !== row.key).map((x) => (
+                      {targetsFor(item, targets ?? []).filter((x) => x.id !== row.key).map((x) => (
                         <SelectItem key={x.id} value={x.id}>{x.label}</SelectItem>
                       ))}
                     </SelectContent>
