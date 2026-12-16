@@ -37,7 +37,7 @@ export const voidPayment = async (paymentId: string, reason: string) => {
 
 /** The postage for a package, from the rates table; null when no rate fits */
 export const postagePrice = async (packageType: PackageType, weightGrams: number | null | undefined): Promise<number | null> => {
-  const { data, error } = await supabase.rpc('postage_price', { p_package_type: packageType, p_weight_grams: weightGrams ?? null });
+  const { data, error } = await supabase.rpc('postage_price', { p_package_type: packageType, p_weight_grams: (weightGrams ?? null) as number }); // the generated types mark it required; null means no weight
   // A number, or null when no rate fits (numeric may come back as a string)
   if (error) return null;
   const price = typeof data === 'number' ? data : typeof data === 'string' ? Number(data) : NaN;

@@ -149,7 +149,8 @@ export function AddressResubmissionDialog({
         p_user_id: rejectedAddress.requester_id,
         p_latitude: formData.latitude,
         p_longitude: formData.longitude,
-        p_street: place.street,
+        // Places with no street name send null (the generated types mark it as required)
+        p_street: place.street as string,
         p_neighbourhood: place.neighbourhood ?? undefined,
         p_landmark: place.landmark ?? undefined,
         p_city: formData.city,

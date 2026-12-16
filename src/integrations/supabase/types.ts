@@ -1,3 +1,7 @@
+// Kept by hand until the live database has migrations 20261220120000 (SMS) and
+// 20261221120000 (incident merges): their tables, columns and functions were
+// copied back from the previous types so the app builds. Types regenerated
+// after applying those migrations include them.
 export type Json =
   | string
   | number
@@ -14,6 +18,119 @@ export type Database = {
   }
   public: {
     Tables: {
+      sms_outbox: {
+        Row: {
+          attempts: number
+          body: string | null
+          claimed_at: string | null
+          created_at: string
+          event: string
+          id: string
+          language: string
+          last_error: string | null
+          order_id: string
+          phone: string | null
+          provider_message_id: string | null
+          sent_at: string | null
+          status: string
+        }
+        Insert: {
+          attempts?: number
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          event: string
+          id?: string
+          language?: string
+          last_error?: string | null
+          order_id: string
+          phone?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          event?: string
+          id?: string
+          language?: string
+          last_error?: string | null
+          order_id?: string
+          phone?: string | null
+          provider_message_id?: string | null
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sms_outbox_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      emergency_incident_merges: {
+        Row: {
+          duplicate_id: string
+          id: string
+          main_id: string
+          merged_at: string
+          merged_by: string
+          moved_units: string[]
+          previous_status: string
+          previous_units: string[]
+          reason: string | null
+          undone_at: string | null
+          undone_by: string | null
+        }
+        Insert: {
+          duplicate_id: string
+          id?: string
+          main_id: string
+          merged_at?: string
+          merged_by: string
+          moved_units?: string[]
+          previous_status: string
+          previous_units?: string[]
+          reason?: string | null
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Update: {
+          duplicate_id?: string
+          id?: string
+          main_id?: string
+          merged_at?: string
+          merged_by?: string
+          moved_units?: string[]
+          previous_status?: string
+          previous_units?: string[]
+          reason?: string | null
+          undone_at?: string | null
+          undone_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emergency_incident_merges_duplicate_id_fkey"
+            columns: ["duplicate_id"]
+            isOneToOne: false
+            referencedRelation: "emergency_incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "emergency_incident_merges_main_id_fkey"
+            columns: ["main_id"]
+            isOneToOne: false
+            referencedRelation: "emergency_incidents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       address_audit_log: {
         Row: {
           action: string
@@ -1845,6 +1962,9 @@ export type Database = {
       }
       emergency_incidents: {
         Row: {
+          merged_at: string | null
+          merged_by: string | null
+          merged_into_id: string | null
           assigned_operator_id: string | null
           assigned_units: string[] | null
           backup_approved_at: string | null
@@ -1894,6 +2014,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          merged_at?: string | null
+          merged_by?: string | null
+          merged_into_id?: string | null
           assigned_operator_id?: string | null
           assigned_units?: string[] | null
           backup_approved_at?: string | null
@@ -1942,6 +2065,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          merged_at?: string | null
+          merged_by?: string | null
+          merged_into_id?: string | null
           assigned_operator_id?: string | null
           assigned_units?: string[] | null
           backup_approved_at?: string | null
@@ -2123,6 +2249,7 @@ export type Database = {
       }
       emergency_units: {
         Row: {
+          service: string
           coverage_city: string | null
           coverage_region: string | null
           created_at: string
@@ -2143,6 +2270,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          service?: string
           coverage_city?: string | null
           coverage_region?: string | null
           created_at?: string
@@ -2162,6 +2290,7 @@ export type Database = {
           vehicle_id?: string | null
         }
         Update: {
+          service?: string
           coverage_city?: string | null
           coverage_region?: string | null
           created_at?: string
@@ -3168,6 +3297,7 @@ export type Database = {
       }
       po_boxes: {
         Row: {
+          sms_notifications: boolean
           box_number: string
           created_at: string
           holder_email: string | null
@@ -3186,6 +3316,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          sms_notifications?: boolean
           box_number: string
           created_at?: string
           holder_email?: string | null
@@ -3203,6 +3334,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          sms_notifications?: boolean
           box_number?: string
           created_at?: string
           holder_email?: string | null
@@ -4758,6 +4890,26 @@ export type Database = {
       }
     }
     Functions: {
+      unmerge_incident: { Args: { p_duplicate_id: string }; Returns: undefined }
+      set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
+      possible_duplicate_incidents: {
+        Args: { p_incident_id: string }
+        Returns: {
+          distance_m: number
+          emergency_type: string
+          id: string
+          incident_number: string
+          location_address: string | null
+          priority_level: number
+          reported_at: string
+          status: string
+        }[]
+      }
+      merge_incidents: {
+        Args: { p_duplicate_id: string; p_main_id: string; p_reason?: string }
+        Returns: undefined
+      }
+      can_merge_incidents: { Args: Record<PropertyKey, never>; Returns: boolean }
       add_secondary_address: {
         Args: {
           p_person_id: string

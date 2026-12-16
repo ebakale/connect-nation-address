@@ -144,13 +144,15 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
         if (uploadError) throw uploadError;
         photoUrl = supabase.storage.from('address-photos').getPublicUrl(path).data.publicUrl;
       }
+      // The generated types mark every argument as required; the function takes
+      // null for a visit with no notes, position or photo
       const { error } = await supabase.rpc('record_field_visit', {
         p_request_id: request.id,
         p_result: result,
-        p_report: report.trim() || null,
-        p_latitude: position?.lat ?? null,
-        p_longitude: position?.lng ?? null,
-        p_photo_url: photoUrl,
+        p_report: (report.trim() || null) as string,
+        p_latitude: (position?.lat ?? null) as number,
+        p_longitude: (position?.lng ?? null) as number,
+        p_photo_url: photoUrl as string,
       });
       if (error) throw error;
       toast.success(t('dashboard:fieldVisits.saved'));

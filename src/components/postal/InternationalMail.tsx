@@ -19,8 +19,11 @@ import { ALL_OFFICES, OfficeFilter } from './OfficeFilter';
 import { ReceiveFromAbroadDialog } from './ReceiveFromAbroadDialog';
 import { CustomsActions } from './CustomsActions';
 
+import { usePostalRole } from '@/hooks/usePostalRole';
 export const InternationalMail = () => {
   const { t } = useTranslation('postal');
+  // Taking mail in from abroad is counter work (supervisors oversee it)
+  const { isCounterStaff } = usePostalRole();
   const { offices } = usePostOffices(true);
   const { officeId: myOfficeId } = useMyPostOffice();
   const [officeChoice, setOfficeChoice] = useState<string | null>(null);
@@ -37,10 +40,12 @@ export const InternationalMail = () => {
           <h2 className="text-lg font-semibold flex items-center gap-2"><Globe className="h-5 w-5" />{t('international.title')}</h2>
           <p className="text-sm text-muted-foreground">{t('international.intro')}</p>
         </div>
-        <Button onClick={() => setReceiving(true)}>
-          <Plus className="h-4 w-4 mr-2" />
-          {t('international.receiveTitle')}
-        </Button>
+        {isCounterStaff && (
+          <Button onClick={() => setReceiving(true)}>
+            <Plus className="h-4 w-4 mr-2" />
+            {t('international.receiveTitle')}
+          </Button>
+        )}
       </div>
 
       <Card>

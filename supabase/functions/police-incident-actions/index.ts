@@ -64,7 +64,7 @@ serve(async (req) => {
     // Load current incident to enforce state-based restrictions
     const { data: incidentRow, error: incidentError } = await supabase
       .from('emergency_incidents')
-      .select('status, merged_into_id')
+      .select('status, merged_into_id, assigned_units')
       .eq('id', incidentId)
       .single();
     if (incidentError || !incidentRow) {
@@ -91,6 +91,31 @@ serve(async (req) => {
         JSON.stringify({ error: 'Cannot modify a resolved/closed incident' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
+    }
+
+    // Supervisors oversee incidents: sending units, changing status, finishing
+    // and re-prioritising are for dispatchers and officers. A supervisor may
+    // reopen a resolved incident and move one between units. System admins keep
+    // every power. The database applies the same rule to direct changes
+    // (refuse_police_work_by_overseers, migration 20261230120000); this function
+    // writes with the service key, so it checks for itself.
+    const roleNames = (userRoles ?? []).map((r) => r.role);
+    const onlyOversees = roleNames.includes('police_supervisor') && !roleNames.includes('admin')
+      && !roleNames.some((r) => r === 'police_dispatcher' || r === 'police_operator');
+    if (onlyOversees) {
+      const targetStatus = (data?.status ?? data?.newStatus) as string | undefined;
+      const reopening = action === 'updateStatus' && isResolved && !!targetStatus
+        && !['resolved', 'closed'].includes(targetStatus);
+      const hasUnits = (incidentRow.assigned_units ?? []).length > 0;
+      const staffWork = ['markComplete', 'updatePriority'].includes(action)
+        || (action === 'updateStatus' && !reopening)
+        || (action === 'assignUnits' && !hasUnits);
+      if (staffWork) {
+        return new Response(
+          JSON.stringify({ error: 'This is for dispatchers and officers; supervisors oversee it' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
     }
 
     let result;

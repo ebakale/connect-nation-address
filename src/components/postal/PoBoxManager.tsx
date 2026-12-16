@@ -89,6 +89,7 @@ export const PoBoxManager = () => {
 
 /** Mail for the office's boxes: to sort into boxes, and waiting at the counter */
 const BoxMailCounter = ({ officeId }: { officeId: string }) => {
+  const { isCounterStaff } = usePostalRole();
   const { t } = useTranslation('postal');
   const { orders, loading, receive, handOver } = useBoxMail(officeId);
   const toSort = orders.filter((o) => o.status !== 'awaiting_collection');
@@ -123,7 +124,8 @@ const BoxMailCounter = ({ officeId }: { officeId: string }) => {
                   {t(`package.types.${o.package_type}`)} · {t('poBox.counter.from', { sender: o.sender_name })}
                 </p>
               </div>
-              <PoBoxCounterActions order={o} holderName={o.po_box?.holder_name} receive={receive} handOver={handOver} />
+              {/* Counter work: clerks and dispatchers (supervisors oversee it) */}
+              {isCounterStaff && <PoBoxCounterActions order={o} holderName={o.po_box?.holder_name} receive={receive} handOver={handOver} />}
             </CardContent>
           </Card>
         ))}

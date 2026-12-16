@@ -23,6 +23,8 @@ export const usePostalRole = () => {
   const canViewReports = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageAgents = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canCaptureProof = isPostalAgent || isPostalDispatcher;
+  /** Counter work (PO box mail, mail from abroad): clerks and dispatchers */
+  const isCounterStaff = isPostalClerk || isPostalDispatcher;
   
   // Get postal role for display
   const getPostalRole = (): PostalRole => {
@@ -52,6 +54,7 @@ export const usePostalRole = () => {
     canViewOrders,
     canAssignOrders,
     canSeeAssignments,
+    isCounterStaff,
     canUpdateOrderStatus,
     canViewReports,
     canManageAgents,

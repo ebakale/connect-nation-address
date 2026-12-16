@@ -24,18 +24,20 @@ export interface ReceiveInput {
 }
 
 export const receiveFromAbroad = async (input: ReceiveInput): Promise<DeliveryOrder> => {
+  // The generated types mark every argument as required; the function takes null
+  // for the optional ones (phone, address, box, weight, value)
   const { data, error } = await supabase.rpc('receive_international_item', {
     p_tracking_number: normalizeS10(input.trackingNumber),
     p_origin_country: input.originCountry,
     p_sender_name: input.senderName.trim(),
     p_recipient_name: input.recipientName.trim(),
-    p_recipient_phone: input.recipientPhone.trim() || null,
-    p_recipient_address_uac: input.recipientAddressUac,
-    p_recipient_po_box_id: input.recipientPoBoxId,
+    p_recipient_phone: (input.recipientPhone.trim() || null) as string,
+    p_recipient_address_uac: input.recipientAddressUac as string,
+    p_recipient_po_box_id: input.recipientPoBoxId as string,
     p_package_type: input.packageType,
-    p_weight_grams: input.weightGrams,
+    p_weight_grams: input.weightGrams as number,
     p_contents: input.contents.trim(),
-    p_declared_value: input.declaredValue,
+    p_declared_value: input.declaredValue as number,
     p_declared_currency: input.declaredCurrency,
     p_hold_for_customs: input.holdForCustoms,
   });
