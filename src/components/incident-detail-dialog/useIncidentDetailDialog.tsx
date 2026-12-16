@@ -542,12 +542,14 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   };
   // Permission checks - restrict modifications for resolved incidents
   const isResolved = incident.status === 'resolved' || incident.status === 'closed';
-  const canEdit = (isPoliceSupervisor || isPoliceDispatcher) && !isResolved;
-  const canComplete = (isPoliceOperator || isPoliceSupervisor) && !isResolved;
+  // Working the incident is for dispatchers and officers; supervisors oversee it
+  // (notes, reopening) and reassign units from My work (src/lib/workRoles.ts)
+  const canEdit = isPoliceDispatcher && !isResolved;
+  const canComplete = isPoliceOperator && !isResolved;
   const canAssignUnits = isPoliceDispatcher && !isResolved; // Only dispatchers can assign/reassign units to active incidents
   const canAddNotes = isPoliceSupervisor || isPoliceDispatcher || isPoliceOperator; // Notes allowed on all incidents
   const canRequestBackup = isPoliceOperator && !isResolved;
-  const canUpdateStatus = (isPoliceSupervisor || isPoliceDispatcher || isPoliceOperator) && !isResolved; // Unit members can update status of their assigned incidents
+  const canUpdateStatus = (isPoliceDispatcher || isPoliceOperator) && !isResolved; // Unit members can update status of their assigned incidents
   const canReopenIncident = isPoliceSupervisor && isResolved; // Only supervisors can reopen resolved incidents
 
   // Debug logging

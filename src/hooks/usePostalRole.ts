@@ -11,14 +11,18 @@ export const usePostalRole = () => {
   // Any postal role or admin, not just the highest-priority role (see ROUTE_ROLES)
   const hasPostalAccess = hasAnyRole(ROUTE_ROLES.postal);
   
-  // Permission checks
-  const canCreateOrders = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
+  // Permission checks. The day's work (taking parcels in, assigning, delivering)
+  // is for the staff whose job it is; supervisors and admins oversee it from My
+  // work and may reassign there (src/lib/workRoles.ts).
+  const canCreateOrders = isPostalClerk || isPostalDispatcher;
   const canViewOrders = hasPostalAccess;
-  const canAssignOrders = isPostalDispatcher || isPostalSupervisor || isAdmin;
-  const canUpdateOrderStatus = hasPostalAccess;
+  const canAssignOrders = isPostalDispatcher;
+  /** Sees the orders waiting to be assigned (supervisors without assigning them) */
+  const canSeeAssignments = isPostalDispatcher || isPostalSupervisor || isAdmin;
+  const canUpdateOrderStatus = isPostalClerk || isPostalDispatcher || isPostalAgent;
   const canViewReports = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageAgents = isPostalDispatcher || isPostalSupervisor || isAdmin;
-  const canCaptureProof = isPostalAgent || isPostalDispatcher || isPostalSupervisor || isAdmin;
+  const canCaptureProof = isPostalAgent || isPostalDispatcher;
   
   // Get postal role for display
   const getPostalRole = (): PostalRole => {
@@ -47,6 +51,7 @@ export const usePostalRole = () => {
     canCreateOrders,
     canViewOrders,
     canAssignOrders,
+    canSeeAssignments,
     canUpdateOrderStatus,
     canViewReports,
     canManageAgents,

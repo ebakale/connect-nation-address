@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +22,8 @@ interface AgentPickupsListProps {
 
 export const AgentPickupsList = ({ onStatsUpdate }: AgentPickupsListProps) => {
   const { t } = useTranslation('postal');
+  // ?pickup=<id> (from My work): that pickup is highlighted
+  const linkedPickup = useSearchParams()[0].get('pickup');
   const { user } = useAuth();
   const { requests, loading, fetchRequests, updateStatus } = usePickupRequests();
   const [activeTab, setActiveTab] = useState<'active' | 'completed'>('active');
@@ -143,7 +147,7 @@ export const AgentPickupsList = ({ onStatsUpdate }: AgentPickupsListProps) => {
         </Card>
       ) : (
         filteredPickups.map((pickup) => (
-          <Card key={pickup.id} className="overflow-hidden border-l-4 border-l-teal-500">
+          <Card key={pickup.id} id={`pickup-${pickup.id}`} className={cn('overflow-hidden border-l-4 border-l-teal-500', linkedPickup === pickup.id && 'ring-2 ring-primary')}>
             <CardHeader className="p-4 pb-2">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">

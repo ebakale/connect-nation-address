@@ -217,7 +217,7 @@
     "welcomeTitle": "Welcome to ConEG Work",
     "welcomeText": "A short tour of where your work is. The menu on the left only shows what your roles allow, so everything here is yours to use.",
     "workTitle": "My work",
-    "workText": "Everything waiting for you, from every area you work in, on one page. Start here each day.",
+    "workText": "Everything waiting for you, from every area you work in, on one page. Start here each day. Supervisors also see their team: what is waiting for whom, and since when.",
     "mapTitle": "Map",
     "mapText": "One map for addresses, incidents and deliveries. Turn layers on and off to see what you need.",
     "fieldTitle": "Field mode",
@@ -966,6 +966,12 @@
     "hint": "Type a UAC, an order or incident number, or a name. {{shortcut}} opens this from anywhere."
   },
   "myWork": {
+    "unitIncidents": "Your unit's incidents",
+    "unitIncidentsEmpty": "Your unit has no active incidents.",
+    "myPickups": "My pickups",
+    "myPickupsEmpty": "No pickups assigned to you.",
+    "teamIntro": "What is waiting in your team, and for whom.",
+    "team": {"heading": "Your team", "intro": "What your staff have waiting, and since when. You can hand work given to someone to someone else.", "oldest": "Oldest waiting {{time}}", "count_one": "{{count}} waiting", "count_other": "{{count}} waiting", "reassign": "Reassign", "reassignTitle": "Reassign work of {{name}}", "reassignIntro": "Choose who takes over each item. Its status does not change.", "handTo": "Hand to…", "handOver": "Hand over", "handedOver": "Handed over.", "loadingTargets": "Loading…", "reassigned": "{{item}} handed over.", "reassignFailed": "Could not hand it over. Please try again.", "kind": {"incident": "Incident", "delivery": "Delivery", "pickup": "Pickup"}, "noCity": "No city", "noOffice": "No office", "noRegion": "No region", "pickupsToAssign": "Pickups to assign", "incidentsUnassigned": "Incidents without a unit, by city", "incidentsUnassignedHelp": "Waiting for the city's dispatchers.", "incidentsUnassignedEmpty": "Every active incident has a unit.", "incidentsByUnit": "Active incidents by unit", "incidentsByUnitHelp": "What each unit is working on.", "incidentsByUnitEmpty": "No unit has an active incident.", "intake": "Parcels to check in, by office", "intakeHelp": "Waiting for the office's clerks.", "intakeEmpty": "No parcels waiting to be checked in.", "toAssign": "Parcels and pickups to assign", "toAssignHelp": "Waiting for the dispatchers to give them to an agent.", "toAssignEmpty": "Nothing waiting for an agent.", "agents": "Work in progress by agent", "agentsHelp": "Deliveries and pickups each agent has.", "agentsEmpty": "No agent has work in progress.", "addressRequests": "Address requests, by region", "addressRequestsHelp": "Waiting for verifiers and registrars.", "addressRequestsEmpty": "No address requests waiting.", "residency": "Residency reviews, by stage", "residencyHelp": "Waiting for citizen address verifiers.", "residencyEmpty": "No residency requests waiting."},
     "registryFigures": "Registry at a glance",
     "narAddresses": "Registered addresses",
     "carAddresses": "Citizen addresses",

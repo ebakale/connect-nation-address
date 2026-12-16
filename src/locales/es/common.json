@@ -217,7 +217,7 @@
     "welcomeTitle": "Bienvenido a ConEG Trabajo",
     "welcomeText": "Una visita corta por los lugares de su trabajo. El menú de la izquierda solo muestra lo que permiten sus roles, así que todo lo que ve aquí puede usarlo.",
     "workTitle": "Mi trabajo",
-    "workText": "Todo lo que le espera, de todas las áreas en las que trabaja, en una sola página. Empiece aquí cada día.",
+    "workText": "Todo lo que le espera, de todas las áreas en las que trabaja, en una sola página. Empiece aquí cada día. Los supervisores ven además a su equipo: qué espera, para quién y desde cuándo.",
     "mapTitle": "Mapa",
     "mapText": "Un solo mapa para direcciones, incidentes y entregas. Active y desactive capas para ver lo que necesita.",
     "fieldTitle": "Modo de campo",
@@ -965,6 +965,12 @@
     "hint": "Escriba un UAC, un número de orden o de incidente, o un nombre. {{shortcut}} abre la búsqueda desde cualquier lugar."
   },
   "myWork": {
+    "unitIncidents": "Incidentes de su unidad",
+    "unitIncidentsEmpty": "Su unidad no tiene incidentes activos.",
+    "myPickups": "Mis recogidas",
+    "myPickupsEmpty": "No tiene recogidas asignadas.",
+    "teamIntro": "Lo que espera en su equipo y para quién.",
+    "team": {"heading": "Su equipo", "intro": "Lo que su personal tiene pendiente y desde cuándo. Puede pasar a otra persona el trabajo asignado a alguien.", "oldest": "El más antiguo espera {{time}}", "count_one": "{{count}} pendiente", "count_other": "{{count}} pendientes", "reassign": "Reasignar", "reassignTitle": "Reasignar el trabajo de {{name}}", "reassignIntro": "Elija quién se encarga de cada elemento. Su estado no cambia.", "handTo": "Pasar a…", "handOver": "Pasar", "handedOver": "Pasado.", "loadingTargets": "Cargando…", "reassigned": "{{item}} pasado.", "reassignFailed": "No se pudo pasar. Inténtelo de nuevo.", "kind": {"incident": "Incidente", "delivery": "Entrega", "pickup": "Recogida"}, "noCity": "Sin ciudad", "noOffice": "Sin oficina", "noRegion": "Sin región", "pickupsToAssign": "Recogidas por asignar", "incidentsUnassigned": "Incidentes sin unidad, por ciudad", "incidentsUnassignedHelp": "Esperan a los despachadores de la ciudad.", "incidentsUnassignedEmpty": "Todos los incidentes activos tienen unidad.", "incidentsByUnit": "Incidentes activos por unidad", "incidentsByUnitHelp": "En qué trabaja cada unidad.", "incidentsByUnitEmpty": "Ninguna unidad tiene incidentes activos.", "intake": "Paquetes por recibir, por oficina", "intakeHelp": "Esperan a los empleados de la oficina.", "intakeEmpty": "No hay paquetes por recibir.", "toAssign": "Paquetes y recogidas por asignar", "toAssignHelp": "Esperan a que los despachadores los asignen a un agente.", "toAssignEmpty": "Nada espera un agente.", "agents": "Trabajo en curso por agente", "agentsHelp": "Entregas y recogidas de cada agente.", "agentsEmpty": "Ningún agente tiene trabajo en curso.", "addressRequests": "Solicitudes de dirección, por región", "addressRequestsHelp": "Esperan a verificadores y registradores.", "addressRequestsEmpty": "No hay solicitudes de dirección pendientes.", "residency": "Revisiones de residencia, por etapa", "residencyHelp": "Esperan a los verificadores de direcciones ciudadanas.", "residencyEmpty": "No hay solicitudes de residencia pendientes."},
     "registryFigures": "El registro de un vistazo",
     "narAddresses": "Direcciones registradas",
     "carAddresses": "Direcciones de ciudadanos",

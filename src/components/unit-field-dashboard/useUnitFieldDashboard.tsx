@@ -1,6 +1,7 @@
 // State, data loading and actions for UnitFieldDashboard.
 // Part of UnitFieldDashboard (../UnitFieldDashboard.tsx).
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import i18n from '@/i18n/config';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -42,6 +43,19 @@ export const useUnitFieldDashboard = ({
   const [quickMessage, setQuickMessage] = useState('');
   const [autoGPSAttempted, setAutoGPSAttempted] = useState(false);
   const [showLocationPicker, setShowLocationPicker] = useState(false);
+
+  // ?incident=<id> (from My work): open that incident once it is in the unit's list
+  const [searchParams] = useSearchParams();
+  const linkedIncident = searchParams.get('incident');
+  const openedLink = useRef<string | null>(null);
+  useEffect(() => {
+    if (!linkedIncident || openedLink.current === linkedIncident) return;
+    const match = assignments.find((a) => a.id === linkedIncident);
+    if (match) {
+      openedLink.current = linkedIncident;
+      setSelectedIncident(match);
+    }
+  }, [linkedIncident, assignments]);
 
   // Use the incidents passed from parent component
   useEffect(() => {

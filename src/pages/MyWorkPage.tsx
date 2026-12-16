@@ -1,16 +1,20 @@
-// My work: everything waiting for the signed-in staff member, across every
-// area they work in, on one page (queues: src/lib/myWork.ts).
-import { useMemo } from 'react';
+// My work: everything waiting for the signed-in staff member to do, across every
+// area they work in (queues: src/lib/myWork.ts). Supervisors and admins also get
+// the team view: what is waiting for whom, with reassigning (src/lib/teamWork.ts).
+import { useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { ChevronRight, Database, Globe, Home, Inbox, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowRightLeft, ChevronRight, Database, Globe, Home, Inbox, RefreshCw, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
 import { showOnboarding } from '@/lib/tour';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { StaffLayout } from '@/components/staff/StaffLayout';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -19,6 +23,8 @@ import { hasRegistryWork, hasStaffWork } from '@/lib/staffMenu';
 import { supabase } from '@/integrations/supabase/client';
 import { buildWorkQueues, type WorkContext, type WorkItem, type WorkQueue, type WorkQueueResult } from '@/lib/myWork';
 import { cn } from '@/lib/utils';
+import { useWorkRoles } from '@/lib/workRoles';
+import { buildTeamGroups, loadReassignTargets, reassign, type TeamGroup, type TeamItem, type TeamRow } from '@/lib/teamWork';
 
 /** Waiting lists refresh on their own this often */
 const REFRESH_MS = 60_000;
@@ -33,7 +39,9 @@ const MyWorkPage = () => {
   const { user } = useAuth();
   const { roleMetadata } = useUserRole();
   const { areas, ready } = useStaffMenuState();
-  const queues = useMemo(() => buildWorkQueues(areas), [areas]);
+  const work = useWorkRoles();
+  const queues = useMemo(() => buildWorkQueues(work), [work]);
+  const teamGroups = useMemo(() => buildTeamGroups(work), [work]);
 
   const city = roleMetadata.find((m) => m.scope_type === 'city')?.scope_value ?? null;
   const context: WorkContext = {
@@ -50,6 +58,15 @@ const MyWorkPage = () => {
       refetchInterval: REFRESH_MS,
     })),
   });
+  const teamResults = useQueries({
+    queries: teamGroups.map((group) => ({
+      queryKey: ['my-work', 'team', group.id, user?.id],
+      queryFn: () => group.load({ label: context.label }),
+      enabled: !!user,
+      refetchInterval: REFRESH_MS,
+    })),
+  });
+  const refreshAll = () => [...results, ...teamResults].forEach((r) => r.refetch());
 
   // Citizens have no work queues: their home is the ConEG app
   if (ready && !hasStaffWork(areas)) return <Navigate to="/citizen" replace />;
@@ -64,9 +81,11 @@ const MyWorkPage = () => {
           <div>
             <h2 className="text-2xl font-bold">{t('myWork.heading')}</h2>
             <p className="text-sm text-muted-foreground">
-              {allLoaded
-                ? waiting > 0 ? t('myWork.summary', { count: waiting }) : t('myWork.allClear')
-                : t('myWork.intro')}
+              {queues.length === 0
+                ? t('myWork.teamIntro')
+                : allLoaded
+                  ? waiting > 0 ? t('myWork.summary', { count: waiting }) : t('myWork.allClear')
+                  : t('myWork.intro')}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -74,8 +93,8 @@ const MyWorkPage = () => {
               <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
               {t('tour.showAgain')}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => results.forEach((r) => r.refetch())}>
-              <RefreshCw className={cn('mr-2 h-4 w-4', results.some((r) => r.isFetching) && 'animate-spin')} aria-hidden="true" />
+            <Button variant="outline" size="sm" onClick={refreshAll}>
+              <RefreshCw className={cn('mr-2 h-4 w-4', [...results, ...teamResults].some((r) => r.isFetching) && 'animate-spin')} aria-hidden="true" />
               {t('myWork.refresh')}
             </Button>
           </div>
@@ -83,19 +102,41 @@ const MyWorkPage = () => {
 
         {hasRegistryWork(areas) && <RegistryFigures />}
 
-        {queues.length === 0 ? (
+        {queues.length === 0 && teamGroups.length === 0 && (
           <Card>
             <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
               <Inbox className="h-10 w-10" aria-hidden="true" />
               <p>{t('myWork.noQueues')}</p>
             </CardContent>
           </Card>
-        ) : (
+        )}
+        {queues.length > 0 && (
           <div className="grid gap-4 lg:grid-cols-2">
             {queues.map((queue, index) => (
               <QueueCard key={queue.id} queue={queue} result={results[index]?.data} loading={!!results[index]?.isLoading} failed={!!results[index]?.isError} />
             ))}
           </div>
+        )}
+
+        {teamGroups.length > 0 && (
+          <section aria-labelledby="team-heading" className="space-y-3" data-testid="team-view">
+            <div>
+              <h3 id="team-heading" className="text-lg font-semibold">{t('myWork.team.heading')}</h3>
+              <p className="text-sm text-muted-foreground">{t('myWork.team.intro')}</p>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              {teamGroups.map((group, index) => (
+                <TeamCard
+                  key={group.id}
+                  group={group}
+                  rows={teamResults[index]?.data}
+                  loading={!!teamResults[index]?.isLoading}
+                  failed={!!teamResults[index]?.isError}
+                  onChanged={() => teamResults[index]?.refetch()}
+                />
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </StaffLayout>
@@ -218,6 +259,144 @@ const WorkRow = ({ item }: { item: WorkItem }) => {
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       </Link>
     </li>
+  );
+};
+
+interface TeamCardProps {
+  group: TeamGroup;
+  rows?: TeamRow[];
+  loading: boolean;
+  failed: boolean;
+  onChanged: () => void;
+}
+
+// One team list: who or where work is waiting, how much and for how long
+const TeamCard = ({ group, rows, loading, failed, onChanged }: TeamCardProps) => {
+  const { t } = useTranslation();
+  const [reassigning, setReassigning] = useState<TeamRow | null>(null);
+  const Icon = group.icon;
+  const total = rows?.reduce((sum, r) => sum + r.count, 0) ?? 0;
+
+  return (
+    <Card data-testid={`team-group-${group.id}`}>
+      <CardHeader className="space-y-1 pb-3">
+        <div className="flex flex-row items-center justify-between gap-3">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Icon className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+            {t(group.title)}
+          </CardTitle>
+          {rows && <Badge variant={total > 0 ? 'default' : 'secondary'}>{total}</Badge>}
+        </div>
+        <p className="text-xs text-muted-foreground">{t(group.help)}</p>
+      </CardHeader>
+      <CardContent className="space-y-1 pt-0">
+        {loading && [0, 1].map((i) => <Skeleton key={i} className="h-10 w-full" />)}
+        {failed && <p className="py-3 text-sm text-destructive">{t('myWork.couldNotLoad')}</p>}
+        {rows && rows.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t(group.empty)}</p>}
+        {rows && rows.length > 0 && (
+          <ul className="divide-y divide-border">
+            {rows.map((row) => (
+              <li key={row.key} className="flex items-center gap-3 px-2 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{row.label}</p>
+                  {row.oldest && (
+                    <p className="text-xs text-muted-foreground">
+                      {t('myWork.team.oldest', { time: formatDistanceToNowStrict(new Date(row.oldest), { addSuffix: true }) })}
+                    </p>
+                  )}
+                </div>
+                <Badge variant="outline" className="shrink-0">{t('myWork.team.count', { count: row.count })}</Badge>
+                {group.kind === 'person' && row.items && row.items.length > 0 && (
+                  <Button variant="ghost" size="sm" onClick={() => setReassigning(row)}>
+                    <ArrowRightLeft className="mr-1 h-4 w-4" aria-hidden="true" />
+                    {t('myWork.team.reassign')}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+      {reassigning && (
+        <ReassignDialog row={reassigning} onClose={() => setReassigning(null)} onChanged={onChanged} />
+      )}
+    </Card>
+  );
+};
+
+// Hands records from one unit or agent to another, one record at a time
+const ReassignDialog = ({ row, onClose, onChanged }: { row: TeamRow; onClose: () => void; onChanged: () => void }) => {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const items = row.items ?? [];
+  const kind = items[0]?.kind ?? 'delivery';
+  const targetsKind = kind === 'incident' ? 'incident' : 'delivery';
+  const { data: targets, isLoading } = useQuery({
+    queryKey: ['my-work', 'reassign-targets', targetsKind],
+    queryFn: () => loadReassignTargets(targetsKind),
+  });
+  const [choice, setChoice] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState<string | null>(null);
+  const [done, setDone] = useState<Set<string>>(new Set());
+
+  const handOver = async (item: TeamItem) => {
+    const to = choice[item.id];
+    if (!to || !user) return;
+    setSaving(item.id);
+    try {
+      await reassign(item, row.key, to, user.id);
+      setDone((prev) => new Set(prev).add(item.id));
+      toast.success(t('myWork.team.reassigned', { item: item.title }));
+      onChanged();
+    } catch (error) {
+      console.error('Reassign failed', error);
+      toast.error(t('myWork.team.reassignFailed'));
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{t('myWork.team.reassignTitle', { name: row.label })}</DialogTitle>
+          <DialogDescription>{t('myWork.team.reassignIntro')}</DialogDescription>
+        </DialogHeader>
+        <ul className="max-h-[60vh] space-y-3 overflow-y-auto">
+          {items.map((item) => (
+            <li key={`${item.kind}-${item.id}`} className="space-y-2 rounded-md border p-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate font-mono text-sm font-medium">{item.title}</p>
+                  {item.detail && <p className="truncate text-xs text-muted-foreground">{item.detail}</p>}
+                </div>
+                <Badge variant="outline" className="shrink-0">{t(`myWork.team.kind.${item.kind}`)}</Badge>
+              </div>
+              {done.has(item.id) ? (
+                <p className="text-sm text-muted-foreground">{t('myWork.team.handedOver')}</p>
+              ) : (
+                <div className="flex gap-2">
+                  <Select value={choice[item.id] ?? ''} onValueChange={(v) => setChoice((prev) => ({ ...prev, [item.id]: v }))}>
+                    <SelectTrigger className="flex-1" aria-label={t('myWork.team.handTo')}>
+                      <SelectValue placeholder={isLoading ? t('myWork.team.loadingTargets') : t('myWork.team.handTo')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {(targets ?? []).filter((x) => x.id !== row.key).map((x) => (
+                        <SelectItem key={x.id} value={x.id}>{x.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Button onClick={() => handOver(item)} disabled={!choice[item.id] || saving === item.id}>
+                    {t('myWork.team.handOver')}
+                  </Button>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </DialogContent>
+    </Dialog>
   );
 };
 

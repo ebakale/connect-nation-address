@@ -57,10 +57,13 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
              <p className="text-sm text-muted-foreground">
                {userCity ? `${t('coverage')}: ${userCity}` : t('allAreas')}
              </p>
-             <Button variant="destructive" onClick={() => setCallOpen(true)}>
-               <PhoneIncoming className="mr-2 h-4 w-4" />
-               {t('emergency:callIntake.newCall')}
-             </Button>
+             {/* Taking calls is the dispatcher's work; admins watch the board */}
+             {isPoliceDispatcher && (
+               <Button variant="destructive" onClick={() => setCallOpen(true)}>
+                 <PhoneIncoming className="mr-2 h-4 w-4" />
+                 {t('emergency:callIntake.newCall')}
+               </Button>
+             )}
           </div>
           <CallIntakeDialog open={callOpen} onOpenChange={setCallOpen} onCreated={openCreatedIncident} defaultCity={userCity} />
 

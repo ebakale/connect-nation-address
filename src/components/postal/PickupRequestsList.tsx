@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,20 @@ export const PickupRequestsList = () => {
   // The open request lives in the page address (?pickup=<id>)
   const detail = useDetailParam('pickup');
 
-  const canAssign = isPostalDispatcher || isPostalSupervisor || isAdmin;
+  // Giving pickups to agents is the dispatcher's work; supervisors reassign from My work
+  const canAssign = isPostalDispatcher;
+
+  // ?assign=<id> (from My work): open that pickup's agent choice in the list
+  const [searchParams, setSearchParams] = useSearchParams();
+  const linkedAssign = searchParams.get('assign');
+  useEffect(() => {
+    if (!linkedAssign || !canAssign || !pickupRequests.some((r) => r.id === linkedAssign)) return;
+    setAssigningId(linkedAssign);
+    const next = new URLSearchParams(searchParams);
+    next.delete('assign');
+    setSearchParams(next, { replace: true });
+    requestAnimationFrame(() => document.getElementById(`pickup-${linkedAssign}`)?.scrollIntoView({ block: 'center' }));
+  }, [linkedAssign, canAssign, pickupRequests, searchParams, setSearchParams]);
 
   const filteredRequests = pickupRequests.filter(
     (req) => statusFilter === 'all' || req.status === statusFilter
@@ -98,6 +112,7 @@ export const PickupRequestsList = () => {
                 {filteredRequests.map((request) => (
                   <div
                     key={request.id}
+                    id={`pickup-${request.id}`}
                     className={cn(
                       'border rounded-lg p-4 space-y-3 cursor-pointer hover:bg-muted/50 transition-colors',
                       detail.id === request.id && 'border-primary bg-primary/5',

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -180,6 +182,19 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
   const requestsPerPage = 5;
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
 
+  // ?request=<id> (from My work): turn to that request's page, open it and bring it into view
+  const linkedRequest = useSearchParams()[0].get('request');
+  const openedLink = useRef<string | null>(null);
+  useEffect(() => {
+    if (!linkedRequest || openedLink.current === linkedRequest) return;
+    const index = requests.findIndex((r) => r.id === linkedRequest);
+    if (index < 0) return;
+    openedLink.current = linkedRequest;
+    setCurrentPage(Math.floor(index / requestsPerPage) + 1);
+    setExpandedCards((prev) => new Set(prev).add(linkedRequest));
+    requestAnimationFrame(() => document.getElementById(`request-${linkedRequest}`)?.scrollIntoView({ block: 'center' }));
+  }, [linkedRequest, requests]);
+
   // Calculate pagination
   const totalPages = Math.ceil(requests.length / requestsPerPage);
   const startIndex = (currentPage - 1) * requestsPerPage;
@@ -357,7 +372,7 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
         {paginatedRequests.map((request) => {
           const isExpanded = expandedCards.has(request.id);
           return (
-            <Card key={request.id} className="border-l-4 border-l-yellow-500 transition-all duration-200 hover:shadow-md">
+            <Card key={request.id} id={`request-${request.id}`} className={cn("border-l-4 border-l-yellow-500 transition-all duration-200 hover:shadow-md", linkedRequest === request.id && "ring-2 ring-primary")}>
               <CardHeader 
                 className="cursor-pointer transition-colors duration-200 hover:bg-muted/50"
                 onClick={() => toggleCardExpansion(request.id)}

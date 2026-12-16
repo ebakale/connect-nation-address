@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,6 +44,15 @@ export function AddressRequestApprovalPanel() {
   const [manualReviewRequests, setManualReviewRequests] = useState<AddressRequest[]>([]);
   const [businessRequests, setBusinessRequests] = useState<AddressRequest[]>([]);
   const [loading, setLoading] = useState(true);
+  // ?request=<id> (from My work): open the tab that holds that request
+  const linkedRequest = useSearchParams()[0].get('request');
+  const [tab, setTab] = useState('requests');
+  useEffect(() => {
+    if (!linkedRequest) return;
+    if (manualReviewRequests.some((r) => r.id === linkedRequest)) setTab('manual-review');
+    else if (businessRequests.some((r) => r.id === linkedRequest)) setTab('business');
+    else if (addressRequests.some((r) => r.id === linkedRequest)) setTab('requests');
+  }, [linkedRequest, addressRequests, manualReviewRequests, businessRequests]);
 
   // Get geographical scope from role metadata
   const geographicScope = roleMetadata.find(m => 
@@ -144,7 +154,7 @@ export function AddressRequestApprovalPanel() {
           <CardTitle className="text-base">{t('addressRequestApprovalPanel')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="requests" className="w-full">
+          <Tabs value={tab} onValueChange={setTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 gap-1">
               <TabsTrigger value="requests" className="relative flex-col sm:flex-row text-xs sm:text-sm">
                 <CheckSquare className="h-4 w-4 sm:mr-2" />

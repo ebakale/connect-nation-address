@@ -32,7 +32,7 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
   const { t } = useTranslation('postal');
   const { 
     isPostalClerk, isPostalAgent, isPostalDispatcher, isPostalSupervisor, isAdmin,
-    canCreateOrders, canAssignOrders, canViewReports 
+    canCreateOrders, canSeeAssignments, canViewReports 
   } = usePostalRole();
   const { stats: globalStats } = useDeliveryOrders();
   const { stats: agentStats } = useAgentDeliveries();
@@ -117,7 +117,7 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
           </TabsContent>
         )}
 
-        {canAssignOrders && (
+        {canSeeAssignments && (
           <TabsContent value="assignments" className="space-y-4">
             <DeliveryOrdersList showAssignmentPanel />
           </TabsContent>

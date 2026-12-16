@@ -67,4 +67,6 @@ export interface IncidentDetailDialogProps {
   hideResolvedOption?: boolean;
   /** One column, for narrow places such as the detail panel */
   stacked?: boolean;
+  /** Opened to do something (?do=dispatch from My work): that action comes first */
+  focusAction?: 'dispatch';
 }

@@ -21,6 +21,7 @@ import { VerificationReviewDialog } from './VerificationReviewDialog';
 import { useDetailParam } from '@/hooks/useDetailParam';
 import { cn } from '@/lib/utils';
 import { useUserRole } from '@/hooks/useUserRole';
+import { useWorkRoles } from '@/lib/workRoles';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
@@ -67,6 +68,8 @@ export const ResidencyVerificationManager = () => {
   }, [detail.id]);
   
   const { canVerifyAddresses, hasAdminAccess, isResidencyVerifier, roleMetadata, loading: roleLoading } = useUserRole();
+  // Verifiers and registrars decide; registry admins see the requests (src/lib/workRoles.ts)
+  const work = useWorkRoles();
   const { toast } = useToast();
 
   // Get geographical scope from role metadata
@@ -461,6 +464,7 @@ export const ResidencyVerificationManager = () => {
         onReviewStatusChange={setReviewStatus}
         onReviewNotesChange={setReviewNotes}
         onUpdateStatus={updateVerificationStatus}
+        canDecide={work.reviewResidency}
       />
     </div>
   );

@@ -107,7 +107,8 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
   const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalSupervisor, isAdmin } = usePostalRole();
   const { markAsReadyForAssignment } = useDeliveryOrders();
   
-  const canPrintLabel = isPostalClerk || isPostalDispatcher || isPostalSupervisor;
+  // Counter work is for counter staff; supervisors oversee it (src/lib/workRoles.ts)
+  const canPrintLabel = isPostalClerk || isPostalDispatcher;
   const assignment = order?.delivery_assignments?.[0];
   const hasAssignment = !!assignment;
   const showAssignmentSection = hasAssignment && ['assigned', 'out_for_delivery', 'delivered', 'failed_delivery', 'address_not_found', 'returned_to_sender'].includes(order?.status || '');
@@ -163,7 +164,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
   const isBoxOrder = !!order.recipient_po_box_id;
   // Box mail is sorted at the counter instead of waiting for an agent
   const canMarkReady = canUpdateOrderStatus && order.status === 'pending_intake' && !isBoxOrder;
-  const canWorkCounter = isBoxOrder && (isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin)
+  const canWorkCounter = isBoxOrder && (isPostalClerk || isPostalDispatcher)
     && ['pending_intake', 'ready_for_assignment', 'awaiting_collection'].includes(order.status);
   const afterCounter = <T,>(action: Promise<T>) => action.then((result) => {
     onOrderUpdated?.();
