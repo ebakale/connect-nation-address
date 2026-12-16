@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
-import { PackageType, CreateDeliveryOrderInput, TimeWindow, PoBox } from '@/types/postal';
+import { PackageType, CreateDeliveryOrderInput, TimeWindow, PoBox, PostagePayer } from '@/types/postal';
 import { FilterTabs, FilterList, FilterTrigger } from '@/components/ui/filter-tabs';
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { CODSection } from './CODSection';
@@ -65,6 +65,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
     requires_id_verification: false,
     priority_level: 3,
     cod_required: false,
+    postage_paid_by: 'sender',
   });
 
   useEffect(() => {
@@ -100,8 +101,9 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
     
     setLoading(false);
     if (result) {
-      // Take the postage now, when there is a price for it
-      if (postage != null) {
+      // Take the postage now from the sender, when there is a price for it;
+      // the recipient pays on delivery or collection
+      if (postage != null && formData.postage_paid_by !== 'recipient') {
         setCreated(result);
         return;
       }
@@ -256,6 +258,24 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                 <p className="text-xs text-muted-foreground">
                   {postage == null ? t('payments.noRateShort') : t('payments.postageIs', { price: formatFcfa(postage, i18n.language) })}
                 </p>
+              </div>
+              <div className="space-y-2">
+                <Label>{t('payments.whoPays')}</Label>
+                <Select
+                  value={formData.postage_paid_by ?? 'sender'}
+                  onValueChange={(v) => setFormData({ ...formData, postage_paid_by: v as PostagePayer })}
+                >
+                  <SelectTrigger data-testid="postage-payer">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sender">{t('payments.payerSender')}</SelectItem>
+                    <SelectItem value="recipient">{t('payments.payerRecipient')}</SelectItem>
+                  </SelectContent>
+                </Select>
+                {formData.postage_paid_by === 'recipient' && (
+                  <p className="text-xs text-muted-foreground">{t('payments.payerRecipientHelp')}</p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label>{t('priority.title')}</Label>

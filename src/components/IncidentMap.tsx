@@ -1,8 +1,7 @@
 /// <reference types="google.maps" />
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase } from '@/integrations/supabase/client';
-import { canonicalCity, samePlace } from '@/lib/places';
+import { placeCenter, samePlace } from '@/lib/places';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Navigation, Layers, AlertTriangle } from 'lucide-react';
@@ -50,8 +49,8 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
   const infoWindow = useRef<google.maps.InfoWindow | null>(null);
   const openRef = useRef(onOpenIncident ?? onSelectIncident);
   openRef.current = onOpenIncident ?? onSelectIncident;
-  // The centre of the person's town: the average position of its registered addresses
-  const [cityCenter, setCityCenter] = useState<{ lat: number; lng: number } | null>(null);
+  // The centre of the person's town or region (src/lib/places.ts)
+  const cityCenter = placeCenter(focusCity);
   const map = useRef<google.maps.Map | null>(null);
   const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>('');
   const [isApiReady, setIsApiReady] = useState(false);
@@ -200,9 +199,10 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
     try {
       await initializeGoogleMaps(googleMapsApiKey);
 
+      // Open on the person's area, never on a default town
       map.current = createStandardMap(mapContainer.current, {
-        center: DEFAULT_CENTER,
-        zoom: MAP_CONFIG.defaultZoom,
+        center: cityCenter ?? DEFAULT_CENTER,
+        zoom: cityCenter ? 13 : MAP_CONFIG.defaultZoom,
       });
 
       console.log('Google Maps loaded successfully for incident map');
@@ -257,27 +257,6 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
     return root;
   };
 
-  // The centre of the person's town, from its registered addresses
-  useEffect(() => {
-    let cancelled = false;
-    setCityCenter(null);
-    if (!focusCity) return;
-    supabase
-      .from('addresses')
-      .select('latitude, longitude')
-      .ilike('city', canonicalCity(focusCity) ?? focusCity)
-      .not('latitude', 'is', null)
-      .limit(500)
-      .then(({ data }) => {
-        const points = (data ?? []).filter((a) => typeof a.latitude === 'number' && typeof a.longitude === 'number');
-        if (cancelled || points.length === 0) return;
-        setCityCenter({
-          lat: points.reduce((sum, a) => sum + (a.latitude as number), 0) / points.length,
-          lng: points.reduce((sum, a) => sum + (a.longitude as number), 0) / points.length,
-        });
-      });
-    return () => { cancelled = true; };
-  }, [focusCity]);
 
   useEffect(() => {
     if (isApiReady) {
@@ -294,7 +273,7 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
     if (map.current && isApiReady) {
       addIncidentMarkers();
     }
-  }, [incidents, isApiReady, cityCenter]);
+  }, [incidents, isApiReady, focusCity]);
 
   const centerOnIncident = () => {
     if (!map.current || !selectedIncident?.location_latitude || !selectedIncident?.location_longitude) return;

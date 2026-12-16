@@ -17,7 +17,7 @@ ConEG le da una dirección oficial con un código propio, le ayuda a encontrar c
 
 En la página de búsqueda escriba el código de la dirección (por ejemplo GQ-BN-MAL-001A23-7K), su código corto (MAL 4821 7), la calle o la ciudad, y pulse Buscar. También puede escanear el código QR de una dirección impresa.
 
-- Con el GPS activado, los resultados salen del más cercano a usted al más lejano. Si nada coincide, se muestran las direcciones públicas a menos de 10 km de usted, y la página lo indica.
+- Pulse «Activar» en la casilla GPS y permita que la web use su ubicación. Con el GPS activado, los resultados salen del más cercano a usted al más lejano. Si nada coincide, se muestran las direcciones públicas a menos de 10 km de usted, y la página lo indica.
 - Solo aparecen direcciones públicas: comercios, instituciones, puntos de referencia. Los domicilios particulares no se muestran.
 
 Desde un resultado puede:
@@ -98,6 +98,7 @@ El aviso llega al centro de despacho de su ciudad, que envía una unidad. Si var
 La pestaña Envíos reúne todo lo que llega a sus direcciones.
 
 - **Mis envíos**: los paquetes y cartas dirigidos a sus direcciones, con su estado y su historial.
+- **Quién paga**: normalmente el remitente paga el franqueo al enviar. Si el envío dice que lo paga el destinatario, usted lo paga al recibirlo (al repartidor o en la ventanilla) y recibe un recibo.
 - **Seguir un envío**: en la página de seguimiento de la web, con el número del envío, sin cuenta. Los envíos del extranjero se siguen con su número internacional.
 - **Solicitar una recogida**: pida que un repartidor recoja un paquete en su dirección, el día y la franja horaria que elija. Sigue la recogida en «Mis recogidas».
 - **Preferencias de entrega**: indique cómo prefiere recibir sus envíos, por ejemplo guardarlos en una oficina de correos para recogerlos allí, y si quiere avisos por SMS.

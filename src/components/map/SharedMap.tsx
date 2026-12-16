@@ -15,6 +15,7 @@ import { OSM_CONFIG } from '@/lib/osmConfig';
 import type { MapBounds, MapLayer, MapLayerKey, MapPoint } from '@/lib/mapLayers';
 import { cn } from '@/lib/utils';
 
+import { placeCenter } from '@/lib/places';
 /** Moving layers (incidents, units, deliveries) reload this often */
 const LIVE_REFRESH_MS = 30_000;
 const START_ZOOM = 13;
@@ -26,6 +27,8 @@ interface SharedMapProps {
   onEnabledChange: (keys: MapLayerKey[]) => void;
   /** The city a dispatcher covers, if any */
   city: string | null;
+  /** Where the map opens: the person's town or region; else their city, else the default */
+  focus?: string | null;
   className?: string;
 }
 
@@ -62,7 +65,7 @@ const ViewWatcher = ({ onView }: { onView: (view: View) => void }) => {
   return null;
 };
 
-export const SharedMap = ({ layers, enabled, onEnabledChange, city, className }: SharedMapProps) => {
+export const SharedMap = ({ layers, enabled, onEnabledChange, city, focus, className }: SharedMapProps) => {
   const { t } = useTranslation();
   const [view, setView] = useState<View | null>(null);
   const shown = useMemo(() => layers.filter((l) => enabled.includes(l.key)), [layers, enabled]);
@@ -83,11 +86,14 @@ export const SharedMap = ({ layers, enabled, onEnabledChange, city, className }:
     onEnabledChange(on ? [...enabled, key] : enabled.filter((k) => k !== key));
 
   const zoom = view?.zoom ?? START_ZOOM;
+  const area = placeCenter(focus ?? city);
+  const start: [number, number] = area ? [area.lat, area.lng] : OSM_CONFIG.defaultCenter;
 
   return (
     <div className={cn('relative isolate overflow-hidden rounded-lg border border-border', className)}>
       <MapContainer
-        center={OSM_CONFIG.defaultCenter}
+        // Opens on the dispatcher's town or region (src/lib/places.ts), else the default
+        center={start}
         zoom={START_ZOOM}
         minZoom={7}
         maxZoom={19}

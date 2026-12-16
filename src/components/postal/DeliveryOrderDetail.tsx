@@ -101,6 +101,8 @@ interface DeliveryOrderDetailProps {
 export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated }: DeliveryOrderDetailProps) => {
   const { t } = useTranslation('postal');
   const [agentProfile, setAgentProfile] = useState<AgentProfile | null>(null);
+  // Whether the postage is paid, from OrderPostage below
+  const [postagePaid, setPostagePaid] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [labelPreviewOpen, setLabelPreviewOpen] = useState(false);
   const [deliveryProof, setDeliveryProof] = useState<DeliveryProof | null>(null);
@@ -223,6 +225,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
               {canWorkCounter && (
                 <PoBoxCounterActions
                   order={order}
+                  postagePaid={postagePaid || !!order.international_item}
                   receive={(id, keep) => afterCounter(receiveBoxOrder(id, keep))}
                   handOver={(id, name, digits) => afterCounter(handOverBoxOrder(id, name, digits))}
                 />
@@ -360,8 +363,8 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 </div>
               )}
             </div>
-            {/* Postage is taken by counter staff */}
-            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && !order.international_item && <OrderPostage order={order} />}
+            {/* Postage is taken by counter staff (from the sender, or from the recipient on collection) */}
+            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && !order.international_item && <OrderPostage order={order} onPaidChange={setPostagePaid} />}
           </div>
 
           {/* COD Information */}

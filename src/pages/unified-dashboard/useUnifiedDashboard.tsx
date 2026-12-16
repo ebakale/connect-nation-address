@@ -30,7 +30,8 @@ export const useUnifiedDashboard = () => {
   // and the back button works. Without one (or with the old Overview) the person's
   // home is My work, which lists what is waiting for them.
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedView = searchParams.get('view');
+  // Verification tools was removed: its old links open the verification queue
+  const requestedView = searchParams.get('view') === 'verification-tools' ? 'verification-queue' : searchParams.get('view');
   const goesHome = !requestedView || requestedView === 'overview';
   const activeView = goesHome ? 'home' : requestedView;
   const setActiveView = useCallback((view: string) => setSearchParams({ view }), [setSearchParams]);
@@ -171,7 +172,6 @@ export const useUnifiedDashboard = () => {
       case 'verification-queue': return t('dashboard:verificationQueue');
       case 'analytics': return t('dashboard:analytics');
       case 'province-management': return t('dashboard:provinceManagement');
-      case 'verification-tools': return t('dashboard:verificationTools');
       case 'residency-verification': return t('dashboard:residencyVerification');
       case 'recent-searches': return t('dashboard:recentSearches');
       case 'saved-locations': return t('dashboard:savedLocations');
@@ -194,7 +194,6 @@ export const useUnifiedDashboard = () => {
       case 'verification-queue': return t('dashboard:verificationQueueDescription');
       case 'analytics': return t('dashboard:analyticsDescription');
       case 'province-management': return t('dashboard:provinceManagementDescription');
-      case 'verification-tools': return t('dashboard:verificationToolsDescription');
       case 'residency-verification': return t('dashboard:manageResidencyVerifications');
       case 'recent-searches': return t('dashboard:recentSearchesDesc');
       case 'saved-locations': return t('dashboard:savedLocationsDesc');

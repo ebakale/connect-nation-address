@@ -521,6 +521,10 @@
     "other": "Other"
   },
   "publicPortal": {
+    "gpsTurnOn": "Turn on",
+    "gpsLocating": "Locating…",
+    "gpsFailedTitle": "Location not available",
+    "gpsFailed": "Allow this site to use your location in your browser or phone settings, then try again.",
     "nearYou": "Near you",
     "nearYouHelp": "With GPS on, results are sorted from the nearest to you. When nothing matches your search, public addresses within 10 km of you are shown instead.",
     "nearbyInstead": "Nothing matched “{{query}}”. These are public addresses within 10 km of you.",

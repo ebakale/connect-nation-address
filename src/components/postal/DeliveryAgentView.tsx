@@ -14,6 +14,7 @@ import { useAgentDeliveries, AgentDelivery } from '@/hooks/useAgentDeliveries';
 import { DeliveryProofCapture, ProofData } from './DeliveryProofCapture';
 import { GoogleMapsRouteView } from './GoogleMapsRouteView';
 import { AgentPickupsList } from './AgentPickupsList';
+import { OrderPostage } from './OrderPostage';
 import { DeliveryStatus } from '@/types/postal';
 import { toast } from 'sonner';
 
@@ -44,6 +45,12 @@ export const DeliveryAgentView = () => {
     delivery: null
   });
   const [actionLoading, setActionLoading] = useState<string | null>(null);
+  // Items the recipient pays for: which have had their postage taken
+  const [postagePaid, setPostagePaid] = useState<Record<string, boolean>>({});
+  const notePaid = useCallback((orderId: string) => (paid: boolean) =>
+    setPostagePaid((now) => (now[orderId] === paid ? now : { ...now, [orderId]: paid })), []);
+  const owesPostage = (delivery: AgentDelivery) =>
+    delivery.order.postage_paid_by === 'recipient' && !postagePaid[delivery.order.id];
   const [routeMapDelivery, setRouteMapDelivery] = useState<AgentDelivery | null>(null);
   const [pickupStats, setPickupStats] = useState({ active: 0, completed: 0 });
 
@@ -72,6 +79,11 @@ export const DeliveryAgentView = () => {
   };
 
   const handleMarkDelivered = (delivery: AgentDelivery) => {
+    // The recipient pays the postage before the item is handed over
+    if (owesPostage(delivery)) {
+      toast.error(t('payments.takePostageFirst'));
+      return;
+    }
     setProofDialog({ open: true, delivery });
   };
 
@@ -244,6 +256,11 @@ export const DeliveryAgentView = () => {
                         <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                         <span className="break-words">{delivery.order.special_instructions}</span>
                       </div>
+                    )}
+
+                    {/* Postage the recipient pays, taken at the door */}
+                    {delivery.order.postage_paid_by === 'recipient' && ['assigned', 'out_for_delivery'].includes(delivery.order.status) && (
+                      <OrderPostage order={delivery.order} agent onPaidChange={notePaid(delivery.order.id)} />
                     )}
 
                     {/* Action Buttons */}

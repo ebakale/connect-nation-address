@@ -1,5 +1,7 @@
-// An order's postage, for counter staff: the tariff price, and whether it was
-// paid (with the receipt) or still has to be taken.
+// An order's postage: the tariff price, who pays it (the sender at the counter,
+// or the recipient on delivery or collection), and whether it was paid (with
+// the receipt) or still has to be taken. Counter staff take either; the
+// delivery agent takes it from the recipient at the door, without waiving it.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banknote, Printer } from 'lucide-react';
@@ -12,16 +14,26 @@ import type { PackageType } from '@/types/postal';
 import { CounterPaymentDialog } from './CounterPaymentDialog';
 
 interface OrderPostageProps {
-  order: { id: string; order_number: string; package_type: string; weight_grams?: number | null; sender_name: string };
+  order: {
+    id: string; order_number: string; package_type: string; weight_grams?: number | null;
+    sender_name: string; recipient_name: string; postage_paid_by?: string | null;
+  };
+  /** The delivery agent's view: no waiving */
+  agent?: boolean;
+  /** Told whether the postage is paid, whenever that is known or changes */
+  onPaidChange?: (paid: boolean) => void;
 }
 
-export const OrderPostage = ({ order }: OrderPostageProps) => {
+export const OrderPostage = ({ order, agent = false, onPaidChange }: OrderPostageProps) => {
   const { t, i18n } = useTranslation('postal');
   const { payment, loaded, refresh } = useOrderPostage(order.id);
   const printReceipt = useReceiptPrinter();
   const [price, setPrice] = useState<number | null>(null);
   const [paying, setPaying] = useState(false);
   const item = t('payments.postageFor', { order: order.order_number });
+  const byRecipient = order.postage_paid_by === 'recipient';
+
+  useEffect(() => { if (loaded) onPaidChange?.(!!payment); }, [loaded, payment, onPaidChange]);
 
   useEffect(() => {
     let live = true;
@@ -38,6 +50,7 @@ export const OrderPostage = ({ order }: OrderPostageProps) => {
           <Banknote className="h-4 w-4 text-muted-foreground" />
           <span className="text-muted-foreground">{t('payments.postage')}:</span>
           <span className="font-medium">{formatFcfa(payment ? payment.amount : price, i18n.language)}</span>
+          <span className="text-xs text-muted-foreground">· {byRecipient ? t('payments.paidByRecipient') : t('payments.paidBySender')}</span>
         </span>
         {payment ? (
           <Badge variant={payment.method === 'waived' ? 'muted' : 'success'}>
@@ -56,16 +69,17 @@ export const OrderPostage = ({ order }: OrderPostageProps) => {
           </Button>
         </div>
       ) : (
-        <Button size="sm" className="w-full" onClick={() => setPaying(true)}>
-          {t('payments.takePostage')}
+        <Button size="sm" className="w-full" onClick={() => setPaying(true)} data-testid="take-postage">
+          {byRecipient ? t('payments.takePostageFromRecipient') : t('payments.takePostage')}
         </Button>
       )}
       {paying && (
         <CounterPaymentDialog
-          title={t('payments.takePostage')}
+          title={byRecipient ? t('payments.takePostageFromRecipient') : t('payments.takePostage')}
           item={item}
           price={price}
-          defaultPayer={order.sender_name}
+          defaultPayer={byRecipient ? order.recipient_name : order.sender_name}
+          allowWaive={!agent}
           take={(input) => takePostage(order.id, input)}
           onClose={(paid) => { setPaying(false); if (paid) refresh(); }}
         />

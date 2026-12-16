@@ -54,8 +54,6 @@ Las solicitudes de empresas están en su propia pestaña; las que alguien marcó
 
 **Verificar residencia o propiedad** (Verificación de Residencia): abra la solicitud, revise el documento y elija el nuevo estado (revisión de documentos, verificación de campo, revisión legal, aprobada o rechazada) con una nota.
 
-**Herramientas de Verificación** sirve para las direcciones ya registradas: buscarlas, verificarlas una a una o en bloque, revisar las marcadas y controlar la calidad.
-
 **Publicar** (registrador): en el Panel del Registrador decide qué direcciones aprobadas se muestran en la búsqueda pública y cuáles se retiran.
 
 ## Registro: administrador del registro
@@ -71,7 +69,7 @@ Si una región acumula solicitudes, asigne más verificadores a esa región.
 
 ## Emergencias: despachador
 
-El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. Trabaja en el **Centro de Despacho**.
+El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. Trabaja en el **Centro de Despacho**. Su mapa de incidentes se abre en su ciudad o región.
 
 **Registrar una llamada.**
 
@@ -125,11 +123,11 @@ La ventanilla recibe los envíos, cobra y entrega el correo de los apartados. Tr
 
 1. En Pedidos pulse «Nueva Orden de Entrega» (o «Importación Masiva» para un archivo Excel o CSV).
 2. Escriba el remitente y el destinatario; busque la dirección del destinatario por su código o elija su apartado. La oficina que lo entrega se propone sola.
-3. Elija el tipo de paquete y el peso, y guarde.
-4. Cobre el franqueo («Cobrar franqueo»; el precio sale de la tarifa) e imprima la etiqueta.
+3. Elija el tipo de paquete y el peso, y quién paga el franqueo: el remitente ahora, o el destinatario al recibirlo. Guarde.
+4. Si paga el remitente, cobre el franqueo («Cobrar franqueo»; el precio sale de la tarifa). Imprima la etiqueta.
 5. Pulse «Listo» para dejarlo listo para asignar.
 
-**Apartados.** El correo para un apartado se clasifica en el apartado; el titular lo recoge en ventanilla con su documento y usted registra la entrega. En Apartados también da apartados nuevos y cobra el alquiler.
+**Apartados.** El correo para un apartado se clasifica en el apartado; el titular lo recoge en ventanilla con su documento y usted registra la entrega. Si el envío lo paga el destinatario, cobre antes el franqueo («Cobrar el franqueo al destinatario» en el detalle del envío). En Apartados también da apartados nuevos y cobra el alquiler.
 
 **Del extranjero.** «Recibir del extranjero» registra un envío internacional por su número de seguimiento; si va a aduana, queda retenido hasta su decisión. Los aranceles se cobran en Pagos.
 
@@ -158,7 +156,7 @@ El repartidor entrega los envíos y hace las recogidas que le asignan, desde **M
 
 1. Abra Mis Entregas: arriba ve sus entregas activas, recogidas activas y lo completado hoy.
 2. En la pestaña Activo, pulse **Iniciar Entrega** al salir con un envío; el destinatario recibe un SMS.
-3. En la puerta, pulse **Confirmar Entrega** y capture la prueba: una foto y el nombre de quien lo recibe.
+3. En la puerta, si el envío lo paga el destinatario, cobre primero el franqueo («Cobrar el franqueo al destinatario», en efectivo o dinero móvil) y dele el recibo; sin ese cobro no se puede entregar. Luego pulse **Confirmar Entrega** y capture la prueba: una foto y el nombre de quien lo recibe.
 4. Si no puede entregarlo, registre el fallo y su motivo (nadie en casa, dirección no encontrada…).
 5. En la pestaña Recogidas, siga los mismos pasos para cada recogida.
 

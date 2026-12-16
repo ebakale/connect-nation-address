@@ -1495,6 +1495,7 @@ export type Database = {
           alternate_recipient_phone: string | null
           cod_amount: number | null
           cod_required: boolean | null
+          postage_paid_by: string
           completed_at: string | null
           completed_by: string | null
           created_at: string
@@ -1539,6 +1540,7 @@ export type Database = {
           alternate_recipient_phone?: string | null
           cod_amount?: number | null
           cod_required?: boolean | null
+          postage_paid_by?: string
           completed_at?: string | null
           completed_by?: string | null
           created_at?: string
@@ -1582,6 +1584,7 @@ export type Database = {
           alternate_recipient_phone?: string | null
           cod_amount?: number | null
           cod_required?: boolean | null
+          postage_paid_by?: string
           completed_at?: string | null
           completed_by?: string | null
           created_at?: string
@@ -4890,6 +4893,8 @@ export type Database = {
       }
     }
     Functions: {
+      is_assigned_agent: { Args: { p_order_id: string }; Returns: boolean }
+      postage_taken: { Args: { p_order_id: string }; Returns: boolean }
       unmerge_incident: { Args: { p_duplicate_id: string }; Returns: undefined }
       set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
       possible_duplicate_incidents: {

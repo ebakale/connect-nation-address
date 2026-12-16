@@ -928,6 +928,14 @@
   },
 
   "payments": {
+    "whoPays": "Quién paga el franqueo",
+    "payerSender": "El remitente, ahora",
+    "payerRecipient": "El destinatario, al recibirlo",
+    "payerRecipientHelp": "El repartidor, o la ventanilla si se recoge en la oficina, cobra el franqueo al destinatario antes de entregar el envío y le da un recibo.",
+    "paidBySender": "paga el remitente",
+    "paidByRecipient": "paga el destinatario",
+    "takePostageFromRecipient": "Cobrar el franqueo al destinatario",
+    "takePostageFirst": "Cobre el franqueo al destinatario antes de entregar el envío.",
     "title": "Pagos",
     "taken": "Pago registrado: recibo {{number}}",
     "failed": "No se pudo registrar el pago",

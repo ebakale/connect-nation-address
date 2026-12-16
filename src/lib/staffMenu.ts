@@ -5,7 +5,7 @@
 // This only decides what the menu shows. Pages still check access themselves
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
-  Activity, BarChart3, Banknote, Building2, Globe, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox, Landmark,
+  Activity, BarChart3, Banknote, Building2, Globe, Camera, CheckCircle, Clock, Crown, Home, Inbox, Landmark,
   Map as MapIcon, MapPin, MapPinned, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
@@ -89,8 +89,6 @@ export function buildStaffMenu({
         registrar && item('registry:registrar-dashboard', 'dashboard:registrarDashboard', Crown, view('registrar-dashboard')),
         canVerifyNAR && !registrar && !adminAccess &&
           item('registry:verification-queue', 'dashboard:verificationQueue', CheckCircle, view('verification-queue')),
-        canVerifyNAR && !adminAccess &&
-          item('registry:verification-tools', 'dashboard:verificationTools', FileCheck, view('verification-tools')),
         (carAdmin || canVerifyCAR || registrar) &&
           item('registry:residency-verification', 'dashboard:residencyVerification', ShieldCheck, view('residency-verification')),
         carAdmin && item('registry:car-admin', 'dashboard:carAdministration', Settings, view('car-admin')),

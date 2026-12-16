@@ -814,6 +814,10 @@
   "public": "Público",
   "private": "Privado",
   "publicPortal": {
+    "gpsTurnOn": "Activar",
+    "gpsLocating": "Localizando…",
+    "gpsFailedTitle": "Ubicación no disponible",
+    "gpsFailed": "Permita que este sitio use su ubicación en los ajustes del navegador o del teléfono y vuelva a intentarlo.",
     "nearYou": "Cerca de usted",
     "nearYouHelp": "Con el GPS activado, los resultados se ordenan del más cercano a usted. Si nada coincide con su búsqueda, se muestran las direcciones públicas a menos de 10 km de usted.",
     "nearbyInstead": "Nada coincide con «{{query}}». Estas son direcciones públicas a menos de 10 km de usted.",

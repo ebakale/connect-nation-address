@@ -136,7 +136,7 @@ El correo internacional retenido en aduana entra en este recorrido cuando se des
 
 **Oficinas.** Cada envío tiene una oficina que lo recibe y una que lo entrega (la de la zona del destinatario, que se puede cambiar). El personal está destinado a una oficina y ve primero el trabajo de la suya. Un repartidor solo puede recibir envíos de su oficina. Las oficinas tienen horario, teléfono y dirección, y los ciudadanos las consultan en la app.
 
-**Ventanilla.** El personal de ventanilla crea los envíos (uno a uno o por importación de Excel o CSV), imprime la etiqueta, cobra el franqueo según la tarifa y los marca listos para asignar. También gestiona los apartados de correos: alquiler, correo que llega al apartado y entrega al titular.
+**Ventanilla.** El personal de ventanilla crea los envíos (uno a uno o por importación de Excel o CSV), imprime la etiqueta, cobra el franqueo según la tarifa y los marca listos para asignar. El franqueo lo paga el remitente en la ventanilla o, si así se indica al crear el envío, el destinatario: el repartidor (o la ventanilla, si se recoge en la oficina) lo cobra antes de entregarlo, con su recibo, y el sistema no deja entregar el envío sin ese cobro. El contra reembolso es otra cosa: cobra al destinatario el valor de la mercancía. También gestiona los apartados de correos: alquiler, correo que llega al apartado y entrega al titular.
 
 **Asignación y reparto.** El despachador elige envíos y repartidor. El repartidor ve sus envíos y recogidas en «Mis entregas», sale a repartir, y registra la entrega (con prueba) o el fallo y su motivo.
 

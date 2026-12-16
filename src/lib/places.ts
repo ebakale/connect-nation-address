@@ -79,3 +79,45 @@ export const samePlace = (a: string | null | undefined, b: string | null | undef
   const kb = placeKey(canonicalCity(b) ?? canonicalRegion(b) ?? b);
   return ka === kb;
 };
+
+/**
+ * Where each town is (its centre, approximately: enough to open a map on it).
+ * A region opens on the average of its towns.
+ */
+const TOWN_CENTERS: Record<string, { lat: number; lng: number }> = {
+  'San Antonio de Palé': { lat: -1.407, lng: 5.632 },
+  'Malabo': { lat: 3.752, lng: 8.774 },
+  'Rebola': { lat: 3.716, lng: 8.835 },
+  'Baney': { lat: 3.700, lng: 8.913 },
+  'Luba': { lat: 3.457, lng: 8.553 },
+  'Riaba': { lat: 3.392, lng: 8.766 },
+  'Moca': { lat: 3.344, lng: 8.661 },
+  'Evinayong': { lat: 1.437, lng: 10.567 },
+  'Acurenam': { lat: 1.033, lng: 10.650 },
+  'Niefang': { lat: 1.833, lng: 10.233 },
+  'Ciudad de la Paz': { lat: 1.583, lng: 10.817 },
+  'Ebebiyín': { lat: 2.151, lng: 11.335 },
+  'Mikomeseng': { lat: 2.136, lng: 10.613 },
+  'Ncue': { lat: 2.033, lng: 10.917 },
+  'Nsork Nsomo': { lat: 1.950, lng: 11.117 },
+  'Bata': { lat: 1.863, lng: 9.767 },
+  'Mbini': { lat: 1.574, lng: 9.614 },
+  'Kogo': { lat: 1.083, lng: 9.700 },
+  'Acalayong': { lat: 1.083, lng: 10.033 },
+  'Mongomo': { lat: 1.627, lng: 11.317 },
+  'Añisoc': { lat: 1.866, lng: 10.766 },
+  'Aconibe': { lat: 1.300, lng: 10.933 },
+  'Nsok': { lat: 1.133, lng: 11.267 },
+};
+
+/** The centre of a town or region on the list, or null */
+export const placeCenter = (name: string | null | undefined): { lat: number; lng: number } | null => {
+  const town = canonicalCity(name);
+  if (town && TOWN_CENTERS[town]) return TOWN_CENTERS[town];
+  const towns = citiesOf(name).map((c) => TOWN_CENTERS[c]).filter(Boolean);
+  if (!towns.length) return null;
+  return {
+    lat: towns.reduce((sum, p) => sum + p.lat, 0) / towns.length,
+    lng: towns.reduce((sum, p) => sum + p.lng, 0) / towns.length,
+  };
+};

@@ -648,6 +648,10 @@
   "public": "Public",
   "private": "Privé",
   "publicPortal": {
+    "gpsTurnOn": "Activer",
+    "gpsLocating": "Localisation…",
+    "gpsFailedTitle": "Position indisponible",
+    "gpsFailed": "Autorisez ce site à utiliser votre position dans les réglages du navigateur ou du téléphone, puis réessayez.",
     "nearYou": "Près de vous",
     "nearYouHelp": "Avec le GPS activé, les résultats sont triés du plus proche au plus loin. Si rien ne correspond, les adresses publiques à moins de 10 km de vous sont affichées.",
     "nearbyInstead": "Rien ne correspond à « {{query}} ». Voici les adresses publiques à moins de 10 km de vous.",

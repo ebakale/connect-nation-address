@@ -1,5 +1,8 @@
 // Government Postal Delivery Module Types
 
+/** Who pays the postage: the sender at the counter, or the recipient on delivery or collection */
+export type PostagePayer = 'sender' | 'recipient';
+
 export type DeliveryStatus = 
   | 'pending_intake'
   | 'ready_for_assignment'
@@ -83,6 +86,9 @@ export interface DeliveryOrder {
   // COD fields
   cod_required: boolean;
   cod_amount: number | null;
+
+  /** Who pays the postage: the sender at the counter, or the recipient on delivery */
+  postage_paid_by?: PostagePayer;
   
   // Delivery preferences
   preferred_time_window: TimeWindow;
@@ -203,6 +209,8 @@ export interface CreateDeliveryOrderInput {
   sender_branch?: string;
   sender_phone?: string;
   recipient_name: string;
+  /** Who pays the postage; the sender if left out */
+  postage_paid_by?: PostagePayer;
   /** An address, or a PO box (recipient_po_box_id), not both */
   recipient_address_uac?: string | null;
   recipient_po_box_id?: string | null;

@@ -20,6 +20,8 @@ import DispatcherCommunications from '@/components/DispatcherCommunications';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import type { PoliceDashboardContext } from './usePoliceDashboard';
 
+import { useUserRole } from '@/hooks/useUserRole';
+import { POLICE_ROLES, areaOfRoles } from '@/lib/roleArea';
 export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
   const {
     dashboardStats,
@@ -42,6 +44,9 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
   } = police;
   // Phone calls: most emergencies arrive by phone, so taking one is one click away
   const [callOpen, setCallOpen] = useState(false);
+  // A dispatcher with a region rather than a city: the map opens on the region
+  const { scopesByRole } = useUserRole();
+  const policeArea = areaOfRoles(scopesByRole, POLICE_ROLES)?.scope_value ?? null;
   // "View details" on the map opens the incident in the list's panel
   const [subTab, setSubTab] = useState('incidents');
   const incidentDetail = useDetailParam('incident');
@@ -205,7 +210,7 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                         setSubTab('incidents');
                         incidentDetail.open(incident.id);
                       }}
-                      focusCity={userCity}
+                      focusCity={userCity ?? policeArea}
                     />
                   </MapErrorBoundary>
                 </CardContent>

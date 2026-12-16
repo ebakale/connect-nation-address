@@ -82,10 +82,24 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
   const [hasSearched, setHasSearched] = useState(false);
   const { toast } = useToast();
   const { trackSearch } = useSearchAnalytics();
-  const { location } = useEnhancedGeolocation({
+  const { location, loading: locating, getCurrentPosition } = useEnhancedGeolocation({
     enableHighAccuracy: true,
     enableCaching: true
   });
+  // The position is asked for when the person taps "Turn on" on the GPS card;
+  // if they already allowed it on this site, it turns on by itself
+  useEffect(() => {
+    navigator.permissions?.query({ name: 'geolocation' as PermissionName })
+      .then((status) => { if (status.state === 'granted') getCurrentPosition(); })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
+  const turnOnGps = async () => {
+    const found = await getCurrentPosition(false);
+    if (!found) {
+      toast({ title: t('address:publicPortal.gpsFailedTitle'), description: t('address:publicPortal.gpsFailed'), variant: 'destructive' });
+    }
+  };
 
   const { t, i18n } = useTranslation(["common","address"]);
 
@@ -318,9 +332,13 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                   {t('address:publicPortal.gpsLabel', { defaultValue: 'GPS' })}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-foreground">
-                {location ? t('address:publicPortal.active', { defaultValue: 'Active' }) : t('address:publicPortal.inactive', { defaultValue: 'Inactive' })}
-              </p>
+              {location ? (
+                <p className="text-xs sm:text-sm font-semibold text-foreground">{t('address:publicPortal.active', { defaultValue: 'Active' })}</p>
+              ) : (
+                <Button variant="link" size="sm" className="h-auto p-0 text-xs sm:text-sm font-semibold" onClick={turnOnGps} disabled={locating} data-testid="gps-turn-on">
+                  {locating ? t('address:publicPortal.gpsLocating') : t('address:publicPortal.gpsTurnOn')}
+                </Button>
+              )}
             </CardContent>
           </Card>
           {/* The search area around the person: only with GPS on. Matches are sorted

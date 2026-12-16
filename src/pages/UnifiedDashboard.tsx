@@ -7,7 +7,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView, FieldVisits } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView, FieldVisits } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
 
@@ -158,13 +158,6 @@ const UnifiedDashboard = () => {
         return (
           <div className="max-w-4xl">
             <ProvinceManagement />
-          </div>
-        );
-
-      case 'verification-tools':
-        return (
-          <div className="max-w-4xl">
-            <VerificationTools />
           </div>
         );
 

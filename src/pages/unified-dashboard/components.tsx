@@ -44,8 +44,6 @@ export const FieldVisits = lazyWithRetry(() =>
 export const ProfileEditor = lazyWithRetry(() =>
   import("@/components/ProfileEditor").then((m) => ({ default: m.ProfileEditor })));
 
-export const VerificationTools = lazyWithRetry(() =>
-  import("@/components/VerificationTools").then((m) => ({ default: m.VerificationTools })));
 
 export const AnalyticsReports = lazyWithRetry(() =>
   import("@/components/AnalyticsReports").then((m) => ({ default: m.AnalyticsReports })));

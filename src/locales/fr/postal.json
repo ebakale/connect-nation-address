@@ -928,6 +928,14 @@
   },
 
   "payments": {
+    "whoPays": "Qui paie l'affranchissement",
+    "payerSender": "L'expéditeur, maintenant",
+    "payerRecipient": "Le destinataire, à la réception",
+    "payerRecipientHelp": "Le livreur, ou le guichet si l'envoi est retiré au bureau, encaisse l'affranchissement auprès du destinataire avant de remettre l'envoi et lui donne un reçu.",
+    "paidBySender": "payé par l'expéditeur",
+    "paidByRecipient": "payé par le destinataire",
+    "takePostageFromRecipient": "Encaisser l'affranchissement auprès du destinataire",
+    "takePostageFirst": "Encaissez l'affranchissement auprès du destinataire avant de remettre l'envoi.",
     "title": "Paiements",
     "taken": "Paiement enregistré : reçu {{number}}",
     "failed": "Impossible d'enregistrer le paiement",

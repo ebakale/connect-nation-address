@@ -11,13 +11,15 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { usePoBoxCollectors } from '@/hooks/usePoBoxes';
 
 interface PoBoxCounterActionsProps {
-  order: { id: string; order_number: string; status: string; recipient_po_box_id?: string | null };
+  order: { id: string; order_number: string; status: string; recipient_po_box_id?: string | null; postage_paid_by?: string | null };
+  /** Whether the postage is paid; an item the recipient pays waits until it is */
+  postagePaid?: boolean;
   holderName?: string | null;
   receive: (orderId: string, keepAtCounter: boolean) => Promise<string>;
   handOver: (orderId: string, collectedBy: string, idLastDigits?: string) => Promise<void>;
 }
 
-export const PoBoxCounterActions = ({ order, holderName, receive, handOver }: PoBoxCounterActionsProps) => {
+export const PoBoxCounterActions = ({ order, holderName, receive, handOver, postagePaid = true }: PoBoxCounterActionsProps) => {
   const { t } = useTranslation('postal');
   const [busy, setBusy] = useState(false);
   const [handOverOpen, setHandOverOpen] = useState(false);
@@ -55,7 +57,13 @@ export const PoBoxCounterActions = ({ order, holderName, receive, handOver }: Po
   if (order.status === 'awaiting_collection') {
     return (
       <>
-        <Button size="sm" onClick={() => setHandOverOpen(true)}>
+        <Button
+          size="sm"
+          onClick={() => {
+            if (order.postage_paid_by === 'recipient' && !postagePaid) { toast.error(t('payments.takePostageFirst')); return; }
+            setHandOverOpen(true);
+          }}
+        >
           <HandHelping className="h-4 w-4 mr-1" />
           {t('poBox.counter.handOver')}
         </Button>

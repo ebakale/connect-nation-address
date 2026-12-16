@@ -953,6 +953,14 @@
   },
 
   "payments": {
+    "whoPays": "Who pays the postage",
+    "payerSender": "The sender, now",
+    "payerRecipient": "The recipient, on delivery",
+    "payerRecipientHelp": "The courier, or the counter if it is collected, takes the postage from the recipient before handing the item over, and gives a receipt.",
+    "paidBySender": "paid by the sender",
+    "paidByRecipient": "paid by the recipient",
+    "takePostageFromRecipient": "Take postage from the recipient",
+    "takePostageFirst": "Take the postage from the recipient before handing the item over.",
     "title": "Payments",
     "taken": "Payment recorded: receipt {{number}}",
     "failed": "Couldn't record the payment",
