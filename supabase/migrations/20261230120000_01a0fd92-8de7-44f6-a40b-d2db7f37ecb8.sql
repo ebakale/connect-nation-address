@@ -170,6 +170,12 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Merging reports and undoing a merge (migration 20261221120000) move units
+  -- and statuses themselves; supervisors may do both
+  IF current_setting('emergency.merging', true) = 'on' THEN
+    RETURN NEW;
+  END IF;
+
   IF TG_OP = 'INSERT' THEN
     RAISE EXCEPTION 'Taking calls is for dispatchers' USING ERRCODE = '42501';
   END IF;
