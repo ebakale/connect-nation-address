@@ -24,7 +24,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
       {/* Opened from My work to dispatch: the dispatch controls first */}
       {props.focusAction === 'dispatch' && view.canAssignUnits && (
         <div data-testid="incident-focus-action" className="rounded-lg border border-primary/40 bg-primary/5 p-3">
-          <IncidentActionButtons view={view} />
+          <IncidentActionButtons view={view} framed />
         </div>
       )}
 

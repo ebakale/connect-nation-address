@@ -1,4 +1,5 @@
 {
+  "unknownEmail": "No email",
   "workflowNames": {
     "emergencyResponse": "Emergency incident response",
     "emergencyResponseHelp": "From the report of an incident to its resolution",

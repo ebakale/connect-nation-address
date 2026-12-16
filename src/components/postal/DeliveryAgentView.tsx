@@ -180,8 +180,8 @@ export const DeliveryAgentView = () => {
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="active">{t('agent.active')}</TabsTrigger>
           <TabsTrigger value="pickups" className="flex items-center gap-1">
-            <Truck className="h-3 w-3" />
-            <span className="hidden sm:inline">{t('agent.pickups')}</span>
+            <Truck className="h-3 w-3 hidden sm:inline" />
+            <span>{t('agent.pickups')}</span>
           </TabsTrigger>
           <TabsTrigger value="completed">{t('agent.completed')}</TabsTrigger>
           <TabsTrigger value="all">{t('agent.all')}</TabsTrigger>

@@ -517,7 +517,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                                 <div>
                                   <span className="font-medium">{`${t('address:type')}:`}</span>
                                   <span className="ml-2 capitalize">{
-                                    t(`address:addressType.${String(address.addressType).toLowerCase()}` as any, {
+                                    t(`address:addressTypes.${String(address.addressType).toLowerCase()}` as any, {
                                       defaultValue: t(`address:${String(address.addressType).toLowerCase()}` as any, {
                                         defaultValue: String(address.addressType),
                                       }),

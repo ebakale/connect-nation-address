@@ -26,20 +26,20 @@ export const IncidentsTab = ({ field }: { field: UnitFieldDashboardContext }) =>
                   className="border rounded-lg p-4 cursor-pointer hover:bg-muted/50 transition-colors"
                   onClick={() => setSelectedIncident(incident)}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex min-w-0 items-center gap-3">
                       <div className={`w-3 h-3 rounded-full ${
                         incident.priority_level === 1 ? 'bg-red-500' :
                         incident.priority_level === 2 ? 'bg-orange-500' :
                         incident.priority_level === 3 ? 'bg-yellow-500' : 'bg-primary'
                       }`} />
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-medium">{incident.incident_number}</p>
-                        <p className="text-sm text-muted-foreground">{t(`fieldDashboard.emergencyTypes.${incident.emergency_type}`) || incident.emergency_type.replace(/_/g, ' ').toUpperCase()}</p>
+                        <p className="text-sm text-muted-foreground break-words">{t(`emergency:emergencyTypeLabels.${incident.emergency_type}`, { defaultValue: incident.emergency_type.replace(/_/g, ' ') })}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline">{t(`fieldDashboard.statuses.${incident.status}`) || incident.status}</Badge>
+                      <Badge variant="outline" className="shrink-0">{t(`emergency:statusLabels.${incident.status}`, { defaultValue: incident.status.replace(/_/g, ' ') })}</Badge>
                       <ArrowRight className="h-4 w-4 text-muted-foreground" />
                     </div>
                   </div>

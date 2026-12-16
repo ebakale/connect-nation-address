@@ -485,7 +485,7 @@ function EditFlaggedAddressForm({ address, onSave, onCancel }: EditFlaggedAddres
           />
         </div>
         <div>
-          <Label htmlFor="address_type">{t('addressType')}</Label>
+          <Label htmlFor="address_type">{t('common:addressType')}</Label>
           <Select
             value={formData.address_type}
             onValueChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))}
@@ -494,11 +494,11 @@ function EditFlaggedAddressForm({ address, onSave, onCancel }: EditFlaggedAddres
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-white z-50">
-              <SelectItem value="residential">{t('addressType.residential')}</SelectItem>
-              <SelectItem value="commercial">{t('addressType.commercial')}</SelectItem>
-              <SelectItem value="industrial">{t('addressType.industrial')}</SelectItem>
-              <SelectItem value="mixed">{t('addressType.mixed')}</SelectItem>
-              <SelectItem value="institutional">{t('addressType.institutional')}</SelectItem>
+              <SelectItem value="residential">{t('addressTypes.residential')}</SelectItem>
+              <SelectItem value="commercial">{t('addressTypes.commercial')}</SelectItem>
+              <SelectItem value="industrial">{t('addressTypes.industrial')}</SelectItem>
+              <SelectItem value="mixed">{t('addressTypes.mixed')}</SelectItem>
+              <SelectItem value="institutional">{t('addressTypes.institutional')}</SelectItem>
             </SelectContent>
           </Select>
         </div>

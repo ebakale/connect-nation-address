@@ -296,9 +296,10 @@ const TeamCard = ({ group, rows, loading, failed, onChanged }: TeamCardProps) =>
         {rows && rows.length > 0 && (
           <ul className="divide-y divide-border">
             {rows.map((row) => (
-              <li key={row.key} className="flex items-center gap-3 px-2 py-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{row.label}</p>
+              // On a phone the count and Reassign go under the name, so names are not cut short
+              <li key={row.key} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-2 py-2.5 sm:flex-nowrap">
+                <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+                  <p className="break-words text-sm font-medium sm:truncate">{row.label}</p>
                   {row.oldest && (
                     <p className="text-xs text-muted-foreground">
                       {t('myWork.team.oldest', { time: formatDistanceToNowStrict(new Date(row.oldest), { addSuffix: true }) })}
@@ -307,7 +308,7 @@ const TeamCard = ({ group, rows, loading, failed, onChanged }: TeamCardProps) =>
                 </div>
                 <Badge variant="outline" className="shrink-0">{t('myWork.team.count', { count: row.count })}</Badge>
                 {group.kind === 'person' && row.items && row.items.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={() => setReassigning(row)}>
+                  <Button variant="ghost" size="sm" className="ml-auto sm:ml-0" onClick={() => setReassigning(row)}>
                     <ArrowRightLeft className="mr-1 h-4 w-4" aria-hidden="true" />
                     {t('myWork.team.reassign')}
                   </Button>

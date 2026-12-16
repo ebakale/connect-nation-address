@@ -5,7 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { CheckCircle } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
 
-export const IncidentActionButtons = ({ view }: { view: IncidentDetailDialogContext }) => {
+// framed: shown in its own box at the top of the panel (opened to dispatch), without the divider
+export const IncidentActionButtons = ({ view, framed = false }: { view: IncidentDetailDialogContext; framed?: boolean }) => {
   const {
     availableOfficers,
     canAssignUnits,
@@ -21,15 +22,15 @@ export const IncidentActionButtons = ({ view }: { view: IncidentDetailDialogCont
   return (
     <>
       {!isEditing && (
-          <div className="flex flex-col gap-3 pt-4 border-t">
-           <div className="flex flex-wrap gap-2">
-            {canComplete && incident.status !== 'resolved' && incident.status !== 'closed' && (
+          <div className={framed ? 'flex flex-col gap-3' : 'flex flex-col gap-3 pt-4 border-t'}>
+          {canComplete && incident.status !== 'resolved' && incident.status !== 'closed' && (
+            <div className="flex flex-wrap gap-2">
               <Button onClick={handleMarkComplete}>
                 <CheckCircle className="h-4 w-4 mr-2" />
                 {t('incidentDetails.markComplete')}
               </Button>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Quick Action Section - Supervisor dispatcher assignment removed */}
           {canAssignUnits && (

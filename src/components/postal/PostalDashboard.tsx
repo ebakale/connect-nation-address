@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { usePostalRole } from '@/hooks/usePostalRole';
 import { useDeliveryOrders } from '@/hooks/useDeliveryOrders';
-import { useAgentDeliveries } from '@/hooks/useAgentDeliveries';
 import { Package, Plus, Truck, Clock, CheckCircle, AlertTriangle, RotateCcw, FileUp } from 'lucide-react';
 import { DeliveryOrderForm } from './DeliveryOrderForm';
 import { DeliveryOrdersList } from './DeliveryOrdersList';
@@ -35,16 +34,9 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
     canCreateOrders, canSeeAssignments, canViewReports 
   } = usePostalRole();
   const { stats: globalStats } = useDeliveryOrders();
-  const { stats: agentStats } = useAgentDeliveries();
   
   const [showNewOrderForm, setShowNewOrderForm] = useState(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
-
-  const agentStatCards = [
-    { key: 'activeDeliveries', icon: Truck, value: agentStats?.active || 0, color: 'text-primary' },
-    { key: 'completedToday', icon: CheckCircle, value: agentStats?.completedToday || 0, color: 'text-success' },
-    { key: 'totalAssigned', icon: Package, value: agentStats?.total || 0, color: 'text-info' },
-  ];
 
   const globalStatCards = [
     { key: 'pendingIntake', icon: Clock, value: globalStats?.pending_intake || 0, color: 'text-warning' },
@@ -57,17 +49,19 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
 
   // Agents see their own deliveries; anyone who also holds an office role sees the office view
   const agentOnly = isPostalAgent && !(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin);
-  const statCards = agentOnly ? agentStatCards : globalStatCards;
+  const statCards = globalStatCards;
   const canManagePickups = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageReturns = isPostalDispatcher || isPostalSupervisor || isAdmin;
   const canManageCOD = isPostalSupervisor || isAdmin;
-  const canBulkImport = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
+  // Importing orders is taking them in, like a new order (src/lib/workRoles.ts)
+  const canBulkImport = canCreateOrders;
   // The counter: boxes, their holders and the mail for them
   const canManagePoBoxes = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Header */}
+      {/* Header: order actions, above the orders list */}
+      {tab === 'overview' && (canBulkImport || canCreateOrders) && (
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4">
         <div className="flex flex-wrap gap-2">
           {canBulkImport && (
@@ -84,9 +78,12 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
           )}
         </div>
       </div>
+      )}
 
-      {/* Stats Grid */}
-      <div className={`grid gap-3 sm:gap-4 ${agentOnly ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'}`}>
+      {/* Stats Grid: the office's orders, above the orders list only. Agents have
+          their own figures (with pickups) on My deliveries */}
+      {!agentOnly && tab === 'overview' && (
+      <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3">
         {statCards.map((stat) => (
           <Card key={stat.key} className="shadow-sm">
             <CardContent className="p-3 sm:p-4">
@@ -101,6 +98,7 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
           </Card>
         ))}
       </div>
+      )}
 
       {/* Main Content Tabs */}
       <Tabs value={tab} className="space-y-4 overflow-hidden">

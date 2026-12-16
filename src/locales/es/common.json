@@ -1,4 +1,7 @@
 {
+  "locationTimeout": "Encontrar su posición tardó demasiado. Inténtelo de nuevo.",
+  "locationUnavailable": "Su posición no está disponible ahora.",
+  "locationDenied": "La ubicación está bloqueada. Permítala en los ajustes del navegador o del teléfono.",
   "shortcuts": {
     "title": "Atajos de teclado",
     "intro": "Trabaje más rápido con estas teclas.",

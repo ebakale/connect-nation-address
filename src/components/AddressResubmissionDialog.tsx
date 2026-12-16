@@ -268,7 +268,7 @@ export function AddressResubmissionDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address_type">{t('addressType')} *</Label>
+              <Label htmlFor="address_type">{t('common:addressType')} *</Label>
               <Select
                 value={formData.address_type}
                 onValueChange={(value) => handleInputChange('address_type', value)}
@@ -277,11 +277,11 @@ export function AddressResubmissionDialog({
                   <SelectValue placeholder={t('selectAddressType')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="residential">{t('addressType.residential')}</SelectItem>
-                  <SelectItem value="commercial">{t('addressType.commercial')}</SelectItem>
-                  <SelectItem value="industrial">{t('addressType.industrial')}</SelectItem>
-                  <SelectItem value="mixed">{t('addressType.mixed')}</SelectItem>
-                  <SelectItem value="institutional">{t('addressType.institutional')}</SelectItem>
+                  <SelectItem value="residential">{t('addressTypes.residential')}</SelectItem>
+                  <SelectItem value="commercial">{t('addressTypes.commercial')}</SelectItem>
+                  <SelectItem value="industrial">{t('addressTypes.industrial')}</SelectItem>
+                  <SelectItem value="mixed">{t('addressTypes.mixed')}</SelectItem>
+                  <SelectItem value="institutional">{t('addressTypes.institutional')}</SelectItem>
                 </SelectContent>
               </Select>
               {errors.address_type && <p className="text-sm text-destructive">{errors.address_type}</p>}

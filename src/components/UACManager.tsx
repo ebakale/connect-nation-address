@@ -425,7 +425,7 @@ export const UACManager: React.FC = () => {
                             </div>
                             
                             <div>
-                              <div className="text-sm font-medium text-muted-foreground">{t('addressType')}</div>
+                              <div className="text-sm font-medium text-muted-foreground">{t('common:addressType')}</div>
                               <Badge variant="outline" className="text-xs">
                                 {(() => {
                                   const v = record.address_type as string | undefined;

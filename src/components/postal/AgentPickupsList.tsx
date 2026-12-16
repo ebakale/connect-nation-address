@@ -103,7 +103,7 @@ export const AgentPickupsList = ({ onStatsUpdate }: AgentPickupsListProps) => {
   };
 
   const getTimeWindowLabel = (window: string) => {
-    return t(`pickup.timeWindows.${window}`) || window;
+    return t(`pickup.timeWindows.${window}`, { defaultValue: window });
   };
 
   if (loading) {

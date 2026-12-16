@@ -88,16 +88,16 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
         });
       },
       (error) => {
-        let errorMessage = t('common:errors.locationError');
+        let errorMessage = t('common:locationError');
         switch (error.code) {
           case error.PERMISSION_DENIED:
-            errorMessage = t('common:location.accessDenied');
+            errorMessage = t('common:locationDenied');
             break;
           case error.POSITION_UNAVAILABLE:
-            errorMessage = t('common:location.unavailable');
+            errorMessage = t('common:locationUnavailable');
             break;
           case error.TIMEOUT:
-            errorMessage = t('common:location.timeout');
+            errorMessage = t('common:locationTimeout');
             break;
         }
         setLocationError(errorMessage);
@@ -525,11 +525,11 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
               className="flex items-center gap-2"
             >
               <Copy className="h-4 w-4" />
-              {t('address:copyUAC')}
+              {t('common:copyUAC')}
             </Button>
             <Button 
               variant="outline"
-              onClick={() => copyToClipboard(destination.readable, t('address:fullAddress'))}
+              onClick={() => copyToClipboard(destination.readable, t('common:fullAddress'))}
               className="flex items-center gap-2"
             >
               <Copy className="h-4 w-4" />
@@ -538,7 +538,7 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
           </div>
 
           <Button variant="secondary" onClick={onClose}>
-            {t('common:actions.close')}
+            {t('common:buttons.close')}
           </Button>
         </div>
 

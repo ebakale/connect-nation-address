@@ -37,7 +37,8 @@ export const OrderOffices = ({ order, onChanged }: OrderOfficesProps) => {
     let cancelled = false;
     setHoldOfficeId(null);
     if (order.recipient_po_box_id) return;
-    orderHoldOffice(order.id).then((id) => { if (!cancelled) setHoldOfficeId(id); });
+    // Only an office id counts; anything else means no office was asked for
+    orderHoldOffice(order.id).then((id) => { if (!cancelled) setHoldOfficeId(typeof id === 'string' && id ? id : null); });
     return () => { cancelled = true; };
   }, [order.id, order.recipient_po_box_id]);
 
@@ -85,7 +86,7 @@ export const OrderOffices = ({ order, onChanged }: OrderOfficesProps) => {
         )}
       </div>
       {holdOfficeId && (
-        <p className="text-warning">{t('offices.holdRequested', { name: name(holdOfficeId) ?? '' })}</p>
+        <p className="text-warning">{t('offices.holdRequested', { name: name(holdOfficeId) ?? t('offices.unknown') })}</p>
       )}
     </div>
   );

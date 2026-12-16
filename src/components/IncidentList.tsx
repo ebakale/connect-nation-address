@@ -401,7 +401,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                   P{incident.priority_level}
                 </Badge>
                 <Badge className={getStatusColor(incident.status)} variant="outline">
-                  {t(`emergency:statusLabels.${incident.status}`) || incident.status.replace('_', ' ').toUpperCase()}
+                  {t(`emergency:statusLabels.${incident.status}`, { defaultValue: incident.status.replace(/_/g, ' ').toUpperCase() })}
                 </Badge>
                 {duplicateIds.has(incident.id) && (
                   <Badge variant="warning" className="whitespace-nowrap">{t('emergency:merge.possibleDuplicate')}</Badge>

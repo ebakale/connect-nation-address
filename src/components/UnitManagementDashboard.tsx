@@ -585,8 +585,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
         </Dialog>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      {/* Summary Cards: two per row on a phone */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
@@ -659,23 +659,24 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
               return (
                 <Collapsible key={unit.id} open={isExpanded} onOpenChange={() => toggleUnitExpansion(unit.id)}>
                   <CollapsibleTrigger asChild>
-                    <div className="flex items-center justify-between p-4 hover:bg-muted/50 cursor-pointer transition-colors">
-                      <div className="flex items-center gap-3">
-                        <Avatar className="h-10 w-10">
+                    {/* On a phone the badges go under the unit's name */}
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-4 hover:bg-muted/50 cursor-pointer transition-colors">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <Avatar className="h-10 w-10 shrink-0">
                           <AvatarFallback>
                             {unit.unit_code.substring(0, 2)}
                           </AvatarFallback>
                         </Avatar>
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <h3 className="font-medium">{unit.unit_code}</h3>
+                            <h3 className="font-medium whitespace-nowrap">{unit.unit_code}</h3>
                             <div className={`w-2 h-2 rounded-full ${getStatusColor(unit.status)}`} />
                           </div>
                           <p className="text-sm text-muted-foreground">{unit.unit_name}</p>
                         </div>
                       </div>
                       
-                      <div className="flex items-center gap-3">
+                      <div className="ml-auto flex flex-wrap items-center gap-2 sm:gap-3">
                         <Badge variant="secondary">{t(`emergency:responseServices.short.${serviceOf(unit)}`)}</Badge>
                         <Badge variant="outline">
                           {t(`emergency:unitManagement.unitTypes.${unitTypeKey(unit.unit_type)}`, { defaultValue: unit.unit_type.charAt(0).toUpperCase() + unit.unit_type.slice(1).replace('_', ' ') })}
