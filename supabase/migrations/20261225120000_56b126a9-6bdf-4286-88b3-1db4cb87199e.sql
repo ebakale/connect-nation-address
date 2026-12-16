@@ -36,14 +36,15 @@ COMMENT ON FUNCTION public.can_approve_address_requests(uuid) IS
 REVOKE EXECUTE ON FUNCTION public.can_approve_address_requests(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.can_approve_address_requests(uuid) TO authenticated;
 
--- The four functions are patched in place: a guard goes in right after their
--- first BEGIN. The marker makes the migration safe to run again.
+-- The four functions, every version of each, are patched in place: a guard
+-- goes in right after their first BEGIN. The marker makes the migration safe to run again.
 DO $$
 DECLARE
   fn text;
   def text;
   patched text;
   guard text;
+  found boolean;
   staff_guard constant text := $g$
   -- approval-guard: only staff, and the approver is the real caller
   IF auth.uid() IS NOT NULL THEN
@@ -66,24 +67,30 @@ $g$;
 $g$;
 BEGIN
   FOREACH fn IN ARRAY ARRAY['approve_address_request', 'approve_address_request_with_duplicate_check', 'approve_business_address_request', 'approve_nar_address_creation'] LOOP
-    SELECT pg_get_functiondef(p.oid) INTO def
-    FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-    WHERE n.nspname = 'public' AND p.proname = fn;
-    IF def IS NULL THEN
+    -- Every version of the function: a database can hold an older one with
+    -- other parameters next to the current one.
+    found := false;
+    FOR def IN
+      SELECT pg_get_functiondef(p.oid)
+      FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+      WHERE n.nspname = 'public' AND p.proname = fn
+    LOOP
+      found := true;
+      IF def ~ 'approval-guard' THEN
+        CONTINUE; -- already patched
+      END IF;
+      guard := CASE WHEN fn = 'approve_nar_address_creation' THEN nar_guard ELSE staff_guard END;
+      -- first BEGIN only (no 'g' flag)
+      patched := regexp_replace(def, '\mBEGIN\M', 'BEGIN' || replace(guard, '\', '\\'));
+      IF patched = def OR patched !~ 'approval-guard' THEN
+        RAISE EXCEPTION 'Could not add the approval guard to %', fn;
+      END IF;
+      EXECUTE patched;
+    END LOOP;
+    IF NOT found THEN
       -- Not every database has all four (approve_nar_address_creation may be missing)
       RAISE NOTICE '% not found, skipped', fn;
-      CONTINUE;
     END IF;
-    IF def ~ 'approval-guard' THEN
-      CONTINUE; -- already patched
-    END IF;
-    guard := CASE WHEN fn = 'approve_nar_address_creation' THEN nar_guard ELSE staff_guard END;
-    -- first BEGIN only (no 'g' flag)
-    patched := regexp_replace(def, '\mBEGIN\M', 'BEGIN' || replace(guard, '\', '\\'));
-    IF patched = def OR patched !~ 'approval-guard' THEN
-      RAISE EXCEPTION 'Could not add the approval guard to %', fn;
-    END IF;
-    EXECUTE patched;
   END LOOP;
 END $$;
 
