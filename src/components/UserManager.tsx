@@ -15,6 +15,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { Users, Search, UserCog, MapPin, Edit, Trash2, UserPlus, RefreshCw } from 'lucide-react';
 import { BulkUserImport } from './BulkUserImport';
 
+import { CITIES_BY_REGION, REGIONS } from '@/lib/places';
 interface UserProfile {
   id: string;
   user_id: string;
@@ -133,19 +134,9 @@ const UserManager: React.FC = () => {
     setCreateForm((form) => ({ ...form, role: defaultNewRole }));
   }, [defaultNewRole]);
 
-  // Region to cities mapping for Equatorial Guinea
-  const regionCities: Record<string, string[]> = {
-    'Bioko Norte': ['Malabo', 'Baney', 'Rebola'],
-    'Bioko Sur': ['Luba', 'Riaba'],
-    'Litoral': ['Bata', 'Mbini', 'Kogo'],
-    'Centro Sur': ['Evinayong', 'Acurenam', 'Niefang'],
-    'Kié-Ntem': ['Ebebiyín', 'Mikomeseng', 'Nsonk Nsomo'],
-    'Wele-Nzas': ['Mongomo', 'Añisoc', 'Aconibe', 'Nsork'],
-    'Annobón': ['San Antonio de Palé'],
-    'Djibloho': ['Ciudad de la Paz']
-  };
-
-  const geographicScopes = Object.keys(regionCities);
+  // Areas come from the one place list, so they match requests' regions and towns (src/lib/places.ts)
+  const regionCities: Record<string, readonly string[]> = CITIES_BY_REGION;
+  const geographicScopes = REGIONS;
 
   useEffect(() => {
     if (policeStaffMode || hasAdminAccess) {

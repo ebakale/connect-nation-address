@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { MapPin, Plus, Edit, Trash2, Users, Building } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
+import { RegionSelect } from '@/components/PlaceSelect';
 interface Province {
   id: string;
   name: string;
@@ -241,13 +242,8 @@ export const ProvinceManagement = () => {
               
               <div>
                 <Label htmlFor="region">{t('admin:region')}</Label>
-                <Input
-                  id="region"
-                  value={formData.region}
-                  onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                  placeholder={t('common:placeholders.enterText')}
-                  required
-                />
+                <RegionSelect id="region" value={formData.region}
+                  onChange={(region) => setFormData((prev) => ({ ...prev, region }))} />
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

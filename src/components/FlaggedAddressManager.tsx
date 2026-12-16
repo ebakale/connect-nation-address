@@ -17,6 +17,7 @@ import { formatPlace } from '@/lib/addressPlace';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
+import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 interface FlaggedAddress {
   id: string;
   latitude: number;
@@ -450,22 +451,14 @@ function EditFlaggedAddressForm({ address, onSave, onCancel }: EditFlaggedAddres
       />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label htmlFor="city">{t('city')}</Label>
-          <Input
-            id="city"
-            value={formData.city}
-            onChange={(e) => setFormData(prev => ({ ...prev, city: e.target.value }))}
-            required
-          />
+          <Label htmlFor="region">{t('region')}</Label>
+          <RegionSelect id="region" value={formData.region}
+            onChange={(region) => setFormData(prev => ({ ...prev, region }))} />
         </div>
         <div>
-          <Label htmlFor="region">{t('region')}</Label>
-          <Input
-            id="region"
-            value={formData.region}
-            onChange={(e) => setFormData(prev => ({ ...prev, region: e.target.value }))}
-            required
-          />
+          <Label htmlFor="city">{t('city')}</Label>
+          <CitySelect id="city" region={formData.region} value={formData.city}
+            onChange={(city, region) => setFormData(prev => ({ ...prev, city, region: region ?? prev.region }))} />
         </div>
         <div>
           <Label htmlFor="country">{t('country')}</Label>

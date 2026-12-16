@@ -14,6 +14,7 @@ import { z } from 'zod';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
+import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 interface RejectedAddress {
   id: string;
   requester_id?: string;
@@ -220,27 +221,17 @@ export function AddressResubmissionDialog({
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="city">{t('city')} *</Label>
-              <Input
-                id="city"
-                value={formData.city}
-                onChange={(e) => handleInputChange('city', e.target.value)}
-                placeholder={t('cityPlaceholder')}
-                className={errors.city ? "border-destructive" : ""}
-              />
-              {errors.city && <p className="text-sm text-destructive">{errors.city}</p>}
+              <Label htmlFor="region">{t('region')} *</Label>
+              <RegionSelect id="region" value={formData.region} invalid={!!errors.region}
+                onChange={(region) => handleInputChange('region', region)} />
+              {errors.region && <p className="text-sm text-destructive">{errors.region}</p>}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="region">{t('region')} *</Label>
-              <Input
-                id="region"
-                value={formData.region}
-                onChange={(e) => handleInputChange('region', e.target.value)}
-                placeholder={t('regionPlaceholder')}
-                className={errors.region ? "border-destructive" : ""}
-              />
-              {errors.region && <p className="text-sm text-destructive">{errors.region}</p>}
+              <Label htmlFor="city">{t('city')} *</Label>
+              <CitySelect id="city" region={formData.region} value={formData.city} invalid={!!errors.city}
+                onChange={(city, region) => { handleInputChange('city', city); if (region) handleInputChange('region', region); }} />
+              {errors.city && <p className="text-sm text-destructive">{errors.city}</p>}
             </div>
 
             <div className="space-y-2">

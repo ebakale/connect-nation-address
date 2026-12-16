@@ -13,6 +13,11 @@ import { useToast } from '@/components/ui/use-toast';
 import { Upload, Download, Users, AlertCircle, CheckCircle, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
+import { canonicalCity, canonicalRegion } from '@/lib/places';
+
+/** A region or town area spelled as on the place list; null if it is not on it */
+const canonicalArea = (u: { scope_type?: string | null; scope_value?: string | null }) =>
+  u.scope_type === 'city' ? canonicalCity(u.scope_value) : u.scope_type === 'region' || u.scope_type === 'province' ? canonicalRegion(u.scope_value) : null;
 interface BulkUser {
   full_name: string;
   email: string;
@@ -113,6 +118,10 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
           errors.push(`Line ${lineNum}: Role "${user.role}" requires scope_type and scope_value for ${user.email}`);
         }
       }
+      // Areas must be places on the list, or reviews and visits would never match (src/lib/places.ts)
+      if (user.scope_value && ['region', 'province', 'city'].includes(user.scope_type ?? '') && !canonicalArea(user)) {
+        errors.push(t('bulkImport.unknownPlace', { line: lineNum, place: user.scope_value, email: user.email }));
+      }
     });
 
     return errors;
@@ -171,7 +180,8 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
               password: user.password,
               role: user.role,
               scope_type: user.scope_type || null,
-              scope_value: user.scope_value || null
+              // The list's spelling, so the area matches requests
+              scope_value: canonicalArea(user) ?? (user.scope_value || null)
             }
           }
         });

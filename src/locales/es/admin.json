@@ -1,4 +1,7 @@
 {
+  "bulkImport": {
+    "unknownPlace": "Línea {{line}}: \"{{place}}\" no es una región ni una localidad de la lista, para {{email}}. Use la grafía de la lista (por ejemplo Bioko Norte, Malabo)."
+  },
   "workflowNames": {
     "emergencyResponse": "Respuesta a incidentes de emergencia",
     "emergencyResponseHelp": "Desde el aviso de un incidente hasta su resolución",

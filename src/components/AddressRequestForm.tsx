@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import CameraCapture from '@/components/CameraCapture';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
+import { CITIES_BY_REGION, REGIONS } from '@/lib/places';
 interface AddressRequestFormProps {
   mode?: 'standalone' | 'embedded';
   onCancel?: () => void;
@@ -63,28 +64,9 @@ export const AddressRequestForm = ({ mode = 'standalone', onCancel, onSuccess }:
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const proofInputRef = useRef<HTMLInputElement>(null);
 
-  // Regions and cities of Equatorial Guinea
-  const regions = [
-    'Annobón',
-    'Bioko Norte',
-    'Bioko Sur',
-    'Centro Sur',
-    'Djibloho',
-    'Kié-Ntem',
-    'Litoral',
-    'Wele-Nzas'
-  ];
-
-  const citiesByRegion: Record<string, string[]> = {
-    'Annobón': ['San Antonio de Palé'],
-    'Bioko Norte': ['Malabo', 'Rebola', 'Baney'],
-    'Bioko Sur': ['Luba', 'Riaba', 'Moca'],
-    'Centro Sur': ['Evinayong', 'Acurenam', 'Niefang'],
-    'Djibloho': ['Ciudad de la Paz'],
-    'Kié-Ntem': ['Ebebiyín', 'Mikomeseng', 'Ncue', 'Nsork Nsomo'],
-    'Litoral': ['Bata', 'Mbini', 'Kogo', 'Acalayong'],
-    'Wele-Nzas': ['Mongomo', 'Añisoc', 'Aconibe', 'Nsok']
-  };
+  // The one place list (src/lib/places.ts)
+  const regions = REGIONS;
+  const citiesByRegion: Record<string, readonly string[]> = CITIES_BY_REGION;
 
   const availableCities = formData.region ? citiesByRegion[formData.region] || [] : [];
   const [loading, setLoading] = useState(false);

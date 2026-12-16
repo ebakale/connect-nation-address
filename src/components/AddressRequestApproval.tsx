@@ -24,6 +24,7 @@ import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 import { isOldAutoCheck, readAddressCheck } from "@/lib/addressCheck";
 import { AddressCheckResult } from "@/components/AddressCheckResult";
 
+import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 interface AddressRequest extends FieldVisitFields {
   id: string;
   requester_id?: string;
@@ -799,19 +800,13 @@ function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
         </div>
         <div>
           <Label htmlFor="region">{t('region')}</Label>
-          <Input
-            id="region"
-            value={formData.region}
-            onChange={(e) => setFormData(prev => ({ ...prev, region: e.target.value }))}
-          />
+          <RegionSelect id="region" value={formData.region}
+            onChange={(region) => setFormData(prev => ({ ...prev, region }))} />
         </div>
         <div>
           <Label htmlFor="city">{t('city')}</Label>
-          <Input
-            id="city"
-            value={formData.city}
-            onChange={(e) => setFormData(prev => ({ ...prev, city: e.target.value }))}
-          />
+          <CitySelect id="city" region={formData.region} value={formData.city}
+            onChange={(city, region) => setFormData(prev => ({ ...prev, city, region: region ?? prev.region }))} />
         </div>
         <div>
           <Label htmlFor="building">{t('buildingHouseNumber')}</Label>

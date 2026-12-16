@@ -8,6 +8,7 @@
 // 20261228120000), so these filters only keep the screens in step with it.
 import { useMemo } from 'react';
 import { useUserRole, type RoleMetadata, type UserRole } from '@/hooks/useUserRole';
+import { canonicalCity, canonicalRegion, samePlace } from '@/lib/places';
 
 export interface ReviewArea {
   kind: 'region' | 'city';
@@ -34,8 +35,12 @@ export const reviewScope = (
     for (const m of places) {
       if (!m.scope_value) continue;
       // "geographic" names a place that may be a city or a region
-      if (m.scope_type === 'geographic') areas.push({ kind: 'city', value: m.scope_value }, { kind: 'region', value: m.scope_value });
-      else areas.push({ kind: m.scope_type === 'city' ? 'city' : 'region', value: m.scope_value });
+      // Areas are written as the place list spells them (src/lib/places.ts)
+      const asCity = canonicalCity(m.scope_value) ?? m.scope_value;
+      const asRegion = canonicalRegion(m.scope_value) ?? m.scope_value;
+      if (m.scope_type === 'geographic') areas.push({ kind: 'city', value: asCity }, { kind: 'region', value: asRegion });
+      else if (m.scope_type === 'city') areas.push({ kind: 'city', value: asCity });
+      else areas.push({ kind: 'region', value: asRegion });
     }
   }
   return areas.length ? areas : null;
@@ -64,4 +69,4 @@ export const reviewScopeFilter = (scope: ReviewScope): string | null =>
 
 /** Whether a request is in the area (for lists already loaded) */
 export const inReviewScope = (scope: ReviewScope, place: { region?: string | null; city?: string | null }) =>
-  !scope || scope.some((a) => (place[a.kind] ?? '').trim().toLowerCase() === a.value.trim().toLowerCase());
+  !scope || scope.some((a) => samePlace(place[a.kind], a.value));

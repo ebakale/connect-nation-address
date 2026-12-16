@@ -1,4 +1,9 @@
 {
+  "places": {
+    "chooseRegion": "Choisissez la région",
+    "chooseTown": "Choisissez la ville",
+    "notOnList": "{{place}} (absent de la liste)"
+  },
   "locationTimeout": "La recherche de votre position a pris trop de temps. Veuillez réessayer.",
   "locationUnavailable": "Votre position n'est pas disponible pour le moment.",
   "locationDenied": "La position est bloquée. Autorisez-la dans les réglages du navigateur ou du téléphone.",

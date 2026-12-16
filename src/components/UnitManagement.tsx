@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { UnitServiceFields } from '@/components/emergency/UnitServiceFields';
 import { serviceOf } from '@/lib/emergencyServices';
 
+import { CITIES_BY_REGION } from '@/lib/places';
 interface EmergencyUnit {
   id: string;
   unit_name: string;
@@ -89,17 +90,8 @@ const UnitManagement: React.FC = () => {
   const unitStatuses = ['available', 'busy', 'offline', 'maintenance'];
   const memberRoles = ['officer', 'sergeant', 'lieutenant', 'captain'];
 
-  // Region to cities mapping for Equatorial Guinea
-  const regionCities: Record<string, string[]> = {
-    'Bioko Norte': ['Malabo', 'Baney', 'Rebola'],
-    'Bioko Sur': ['Luba', 'Riaba'],
-    'Litoral': ['Bata', 'Mbini', 'Kogo'],
-    'Centro Sur': ['Evinayong', 'Acurenam', 'Niefang'],
-    'Kié-Ntem': ['Ebebiyín', 'Mikomeseng', 'Nsonk Nsomo'],
-    'Wele-Nzas': ['Mongomo', 'Añisoc', 'Aconibe', 'Nsork'],
-    'Annobón': ['San Antonio de Palé'],
-    'Djibloho': ['Ciudad de la Paz']
-  };
+  // The one place list (src/lib/places.ts)
+  const regionCities: Record<string, readonly string[]> = CITIES_BY_REGION;
 
   const getAvailableCities = (region: string) => {
     return regionCities[region] || [];

@@ -1,4 +1,7 @@
 {
+  "bulkImport": {
+    "unknownPlace": "Line {{line}}: \"{{place}}\" is not a region or town on the list, for {{email}}. Use the spelling of the place list (for example Bioko Norte, Malabo)."
+  },
   "unknownEmail": "No email",
   "workflowNames": {
     "emergencyResponse": "Emergency incident response",

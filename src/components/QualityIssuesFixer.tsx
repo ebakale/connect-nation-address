@@ -21,6 +21,8 @@ import { formatPlace } from '@/lib/addressPlace';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
+import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
+import { useTranslation } from 'react-i18next';
 interface QualityIssue {
   id: string;
   type: 'low_quality' | 'duplicate' | 'pending_verification';
@@ -48,6 +50,7 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
   const [editTriedToSave, setEditTriedToSave] = useState(false);
   const { roleMetadata, loading: roleLoading } = useUserRole();
   const { toast } = useToast();
+  const { t } = useTranslation('common');
 
   // Get geographical scope from role metadata
   const geographicScope = roleMetadata.find(m => 
@@ -713,20 +716,14 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="city">City</Label>
-                  <Input
-                    id="city"
-                    value={editFormData.city || ''}
-                    onChange={(e) => setEditFormData({...editFormData, city: e.target.value})}
-                  />
+                  <Label htmlFor="region">{t('common:region')}</Label>
+                  <RegionSelect id="region" value={editFormData.region}
+                    onChange={(region) => setEditFormData((prev) => ({ ...prev, region }))} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="region">Region</Label>
-                  <Input
-                    id="region"
-                    value={editFormData.region || ''}
-                    onChange={(e) => setEditFormData({...editFormData, region: e.target.value})}
-                  />
+                  <Label htmlFor="city">{t('common:city')}</Label>
+                  <CitySelect id="city" region={editFormData.region} value={editFormData.city}
+                    onChange={(city, region) => setEditFormData((prev) => ({ ...prev, city, region: region ?? prev.region }))} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="address_type">Address Type</Label>
