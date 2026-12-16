@@ -15,6 +15,8 @@ export interface WorkRoles {
   dispatch: boolean;
   /** Police officer in a unit: works the incidents given to the unit */
   field: boolean;
+  /** Field agent: visits places when a reviewer asks (and captures new addresses) */
+  fieldVisits: boolean;
   /** Postal clerk: takes parcels in at the counter */
   intake: boolean;
   /** Postal dispatcher: gives ready parcels and pickups to agents */
@@ -48,6 +50,7 @@ export const workRoles = ({ roles, verifierDomains = { nar: true, car: true } }:
   return {
     dispatch: has('police_dispatcher'),
     field: has('police_operator'),
+    fieldVisits: has('field_agent'),
     intake: has('postal_clerk'),
     assignParcels: has('postal_dispatcher'),
     deliver: has('postal_agent'),

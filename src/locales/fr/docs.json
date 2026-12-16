@@ -266,7 +266,7 @@
       "completeGuideForCapturingAnd": "Guide complet pour saisir et gérer les adresses sur le terrain (mis à jour déc. 2025)",
       "gettingStarted": "Premiers pas",
       "yourRole": "Votre rôle :",
-      "fieldAgentsAreResponsibleFor": "Les agents de terrain saisissent les nouvelles adresses dans le Registre national des adresses (NAR) en se rendant sur place et en recueillant des données précises.",
+      "fieldAgentsAreResponsibleFor": "Les agents de terrain saisissent les nouvelles adresses dans le Registre national des adresses (NAR) en se rendant sur place et en recueillant des données précises. Ils se rendent aussi sur place quand un vérificateur ou un registraire le demande : les visites de leur zone sont dans Visites sur le terrain et dans Mon travail, et ils enregistrent ce qu'ils ont trouvé, leur position et une photo.",
       "access": "Accès :",
       "logInAndNavigateTo": "Connectez-vous et ouvrez le Tableau de bord unifié à /dashboard ; votre interface d'agent de terrain s'affiche",
       "keyPermissions": "Autorisations principales :",

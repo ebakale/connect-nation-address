@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { FieldVisitPanel } from "@/components/FieldVisitPanel";
+import type { FieldVisitFields } from "@/lib/fieldVisit";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +24,7 @@ import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 import { isOldAutoCheck, readAddressCheck } from "@/lib/addressCheck";
 import { AddressCheckResult } from "@/components/AddressCheckResult";
 
-interface AddressRequest {
+interface AddressRequest extends FieldVisitFields {
   id: string;
   requester_id?: string;
   latitude: number;
@@ -611,6 +613,11 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
 
                 </div>
               )}
+
+              {/* Asking a field agent to check the place, and what they found */}
+              <div className="pt-4">
+                <FieldVisitPanel request={request} onChanged={onUpdate} />
+              </div>
 
               <div className="flex flex-wrap gap-2 pt-4 text-xs">
                 <Button

@@ -7,7 +7,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, VerificationTools, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView, FieldVisits } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
 
@@ -114,6 +114,13 @@ const UnifiedDashboard = () => {
             <AddressCaptureForm 
               onCancel={goBack}
             />
+          </div>
+        );
+
+      case 'field-visits':
+        return (
+          <div className="max-w-4xl">
+            <FieldVisits />
           </div>
         );
 

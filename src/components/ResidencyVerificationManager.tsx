@@ -22,6 +22,7 @@ import { useDetailParam } from '@/hooks/useDetailParam';
 import { cn } from '@/lib/utils';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useWorkRoles } from '@/lib/workRoles';
+import { inReviewScope, reviewScopeFilter, useReviewScope } from '@/lib/reviewScope';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
@@ -67,15 +68,14 @@ export const ResidencyVerificationManager = () => {
     setReviewStatus('');
   }, [detail.id]);
   
-  const { canVerifyAddresses, hasAdminAccess, isResidencyVerifier, roleMetadata, loading: roleLoading } = useUserRole();
+  const { canVerifyAddresses, hasAdminAccess, isResidencyVerifier, loading: roleLoading } = useUserRole();
   // Verifiers and registrars decide; registry admins see the requests (src/lib/workRoles.ts)
   const work = useWorkRoles();
   const { toast } = useToast();
 
-  // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
+  // The reviewer's own area, from their verifier or registrar role (src/lib/reviewScope.ts)
+  const { scope, ready: scopeReady } = useReviewScope();
+  const scopeKey = reviewScopeFilter(scope);
 
   const fetchVerifications = useCallback(async () => {
     if (!canVerifyAddresses && !hasAdminAccess) {
@@ -85,7 +85,6 @@ export const ResidencyVerificationManager = () => {
     
     setLoading(true);
     try {
-      console.log('Fetching verifications with permissions:', { canVerifyAddresses, hasAdminAccess, statusFilter, geographicScope });
       
       let query = supabase
         .from('residency_ownership_verifications')
@@ -164,17 +163,9 @@ export const ResidencyVerificationManager = () => {
       });
       // Filter by geographical scope if applicable
       let filteredData: any[] = combined;
-      if (!hasAdminAccess && geographicScope && filteredData.length > 0) {
-        filteredData = filteredData.filter((v: any) => {
-          const info = v.address_info;
-          if (!info) return false;
-          if (geographicScope.scope_type === 'city') {
-            return info.city?.toLowerCase() === geographicScope.scope_value?.toLowerCase();
-          } else if (geographicScope.scope_type === 'region' || geographicScope.scope_type === 'province') {
-            return info.region?.toLowerCase() === geographicScope.scope_value?.toLowerCase();
-          }
-          return false;
-        });
+      if (scope && filteredData.length > 0) {
+        // A request whose address is not known is outside every area
+        filteredData = filteredData.filter((v: any) => v.address_info && inReviewScope(scope, v.address_info));
       }
       
       // If we have verifications, fetch the associated profiles separately
@@ -223,7 +214,8 @@ export const ResidencyVerificationManager = () => {
     } finally {
       setLoading(false);
     }
-  }, [canVerifyAddresses, hasAdminAccess, statusFilter, geographicScope, toast]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- scope is followed through scopeKey
+  }, [canVerifyAddresses, hasAdminAccess, statusFilter, scopeKey, toast]);
 
   const updateVerificationStatus = async (verificationId: string, newStatus: string, notes?: string) => {
     try {
@@ -290,10 +282,10 @@ export const ResidencyVerificationManager = () => {
 
   // Initial fetch and when permissions or filter change
   useEffect(() => {
-    if (!roleLoading && (canVerifyAddresses || hasAdminAccess)) {
+    if (!roleLoading && scopeReady && (canVerifyAddresses || hasAdminAccess)) {
       fetchVerifications();
     }
-  }, [roleLoading, canVerifyAddresses, hasAdminAccess, statusFilter, geographicScope?.scope_type, geographicScope?.scope_value]);
+  }, [roleLoading, scopeReady, canVerifyAddresses, hasAdminAccess, statusFilter, scopeKey]);
 
 
   if (roleLoading) {

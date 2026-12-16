@@ -24,6 +24,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { buildWorkQueues, type WorkContext, type WorkItem, type WorkQueue, type WorkQueueResult } from '@/lib/myWork';
 import { cn } from '@/lib/utils';
 import { useWorkRoles } from '@/lib/workRoles';
+import { reviewScopeFilter, useReviewScope } from '@/lib/reviewScope';
 import { buildTeamGroups, loadReassignTargets, reassign, targetsFor, type TeamGroup, type TeamItem, type TeamRow } from '@/lib/teamWork';
 
 /** Waiting lists refresh on their own this often */
@@ -44,17 +45,21 @@ const MyWorkPage = () => {
   const teamGroups = useMemo(() => buildTeamGroups(work), [work]);
 
   const city = roleMetadata.find((m) => m.scope_type === 'city')?.scope_value ?? null;
+  const { scope: reviewScopeValue, ready: scopeReady } = useReviewScope();
+  const reviewArea = reviewScopeFilter(reviewScopeValue);
   const context: WorkContext = {
     userId: user?.id ?? '',
     city,
+    reviewArea,
     label: (key, fallback) => t(key, { defaultValue: fallback }),
   };
 
   const results = useQueries({
     queries: queues.map((queue) => ({
-      queryKey: ['my-work', queue.id, user?.id, city],
+      queryKey: ['my-work', queue.id, user?.id, city, reviewArea],
       queryFn: () => queue.load(context),
-      enabled: !!user,
+      // Wait for the roles, so a reviewer's list is never read without their area
+      enabled: !!user && scopeReady,
       refetchInterval: REFRESH_MS,
     })),
   });

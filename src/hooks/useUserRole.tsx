@@ -29,6 +29,8 @@ export interface UserRoleWithMetadata {
 export const useUserRole = () => {
   const [role, setRole] = useState<UserRole>(null);
   const [roleMetadata, setRoleMetadata] = useState<RoleMetadata[]>([]);
+  // The scopes of each role on its own: a verifier's area is not a police officer's city
+  const [scopesByRole, setScopesByRole] = useState<Partial<Record<NonNullable<UserRole>, RoleMetadata[]>>>({});
   const [loading, setLoading] = useState(true);
   const [isUnitLead, setIsUnitLead] = useState(false);
   // A police supervisor whose scope is the whole country (formerly police_admin)
@@ -48,6 +50,7 @@ export const useUserRole = () => {
           setRoleMetadata([]);
         }
         setRoles([]);
+        setScopesByRole({});
         setIsNationalPoliceSupervisor(false);
         setRolesLoadedFor(null);
         setLoading(false);
@@ -103,6 +106,12 @@ export const useUserRole = () => {
           // Collect all metadata from all roles
           const allMetadata = roleData.flatMap(r => r.user_role_metadata || []);
           setRoleMetadata(allMetadata as RoleMetadata[]);
+          const byRole: Partial<Record<NonNullable<UserRole>, RoleMetadata[]>> = {};
+          for (const r of roleData) {
+            const key = r.role as NonNullable<UserRole>;
+            byRole[key] = [...(byRole[key] ?? []), ...((r.user_role_metadata || []) as RoleMetadata[])];
+          }
+          setScopesByRole(byRole);
           setIsNationalPoliceSupervisor(roleData.some(r =>
             r.role === 'police_supervisor' && (r.user_role_metadata || []).some(m => m.scope_type === 'national')
           ));
@@ -112,6 +121,7 @@ export const useUserRole = () => {
           setRole('citizen');
           setRoles([]);
           setRoleMetadata([]);
+          setScopesByRole({});
           setIsNationalPoliceSupervisor(false);
         }
       } catch (error) {
@@ -364,6 +374,7 @@ export const useUserRole = () => {
     rolesReady,
     hasAnyRole,
     roleMetadata,
+    scopesByRole,
     loading,
     // Role checks
     isAdmin,

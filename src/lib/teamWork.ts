@@ -230,6 +230,23 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
       },
     });
     groups.push({
+      id: 'team-field-visits',
+      title: 'myWork.team.fieldVisits',
+      help: 'myWork.team.fieldVisitsHelp',
+      empty: 'myWork.team.fieldVisitsEmpty',
+      icon: MapPin,
+      kind: 'pool',
+      load: async ({ label }) => {
+        const { data, error } = await supabase
+          .from('address_requests')
+          .select('id, region, field_visit_requested_at')
+          .eq('field_visit_status', 'requested')
+          .limit(READ_LIMIT);
+        fail(error);
+        return groupBy(data ?? [], (r) => r.region || NONE, (k) => (k === NONE ? label('myWork.team.noRegion', 'No region') : k), (r) => r.field_visit_requested_at);
+      },
+    });
+    groups.push({
       id: 'team-residency',
       title: 'myWork.team.residency',
       help: 'myWork.team.residencyHelp',

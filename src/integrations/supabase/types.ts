@@ -75,6 +75,17 @@ export type Database = {
           flag_reason: string | null
           flagged: boolean
           flagged_at: string | null
+          field_visit_at: string | null
+          field_visit_by: string | null
+          field_visit_latitude: number | null
+          field_visit_longitude: number | null
+          field_visit_photo_url: string | null
+          field_visit_question: string | null
+          field_visit_report: string | null
+          field_visit_requested_at: string | null
+          field_visit_requested_by: string | null
+          field_visit_result: string | null
+          field_visit_status: string | null
           flagged_by: string | null
           id: string
           intended_occupant_id: string | null
@@ -120,6 +131,17 @@ export type Database = {
           flag_reason?: string | null
           flagged?: boolean
           flagged_at?: string | null
+          field_visit_at?: string | null
+          field_visit_by?: string | null
+          field_visit_latitude?: number | null
+          field_visit_longitude?: number | null
+          field_visit_photo_url?: string | null
+          field_visit_question?: string | null
+          field_visit_report?: string | null
+          field_visit_requested_at?: string | null
+          field_visit_requested_by?: string | null
+          field_visit_result?: string | null
+          field_visit_status?: string | null
           flagged_by?: string | null
           id?: string
           intended_occupant_id?: string | null
@@ -164,6 +186,17 @@ export type Database = {
           flag_reason?: string | null
           flagged?: boolean
           flagged_at?: string | null
+          field_visit_at?: string | null
+          field_visit_by?: string | null
+          field_visit_latitude?: number | null
+          field_visit_longitude?: number | null
+          field_visit_photo_url?: string | null
+          field_visit_question?: string | null
+          field_visit_report?: string | null
+          field_visit_requested_at?: string | null
+          field_visit_requested_by?: string | null
+          field_visit_result?: string | null
+          field_visit_status?: string | null
           flagged_by?: string | null
           id?: string
           intended_occupant_id?: string | null
@@ -4765,6 +4798,33 @@ export type Database = {
       }
     }
     Functions: {
+      field_agent_covers_area: {
+        Args: { p_city: string; p_region: string }
+        Returns: boolean
+      }
+      record_field_visit: {
+        Args: {
+          p_latitude: number | null
+          p_longitude: number | null
+          p_photo_url: string | null
+          p_report: string | null
+          p_request_id: string
+          p_result: string
+        }
+        Returns: undefined
+      }
+      request_field_visit: {
+        Args: { p_question: string; p_request_id: string }
+        Returns: undefined
+      }
+      reviewer_covers_area: {
+        Args: { p_city: string; p_region: string }
+        Returns: boolean
+      }
+      reviewer_covers_verification: {
+        Args: { p_address_request_id: string; p_citizen_address_id: string }
+        Returns: boolean
+      }
       add_secondary_address: {
         Args: {
           p_person_id: string

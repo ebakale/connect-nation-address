@@ -6,7 +6,7 @@
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
   Activity, BarChart3, Banknote, Building2, Globe, Camera, CheckCircle, Clock, Crown, FileCheck, Home, Inbox, Landmark,
-  Map as MapIcon, MapPin, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
+  Map as MapIcon, MapPin, MapPinned, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
 import type { UserRole } from '@/hooks/useUserRole';
@@ -95,6 +95,7 @@ export function buildStaffMenu({
           item('registry:residency-verification', 'dashboard:residencyVerification', ShieldCheck, view('residency-verification')),
         carAdmin && item('registry:car-admin', 'dashboard:carAdministration', Settings, view('car-admin')),
         fieldAgent && item('registry:capture-address', 'dashboard:captureAddress', Camera, view('capture-address')),
+        fieldAgent && item('registry:field-visits', 'dashboard:fieldVisits.menu', MapPinned, view('field-visits')),
         fieldAgent && item('registry:field-drafts', 'dashboard:myDrafts', Clock, view('field-drafts')),
         fieldAgent && item('registry:field-map', 'dashboard:fieldMap.fieldMap', MapPin, view('field-map')),
         registrar && item('registry:unified-address-request', 'dashboard:registerAddress', Home, view('unified-address-request')),

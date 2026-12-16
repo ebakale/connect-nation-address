@@ -969,12 +969,17 @@
     "hint": "Type a UAC, an order or incident number, or a name. {{shortcut}} opens this from anywhere."
   },
   "myWork": {
+    "fieldVisits": "Field visits",
+    "fieldVisitsEmpty": "No visits are waiting in your area.",
     "unitIncidents": "Your unit's incidents",
     "unitIncidentsEmpty": "Your unit has no active incidents.",
     "myPickups": "My pickups",
     "myPickupsEmpty": "No pickups assigned to you.",
     "teamIntro": "What is waiting in your team, and for whom.",
     "team": {
+      "fieldVisits": "Field visits waiting, by region",
+      "fieldVisitsHelp": "Waiting for the region's field agents.",
+      "fieldVisitsEmpty": "No field visits waiting.",
       "heading": "Your team",
       "intro": "What your staff have waiting, and since when. You can hand work given to someone to someone else.",
       "oldest": "Oldest waiting {{time}}",

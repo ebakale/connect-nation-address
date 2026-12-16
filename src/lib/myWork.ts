@@ -32,6 +32,8 @@ export interface WorkContext {
   city: string | null;
   /** Labels for records that have no number of their own */
   label: (key: string, fallback: string) => string;
+  /** For reviewers: the PostgREST filter of their area (src/lib/reviewScope.ts); null for the whole country */
+  reviewArea?: string | null;
 }
 
 export interface WorkQueue {
@@ -275,11 +277,14 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
       empty: 'myWork.addressRequestsEmpty',
       icon: MapPin,
       seeAll: to,
-      load: async () => {
-        const { list, count } = rows(await supabase
+      load: async ({ reviewArea }) => {
+        // Only the requests of the reviewer's own area (the database applies the same rule)
+        let query = supabase
           .from('address_requests')
           .select('id, street, neighbourhood, landmark, city, region, created_at', { count: 'exact' })
-          .eq('status', 'pending')
+          .eq('status', 'pending');
+        if (reviewArea) query = query.or(reviewArea);
+        const { list, count } = rows(await query
           .order('created_at', { ascending: true })
           .limit(SHOWN));
         return {
@@ -288,6 +293,34 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
             id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at,
             // Opens the request with its approve and reject buttons
             to: `${to}&request=${r.id}`,
+          })),
+        };
+      },
+    });
+  }
+
+  if (work.fieldVisits) {
+    queues.push({
+      id: 'field-visits',
+      title: 'myWork.fieldVisits',
+      empty: 'myWork.fieldVisitsEmpty',
+      icon: MapPin,
+      seeAll: '/dashboard?view=field-visits',
+      load: async () => {
+        // The database shows an agent only the visits asked for in their area
+        const { list, count } = rows(await supabase
+          .from('address_requests')
+          .select('id, street, neighbourhood, landmark, city, region, field_visit_requested_at', { count: 'exact' })
+          .eq('field_visit_status', 'requested')
+          .order('field_visit_requested_at', { ascending: true })
+          .limit(SHOWN));
+        return {
+          count,
+          items: list.map((r) => ({
+            id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '),
+            since: r.field_visit_requested_at ?? undefined,
+            // Opens the visit with its form
+            to: `/dashboard?view=field-visits&request=${r.id}`,
           })),
         };
       },

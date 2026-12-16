@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
+import { reviewScopeFilter, useReviewScope } from "@/lib/reviewScope";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AddressRequestApproval } from "./AddressRequestApproval";
@@ -39,7 +40,7 @@ interface AddressRequest {
 
 export function AddressRequestApprovalPanel() {
   const { t } = useTranslation('address');
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { loading: roleLoading } = useUserRole();
   const [addressRequests, setAddressRequests] = useState<AddressRequest[]>([]);
   const [manualReviewRequests, setManualReviewRequests] = useState<AddressRequest[]>([]);
   const [businessRequests, setBusinessRequests] = useState<AddressRequest[]>([]);
@@ -54,40 +55,17 @@ export function AddressRequestApprovalPanel() {
     else if (addressRequests.some((r) => r.id === linkedRequest)) setTab('requests');
   }, [linkedRequest, addressRequests, manualReviewRequests, businessRequests]);
 
-  // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
-
-  // Check if user has no geographical restriction (admin or national scope)
-  const hasNationalScope = roleMetadata.length === 0 || !geographicScope;
+  // The reviewer's own area, from their verifier or registrar role (src/lib/reviewScope.ts)
+  const { scope, ready: scopeReady } = useReviewScope();
+  const scopeFilter = reviewScopeFilter(scope);
 
   const fetchAddressRequests = async () => {
     try {
-      // Build query with geographical scope filter
       let query = supabase
         .from('address_requests')
         .select('*')
         .eq('status', 'pending');
-
-      // Apply geographical scope filter for non-national scope users
-      if (!hasNationalScope && geographicScope) {
-        if (geographicScope.scope_type === 'city') {
-          query = query.ilike('city', geographicScope.scope_value);
-        } else if (geographicScope.scope_type === 'region' || geographicScope.scope_type === 'province') {
-          query = query.ilike('region', geographicScope.scope_value);
-        } else if (geographicScope.scope_type === 'geographic') {
-          // Apply scope to either city or region depending on how it's stored
-          query = query.or(`city.ilike.${geographicScope.scope_value},region.ilike.${geographicScope.scope_value}`);
-        }
-      } else if (!hasNationalScope && !geographicScope) {
-        // No scope defined for non-national user - return empty to be safe
-        console.error('No geographical scope defined for registrar');
-        setAddressRequests([]);
-        setManualReviewRequests([]);
-        setBusinessRequests([]);
-        return;
-      }
+      if (scopeFilter) query = query.or(scopeFilter);
 
       const { data, error } = await query.order('created_at', { ascending: false });
       if (error) throw error;
@@ -95,7 +73,6 @@ export function AddressRequestApprovalPanel() {
       // Filter requests for different tabs
       const allRequests = (data || []) as AddressRequest[];
       
-      console.log(`Fetched ${allRequests.length} pending requests for scope:`, geographicScope?.scope_value || 'national');
       
       // Separate business requests (including commercial and institutional)
       const businessData = allRequests.filter((request) => 
@@ -138,10 +115,10 @@ export function AddressRequestApprovalPanel() {
   };
 
   useEffect(() => {
-    if (!roleLoading) {
+    if (!roleLoading && scopeReady) {
       fetchData();
     }
-  }, [roleLoading, geographicScope?.scope_type, geographicScope?.scope_value]);
+  }, [roleLoading, scopeReady, scopeFilter]);
 
   if (loading) {
     return <div>{t('loadingAddressRequests')}</div>;

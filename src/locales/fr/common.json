@@ -968,12 +968,17 @@
     "hint": "Saisissez un UAC, un numéro d’ordre ou d’incident, ou un nom. {{shortcut}} ouvre la recherche depuis n’importe où."
   },
   "myWork": {
+    "fieldVisits": "Visites sur le terrain",
+    "fieldVisitsEmpty": "Aucune visite n'attend dans votre zone.",
     "unitIncidents": "Incidents de votre unité",
     "unitIncidentsEmpty": "Votre unité n'a aucun incident en cours.",
     "myPickups": "Mes collectes",
     "myPickupsEmpty": "Aucune collecte ne vous est attribuée.",
     "teamIntro": "Ce qui attend dans votre équipe, et pour qui.",
     "team": {
+      "fieldVisits": "Visites sur le terrain en attente, par région",
+      "fieldVisitsHelp": "En attente des agents de terrain de la région.",
+      "fieldVisitsEmpty": "Aucune visite sur le terrain en attente.",
       "heading": "Votre équipe",
       "intro": "Ce que votre personnel a en attente, et depuis quand. Vous pouvez confier à quelqu'un d'autre le travail attribué à une personne.",
       "oldest": "Le plus ancien attend {{time}}",

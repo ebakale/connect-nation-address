@@ -968,12 +968,17 @@
     "hint": "Escriba un UAC, un número de orden o de incidente, o un nombre. {{shortcut}} abre la búsqueda desde cualquier lugar."
   },
   "myWork": {
+    "fieldVisits": "Visitas de campo",
+    "fieldVisitsEmpty": "No hay visitas pendientes en su zona.",
     "unitIncidents": "Incidentes de su unidad",
     "unitIncidentsEmpty": "Su unidad no tiene incidentes activos.",
     "myPickups": "Mis recogidas",
     "myPickupsEmpty": "No tiene recogidas asignadas.",
     "teamIntro": "Lo que espera en su equipo y para quién.",
     "team": {
+      "fieldVisits": "Visitas de campo pendientes, por región",
+      "fieldVisitsHelp": "Esperan a los agentes de campo de la región.",
+      "fieldVisitsEmpty": "No hay visitas de campo pendientes.",
       "heading": "Su equipo",
       "intro": "Lo que su personal tiene pendiente y desde cuándo. Puede pasar a otra persona el trabajo asignado a alguien.",
       "oldest": "El más antiguo espera {{time}}",

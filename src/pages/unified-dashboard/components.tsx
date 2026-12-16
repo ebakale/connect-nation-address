@@ -38,6 +38,8 @@ export const UniversalFieldMap = lazyWithRetry(() =>
   import("@/components/UniversalFieldMap").then((m) => ({ default: m.UniversalFieldMap })));
 
 export const DraftManager = lazyWithRetry(() => import("@/components/DraftManager"));
+export const FieldVisits = lazyWithRetry(() =>
+  import("@/components/FieldVisits").then((m) => ({ default: m.FieldVisits })));
 
 export const ProfileEditor = lazyWithRetry(() =>
   import("@/components/ProfileEditor").then((m) => ({ default: m.ProfileEditor })));
