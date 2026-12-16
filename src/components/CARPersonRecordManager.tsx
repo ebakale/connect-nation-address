@@ -462,7 +462,7 @@ export function CARPersonRecordManager() {
                             </code>
                             <div className="flex flex-wrap gap-2">
                               <Badge variant={address.status === 'CONFIRMED' ? 'default' : 'secondary'}>
-                                {t(`address:status.${address.status?.toLowerCase()}`)}
+                                {t(`address:citizenStatus.${address.status?.toLowerCase()}`, { defaultValue: address.status ?? '' })}
                               </Badge>
                               <Badge variant="outline">{t(`address:kind.${address.address_kind?.toLowerCase()}`)}</Badge>
                             </div>

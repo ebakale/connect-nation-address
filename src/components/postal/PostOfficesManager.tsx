@@ -15,6 +15,7 @@ import { usePostOffices } from '@/hooks/usePoBoxes';
 import { useMyPostOffice, usePostalStaff } from '@/hooks/usePostOfficeStaff';
 import { PostOfficesDialog } from './PostOfficesDialog';
 
+import { formatOpeningHours } from '@/lib/openingHours';
 const NO_OFFICE = 'none';
 
 export const PostOfficesManager = () => {
@@ -90,7 +91,7 @@ export const PostOfficesManager = () => {
                   {o.opening_hours && (
                     <p className="flex items-start gap-2 text-muted-foreground">
                       <Clock className="h-4 w-4 mt-0.5 shrink-0" />
-                      <span>{o.opening_hours}</span>
+                      <span>{formatOpeningHours(o.opening_hours, t)}</span>
                     </p>
                   )}
                   {o.phone && (

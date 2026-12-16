@@ -7,20 +7,8 @@ import { MessageSquare } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useOrderMessages } from '@/hooks/useOrderMessages';
 import type { SmsMessage } from '@/types/postal';
+import { REASONS, TONE } from '@/lib/smsLabels';
 
-// Reasons the database gives, in the reader's language
-const REASONS: Record<string, string> = {
-  'No phone number': 'noPhone',
-  'Not a valid phone number': 'badPhone',
-  'Switched off for this PO box': 'offForBox',
-  'Switched off in delivery preferences': 'offInPreferences',
-  'SMS not set up': 'notSetUp',
-  'Too old to send': 'tooOld',
-};
-
-const TONE: Record<SmsMessage['status'], 'success' | 'warning' | 'destructive' | 'muted'> = {
-  sent: 'success', pending: 'warning', sending: 'warning', failed: 'destructive', skipped: 'muted',
-};
 
 interface OrderMessagesProps {
   orderId: string;

@@ -12,6 +12,7 @@ import { isUUID } from './utils';
 import { useIncidentSensitiveData } from '@/hooks/useIncidentSensitiveData';
 import { IncidentDetailDialogProps } from './types';
 
+import { functionErrorMessage } from '@/lib/functionError';
 export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = false, hideResolvedOption = false }: IncidentDetailDialogProps) => {
   const { user } = useAuth();
   const { isPoliceSupervisor, isPoliceDispatcher, isPoliceOperator } = useUserRole();
@@ -537,7 +538,9 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
       }
     } catch (error) {
       console.error('Error assigning incident:', error);
-      toast.error(t('incidentDetails.failedToAssignIncident'));
+      // Say why, when the server said
+      const reason = await functionErrorMessage(error);
+      toast.error(t('incidentDetails.failedToAssignIncident'), reason ? { description: reason } : undefined);
     }
   };
   // Permission checks - restrict modifications for resolved incidents

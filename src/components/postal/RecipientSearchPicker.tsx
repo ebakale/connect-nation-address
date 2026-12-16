@@ -496,7 +496,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
                             </Badge>
                             {address.status && (
                               <Badge variant="secondary" className="text-xs">
-                                {t(`status.${address.status.toLowerCase()}`)}
+                                {t(`address:citizenStatus.${address.status.toLowerCase()}`, { defaultValue: address.status })}
                               </Badge>
                             )}
                           </div>

@@ -1,4 +1,28 @@
 {
+  "message": "Message",
+  "broadcastAlert": "Broadcast Alert",
+  "incidentMap": {
+    "type": "Type",
+    "priority": "Priority",
+    "status": "Status",
+    "reported": "Reported",
+    "address": "Address",
+    "viewDetails": "View details",
+    "loading": "Loading the incident map…",
+    "keyFailed": "The map could not be loaded: no map key from the server.",
+    "loadFailed": "The incident map could not be loaded. Please refresh the page.",
+    "centerOnSelected": "Centre on selected",
+    "satellite": "Satellite view",
+    "legend": "Map legend",
+    "critical": "Critical priority",
+    "high": "High priority",
+    "medium": "Medium priority",
+    "low": "Low priority",
+    "help": "Pulsing markers are urgent incidents. Click a marker for its summary, then \"View details\" to work on it.",
+    "highPriority": "High priority",
+    "active": "Active",
+    "mapped": "On the map"
+  },
   "statusDialog": {
     "status": {
       "reported": "Reported",
@@ -1138,6 +1162,11 @@
     "failedToCreateUser": "Failed to create user"
   },
   "unitLeadershipDashboard": {
+    "typeMessage": "Type a message…",
+    "urgent": "Urgent",
+    "startConversation": "Write the first message to the unit.",
+    "noMessages": "No messages yet.",
+    "messageSendFailed": "Could not send the message.",
     "title": "Unit Leadership Dashboard",
     "description": "Manage your units and coordinate operations",
     "noUnitsToManage": "No Units to Manage",

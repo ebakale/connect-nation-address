@@ -1,4 +1,37 @@
 {
+  "timeWindows": {
+    "morning": "Matin (8-12)",
+    "evening": "Soir (17-20)",
+    "any": "N'importe quand",
+    "afternoon": "Après-midi (12-17)"
+  },
+  "admin": {
+    "sms": {
+      "title": "SMS, 7 derniers jours",
+      "hint": "Messages envoyés aux personnes sur leurs envois, et ceux qui ne leur sont pas parvenus.",
+      "refresh": "Actualiser",
+      "couldNotLoad": "Impossible de charger les messages.",
+      "problems": "Non envoyés ou en échec",
+      "noProblems": "Tous les messages de la semaine ont été envoyés ou sont en attente."
+    },
+    "testData": {
+      "title": "Données de test",
+      "hint": "Pour essayer l'application : elles créent des utilisateurs, envois et livraisons de test. Ne les utilisez pas sur le service réel."
+    }
+  },
+  "openingHours": {
+    "days": {
+      "mon-fri": "Lun–Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    },
+    "closed": "fermé",
+    "open": "ouvert",
+    "from": "Ouvre à",
+    "to": "Ferme à",
+    "openThatDay": "Ouvert : {{days}}",
+    "oldText": "Enregistré avant comme : « {{text}} ». Choisissez les horaires ci-dessous pour le remplacer."
+  },
   "title": "Services Postaux du Gouvernement",
   "module": "Module de Livraison Postale",
   "dashboard": "Tableau de Bord Postal",
@@ -291,6 +324,7 @@
   },
   
   "tracking": {
+    "enterTrackingNumber": "Saisissez le numéro de suivi",
     "title": "Suivez votre Livraison",
     "subtitle": "Services Postaux du Gouvernement",
     "searchTitle": "Suivez votre Colis",
@@ -430,6 +464,8 @@
   },
   
   "messages": {
+    "errorLoading": "Impossible de charger les données.",
+    "errorUpdating": "Impossible d'enregistrer la modification.",
     "loadingOrders": "Chargement des commandes...",
     "noOrdersFound": "Aucune commande trouvée",
     "orderCreatedSuccess": "Commande créée avec succès",
@@ -493,6 +529,7 @@
     }
   },
   "pickup": {
+    "assignmentSuccess": "Collecte attribuée.",
     "title": "Ramassage",
     "requests": "Demandes de Ramassage",
     "requestPickup": "Demander un Ramassage",
@@ -620,6 +657,12 @@
     }
   },
   "cod": {
+    "required": "Paiement à la livraison requis",
+    "receiptNumber": "Numéro de reçu",
+    "pendingCollection": "Encaissement en attente",
+    "mobileMoney": "Mobile money",
+    "cash": "Espèces",
+    "collectOnDelivery": "Paiement à la livraison",
     "title": "Contre Remboursement",
     "enableCOD": "Activer le Contre Remboursement",
     "amount": "Montant à Collecter",
@@ -822,6 +865,7 @@
       "failed": "Impossible de modifier qui peut retirer"
     },
     "offices": {
+      "placeNeeded": "Choisissez la région et la ville.",
       "title": "Bureaux de poste",
       "hint": "Les bureaux de poste qui louent des boîtes.",
       "add": "Ajouter un bureau",

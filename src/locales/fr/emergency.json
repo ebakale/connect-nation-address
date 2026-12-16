@@ -1,4 +1,28 @@
 {
+  "message": "Message",
+  "broadcastAlert": "Alerte de Diffusion",
+  "incidentMap": {
+    "type": "Type",
+    "priority": "Priorité",
+    "status": "Statut",
+    "reported": "Signalé",
+    "address": "Adresse",
+    "viewDetails": "Voir les détails",
+    "loading": "Chargement de la carte des incidents…",
+    "keyFailed": "Impossible de charger la carte : le serveur n'a pas fourni la clé.",
+    "loadFailed": "Impossible de charger la carte des incidents. Actualisez la page.",
+    "centerOnSelected": "Centrer sur la sélection",
+    "satellite": "Vue satellite",
+    "legend": "Légende de la carte",
+    "critical": "Priorité critique",
+    "high": "Priorité haute",
+    "medium": "Priorité moyenne",
+    "low": "Priorité basse",
+    "help": "Les marqueurs qui clignotent sont des incidents urgents. Cliquez sur un marqueur pour son résumé, puis « Voir les détails » pour le traiter.",
+    "highPriority": "Priorité haute",
+    "active": "Actifs",
+    "mapped": "Sur la carte"
+  },
   "statusDialog": {
     "status": {
       "reported": "Signalé",
@@ -861,6 +885,11 @@
     "failedToCreateUser": "Échec de la création de l'utilisateur"
   },
   "unitLeadershipDashboard": {
+    "typeMessage": "Écrivez un message…",
+    "urgent": "Urgent",
+    "startConversation": "Écrivez le premier message à l'unité.",
+    "noMessages": "Aucun message pour l'instant.",
+    "messageSendFailed": "Impossible d'envoyer le message.",
     "title": "Tableau de Bord du Leadership d'Unité",
     "description": "Gérez vos unités et coordonnez les opérations",
     "noUnitsToManage": "Aucune Unité à Gérer",

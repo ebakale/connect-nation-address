@@ -79,7 +79,7 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
                     <span className="ml-1">{t(`kind.${address.address_kind.toLowerCase()}`)}</span>
                   </Badge>
                   <Badge className={getStatusColor(address.status)}>
-                    {t(`status.${getStatusKey(address.status)}`)}
+                    {t(`address:citizenStatus.${getStatusKey(address.status)}`, { defaultValue: address.status ?? '' })}
                   </Badge>
                 </div>
               </div>

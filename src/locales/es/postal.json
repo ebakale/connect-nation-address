@@ -1,4 +1,37 @@
 {
+  "timeWindows": {
+    "morning": "Mañana (8-12)",
+    "evening": "Noche (17-20)",
+    "any": "A cualquier hora",
+    "afternoon": "Tarde (12-17)"
+  },
+  "admin": {
+    "sms": {
+      "title": "Mensajes de texto, últimos 7 días",
+      "hint": "Mensajes enviados a las personas sobre sus envíos, y los que no les llegaron.",
+      "refresh": "Actualizar",
+      "couldNotLoad": "No se pudieron cargar los mensajes.",
+      "problems": "No enviados o fallidos",
+      "noProblems": "Todos los mensajes de la semana se enviaron o están esperando."
+    },
+    "testData": {
+      "title": "Datos de prueba",
+      "hint": "Para probar la aplicación: crean usuarios, envíos y entregas de prueba. No los use en el servicio real."
+    }
+  },
+  "openingHours": {
+    "days": {
+      "mon-fri": "Lun–Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "closed": "cerrado",
+    "open": "abierto",
+    "from": "Abre a las",
+    "to": "Cierra a las",
+    "openThatDay": "Abierto: {{days}}",
+    "oldText": "Guardado antes como: «{{text}}». Elija el horario abajo para sustituirlo."
+  },
   "title": "Servicios Postales del Gobierno",
   "module": "Módulo de Entrega Postal",
   "dashboard": "Panel Postal",
@@ -291,6 +324,7 @@
   },
   
   "tracking": {
+    "enterTrackingNumber": "Escriba el número de seguimiento",
     "title": "Rastrea tu Entrega",
     "subtitle": "Servicios Postales del Gobierno",
     "searchTitle": "Rastrea tu Paquete",
@@ -430,6 +464,8 @@
   },
   
   "messages": {
+    "errorLoading": "No se pudieron cargar los datos.",
+    "errorUpdating": "No se pudo guardar el cambio.",
     "loadingOrders": "Cargando órdenes...",
     "noOrdersFound": "No se encontraron órdenes",
     "orderCreatedSuccess": "Orden creada exitosamente",
@@ -493,6 +529,7 @@
     }
   },
   "pickup": {
+    "assignmentSuccess": "Recogida asignada.",
     "title": "Recogida",
     "requests": "Solicitudes de Recogida",
     "requestPickup": "Solicitar Recogida",
@@ -620,6 +657,12 @@
     }
   },
   "cod": {
+    "required": "Pago contra entrega obligatorio",
+    "receiptNumber": "Número de recibo",
+    "pendingCollection": "Pendiente de cobro",
+    "mobileMoney": "Dinero móvil",
+    "cash": "Efectivo",
+    "collectOnDelivery": "Pago contra entrega",
     "title": "Contra Reembolso",
     "enableCOD": "Habilitar Contra Reembolso",
     "amount": "Monto a Cobrar",
@@ -822,6 +865,7 @@
       "failed": "No se pudo cambiar quién puede recoger"
     },
     "offices": {
+      "placeNeeded": "Elija la región y la localidad.",
       "title": "Oficinas de correos",
       "hint": "Las oficinas de correos que alquilan apartados.",
       "add": "Añadir oficina",

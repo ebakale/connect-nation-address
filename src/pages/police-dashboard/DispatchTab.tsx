@@ -42,6 +42,8 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
   } = police;
   // Phone calls: most emergencies arrive by phone, so taking one is one click away
   const [callOpen, setCallOpen] = useState(false);
+  // "View details" on the map opens the incident in the list's panel
+  const [subTab, setSubTab] = useState('incidents');
   const incidentDetail = useDetailParam('incident');
   // Refresh the list and open the new incident, ready to dispatch a unit
   const openCreatedIncident = (incidentId: string) => {
@@ -96,7 +98,7 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
           </div>
 
           {/* Main Content Tabs */}
-          <Tabs defaultValue="incidents" className="w-full">
+          <Tabs value={subTab} onValueChange={setSubTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1">
               <TabsTrigger value="incidents" className="flex items-center gap-1">
                 <AlertTriangle className="h-3 w-3" />
@@ -193,15 +195,19 @@ export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-96 rounded-lg overflow-hidden">
-                    <MapErrorBoundary>
-                      <IncidentMap
-                        incidents={incidents}
-                        selectedIncident={selectedIncident}
-                        onSelectIncident={(incident) => setSelectedIncident(incident)}
-                      />
-                    </MapErrorBoundary>
-                  </div>
+                  <MapErrorBoundary>
+                    <IncidentMap
+                      incidents={incidents}
+                      selectedIncident={selectedIncident}
+                      onSelectIncident={(incident) => setSelectedIncident(incident)}
+                      onOpenIncident={(incident) => {
+                        setSelectedIncident(incident);
+                        setSubTab('incidents');
+                        incidentDetail.open(incident.id);
+                      }}
+                      focusCity={userCity}
+                    />
+                  </MapErrorBoundary>
                 </CardContent>
               </Card>
             </TabsContent>

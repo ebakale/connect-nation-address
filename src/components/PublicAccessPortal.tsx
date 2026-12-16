@@ -30,6 +30,7 @@ import { Building2 } from "lucide-react";
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 
+import { printAddressCard } from '@/lib/printAddress';
 interface PublicAddress {
   uac: string;
   /** Short code to say aloud, e.g. MAL-4821-7 */
@@ -86,7 +87,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
     enableCaching: true
   });
 
-  const { t } = useTranslation(["common","address"]);
+  const { t, i18n } = useTranslation(["common","address"]);
 
   const ITEMS_PER_PAGE = 5;
   const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
@@ -322,15 +323,17 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
               </p>
             </CardContent>
           </Card>
-          <Card className="text-center">
+          {/* The search area around the person: only with GPS on. Matches are sorted
+              nearest first; when nothing matches, addresses within 10 km are shown */}
+          <Card className="text-center" title={t('address:publicPortal.nearYouHelp')}>
             <CardContent className="p-2 sm:p-3">
               <div className="flex items-center justify-center gap-1.5 mb-1">
                 <Compass className="h-3 w-3 text-muted-foreground" />
                 <span className="text-[10px] sm:text-xs font-medium text-muted-foreground">
-                  {t('address:publicPortal.radiusLabel', { defaultValue: 'Radius' })}
+                  {t('address:publicPortal.nearYou')}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-foreground">10 km</p>
+              <p className="text-xs sm:text-sm font-semibold text-foreground">{location ? '10 km' : '—'}</p>
             </CardContent>
           </Card>
           <Card className="text-center">
@@ -466,6 +469,11 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                 {t('common:pagination.page', { defaultValue: 'Page' })} {currentPage} {t('common:pagination.of', { defaultValue: 'of' })} {totalPages}
               </p>
             </div>
+            {searchMetadata?.searchType === 'proximity-fallback' && (
+              <p className="rounded-md border bg-muted/50 p-3 text-sm text-muted-foreground" data-testid="nearby-fallback">
+                {t('address:publicPortal.nearbyInstead', { query: searchQuery.trim() })}
+              </p>
+            )}
             
             <div className="space-y-3">
               {paginatedResults.map((address, index) => (
@@ -619,40 +627,11 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                                     size="sm"
                                     className="w-full justify-start text-xs h-8"
                                     onClick={() => {
-                                      const printContent = `
-                                        <!DOCTYPE html>
-                                        <html>
-                                          <head>
-                                            <title>Address - ${address.uac}</title>
-                                            <style>
-                                              @page { size: landscape; margin: 0; }
-                                              * { margin: 0; padding: 0; box-sizing: border-box; }
-                                              body { margin: 0; padding: 40px; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f0f0f0; }
-                                              .print-card { background: #3d5a80; border: 20px solid white; box-shadow: inset 0 0 0 3px white, inset 0 0 0 4px #2c4a60; padding: 80px 100px; text-align: center; width: 800px; }
-                                              .coat-of-arms { width: 90px; height: auto; margin: 0 auto 50px; }
-                                              .uac-code { font-size: 56px; font-weight: bold; color: white; letter-spacing: 3px; margin: 60px 0; }
-                                              .qr-container { background: #e8dcc4; padding: 15px; display: inline-block; margin-top: 50px; }
-                                              .qr-container img { width: 180px; height: 180px; display: block; }
-                                              @media print { body { background: white; padding: 0; } }
-                                            </style>
-                                          </head>
-                                          <body>
-                                            <div class="print-card">
-                                              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Coat_of_arms_of_Equatorial_Guinea.svg/200px-Coat_of_arms_of_Equatorial_Guinea.svg.png" alt="Coat of Arms" class="coat-of-arms" />
-                                              <div class="uac-code">${address.uac}</div>
-                                              <div class="qr-container">
-                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(address.uac)}" alt="QR Code" />
-                                              </div>
-                                            </div>
-                                          </body>
-                                        </html>
-                                      `;
-                                      const printWindow = window.open('', '_blank');
-                                      if (printWindow) {
-                                        printWindow.document.write(printContent);
-                                        printWindow.document.close();
-                                        printWindow.onload = () => { printWindow.print(); };
-                                      }
+                                      // A designed card with the logo and a QR code made here (src/lib/printAddress.ts)
+                                      printAddressCard({
+                                        uac: address.uac, shortCode: address.shortCode, building: address.building,
+                                        place: formatPlace(address), city: address.city, region: address.region, verified: address.verified,
+                                      }, t, i18n.language);
                                     }}
                                   >
                                     <Printer className="h-3.5 w-3.5 mr-1.5" />

@@ -407,10 +407,8 @@ export const AnalyticsReports = () => {
           </CardHeader>
           <CardContent>
             <div className="text-xl sm:text-2xl font-bold">{addressStats.total.toLocaleString()}</div>
-            <p className="text-xs text-muted-foreground">
-              <TrendingUp className="h-3 w-3 inline mr-1" />
-              {t('dashboard:fromLastMonth')}
-            </p>
+            {/* There is no month-on-month figure to show; this used to say a fixed "+12%" */}
+            <p className="text-xs text-muted-foreground">{t('dashboard:allAddressesInRegistry')}</p>
           </CardContent>
         </Card>
         

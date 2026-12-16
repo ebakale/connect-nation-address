@@ -1,4 +1,30 @@
 {
+  "printCard": {
+    "registry": "Registre national des adresses",
+    "code": "Code d'adresse",
+    "shortCode": "Code court",
+    "country": "Guinée équatoriale",
+    "verified": "Adresse vérifiée",
+    "notVerified": "Pas encore vérifiée",
+    "scan": "Scannez pour trouver cette adresse",
+    "lookUp": "Retrouvez cette adresse sur {{site}} avec son code",
+    "printedOn": "Imprimé le {{date}}"
+  },
+  "citizenStatus": {
+    "confirmed": "Confirmée",
+    "pending": "En attente",
+    "rejected": "Rejetée",
+    "self_declared": "Autodéclarée",
+    "retired": "Plus en vigueur",
+    "unknown": "Inconnu"
+  },
+  "copyUac": "Copier l'UAC",
+  "copyCoordinates": "Copier les coordonnées",
+  "getDirections": "Obtenir l'itinéraire",
+  "uacPrefilledDescription": "Ce code UAC a été automatiquement rempli à partir de votre recherche d'adresse",
+  "addressKind": "Type d'adresse",
+  "additionalDocumentsRequired": "Documents supplémentaires nécessaires",
+  "publicAddress": "Adresse publique",
   "registerFirstAddress": "Enregistrez votre première adresse",
   "uac": "UAC",
   "loading": "Chargement…",
@@ -622,6 +648,9 @@
   "public": "Public",
   "private": "Privé",
   "publicPortal": {
+    "nearYou": "Près de vous",
+    "nearYouHelp": "Avec le GPS activé, les résultats sont triés du plus proche au plus loin. Si rien ne correspond, les adresses publiques à moins de 10 km de vous sont affichées.",
+    "nearbyInstead": "Rien ne correspond à « {{query}} ». Voici les adresses publiques à moins de 10 km de vous.",
     "title": "Portail d'Adresses de Guinée Équatoriale",
     "subtitle": "Système public de recherche et vérification d'adresses",
     "verifiedOnly": "Adresses Vérifiées Uniquement",

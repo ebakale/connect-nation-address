@@ -1,4 +1,28 @@
 {
+  "message": "Mensaje",
+  "broadcastAlert": "Alerta de Difusión",
+  "incidentMap": {
+    "type": "Tipo",
+    "priority": "Prioridad",
+    "status": "Estado",
+    "reported": "Reportado",
+    "address": "Dirección",
+    "viewDetails": "Ver detalles",
+    "loading": "Cargando el mapa de incidentes…",
+    "keyFailed": "No se pudo cargar el mapa: el servidor no dio la clave del mapa.",
+    "loadFailed": "No se pudo cargar el mapa de incidentes. Actualice la página.",
+    "centerOnSelected": "Centrar en el seleccionado",
+    "satellite": "Vista satélite",
+    "legend": "Leyenda del mapa",
+    "critical": "Prioridad crítica",
+    "high": "Prioridad alta",
+    "medium": "Prioridad media",
+    "low": "Prioridad baja",
+    "help": "Los marcadores que laten son incidentes urgentes. Pulse un marcador para ver su resumen y luego «Ver detalles» para trabajar en él.",
+    "highPriority": "Prioridad alta",
+    "active": "Activos",
+    "mapped": "En el mapa"
+  },
   "statusDialog": {
     "status": {
       "reported": "Reportado",
@@ -1143,6 +1167,11 @@
     "failedToCreateUser": "Error al crear usuario"
   },
   "unitLeadershipDashboard": {
+    "typeMessage": "Escriba un mensaje…",
+    "urgent": "Urgente",
+    "startConversation": "Escriba el primer mensaje a la unidad.",
+    "noMessages": "Aún no hay mensajes.",
+    "messageSendFailed": "No se pudo enviar el mensaje.",
     "title": "Panel de Liderazgo de Unidad",
     "description": "Gestiona tus unidades y coordina operaciones",
     "noUnitsToManage": "Sin Unidades para Gestionar",

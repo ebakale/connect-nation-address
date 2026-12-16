@@ -1,4 +1,32 @@
 {
+  "languages": {
+    "french": "Français",
+    "english": "Anglais",
+    "spanish": "Espagnol"
+  },
+  "unitStatusUpdated": "Statut de l'unité mis à jour",
+  "button": {
+    "cancel": "Annuler"
+  },
+  "confirm": "Confirmer",
+  "min": "min",
+  "searching": "Recherche…",
+  "sending": "Envoi...",
+  "cancel": "Annuler",
+  "addressUAC": "Adresse/UAC",
+  "save": "Enregistrer",
+  "welcome": "Bienvenue",
+  "select": "Sélectionner",
+  "place": {
+    "streetOrLandmark": "Rue ou point de repère"
+  },
+  "private": "Privé",
+  "public": "Publique",
+  "unverified": "Non vérifié",
+  "registered": "Enregistré",
+  "getDirections": "Obtenir l'itinéraire",
+  "back": "Retour",
+  "complete": "Terminer",
   "places": {
     "chooseRegion": "Choisissez la région",
     "chooseTown": "Choisissez la ville",

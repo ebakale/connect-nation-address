@@ -22,6 +22,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 import { TranslationAuditTool } from './TranslationAuditTool';
 import { SmsLookupLog } from './SmsLookupLog';
+import { FixMissingNARAddress } from './admin/FixMissingNARAddress';
 
 const AdminPanel: React.FC = () => {
   const { t, i18n } = useTranslation('admin');
@@ -113,6 +114,8 @@ const AdminPanel: React.FC = () => {
             </div>
             {hasSystemAdminAccess && <GoogleMapsImporter />}
             {hasSystemAdminAccess && <SmsLookupLog />}
+            {/* Registry repair: create the national address a request should have made */}
+            {hasSystemAdminAccess && <FixMissingNARAddress />}
           </div>
         </TabsContent>
         

@@ -1,4 +1,33 @@
 {
+  "printCard": {
+    "registry": "National Address Registry",
+    "code": "Address code",
+    "shortCode": "Short code",
+    "country": "Equatorial Guinea",
+    "verified": "Verified address",
+    "notVerified": "Not yet verified",
+    "scan": "Scan to find this address",
+    "lookUp": "Look this address up at {{site}} with its code",
+    "printedOn": "Printed on {{date}}"
+  },
+  "citizenStatus": {
+    "confirmed": "Confirmed",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "self_declared": "Self-declared",
+    "retired": "No longer current",
+    "unknown": "Unknown"
+  },
+  "uacPrefilledDescription": "This UAC was automatically filled from your address lookup",
+  "addressKind": "Address Type",
+  "additionalDocumentsRequired": "More documents needed",
+  "publicAddress": "Public address",
+  "moreItems": "… and {{count}} more",
+  "importDetails": "Import details",
+  "errors": "Errors",
+  "successful": "Successful",
+  "totalImported": "Total imported",
+  "importSuccessful": "Import finished",
   "requestId": "Request ID",
   "noFlaggedRequests": "No flagged requests",
   "flagReason": "Reason it was flagged",
@@ -492,6 +521,9 @@
     "other": "Other"
   },
   "publicPortal": {
+    "nearYou": "Near you",
+    "nearYouHelp": "With GPS on, results are sorted from the nearest to you. When nothing matches your search, public addresses within 10 km of you are shown instead.",
+    "nearbyInstead": "Nothing matched “{{query}}”. These are public addresses within 10 km of you.",
     "title": "Equatorial Guinea Address Portal",
     "subtitle": "Public address search and verification system",
     "verifiedOnly": "Verified Addresses Only",

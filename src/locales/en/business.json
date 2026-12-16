@@ -1,5 +1,16 @@
 {
+  "deleteError": "An error occurred while deleting the business",
+  "deleteFailed": "Failed to delete business",
+  "businessDeletedSuccessfully": "Business deleted successfully",
+  "confirmDeleteBusiness": "Are you sure you want to delete this business? This action cannot be undone.",
   "registration": {
+    "businessRegistrationNumber": "Business registration number",
+    "submitButton": "Send for review",
+    "uacRequired": "An address code (UAC) is required.",
+    "descriptionPlaceholder": "What the business does, and anything that helps find it",
+    "languages": "Languages",
+    "locationDetails": "Location details",
+    "successMessage": "Business registration request submitted successfully!",
     "title": "Register Business Address",
     "subtitle": "For Businesses & Organizations",
     "organizationDetails": "Organization Details",
@@ -118,6 +129,8 @@
     "resultsFound_one": "{{count}} result found"
   },
   "dashboard": {
+    "updateError": "Failed to update",
+    "updateSuccess": "Updated successfully",
     "myBusinesses": "My Businesses",
     "addBusiness": "Add Business",
     "editBusiness": "Edit Business",
@@ -153,6 +166,7 @@
     "nearby": "Nearby Businesses"
   },
   "verification": {
+    "verifiedOn": "Verified on {{date}}",
     "title": "Business Verification",
     "pendingVerifications": "Pending Verifications",
     "verifyBusiness": "Verify Business",

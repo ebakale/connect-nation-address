@@ -21,7 +21,7 @@ import { PoBoxManager } from './PoBoxManager';
 import { PostOfficesManager } from './PostOfficesManager';
 import { CounterPayments } from './CounterPayments';
 import { InternationalMail } from './InternationalMail';
-import { FixMissingNARAddress } from '@/components/admin/FixMissingNARAddress';
+import { TextMessagesMonitor } from './TextMessagesMonitor';
 interface PostalDashboardProps {
   /** The section to show, chosen in the staff menu (see PostalPage) */
   tab: string;
@@ -170,13 +170,23 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
         )}
 
         {(isPostalSupervisor || isAdmin) && (
-          <TabsContent value="admin" className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <SeedPostalUsers />
-              <SeedPostalOrders />
-              <SeedCitizenDeliveries />
-              <FixMissingNARAddress />
-            </div>
+          <TabsContent value="admin" className="space-y-6">
+            {/* What supervisors follow up on: the text messages about parcels */}
+            <TextMessagesMonitor />
+            {/* Test data creates fake users and orders: system admins only */}
+            {isAdmin && (
+              <section className="space-y-3" data-testid="postal-test-data">
+                <div>
+                  <h3 className="text-base font-semibold">{t('admin.testData.title')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('admin.testData.hint')}</p>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <SeedPostalUsers />
+                  <SeedPostalOrders />
+                  <SeedCitizenDeliveries />
+                </div>
+              </section>
+            )}
           </TabsContent>
         )}
       </Tabs>

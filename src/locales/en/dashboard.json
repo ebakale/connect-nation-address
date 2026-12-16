@@ -1,4 +1,17 @@
 {
+  "allAddressesInRegistry": "All addresses in the registry",
+  "savedLocationsDesc": "Places you saved for quick access",
+  "savedLocations": "Saved places",
+  "narAnalytics": "National address analytics",
+  "expired": "Expired",
+  "inactive": "Inactive",
+  "noWebhooks": "No webhooks yet.",
+  "noApiKeys": "No API keys yet.",
+  "webhookDeleteError": "Could not delete the webhook.",
+  "apiKeyDeleteError": "Could not delete the API key.",
+  "webhookAddError": "Could not add the webhook.",
+  "apiKeyAddError": "Could not add the API key.",
+  "fetchError": "Failed to load businesses",
   "fieldVisits": {
     "menu": "Field visits",
     "title": "Field visits",
@@ -175,6 +188,7 @@
     "unitInformation": "Unit Information"
   },
   "officerProfiles": {
+    "responded": "Responded",
     "title": "Officer Profiles & Performance",
     "description": "View officer profiles and performance metrics",
     "totalOfficers": "Total Officers",

@@ -18,13 +18,11 @@ export const MapTab = ({ field }: { field: UnitFieldDashboardContext }) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="h-96 rounded-lg overflow-hidden">
-            <IncidentMap 
-              incidents={assignments}
-              selectedIncident={selectedIncident}
-              onSelectIncident={(incident) => setSelectedIncident(incident)}
-            />
-          </div>
+          <IncidentMap 
+            incidents={assignments}
+            selectedIncident={selectedIncident}
+            onSelectIncident={(incident) => setSelectedIncident(incident)}
+          />
         </CardContent>
       </Card>
     </TabsContent>

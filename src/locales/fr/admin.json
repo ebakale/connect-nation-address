@@ -1,4 +1,10 @@
 {
+  "code": "Code",
+  "name": "Nom",
+  "population": "Population",
+  "permissions": "Autorisations",
+  "claimantRelationshipLabel": "Lien du demandeur",
+  "verificationTypeLabel": "Type de vérification",
   "bulkImport": {
     "unknownPlace": "Ligne {{line}} : « {{place}} » n'est pas une région ni une ville de la liste, pour {{email}}. Utilisez l'orthographe de la liste (par exemple Bioko Norte, Malabo)."
   },
@@ -1310,6 +1316,8 @@
     "employee": "Employé"
   },
   "documentType": {
+    "residence_certificate": "Certificat de résidence",
+    "government_id": "Pièce d'identité officielle",
     "passport": "Passeport",
     "national_id": "Carte d'Identité Nationale",
     "drivers_license": "Permis de Conduire",

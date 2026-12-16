@@ -64,7 +64,8 @@ serve(async (req) => {
     // Load current incident to enforce state-based restrictions
     const { data: incidentRow, error: incidentError } = await supabase
       .from('emergency_incidents')
-      .select('status, merged_into_id, assigned_units')
+      // All columns: works whether or not migration 20261221120000 (merging) is applied
+      .select('*')
       .eq('id', incidentId)
       .single();
     if (incidentError || !incidentRow) {

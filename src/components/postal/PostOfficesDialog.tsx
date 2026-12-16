@@ -12,11 +12,14 @@ import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import type { PostOffice } from '@/types/postal';
+import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
+import { OpeningHoursPicker } from './OpeningHoursPicker';
+import { DEFAULT_HOURS, formatOpeningHours, serializeOpeningHours } from '@/lib/openingHours';
 
 type OfficeForm = Pick<PostOffice, 'code' | 'name' | 'city' | 'region'> & {
   id?: string; phone: string; address_uac: string; street_address: string; opening_hours: string; active: boolean;
 };
-const EMPTY: OfficeForm = { code: '', name: '', city: '', region: '', phone: '', address_uac: '', street_address: '', opening_hours: '', active: true };
+const EMPTY: OfficeForm = { code: '', name: '', city: '', region: '', phone: '', address_uac: '', street_address: '', opening_hours: serializeOpeningHours(DEFAULT_HOURS), active: true };
 
 export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
   const { t } = useTranslation('postal');
@@ -27,6 +30,11 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form) return;
+    // Region and town are picked from lists, which a form cannot mark as required
+    if (!form.region || !form.city) {
+      toast.error(t('poBox.offices.placeNeeded'));
+      return;
+    }
     setSaving(true);
     try {
       await saveOffice(form);
@@ -65,12 +73,22 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {field('code', true)}
               {field('name', true)}
-              {field('city', true)}
-              {field('region', true)}
+              {/* Region and town from the place list, so they match addresses and requests */}
+              <div className="space-y-2">
+                <Label htmlFor="office-region">{t('poBox.offices.region')} *</Label>
+                <RegionSelect id="office-region" value={form.region}
+                  onChange={(region) => setForm((prev) => prev && ({ ...prev, region }))} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="office-city">{t('poBox.offices.city')} *</Label>
+                <CitySelect id="office-city" region={form.region} value={form.city}
+                  onChange={(city, region) => setForm((prev) => prev && ({ ...prev, city, region: region ?? prev.region }))} />
+              </div>
               {field('phone')}
               {field('address_uac')}
               {field('street_address')}
-              {field('opening_hours')}
+              <OpeningHoursPicker value={form.opening_hours}
+                onChange={(opening_hours) => setForm((prev) => prev && ({ ...prev, opening_hours }))} />
             </div>
             <p className="text-xs text-muted-foreground">{t('offices.areaHint')}</p>
             <div className="flex items-center gap-2">
@@ -100,7 +118,7 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
                         {!o.active && <Badge variant="muted" className="ml-2">{t('poBox.offices.inactive')}</Badge>}
                       </p>
                       <p className="text-xs text-muted-foreground">{[o.city, o.region, o.phone].filter(Boolean).join(' · ')}</p>
-                      {o.opening_hours && <p className="text-xs text-muted-foreground">{o.opening_hours}</p>}
+                      {o.opening_hours && <p className="text-xs text-muted-foreground">{formatOpeningHours(o.opening_hours, t)}</p>}
                     </div>
                     <Button size="icon" variant="ghost" aria-label={t('poBox.offices.edit', { name: o.name })}
                       onClick={() => setForm({ ...o, phone: o.phone ?? '', address_uac: o.address_uac ?? '', street_address: o.street_address ?? '', opening_hours: o.opening_hours ?? '' })}>

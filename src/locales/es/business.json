@@ -1,5 +1,16 @@
 {
+  "deleteError": "Ocurrió un error al eliminar el negocio",
+  "deleteFailed": "Error al eliminar el negocio",
+  "businessDeletedSuccessfully": "Negocio eliminado exitosamente",
+  "confirmDeleteBusiness": "¿Está seguro de que desea eliminar este negocio? Esta acción no se puede deshacer.",
   "registration": {
+    "businessRegistrationNumber": "Número de registro mercantil",
+    "submitButton": "Enviar para revisión",
+    "uacRequired": "Se necesita un código de dirección (UAC).",
+    "descriptionPlaceholder": "Qué hace el negocio y cualquier dato que ayude a encontrarlo",
+    "languages": "Idiomas",
+    "locationDetails": "Datos de ubicación",
+    "successMessage": "¡Solicitud de registro de negocio enviada exitosamente!",
     "title": "Registrar Dirección Comercial",
     "subtitle": "Para Negocios y Organizaciones",
     "organizationDetails": "Detalles de la Organización",
@@ -118,6 +129,8 @@
     "resultsFound_one": "{{count}} resultado encontrado"
   },
   "dashboard": {
+    "updateError": "Error al actualizar",
+    "updateSuccess": "Actualizado exitosamente",
     "myBusinesses": "Mis Negocios",
     "addBusiness": "Agregar Negocio",
     "editBusiness": "Editar Negocio",
@@ -153,6 +166,7 @@
     "nearby": "Negocios Cercanos"
   },
   "verification": {
+    "verifiedOn": "Verificado el {{date}}",
     "title": "Verificación de Negocios",
     "pendingVerifications": "Verificaciones Pendientes",
     "verifyBusiness": "Verificar Negocio",

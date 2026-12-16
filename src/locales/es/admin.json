@@ -1,4 +1,9 @@
 {
+  "code": "Código",
+  "name": "Nombre",
+  "population": "Población",
+  "claimantRelationshipLabel": "Relación del solicitante",
+  "verificationTypeLabel": "Tipo de verificación",
   "bulkImport": {
     "unknownPlace": "Línea {{line}}: \"{{place}}\" no es una región ni una localidad de la lista, para {{email}}. Use la grafía de la lista (por ejemplo Bioko Norte, Malabo)."
   },
@@ -1489,6 +1494,8 @@
     "employee": "Empleado"
   },
   "documentType": {
+    "residence_certificate": "Certificado de residencia",
+    "government_id": "Documento de identidad oficial",
     "passport": "Pasaporte",
     "national_id": "Cédula Nacional",
     "drivers_license": "Licencia de Conducir",

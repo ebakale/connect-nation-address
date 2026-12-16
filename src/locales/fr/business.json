@@ -1,5 +1,16 @@
 {
+  "deleteError": "Un problème est survenu lors de la suppression.",
+  "deleteFailed": "Impossible de supprimer l'entreprise.",
+  "businessDeletedSuccessfully": "Entreprise supprimée.",
+  "confirmDeleteBusiness": "Supprimer cette entreprise ?",
   "registration": {
+    "businessRegistrationNumber": "Numéro d'immatriculation",
+    "submitButton": "Envoyer pour examen",
+    "uacRequired": "Un code d’adresse (UAC) est nécessaire.",
+    "descriptionPlaceholder": "Ce que fait l'entreprise, et tout ce qui aide à la trouver",
+    "languages": "Langues",
+    "locationDetails": "Détails de l'emplacement",
+    "successMessage": "Demande d'enregistrement d'entreprise soumise avec succès!",
     "title": "Enregistrer une Adresse Professionnelle",
     "subtitle": "Pour Entreprises et Organisations",
     "organizationDetails": "Détails de l'Organisation",
@@ -118,6 +129,8 @@
     "resultsFound_one": "{{count}} résultat trouvé"
   },
   "dashboard": {
+    "updateError": "Erreur lors de la mise à jour",
+    "updateSuccess": "Mis à jour avec succès",
     "myBusinesses": "Mes Entreprises",
     "addBusiness": "Ajouter une Entreprise",
     "editBusiness": "Modifier l'Entreprise",
@@ -150,6 +163,7 @@
     "nearby": "Entreprises à Proximité"
   },
   "verification": {
+    "verifiedOn": "Vérifié le {{date}}",
     "title": "Vérification d'Entreprise",
     "pendingVerifications": "Vérifications en Attente",
     "verifyBusiness": "Vérifier l'Entreprise",

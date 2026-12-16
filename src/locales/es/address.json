@@ -1,4 +1,27 @@
 {
+  "printCard": {
+    "registry": "Registro Nacional de Direcciones",
+    "code": "Código de dirección",
+    "shortCode": "Código corto",
+    "country": "Guinea Ecuatorial",
+    "verified": "Dirección verificada",
+    "notVerified": "Aún sin verificar",
+    "scan": "Escanee para encontrar esta dirección",
+    "lookUp": "Consulte esta dirección en {{site}} con su código",
+    "printedOn": "Impreso el {{date}}"
+  },
+  "citizenStatus": {
+    "confirmed": "Confirmada",
+    "pending": "Pendiente",
+    "rejected": "Rechazada",
+    "self_declared": "Autodeclarada",
+    "retired": "Ya no vigente",
+    "unknown": "Desconocido"
+  },
+  "uacPrefilledDescription": "Este código UAC se completó automáticamente desde su búsqueda de dirección",
+  "addressKind": "Tipo de Dirección",
+  "additionalDocumentsRequired": "Se necesitan más documentos",
+  "publicAddress": "Dirección pública",
   "registerFirstAddress": "Registre su primera dirección",
   "loading": "Cargando…",
   "pageXOfY": "Página {{current}} de {{total}}",
@@ -791,6 +814,9 @@
   "public": "Público",
   "private": "Privado",
   "publicPortal": {
+    "nearYou": "Cerca de usted",
+    "nearYouHelp": "Con el GPS activado, los resultados se ordenan del más cercano a usted. Si nada coincide con su búsqueda, se muestran las direcciones públicas a menos de 10 km de usted.",
+    "nearbyInstead": "Nada coincide con «{{query}}». Estas son direcciones públicas a menos de 10 km de usted.",
     "title": "Portal de Direcciones de Guinea Ecuatorial",
     "subtitle": "Sistema público de búsqueda y verificación de direcciones",
     "verifiedOnly": "Solo Direcciones Verificadas",

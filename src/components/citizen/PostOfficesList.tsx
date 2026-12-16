@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import { SectionTitle } from '@/pages/citizen-app/parts';
 
+import { formatOpeningHours } from '@/lib/openingHours';
 const SHOWN_AT_FIRST = 3;
 
 export const PostOfficesList = () => {
@@ -35,7 +36,7 @@ export const PostOfficesList = () => {
             {o.opening_hours && (
               <p className="flex items-start gap-2 text-muted-foreground">
                 <Clock className="h-4 w-4 mt-0.5 shrink-0" />
-                <span>{o.opening_hours}</span>
+                <span>{formatOpeningHours(o.opening_hours, t)}</span>
               </p>
             )}
             {o.phone && (

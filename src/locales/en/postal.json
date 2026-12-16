@@ -1,4 +1,31 @@
 {
+  "admin": {
+    "sms": {
+      "title": "Text messages, last 7 days",
+      "hint": "Messages sent to people about their parcels, and those that did not reach them.",
+      "refresh": "Refresh",
+      "couldNotLoad": "The messages could not be loaded.",
+      "problems": "Not sent or failed",
+      "noProblems": "Every message of the week was sent or is waiting."
+    },
+    "testData": {
+      "title": "Test data",
+      "hint": "For trying the app out: these create test users, orders and deliveries. Do not use them on the live service."
+    }
+  },
+  "openingHours": {
+    "days": {
+      "mon-fri": "Mon–Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "closed": "closed",
+    "open": "open",
+    "from": "Opens at",
+    "to": "Closes at",
+    "openThatDay": "Open on {{days}}",
+    "oldText": "Saved before as: \"{{text}}\". Choose the hours below to replace it."
+  },
   "title": "Government Postal Services",
   "module": "Postal Delivery Module",
   "dashboard": "Postal Dashboard",
@@ -291,6 +318,7 @@
   },
   
   "tracking": {
+    "enterTrackingNumber": "Enter the tracking number",
     "title": "Track Your Delivery",
     "subtitle": "Government Postal Services",
     "searchTitle": "Track Your Package",
@@ -430,6 +458,8 @@
   },
   
   "messages": {
+    "errorLoading": "Could not load the data.",
+    "errorUpdating": "Could not save the change.",
     "loadingOrders": "Loading orders...",
     "noOrdersFound": "No orders found",
     "orderCreatedSuccess": "Order created successfully",
@@ -538,6 +568,15 @@
   },
   
   "returns": {
+    "submit": "Start the return",
+    "labelNotice": "A return label with a tracking number will be made.",
+    "notesPlaceholder": "Anything else to note…",
+    "notes": "Notes",
+    "schedulePickup": "Schedule a pickup",
+    "detailsPlaceholder": "Give more details…",
+    "details": "Details",
+    "selectReason": "Choose a reason",
+    "forOrder": "For order",
     "title": "Returns",
     "initiateReturn": "Initiate Return",
     "returnCreated": "Return initiated successfully",
@@ -611,6 +650,19 @@
   },
   
   "bulkImport": {
+    "failed": "Failed",
+    "successful": "Successful",
+    "complete": "Import finished",
+    "importing": "Importing…",
+    "startImport": "Start import",
+    "chooseAnother": "Choose another file",
+    "andMore": "and {count} more…",
+    "row": "Row",
+    "errors": "errors",
+    "rowsFound": "rows found",
+    "orClick": "or click to choose one",
+    "dragDrop": "Drag a file here",
+    "description": "Import several orders from an Excel or CSV file",
     "title": "Bulk Import",
     "uploadFile": "Upload CSV File",
     "downloadTemplate": "Download Template",
@@ -624,6 +676,8 @@
   },
   
   "cod": {
+    "collectOnDelivery": "Cash on delivery",
+    "currency": "Currency",
     "title": "Cash on Delivery",
     "amount": "COD Amount",
     "required": "COD Required",
@@ -836,6 +890,7 @@
       "failed": "Couldn't change who may collect"
     },
     "offices": {
+      "placeNeeded": "Choose the region and the town.",
       "title": "Post offices",
       "hint": "The post offices that rent out boxes.",
       "add": "Add post office",

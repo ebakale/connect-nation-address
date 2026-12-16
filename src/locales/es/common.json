@@ -1,4 +1,31 @@
 {
+  "languages": {
+    "french": "Francés",
+    "english": "Inglés",
+    "spanish": "Español"
+  },
+  "unitStatusUpdated": "Estado de la unidad actualizado",
+  "button": {
+    "cancel": "Cancelar"
+  },
+  "confirm": "Confirmar",
+  "min": "min",
+  "searching": "Buscando…",
+  "sending": "Enviando...",
+  "cancel": "Cancelar",
+  "addressUAC": "Dirección/UAC",
+  "save": "Guardar",
+  "welcome": "Bienvenido",
+  "select": "Seleccionar",
+  "place": {
+    "streetOrLandmark": "Calle o punto de referencia"
+  },
+  "private": "Privado",
+  "public": "Pública",
+  "unverified": "No verificado",
+  "registered": "Registrado",
+  "back": "Atrás",
+  "complete": "Completar",
   "places": {
     "chooseRegion": "Elija la región",
     "chooseTown": "Elija la localidad",
