@@ -1,4 +1,6 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,7 +20,25 @@ import { toast } from 'sonner';
 export const DeliveryAgentView = () => {
   const { t } = useTranslation('postal');
   const { deliveries, loading, stats, updateOrderStatus, captureProof } = useAgentDeliveries();
-  const [activeTab, setActiveTab] = useState('active');
+  // ?order=<id> or ?pickup=<id> (from My work): show that delivery or pickup, highlighted
+  const [searchParams] = useSearchParams();
+  const linkedOrder = searchParams.get('order');
+  const linkedPickup = searchParams.get('pickup');
+  const [activeTab, setActiveTab] = useState(linkedPickup ? 'pickups' : 'active');
+  useEffect(() => {
+    const target = linkedOrder ? `delivery-${linkedOrder}` : linkedPickup ? `pickup-${linkedPickup}` : null;
+    if (!target) return;
+    // The list loads after the page; try until it is there
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(target);
+      if (el || ++tries > 20) {
+        window.clearInterval(timer);
+        el?.scrollIntoView({ block: 'center' });
+      }
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [linkedOrder, linkedPickup]);
   const [proofDialog, setProofDialog] = useState<{ open: boolean; delivery: AgentDelivery | null }>({
     open: false,
     delivery: null
@@ -179,7 +199,7 @@ export const DeliveryAgentView = () => {
               </Card>
             ) : (
               filteredDeliveries.map((delivery) => (
-                <Card key={delivery.assignment_id} className="overflow-hidden">
+                <Card key={delivery.assignment_id} id={`delivery-${delivery.order.id}`} className={cn('overflow-hidden', linkedOrder === delivery.order.id && 'ring-2 ring-primary')}>
                   <CardHeader className="p-4 pb-2">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">

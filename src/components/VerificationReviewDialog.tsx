@@ -38,6 +38,8 @@ interface VerificationReviewDialogProps {
   onReviewStatusChange: (status: string) => void;
   onReviewNotesChange: (notes: string) => void;
   onUpdateStatus: (verificationId: string, status: string, notes: string) => void;
+  /** False for people who oversee the reviews (registry admins): they see the request, not the decision */
+  canDecide?: boolean;
 }
 
 export function VerificationReviewDialog({
@@ -48,7 +50,8 @@ export function VerificationReviewDialog({
   reviewNotes,
   onReviewStatusChange,
   onReviewNotesChange,
-  onUpdateStatus
+  onUpdateStatus,
+  canDecide = true,
 }: VerificationReviewDialogProps) {
   const { toast } = useToast();
   const { t } = useTranslation(['admin', 'common']);
@@ -161,7 +164,7 @@ export function VerificationReviewDialog({
       onOpenChange={(open) => { if (!open) onClose(); }}
       title={t('admin:verificationRequestReview')}
       footer={
-        verification && (
+        verification && canDecide && (
           <Button
             onClick={() => onUpdateStatus(verification.id, reviewStatus, reviewNotes)}
             disabled={!reviewStatus}
@@ -246,6 +249,7 @@ export function VerificationReviewDialog({
               </div>
             )}
 
+            {canDecide && <>
             <div className="space-y-2">
               <Label htmlFor="reviewStatus">{t('admin:updateStatus')}</Label>
               <Select value={reviewStatus} onValueChange={onReviewStatusChange}>
@@ -274,6 +278,7 @@ export function VerificationReviewDialog({
                 rows={3}
               />
             </div>
+            </>}
           </div>
       )}
     </DetailPanel>

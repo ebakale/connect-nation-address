@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import IncidentDetailDialog from "./IncidentDetailDialog";
 import { DetailPanel } from "@/components/staff/DetailPanel";
 import { useDetailParam } from "@/hooks/useDetailParam";
+import { useSearchParams } from "react-router-dom";
 import { statusToneClass } from '@/lib/statusTone';
 import { possibleDuplicateIds } from '@/lib/incidentDuplicates';
 
@@ -76,6 +77,9 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   const [itemsPerPage] = useState(5);
   // The open incident lives in the page address (?incident=<id>)
   const detail = useDetailParam('incident');
+  // ?do=dispatch (from My work): open the incident on its dispatch controls
+  const [searchParams] = useSearchParams();
+  const focusAction = searchParams.get('do') === 'dispatch' ? 'dispatch' as const : undefined;
   const openIncident = detail.id ? incidents.find((i) => i.id === detail.id) ?? null : null;
   // Open reports that may be the same emergency as another in the list
   const duplicateIds = useMemo(() => possibleDuplicateIds(incidents), [incidents]);
@@ -531,6 +535,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
             isResolvedView={isResolvedIncidents}
             hideResolvedOption={!isResolvedIncidents}
             stacked
+            focusAction={focusAction}
           />
         </DetailPanel>
       )}

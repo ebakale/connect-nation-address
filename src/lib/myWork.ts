@@ -1,11 +1,13 @@
-// "My work": the queues of things waiting for a staff member. Which queues a
-// person sees follows their menu (src/lib/staffMenu.ts), so it comes from every
-// role they hold. Each queue counts what is waiting and lists the oldest or most
-// urgent few, which open in their side panel where the area has one.
+// "My work": the queues of things waiting for a staff member to do. A person
+// sees the queues of the work their roles do (src/lib/workRoles.ts), so a
+// supervisor does not get their staff's work here; they get the team view
+// (src/lib/teamWork.ts). Each queue counts what is waiting and lists the oldest
+// or most urgent few. A row opens the task itself: the page opens on that item
+// with its action ready (the dispatch controls, the request's decision, ...).
 // Row-level security still decides what each person may read.
 import { AlertTriangle, MapPin, Package, PackageCheck, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import type { StaffMenuArea } from '@/lib/staffMenu';
+import type { WorkRoles } from '@/lib/workRoles';
 import { formatPlace } from '@/lib/addressPlace';
 
 export interface WorkItem {
@@ -55,20 +57,17 @@ const rows = <T,>({ data, error, count }: { data: T[] | null; error: unknown; co
   return { list: data ?? [], count: count ?? data?.length ?? 0 };
 };
 
-/** The queues for this person's menu, in the order they are shown */
-export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
-  const menu = new Map(areas.flatMap((a) => a.items.map((i) => [i.id, i.to] as const)));
-  const has = (id: string) => menu.has(id);
+/** The queues of the work this person does, in the order they are shown */
+export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
   const queues: WorkQueue[] = [];
 
-  const incidentTab = has('emergency:dispatch') ? 'dispatch' : has('emergency:coordination') ? 'coordination' : null;
-  if (incidentTab) {
+  if (work.dispatch) {
     queues.push({
       id: 'incidents-unassigned',
       title: 'myWork.incidentsUnassigned',
       empty: 'myWork.incidentsUnassignedEmpty',
       icon: AlertTriangle,
-      seeAll: `/police?tab=${incidentTab}`,
+      seeAll: '/police?tab=dispatch',
       load: async ({ city }) => {
         let query = supabase
           .from('emergency_incidents')
@@ -89,14 +88,56 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
             detail: [humanize(i.emergency_type), i.city].filter(Boolean).join(' · '),
             since: i.reported_at,
             priority: i.priority_level,
-            to: `/police?tab=${incidentTab}&incident=${i.id}`,
+            // Opens the incident with the dispatch controls first
+            to: `/police?tab=dispatch&incident=${i.id}&do=dispatch`,
           })),
         };
       },
     });
   }
 
-  if (has('postal:overview')) {
+  if (work.field) {
+    queues.push({
+      id: 'unit-incidents',
+      title: 'myWork.unitIncidents',
+      empty: 'myWork.unitIncidentsEmpty',
+      icon: AlertTriangle,
+      seeAll: '/police?tab=field',
+      load: async ({ userId }) => {
+        // The incidents given to the units this officer belongs to
+        const { data: memberships, error } = await supabase
+          .from('emergency_unit_members')
+          .select('emergency_units(unit_code)')
+          .eq('officer_id', userId);
+        if (error) throw error;
+        const codes = (memberships ?? [])
+          .map((m) => (m.emergency_units as { unit_code?: string } | null)?.unit_code)
+          .filter((c): c is string => !!c);
+        if (!codes.length) return { count: 0, items: [] };
+        const { list, count } = rows(await supabase
+          .from('emergency_incidents')
+          .select('id, incident_number, emergency_type, city, priority_level, reported_at', { count: 'exact' })
+          .in('status', ACTIVE_INCIDENT)
+          .overlaps('assigned_units', codes)
+          .order('priority_level', { ascending: true })
+          .order('reported_at', { ascending: true })
+          .limit(SHOWN));
+        return {
+          count,
+          items: list.map((i) => ({
+            id: i.id,
+            title: i.incident_number,
+            detail: [humanize(i.emergency_type), i.city].filter(Boolean).join(' · '),
+            since: i.reported_at,
+            priority: i.priority_level,
+            to: `/police?tab=field&incident=${i.id}`,
+          })),
+        };
+      },
+    });
+  }
+
+  if (work.intake) {
     queues.push({
       id: 'orders-intake',
       title: 'myWork.ordersIntake',
@@ -122,7 +163,7 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
     });
   }
 
-  if (has('postal:assignments')) {
+  if (work.assignParcels) {
     queues.push({
       id: 'orders-to-assign',
       title: 'myWork.ordersToAssign',
@@ -137,8 +178,8 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
           .order('priority_level', { ascending: true })
           .order('updated_at', { ascending: true })
           .limit(SHOWN));
-        // Assigning happens on the assignments page; the order itself opens from the list
-        const open = (id: string) => (has('postal:overview') ? `/postal?tab=overview&order=${id}` : '/postal?tab=assignments');
+        // Opens the assignments page with this order chosen, ready to pick an agent
+        const open = (id: string) => `/postal?tab=assignments&order=${id}`;
         return {
           count,
           items: list.map((o) => ({
@@ -150,7 +191,7 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
     });
   }
 
-  if (has('postal:pickups')) {
+  if (work.assignParcels) {
     queues.push({
       id: 'pickups-pending',
       title: 'myWork.pickupsPending',
@@ -168,14 +209,15 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
           count,
           items: list.map((p) => ({
             id: p.id, title: p.request_number, detail: p.contact_name, since: p.created_at,
-            to: `/postal?tab=pickups&pickup=${p.id}`,
+            // Opens the pickup with its agent choice ready
+            to: `/postal?tab=pickups&assign=${p.id}`,
           })),
         };
       },
     });
   }
 
-  if (has('postal:my-deliveries')) {
+  if (work.deliver) {
     queues.push({
       id: 'my-deliveries',
       title: 'myWork.myDeliveries',
@@ -194,17 +236,39 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
           count,
           items: list.map((o) => ({
             id: o.id, title: o.order_number, detail: o.recipient_name, since: o.updated_at,
-            priority: o.priority_level, to: '/postal?tab=my-deliveries',
+            priority: o.priority_level, to: `/postal?tab=my-deliveries&order=${o.id}`,
+          })),
+        };
+      },
+    });
+    queues.push({
+      id: 'my-pickups',
+      title: 'myWork.myPickups',
+      empty: 'myWork.myPickupsEmpty',
+      icon: Truck,
+      seeAll: '/postal?tab=my-deliveries',
+      load: async ({ userId }) => {
+        const { list, count } = rows(await supabase
+          .from('pickup_requests')
+          .select('id, request_number, contact_name, preferred_date, created_at', { count: 'exact' })
+          .eq('assigned_agent_id', userId)
+          .in('status', ['assigned', 'en_route'])
+          .order('preferred_date', { ascending: true })
+          .limit(SHOWN));
+        return {
+          count,
+          items: list.map((p) => ({
+            id: p.id, title: p.request_number, detail: p.contact_name, since: p.created_at,
+            to: `/postal?tab=my-deliveries&pickup=${p.id}`,
           })),
         };
       },
     });
   }
 
-  const requestsView = has('registry:verification-queue') ? 'registry:verification-queue'
-    : has('registry:registrar-dashboard') ? 'registry:registrar-dashboard' : null;
-  if (requestsView) {
-    const to = menu.get(requestsView)!;
+  if (work.reviewAddressRequests) {
+    // Registrars decide requests in their dashboard's approval tab, NAR verifiers in their queue
+    const to = work.registrar ? '/dashboard?view=registrar-dashboard&tab=approval' : '/dashboard?view=verification-queue';
     queues.push({
       id: 'address-requests',
       title: 'myWork.addressRequests',
@@ -221,14 +285,16 @@ export const buildWorkQueues = (areas: StaffMenuArea[]): WorkQueue[] => {
         return {
           count,
           items: list.map((r) => ({
-            id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at, to,
+            id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at,
+            // Opens the request with its approve and reject buttons
+            to: `${to}&request=${r.id}`,
           })),
         };
       },
     });
   }
 
-  if (has('registry:residency-verification')) {
+  if (work.reviewResidency) {
     queues.push({
       id: 'residency-reviews',
       title: 'myWork.residencyReviews',

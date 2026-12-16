@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -47,6 +48,8 @@ interface PendingRequest {
 export const RegistrarDashboardView = () => {
   const { t } = useTranslation(['dashboard', 'common']);
   const { roleMetadata } = useUserRole();
+  // ?tab=approval (from My work) opens on the requests to decide
+  const registrarTab = useSearchParams()[0].get('tab') === 'approval' ? 'approval' : 'overview';
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<RegistrarStats>({
     totalAddresses: 0,
@@ -163,7 +166,7 @@ export const RegistrarDashboardView = () => {
         <Badge variant="outline" className="text-sm">{t('dashboard:registrar')}</Badge>
       </div>
 
-      <Tabs defaultValue="overview" className="space-y-6">
+      <Tabs defaultValue={registrarTab} className="space-y-6">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1">
           <TabsTrigger value="overview" className="flex items-center gap-2">
             <BarChart3 className="h-4 w-4" />

@@ -22,9 +22,11 @@ export const useDetailParam = (name: string) => {
       navigate(-1);
       return;
     }
-    // Opened from a link: there is nothing to step back to here
+    // Opened from a link: there is nothing to step back to here. The link's
+    // action (?do=..., from My work) goes with it
     const next = new URLSearchParams(params);
     next.delete(name);
+    next.delete('do');
     setParams(next, { replace: true });
   }, [location.state, name, navigate, params, setParams]);
 

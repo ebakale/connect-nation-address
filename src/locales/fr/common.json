@@ -217,7 +217,7 @@
     "welcomeTitle": "Bienvenue dans ConEG Travail",
     "welcomeText": "Une courte visite des endroits où se trouve votre travail. Le menu de gauche ne montre que ce que vos rôles permettent : tout ce que vous y voyez est à votre disposition.",
     "workTitle": "Mon travail",
-    "workText": "Tout ce qui vous attend, de tous les domaines où vous travaillez, sur une seule page. Commencez ici chaque jour.",
+    "workText": "Tout ce qui vous attend, de tous les domaines où vous travaillez, sur une seule page. Commencez ici chaque jour. Les superviseurs voient aussi leur équipe : ce qui attend, pour qui et depuis quand.",
     "mapTitle": "Carte",
     "mapText": "Une seule carte pour les adresses, les incidents et les livraisons. Activez ou masquez les couches selon vos besoins.",
     "fieldTitle": "Mode terrain",
@@ -965,6 +965,12 @@
     "hint": "Saisissez un UAC, un numéro d’ordre ou d’incident, ou un nom. {{shortcut}} ouvre la recherche depuis n’importe où."
   },
   "myWork": {
+    "unitIncidents": "Incidents de votre unité",
+    "unitIncidentsEmpty": "Votre unité n'a aucun incident en cours.",
+    "myPickups": "Mes collectes",
+    "myPickupsEmpty": "Aucune collecte ne vous est attribuée.",
+    "teamIntro": "Ce qui attend dans votre équipe, et pour qui.",
+    "team": {"heading": "Votre équipe", "intro": "Ce que votre personnel a en attente, et depuis quand. Vous pouvez confier à quelqu'un d'autre le travail attribué à une personne.", "oldest": "Le plus ancien attend {{time}}", "count_one": "{{count}} en attente", "count_other": "{{count}} en attente", "reassign": "Réattribuer", "reassignTitle": "Réattribuer le travail de {{name}}", "reassignIntro": "Choisissez qui reprend chaque élément. Son statut ne change pas.", "handTo": "Confier à…", "handOver": "Confier", "handedOver": "Confié.", "loadingTargets": "Chargement…", "reassigned": "{{item}} confié.", "reassignFailed": "Impossible de le confier. Veuillez réessayer.", "kind": {"incident": "Incident", "delivery": "Livraison", "pickup": "Collecte"}, "noCity": "Sans ville", "noOffice": "Sans bureau", "noRegion": "Sans région", "pickupsToAssign": "Collectes à attribuer", "incidentsUnassigned": "Incidents sans unité, par ville", "incidentsUnassignedHelp": "En attente des dispatcheurs de la ville.", "incidentsUnassignedEmpty": "Chaque incident en cours a une unité.", "incidentsByUnit": "Incidents en cours par unité", "incidentsByUnitHelp": "Ce sur quoi chaque unité travaille.", "incidentsByUnitEmpty": "Aucune unité n'a d'incident en cours.", "intake": "Colis à enregistrer, par bureau", "intakeHelp": "En attente des guichetiers du bureau.", "intakeEmpty": "Aucun colis à enregistrer.", "toAssign": "Colis et collectes à attribuer", "toAssignHelp": "En attente d'être attribués à un agent par les dispatcheurs.", "toAssignEmpty": "Rien n'attend un agent.", "agents": "Travail en cours par agent", "agentsHelp": "Livraisons et collectes de chaque agent.", "agentsEmpty": "Aucun agent n'a de travail en cours.", "addressRequests": "Demandes d'adresse, par région", "addressRequestsHelp": "En attente des vérificateurs et registraires.", "addressRequestsEmpty": "Aucune demande d'adresse en attente.", "residency": "Vérifications de résidence, par étape", "residencyHelp": "En attente des vérificateurs des adresses des citoyens.", "residencyEmpty": "Aucune demande de résidence en attente."},
     "registryFigures": "Le registre en un coup d'œil",
     "narAddresses": "Adresses enregistrées",
     "carAddresses": "Adresses des citoyens",

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -51,7 +51,9 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
   );
   const officeById = useMemo(() => new Map(offices.map((o) => [o.id, o])), [offices]);
   const { orders, loading, stats, fetchOrders, markAsReadyForAssignment } = useDeliveryOrders(officeScope);
-  const { canUpdateOrderStatus, isPostalClerk, isPostalDispatcher, isPostalAgent, isPostalSupervisor, isAdmin } = usePostalRole();
+  const { canUpdateOrderStatus, canAssignOrders, isPostalClerk, isPostalDispatcher, isPostalAgent, isPostalSupervisor, isAdmin } = usePostalRole();
+  // Supervisors see the orders waiting to be assigned; dispatchers choose and assign them
+  const pickable = showAssignmentPanel && canAssignOrders;
   // Counter staff see which orders still owe postage
   const isCounterStaff = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
   
@@ -81,6 +83,17 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     : orders;
 
   const getStatusBadgeVariant = (status: DeliveryStatus) => statusTone(status);
+
+  // ?order=<id> on the assignments page (from My work): choose that order, ready
+  // to pick an agent, and bring it into view
+  const preselected = useRef<string | null>(null);
+  useEffect(() => {
+    if (!pickable || !detail.id || preselected.current === detail.id) return;
+    if (!displayOrders.some((o) => o.id === detail.id)) return;
+    preselected.current = detail.id;
+    setSelectedOrderIds([detail.id]);
+    requestAnimationFrame(() => document.getElementById(`order-${detail.id}`)?.scrollIntoView({ block: 'center' }));
+  }, [pickable, detail.id, displayOrders]);
 
   const getPriorityLabel = (level: number) => {
     const labels: Record<number, string> = {
@@ -181,7 +194,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
       ) : (
         <>
           {/* Select All Header for Assignment Mode */}
-          {showAssignmentPanel && displayOrders.length > 0 && (
+          {pickable && displayOrders.length > 0 && (
             <div className="flex items-center gap-3 p-2 bg-muted rounded-lg">
               <Checkbox
                 checked={selectedOrderIds.length === displayOrders.length}
@@ -199,6 +212,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
             return (
               <Card 
                 key={order.id} 
+                id={`order-${order.id}`}
                 className={cn(
                   'transition-all overflow-hidden',
                   showAssignmentPanel 
@@ -212,7 +226,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
                 <CardContent className="p-4">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                     {/* Checkbox for Assignment Mode */}
-                    {showAssignmentPanel && (
+                    {pickable && (
                       <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
                         <Checkbox
                           checked={isSelected}
@@ -319,7 +333,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
   );
 
   // Assignment mode with side panel on desktop, bottom sheet on mobile
-  if (showAssignmentPanel) {
+  if (pickable) {
     return (
       <div className="space-y-4">
         {/* Mobile: Floating action button + bottom sheet */}

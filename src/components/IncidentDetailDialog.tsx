@@ -21,6 +21,12 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
     <div className="space-y-6">
       {/* Header with Key Information */}
       <IncidentHeader view={view} stacked={props.stacked} />
+      {/* Opened from My work to dispatch: the dispatch controls first */}
+      {props.focusAction === 'dispatch' && view.canAssignUnits && (
+        <div data-testid="incident-focus-action" className="rounded-lg border border-primary/40 bg-primary/5 p-3">
+          <IncidentActionButtons view={view} />
+        </div>
+      )}
 
       {/* Evidence Capture Dialog */}
       <EvidenceCaptureDialog
@@ -50,8 +56,8 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
         <EvidenceCard view={view} />
 
 
-        {/* Action Buttons */}
-        <IncidentActionButtons view={view} />
+        {/* Action Buttons (shown at the top instead when opened to dispatch) */}
+        {!(props.focusAction === 'dispatch' && view.canAssignUnits) && <IncidentActionButtons view={view} />}
       </div>
 
       {/* Right Column - Timeline and Detailed Logs */}
