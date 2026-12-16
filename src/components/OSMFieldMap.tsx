@@ -14,6 +14,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { toast } from 'sonner';
 import { formatPlace } from '@/lib/addressPlace';
 
+import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface FieldAddress {
   id: string;
   latitude: number;
@@ -77,7 +78,7 @@ const createLeafletIcon = (color: string, size: number = 24) => {
 
 export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
   const { t } = useTranslation('dashboard');
-  const { roleMetadata, role } = useUserRole();
+  const { role, scopesByRole } = useUserRole();
   
   const [addresses, setAddresses] = useState<FieldAddress[]>([]);
   const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>([]);
@@ -91,9 +92,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
   const isFieldAgent = role === 'field_agent';
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, FIELD_AGENT_ROLES, ['region', 'province', 'city']) ?? undefined);
   const isNationalScope = !geographicScope || !geographicScope.scope_value || 
     geographicScope.scope_value === 'national' || geographicScope.scope_value === 'National';
 

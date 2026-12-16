@@ -12,38 +12,16 @@ import { DashboardStats, SearchResult } from './types';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { SHARED_DASHBOARD_VIEWS, firstWorkPlace, hasRegistryWork } from '@/lib/staffMenu';
 
+import { FIELD_AGENT_ROLES, REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 export const useUnifiedDashboard = () => {
-  const { 
-    role, 
-    roleMetadata,
-    loading, 
-    isAdmin, 
-    isCitizen, 
-    isFieldAgent, 
-    isVerifier, 
-    isRegistrar,
-    isCarAdmin,
-    isResidencyVerifier,
-    getGeographicScope,
-    hasAdminAccess,
-    canCreateDraftAddress,
-    canVerifyAddresses,
-    canPublishAddresses,
-    hasPoliceAccess,
-    isPoliceRole,
-    isPostalRole,
-    hasNDAAAccess,
-    hasSystemAdminAccess,
-  } = useUserRole();
+  const { role, loading, isAdmin, isCitizen, isFieldAgent, isVerifier, isRegistrar, isCarAdmin, isResidencyVerifier, hasAdminAccess, canCreateDraftAddress, canVerifyAddresses, canPublishAddresses, hasPoliceAccess, isPoliceRole, isPostalRole, hasNDAAAccess, hasSystemAdminAccess, scopesByRole } = useUserRole();
   const { user, signOut } = useAuth();
   const { t } = useTranslation(['dashboard', 'common']);
   
   const navigate = useNavigate();
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, [...REGISTRY_ROLES, ...FIELD_AGENT_ROLES], ['region', 'province', 'city']) ?? undefined);
 
   // Pure citizens (no admin/operational roles) go to the citizen app.
   const isPureCitizen = isCitizen && !hasAdminAccess && !isVerifier && !isFieldAgent && !isRegistrar && !isCarAdmin && !isResidencyVerifier;
@@ -163,7 +141,6 @@ export const useUnifiedDashboard = () => {
     fetchStats();
   }, [hasAdminAccess, isVerifier, isFieldAgent, user, geographicScope]);
 
-  const scopeFromMetadata = getGeographicScope();
   const userRoles: string[] = [];
   if (isAdmin) userRoles.push(t('dashboard:admin'));
   if (isVerifier) userRoles.push(t('dashboard:verifier'));
@@ -228,7 +205,6 @@ export const useUnifiedDashboard = () => {
 
   return {
     role,
-    roleMetadata,
     loading,
     isAdmin,
     isCitizen,
@@ -237,7 +213,6 @@ export const useUnifiedDashboard = () => {
     isRegistrar,
     isCarAdmin,
     isResidencyVerifier,
-    getGeographicScope,
     hasAdminAccess,
     canCreateDraftAddress,
     canVerifyAddresses,
@@ -264,7 +239,6 @@ export const useUnifiedDashboard = () => {
     shortcutsOpen,
     setShortcutsOpen,
     location,
-    scopeFromMetadata,
     userRoles,
     goBack,
     getViewTitle,

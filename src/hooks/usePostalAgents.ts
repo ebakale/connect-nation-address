@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useUserRole } from './useUserRole';
 
+import { POSTAL_ROLES, areaOfRoles } from '@/lib/roleArea';
 export interface PostalAgent {
   id: string;
   full_name: string;
@@ -19,18 +20,16 @@ export const agentServes = (agent: Pick<PostalAgent, 'post_office_id'>, officeId
 export const usePostalAgents = () => {
   const [agents, setAgents] = useState<PostalAgent[]>([]);
   const [loading, setLoading] = useState(true);
-  const { roleMetadata, isAdmin } = useUserRole();
+  const { isAdmin, scopesByRole } = useUserRole();
 
   // Get geographic scope for filtering agents
   const getGeographicFilter = useCallback(() => {
     if (isAdmin) return null;
     
-    const geoScope = roleMetadata.find(m => 
-      m.scope_type === 'region' || m.scope_type === 'city' || m.scope_type === 'province'
-    );
+    const geoScope = (areaOfRoles(scopesByRole, POSTAL_ROLES, ['region', 'city', 'province']) ?? undefined);
     
     return geoScope || null;
-  }, [roleMetadata, isAdmin]);
+  }, [scopesByRole, isAdmin]);
 
   const fetchAgents = async () => {
     setLoading(true);

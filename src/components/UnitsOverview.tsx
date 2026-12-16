@@ -16,6 +16,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { serviceOf, unitTypeKey } from '@/lib/emergencyServices';
 import { useTranslation } from 'react-i18next';
 
+import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 interface OfficerInfo {
   id: string;
   officer_id: string;
@@ -93,12 +94,8 @@ export const UnitsOverview: React.FC<UnitsOverviewProps> = ({ onClose }) => {
 
       if (error) throw error;
 
-      // Find city assignment
-      const cityMetadata = roleData?.find(role => 
-        role.user_role_metadata?.some(meta => meta.scope_type === 'city')
-      );
-      
-      const assignedCity = cityMetadata?.user_role_metadata?.find(meta => meta.scope_type === 'city')?.scope_value || null;
+      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
+      const assignedCity = cityOfRoles(scopesFromRows(roleData), POLICE_ROLES);
       setUserCity(assignedCity);
     } catch (error) {
       console.error('Error fetching user city:', error);

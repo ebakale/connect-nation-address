@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { serviceOf, unitTypeKey } from '@/lib/emergencyServices';
 import { UnitServiceFields } from '@/components/emergency/UnitServiceFields';
 import { useTranslation } from 'react-i18next';
+import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 import { 
   Users, MapPin, Radio, Car, Crown, User, Plus, Edit, 
   Trash2, CheckCircle,
@@ -122,12 +123,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
 
       if (roleError) throw roleError;
 
-      // Find city assignment for supervisor
-      const cityMetadata = roleData?.find(role => 
-        role.user_role_metadata?.some(meta => meta.scope_type === 'city')
-      );
-      
-      const userCity = cityMetadata?.user_role_metadata?.find(meta => meta.scope_type === 'city')?.scope_value || null;
+      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
+      const userCity = cityOfRoles(scopesFromRows(roleData), POLICE_ROLES);
 
       // Build query with city filter for supervisors
       let query = supabase
@@ -202,11 +199,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
 
       if (roleError) throw roleError;
 
-      const cityMetadata = roleData?.find(role => 
-        role.user_role_metadata?.some(meta => meta.scope_type === 'city')
-      );
-      
-      const userCity = cityMetadata?.user_role_metadata?.find(meta => meta.scope_type === 'city')?.scope_value || null;
+      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
+      const userCity = cityOfRoles(scopesFromRows(roleData), POLICE_ROLES);
 
       const { data, error } = await supabase
         .from('emergency_units')

@@ -19,6 +19,7 @@ import { useGoogleMapsPreload } from '@/hooks/useGoogleMapsPreload';
 
 import { formatPlace } from '@/lib/addressPlace';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface AddressDetails {
   id: string;
   uac: string;
@@ -67,16 +68,14 @@ export const VerificationTools = ({ onClose }: VerificationToolsProps) => {
   const [coordsCheckedOnMap, setCoordsCheckedOnMap] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { roleMetadata, loading: roleLoading, scopesByRole } = useUserRole();
   const { t } = useTranslation(['admin', 'common']);
   
   // Pre-load Google Maps in background when VerificationTools mounts
   useGoogleMapsPreload(true);
 
   // Extract geographic scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city', 'geographic']) ?? undefined);
   const hasNationalScope = roleMetadata.length === 0 || !geographicScope;
 
   // Load pending addresses and flagged addresses on component mount

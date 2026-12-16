@@ -9,20 +9,19 @@ import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface AddressPublishingQueueProps {
   onClose?: () => void;
 }
 
 export const AddressPublishingQueue = ({ onClose }: AddressPublishingQueueProps) => {
   const { addresses, loading, updateAddressStatus, fetchAddresses } = useAddresses();
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   const { toast } = useToast();
   const { t } = useTranslation('address');
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city']) ?? undefined);
 
   useEffect(() => {
     fetchAddresses();

@@ -14,6 +14,7 @@ import { AddressCaptureForm } from "./AddressCaptureForm";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 
+import { FIELD_AGENT_ROLES, REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface DraftAddress {
   id: string;
   country: string;
@@ -59,7 +60,7 @@ interface DraftManagerProps {
 
 const DraftManager = ({ onClose }: DraftManagerProps) => {
   const { user } = useAuth();
-  const { role, roleMetadata, loading: roleLoading } = useUserRole();
+  const { role, loading: roleLoading, scopesByRole } = useUserRole();
   const { t } = useTranslation(['dashboard', 'address']);
   const [drafts, setDrafts] = useState<DraftAddress[]>([]);
   const [pendingRequests, setPendingRequests] = useState<AddressRequest[]>([]);
@@ -70,9 +71,8 @@ const DraftManager = ({ onClose }: DraftManagerProps) => {
   const isFieldAgent = role === 'field_agent';
 
   // Get geographic scope from role metadata
-  const geographicScope = roleMetadata?.find(m => 
-    m.scope_type === 'city' || m.scope_type === 'region' || m.scope_type === 'province'
-  );
+  // The area of the person's field agent or registry roles only (src/lib/roleArea.ts)
+  const geographicScope = areaOfRoles(scopesByRole, [...FIELD_AGENT_ROLES, ...REGISTRY_ROLES], ['city', 'region', 'province']) ?? undefined;
 
   const fetchDrafts = async () => {
     if (!user) return;

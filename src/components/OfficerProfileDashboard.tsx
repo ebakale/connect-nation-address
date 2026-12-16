@@ -7,6 +7,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
+import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 import { 
   Shield, Star, Phone, Mail, 
   Crown, User, Users as UsersIcon, Calendar, Award, 
@@ -76,8 +77,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       const userRole = supervisorRole?.role ?? currentUserRole?.[0]?.role;
       const userScope = (supervisorRole ?? currentUserRole?.[0])?.user_role_metadata;
       const isNationalSupervisor = !!supervisorRole?.user_role_metadata?.some((m) => m.scope_type === 'national');
-      const userCityMeta = currentUserRole?.flatMap((r: any) => r.user_role_metadata || []).find((m: any) => m.scope_type === 'city');
-      const userCity = userCityMeta?.scope_value;
+      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
+      const userCity = cityOfRoles(scopesFromRows(currentUserRole), POLICE_ROLES) ?? undefined;
 
       // Get all profiles with police roles
       const { data: profilesData, error: profilesError } = await supabase

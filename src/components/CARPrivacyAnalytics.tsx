@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserRole } from "@/hooks/useUserRole";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface PrivacyStats {
   totalAddresses: number;
   privateCount: number;
@@ -28,7 +29,7 @@ const COLORS = ['hsl(var(--destructive))', 'hsl(var(--warning))', 'hsl(var(--pri
 export function CARPrivacyAnalytics() {
   const { toast } = useToast();
   const { t } = useTranslation('admin');
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   
   const [stats, setStats] = useState<PrivacyStats>({
     totalAddresses: 0,
@@ -42,7 +43,8 @@ export function CARPrivacyAnalytics() {
   });
   const [loading, setLoading] = useState(true);
   
-  const geographicScope = roleMetadata?.find(m => m.scope_type === 'region' || m.scope_type === 'city' || m.scope_type === 'province');
+  // The area of the person's registry roles only (src/lib/roleArea.ts)
+  const geographicScope = areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'city', 'province']) ?? undefined;
 
   useEffect(() => {
     fetchPrivacyStats();

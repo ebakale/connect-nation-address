@@ -19,6 +19,7 @@ import { Address } from "@/hooks/useAddresses";
 import { useTranslation } from 'react-i18next';
 import { useUserRole } from "@/hooks/useUserRole";
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 // A share as a whole percentage; 0 when there is nothing to share out (no NaN)
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 
@@ -65,7 +66,7 @@ export const AnalyticsReports = () => {
   const [addresses, setAddresses] = useState<Address[]>([]);
   const { toast } = useToast();
   const { t } = useTranslation(['dashboard', 'common']);
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { loading: roleLoading, scopesByRole } = useUserRole();
 
   // Unique colors for each address type using semantic design tokens (map by slug)
   const typeColorMap: Record<string, string> = {
@@ -103,9 +104,7 @@ export const AnalyticsReports = () => {
   const fetchRealAddresses = async () => {
     setLoading(true);
     try {
-      const geographicScope = roleMetadata.find(m =>
-        m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-      );
+      const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city', 'geographic']) ?? undefined);
 
       let query = supabase
         .from('addresses')

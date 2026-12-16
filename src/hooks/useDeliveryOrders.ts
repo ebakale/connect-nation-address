@@ -6,6 +6,7 @@ import { useAuth } from './useAuth';
 import { toast } from '@/hooks/use-toast';
 import { useUserRole } from './useUserRole';
 
+import { POSTAL_ROLES, areaOfRoles } from '@/lib/roleArea';
 /** Limit orders to one post office: those it accepted or delivers, or only those it delivers */
 export interface OfficeScope {
   officeId: string;
@@ -24,7 +25,7 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DeliveryStats | null>(null);
   const { user } = useAuth();
-  const { roleMetadata, isPostalSupervisor, isPostalDispatcher, isAdmin } = useUserRole();
+  const { isPostalSupervisor, isPostalDispatcher, isAdmin, scopesByRole } = useUserRole();
 
   // Get geographic scope for postal dispatchers/supervisors
   const getGeographicFilter = useCallback(() => {
@@ -32,12 +33,10 @@ export const useDeliveryOrders = (office?: OfficeScope | null) => {
     if (isAdmin) return null;
     
     // Find geographic scope from metadata
-    const geoScope = roleMetadata.find(m => 
-      m.scope_type === 'region' || m.scope_type === 'city' || m.scope_type === 'province'
-    );
+    const geoScope = (areaOfRoles(scopesByRole, POSTAL_ROLES, ['region', 'city', 'province']) ?? undefined);
     
     return geoScope || null;
-  }, [roleMetadata, isAdmin]);
+  }, [scopesByRole, isAdmin]);
 
   const fetchOrders = useCallback(async (statusFilter?: DeliveryStatus | DeliveryStatus[]) => {
     if (!user) return;

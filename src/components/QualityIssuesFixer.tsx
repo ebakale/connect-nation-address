@@ -23,6 +23,7 @@ import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 
 import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 import { useTranslation } from 'react-i18next';
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface QualityIssue {
   id: string;
   type: 'low_quality' | 'duplicate' | 'pending_verification';
@@ -48,14 +49,12 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
   const [editingIssue, setEditingIssue] = useState<QualityIssue | null>(null);
   const [editFormData, setEditFormData] = useState<any>({});
   const [editTriedToSave, setEditTriedToSave] = useState(false);
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { loading: roleLoading, scopesByRole } = useUserRole();
   const { toast } = useToast();
   const { t } = useTranslation('common');
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city', 'geographic']) ?? undefined);
 
   useEffect(() => {
     if (!roleLoading) {

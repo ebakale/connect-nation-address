@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { UnitCommunicationsPanel } from './UnitCommunicationsPanel';
 
+import { POLICE_ROLES, areasOfRoles } from '@/lib/roleArea';
 interface UnitMember {
   id: string;
   officer_id: string;
@@ -69,7 +70,9 @@ interface PerformanceMetrics {
 
 export const UnitLeadershipDashboard: React.FC = () => {
   const { user } = useAuth();
-  const { roleMetadata, loading: roleLoading, getGeographicScope } = useUserRole();
+  const { loading: roleLoading, scopesByRole } = useUserRole();
+  // The areas of the person's police roles only (src/lib/roleArea.ts)
+  const getGeographicScope = () => areasOfRoles(scopesByRole, POLICE_ROLES);
   const { toast } = useToast();
   const { t } = useTranslation('emergency');
   const [selectedUnit, setSelectedUnit] = useState<UnitInfo | null>(null);
@@ -137,7 +140,8 @@ export const UnitLeadershipDashboard: React.FC = () => {
         if (geographicScopes.length > 0) {
           // Apply geographic filters - try both city and region fields
           // Since we can't distinguish between city/region in scope_value, we filter on both
-          query = query.or(`coverage_city.in.(${geographicScopes.join(',')}),coverage_region.in.(${geographicScopes.join(',')})`);
+          const list = geographicScopes.map((v) => `"${v.replace(/"/g, '')}"`).join(',');
+          query = query.or(`coverage_city.in.(${list}),coverage_region.in.(${list})`);
         }
       }
 

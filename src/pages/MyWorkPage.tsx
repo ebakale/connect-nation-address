@@ -27,6 +27,7 @@ import { useWorkRoles } from '@/lib/workRoles';
 import { reviewScopeFilter, useReviewScope } from '@/lib/reviewScope';
 import { buildTeamGroups, loadReassignTargets, reassign, targetsFor, type TeamGroup, type TeamItem, type TeamRow } from '@/lib/teamWork';
 
+import { FIELD_AGENT_ROLES, POLICE_ROLES, REGISTRY_ROLES, areaOfRoles, cityOfRoles } from '@/lib/roleArea';
 /** Waiting lists refresh on their own this often */
 const REFRESH_MS = 60_000;
 
@@ -38,13 +39,14 @@ const priorityTone = (priority?: number) =>
 const MyWorkPage = () => {
   const { t } = useTranslation(['common', 'admin']);
   const { user } = useAuth();
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   const { areas, ready } = useStaffMenuState();
   const work = useWorkRoles();
   const queues = useMemo(() => buildWorkQueues(work), [work]);
   const teamGroups = useMemo(() => buildTeamGroups(work), [work]);
 
-  const city = roleMetadata.find((m) => m.scope_type === 'city')?.scope_value ?? null;
+  // A dispatcher's city, from their police roles only (src/lib/roleArea.ts)
+  const city = cityOfRoles(scopesByRole, POLICE_ROLES);
   const { scope: reviewScopeValue, ready: scopeReady } = useReviewScope();
   const reviewArea = reviewScopeFilter(reviewScopeValue);
   const context: WorkContext = {
@@ -152,11 +154,14 @@ const MyWorkPage = () => {
 // Staff limited to an area see that area's figures.
 const RegistryFigures = () => {
   const { t } = useTranslation(['common']);
-  const { roles, roleMetadata } = useUserRole();
+  const { roles, scopesByRole, loading: rolesLoading, rolesReady } = useUserRole();
   const national = roles.includes('admin') || roles.includes('ndaa_admin');
-  const scope = national ? undefined : roleMetadata.find((m) => ['city', 'region', 'province'].includes(m.scope_type));
+  // The area of the person's registry roles only (src/lib/roleArea.ts)
+  const scope = national ? undefined : areaOfRoles(scopesByRole, [...REGISTRY_ROLES, ...FIELD_AGENT_ROLES], ['city', 'region', 'province']) ?? undefined;
   const { data, isError } = useQuery({
     queryKey: ['my-work', 'registry-figures', scope?.scope_type, scope?.scope_value],
+    // Wait for the roles, so figures are never read for the whole country by mistake
+    enabled: !rolesLoading && rolesReady,
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke('unified-address-statistics', {
         body: scope ? { scope_type: scope.scope_type, scope_value: scope.scope_value } : {},

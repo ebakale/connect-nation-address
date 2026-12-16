@@ -10,6 +10,7 @@ import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { toast } from 'sonner';
 import { EmergencyIncident, DashboardStats } from './types';
 
+import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 // Tabs that were merged into the Supervision tab
 const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'admin'];
 
@@ -199,13 +200,8 @@ export const usePoliceDashboard = () => {
 
       if (roleError) throw roleError;
 
-      // Find city assignment
-      const cityMetadata = roleData?.find(role => 
-        role.user_role_metadata?.some(meta => meta.scope_type === 'city')
-      );
-      
-      const assignedCity = cityMetadata?.user_role_metadata?.find(meta => meta.scope_type === 'city')?.scope_value || null;
-      setUserCity(assignedCity);
+      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
+      setUserCity(cityOfRoles(scopesFromRows(roleData), POLICE_ROLES));
     } catch (error) {
       console.error('Error fetching user unit and city:', error);
     }

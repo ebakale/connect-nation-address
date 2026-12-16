@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserRole } from "@/hooks/useUserRole";
 import { formatPlace } from '@/lib/addressPlace';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface PersonRecord {
   id: string;
   auth_user_id: string | null;
@@ -47,7 +48,7 @@ interface CitizenAddress {
 export function CARPersonRecordManager() {
   const { toast } = useToast();
   const { t } = useTranslation('admin');
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   
   const [persons, setPersons] = useState<PersonRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -63,7 +64,8 @@ export function CARPersonRecordManager() {
   const [filterProtectedOnly, setFilterProtectedOnly] = useState(false);
   
   const pageSize = 10;
-  const geographicScope = roleMetadata?.find(m => m.scope_type === 'region' || m.scope_type === 'city' || m.scope_type === 'province');
+  // The area of the person's registry roles only (src/lib/roleArea.ts)
+  const geographicScope = areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'city', 'province']) ?? undefined;
 
   useEffect(() => {
     fetchPersons();

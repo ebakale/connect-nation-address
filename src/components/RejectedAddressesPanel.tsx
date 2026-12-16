@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { formatPlace } from '@/lib/addressPlace';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface RejectedAddress {
   id: string;
   requester_id?: string;
@@ -102,7 +103,7 @@ const translateAIComment = (comment: string, t: any): string => {
 
 export function RejectedAddressesPanel({ onUpdate, citizenView = false }: RejectedAddressesPanelProps) {
   const { t } = useTranslation('address');
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { loading: roleLoading, scopesByRole } = useUserRole();
   const [rejectedAddresses, setRejectedAddresses] = useState<RejectedAddress[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
@@ -117,9 +118,7 @@ export function RejectedAddressesPanel({ onUpdate, citizenView = false }: Reject
   const [deleting, setDeleting] = useState(false);
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city', 'geographic']) ?? undefined);
 
   const fetchRejectedAddresses = async () => {
     try {

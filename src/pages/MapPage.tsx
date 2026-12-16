@@ -11,9 +11,10 @@ import { useStaffMenuState } from '@/hooks/useStaffMenu';
 import { hasStaffWork } from '@/lib/staffMenu';
 import { buildMapLayers, type MapLayerKey } from '@/lib/mapLayers';
 
+import { POLICE_ROLES, cityOfRoles } from '@/lib/roleArea';
 const MapPage = () => {
   const { t } = useTranslation();
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   const { areas, ready } = useStaffMenuState();
   const [searchParams, setSearchParams] = useSearchParams();
   const layers = useMemo(() => buildMapLayers(areas), [areas]);
@@ -30,7 +31,8 @@ const MapPage = () => {
       return params;
     }, { replace: true });
 
-  const city = roleMetadata.find((m) => m.scope_type === 'city')?.scope_value ?? null;
+  // A dispatcher's city, from their police roles only (src/lib/roleArea.ts)
+  const city = cityOfRoles(scopesByRole, POLICE_ROLES);
 
   // Citizens have no staff map: their home is the ConEG app
   if (ready && !hasStaffWork(areas)) return <Navigate to="/citizen" replace />;

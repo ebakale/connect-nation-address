@@ -27,6 +27,7 @@ import { CARQualityMetrics } from "./CARQualityMetrics";
 import { CARCoverageAnalytics } from "./CARCoverageAnalytics";
 import { formatPlace } from '@/lib/addressPlace';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface RegistrarStats {
   totalAddresses: number;
   verifiedAddresses: number;
@@ -47,7 +48,7 @@ interface PendingRequest {
 
 export const RegistrarDashboardView = () => {
   const { t } = useTranslation(['dashboard', 'common']);
-  const { roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   // ?tab=approval (from My work) opens on the requests to decide
   const registrarTab = useSearchParams()[0].get('tab') === 'approval' ? 'approval' : 'overview';
   const [loading, setLoading] = useState(true);
@@ -61,9 +62,7 @@ export const RegistrarDashboardView = () => {
   const [recentRequests, setRecentRequests] = useState<PendingRequest[]>([]);
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city']) ?? undefined);
 
   useEffect(() => {
     fetchRegistrarStats();

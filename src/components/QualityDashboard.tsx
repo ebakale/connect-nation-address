@@ -18,6 +18,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { useToast } from "@/hooks/use-toast";
 import { QualityIssuesFixer } from './QualityIssuesFixer';
 
+import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface CoverageAnalytics {
   nationalSummary: {
     totalRegions: number;
@@ -69,7 +70,7 @@ interface CoverageAnalytics {
 
 export function QualityDashboard() {
   const { t, i18n } = useTranslation('admin');
-  const { roleMetadata, loading: roleLoading } = useUserRole();
+  const { loading: roleLoading, scopesByRole } = useUserRole();
   const [analytics, setAnalytics] = useState<CoverageAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -93,9 +94,7 @@ export function QualityDashboard() {
   const { toast } = useToast();
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city' || m.scope_type === 'geographic'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, REGISTRY_ROLES, ['region', 'province', 'city', 'geographic']) ?? undefined);
 
   const fetchQualityMetrics = async () => {
     try {

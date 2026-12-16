@@ -15,6 +15,7 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 
+import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface FieldAddress {
   id: string;
   latitude: number;
@@ -37,7 +38,7 @@ interface FieldMapProps {
 
 const FieldMap = ({ onClose }: FieldMapProps) => {
   const { user } = useAuth();
-  const { getGeographicScope, roleMetadata } = useUserRole();
+  const { scopesByRole } = useUserRole();
   const { t } = useTranslation(['dashboard']);
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map | null>(null);
@@ -52,9 +53,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
   const markers = useRef<google.maps.Marker[]>([]);
 
   // Get geographical scope from role metadata
-  const geographicScope = roleMetadata.find(m => 
-    m.scope_type === 'region' || m.scope_type === 'province' || m.scope_type === 'city'
-  );
+  const geographicScope = (areaOfRoles(scopesByRole, FIELD_AGENT_ROLES, ['region', 'province', 'city']) ?? undefined);
 
   const fetchGoogleMapsApiKey = async () => {
     try {
