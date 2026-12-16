@@ -1,4 +1,16 @@
 {
+  "site": {
+    "howItWorks": "How ConEG works, module by module",
+    "howItWorksSummary": "The address registry, citizen addresses, field visits, emergencies, post, My work and the rules of the system, with process diagrams.",
+    "citizenManual": "Manual for citizens",
+    "citizenManualSummary": "Finding an address, getting your own, your home and the people in your care, emergencies, post and lookups by text message.",
+    "staffManual": "Manual for staff",
+    "staffManualSummary": "Step by step for each role: field agents, verifiers, registrars, dispatchers, officers, counter staff, couriers, supervisors and administrators.",
+    "read": "Read",
+    "downloadPdf": "Download PDF",
+    "spanishOnly": "These documents are available in Spanish only.",
+    "logos": "ConEG and BIAKAM logos"
+  },
   "page": {
     "processFlows": "Process Flows",
     "technicalDocs": "Technical Docs",

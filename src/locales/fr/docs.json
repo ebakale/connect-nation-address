@@ -1,4 +1,16 @@
 {
+  "site": {
+    "howItWorks": "Comment fonctionne ConEG, module par module",
+    "howItWorksSummary": "Le registre des adresses, les adresses des citoyens, les visites sur le terrain, les urgences, la poste, Mon travail et les règles du système, avec des schémas de processus.",
+    "citizenManual": "Manuel pour les citoyens",
+    "citizenManualSummary": "Trouver une adresse, obtenir la vôtre, votre domicile et les personnes à votre charge, les urgences, la poste et la consultation par SMS.",
+    "staffManual": "Manuel pour le personnel",
+    "staffManualSummary": "Pas à pas pour chaque rôle : agents de terrain, vérificateurs, registraires, dispatcheurs, agents de police, guichet, livreurs, superviseurs et administrateurs.",
+    "read": "Lire",
+    "downloadPdf": "Télécharger le PDF",
+    "spanishOnly": "Ces documents sont disponibles uniquement en espagnol.",
+    "logos": "Logos de ConEG et BIAKAM"
+  },
   "page": {
     "processFlows": "Flux de processus",
     "technicalDocs": "Documentation technique",

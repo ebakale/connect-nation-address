@@ -3,22 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { ArrowLeft, Download, Loader2 } from 'lucide-react';
 import { SiteLayout, PageHeader } from '@/components/site/SiteLayout';
 import NotFound from '@/pages/NotFound';
+import { DOCUMENTS } from '@/lib/publicDocuments';
 
-// The technical documents published on the public site. Each one is a file in
-// the repository's docs/ folder, bundled as text and downloaded only when
-// its page is opened. Other files in docs/ are internal and stay unpublished.
-const DOCUMENTS: Record<string, { titleKey: string; load: () => Promise<{ default: string }> }> = {
-  'system-manual': { titleKey: 'page.systemManual', load: () => import('../../docs/system-manual.md?raw') },
-  'portal-comparison': {
-    titleKey: 'page.portalFunctionalitiesComparison',
-    load: () => import('../../docs/portal-functionalities-comparison.md?raw'),
-  },
-  'business-address-guide': { titleKey: 'page.businessAddressGuide', load: () => import('../../docs/business-address-guide.md?raw') },
-  'retention-policy': { titleKey: 'page.dataRetentionPolicy', load: () => import('../../docs/retention-policy.md?raw') },
-};
 
 // Heading ids in the same form GitHub uses, so the documents' own
 // "[Core Workflows](#core-workflows)" table-of-contents links work.
@@ -66,6 +55,10 @@ const components: Components = {
       {children}
     </pre>
   ),
+  // Diagrams and pictures from public/docs/
+  img: ({ src, alt }) => (
+    <img src={src} alt={alt ?? ''} loading="lazy" className="my-6 w-full rounded border border-slate-200 bg-white" />
+  ),
   code: ({ children }) => <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] text-slate-800">{children}</code>,
 };
 
@@ -99,16 +92,22 @@ const TechnicalDocument = () => {
     <SiteLayout>
       <PageHeader eyebrow={t('common:site.docs.eyebrow')} title={t(doc.titleKey)} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-14">
-        <Link to="/documentation?tab=technical" className="inline-flex items-center gap-2 text-sm font-semibold text-site-navy hover:underline">
+        <Link to="/documentation" className="inline-flex items-center gap-2 text-sm font-semibold text-site-navy hover:underline">
           <ArrowLeft className="h-4 w-4" />
           {t('page.backToDocumentation')}
         </Link>
-        {i18n.resolvedLanguage !== 'en' && (
-          <p className="mt-6 rounded border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600" lang={i18n.resolvedLanguage}>
-            {t('page.documentInEnglishOnly')}
-          </p>
-        )}
-        <article lang="en" className="mt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          {i18n.resolvedLanguage !== doc.lang ? (
+            <p className="rounded border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600" lang={i18n.resolvedLanguage}>
+              {t('site.spanishOnly')}
+            </p>
+          ) : <span />}
+          <a href={doc.pdf} download className="inline-flex items-center gap-2 rounded border border-site-line px-3 py-2 text-sm font-semibold text-site-navy hover:bg-slate-50">
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {t('site.downloadPdf')}
+          </a>
+        </div>
+        <article lang={doc.lang} className="mt-4">
           {failed ? (
             <p className="mt-8 text-slate-700">{t('page.documentLoadFailed')}</p>
           ) : text === null ? (

@@ -1,0 +1,192 @@
+# ConEG: manual para el personal
+
+## Empezar
+
+Cada persona del personal ve solo lo que sus roles le permiten, y empieza cada día en **Mi trabajo**, donde está todo lo que le toca hacer.
+
+- **Dónde trabajar**: en la web (sección de personal) o en la app de teléfono **ConEG Staff**. Los agentes de policía y los repartidores usan sobre todo el teléfono, con el **Modo de campo**.
+- **Iniciar sesión**: con el correo y la contraseña que le dio su administrador.
+- **El menú** de la izquierda agrupa sus páginas por área (Registro, Emergencias, Correos, Administración) y «Lo tuyo» para su propia cuenta y su app Mi ConEG. Si no ve una página, su rol no la incluye.
+- **Recorrido guiado**: la primera vez, un recorrido le enseña dónde está cada cosa; puede repetirlo desde Mi trabajo, «Ver la visita otra vez».
+- **Buscar**: el buscador de la barra superior (⌘K o Ctrl+K) encuentra páginas, direcciones, envíos, recogidas e incidentes.
+
+**Mi trabajo.** Muestra una lista por cada tipo de tarea de sus roles, con lo más antiguo primero. Pulse un elemento y se abre la tarea, lista para hacerla. Si supervisa un área, verá además «Su equipo»: lo que espera en su equipo, para quién y desde cuándo.
+
+**Su área.** Cada rol puede tener una región o ciudad; solo ve y trabaja lo de esa zona. Si cree que su zona está mal, pídaselo a su administrador.
+
+## Registro: agente de campo
+
+El agente de campo va a los lugares: comprueba los que un revisor le pide y captura direcciones nuevas para quien no puede hacerlo.
+
+**Visitas de campo** (menú Registro › Visitas de campo, o desde Mi trabajo):
+
+1. Abra la visita. Arriba ve qué quiere comprobar el revisor.
+2. Pulse «Abrir el punto en un mapa» para llegar; mire la foto del solicitante si la hay.
+3. En el lugar, pulse «Registrar la visita» y elija lo que encontró: el lugar coincide, existe pero algo no coincide, o no se encontró.
+4. Si no coincide o no lo encontró, explique por qué («la casa azul está 200 m más allá, detrás de la escuela»).
+5. Pulse «Añadir mi posición» estando allí: verá a cuántos metros está del punto pedido. Añada una foto si ayuda.
+6. Pulse «Enviar la visita». El revisor ve el resultado y decide.
+
+**Capturar una dirección** (Registro › Capturar Dirección):
+
+1. En el lugar, pulse «Capturar Ubicación Actual».
+2. Elija la región y la localidad y escriba la calle, o cómo llegar si no tiene nombre.
+3. Añada el edificio, el tipo de dirección y una foto.
+4. Pulse «Enviar para revisión». La dirección entra como solicitud y la ve en Mis Borradores hasta que se decide.
+
+El **Mapa de Campo** muestra su zona y sus envíos pendientes.
+
+## Registro: verificador y registrador
+
+El verificador y el registrador deciden las solicitudes de dirección de su área; el verificador también decide las verificaciones de residencia o propiedad si su rol lo incluye. El registrador, además, decide qué direcciones se publican.
+
+**Revisar una solicitud de dirección** (Mi trabajo, Cola de Verificación o Panel del Registrador › Aprobación):
+
+1. Abra la tarjeta. Mire la ubicación en el mapa («Mapa»), la foto y el motivo.
+2. Pulse «Comprobar con las reglas»: verá si faltan datos, si la posición está en la parte del país declarada y si hay direcciones iguales cerca. El resultado ayuda; no decide.
+3. Decida:
+   - **Aprobar**: la dirección entra en el registro con su código.
+   - **Editar**: corrija los datos (región y localidad se eligen de la lista) y apruebe.
+   - **Rechazar**: escriba un motivo claro; el solicitante lo ve y puede corregir y reenviar.
+   - **Pedir una visita de campo**, si duda: escriba qué debe comprobar el agente. El resultado aparece en la misma tarjeta.
+
+Las solicitudes de empresas están en su propia pestaña; las que alguien marcó, en Revisión Manual.
+
+**Verificar residencia o propiedad** (Verificación de Residencia): abra la solicitud, revise el documento y elija el nuevo estado (revisión de documentos, verificación de campo, revisión legal, aprobada o rechazada) con una nota.
+
+**Herramientas de Verificación** sirve para las direcciones ya registradas: buscarlas, verificarlas una a una o en bloque, revisar las marcadas y controlar la calidad.
+
+**Publicar** (registrador): en el Panel del Registrador decide qué direcciones aprobadas se muestran en la búsqueda pública y cuáles se retiran.
+
+## Registro: administrador del registro
+
+El administrador del registro supervisa el registro: ve todo el trabajo y organiza a su equipo, pero no aprueba ni rechaza solicitudes.
+
+- **Mi trabajo › Su equipo**: solicitudes de dirección pendientes por región, verificaciones de residencia por etapa y visitas de campo pendientes por región, con lo que lleva más tiempo esperando.
+- **Administración CAR**: el registro ciudadano: personas, direcciones, verificadores, salud de los datos, análisis y operaciones en bloque.
+- **Analíticas**: direcciones por región, tipo y estado, y su evolución.
+- **Administrador › Gestión de Usuarios**: da y quita los roles del registro (agente de campo, verificador, registrador, administrador del registro) y elige su área de la lista de regiones y localidades. Un rol sin área cubre todo el país.
+
+Si una región acumula solicitudes, asigne más verificadores a esa región.
+
+## Emergencias: despachador
+
+El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. Trabaja en el **Centro de Despacho**.
+
+**Registrar una llamada.**
+
+1. Pulse «Nueva llamada».
+2. Elija el tipo de emergencia y la prioridad (1 es la más urgente).
+3. Indique el lugar: una dirección registrada o la descripción de quien llama.
+4. Escriba lo que pasa y guarde. El incidente se abre listo para despachar.
+
+**Despachar.**
+
+1. Abra el incidente desde Mi trabajo (los controles de despacho salen arriba) o desde la lista.
+2. Si el sistema muestra avisos parecidos cerca (mismo tipo, a menos de 500 m, en 30 minutos), compruebe si son la misma emergencia y fusione el duplicado en el principal.
+3. Elija la unidad: para un incendio salen primero las de bomberos, para una emergencia médica las ambulancias.
+4. Pulse «Despachar Unidad». La unidad recibe el aviso y el incidente pasa a despachado.
+
+Si aparece un error, lea el motivo bajo el mensaje.
+
+**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones).
+
+## Emergencias: agente de policía en el campo
+
+El agente atiende los incidentes asignados a su unidad desde **Mi Unidad** o desde el **Modo de campo** del teléfono.
+
+1. Cuando su unidad recibe un incidente, aparece en Mi trabajo y en Mi Unidad. Ábralo: verá el tipo, la prioridad, la dirección y el mensaje.
+2. Al salir, cambie el estado a **En camino**; al llegar, a **En el lugar**.
+3. Durante la intervención añada notas y pruebas (fotos, descripción).
+4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique qué necesita y la urgencia. El despachador la reconoce y el supervisor la aprueba.
+5. Al terminar, pulse **Marcar Completo** con una nota de cierre.
+
+Active la ubicación del teléfono: el centro de despacho ve dónde está su unidad. El jefe de unidad tiene además las herramientas de mando de su unidad (miembros, mensajes, estado).
+
+## Emergencias: supervisor
+
+El supervisor de policía supervisa el trabajo de su área. No despacha ni cambia estados: eso es del despachador y de las unidades.
+
+- **Mi trabajo › Su equipo**: incidentes sin unidad por ciudad e incidentes activos por unidad, con lo más antiguo primero.
+- **Reasignar**: en Su equipo pulse «Reasignar» junto a una unidad para pasar un incidente a otra.
+- **Supervisión**: incidentes y peticiones de refuerzos del día, y los resultados del área (tiempos de respuesta, unidades disponibles).
+- **Refuerzos**: apruebe o deniegue las peticiones que ha reconocido el despachador.
+- **Reabrir**: un incidente resuelto o cerrado se puede reabrir si hace falta seguir investigando.
+- **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
+- **Unidades y personal**: crear unidades, asignar agentes y nombrar jefes de unidad.
+
+Un supervisor que también es despachador puede despachar.
+
+## Correos: ventanilla
+
+La ventanilla recibe los envíos, cobra y entrega el correo de los apartados. Trabaja en **Pedidos**, **Apartados**, **Pagos** y **Del extranjero**.
+
+**Recibir un envío.**
+
+1. En Pedidos pulse «Nueva Orden de Entrega» (o «Importación Masiva» para un archivo Excel o CSV).
+2. Escriba el remitente y el destinatario; busque la dirección del destinatario por su código o elija su apartado. La oficina que lo entrega se propone sola.
+3. Elija el tipo de paquete y el peso, y guarde.
+4. Cobre el franqueo («Cobrar franqueo»; el precio sale de la tarifa) e imprima la etiqueta.
+5. Pulse «Listo» para dejarlo listo para asignar.
+
+**Apartados.** El correo para un apartado se clasifica en el apartado; el titular lo recoge en ventanilla con su documento y usted registra la entrega. En Apartados también da apartados nuevos y cobra el alquiler.
+
+**Del extranjero.** «Recibir del extranjero» registra un envío internacional por su número de seguimiento; si va a aduana, queda retenido hasta su decisión. Los aranceles se cobran en Pagos.
+
+**Pagos.** Cada cobro tiene su recibo; al final del día, Pagos muestra la recaudación.
+
+## Correos: despachador postal
+
+El despachador postal da los envíos y las recogidas de su oficina a los repartidores. Trabaja en **Asignaciones** y **Recogida**.
+
+**Asignar envíos.**
+
+1. Abra Asignaciones (o pulse un envío en Mi trabajo: llega ya elegido).
+2. Marque los envíos listos para asignar que van juntos.
+3. Elija un repartidor: solo salen los de la oficina que entrega esos envíos.
+4. Pulse «Asignar». El repartidor los ve en Mis Entregas.
+
+**Asignar recogidas.** En Recogida, pulse «Asignar» en la recogida, elija el repartidor y confirme.
+
+**Mover un envío de oficina.** En el detalle del envío puede cambiar la oficina que lo entrega mientras no haya salido a reparto.
+
+**Devoluciones.** Un envío que no se pudo entregar se puede devolver al remitente desde Devoluciones.
+
+## Correos: repartidor
+
+El repartidor entrega los envíos y hace las recogidas que le asignan, desde **Mis Entregas** en el teléfono.
+
+1. Abra Mis Entregas: arriba ve sus entregas activas, recogidas activas y lo completado hoy.
+2. En la pestaña Activo, pulse **Iniciar Entrega** al salir con un envío; el destinatario recibe un SMS.
+3. En la puerta, pulse **Confirmar Entrega** y capture la prueba: una foto y el nombre de quien lo recibe.
+4. Si no puede entregarlo, registre el fallo y su motivo (nadie en casa, dirección no encontrada…).
+5. En la pestaña Recogidas, siga los mismos pasos para cada recogida.
+
+El botón «Navegar» de cada envío le guía hasta su dirección.
+
+## Correos: supervisor postal
+
+El supervisor postal supervisa las oficinas, el personal y el servicio. No recibe, asigna ni reparte envíos.
+
+- **Mi trabajo › Su equipo**: envíos por recibir por oficina, envíos y recogidas por asignar, y el trabajo en curso de cada repartidor.
+- **Reasignar**: pase una entrega o recogida de un repartidor a otro de la misma oficina.
+- **Oficinas de correos**: crear y editar oficinas (región y localidad de la lista, horario por días) y destinar al personal a cada una.
+- **Pagos**: la tarifa de franqueo y del alquiler de apartados, la recaudación y la anulación de cobros.
+- **Del extranjero**: decisiones de aduana y devoluciones al remitente.
+- **Devoluciones**, **Contra Reembolso** e **Informes**.
+- **Administración postal**: los SMS enviados a los destinatarios en los últimos 7 días y los que no llegaron, con el motivo (por ejemplo un teléfono no válido).
+
+## Administrador del sistema
+
+El administrador del sistema gestiona las cuentas, los roles y la configuración. Conserva todos los poderes como último recurso, para emergencias o para corregir errores.
+
+**Dar una cuenta y un rol** (Administrador › Gestión de Usuarios):
+
+1. Cree el usuario con su nombre y correo, o impórtelos en bloque desde un CSV.
+2. Añádale uno o varios roles.
+3. Para un rol con zona (verificador, registrador, agente de campo, despachador, supervisor), elija la región y, si hace falta, la localidad de la lista. Sin zona, el rol cubre todo el país.
+4. Al personal de correos, destínelo a su oficina en Oficinas de correos.
+
+En la importación en bloque, una zona que no está en la lista se rechaza; las que solo difieren en tildes o guiones se guardan con la grafía de la lista.
+
+**Otras pestañas de Administrador**: Permisos, Flujos de Trabajo, Sistema UAC, Calidad, Traducciones (revisar textos en los tres idiomas), Documentación, API y Webhooks, y Herramientas del Sistema (importar desde Google Maps, el registro de consultas por SMS y la reparación de direcciones que faltan en el registro).

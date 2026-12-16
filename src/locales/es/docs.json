@@ -1,4 +1,16 @@
 {
+  "site": {
+    "howItWorks": "Cómo funciona ConEG, módulo por módulo",
+    "howItWorksSummary": "El registro de direcciones, las direcciones ciudadanas, las visitas de campo, las emergencias, los correos, Mi trabajo y las reglas del sistema, con diagramas de procesos.",
+    "citizenManual": "Manual para ciudadanos",
+    "citizenManualSummary": "Buscar una dirección, obtener la suya, su domicilio y las personas a su cargo, emergencias, correos y consultas por SMS.",
+    "staffManual": "Manual para el personal",
+    "staffManualSummary": "Paso a paso para cada rol: agentes de campo, verificadores, registradores, despachadores, agentes de policía, ventanilla, repartidores, supervisores y administradores.",
+    "read": "Leer",
+    "downloadPdf": "Descargar PDF",
+    "spanishOnly": "Estos documentos están disponibles solo en español.",
+    "logos": "Logos de ConEG y BIAKAM"
+  },
   "page": {
     "processFlows": "Flujos de procesos",
     "technicalDocs": "Documentación técnica",
