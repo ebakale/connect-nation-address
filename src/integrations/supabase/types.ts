@@ -72,9 +72,6 @@ export type Database = {
           country: string
           created_at: string
           description: string | null
-          flag_reason: string | null
-          flagged: boolean
-          flagged_at: string | null
           field_visit_at: string | null
           field_visit_by: string | null
           field_visit_latitude: number | null
@@ -86,6 +83,9 @@ export type Database = {
           field_visit_requested_by: string | null
           field_visit_result: string | null
           field_visit_status: string | null
+          flag_reason: string | null
+          flagged: boolean
+          flagged_at: string | null
           flagged_by: string | null
           id: string
           intended_occupant_id: string | null
@@ -128,9 +128,6 @@ export type Database = {
           country: string
           created_at?: string
           description?: string | null
-          flag_reason?: string | null
-          flagged?: boolean
-          flagged_at?: string | null
           field_visit_at?: string | null
           field_visit_by?: string | null
           field_visit_latitude?: number | null
@@ -142,6 +139,9 @@ export type Database = {
           field_visit_requested_by?: string | null
           field_visit_result?: string | null
           field_visit_status?: string | null
+          flag_reason?: string | null
+          flagged?: boolean
+          flagged_at?: string | null
           flagged_by?: string | null
           id?: string
           intended_occupant_id?: string | null
@@ -183,9 +183,6 @@ export type Database = {
           country?: string
           created_at?: string
           description?: string | null
-          flag_reason?: string | null
-          flagged?: boolean
-          flagged_at?: string | null
           field_visit_at?: string | null
           field_visit_by?: string | null
           field_visit_latitude?: number | null
@@ -197,6 +194,9 @@ export type Database = {
           field_visit_requested_by?: string | null
           field_visit_result?: string | null
           field_visit_status?: string | null
+          flag_reason?: string | null
+          flagged?: boolean
+          flagged_at?: string | null
           flagged_by?: string | null
           id?: string
           intended_occupant_id?: string | null
@@ -312,6 +312,7 @@ export type Database = {
           created_at: string
           uac: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1178,6 +1179,7 @@ export type Database = {
           voided_by: string | null
           waiver_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           currency?: string
@@ -1230,7 +1232,6 @@ export type Database = {
             referencedRelation: "delivery_orders"
             referencedColumns: ["id"]
           },
-        
           {
             foreignKeyName: "counter_payments_po_box_id_fkey"
             columns: ["po_box_id"]
@@ -1238,9 +1239,35 @@ export type Database = {
             referencedRelation: "po_boxes"
             referencedColumns: ["id"]
           },
-        
           {
             foreignKeyName: "counter_payments_post_office_id_fkey"
+            columns: ["post_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      counter_receipt_sequences: {
+        Row: {
+          last_number: number
+          post_office_id: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          last_number?: number
+          post_office_id: string
+          year: number
+        }
+        Update: {
+          last_number?: number
+          post_office_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "counter_receipt_sequences_post_office_id_fkey"
             columns: ["post_office_id"]
             isOneToOne: false
             referencedRelation: "post_offices"
@@ -1357,12 +1384,14 @@ export type Database = {
           created_by: string
           declared_value: number | null
           delivery_deadline: string | null
+          delivery_office_id: string | null
           dimensions_cm: string | null
           id: string
           label_generated: boolean | null
           notes: string | null
           notification_count: number | null
           order_number: string
+          origin_office_id: string | null
           package_type: Database["public"]["Enums"]["package_type"]
           preferred_time_window:
             | Database["public"]["Enums"]["time_window"]
@@ -1371,10 +1400,8 @@ export type Database = {
           recipient_address_uac: string | null
           recipient_email: string | null
           recipient_name: string
-          recipient_po_box_id: string | null
-          origin_office_id: string | null
-          delivery_office_id: string | null
           recipient_phone: string | null
+          recipient_po_box_id: string | null
           requires_id_verification: boolean | null
           requires_signature: boolean | null
           safe_drop_authorized: boolean | null
@@ -1401,12 +1428,14 @@ export type Database = {
           created_by: string
           declared_value?: number | null
           delivery_deadline?: string | null
+          delivery_office_id?: string | null
           dimensions_cm?: string | null
           id?: string
           label_generated?: boolean | null
           notes?: string | null
           notification_count?: number | null
           order_number?: string
+          origin_office_id?: string | null
           package_type?: Database["public"]["Enums"]["package_type"]
           preferred_time_window?:
             | Database["public"]["Enums"]["time_window"]
@@ -1415,10 +1444,8 @@ export type Database = {
           recipient_address_uac?: string | null
           recipient_email?: string | null
           recipient_name: string
-          recipient_po_box_id?: string | null
-          origin_office_id?: string | null
-          delivery_office_id?: string | null
           recipient_phone?: string | null
+          recipient_po_box_id?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
           safe_drop_authorized?: boolean | null
@@ -1444,12 +1471,14 @@ export type Database = {
           created_by?: string
           declared_value?: number | null
           delivery_deadline?: string | null
+          delivery_office_id?: string | null
           dimensions_cm?: string | null
           id?: string
           label_generated?: boolean | null
           notes?: string | null
           notification_count?: number | null
           order_number?: string
+          origin_office_id?: string | null
           package_type?: Database["public"]["Enums"]["package_type"]
           preferred_time_window?:
             | Database["public"]["Enums"]["time_window"]
@@ -1458,10 +1487,8 @@ export type Database = {
           recipient_address_uac?: string | null
           recipient_email?: string | null
           recipient_name?: string
-          recipient_po_box_id?: string | null
-          origin_office_id?: string | null
-          delivery_office_id?: string | null
           recipient_phone?: string | null
+          recipient_po_box_id?: string | null
           requires_id_verification?: boolean | null
           requires_signature?: boolean | null
           safe_drop_authorized?: boolean | null
@@ -1478,10 +1505,10 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "delivery_orders_recipient_po_box_id_fkey"
-            columns: ["recipient_po_box_id"]
+            foreignKeyName: "delivery_orders_delivery_office_id_fkey"
+            columns: ["delivery_office_id"]
             isOneToOne: false
-            referencedRelation: "po_boxes"
+            referencedRelation: "post_offices"
             referencedColumns: ["id"]
           },
           {
@@ -1492,10 +1519,10 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "delivery_orders_delivery_office_id_fkey"
-            columns: ["delivery_office_id"]
+            foreignKeyName: "delivery_orders_recipient_po_box_id_fkey"
+            columns: ["recipient_po_box_id"]
             isOneToOne: false
-            referencedRelation: "post_offices"
+            referencedRelation: "po_boxes"
             referencedColumns: ["id"]
           },
         ]
@@ -1509,11 +1536,11 @@ export type Database = {
           alternate_recipient_phone: string | null
           created_at: string
           hold_at_post_office: boolean | null
-          preferred_post_office_id: string | null
           id: string
           notification_email: boolean | null
           notification_push: boolean | null
           notification_sms: boolean | null
+          preferred_post_office_id: string | null
           preferred_time_window:
             | Database["public"]["Enums"]["time_window"]
             | null
@@ -1532,11 +1559,11 @@ export type Database = {
           alternate_recipient_phone?: string | null
           created_at?: string
           hold_at_post_office?: boolean | null
-          preferred_post_office_id?: string | null
           id?: string
           notification_email?: boolean | null
           notification_push?: boolean | null
           notification_sms?: boolean | null
+          preferred_post_office_id?: string | null
           preferred_time_window?:
             | Database["public"]["Enums"]["time_window"]
             | null
@@ -1554,11 +1581,11 @@ export type Database = {
           alternate_recipient_phone?: string | null
           created_at?: string
           hold_at_post_office?: boolean | null
-          preferred_post_office_id?: string | null
           id?: string
           notification_email?: boolean | null
           notification_push?: boolean | null
           notification_sms?: boolean | null
+          preferred_post_office_id?: string | null
           preferred_time_window?:
             | Database["public"]["Enums"]["time_window"]
             | null
@@ -1568,7 +1595,15 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "delivery_preferences_preferred_post_office_id_fkey"
+            columns: ["preferred_post_office_id"]
+            isOneToOne: false
+            referencedRelation: "post_offices"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       delivery_proof: {
         Row: {
@@ -1808,63 +1843,6 @@ export type Database = {
           },
         ]
       }
-      emergency_incident_merges: {
-        Row: {
-          duplicate_id: string
-          id: string
-          main_id: string
-          merged_at: string
-          merged_by: string
-          moved_units: string[]
-          previous_status: string
-          previous_units: string[]
-          reason: string | null
-          undone_at: string | null
-          undone_by: string | null
-        }
-        Insert: {
-          duplicate_id: string
-          id?: string
-          main_id: string
-          merged_at?: string
-          merged_by: string
-          moved_units?: string[]
-          previous_status: string
-          previous_units?: string[]
-          reason?: string | null
-          undone_at?: string | null
-          undone_by?: string | null
-        }
-        Update: {
-          duplicate_id?: string
-          id?: string
-          main_id?: string
-          merged_at?: string
-          merged_by?: string
-          moved_units?: string[]
-          previous_status?: string
-          previous_units?: string[]
-          reason?: string | null
-          undone_at?: string | null
-          undone_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "emergency_incident_merges_duplicate_id_fkey"
-            columns: ["duplicate_id"]
-            isOneToOne: false
-            referencedRelation: "emergency_incidents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "emergency_incident_merges_main_id_fkey"
-            columns: ["main_id"]
-            isOneToOne: false
-            referencedRelation: "emergency_incidents"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       emergency_incidents: {
         Row: {
           assigned_operator_id: string | null
@@ -1902,9 +1880,6 @@ export type Database = {
           location_address: string | null
           location_latitude: number | null
           location_longitude: number | null
-          merged_at: string | null
-          merged_by: string | null
-          merged_into_id: string | null
           officer_down_at: string | null
           priority_level: number
           region: string | null
@@ -1954,9 +1929,6 @@ export type Database = {
           location_address?: string | null
           location_latitude?: number | null
           location_longitude?: number | null
-          merged_at?: string | null
-          merged_by?: string | null
-          merged_into_id?: string | null
           officer_down_at?: string | null
           priority_level?: number
           region?: string | null
@@ -2005,9 +1977,6 @@ export type Database = {
           location_address?: string | null
           location_latitude?: number | null
           location_longitude?: number | null
-          merged_at?: string | null
-          merged_by?: string | null
-          merged_into_id?: string | null
           officer_down_at?: string | null
           priority_level?: number
           region?: string | null
@@ -2165,7 +2134,6 @@ export type Database = {
           location_longitude: number | null
           location_updated_at: string | null
           radio_frequency: string | null
-          service: string
           status: string
           unit_code: string
           unit_name: string
@@ -2186,7 +2154,6 @@ export type Database = {
           location_longitude?: number | null
           location_updated_at?: string | null
           radio_frequency?: string | null
-          service?: string
           status?: string
           unit_code: string
           unit_name: string
@@ -2206,7 +2173,6 @@ export type Database = {
           location_longitude?: number | null
           location_updated_at?: string | null
           radio_frequency?: string | null
-          service?: string
           status?: string
           unit_code?: string
           unit_name?: string
@@ -2717,6 +2683,7 @@ export type Database = {
           received_office_id: string
           tracking_number: string
         }
+        ComputedFields: never
         Insert: {
           contents: string
           customs_decided_at?: string | null
@@ -2814,6 +2781,52 @@ export type Database = {
           notification_requirements?: string[]
           privacy_regulations?: string[]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      nar_authorities: {
+        Row: {
+          authority_level: string
+          authorized_at: string | null
+          authorized_by: string | null
+          can_create_addresses: boolean | null
+          can_update_addresses: boolean | null
+          can_verify_addresses: boolean | null
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          jurisdiction_city: string | null
+          jurisdiction_region: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          authority_level: string
+          authorized_at?: string | null
+          authorized_by?: string | null
+          can_create_addresses?: boolean | null
+          can_update_addresses?: boolean | null
+          can_verify_addresses?: boolean | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction_city?: string | null
+          jurisdiction_region?: string | null
+          user_id: string
+        }
+        Update: {
+          authority_level?: string
+          authorized_at?: string | null
+          authorized_by?: string | null
+          can_create_addresses?: boolean | null
+          can_update_addresses?: boolean | null
+          can_verify_addresses?: boolean | null
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          jurisdiction_city?: string | null
+          jurisdiction_region?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -3122,6 +3135,7 @@ export type Database = {
           po_box_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -3166,11 +3180,11 @@ export type Database = {
           opened_at: string | null
           paid_until: string | null
           post_office_id: string
-          sms_notifications: boolean
           status: string
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           box_number: string
           created_at?: string
@@ -3184,7 +3198,6 @@ export type Database = {
           opened_at?: string | null
           paid_until?: string | null
           post_office_id: string
-          sms_notifications?: boolean
           status?: string
           updated_at?: string
           updated_by?: string | null
@@ -3202,7 +3215,6 @@ export type Database = {
           opened_at?: string | null
           paid_until?: string | null
           post_office_id?: string
-          sms_notifications?: boolean
           status?: string
           updated_at?: string
           updated_by?: string | null
@@ -3232,6 +3244,7 @@ export type Database = {
           street_address: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address_uac?: string | null
@@ -3260,8 +3273,7 @@ export type Database = {
           street_address?: string | null
           updated_at?: string
         }
-        Relationships: [
-        ]
+        Relationships: []
       }
       postage_rates: {
         Row: {
@@ -3273,6 +3285,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3300,6 +3313,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           price: number
@@ -3452,6 +3466,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           created_at?: string
@@ -4151,6 +4166,7 @@ export type Database = {
           query: string
           uac: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -4170,62 +4186,6 @@ export type Database = {
           uac?: string | null
         }
         Relationships: []
-      }
-      sms_outbox: {
-        Row: {
-          attempts: number
-          body: string | null
-          claimed_at: string | null
-          created_at: string
-          event: string
-          id: string
-          language: string
-          last_error: string | null
-          order_id: string
-          phone: string | null
-          provider_message_id: string | null
-          sent_at: string | null
-          status: string
-        }
-        Insert: {
-          attempts?: number
-          body?: string | null
-          claimed_at?: string | null
-          created_at?: string
-          event: string
-          id?: string
-          language?: string
-          last_error?: string | null
-          order_id: string
-          phone?: string | null
-          provider_message_id?: string | null
-          sent_at?: string | null
-          status?: string
-        }
-        Update: {
-          attempts?: number
-          body?: string | null
-          claimed_at?: string | null
-          created_at?: string
-          event?: string
-          id?: string
-          language?: string
-          last_error?: string | null
-          order_id?: string
-          phone?: string | null
-          provider_message_id?: string | null
-          sent_at?: string | null
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "sms_outbox_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "delivery_orders"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       system_config: {
         Row: {
@@ -4668,9 +4628,9 @@ export type Database = {
           landmark: string | null
           latitude: number | null
           longitude: number | null
-          neighbourhood: string | null
           nar_public: boolean | null
           nar_verified: boolean | null
+          neighbourhood: string | null
           notes: string | null
           occupant: Database["public"]["Enums"]["occupant_type"] | null
           person_id: string | null
@@ -4798,33 +4758,6 @@ export type Database = {
       }
     }
     Functions: {
-      field_agent_covers_area: {
-        Args: { p_city: string; p_region: string }
-        Returns: boolean
-      }
-      record_field_visit: {
-        Args: {
-          p_latitude: number | null
-          p_longitude: number | null
-          p_photo_url: string | null
-          p_report: string | null
-          p_request_id: string
-          p_result: string
-        }
-        Returns: undefined
-      }
-      request_field_visit: {
-        Args: { p_question: string; p_request_id: string }
-        Returns: undefined
-      }
-      reviewer_covers_area: {
-        Args: { p_city: string; p_region: string }
-        Returns: boolean
-      }
-      reviewer_covers_verification: {
-        Args: { p_address_request_id: string; p_citizen_address_id: string }
-        Returns: boolean
-      }
       add_secondary_address: {
         Args: {
           p_person_id: string
@@ -4835,9 +4768,17 @@ export type Database = {
         }
         Returns: string
       }
+      address_code_letters: { Args: { p: string }; Returns: string }
       address_short_codes_for: {
         Args: { p_uacs: string[] }
-        Returns: { short_code: string; uac: string }[]
+        Returns: {
+          short_code: string
+          uac: string
+        }[]
+      }
+      address_town_letters: {
+        Args: { p_city: string; p_uac: string }
+        Returns: string
       }
       anonymize_archived_records: {
         Args: Record<PropertyKey, never>
@@ -4855,19 +4796,14 @@ export type Database = {
         }
         Returns: Json
       }
-      approve_business_address_request:
-        | {
-            Args: { p_approved_by?: string; p_request_id: string }
-            Returns: Json
-          }
-        | {
-            Args: {
-              p_approved_by?: string
-              p_ignore_duplicates?: boolean
-              p_request_id: string
-            }
-            Returns: Json
-          }
+      approve_business_address_request: {
+        Args: {
+          p_approved_by?: string
+          p_ignore_duplicates?: boolean
+          p_request_id: string
+        }
+        Returns: Json
+      }
       archive_old_rejected_citizen_addresses: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -4902,7 +4838,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
-      can_merge_incidents: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_approve_address_requests: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
+      can_manage_po_boxes: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       can_view_citizen_address: {
         Args: {
           p_privacy_level: Database["public"]["Enums"]["address_privacy_level"]
@@ -4912,6 +4855,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      canonical_place: { Args: { p_name: string }; Returns: string }
       check_address_duplicates: {
         Args: {
           p_city: string
@@ -4923,6 +4867,10 @@ export type Database = {
           p_street: string
         }
         Returns: Json
+      }
+      check_counter_payment: {
+        Args: { p_method: string; p_waiver_reason: string }
+        Returns: undefined
       }
       close_current_primary:
         | { Args: { p_person_id: string; p_until: string }; Returns: undefined }
@@ -4941,6 +4889,10 @@ export type Database = {
         Returns: Json
       }
       delete_rejected_request: { Args: { p_request_id: string }; Returns: Json }
+      field_agent_covers_area: {
+        Args: { p_city: string; p_region: string }
+        Returns: boolean
+      }
       flag_address_for_review: {
         Args: { p_address_id: string; p_flagged_by?: string; p_reason: string }
         Returns: boolean
@@ -4949,7 +4901,10 @@ export type Database = {
         Args: { p_flagged_by?: string; p_reason: string; p_request_id: string }
         Returns: boolean
       }
-      forget_old_sms_lookups: { Args: Record<PropertyKey, never>; Returns: number }
+      forget_old_sms_lookups: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       generate_delivery_order_number: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -5183,11 +5138,22 @@ export type Database = {
         Args: { _household_id: string; _user_id: string }
         Returns: boolean
       }
-      merge_incidents: {
-        Args: { p_duplicate_id: string; p_main_id: string; p_reason?: string }
-        Returns: undefined
+      is_po_box_holder: { Args: { p_box_id: string }; Returns: boolean }
+      is_po_box_member: { Args: { p_box_id: string }; Returns: boolean }
+      is_postal_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_valid_s10: { Args: { p_code: string }; Returns: boolean }
+      new_address_short_code: {
+        Args: { p_city: string; p_uac: string }
+        Returns: string
       }
-      normalize_address_short_code: { Args: { p_text: string }; Returns: string }
+      next_receipt_number: { Args: { p_office_id: string }; Returns: string }
+      normalize_address_short_code: {
+        Args: { p_text: string }
+        Returns: string
+      }
+      normalize_place: { Args: { p_name: string }; Returns: string }
+      order_hold_office: { Args: { p_order_id: string }; Returns: string }
+      po_box_account_for_email: { Args: { p_email: string }; Returns: string }
       po_box_hand_over: {
         Args: {
           p_collected_by: string
@@ -5200,60 +5166,101 @@ export type Database = {
         Args: { p_keep_at_counter?: boolean; p_order_id: string }
         Returns: string
       }
-      possible_duplicate_incidents: {
-        Args: { p_incident_id: string }
-        Returns: {
-          distance_m: number
-          emergency_type: string
-          id: string
-          incident_number: string
-          location_address: string | null
-          priority_level: number
-          reported_at: string
-          status: string
-        }[]
-      }
       post_office_for_address: { Args: { p_uac: string }; Returns: string }
+      postage_price: {
+        Args: {
+          p_package_type: Database["public"]["Enums"]["package_type"]
+          p_weight_grams: number
+        }
+        Returns: number
+      }
       receive_international_item: {
         Args: {
-          p_tracking_number: string
-          p_origin_country: string
-          p_sender_name: string
-          p_recipient_name: string
-          p_recipient_phone: string | null
-          p_recipient_address_uac: string | null
-          p_recipient_po_box_id: string | null
-          p_package_type: Database["public"]["Enums"]["package_type"]
-          p_weight_grams: number | null
           p_contents: string
-          p_declared_value: number | null
           p_declared_currency: string
+          p_declared_value: number
           p_hold_for_customs: boolean
+          p_origin_country: string
+          p_package_type: Database["public"]["Enums"]["package_type"]
+          p_recipient_address_uac: string
+          p_recipient_name: string
+          p_recipient_phone: string
+          p_recipient_po_box_id: string
+          p_sender_name: string
+          p_tracking_number: string
+          p_weight_grams: number
         }
-        Returns: Database["public"]["Tables"]["delivery_orders"]["Row"]
+        Returns: {
+          alternate_recipient_name: string | null
+          alternate_recipient_phone: string | null
+          cod_amount: number | null
+          cod_required: boolean | null
+          completed_at: string | null
+          completed_by: string | null
+          created_at: string
+          created_by: string
+          declared_value: number | null
+          delivery_deadline: string | null
+          delivery_office_id: string | null
+          dimensions_cm: string | null
+          id: string
+          label_generated: boolean | null
+          notes: string | null
+          notification_count: number | null
+          order_number: string
+          origin_office_id: string | null
+          package_type: Database["public"]["Enums"]["package_type"]
+          preferred_time_window:
+            | Database["public"]["Enums"]["time_window"]
+            | null
+          priority_level: number
+          recipient_address_uac: string | null
+          recipient_email: string | null
+          recipient_name: string
+          recipient_phone: string | null
+          recipient_po_box_id: string | null
+          requires_id_verification: boolean | null
+          requires_signature: boolean | null
+          safe_drop_authorized: boolean | null
+          safe_drop_location: string | null
+          scheduled_date: string | null
+          sender_address_uac: string | null
+          sender_branch: string | null
+          sender_name: string
+          sender_phone: string | null
+          special_instructions: string | null
+          status: Database["public"]["Enums"]["delivery_status"]
+          updated_at: string
+          weight_grams: number | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "delivery_orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
-      record_customs_decision: { Args: { p_order_id: string; p_decision: string; p_duty_amount?: number; p_reference?: string; p_note?: string }; Returns: undefined }
-      resolve_address_code: { Args: { p_text: string }; Returns: string }
-      return_international_item: { Args: { p_order_id: string; p_reason: string }; Returns: undefined }
-      set_dependent_home_to_mine: {
-        Args: { p_dependent_id: string }
-        Returns: string
+      record_customs_decision: {
+        Args: {
+          p_decision: string
+          p_duty_amount?: number
+          p_note?: string
+          p_order_id: string
+          p_reference?: string
+        }
+        Returns: undefined
       }
-      sms_address_lookup: {
-        Args: { p_phone: string; p_text: string }
-        Returns: string
+      record_field_visit: {
+        Args: {
+          p_latitude: number
+          p_longitude: number
+          p_photo_url: string
+          p_report: string
+          p_request_id: string
+          p_result: string
+        }
+        Returns: undefined
       }
-      sms_language: { Args: { p_text: string }; Returns: string }
-      sms_plain: { Args: { p: string }; Returns: string }
-      take_customs_duty: { Args: { p_order_id: string; p_method: string; p_payer_name?: string; p_reference?: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
-      set_po_box_sms: { Args: { p_box_id: string; p_on: boolean }; Returns: undefined }
-      postage_price: { Args: { p_package_type: Database["public"]["Enums"]["package_type"]; p_weight_grams: number | null }; Returns: number }
-      take_postage: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_order_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
-      take_po_box_rent: { Args: { p_method: string; p_payer_name?: string; p_reference?: string; p_waiver_reason?: string; p_box_id: string }; Returns: Database["public"]["Tables"]["counter_payments"]["Row"] }
-      unmerge_incident: { Args: { p_duplicate_id: string }; Returns: undefined }
-      void_counter_payment: { Args: { p_payment_id: string; p_reason: string }; Returns: undefined }
-      order_hold_office: { Args: { p_order_id: string }; Returns: string }
-      is_postal_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_privacy_consent: {
         Args: {
           p_consent_details?: Json
@@ -5283,6 +5290,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      request_field_visit: {
+        Args: { p_question: string; p_request_id: string }
+        Returns: undefined
+      }
+      resolve_address_code: { Args: { p_text: string }; Returns: string }
       resubmit_address_request: {
         Args: {
           p_address_type?: string
@@ -5298,7 +5310,7 @@ export type Database = {
           p_original_request_id: string
           p_photo_url?: string
           p_region: string
-          p_street: string | null
+          p_street: string
           p_user_id: string
         }
         Returns: string
@@ -5307,6 +5319,19 @@ export type Database = {
         Args: { p_address_id: string; p_reason?: string; p_when?: string }
         Returns: undefined
       }
+      return_international_item: {
+        Args: { p_order_id: string; p_reason: string }
+        Returns: undefined
+      }
+      reviewer_covers_area: {
+        Args: { p_city: string; p_region: string }
+        Returns: boolean
+      }
+      reviewer_covers_verification: {
+        Args: { p_address_request_id: string; p_citizen_address_id: string }
+        Returns: boolean
+      }
+      same_place: { Args: { p_a: string; p_b: string }; Returns: boolean }
       search_addresses_safely: {
         Args: { search_query: string }
         Returns: {
@@ -5323,7 +5348,7 @@ export type Database = {
           neighbourhood: string
           public: boolean
           region: string
-          short_code: string | null
+          short_code: string
           street: string
           uac: string
           verified: boolean
@@ -5337,6 +5362,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_dependent_home_to_mine: {
+        Args: { p_dependent_id: string }
+        Returns: string
+      }
       set_primary_address: {
         Args: {
           p_effective_from?: string
@@ -5348,12 +5377,132 @@ export type Database = {
         }
         Returns: string
       }
+      sms_address_lookup: {
+        Args: { p_phone: string; p_text: string }
+        Returns: string
+      }
+      sms_language: { Args: { p_text: string }; Returns: string }
+      sms_plain: { Args: { p: string }; Returns: string }
+      take_customs_duty: {
+        Args: {
+          p_method: string
+          p_order_id: string
+          p_payer_name?: string
+          p_reference?: string
+        }
+        Returns: {
+          amount: number
+          currency: string
+          id: string
+          kind: string
+          method: string
+          order_id: string | null
+          paid_until_after: string | null
+          paid_until_before: string | null
+          payer_name: string | null
+          po_box_id: string | null
+          post_office_id: string
+          price: number
+          receipt_number: string
+          received_at: string
+          received_by: string
+          reference: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          waiver_reason: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "counter_payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      take_po_box_rent: {
+        Args: {
+          p_box_id: string
+          p_method: string
+          p_payer_name?: string
+          p_reference?: string
+          p_waiver_reason?: string
+        }
+        Returns: {
+          amount: number
+          currency: string
+          id: string
+          kind: string
+          method: string
+          order_id: string | null
+          paid_until_after: string | null
+          paid_until_before: string | null
+          payer_name: string | null
+          po_box_id: string | null
+          post_office_id: string
+          price: number
+          receipt_number: string
+          received_at: string
+          received_by: string
+          reference: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          waiver_reason: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "counter_payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      take_postage: {
+        Args: {
+          p_method: string
+          p_order_id: string
+          p_payer_name?: string
+          p_reference?: string
+          p_waiver_reason?: string
+        }
+        Returns: {
+          amount: number
+          currency: string
+          id: string
+          kind: string
+          method: string
+          order_id: string | null
+          paid_until_after: string | null
+          paid_until_before: string | null
+          payer_name: string | null
+          po_box_id: string | null
+          post_office_id: string
+          price: number
+          receipt_number: string
+          received_at: string
+          received_by: string
+          reference: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          waiver_reason: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "counter_payments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       unflag_address: {
         Args: { p_address_id: string; p_unflagged_by?: string }
         Returns: boolean
       }
       update_car_quality_metrics: {
         Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      void_counter_payment: {
+        Args: { p_payment_id: string; p_reason: string }
         Returns: undefined
       }
     }
