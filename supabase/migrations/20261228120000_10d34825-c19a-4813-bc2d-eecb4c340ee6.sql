@@ -96,6 +96,7 @@ DROP POLICY IF EXISTS "Registrars and admins can update all requests" ON public.
 DROP POLICY IF EXISTS "Registrars have scoped request access" ON public.address_requests;
 DROP POLICY IF EXISTS "Staff can flag address requests" ON public.address_requests;
 
+DROP POLICY IF EXISTS "Admins oversee address requests" ON public.address_requests;
 CREATE POLICY "Admins oversee address requests"
 ON public.address_requests
 FOR SELECT
@@ -105,6 +106,7 @@ USING (
   OR has_role(auth.uid(), 'car_admin'::app_role)
 );
 
+DROP POLICY IF EXISTS "Reviewers see requests in their area" ON public.address_requests;
 CREATE POLICY "Reviewers see requests in their area"
 ON public.address_requests
 FOR SELECT
@@ -112,6 +114,7 @@ USING (public.reviewer_covers_area(region, city));
 
 -- Deciding, editing and flagging a request: admins, and reviewers of its area.
 -- WITH CHECK keeps a reviewer from moving a request out of their area.
+DROP POLICY IF EXISTS "Admins and area reviewers update requests" ON public.address_requests;
 CREATE POLICY "Admins and area reviewers update requests"
 ON public.address_requests
 FOR UPDATE
@@ -132,6 +135,7 @@ DROP POLICY IF EXISTS "CAR verifiers can view all verifications" ON public.resid
 DROP POLICY IF EXISTS "Authorized verifiers can update verifications" ON public.residency_ownership_verifications;
 DROP POLICY IF EXISTS "CAR verifiers can update verifications" ON public.residency_ownership_verifications;
 
+DROP POLICY IF EXISTS "Admins oversee residency requests" ON public.residency_ownership_verifications;
 CREATE POLICY "Admins oversee residency requests"
 ON public.residency_ownership_verifications
 FOR SELECT
@@ -141,11 +145,13 @@ USING (
   OR has_role(auth.uid(), 'car_admin'::app_role)
 );
 
+DROP POLICY IF EXISTS "Reviewers see residency requests in their area" ON public.residency_ownership_verifications;
 CREATE POLICY "Reviewers see residency requests in their area"
 ON public.residency_ownership_verifications
 FOR SELECT
 USING (public.reviewer_covers_verification(citizen_address_id, address_request_id));
 
+DROP POLICY IF EXISTS "Admins and area reviewers update residency requests" ON public.residency_ownership_verifications;
 CREATE POLICY "Admins and area reviewers update residency requests"
 ON public.residency_ownership_verifications
 FOR UPDATE
