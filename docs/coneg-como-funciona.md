@@ -101,7 +101,7 @@ La mayoría de las solicitudes se comprueban desde la oficina: la posición vien
 
 Los administradores del registro ven las visitas pendientes por región.
 
-Los agentes de campo también **capturan direcciones nuevas** en el lugar para quien no puede usar la app: la dirección capturada entra como una solicitud más y sigue el mismo camino de revisión. Tienen un mapa de su zona y una lista de sus envíos pendientes.
+Los agentes de campo también **capturan direcciones nuevas** en el lugar para quien no puede usar la app: la dirección capturada entra como una solicitud más y sigue el mismo camino de revisión. Tienen un mapa de su zona y una lista de sus envíos pendientes. Pueden capturar sin cobertura: la solicitud se guarda en el teléfono con su posición y su foto y se envía sola al volver la conexión, y el mapa de su zona se puede guardar antes en el teléfono, hasta el nivel de las calles.
 
 ## Emergencias y policía
 

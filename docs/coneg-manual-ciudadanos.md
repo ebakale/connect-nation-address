@@ -112,7 +112,7 @@ La pestaña Envíos reúne todo lo que llega a sus direcciones.
 Con cualquier teléfono puede consultar una dirección sin internet: envíe su código por SMS al número de ConEG.
 
 - Escriba el código completo (GQ-BN-MAL-001A23-7K) o el corto (MAL 4821 7).
-- La respuesta trae la dirección, su código corto y un enlace al mapa.
+- La respuesta trae el código corto, el lugar (calle, barrio y ciudad), el punto de referencia si lo tiene y un enlace al mapa. El texto basta para llegar; el enlace al mapa solo se abre con internet.
 - Responde en el idioma en que escribe; envíe AYUDA, AIDE o HELP para saber cómo usarlo.
 - Puede hacer hasta 10 consultas por hora y 30 al día.
 - Solo se encuentran direcciones aprobadas.
