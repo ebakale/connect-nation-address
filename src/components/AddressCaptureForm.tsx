@@ -15,6 +15,7 @@ import CameraCapture from "@/components/CameraCapture";
 import { useTranslation } from 'react-i18next';
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
+import { isNetworkError, queueCapture, type CaptureInput } from "@/lib/captureQueue";
 
 import { CITIES_BY_REGION, REGIONS } from '@/lib/places';
 interface AddressCaptureFormProps {
@@ -100,7 +101,10 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
             description: t('toasts.couldNotGetLocation'),
             variant: "destructive"
           });
-        }
+        },
+        // Satellite GPS: it works without a connection, where the network's
+        // rough position does not
+        { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
       );
     }
   };
@@ -135,7 +139,9 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
     }
   };
 
+  const photoError = useRef<unknown>(null);
   const uploadPhoto = async (): Promise<string | null> => {
+    photoError.current = null;
     if (!photo || !user) return null;
 
     setUploading(true);
@@ -156,6 +162,9 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
       return publicUrl;
     } catch (error) {
       console.error('Error uploading photo:', error);
+      photoError.current = error;
+      // A field agent who lost the connection keeps the capture on the phone (handleSubmit)
+      if (isFieldAgent && !initialData?.id && isNetworkError(error)) return null;
       toast({
         title: t('toasts.uploadFailed'),
         description: t('toasts.failedToUploadPhoto'),
@@ -189,11 +198,43 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
     }
     const place = placeForSaving(formData);
 
+    // A field agent's new capture: without a connection it waits on the phone
+    const capture: CaptureInput = {
+      country: formData.country, region: formData.region, city: formData.city,
+      street: place.street ?? null, neighbourhood: place.neighbourhood ?? null, landmark: place.landmark ?? null,
+      building: formData.building || null, address_type: formData.address_type,
+      latitude: parseFloat(formData.latitude) || null, longitude: parseFloat(formData.longitude) || null,
+      description: formData.description || null,
+    };
+    const keepOnPhone = async () => {
+      if (!user) return;
+      await queueCapture(user.id, capture, photo);
+      toast({ title: t('phoneQueue.savedTitle'), description: t('phoneQueue.savedBody') });
+      onSave?.();
+      onSuccess?.();
+    };
+    if (isFieldAgent && !initialData?.id && user && !navigator.onLine) {
+      setLoading(true);
+      try { await keepOnPhone(); } catch (error) {
+        console.error('Could not keep the capture on the phone:', error);
+        toast({ title: t('toasts.error'), description: t('phoneQueue.notSaved'), variant: "destructive" });
+      } finally { setLoading(false); }
+      return;
+    }
+
     // Upload photo if selected
     let photoUrl: string | null = photoPreview;
     if (photo) {
       photoUrl = await uploadPhoto();
-      if (!photoUrl) return; // Upload failed
+      if (!photoUrl) {
+        if (isFieldAgent && !initialData?.id && user && isNetworkError(photoError.current)) {
+          setLoading(true);
+          try { await keepOnPhone(); } catch {
+            toast({ title: t('toasts.error'), description: t('phoneQueue.notSaved'), variant: "destructive" });
+          } finally { setLoading(false); }
+        }
+        return; // Upload failed
+      }
     }
 
     const baseAddressData = {
@@ -298,6 +339,10 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
         }
       } catch (error) {
         console.error('Error creating address:', error);
+        // The connection dropped while sending: keep it on the phone instead
+        if (isFieldAgent && user && isNetworkError(error)) {
+          try { await keepOnPhone(); return; } catch { /* fall through to the error */ }
+        }
         toast({
           title: t('toasts.error'),
           description: isFieldAgent ? t('toasts.failedToSubmitRequest') : t('toasts.failedToCreateAddress'),

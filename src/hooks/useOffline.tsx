@@ -51,18 +51,6 @@ export const useOffline = () => {
         await Promise.allSettled([...syncRegistry].map(fn => fn()));
       }
 
-      // Also register Service Worker background sync tags as fallback
-      if ('serviceWorker' in navigator) {
-        try {
-          const registration = await navigator.serviceWorker.ready;
-          if ('sync' in registration) {
-            await (registration as any).sync.register('address-sync');
-            await (registration as any).sync.register('incident-sync');
-          }
-        } catch {
-          // SW not available in this context — silent fallback
-        }
-      }
     } catch (error) {
       console.error('Background sync failed:', error);
     } finally {

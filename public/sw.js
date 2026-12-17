@@ -1,5 +1,6 @@
 // Service Worker for Connect Nation Address System
 // v2: the app opens offline (field mode), and writes are never answered from the cache
+// v3: map tiles are kept for use without a connection; the broken background sync is gone
 const CACHE_NAME = 'connect-nation-v2';
 // The last page the server sent: every route of the app is this same page
 const APP_SHELL = '/';
@@ -42,7 +43,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME && cacheName !== API_CACHE_NAME && cacheName !== OFFLINE_DATA_CACHE) {
+          if (cacheName !== CACHE_NAME && cacheName !== API_CACHE_NAME && cacheName !== OFFLINE_DATA_CACHE && cacheName !== MAP_TILE_CACHE) {
             console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
@@ -81,6 +82,11 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   // Handle API requests with network-first strategy
+  if (url.hostname === 'tile.openstreetmap.org') {
+    event.respondWith(mapTileStrategy(request));
+    return;
+  }
+
   if (url.pathname.includes('/api/') || url.hostname.includes('supabase.co')) {
     event.respondWith(
       networkFirstStrategy(request)
@@ -141,112 +147,35 @@ async function cacheFirstStrategy(request) {
   }
 }
 
-// Background sync for data synchronization
-self.addEventListener('sync', (event) => {
-  console.log('Background sync triggered:', event.tag);
-  
-  if (event.tag === 'address-sync') {
-    event.waitUntil(syncAddressData());
-  }
-  
-  if (event.tag === 'incident-sync') {
-    event.waitUntil(syncIncidentData());
-  }
-});
+// Map tiles (OpenStreetMap): every tile shown is kept, and the field map can
+// save a whole area beforehand (src/lib/offlineMap.ts), so the map works
+// without a connection. The page and this file share the cache's name.
+const MAP_TILE_CACHE = 'map-tiles-v1';
+const MAX_MAP_TILES = 6000; // about 100 MB
+let tilesAdded = 0;
 
-async function syncAddressData() {
+async function mapTileStrategy(request) {
+  const cache = await caches.open(MAP_TILE_CACHE);
+  const key = request.url;
+  const cached = await cache.match(key);
+  if (cached) return cached;
   try {
-    // Get pending offline data from IndexedDB
-    const offlineData = await getOfflineData('addresses');
-    
-    for (const data of offlineData) {
-      try {
-        await fetch('/api/addresses', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        
-        // Remove synced data from offline storage
-        await removeOfflineData('addresses', data.id);
-      } catch (error) {
-        console.error('Failed to sync address data:', error);
-      }
+    const response = await fetch(request);
+    // Only readable answers: an opaque one hides errors and fills the storage quota
+    if (response.ok) {
+      await cache.put(key, response.clone());
+      if (++tilesAdded % 100 === 0) trimMapTiles(cache);
     }
+    return response;
   } catch (error) {
-    console.error('Background sync failed:', error);
+    return Response.error();
   }
 }
 
-async function syncIncidentData() {
-  try {
-    const offlineData = await getOfflineData('incidents');
-    
-    for (const data of offlineData) {
-      try {
-        await fetch('/api/incidents', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        
-        await removeOfflineData('incidents', data.id);
-      } catch (error) {
-        console.error('Failed to sync incident data:', error);
-      }
-    }
-  } catch (error) {
-    console.error('Incident sync failed:', error);
+async function trimMapTiles(cache) {
+  const keys = await cache.keys();
+  // The oldest first: keys come in the order they were added
+  for (const request of keys.slice(0, Math.max(0, keys.length - MAX_MAP_TILES))) {
+    await cache.delete(request);
   }
-}
-
-// Helper functions for offline data management
-async function getOfflineData(storeName) {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('ConnectNationOffline', 1);
-    
-    request.onsuccess = (event) => {
-      const db = event.target.result;
-      const transaction = db.transaction([storeName], 'readonly');
-      const store = transaction.objectStore(storeName);
-      const getAllRequest = store.getAll();
-      
-      getAllRequest.onsuccess = () => {
-        resolve(getAllRequest.result);
-      };
-      
-      getAllRequest.onerror = () => {
-        reject(getAllRequest.error);
-      };
-    };
-    
-    request.onerror = () => {
-      reject(request.error);
-    };
-  });
-}
-
-async function removeOfflineData(storeName, id) {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('ConnectNationOffline', 1);
-    
-    request.onsuccess = (event) => {
-      const db = event.target.result;
-      const transaction = db.transaction([storeName], 'readwrite');
-      const store = transaction.objectStore(storeName);
-      const deleteRequest = store.delete(id);
-      
-      deleteRequest.onsuccess = () => {
-        resolve();
-      };
-      
-      deleteRequest.onerror = () => {
-        reject(deleteRequest.error);
-      };
-    };
-    
-    request.onerror = () => {
-      reject(request.error);
-    };
-  });
 }

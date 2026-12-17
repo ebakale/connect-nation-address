@@ -1758,5 +1758,17 @@
     "removeBody": "Deja de aparecer aquí y de mudarse con usted. Su historial de direcciones se conserva en el registro.",
     "removed": "{{name}} ya no está a su cargo",
     "failed": "No ha funcionado. Inténtelo de nuevo."
+  },
+  "phoneQueue": {
+    "savedTitle": "Guardada en el teléfono",
+    "savedBody": "No hay conexión. La solicitud, su posición y su foto se enviarán solas cuando vuelva la conexión.",
+    "notSaved": "No se ha podido guardar en el teléfono. Inténtelo de nuevo.",
+    "queueTitle": "Sin enviar",
+    "waiting_one": "{{count}} dirección espera conexión",
+    "waiting_other": "{{count}} direcciones esperan conexión",
+    "sendNow": "Enviar ahora",
+    "capturedAt": "Tomada el {{when}}",
+    "offlineHelp": "Se enviarán solas cuando vuelva la conexión. No borre los datos de la app.",
+    "retryHelp": "Si no se envían, pulse «Enviar ahora»."
   }
 }

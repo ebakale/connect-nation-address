@@ -156,22 +156,27 @@ export function FieldAgentGuide() {
           
           <h3 className="font-semibold mt-4">{t('guides.fieldAgent.offlineCapabilities')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('guides.fieldAgent.captureAddressesWithGpsAnd')}</li>
-            <li>{t('guides.fieldAgent.dataIsSavedLocallyOn')}</li>
-            <li>{t('guides.fieldAgent.viewPreviouslyCapturedDrafts')}</li>
-            <li>{t('guides.fieldAgent.editPendingSubmissions')}</li>
+            <li>{t('guides.fieldAgent.offCan1')}</li>
+            <li>{t('guides.fieldAgent.offCan2')}</li>
+            <li>{t('guides.fieldAgent.offCan3')}</li>
+          </ul>
+
+          <h3 className="font-semibold mt-4">{t('guides.fieldAgent.offCannotTitle')}</h3>
+          <ul className="list-disc list-inside space-y-1 ml-4">
+            <li>{t('guides.fieldAgent.offCannot1')}</li>
+            <li>{t('guides.fieldAgent.offCannot2')}</li>
+            <li>{t('guides.fieldAgent.offCannot3')}</li>
           </ul>
 
           <h3 className="font-semibold mt-4">{t('guides.fieldAgent.syncingWhenBackOnline')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('guides.fieldAgent.appAutomaticallyDetectsWhenConnection')}</li>
-            <li>{t('guides.fieldAgent.syncButtonAppearsClickTo')}</li>
-            <li>{t('guides.fieldAgent.progressIndicatorShowsUploadStatus')}</li>
-            <li>{t('guides.fieldAgent.successfulUploadsAreMarkedWith')}</li>
+            <li>{t('guides.fieldAgent.offSync1')}</li>
+            <li>{t('guides.fieldAgent.offSync2')}</li>
+            <li>{t('guides.fieldAgent.offSync3')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>{t('guides.fieldAgent.tip')}</strong>{' '}{t('guides.fieldAgent.alwaysSyncYourDataAt')}</p>
+            <p className="text-sm"><strong>{t('guides.fieldAgent.tip')}</strong>{' '}{t('guides.fieldAgent.offTip')}</p>
           </div>
         </div>
       </Card>

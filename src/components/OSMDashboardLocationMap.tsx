@@ -283,7 +283,7 @@ const OSMDashboardLocationMap: React.FC<OSMDashboardLocationMapProps> = ({
           >
             <TileLayer
               attribution={tileLayer.attribution}
-              url={tileLayer.url}
+              url={tileLayer.url} crossOrigin={tileLayer.url.includes('openstreetmap') ? 'anonymous' : undefined}
             />
             <MapController 
               center={mapCenter} 

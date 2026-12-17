@@ -274,6 +274,17 @@
   },
   "guides": {
     "fieldAgent": {
+      "offCan1": "Prendre la position GPS et des photos et envoyer une nouvelle adresse : elle est gardée sur le téléphone et envoyée automatiquement au retour de la connexion.",
+      "offCan2": "Voir la carte des zones enregistrées auparavant avec « Enregistrer la carte de cette zone » (jusqu'au niveau des rues).",
+      "offCan3": "Voir votre position GPS sur la carte.",
+      "offCannotTitle": "Sans connexion, vous ne pouvez pas",
+      "offCannot1": "Voir de nouvelles demandes ni des données que le téléphone n'a pas chargées auparavant.",
+      "offCannot2": "Modifier ou supprimer ce que vous avez déjà envoyé.",
+      "offCannot3": "Voir les zones de la carte non enregistrées, ni zoomer au-delà du niveau des rues sauf là où vous avez déjà regardé avec une connexion.",
+      "offSync1": "Les adresses gardées sur le téléphone sont envoyées automatiquement dès le retour de la connexion.",
+      "offSync2": "En attendant, un nuage avec un nombre apparaît en haut ; ouvrez-le pour les voir ou appuyez sur « Envoyer maintenant ».",
+      "offSync3": "Chaque adresse garde sa position, sa photo et l'heure à laquelle elle a été prise.",
+      "offTip": "Avant d'aller là où il n'y a pas de réseau, ouvrez avec une connexion la page « Capturer une adresse » et la carte, et enregistrez la carte de votre zone. N'effacez pas les données de l'application tant que des adresses attendent d'être envoyées.",
       "fieldAgentUserGuide": "Guide de l'agent de terrain",
       "completeGuideForCapturingAnd": "Guide complet pour saisir et gérer les adresses sur le terrain (mis à jour déc. 2025)",
       "gettingStarted": "Premiers pas",

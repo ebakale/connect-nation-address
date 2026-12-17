@@ -2,13 +2,13 @@
 
 export const OSM_CONFIG = {
   // Default tile layer (OpenStreetMap standard)
-  tileLayer: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  tileLayer: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   
   // Alternative tile providers
   tileLayers: {
     standard: {
-      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     },
     satellite: {

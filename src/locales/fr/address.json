@@ -1608,5 +1608,17 @@
     "removeBody": "Elle n’apparaît plus ici et ne déménage plus avec vous. Son historique d’adresses reste dans le registre.",
     "removed": "{{name}} n’est plus à votre charge",
     "failed": "Cela n’a pas fonctionné. Réessayez."
+  },
+  "phoneQueue": {
+    "savedTitle": "Enregistrée sur le téléphone",
+    "savedBody": "Pas de connexion. La demande, sa position et sa photo seront envoyées automatiquement au retour de la connexion.",
+    "notSaved": "Impossible de l'enregistrer sur le téléphone. Réessayez.",
+    "queueTitle": "Pas encore envoyées",
+    "waiting_one": "{{count}} adresse attend la connexion",
+    "waiting_other": "{{count}} adresses attendent la connexion",
+    "sendNow": "Envoyer maintenant",
+    "capturedAt": "Prise le {{when}}",
+    "offlineHelp": "Elles seront envoyées automatiquement au retour de la connexion. N'effacez pas les données de l'application.",
+    "retryHelp": "Si elles ne partent pas, appuyez sur « Envoyer maintenant »."
   }
 }

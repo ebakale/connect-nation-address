@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import L from 'leaflet';
 import { OSM_CONFIG, createMarkerIcon, getMarkerColor } from '@/lib/osmConfig';
@@ -7,12 +7,17 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { MapPin, Navigation, RefreshCw, X } from 'lucide-react';
+import { CloudOff, Download, MapPin, Navigation, RefreshCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useUserRole } from '@/hooks/useUserRole';
 import { toast } from 'sonner';
 import { formatPlace } from '@/lib/addressPlace';
+import { useAuth } from '@/hooks/useAuth';
+import { useOffline } from '@/hooks/useOffline';
+import { onCaptureQueueChange, waitingCaptures } from '@/lib/captureQueue';
+import type { OfflineAddress } from '@/lib/offlineStorage';
+import { canSaveMaps, saveAreaMap, savedTileCount } from '@/lib/offlineMap';
 
 import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface FieldAddress {
@@ -66,6 +71,13 @@ const MapController: React.FC<{
   return null;
 };
 
+// Hands the Leaflet map to the page (to save the area on screen)
+const MapHandle: React.FC<{ onMap: (map: L.Map) => void }> = ({ onMap }) => {
+  const map = useMap();
+  useEffect(() => { onMap(map); }, [map, onMap]);
+  return null;
+};
+
 // Create Leaflet icon
 const createLeafletIcon = (color: string, size: number = 24) => {
   return L.icon({
@@ -90,6 +102,43 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
   const [mapCenter, setMapCenter] = useState<[number, number]>(OSM_CONFIG.defaultCenter);
   
   const isFieldAgent = role === 'field_agent';
+  const { user } = useAuth();
+  const { isOnline } = useOffline();
+
+  // Captures still on the phone, waiting for a connection (src/lib/captureQueue.ts)
+  const [onPhone, setOnPhone] = useState<OfflineAddress[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    const load = async () => setOnPhone(await waitingCaptures(user.id));
+    load();
+    return onCaptureQueueChange(load);
+  }, [user]);
+
+  // Saving the map of the area on screen, for use without a connection
+  const mapRef = useRef<L.Map | null>(null);
+  const handleMap = useCallback((map: L.Map) => { mapRef.current = map; }, []);
+  const [saving, setSaving] = useState<{ done: number; total: number } | null>(null);
+  const [savedTiles, setSavedTiles] = useState(0);
+  useEffect(() => { savedTileCount().then(setSavedTiles); }, []);
+  const saveArea = async () => {
+    const map = mapRef.current;
+    if (!map || saving) return;
+    const b = map.getBounds();
+    try {
+      const result = await saveAreaMap(
+        { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() },
+        (done, total) => setSaving({ done, total }),
+      );
+      if (result.failed) toast.warning(t('fieldMap.offlineMap.partly', { count: result.failed }));
+      else if (result.shrunk) toast.success(t('fieldMap.offlineMap.savedCentre', { km: Math.max(1, result.sideKm) }));
+      else toast.success(t('fieldMap.offlineMap.saved'));
+    } catch {
+      toast.error(t('fieldMap.offlineMap.failed'));
+    } finally {
+      setSaving(null);
+      setSavedTiles(await savedTileCount());
+    }
+  };
 
   // Get geographical scope from role metadata
   const geographicScope = (areaOfRoles(scopesByRole, FIELD_AGENT_ROLES, ['region', 'province', 'city']) ?? undefined);
@@ -188,7 +237,9 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
           errorMessage = t('fieldMap.locationTimeout');
         }
         toast.error(errorMessage);
-      }
+      },
+      // Satellite GPS also works without a connection
+      { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
     );
   };
 
@@ -282,8 +333,21 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
                 <RefreshCw className="h-4 w-4 mr-1" />
                 {t('fieldMap.refresh')}
               </Button>
+              {canSaveMaps() && (
+                <Button variant="outline" size="sm" onClick={saveArea} disabled={!isOnline || !!saving} data-testid="save-area-map">
+                  {saving ? <RefreshCw className="h-4 w-4 mr-1 animate-spin" /> : <Download className="h-4 w-4 mr-1" />}
+                  {saving ? t('fieldMap.offlineMap.saving', { done: saving.done, total: saving.total }) : t('fieldMap.offlineMap.save')}
+                </Button>
+              )}
             </div>
           </div>
+          <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
+            <CloudOff className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <span>
+              {isOnline ? t('fieldMap.offlineMap.help') : t('fieldMap.offlineMap.offlineNow')}
+              {savedTiles > 0 && <> {t('fieldMap.offlineMap.savedCount', { count: savedTiles })}</>}
+            </span>
+          </p>
         </CardContent>
       </Card>
 
@@ -297,9 +361,10 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
         >
           <TileLayer
             attribution={OSM_CONFIG.attribution}
-            url={OSM_CONFIG.tileLayer}
+            url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
           />
           <MapController center={mapCenter} userLocation={userLocation} />
+          <MapHandle onMap={handleMap} />
           
           {/* User location circle */}
           {userLocation && (
@@ -371,6 +436,18 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
               </Popup>
             </Marker>
           ))}
+          {/* Captures still on the phone */}
+          {onPhone.filter((c) => Number.isFinite(c.latitude) && Number.isFinite(c.longitude)).map((c) => (
+            <Marker key={`phone-${c.id}`} position={[c.latitude, c.longitude]} icon={createLeafletIcon('#64748b', 24)}>
+              <Popup>
+                <div className="p-1 min-w-[180px]">
+                  <p className="font-medium text-sm">{formatPlace(c)}</p>
+                  <p className="text-xs text-muted-foreground">{c.city}, {c.region}</p>
+                  <Badge variant="outline" className="mt-2">{t('fieldMap.offlineMap.notSent')}</Badge>
+                </div>
+              </Popup>
+            </Marker>
+          ))}
         </MapContainer>
 
         {/* Legend */}
@@ -396,6 +473,12 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
                   className="w-3 h-3 rounded-full bg-amber-500"
                 />
                 <span>{t('fieldMap.pending', 'Pending')}</span>
+              </div>
+            )}
+            {onPhone.length > 0 && (
+              <div className="flex items-center gap-2 text-xs">
+                <div className="w-3 h-3 rounded-full bg-slate-500" />
+                <span>{t('fieldMap.offlineMap.notSent')}</span>
               </div>
             )}
             {userLocation && (

@@ -274,6 +274,17 @@
   },
   "guides": {
     "fieldAgent": {
+      "offCan1": "Tomar la posición GPS y fotos y enviar una dirección nueva: se guarda en el teléfono y se envía sola al volver la conexión.",
+      "offCan2": "Ver el mapa de las zonas que guardó antes con «Guardar el mapa de esta zona» (hasta el nivel de las calles).",
+      "offCan3": "Ver su posición GPS en el mapa.",
+      "offCannotTitle": "Sin conexión no puede",
+      "offCannot1": "Ver solicitudes nuevas ni datos que el teléfono no haya cargado antes.",
+      "offCannot2": "Editar o borrar lo que ya envió.",
+      "offCannot3": "Ver zonas del mapa que no guardó, ni acercarse más allá del nivel de las calles salvo donde ya miró con conexión.",
+      "offSync1": "Las direcciones guardadas en el teléfono se envían solas en cuanto vuelve la conexión.",
+      "offSync2": "Mientras esperan, arriba aparece una nube con un número; ábrala para verlas o pulse «Enviar ahora».",
+      "offSync3": "Cada dirección conserva su posición, su foto y la hora en que la tomó.",
+      "offTip": "Antes de salir sin cobertura, abra con conexión la página «Capturar dirección» y el mapa, y guarde el mapa de su zona. No borre los datos de la app mientras tenga direcciones sin enviar.",
       "fieldAgentUserGuide": "Guía del agente de campo",
       "completeGuideForCapturingAnd": "Guía completa para capturar y gestionar direcciones sobre el terreno (actualizada dic. 2025)",
       "gettingStarted": "Primeros pasos",

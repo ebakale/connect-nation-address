@@ -92,7 +92,7 @@ export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
           >
             <TileLayer
               attribution={OSM_CONFIG.attribution}
-              url={OSM_CONFIG.tileLayer}
+              url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
             />
             <LocationSelector
               position={selectedPosition}

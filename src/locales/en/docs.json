@@ -274,6 +274,17 @@
   },
   "guides": {
     "fieldAgent": {
+      "offCan1": "Take the GPS position and photos and submit a new address: it is kept on the phone and sent on its own when the connection is back.",
+      "offCan2": "See the map of the areas you saved beforehand with «Save the map of this area» (down to street level).",
+      "offCan3": "See your GPS position on the map.",
+      "offCannotTitle": "Without a connection you cannot",
+      "offCannot1": "See new requests or any data the phone has not loaded before.",
+      "offCannot2": "Edit or delete what you already sent.",
+      "offCannot3": "See areas of the map you did not save, or zoom in closer than street level except where you already looked with a connection.",
+      "offSync1": "Addresses kept on the phone are sent on their own as soon as the connection is back.",
+      "offSync2": "While they wait, a cloud with a number shows at the top; open it to see them or tap «Send now».",
+      "offSync3": "Each address keeps its position, its photo and the time it was taken.",
+      "offTip": "Before going where there is no signal, open the «Capture address» page and the map with a connection, and save the map of your area. Do not clear the app's data while addresses are waiting to be sent.",
       "fieldAgentUserGuide": "Field Agent User Guide",
       "completeGuideForCapturingAnd": "Complete guide for capturing and managing addresses in the field (Updated Dec 2025)",
       "gettingStarted": "Getting Started",

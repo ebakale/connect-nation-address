@@ -1280,5 +1280,17 @@
     "removeBody": "They are no longer listed here and no longer move with you. Their address history stays in the registry.",
     "removed": "{{name}} is no longer in your care",
     "failed": "That didn't work. Please try again."
+  },
+  "phoneQueue": {
+    "savedTitle": "Saved on the phone",
+    "savedBody": "No connection. The request, its position and its photo will be sent on their own when the connection is back.",
+    "notSaved": "It could not be saved on the phone. Please try again.",
+    "queueTitle": "Not sent yet",
+    "waiting_one": "{{count}} address waiting for a connection",
+    "waiting_other": "{{count}} addresses waiting for a connection",
+    "sendNow": "Send now",
+    "capturedAt": "Taken on {{when}}",
+    "offlineHelp": "They will be sent on their own when the connection is back. Do not clear the app's data.",
+    "retryHelp": "If they are not sent, tap «Send now»."
   }
 }

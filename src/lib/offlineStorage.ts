@@ -199,22 +199,9 @@ class OfflineStorage {
   }
 
   async getUnsyncedAddresses(): Promise<OfflineAddress[]> {
-    const store = await this.getStore('addresses');
-    return new Promise((resolve, reject) => {
-      const request = store.index('synced').openCursor(IDBKeyRange.only(false));
-      const results: OfflineAddress[] = [];
-      
-      request.onsuccess = (event) => {
-        const cursor = (event.target as IDBRequest).result;
-        if (cursor) {
-          results.push(cursor.value);
-          cursor.continue();
-        } else {
-          resolve(results);
-        }
-      };
-      request.onerror = () => reject(request.error);
-    });
+    // true and false are not keys IndexedDB can look up, so the 'synced'
+    // index finds nothing: read them all and keep the unsent ones
+    return (await this.getAddresses()).filter((a) => !a.synced);
   }
 
   async markAddressSynced(id: string): Promise<void> {
@@ -256,22 +243,7 @@ class OfflineStorage {
   }
 
   async getUnsyncedIncidents(): Promise<OfflineIncident[]> {
-    const store = await this.getStore('incidents');
-    return new Promise((resolve, reject) => {
-      const request = store.index('synced').openCursor(IDBKeyRange.only(false));
-      const results: OfflineIncident[] = [];
-      
-      request.onsuccess = (event) => {
-        const cursor = (event.target as IDBRequest).result;
-        if (cursor) {
-          results.push(cursor.value);
-          cursor.continue();
-        } else {
-          resolve(results);
-        }
-      };
-      request.onerror = () => reject(request.error);
-    });
+    return (await this.getIncidents()).filter((i) => !i.synced);
   }
 
   async markIncidentSynced(id: string): Promise<void> {

@@ -100,7 +100,7 @@ export const SharedMap = ({ layers, enabled, onEnabledChange, city, focus, class
         className="h-full w-full"
         scrollWheelZoom
       >
-        <TileLayer url={OSM_CONFIG.tileLayers.standard.url} attribution={OSM_CONFIG.tileLayers.standard.attribution} />
+        <TileLayer url={OSM_CONFIG.tileLayers.standard.url} crossOrigin="anonymous" attribution={OSM_CONFIG.tileLayers.standard.attribution} />
         <ViewWatcher onView={setView} />
         {shown.map((layer, index) =>
           (results[index]?.data ?? []).map((point) => (

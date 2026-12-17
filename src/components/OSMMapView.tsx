@@ -114,7 +114,7 @@ export const OSMMapView: React.FC<OSMMapViewProps> = ({
       >
         <TileLayer
           attribution={OSM_CONFIG.attribution}
-          url={OSM_CONFIG.tileLayer}
+          url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
         />
         <MapCenterUpdater center={mapCenter} zoom={zoom} />
         

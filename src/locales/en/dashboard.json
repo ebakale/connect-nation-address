@@ -851,6 +851,7 @@
     "viewAddressesProgress": "View addresses and track your progress"
   },
   "fieldMap": {
+    "offlineMap": {"save": "Save the map of this area", "saving": "Saving the map… {{done}} of {{total}}", "saved": "Map saved. You can see it without a connection.", "partly_one": "Map saved, except {{count}} piece. Try again with a better connection.", "partly_other": "Map saved, except {{count}} pieces. Try again with a better connection.", "savedCentre": "Map saved: the centre of the screen, about {{km}} km across. For another area, move the map and tap again.", "failed": "The map could not be saved. Please try again.", "help": "Before going where there is no signal, zoom the map to your area and tap «Save the map of this area». It is saved down to street level.", "offlineNow": "No connection: the map shows only the areas saved on the phone. Your GPS position still works.", "savedCount_one": "({{count}} map piece saved).", "savedCount_other": "({{count}} map pieces saved).", "notSent": "On the phone, not sent"},
     "fieldMap": "Field Map",
     "loadingGoogleMaps": "Loading Google Maps...",
     "city": "City",

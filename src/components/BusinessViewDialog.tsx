@@ -146,7 +146,7 @@ export function BusinessViewDialog({ business, open, onOpenChange }: BusinessVie
                   >
                     <TileLayer
                       attribution={OSM_CONFIG.attribution}
-                      url={OSM_CONFIG.tileLayer}
+                      url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
                     />
                     <MapInvalidator />
                     <Marker

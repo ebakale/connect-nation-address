@@ -24,6 +24,14 @@ export const useMapProvider = (): UseMapProviderResult => {
     setIsLoading(true);
     setGoogleMapsError(null);
 
+    // Without a connection Google Maps cannot load: the OpenStreetMap map can
+    // show what was saved on the phone (src/lib/offlineMap.ts)
+    if (!navigator.onLine && !isGoogleMapsLoaded()) {
+      setProvider('osm');
+      setIsLoading(false);
+      return;
+    }
+
     // Quick check if Google Maps is already loaded
     if (isGoogleMapsLoaded()) {
       setProvider('google');

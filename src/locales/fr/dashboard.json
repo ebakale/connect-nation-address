@@ -511,6 +511,7 @@
   "manageRejectedRequests": "Réviser et gérer les demandes rejetées",
   "fieldMapNav": "Carte de Terrain",
   "fieldMap": {
+    "offlineMap": {"save": "Enregistrer la carte de cette zone", "saving": "Enregistrement de la carte… {{done}} sur {{total}}", "saved": "Carte enregistrée. Vous pourrez la voir sans connexion.", "partly_one": "Carte enregistrée, sauf {{count}} morceau. Réessayez avec une meilleure connexion.", "partly_other": "Carte enregistrée, sauf {{count}} morceaux. Réessayez avec une meilleure connexion.", "savedCentre": "Carte enregistrée : le centre de l'écran, environ {{km}} km de côté. Pour une autre zone, déplacez la carte et appuyez à nouveau.", "failed": "Impossible d'enregistrer la carte. Réessayez.", "help": "Avant d'aller là où il n'y a pas de réseau, zoomez sur votre zone et appuyez sur « Enregistrer la carte de cette zone ». Elle est enregistrée jusqu'au niveau des rues.", "offlineNow": "Pas de connexion : la carte ne montre que les zones enregistrées sur le téléphone. Votre position GPS fonctionne.", "savedCount_one": "({{count}} morceau de carte enregistré).", "savedCount_other": "({{count}} morceaux de carte enregistrés).", "notSent": "Sur le téléphone, non envoyée"},
     "fieldMap": "Carte de Terrain",
     "loadingGoogleMaps": "Chargement de Google Maps...",
     "city": "Ville",

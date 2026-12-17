@@ -36,6 +36,13 @@ El agente de campo va a los lugares: comprueba los que un revisor le pide y capt
 
 El **Mapa de Campo** muestra su zona y sus envíos pendientes.
 
+**Sin cobertura.** Antes de salir, abra con conexión la página Capturar Dirección y el Mapa de Campo, acerque el mapa a su zona y pulse «Guardar el mapa de esta zona»: se guarda hasta el nivel de las calles. Sin conexión:
+
+- Puede capturar direcciones: el GPS funciona y la solicitud, con su posición y su foto, se guarda en el teléfono y se envía sola al volver la conexión. Mientras espera, arriba aparece una nube con un número; ábrala para ver lo que falta por enviar o pulse «Enviar ahora».
+- El mapa muestra las zonas guardadas y su posición; las zonas sin guardar salen en blanco.
+- No puede registrar visitas de campo, ver solicitudes nuevas ni editar lo ya enviado.
+- No borre los datos de la app mientras tenga direcciones sin enviar.
+
 ## Registro: verificador y registrador
 
 El verificador y el registrador deciden las solicitudes de dirección de su área; el verificador también decide las verificaciones de residencia o propiedad si su rol lo incluye. El registrador, además, decide qué direcciones se publican.

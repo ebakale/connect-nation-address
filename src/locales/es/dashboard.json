@@ -511,6 +511,7 @@
   "manageRejectedRequests": "Revisar y gestionar solicitudes rechazadas",
   "fieldMapNav": "Mapa de Campo",
   "fieldMap": {
+    "offlineMap": {"save": "Guardar el mapa de esta zona", "saving": "Guardando el mapa… {{done}} de {{total}}", "saved": "Mapa guardado. Podrá verlo sin conexión.", "partly_one": "Mapa guardado, salvo {{count}} trozo. Vuelva a intentarlo con mejor conexión.", "partly_other": "Mapa guardado, salvo {{count}} trozos. Vuelva a intentarlo con mejor conexión.", "savedCentre": "Mapa guardado: el centro de la pantalla, unos {{km}} km de lado. Para otra zona, mueva el mapa y vuelva a pulsar.", "failed": "No se ha podido guardar el mapa. Inténtelo de nuevo.", "help": "Antes de salir sin cobertura, acerque el mapa a su zona y pulse «Guardar el mapa de esta zona». Se guarda hasta el nivel de las calles.", "offlineNow": "Sin conexión: el mapa muestra solo las zonas guardadas en el teléfono. Su posición GPS sí funciona.", "savedCount_one": "({{count}} trozo de mapa guardado).", "savedCount_other": "({{count}} trozos de mapa guardados).", "notSent": "En el teléfono, sin enviar"},
     "fieldMap": "Mapa de Campo",
     "loadingGoogleMaps": "Cargando Google Maps...",
     "city": "Ciudad",
