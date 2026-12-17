@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { CloudOff, Download, MapPin, Navigation, RefreshCw, X } from 'lucide-react';
+import { MapPin, Navigation, RefreshCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -17,7 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useOffline } from '@/hooks/useOffline';
 import { onCaptureQueueChange, waitingCaptures } from '@/lib/captureQueue';
 import type { OfflineAddress } from '@/lib/offlineStorage';
-import { canSaveMaps, saveAreaMap, savedTileCount } from '@/lib/offlineMap';
+import { useSaveAreaMap } from '@/components/SaveAreaMap';
 
 import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface FieldAddress {
@@ -117,28 +117,10 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
   // Saving the map of the area on screen, for use without a connection
   const mapRef = useRef<L.Map | null>(null);
   const handleMap = useCallback((map: L.Map) => { mapRef.current = map; }, []);
-  const [saving, setSaving] = useState<{ done: number; total: number } | null>(null);
-  const [savedTiles, setSavedTiles] = useState(0);
-  useEffect(() => { savedTileCount().then(setSavedTiles); }, []);
-  const saveArea = async () => {
-    const map = mapRef.current;
-    if (!map || saving) return;
-    const b = map.getBounds();
-    try {
-      const result = await saveAreaMap(
-        { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() },
-        (done, total) => setSaving({ done, total }),
-      );
-      if (result.failed) toast.warning(t('fieldMap.offlineMap.partly', { count: result.failed }));
-      else if (result.shrunk) toast.success(t('fieldMap.offlineMap.savedCentre', { km: Math.max(1, result.sideKm) }));
-      else toast.success(t('fieldMap.offlineMap.saved'));
-    } catch {
-      toast.error(t('fieldMap.offlineMap.failed'));
-    } finally {
-      setSaving(null);
-      setSavedTiles(await savedTileCount());
-    }
-  };
+  const { saveButton, helpLine } = useSaveAreaMap(() => {
+    const b = mapRef.current?.getBounds();
+    return b ? { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() } : null;
+  });
 
   // Get geographical scope from role metadata
   const geographicScope = (areaOfRoles(scopesByRole, FIELD_AGENT_ROLES, ['region', 'province', 'city']) ?? undefined);
@@ -333,21 +315,10 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
                 <RefreshCw className="h-4 w-4 mr-1" />
                 {t('fieldMap.refresh')}
               </Button>
-              {canSaveMaps() && (
-                <Button variant="outline" size="sm" onClick={saveArea} disabled={!isOnline || !!saving} data-testid="save-area-map">
-                  {saving ? <RefreshCw className="h-4 w-4 mr-1 animate-spin" /> : <Download className="h-4 w-4 mr-1" />}
-                  {saving ? t('fieldMap.offlineMap.saving', { done: saving.done, total: saving.total }) : t('fieldMap.offlineMap.save')}
-                </Button>
-              )}
+              {saveButton}
             </div>
           </div>
-          <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
-            <CloudOff className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>
-              {isOnline ? t('fieldMap.offlineMap.help') : t('fieldMap.offlineMap.offlineNow')}
-              {savedTiles > 0 && <> {t('fieldMap.offlineMap.savedCount', { count: savedTiles })}</>}
-            </span>
-          </p>
+          {helpLine}
         </CardContent>
       </Card>
 

@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { Loader } from '@googlemaps/js-api-loader';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { useSaveAreaMap } from '@/components/SaveAreaMap';
 
 import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface FieldAddress {
@@ -53,6 +54,12 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
   // 'missing' only when the server answered without a key; a failed request is not that
   const [keyProblem, setKeyProblem] = useState<'missing' | 'unreachable' | null>(null);
   const markers = useRef<google.maps.Marker[]>([]);
+  const { saveButton, helpLine } = useSaveAreaMap(() => {
+    const b = map.current?.getBounds();
+    if (!b) return null;
+    const ne = b.getNorthEast(), sw = b.getSouthWest();
+    return { south: sw.lat(), west: sw.lng(), north: ne.lat(), east: ne.lng() };
+  });
 
   // Get geographical scope from role metadata
   const geographicScope = (areaOfRoles(scopesByRole, FIELD_AGENT_ROLES, ['region', 'province', 'city']) ?? undefined);
@@ -487,7 +494,9 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
               <Target className="h-4 w-4" />
               {t('dashboard:fieldMap.refresh')}
             </Button>
+            {saveButton}
           </div>
+          {helpLine}
         </CardContent>
       </Card>
 
