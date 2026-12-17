@@ -53,6 +53,13 @@ export const useMapProvider = (): UseMapProviderResult => {
   }, []);
 
   useEffect(() => {
+    // Without a connection, OpenStreetMap even if Google Maps loaded earlier:
+    // its map needs the network (the field map also switches on its own, UniversalFieldMap)
+    if (!navigator.onLine) {
+      setProvider('osm');
+      setIsLoading(false);
+      return;
+    }
     // Check if Google Maps is already loaded
     if (isGoogleMapsLoaded()) {
       setProvider('google');

@@ -50,6 +50,8 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
   const [userLocation, setUserLocation] = useState<{lat: number, lng: number} | null>(null);
   const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>("");
   const [isApiReady, setIsApiReady] = useState(false);
+  // 'missing' only when the server answered without a key; a failed request is not that
+  const [keyProblem, setKeyProblem] = useState<'missing' | 'unreachable' | null>(null);
   const markers = useRef<google.maps.Marker[]>([]);
 
   // Get geographical scope from role metadata
@@ -59,10 +61,16 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
     try {
       const { data, error } = await supabase.functions.invoke('get-google-maps-token');
       if (error) throw error;
+      if (!data?.apiKey) {
+        setKeyProblem('missing');
+        return;
+      }
       setGoogleMapsApiKey(data.apiKey);
       setIsApiReady(true);
+      setKeyProblem(null);
     } catch (error) {
       console.error('Error fetching Google Maps API key:', error);
+      setKeyProblem('unreachable');
       toast.error(t('dashboard:fieldMap.failedToLoadMap'));
     }
   };
@@ -413,12 +421,17 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
         </div>
       </div>
 
-      {!isApiReady && (
+      {!isApiReady && keyProblem === 'missing' && (
         <Alert>
           <AlertTitle>{t('dashboard:fieldMap.mapNotConfigured')}</AlertTitle>
           <AlertDescription>
             {t('dashboard:fieldMap.addGoogleMapsApiKey')}
           </AlertDescription>
+        </Alert>
+      )}
+      {!isApiReady && keyProblem === 'unreachable' && (
+        <Alert>
+          <AlertTitle>{t('dashboard:fieldMap.failedToLoadMap')}</AlertTitle>
         </Alert>
       )}
 

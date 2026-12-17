@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useMapProvider } from '@/hooks/useMapProvider';
+import { useOffline } from '@/hooks/useOffline';
 import { OSMFieldMap } from '@/components/OSMFieldMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,11 @@ export const UniversalFieldMap: React.FC<UniversalFieldMapProps> = ({ onClose })
   const { t } = useTranslation('dashboard');
   const { provider, googleMapsError, isLoading, retryGoogleMaps } = useMapProvider();
   const [forceOSM, setForceOSM] = useState(false);
+  const { isOnline } = useOffline();
+
+  // Without a connection Google Maps can neither get its key nor its map:
+  // the OpenStreetMap map shows the areas saved on the phone (src/lib/offlineMap.ts)
+  if (!isOnline) return <OSMFieldMap onClose={onClose} />;
 
   // Show loading state
   if (isLoading) {
