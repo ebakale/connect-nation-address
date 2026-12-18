@@ -19,7 +19,7 @@ export const CitizenBottomNav = () => {
   return (
     <nav
       aria-label={t('navigation.menu')}
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-white pb-[env(safe-area-inset-bottom)]"
     >
       <div className="mx-auto grid h-16 max-w-2xl grid-cols-4">
         {TABS.map(({ to, icon: Icon, key }) => {

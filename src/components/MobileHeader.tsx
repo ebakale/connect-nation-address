@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Shield, LogOut, User, ArrowLeft } from 'lucide-react';
+import { useOffline } from '@/hooks/useOffline';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { useTranslation } from 'react-i18next';
 
@@ -27,6 +28,7 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
   rightContent,
 }) => {
   const { t } = useTranslation('common');
+  const { isOffline } = useOffline();
   return (
     // Navy with a gold edge, like the public website's top bar
     <header className="sticky top-safe z-40 border-b-2 border-site-gold bg-site-ink text-white">
@@ -56,7 +58,8 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({
 
         {/* Right: Status + Auth */}
         <div className="flex items-center gap-2 shrink-0">
-          <OfflineIndicator />
+          {/* On a phone the header has room for the title: the connection shows only when it is lost */}
+          {isOffline ? <OfflineIndicator /> : <span className="hidden sm:block"><OfflineIndicator /></span>}
           <Badge variant="success" className="hidden sm:flex text-[10px] px-1.5 py-0.5">
             <Shield className="h-2.5 w-2.5 mr-0.5" />
             Secure

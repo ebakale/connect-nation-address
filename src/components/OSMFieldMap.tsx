@@ -307,7 +307,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
                 </Label>
               </div>
             )}
-            <div className="flex gap-2 ml-auto">
+            <div className="flex flex-wrap gap-2 ml-auto">
               <Button variant="outline" size="sm" onClick={getCurrentLocation}>
                 <Navigation className="h-4 w-4 mr-1" />
                 {t('fieldMap.myLocation')}

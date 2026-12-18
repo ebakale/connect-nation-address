@@ -21,7 +21,7 @@ import { PeopleInMyCare } from '@/components/PeopleInMyCare';
 import MyBusinesses from '@/pages/MyBusinesses';
 import type { CitizenAddress } from '@/types/car';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
-import { statusLabel, toMapAddress } from './helpers';
+import { kindLabel, statusLabel, toMapAddress } from './helpers';
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 
@@ -89,7 +89,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
           <section className="space-y-2">
             <SectionTitle>{t('citizenApp.otherAddresses')}</SectionTitle>
             {app.secondaryAddresses.map((a) => (
-              <AddressCard key={a.id} address={a} kind={statusLabel(a.address_kind)} />
+              <AddressCard key={a.id} address={a} kind={kindLabel(a.address_kind)} />
             ))}
             <ActionRow icon={Plus} title={t('citizenApp.addAddress')} hint={t('citizenApp.addAddressHint')} onClick={() => setAddOpen(true)} />
           </section>

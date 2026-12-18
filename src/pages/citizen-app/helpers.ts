@@ -1,4 +1,5 @@
 // Plain helpers shared by the citizen app's tabs.
+import i18n from '@/i18n/config';
 import type { CitizenAddress } from '@/types/car';
 import { formatPlace, type AddressParts } from '@/lib/addressPlace';
 
@@ -26,5 +27,12 @@ export const toMapAddress = (a: CitizenAddress): MapAddress | null =>
     : null;
 
 /** "SELF_DECLARED" → "Self declared" */
+const plain = (value: string) => value.charAt(0) + value.slice(1).toLowerCase().replace(/_/g, ' ');
+
+/** A citizen address's status (CONFIRMED, SELF_DECLARED…) in the reader's language. */
 export const statusLabel = (status: string | null | undefined) =>
-  status ? status.charAt(0) + status.slice(1).toLowerCase().replace(/_/g, ' ') : '';
+  status ? i18n.t(`address:citizenStatus.${status.toLowerCase()}`, { defaultValue: plain(status) }) : '';
+
+/** A citizen address's kind (PRIMARY, SECONDARY) in the reader's language. */
+export const kindLabel = (kind: string | null | undefined) =>
+  kind ? i18n.t(`address:kind.${kind.toLowerCase()}`, { defaultValue: plain(kind) }) : '';

@@ -20,6 +20,7 @@ import {
 import { useAddresses } from '@/hooks/useAddresses';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { isInEquatorialGuinea } from '@/lib/countryArea';
 import GoogleMapsDirectionsView from './GoogleMapsDirectionsView';
 import { formatPlace } from '@/lib/addressPlace';
 
@@ -80,6 +81,12 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
           lat: position.coords.latitude,
           lng: position.coords.longitude
         };
+        // No route from outside the country (a phone simulator's default is in the USA)
+        if (!isInEquatorialGuinea(coords)) {
+          setLocationError(t('common:directions.outsideCountry'));
+          setIsGettingLocation(false);
+          return;
+        }
         setCurrentLocation(coords);
         setIsGettingLocation(false);
         toast({

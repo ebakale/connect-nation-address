@@ -500,7 +500,7 @@ const UserManager: React.FC = () => {
                 className="pl-10"
               />
             </div>
-            <div className="flex gap-2 sm:gap-4">
+            <div className="flex flex-wrap gap-2 sm:gap-4">
               <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
                 <DialogTrigger asChild>
                   <Button className="flex items-center gap-2 flex-1 sm:flex-none">

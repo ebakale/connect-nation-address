@@ -320,7 +320,7 @@ export const ResidencyVerificationManager = () => {
       </div>
 
       {/* Filters */}
-      <div className="flex gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="flex-1">
           <Label htmlFor="search">{t('common:buttons.search')}</Label>
           <div className="relative">
@@ -337,7 +337,7 @@ export const ResidencyVerificationManager = () => {
         <div>
           <Label htmlFor="statusFilter">{t('admin:statusFilter')}</Label>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-full sm:w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

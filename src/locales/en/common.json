@@ -765,6 +765,7 @@
     "unableToLoadMaps": "Unable to Load Maps",
     "mapsLoadError": "Google Maps could not be loaded. Please try again later.",
     "geolocationNotSupported": "Geolocation is not supported",
+    "outsideCountry": "Your current location is outside Equatorial Guinea, so no route can be drawn from it. Check that location services are on, or get directions from an address code.",
     "locationAccessDenied": "Could not get your location. Please enable location access.",
     "routeTimedOut": "Route calculation timed out. Please try again.",
     "errorNoRoute": "No route found between these locations",

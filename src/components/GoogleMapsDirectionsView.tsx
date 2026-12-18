@@ -20,6 +20,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { isInEquatorialGuinea } from '@/lib/countryArea';
 import { loadGoogleMaps, isGoogleMapsLoaded } from '@/services/googleMapsService';
 
 interface SearchResult {
@@ -103,17 +104,22 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        setUserLocation({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        });
+        const here = { lat: position.coords.latitude, lng: position.coords.longitude };
+        // A position outside the country (a phone simulator's default is in the
+        // USA) gives no route: say so instead of drawing the map from there
+        if (!isInEquatorialGuinea(here)) {
+          setError(t('directions.outsideCountry'));
+          setIsLoadingLocation(false);
+          return;
+        }
+        setUserLocation(here);
         setIsLoadingLocation(false);
       },
       (err) => {
         setError(t('directions.locationAccessDenied'));
         setIsLoadingLocation(false);
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   }, [providedOrigin]);
 

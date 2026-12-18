@@ -765,6 +765,7 @@
     "unableToLoadMaps": "No se pudo cargar el mapa",
     "mapsLoadError": "No se pudo cargar Google Maps. Por favor, inténtalo de nuevo más tarde.",
     "geolocationNotSupported": "La geolocalización no es compatible",
+    "outsideCountry": "Su ubicación actual está fuera de Guinea Ecuatorial, así que no se puede trazar una ruta desde ahí. Compruebe que la ubicación está activada, o pida la ruta desde un código de dirección.",
     "locationAccessDenied": "No se pudo obtener tu ubicación. Por favor, habilita el acceso a la ubicación.",
     "routeTimedOut": "El cálculo de la ruta expiró. Por favor, inténtalo de nuevo.",
     "errorNoRoute": "No se encontró ruta entre estas ubicaciones",

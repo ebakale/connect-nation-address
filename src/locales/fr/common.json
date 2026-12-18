@@ -766,6 +766,7 @@
     "unableToLoadMaps": "Impossible de charger la carte",
     "mapsLoadError": "Google Maps n'a pas pu être chargé. Veuillez réessayer plus tard.",
     "geolocationNotSupported": "La géolocalisation n'est pas prise en charge",
+    "outsideCountry": "Votre position actuelle est hors de Guinée équatoriale, donc aucun itinéraire ne peut être tracé depuis là. Vérifiez que la localisation est activée, ou demandez l'itinéraire depuis un code d'adresse.",
     "locationAccessDenied": "Impossible d'obtenir votre position. Veuillez activer l'accès à la localisation.",
     "routeTimedOut": "Le calcul de l'itinéraire a expiré. Veuillez réessayer.",
     "errorNoRoute": "Aucun itinéraire trouvé entre ces emplacements",
