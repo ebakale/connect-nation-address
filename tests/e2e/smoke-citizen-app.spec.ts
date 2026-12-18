@@ -42,7 +42,8 @@ test.describe('Smoke: citizen app', () => {
     await expect(page.getByRole('button', { name: /Request a pickup/ })).toBeVisible();
 
     await tabs(page).getByRole('link', { name: 'Account', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+    // The header has a sign-out button of its own, so look for the one on the Account page
+    await expect(page.getByRole('main').getByRole('button', { name: 'Sign out' })).toBeVisible();
 
     await page.goBack();
     await expect(page).toHaveURL(/\/citizen\/deliveries$/);

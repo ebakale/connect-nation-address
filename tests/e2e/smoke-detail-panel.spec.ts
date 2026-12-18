@@ -85,6 +85,8 @@ test.describe('Smoke: detail panel', () => {
     await page.goto('/postal?tab=overview');
     await page.getByText('ORD-0001').click();
     await expect(panel(page)).toBeVisible();
+    // Wait until the panel has finished opening, or Escape can arrive too early
+    await expect(panel(page).getByRole('button', { name: 'Close' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(panel(page)).toHaveCount(0);
     await expect(page).not.toHaveURL(/order=/);
