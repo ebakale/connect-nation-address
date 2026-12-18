@@ -30,6 +30,12 @@ Each command builds the web app for that app and copies it into the Android and 
 
 Both apps share one Android and one iOS project, which hold the web app of whichever was built last. A native build stops with "The web app in this project is …" if it holds the other app's, so build and package one app at a time.
 
+## Working without a connection
+
+- **Captures** wait on the phone and are sent when the connection returns (`src/lib/captureQueue.ts`).
+- **The saved map** («Guardar el mapa de esta zona» on the field map) is kept on the phone and shown by the maps themselves (`src/components/map/OfflineTileLayer.tsx`), not by the service worker. iOS runs no service worker inside the app, so this is what makes the saved map work there. Tiles go into the Cache API, or into IndexedDB where the Cache API is missing (`src/lib/offlineMap.ts`).
+- To test on a phone: save an area with a connection, turn on airplane mode, open the field map and move around the saved area.
+
 ## Where each setting lives
 
 The IDs and names must agree in four places:

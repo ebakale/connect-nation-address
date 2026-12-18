@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
-import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
+import { MapContainer, Marker, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
+import { OfflineTileLayer } from '@/components/map/OfflineTileLayer';
 import { OSM_CONFIG, createMarkerIcon } from '@/lib/osmConfig';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -90,10 +91,7 @@ export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
             style={{ height: '100%', width: '100%' }}
             className="z-0"
           >
-            <TileLayer
-              attribution={OSM_CONFIG.attribution}
-              url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
-            />
+            <OfflineTileLayer attribution={OSM_CONFIG.attribution} url={OSM_CONFIG.tileLayer} />
             <LocationSelector
               position={selectedPosition}
               onPositionChange={setSelectedPosition}

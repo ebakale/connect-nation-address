@@ -438,8 +438,9 @@ class OfflineStorage {
     });
   }
 
-  // Offline Map Tiles
-  async saveMapTile(tileKey: string, tileData: Blob): Promise<void> {
+  // Offline map tiles, where the Cache API is missing (src/lib/offlineMap.ts).
+  // Saved as bytes: older iOS web views fail to store Blobs in IndexedDB.
+  async saveMapTile(tileKey: string, tileData: Blob | ArrayBuffer): Promise<void> {
     const store = await this.getStore('offlineMaps', 'readwrite');
     return new Promise((resolve, reject) => {
       const request = store.put({ tileKey, tileData, cached_at: new Date().toISOString() });
@@ -453,9 +454,27 @@ class OfflineStorage {
     return new Promise((resolve, reject) => {
       const request = store.get(tileKey);
       request.onsuccess = () => {
-        const result = request.result;
-        resolve(result ? result.tileData : null);
+        const data = request.result?.tileData;
+        resolve(data ? (data instanceof Blob ? data : new Blob([data], { type: 'image/png' })) : null);
       };
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async hasMapTile(tileKey: string): Promise<boolean> {
+    const store = await this.getStore('offlineMaps');
+    return new Promise((resolve, reject) => {
+      const request = store.count(tileKey);
+      request.onsuccess = () => resolve(request.result > 0);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async countMapTiles(): Promise<number> {
+    const store = await this.getStore('offlineMaps');
+    return new Promise((resolve, reject) => {
+      const request = store.count();
+      request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
   }

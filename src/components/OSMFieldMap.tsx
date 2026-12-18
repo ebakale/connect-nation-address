@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
+import { MapContainer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import L from 'leaflet';
+import { OfflineTileLayer } from '@/components/map/OfflineTileLayer';
 import { OSM_CONFIG, createMarkerIcon, getMarkerColor } from '@/lib/osmConfig';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -330,10 +331,7 @@ export const OSMFieldMap: React.FC<OSMFieldMapProps> = ({ onClose }) => {
           style={{ height: '100%', width: '100%' }}
           className="z-0"
         >
-          <TileLayer
-            attribution={OSM_CONFIG.attribution}
-            url={OSM_CONFIG.tileLayer} crossOrigin="anonymous"
-          />
+          <OfflineTileLayer attribution={OSM_CONFIG.attribution} url={OSM_CONFIG.tileLayer} />
           <MapController center={mapCenter} userLocation={userLocation} />
           <MapHandle onMap={handleMap} />
           
