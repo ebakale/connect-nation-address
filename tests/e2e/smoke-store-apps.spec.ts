@@ -32,8 +32,20 @@ test.describe('Smoke: ConEG, the citizen app', () => {
     test.skip((await servedApp(request)) !== 'citizen', 'needs the citizen build');
   });
 
-  test('opens on the citizen app instead of the public website', async ({ page }) => {
+  test('signed out, opens on the website\'s home page, and search and tracking need no account', async ({ page }) => {
     await signedOut(page);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Find an address' }).first()).toBeVisible();
+    await page.goto('/search');
+    await expect(page).toHaveURL(/\/search$/);
+    await expect(page.getByRole('main')).toBeVisible();
+    await page.goto('/track');
+    await expect(page).toHaveURL(/\/track$/);
+  });
+
+  test('signed in, opens on the citizen app', async ({ page }) => {
+    await signInAs(page, ['citizen']);
     await page.goto('/');
     await expect(page).toHaveURL(/\/citizen/);
   });
@@ -61,15 +73,26 @@ test.describe('Smoke: ConEG Staff', () => {
     test.skip((await servedApp(request)) !== 'staff', 'needs the staff build');
   });
 
-  test('opens on sign-in, with no sign-up and nothing to go back to', async ({ page }) => {
+  test('signed out, opens on the website\'s home page; search and tracking need no account', async ({ page }) => {
     await signedOut(page);
     await page.goto('/');
-    await expect(page).toHaveURL(/\/auth$/);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('main').getByRole('link', { name: 'Find an address' }).first()).toBeVisible();
+    await page.goto('/search');
+    await expect(page).toHaveURL(/\/search$/);
+    await page.goto('/track');
+    await expect(page).toHaveURL(/\/track$/);
+  });
+
+  test('sign-in has no sign-up, and goes back to the home page', async ({ page }) => {
+    await signedOut(page);
+    await page.goto('/auth');
     await expect(page.getByRole('tab', { name: 'Sign In' })).toHaveCount(0);
     await expect(page.getByRole('tab', { name: 'Sign Up' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Back' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'ConEG Staff', level: 1 })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign In', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('staff land on their work', async ({ page }) => {

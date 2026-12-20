@@ -105,10 +105,17 @@ const ProtectedRoute = ({ children, roles }: { children: React.ReactNode; roles?
 const staffPage = (page: React.ReactNode) =>
   isCitizenApp ? <OtherAppNotice belongsTo="staff" /> : page;
 
-// The public website's pages exist only in the web build: the phone apps open
-// their own start page instead. ConEG Staff lets only staff into the citizen
-// pages (src/lib/appTarget.ts).
-const sitePage = (page: React.ReactNode) => (isCitizenApp || isStaffApp ? <Navigate to={startPath()} replace /> : page);
+// The public website's pages are the same in the phone apps: anyone can search
+// an address, track a package or report an emergency without signing in.
+// Only the home page differs: in an app, someone signed in opens on their own
+// start page (src/lib/appTarget.ts). ConEG Staff lets only staff into the
+// citizen pages.
+const AppHome = () => {
+  const { isAuthenticated, loading } = useUnifiedAuth();
+  if (loading) return <RouteLoading />;
+  return isAuthenticated ? <Navigate to={startPath()} replace /> : <HomePage />;
+};
+const homePage = isCitizenApp || isStaffApp ? <AppHome /> : <HomePage />;
 const citizenApp = isStaffApp ? <StaffAppGate><CitizenApp /></StaffAppGate> : <CitizenApp />;
 
 // Routes component that can use hooks safely
@@ -117,11 +124,11 @@ const AppRoutes = () => {
     <div className="w-full max-w-full overflow-x-hidden">
       <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={sitePage(<HomePage />)} />
-        <Route path="/about" element={sitePage(<AboutPage />)} />
-        <Route path="/search" element={sitePage(<SearchPage />)} />
-        <Route path="/emergency" element={sitePage(<EmergencyPage />)} />
-        <Route path="/help" element={sitePage(<HelpPage />)} />
+        <Route path="/" element={homePage} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/emergency" element={<EmergencyPage />} />
+        <Route path="/help" element={<HelpPage />} />
         <Route path="/auth" element={<UnifiedAuth />} />
         {/* Old module-picker page (made-up figures): signed-in users land on the dashboard instead */}
         <Route path="/portal" element={<Navigate to="/dashboard" replace />} />

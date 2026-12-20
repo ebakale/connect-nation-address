@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { isCitizenApp, isStaffApp, startPath } from '@/lib/appTarget';
 import { cn } from '@/lib/utils';
 import { SUPPORT_EMAIL } from '@/lib/contact';
 import { EMERGENCY_NUMBERS, EMERGENCY_SERVICES } from '@/lib/emergencyNumbers';
@@ -109,8 +110,9 @@ const NavBar = () => {
   const location = useLocation();
   useEffect(() => setOpen(false), [location.pathname]);
 
+  // Signed in: the website's dashboard, or the phone app's own start page
   const signIn = user
-    ? { to: '/dashboard', label: t('site.nav.myAccount') }
+    ? { to: isCitizenApp || isStaffApp ? startPath() : '/dashboard', label: t('site.nav.myAccount') }
     : { to: '/auth', label: t('site.nav.signIn') };
 
   return (

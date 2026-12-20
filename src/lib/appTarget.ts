@@ -4,9 +4,11 @@
  * - `web`: the website, with the public pages, the citizen app and staff
  *   work in one place. This is the default build (`npm run build`).
  * - `citizen`: the ConEG phone app for the public (store ID gq.coneg.app).
- *   It opens on the citizen app and has no staff pages.
- * - `staff`: the ConEG Staff phone app (store ID gq.coneg.staff). It opens
- *   on staff work, and people without staff roles are sent to ConEG.
+ *   It has the website's public pages and opens on its home page; signed
+ *   in, it opens on the citizen app. It has no staff pages.
+ * - `staff`: the ConEG Staff phone app (store ID gq.coneg.staff). It has the
+ *   website's public pages and opens on its home page; signed in, on staff
+ *   work. People without staff roles are sent to ConEG.
  *
  * Set at build time with VITE_APP_TARGET; `npm run app:citizen` and
  * `npm run app:staff` (scripts/build-app.mjs) set it for the phone apps.

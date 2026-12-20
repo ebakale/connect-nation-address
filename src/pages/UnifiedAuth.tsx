@@ -166,8 +166,8 @@ const UnifiedAuth = () => {
       {/* Header */}
       <header className="bg-site-ink text-white py-3 px-4 sm:px-6">
         <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
-          {/* The website links home; ConEG Staff starts here, so there is nothing to go back to */}
-          {isStaffApp ? <span /> : isCitizenApp ? (
+          {/* The website links home; the phone apps go back to their public home page */}
+          {isCitizenApp || isStaffApp ? (
           <Button
             variant="ghost"
             size="sm"

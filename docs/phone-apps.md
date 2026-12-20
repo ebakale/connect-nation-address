@@ -4,12 +4,14 @@ ConEG is published as two apps, built from this one project:
 
 | App | For | Store ID | Opens on |
 | --- | --- | --- | --- |
-| **ConEG** | the public | `gq.coneg.app` | the citizen app (`/citizen`) |
-| **ConEG Staff** | staff | `gq.coneg.staff` | sign-in, then the person's work |
+| **ConEG** | the public | `gq.coneg.app` | the website's home page; signed in, the citizen app (`/citizen`) |
+| **ConEG Staff** | staff | `gq.coneg.staff` | the website's home page; signed in, the person's work |
 
 The website (`npm run build`) stays as it is, with the public pages, the citizen app and staff work in one place.
 
 ## What differs between the apps
+
+- **Both apps** have the website's public pages: home, about, help, address search, delivery tracking and emergency reporting. Anyone can search an address or track a package without signing in.
 
 - **ConEG** has no staff pages. A staff link opened there says that staff work is in ConEG Staff. Staff who sign in to ConEG land on the citizen app.
 - **ConEG Staff** only signs in: there is no sign-up, because an administrator gives staff their roles. Someone without a staff role is told to use ConEG. Staff can still open the citizen pages, for their own addresses.
