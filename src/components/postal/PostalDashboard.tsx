@@ -33,10 +33,16 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
     isPostalClerk, isPostalAgent, isPostalDispatcher, isPostalSupervisor, isAdmin,
     canCreateOrders, canSeeAssignments, canViewReports 
   } = usePostalRole();
-  const { stats: globalStats } = useDeliveryOrders();
+  const { stats: globalStats, fetchStats } = useDeliveryOrders();
   
   const [showNewOrderForm, setShowNewOrderForm] = useState(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
+  // Orders may have been added, or their postage taken: load the list and figures again
+  const [reloadKey, setReloadKey] = useState(0);
+  const reloadOrders = () => {
+    setReloadKey((key) => key + 1);
+    fetchStats();
+  };
 
   const globalStatCards = [
     { key: 'pendingIntake', icon: Clock, value: globalStats?.pending_intake || 0, color: 'text-warning' },
@@ -105,7 +111,7 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
 
         {!agentOnly && (
           <TabsContent value="overview" className="space-y-4">
-            <DeliveryOrdersList />
+            <DeliveryOrdersList reloadKey={reloadKey} />
           </TabsContent>
         )}
 
@@ -194,14 +200,14 @@ export const PostalDashboard = ({ tab }: PostalDashboardProps) => {
       {showNewOrderForm && (
         <DeliveryOrderForm 
           open={showNewOrderForm} 
-          onClose={() => setShowNewOrderForm(false)} 
+          onClose={() => { setShowNewOrderForm(false); reloadOrders(); }} 
         />
       )}
 
       {showBulkImport && (
         <BulkImportDialog
           open={showBulkImport}
-          onClose={() => setShowBulkImport(false)}
+          onClose={() => { setShowBulkImport(false); reloadOrders(); }}
         />
       )}
     </div>

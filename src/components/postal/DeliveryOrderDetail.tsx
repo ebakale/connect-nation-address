@@ -364,7 +364,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
               )}
             </div>
             {/* Postage is taken by counter staff (from the sender, or from the recipient on collection) */}
-            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && !order.international_item && <OrderPostage order={order} onPaidChange={setPostagePaid} />}
+            {(isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin) && !order.international_item && <OrderPostage order={order} onPaidChange={setPostagePaid} onTaken={onOrderUpdated} />}
           </div>
 
           {/* COD Information */}

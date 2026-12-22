@@ -22,9 +22,11 @@ interface OrderPostageProps {
   agent?: boolean;
   /** Told whether the postage is paid, whenever that is known or changes */
   onPaidChange?: (paid: boolean) => void;
+  /** Called once a payment has just been taken here, e.g. to reload a list */
+  onTaken?: () => void;
 }
 
-export const OrderPostage = ({ order, agent = false, onPaidChange }: OrderPostageProps) => {
+export const OrderPostage = ({ order, agent = false, onPaidChange, onTaken }: OrderPostageProps) => {
   const { t, i18n } = useTranslation('postal');
   const { payment, loaded, refresh } = useOrderPostage(order.id);
   const printReceipt = useReceiptPrinter();
@@ -81,7 +83,7 @@ export const OrderPostage = ({ order, agent = false, onPaidChange }: OrderPostag
           defaultPayer={byRecipient ? order.recipient_name : order.sender_name}
           allowWaive={!agent}
           take={(input) => takePostage(order.id, input)}
-          onClose={(paid) => { setPaying(false); if (paid) refresh(); }}
+          onClose={(paid) => { setPaying(false); if (paid) { refresh(); onTaken?.(); } }}
         />
       )}
     </div>

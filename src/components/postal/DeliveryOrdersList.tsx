@@ -23,6 +23,8 @@ import { usePostOffices } from '@/hooks/usePoBoxes';
 import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 interface DeliveryOrdersListProps {
   showAssignmentPanel?: boolean;
+  /** Change it to load the orders again, e.g. after one was added */
+  reloadKey?: number;
 }
 
 // Role-specific default filters
@@ -36,7 +38,7 @@ const getRoleDefaultFilter = (
   return 'all';
 };
 
-export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrdersListProps) => {
+export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 }: DeliveryOrdersListProps) => {
   const { t, i18n } = useTranslation('postal');
   // Lists open on the person's own office; they can switch to another or all.
   // The assignment view counts only the orders an office delivers.
@@ -74,7 +76,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     } else {
       fetchOrders(statusFilter);
     }
-  }, [statusFilter, fetchOrders]);
+  }, [statusFilter, fetchOrders, reloadKey]);
 
   // Filter orders for assignment view - only show ready_for_assignment.
   // Mail for a PO box is sorted at the counter, never given to an agent.
@@ -150,7 +152,8 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false }: DeliveryOrde
     setStatusFilter(newFilter);
   };
 
-  if (loading) {
+  // An open order stays open while the list loads again
+  if (loading && !selectedOrder) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
