@@ -20,6 +20,7 @@ import { PoBoxSmsSwitch } from './PoBoxSmsSwitch';
 import { CounterPaymentDialog } from './CounterPaymentDialog';
 import { takeBoxRent, useCounterTariff } from '@/hooks/useCounterPayments';
 import { formatFcfa } from '@/lib/counterReceipt';
+import { getErrorMessage } from '@/lib/utils';
 
 
 /** A date a year after the later of today and the current paid-until date */
@@ -65,7 +66,7 @@ export const PoBoxDialog = ({ box, onClose, assignHolder, setStatus, renew, rele
       toast.success(done);
       if (close) onClose();
     } catch (e) {
-      toast.error(t('poBox.manage.failed'), { description: e instanceof Error ? e.message : undefined });
+      toast.error(t('poBox.manage.failed'), { description: getErrorMessage(e, '') || undefined });
     } finally {
       setBusy(false);
     }

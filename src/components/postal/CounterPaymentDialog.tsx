@@ -14,6 +14,7 @@ import type { PaymentInput } from '@/hooks/useCounterPayments';
 import { useReceiptPrinter } from '@/hooks/useReceiptPrinter';
 import { formatFcfa } from '@/lib/counterReceipt';
 import type { CounterPayment, PaymentMethod } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 
 interface CounterPaymentDialogProps {
   title: string;
@@ -48,7 +49,10 @@ export const CounterPaymentDialog = ({ title, item, price, defaultPayer, take, o
       setPaid(payment);
       toast.success(t('payments.taken', { number: payment.receipt_number }));
     } catch (err) {
-      toast.error(t('payments.failed'), { description: err instanceof Error ? err.message : undefined });
+      const why = getErrorMessage(err, '');
+      // The database's words (take_postage), said with what to do about it
+      const noOffice = why.includes('no post office to issue the receipt from');
+      toast.error(t('payments.failed'), { description: noOffice ? t('payments.noOffice') : why || undefined });
     } finally {
       setBusy(false);
     }

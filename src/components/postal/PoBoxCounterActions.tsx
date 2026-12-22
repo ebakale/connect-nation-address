@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { usePoBoxCollectors } from '@/hooks/usePoBoxes';
+import { getErrorMessage } from '@/lib/utils';
 
 interface PoBoxCounterActionsProps {
   order: { id: string; order_number: string; status: string; recipient_po_box_id?: string | null; postage_paid_by?: string | null };
@@ -33,7 +34,7 @@ export const PoBoxCounterActions = ({ order, holderName, receive, handOver, post
       // The server kept it at the counter although the clerk asked for the box
       else toast.warning(t('poBox.counter.keptInstead'));
     } catch (e) {
-      toast.error(t('poBox.counter.failed'), { description: e instanceof Error ? e.message : undefined });
+      toast.error(t('poBox.counter.failed'), { description: getErrorMessage(e, '') || undefined });
     } finally {
       setBusy(false);
     }
@@ -111,7 +112,7 @@ const HandOverDialog = ({ orderNumber, boxId, holderName, onClose, onConfirm }: 
     try {
       await onConfirm(name.trim(), digits.trim() || undefined);
     } catch (err) {
-      toast.error(t('poBox.counter.failed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('poBox.counter.failed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setSaving(false);
     }

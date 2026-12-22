@@ -15,6 +15,7 @@ import { FilterList, FilterTabs, FilterTrigger } from '@/components/ui/filter-ta
 import { receiveFromAbroad } from '@/hooks/useInternationalMail';
 import { COUNTRY_CODES, countryFromS10, countryName, isValidS10, normalizeS10 } from '@/lib/international';
 import type { DeliveryOrder, PackageType, PoBox } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { PoBoxPicker } from './PoBoxPicker';
 
@@ -86,7 +87,7 @@ export const ReceiveFromAbroadDialog = ({ onClose }: ReceiveFromAbroadDialogProp
       setReceived(order);
       toast.success(t('international.received', { order: order.order_number }));
     } catch (err) {
-      toast.error(t('international.receiveFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('international.receiveFailed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setBusy(false);
     }

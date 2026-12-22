@@ -939,6 +939,7 @@
     "title": "Paiements",
     "taken": "Paiement enregistré : reçu {{number}}",
     "failed": "Impossible d'enregistrer le paiement",
+    "noOffice": "Cet envoi n'a pas de bureau de poste et vous n'êtes affecté à aucun. Un superviseur postal affecte le personnel dans Bureaux de poste › Qui travaille où.",
     "receiptNumber": "Reçu {{number}}",
     "methods": {
       "cash": "Espèces",

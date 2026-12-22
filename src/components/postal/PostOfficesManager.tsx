@@ -16,6 +16,7 @@ import { useMyPostOffice, usePostalStaff } from '@/hooks/usePostOfficeStaff';
 import { PostOfficesDialog } from './PostOfficesDialog';
 
 import { formatOpeningHours } from '@/lib/openingHours';
+import { getErrorMessage } from '@/lib/utils';
 const NO_OFFICE = 'none';
 
 export const PostOfficesManager = () => {
@@ -42,7 +43,7 @@ export const PostOfficesManager = () => {
       await placeAt(userId, value === NO_OFFICE ? null : value);
       toast.success(t('offices.staffSaved'));
     } catch (err) {
-      toast.error(t('offices.staffFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('offices.staffFailed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setSaving(null);
     }

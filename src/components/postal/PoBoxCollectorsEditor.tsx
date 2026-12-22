@@ -7,6 +7,7 @@ import { Trash2, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { usePoBoxCollectors } from '@/hooks/usePoBoxes';
+import { getErrorMessage } from '@/lib/utils';
 
 export const MAX_COLLECTORS = 5;
 
@@ -25,7 +26,7 @@ export const PoBoxCollectorsEditor = ({ boxId, canEdit }: { boxId: string; canEd
       await add({ full_name: name.trim(), phone: phone.trim(), email: email.trim() });
       setName(''); setPhone(''); setEmail('');
     } catch (e) {
-      toast.error(t('poBox.collectors.failed'), { description: e instanceof Error ? e.message : undefined });
+      toast.error(t('poBox.collectors.failed'), { description: getErrorMessage(e, '') || undefined });
     } finally {
       setSaving(false);
     }
@@ -35,7 +36,7 @@ export const PoBoxCollectorsEditor = ({ boxId, canEdit }: { boxId: string; canEd
     try {
       await remove(id);
     } catch (e) {
-      toast.error(t('poBox.collectors.failed'), { description: e instanceof Error ? e.message : undefined });
+      toast.error(t('poBox.collectors.failed'), { description: getErrorMessage(e, '') || undefined });
     }
   };
 

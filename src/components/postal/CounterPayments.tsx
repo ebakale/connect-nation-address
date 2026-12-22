@@ -20,6 +20,7 @@ import { TakingsPayment, useCounterTariff, useTakings, voidPayment } from '@/hoo
 import { useReceiptPrinter } from '@/hooks/useReceiptPrinter';
 import { formatFcfa } from '@/lib/counterReceipt';
 import type { PackageType, PaymentMethod } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 
 const PACKAGE_TYPES: PackageType[] = [
   'letter', 'document', 'registered_mail', 'express', 'small_parcel', 'medium_parcel', 'large_parcel', 'government_document',
@@ -158,7 +159,7 @@ const VoidDialog = ({ payment, onClose }: { payment: TakingsPayment; onClose: (d
       toast.success(t('payments.voided', { number: payment.receipt_number }));
       onClose(true);
     } catch (err) {
-      toast.error(t('payments.voidFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('payments.voidFailed'), { description: getErrorMessage(err, '') || undefined });
       setBusy(false);
     }
   };
@@ -201,7 +202,7 @@ const Tariff = ({ canEdit }: { canEdit: boolean }) => {
       toast.success(done);
       return true;
     } catch (err) {
-      toast.error(t('payments.tariffFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('payments.tariffFailed'), { description: getErrorMessage(err, '') || undefined });
       return false;
     }
   };

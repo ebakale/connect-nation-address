@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { setPoBoxSms } from '@/hooks/useOrderMessages';
 import type { PoBox } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 
 export const PoBoxSmsSwitch = ({ box, onChanged }: { box: PoBox; onChanged?: () => void }) => {
   const { t } = useTranslation('postal');
@@ -22,7 +23,7 @@ export const PoBoxSmsSwitch = ({ box, onChanged }: { box: PoBox; onChanged?: () 
       onChanged?.();
     } catch (err) {
       setOn(!value);
-      toast.error(t('sms.box.failed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('sms.box.failed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setBusy(false);
     }

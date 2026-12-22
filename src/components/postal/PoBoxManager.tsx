@@ -19,6 +19,7 @@ import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
 import { isRentExpired, poBoxTone } from '@/lib/poBox';
 import { statusTone } from '@/lib/statusTone';
 import type { PoBox } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 import { PoBoxCounterActions } from './PoBoxCounterActions';
 import { PoBoxDialog } from './PoBoxDialog';
 import { PostOfficesDialog } from './PostOfficesDialog';
@@ -258,7 +259,7 @@ const AddBoxesDialog = ({ onClose, addBoxes }: { onClose: () => void; addBoxes: 
       toast.success(t('poBox.add.done', { count: added }));
       onClose();
     } catch (err) {
-      toast.error(t('poBox.manage.failed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('poBox.manage.failed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setSaving(false);
     }

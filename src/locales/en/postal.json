@@ -964,6 +964,7 @@
     "title": "Payments",
     "taken": "Payment recorded: receipt {{number}}",
     "failed": "Couldn't record the payment",
+    "noOffice": "This order has no post office, and you aren't placed at one. A postal supervisor places staff under Post offices › Who works where.",
     "receiptNumber": "Receipt {{number}}",
     "methods": {
       "cash": "Cash",

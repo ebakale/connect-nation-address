@@ -939,6 +939,7 @@
     "title": "Pagos",
     "taken": "Pago registrado: recibo {{number}}",
     "failed": "No se pudo registrar el pago",
+    "noOffice": "Este envío no tiene oficina de correos y usted no está asignado a ninguna. Un supervisor postal asigna al personal en Oficinas de correos › Quién trabaja dónde.",
     "receiptNumber": "Recibo {{number}}",
     "methods": {
       "cash": "Efectivo",

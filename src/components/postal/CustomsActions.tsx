@@ -12,6 +12,7 @@ import { usePostalRole } from '@/hooks/usePostalRole';
 import { CustomsDecision, recordCustomsDecision, returnToSender, takeCustomsDuty } from '@/hooks/useInternationalMail';
 import { formatFcfa } from '@/lib/counterReceipt';
 import type { InternationalItem } from '@/types/postal';
+import { getErrorMessage } from '@/lib/utils';
 import { CounterPaymentDialog } from './CounterPaymentDialog';
 
 interface CustomsActionsProps {
@@ -80,7 +81,7 @@ const DecisionDialog = ({ item, orderNumber, onClose }: { item: InternationalIte
       toast.success(t(`international.decided.${decision}`));
       onClose(true);
     } catch (err) {
-      toast.error(t('international.decisionFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('international.decisionFailed'), { description: getErrorMessage(err, '') || undefined });
       setBusy(false);
     }
   };
@@ -142,7 +143,7 @@ const ReturnDialog = ({ item, orderNumber, onClose }: { item: InternationalItem;
       toast.success(t('international.returned'));
       onClose(true);
     } catch (err) {
-      toast.error(t('international.returnFailed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('international.returnFailed'), { description: getErrorMessage(err, '') || undefined });
       setBusy(false);
     }
   };

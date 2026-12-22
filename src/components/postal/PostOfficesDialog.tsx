@@ -15,6 +15,7 @@ import type { PostOffice } from '@/types/postal';
 import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 import { OpeningHoursPicker } from './OpeningHoursPicker';
 import { DEFAULT_HOURS, formatOpeningHours, serializeOpeningHours } from '@/lib/openingHours';
+import { getErrorMessage } from '@/lib/utils';
 
 type OfficeForm = Pick<PostOffice, 'code' | 'name' | 'city' | 'region'> & {
   id?: string; phone: string; address_uac: string; street_address: string; opening_hours: string; active: boolean;
@@ -41,7 +42,7 @@ export const PostOfficesDialog = ({ onClose }: { onClose: () => void }) => {
       toast.success(t('poBox.offices.saved'));
       setForm(null);
     } catch (err) {
-      toast.error(t('poBox.offices.failed'), { description: err instanceof Error ? err.message : undefined });
+      toast.error(t('poBox.offices.failed'), { description: getErrorMessage(err, '') || undefined });
     } finally {
       setSaving(false);
     }
