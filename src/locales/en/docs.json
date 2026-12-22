@@ -1921,6 +1921,7 @@
       "postOfficesKeep": "Edit post offices: code, name, town, province, street address, opening hours and phone. Citizens see open offices in the app. An office delivers the mail of its town, and of its province where a town has no office.",
       "postOfficesStaff": "Who works where: place each postal staff member at one office. Their lists open on it, and a delivery agent placed at an office only receives that office's orders.",
       "postOfficesMove": "Dispatchers and supervisors can move an order to another office from the order details until it is given to an agent.",
+      "postOfficesMissing": "Orders without a post office: choose \"No post office\" in the post office filter, select the orders and press Assign post office. Automatic uses each recipient's address.",
       "payments": "Prices, takings and receipts",
       "paymentsIntro": "Open Payments in the Work menu.",
       "paymentsPrices": "Prices: set postage per package type and weight band (\"up to\" a weight; leave it empty for the heaviest band), and the yearly PO box rent. Once a rent is set, a box's paid-until date only moves forward when the rent is taken at the counter.",

@@ -1921,6 +1921,7 @@
       "postOfficesKeep": "Editar oficinas: código, nombre, localidad, provincia, dirección, horario y teléfono. Los ciudadanos ven las oficinas abiertas en la aplicación. Una oficina reparte el correo de su localidad, y de su provincia donde una localidad no tiene oficina.",
       "postOfficesStaff": "Quién trabaja dónde: asigne cada miembro del personal postal a una oficina. Sus listas se abren en ella, y un repartidor asignado a una oficina solo recibe los envíos de esa oficina.",
       "postOfficesMove": "Los despachadores y supervisores pueden pasar un envío a otra oficina desde sus detalles mientras no se haya asignado a un repartidor.",
+      "postOfficesMissing": "Envíos sin oficina: elija «Sin oficina de correos» en el filtro de oficina, seleccione los envíos y pulse Asignar oficina. Automático usa la dirección de cada destinatario.",
       "payments": "Precios, recaudación y recibos",
       "paymentsIntro": "Abra Pagos en el menú de Trabajo.",
       "paymentsPrices": "Precios: fije el franqueo por tipo de envío y tramo de peso («hasta» un peso; déjelo vacío para el tramo más pesado), y el alquiler anual del apartado. Una vez fijado el alquiler, la fecha de pago de un apartado solo avanza cobrando el alquiler en ventanilla.",

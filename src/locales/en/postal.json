@@ -949,7 +949,19 @@
     "none": "There are no post offices to choose from yet.",
     "areaHint": "The office delivers the mail for addresses in its town, and in its province where a town has no office of its own.",
     "showAll": "Show all {{count}} post offices",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "withoutOffice": "No post office",
+    "noneWithoutOffice": "Every order here has a post office",
+    "bulk": {
+      "hint": "Choose the orders, then the post office that delivers them. Once an order has gone to an agent, its post office can't be changed again.",
+      "assign": "Assign post office",
+      "done_one": "{{count}} order now has a post office",
+      "done_other": "{{count}} orders now have a post office",
+      "unmatched_one": "No post office serves the address of {{count}} order. Choose one for it.",
+      "unmatched_other": "No post office serves the addresses of {{count}} orders. Choose one for them.",
+      "nothing": "These orders already have a post office",
+      "failed": "Couldn't assign the post office"
+    }
   },
 
   "payments": {

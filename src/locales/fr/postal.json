@@ -924,7 +924,19 @@
     "none": "Il n'y a pas encore de bureau à choisir.",
     "areaHint": "Le bureau distribue le courrier des adresses de sa ville, et de sa province là où une ville n'a pas de bureau.",
     "showAll": "Voir les {{count}} bureaux",
-    "showFewer": "Voir moins"
+    "showFewer": "Voir moins",
+    "withoutOffice": "Sans bureau de poste",
+    "noneWithoutOffice": "Tous les envois affichés ici ont un bureau",
+    "bulk": {
+      "hint": "Choisissez les envois, puis le bureau qui les distribue. Une fois un envoi confié à un livreur, son bureau ne peut plus être changé.",
+      "assign": "Attribuer un bureau",
+      "done_one": "{{count}} envoi a maintenant un bureau",
+      "done_other": "{{count}} envois ont maintenant un bureau",
+      "unmatched_one": "Aucun bureau ne dessert l'adresse de {{count}} envoi. Choisissez-en un.",
+      "unmatched_other": "Aucun bureau ne dessert les adresses de {{count}} envois. Choisissez-en un.",
+      "nothing": "Ces envois ont déjà un bureau",
+      "failed": "Impossible d'attribuer le bureau"
+    }
   },
 
   "payments": {

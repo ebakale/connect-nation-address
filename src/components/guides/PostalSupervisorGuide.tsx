@@ -348,6 +348,7 @@ export function PostalSupervisorGuide() {
             <li>{t('guides.postalSupervisor.postOfficesKeep')}</li>
             <li>{t('guides.postalSupervisor.postOfficesStaff')}</li>
             <li>{t('guides.postalSupervisor.postOfficesMove')}</li>
+            <li>{t('guides.postalSupervisor.postOfficesMissing')}</li>
           </ul>
         </div>
       </Card>

@@ -17,7 +17,8 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { statusTone } from '@/lib/statusTone';
 import { OrderDestination } from './OrderDestination';
-import { ALL_OFFICES, OfficeFilter } from './OfficeFilter';
+import { ALL_OFFICES, NO_OFFICE, OfficeFilter } from './OfficeFilter';
+import { AssignOfficeBar } from './AssignOfficeBar';
 import { countryName } from '@/lib/international';
 import { usePostOffices } from '@/hooks/usePoBoxes';
 import { useMyPostOffice } from '@/hooks/usePostOfficeStaff';
@@ -46,16 +47,20 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
   const { officeId: myOfficeId } = useMyPostOffice();
   const [officeChoice, setOfficeChoice] = useState<string | null>(null);
   const officeValue = officeChoice ?? myOfficeId ?? ALL_OFFICES;
-  const officeId = officeValue === ALL_OFFICES ? null : officeValue;
+  const withoutOffice = officeValue === NO_OFFICE;
   const officeScope = useMemo(
-    () => (officeId ? { officeId, deliveredOnly: showAssignmentPanel } : null),
-    [officeId, showAssignmentPanel],
+    () => (officeValue === ALL_OFFICES ? null
+      : { officeId: officeValue === NO_OFFICE ? null : officeValue, deliveredOnly: showAssignmentPanel }),
+    [officeValue, showAssignmentPanel],
   );
   const officeById = useMemo(() => new Map(offices.map((o) => [o.id, o])), [offices]);
-  const { orders, loading, stats, fetchOrders, markAsReadyForAssignment } = useDeliveryOrders(officeScope);
+  const { orders, loading, stats, fetchOrders, fetchStats, markAsReadyForAssignment } = useDeliveryOrders(officeScope);
   const { canUpdateOrderStatus, canAssignOrders, isPostalClerk, isPostalDispatcher, isPostalAgent, isPostalSupervisor, isAdmin } = usePostalRole();
   // Supervisors see the orders waiting to be assigned; dispatchers choose and assign them
   const pickable = showAssignmentPanel && canAssignOrders;
+  // Supervisors choose orders that have no post office and give them one
+  const canGiveOffice = !showAssignmentPanel && withoutOffice && (isPostalSupervisor || isAdmin);
+  const selectable = pickable || canGiveOffice;
   // Counter staff see which orders still owe postage
   const isCounterStaff = isPostalClerk || isPostalDispatcher || isPostalSupervisor || isAdmin;
   
@@ -136,6 +141,19 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
     fetchOrders(statusFilter === 'all' ? undefined : statusFilter);
   };
 
+  const handleOfficeChange = (value: string) => {
+    setOfficeChoice(value);
+    setSelectedOrderIds([]);
+    // Orders from before the post offices are often past the first steps: show every status
+    if (value === NO_OFFICE && !showAssignmentPanel) setStatusFilter('all');
+  };
+
+  const handleOfficesGiven = () => {
+    setSelectedOrderIds([]);
+    fetchOrders(statusFilter === 'all' ? undefined : statusFilter);
+    fetchStats();
+  };
+
   const handleMarkReady = async (e: React.MouseEvent, orderId: string) => {
     e.stopPropagation();
     setUpdatingOrderId(orderId);
@@ -150,6 +168,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
 
   const handleFilterChange = (newFilter: DeliveryStatus | 'all') => {
     setStatusFilter(newFilter);
+    setSelectedOrderIds([]);
   };
 
   // An open order stays open while the list loads again
@@ -170,7 +189,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
 
   const ordersList = (
     <div className="space-y-3 overflow-hidden">
-      <OfficeFilter offices={offices} value={officeValue} onChange={(v) => { setOfficeChoice(v); setSelectedOrderIds([]); }} myOfficeId={myOfficeId} />
+      <OfficeFilter offices={offices} value={officeValue} onChange={handleOfficeChange} myOfficeId={myOfficeId} offerNone={isCounterStaff} />
       {/* Status Filter - hide in assignment mode since it's already filtered */}
       {!showAssignmentPanel && (
         <OrderStatusFilter
@@ -185,7 +204,9 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
           <CardContent className="p-8 text-center">
             <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <p className="text-muted-foreground">
-              {showAssignmentPanel 
+              {withoutOffice
+                ? t('offices.noneWithoutOffice')
+                : showAssignmentPanel 
                 ? t('assignment.noOrdersToAssign', 'No orders ready for assignment')
                 : statusFilter !== 'all' 
                   ? t('filters.noOrdersWithStatus', 'No orders with this status')
@@ -196,10 +217,19 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
         </Card>
       ) : (
         <>
-          {/* Select All Header for Assignment Mode */}
-          {pickable && displayOrders.length > 0 && (
+          {canGiveOffice && (
+            <AssignOfficeBar
+              orders={displayOrders.filter((o) => selectedOrderIds.includes(o.id))}
+              offices={offices}
+              onDone={handleOfficesGiven}
+            />
+          )}
+
+          {/* Select all, where orders can be chosen */}
+          {selectable && displayOrders.length > 0 && (
             <div className="flex items-center gap-3 p-2 bg-muted rounded-lg">
               <Checkbox
+                aria-label={t('assignment.selectAll', 'Select all')}
                 checked={selectedOrderIds.length === displayOrders.length}
                 onCheckedChange={handleSelectAll}
               />
@@ -228,10 +258,11 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
               >
                 <CardContent className="p-4">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                    {/* Checkbox for Assignment Mode */}
-                    {pickable && (
+                    {/* Checkbox, where orders can be chosen */}
+                    {selectable && (
                       <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
                         <Checkbox
+                          aria-label={order.order_number}
                           checked={isSelected}
                           onCheckedChange={(checked) => 
                             handleCheckboxChange(order.id, checked as boolean)

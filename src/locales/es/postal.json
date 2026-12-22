@@ -924,7 +924,19 @@
     "none": "Todavía no hay oficinas para elegir.",
     "areaHint": "La oficina reparte el correo de las direcciones de su localidad, y de su provincia donde una localidad no tiene oficina propia.",
     "showAll": "Ver las {{count}} oficinas",
-    "showFewer": "Ver menos"
+    "showFewer": "Ver menos",
+    "withoutOffice": "Sin oficina de correos",
+    "noneWithoutOffice": "Todos los envíos de aquí tienen oficina",
+    "bulk": {
+      "hint": "Elija los envíos y después la oficina que los reparte. Cuando un envío ya se ha asignado a un repartidor, su oficina no se puede volver a cambiar.",
+      "assign": "Asignar oficina",
+      "done_one": "{{count}} envío ya tiene oficina",
+      "done_other": "{{count}} envíos ya tienen oficina",
+      "unmatched_one": "Ninguna oficina atiende la dirección de {{count}} envío. Elija una.",
+      "unmatched_other": "Ninguna oficina atiende las direcciones de {{count}} envíos. Elija una.",
+      "nothing": "Estos envíos ya tienen oficina",
+      "failed": "No se pudo asignar la oficina"
+    }
   },
 
   "payments": {

@@ -7,13 +7,18 @@ import { toast } from '@/hooks/use-toast';
 import { useUserRole } from './useUserRole';
 
 import { POSTAL_ROLES, areaOfRoles } from '@/lib/roleArea';
-/** Limit orders to one post office: those it accepted or delivers, or only those it delivers */
+/**
+ * Limit orders to one post office: those it accepted or delivers, or only those
+ * it delivers. A null office means the orders no office delivers yet.
+ */
 export interface OfficeScope {
-  officeId: string;
+  officeId: string | null;
   deliveredOnly?: boolean;
 }
 
-const officeFilter = (scope: OfficeScope) => scope.deliveredOnly
+const officeFilter = (scope: OfficeScope) => scope.officeId === null
+  ? 'delivery_office_id.is.null'
+  : scope.deliveredOnly
   ? `delivery_office_id.eq.${scope.officeId}`
   : `origin_office_id.eq.${scope.officeId},delivery_office_id.eq.${scope.officeId}`;
 

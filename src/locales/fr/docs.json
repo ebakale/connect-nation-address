@@ -1921,6 +1921,7 @@
       "postOfficesKeep": "Modifier les bureaux : code, nom, ville, province, adresse, horaires et téléphone. Les citoyens voient les bureaux ouverts dans l'application. Un bureau distribue le courrier de sa ville, et de sa province là où une ville n'a pas de bureau.",
       "postOfficesStaff": "Qui travaille où : affectez chaque membre du personnel postal à un bureau. Ses listes s'ouvrent sur ce bureau, et un livreur affecté à un bureau ne reçoit que les envois de ce bureau.",
       "postOfficesMove": "Les répartiteurs et superviseurs peuvent passer un envoi à un autre bureau depuis ses détails tant qu'il n'est pas confié à un livreur.",
+      "postOfficesMissing": "Envois sans bureau : choisissez « Sans bureau de poste » dans le filtre de bureau, sélectionnez les envois et appuyez sur Attribuer un bureau. Automatique utilise l'adresse de chaque destinataire.",
       "payments": "Prix, recettes et reçus",
       "paymentsIntro": "Ouvrez Paiements dans le menu Travail.",
       "paymentsPrices": "Prix : fixez l'affranchissement par type d'envoi et tranche de poids (« jusqu'à » un poids ; laissez vide pour la tranche la plus lourde), et la location annuelle d'une boîte postale. Une fois la location fixée, la date de paiement d'une boîte n'avance qu'en encaissant la location au guichet.",
