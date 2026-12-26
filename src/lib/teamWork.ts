@@ -237,13 +237,21 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
       icon: MapPin,
       kind: 'pool',
       load: async ({ label }) => {
-        const { data, error } = await supabase
-          .from('address_requests')
-          .select('id, region, field_visit_requested_at')
-          .eq('field_visit_status', 'requested')
-          .limit(READ_LIMIT);
-        fail(error);
-        return groupBy(data ?? [], (r) => r.region || NONE, (k) => (k === NONE ? label('myWork.team.noRegion', 'No region') : k), (r) => r.field_visit_requested_at);
+        const [requests, homes] = await Promise.all([
+          supabase
+            .from('address_requests')
+            .select('id, region, field_visit_requested_at')
+            .eq('field_visit_status', 'requested')
+            .limit(READ_LIMIT),
+          supabase.rpc('home_visits_for_agent', { p_team: true }),
+        ]);
+        fail(requests.error);
+        fail(homes.error);
+        const visits = [
+          ...(requests.data ?? []),
+          ...(homes.data ?? []).map((h) => ({ id: h.id, region: h.region, field_visit_requested_at: h.requested_at })),
+        ];
+        return groupBy(visits, (r) => r.region || NONE, (k) => (k === NONE ? label('myWork.team.noRegion', 'No region') : k), (r) => r.field_visit_requested_at);
       },
     });
     groups.push({

@@ -10,6 +10,7 @@ import { statusTone } from '@/lib/statusTone';
 import { ActionRow, SectionTitle, type CitizenAppContext } from './parts';
 import { statusLabel, toMapAddress } from './helpers';
 import { formatPlace } from '@/lib/addressPlace';
+import { HomeDocumentRequests } from '@/components/HomeDocumentRequests';
 
 export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
   const { t } = useTranslation();
@@ -36,6 +37,8 @@ export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
       <h1 className="text-2xl font-bold tracking-tight">
         {app.userName ? `${t('navigation.home')} · ${app.userName}` : t('citizenApp.greeting')}
       </h1>
+
+      <HomeDocumentRequests />
 
       {home ? (
         <section aria-label={t('citizenApp.myHome')} className="space-y-3 rounded-md bg-primary p-5 text-primary-foreground">

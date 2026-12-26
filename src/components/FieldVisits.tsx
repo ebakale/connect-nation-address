@@ -15,6 +15,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { useWorkRoles } from '@/lib/workRoles';
 import { formatPlace } from '@/lib/addressPlace';
 import { distanceMetres } from '@/lib/fieldVisit';
+import { HOME_PHOTO_ACCEPT, homeFileAllowed, uploadHomeFile } from '@/lib/homeFiles';
+import { formatUnit } from '@/lib/units';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -36,6 +38,8 @@ interface VisitRequest {
   photo_url: string | null;
   field_visit_question: string | null;
   field_visit_requested_at: string | null;
+  /** Set when the visit is to a home inside a building */
+  home?: { uac: string; unit: string; people: string | null };
 }
 
 const COLUMNS = 'id, street, neighbourhood, landmark, building, city, region, latitude, longitude, photo_url, field_visit_question, field_visit_requested_at';
@@ -56,13 +60,21 @@ export const FieldVisits = () => {
     queryKey: ['field-visits', user?.id],
     enabled: !!user && work.fieldVisits,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('address_requests')
-        .select(COLUMNS)
-        .eq('field_visit_status', 'requested')
-        .order('field_visit_requested_at', { ascending: true });
-      if (error) throw error;
-      return (data ?? []) as VisitRequest[];
+      const [requests, homes] = await Promise.all([
+        supabase
+          .from('address_requests')
+          .select(COLUMNS)
+          .eq('field_visit_status', 'requested')
+          .order('field_visit_requested_at', { ascending: true }),
+        supabase.rpc('home_visits_for_agent'),
+      ]);
+      if (requests.error) throw requests.error;
+      if (homes.error) throw homes.error;
+      const toHomes = (homes.data ?? []).map(({ uac, unit, people, question, requested_at, ...place }): VisitRequest => ({
+        ...place, photo_url: null, field_visit_question: question, field_visit_requested_at: requested_at, home: { uac, unit, people },
+      }));
+      return [...((requests.data ?? []) as VisitRequest[]), ...toHomes]
+        .sort((a, b) => (a.field_visit_requested_at ?? '').localeCompare(b.field_visit_requested_at ?? ''));
     },
   });
 
@@ -92,8 +104,9 @@ export const FieldVisits = () => {
 };
 
 const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; startOpen: boolean; onDone: () => void }) => {
-  const { t } = useTranslation(['dashboard', 'common']);
+  const { t } = useTranslation(['dashboard', 'address', 'common']);
   const { user } = useAuth();
+  const { home } = request;
   const card = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(startOpen);
   const [result, setResult] = useState<Result | null>(null);
@@ -134,10 +147,34 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
     );
   };
 
+  // Inside a building the photo is private: it shows someone's door
+  const saveHome = async (visitResult: Result, userId: string) => {
+    const path = photo ? await uploadHomeFile(userId, `visit-${request.id}`, photo) : undefined;
+    const { error } = await supabase.rpc('record_home_visit', {
+      p_visit_id: request.id,
+      p_result: visitResult,
+      p_report: report.trim() || undefined,
+      p_latitude: position?.lat,
+      p_longitude: position?.lng,
+      p_photo_path: path,
+    });
+    if (error) throw error;
+  };
+
   const save = async () => {
     if (!result || !user) return;
+    if (home && photo && !homeFileAllowed(photo)) {
+      toast.error(t('address:units.document.badFile'));
+      return;
+    }
     setSaving(true);
     try {
+      if (home) {
+        await saveHome(result, user.id);
+        toast.success(t('dashboard:fieldVisits.saved'));
+        onDone();
+        return;
+      }
       let photoUrl: string | null = null;
       if (photo) {
         const ext = (photo.name.split('.').pop() || 'jpg').toLowerCase();
@@ -172,11 +209,13 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
       <CardHeader className="space-y-1 pb-3">
         <CardTitle className="flex items-start gap-2 text-base">
           <MapPinned className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="break-words">{formatPlace(request)}</span>
+          <span className="break-words">{[home && formatUnit(home.unit, t), formatPlace(request)].filter(Boolean).join(' · ')}</span>
         </CardTitle>
         <p className="text-sm text-muted-foreground">
           {[request.building, request.city, request.region].filter(Boolean).join(' · ')}
         </p>
+        {home && <p className="font-mono text-xs">{home.uac}</p>}
+        {home?.people && <p className="text-sm">{t('address:units.saysLivesHere', { name: home.people })}</p>}
       </CardHeader>
       <CardContent className="space-y-4 pt-0">
         <div className="rounded-md border border-primary/30 bg-primary/5 p-3">
@@ -252,7 +291,7 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
             </div>
             <div className="space-y-2">
               <Label htmlFor={`photo-${request.id}`}>{t('dashboard:fieldVisits.photo')}</Label>
-              <input id={`photo-${request.id}`} type="file" accept="image/*" capture="environment"
+              <input id={`photo-${request.id}`} type="file" accept={home ? HOME_PHOTO_ACCEPT : 'image/*'} capture="environment"
                 className="block w-full text-sm" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
             </div>
             <div className="flex flex-wrap gap-2">

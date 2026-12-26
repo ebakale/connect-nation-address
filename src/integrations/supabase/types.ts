@@ -2445,6 +2445,27 @@ export type Database = {
           },
         ]
       }
+      home_visits: {
+        Row: {
+          id: string
+          unit_id: string
+          citizen_address_id: string | null
+          question: string
+          requested_by: string | null
+          requested_at: string
+          status: string
+          visited_by: string | null
+          visited_at: string | null
+          result: string | null
+          report: string | null
+          latitude: number | null
+          longitude: number | null
+          photo_path: string | null
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       household_dependents: {
         Row: {
           birth_certificate_number: string | null
@@ -4948,14 +4969,17 @@ export type Database = {
       add_address_unit: { Args: { p_uac: string; p_unit: string }; Returns: string }
       decide_address_unit: { Args: { p_unit_id: string; p_approve: boolean; p_reason?: string }; Returns: undefined }
       decide_home: { Args: { p_address_id: string; p_approve: boolean; p_reason?: string }; Returns: undefined }
-      homes_waiting_for_staff: {
+      home_applicants_for_staff: {
         Args: never
         Returns: {
           id: string
+          unit_id: string
+          unit_status: string
           uac: string
           unit: string
           created_at: string
           person_name: string | null
+          dependent_name: string | null
           living_there: number
           others_waiting: number
           building: string | null
@@ -4964,7 +4988,43 @@ export type Database = {
           landmark: string | null
           city: string
           region: string
+          latitude: number | null
+          longitude: number | null
+          document_message: string | null
+          document_requested_at: string | null
+          document_path: string | null
+          document_sent_at: string | null
         }[]
+      }
+      home_visits_for_agent: {
+        Args: { p_team?: boolean }
+        Returns: {
+          id: string
+          uac: string
+          unit: string
+          question: string
+          requested_at: string
+          people: string | null
+          building: string | null
+          street: string | null
+          neighbourhood: string | null
+          landmark: string | null
+          city: string
+          region: string
+          latitude: number | null
+          longitude: number | null
+        }[]
+      }
+      request_home_visit: { Args: { p_unit_id: string; p_address_id: string | null; p_question: string }; Returns: undefined }
+      record_home_visit: {
+        Args: { p_visit_id: string; p_result: string; p_report?: string; p_latitude?: number; p_longitude?: number; p_photo_path?: string }
+        Returns: undefined
+      }
+      request_home_document: { Args: { p_address_id: string; p_message: string }; Returns: undefined }
+      send_home_document: { Args: { p_address_id: string; p_path: string }; Returns: undefined }
+      my_home_documents: {
+        Args: never
+        Returns: { id: string; uac: string; unit: string; message: string; requested_at: string; sent_at: string | null }[]
       }
       approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string }; Returns: Json }
       building_has_units: { Args: { p_uac: string }; Returns: boolean }

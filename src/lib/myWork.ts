@@ -311,10 +311,12 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
       seeAll: to,
       load: async () => {
         // The database gives a reviewer only the ones of their area
-        const [units, homes] = await Promise.all([supabase.rpc('address_units_for_staff'), supabase.rpc('homes_waiting_for_staff')]);
+        const [units, homes] = await Promise.all([supabase.rpc('address_units_for_staff'), supabase.rpc('home_applicants_for_staff')]);
         if (units.error) throw units.error;
         if (homes.error) throw homes.error;
-        const data = [...units.data, ...homes.data].sort((a, b) => a.created_at.localeCompare(b.created_at));
+        // Those in a home not approved yet are counted with that home
+        const waiting = homes.data.filter((h) => h.unit_status === 'approved');
+        const data = [...units.data, ...waiting].sort((a, b) => a.created_at.localeCompare(b.created_at));
         return {
           count: data.length,
           items: data.slice(0, SHOWN).map((u) => ({
@@ -334,19 +336,28 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
       seeAll: '/dashboard?view=field-visits',
       load: async () => {
         // The database shows an agent only the visits asked for in their area
-        const { list, count } = rows(await supabase
-          .from('address_requests')
-          .select('id, street, neighbourhood, landmark, city, region, field_visit_requested_at', { count: 'exact' })
-          .eq('field_visit_status', 'requested')
-          .order('field_visit_requested_at', { ascending: true })
-          .limit(SHOWN));
+        const [requests, homes] = await Promise.all([
+          supabase
+            .from('address_requests')
+            .select('id, street, neighbourhood, landmark, city, region, field_visit_requested_at', { count: 'exact' })
+            .eq('field_visit_status', 'requested')
+            .order('field_visit_requested_at', { ascending: true })
+            .limit(SHOWN),
+          // Homes inside buildings
+          supabase.rpc('home_visits_for_agent'),
+        ]);
+        const { list, count } = rows(requests);
+        if (homes.error) throw homes.error;
+        const visits = [
+          ...list.map((r) => ({ ...r, title: formatPlace(r), since: r.field_visit_requested_at ?? undefined })),
+          ...homes.data.map((h) => ({ ...h, title: [formatUnit(h.unit, i18n.t), formatPlace(h)].filter(Boolean).join(' · '), since: h.requested_at })),
+        ].sort((a, b) => (a.since ?? '').localeCompare(b.since ?? ''));
         return {
-          count,
-          items: list.map((r) => ({
-            id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '),
-            since: r.field_visit_requested_at ?? undefined,
+          count: count + homes.data.length,
+          items: visits.slice(0, SHOWN).map((v) => ({
+            id: v.id, title: v.title, detail: [v.city, v.region].filter(Boolean).join(', '), since: v.since,
             // Opens the visit with its form
-            to: `/dashboard?view=field-visits&request=${r.id}`,
+            to: `/dashboard?view=field-visits&request=${v.id}`,
           })),
         };
       },

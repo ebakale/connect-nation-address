@@ -34,7 +34,7 @@ El agente de campo va a los lugares: comprueba los que un revisor le pide y capt
 3. Añada el edificio, el tipo de dirección y una foto.
 4. Pulse «Enviar para revisión». La dirección entra como solicitud y la ve en Mis Borradores hasta que se decide.
 
-**Viviendas en un edificio.** Al final de Visitas de Campo busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un verificador las aprueba.
+**Viviendas en un edificio.** Al final de Visitas de Campo busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un verificador las aprueba. Un verificador también puede pedirle que visite una vivienda: aparece entre sus visitas con la planta, la puerta y el nombre de quien declara vivir allí. La foto de esa visita solo pueden abrirla usted y los revisores de la zona.
 
 El **Mapa de Campo** muestra su zona y sus envíos pendientes.
 
@@ -65,7 +65,7 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 - si es otro edificio, proceda y recibirá su propio código;
 - si es la misma dirección repetida, rechácela como duplicada.
 
-En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Ahí también puede buscar un edificio y añadir sus viviendas.
+En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Cada tarjeta dice quién declara que vive allí y qué debe comprobar antes de aprobar. Si duda, pida una visita de campo o un documento, como un contrato de alquiler o un recibo del agua: el resultado de la visita y el documento aparecen en la misma tarjeta. No escriba en la petición quién más está registrado en la vivienda. Ahí también puede buscar un edificio y añadir sus viviendas.
 
 Las solicitudes de empresas están en su propia pestaña; las que alguien marcó, en Revisión Manual.
 

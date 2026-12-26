@@ -23,6 +23,7 @@ import type { CitizenAddress } from '@/types/car';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
 import { kindLabel, statusLabel, toMapAddress } from './helpers';
 import { formatPlace } from '@/lib/addressPlace';
+import { HomeDocumentRequests } from '@/components/HomeDocumentRequests';
 import { formatUnit } from '@/lib/units';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 import { printAddressCard } from '@/lib/printAddress';
@@ -90,6 +91,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
         )}
 
         <FilterContent value="mine" className="space-y-5">
+          <HomeDocumentRequests />
           <section className="space-y-2">
             <SectionTitle>{t('citizenApp.myHome')}</SectionTitle>
             {app.primaryAddress ? (

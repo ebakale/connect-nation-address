@@ -16,6 +16,10 @@ import { Textarea } from '@/components/ui/textarea';
 interface Props {
   request: FieldVisitFields & { id: string; latitude?: number | null; longitude?: number | null };
   onChanged: () => void;
+  /** Sends the question; by default for an address request */
+  send?: (question: string) => PromiseLike<{ error: unknown }>;
+  /** Opens a photo that has no public address */
+  openPhoto?: () => void;
 }
 
 const RESULT_TONE: Record<string, string> = {
@@ -24,7 +28,7 @@ const RESULT_TONE: Record<string, string> = {
   not_found: 'border-destructive/40 bg-destructive/10 text-destructive',
 };
 
-export const FieldVisitPanel = ({ request, onChanged }: Props) => {
+export const FieldVisitPanel = ({ request, onChanged, send, openPhoto }: Props) => {
   const { t } = useTranslation(['dashboard', 'common']);
   const [asking, setAsking] = useState(false);
   const [question, setQuestion] = useState('');
@@ -33,7 +37,9 @@ export const FieldVisitPanel = ({ request, onChanged }: Props) => {
 
   const ask = async () => {
     setSaving(true);
-    const { error } = await supabase.rpc('request_field_visit', { p_request_id: request.id, p_question: question.trim() });
+    const { error } = await (send
+      ? send(question.trim())
+      : supabase.rpc('request_field_visit', { p_request_id: request.id, p_question: question.trim() }));
     setSaving(false);
     if (error) {
       console.error('Asking for a field visit failed', error);
@@ -88,6 +94,12 @@ export const FieldVisitPanel = ({ request, onChanged }: Props) => {
               <Camera className="h-3 w-3" aria-hidden="true" />
               {t('dashboard:fieldVisits.visitPhoto')}
             </a>
+          )}
+          {openPhoto && (
+            <Button size="sm" variant="outline" onClick={openPhoto}>
+              <Camera className="mr-1 h-4 w-4" aria-hidden="true" />
+              {t('dashboard:fieldVisits.visitPhoto')}
+            </Button>
           )}
         </div>
       )}
