@@ -5,7 +5,7 @@
  * that follow international best practices for address coding systems.
  * 
  * UAC Format: [COUNTRY]-[REGION]-[CITY]-[SEQUENCE]-[CHECK]
- * Example: GQ-BN-MAL-001A23-7K
+ * Example: GQ-BN-MAL-001A23-PB
  * 
  * Where:
  * - COUNTRY: ISO 3166-1 alpha-2 country code (2 chars)

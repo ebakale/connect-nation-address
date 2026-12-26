@@ -34,13 +34,13 @@ Cada persona inicia sesión con su correo y tiene uno o varios roles; cada rol p
 
 Una persona con un rol de personal y otro de supervisor hace las dos cosas.
 
-**Áreas.** El área sale solo del rol que corresponde: el área de verificador decide qué solicitudes revisa; la ciudad de despachador, qué incidentes despacha. Un rol sin área, o con área nacional, cubre todo el país. Regiones y ciudades se eligen de una lista única (8 regiones, 24 localidades), y la base de datos compara los nombres sin tildes, guiones ni mayúsculas.
+**Áreas.** El área sale solo del rol que corresponde: el área de verificador decide qué solicitudes revisa; la ciudad de despachador, qué incidentes despacha. Un rol sin área, o con área nacional, cubre todo el país. Regiones y ciudades se eligen de una lista única (8 regiones, 23 localidades), y la base de datos compara los nombres sin tildes, guiones ni mayúsculas.
 
 **La base de datos aplica las mismas reglas.** Un verificador solo lee y decide las solicitudes de su área; una decisión fuera de su área se rechaza aunque venga de una función de aprobación. Los supervisores no pueden hacer el trabajo del personal ni siquiera fuera de la app.
 
 ## Registro nacional de direcciones (NAR)
 
-Una dirección entra en el registro solo cuando un verificador o registrador de su área aprueba la solicitud; entonces recibe su código UAC, por ejemplo GQ-BN-MAL-001A23-7K, y un código corto como MAL 4821 7.
+Una dirección entra en el registro solo cuando un verificador o registrador de su área aprueba la solicitud; entonces recibe su código UAC, por ejemplo GQ-BN-MAL-001A23-PB, y un código corto como MAL 4821 7.
 
 ![Una dirección entra en el registro solo cuando un revisor de su área la aprueba](/docs/diagramas/solicitud-de-direccion.png)
 
@@ -194,7 +194,7 @@ La base de datos (Supabase) aplica las reglas de acceso por sí misma, de modo q
 
 | Término | Significado |
 | --- | --- |
-| UAC | Código único de dirección: país, región, ciudad, número y dígitos de control (GQ-BN-MAL-001A23-7K) |
+| UAC | Código único de dirección: país, región, ciudad, número y dígitos de control (GQ-BN-MAL-001A23-PB) |
 | Código corto | Versión corta del UAC para decirla o enviarla por SMS (MAL 4821 7) |
 | NAR | Registro nacional de direcciones: los lugares |
 | CAR | Registro de direcciones ciudadanas: quién vive dónde |

@@ -15,7 +15,7 @@ ConEG le da una dirección oficial con un código propio, le ayuda a encontrar c
 
 ## Buscar una dirección
 
-En la página de búsqueda escriba el código de la dirección (por ejemplo GQ-BN-MAL-001A23-7K), su código corto (MAL 4821 7), la calle o la ciudad, y pulse Buscar. También puede escanear el código QR de una dirección impresa.
+En la página de búsqueda escriba el código de la dirección (por ejemplo GQ-BN-MAL-001A23-PB), su código corto (MAL 4821 7), la calle o la ciudad, y pulse Buscar. También puede escanear el código QR de una dirección impresa.
 
 - Pulse «Activar» en la casilla GPS y permita que la web use su ubicación. Con el GPS activado, los resultados salen del más cercano a usted al más lejano. Si nada coincide, se muestran las direcciones públicas a menos de 10 km de usted, y la página lo indica.
 - Solo aparecen direcciones públicas: comercios, instituciones, puntos de referencia. Los domicilios particulares no se muestran.
@@ -111,7 +111,7 @@ La pestaña Envíos reúne todo lo que llega a sus direcciones.
 
 Con cualquier teléfono puede consultar una dirección sin internet: envíe su código por SMS al número de ConEG.
 
-- Escriba el código completo (GQ-BN-MAL-001A23-7K) o el corto (MAL 4821 7).
+- Escriba el código completo (GQ-BN-MAL-001A23-PB) o el corto (MAL 4821 7).
 - La respuesta trae el código corto, el lugar (calle, barrio y ciudad), el punto de referencia si lo tiene y un enlace al mapa. El texto basta para llegar; el enlace al mapa solo se abre con internet.
 - Responde en el idioma en que escribe; envíe AYUDA, AIDE o HELP para saber cómo usarlo.
 - Puede hacer hasta 10 consultas por hora y 30 al día.

@@ -117,7 +117,7 @@ export const UACPresentationGenerator: React.FC = () => {
         fill: { color: 'E2E8F0' }
       });
       
-      slide3.addText('Ejemplo: GQ-BN-MAL-001A00-7K', {
+      slide3.addText('Ejemplo: GQ-BN-MAL-001A00-KS', {
         x: 0.5,
         y: 3.2,
         w: 9,
@@ -134,7 +134,7 @@ export const UACPresentationGenerator: React.FC = () => {
         'BN = Bioko Norte (código de región)', 
         'MAL = Malabo (código de ciudad)',
         '001A00 = Identificador secuencial (número + alfanumérico)',
-        '7K = Dígito de verificación (2 caracteres)'
+        'KS = Letras de verificación (2 caracteres)'
       ];
       
       slide3.addText(breakdown.join('\n'), {
