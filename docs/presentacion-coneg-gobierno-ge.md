@@ -1,597 +1,357 @@
-# 🇬🇶 ConEG — Plataforma Nacional de Servicios Digitales
+# ConEG: direcciones digitales para Guinea Ecuatorial
 
-## Presentación al Gobierno de Guinea Ecuatorial
+## Presentación al Gobierno
 
-**Versión:** 1.0  
-**Fecha:** Marzo 2026  
-**Clasificación:** Documento Institucional  
-**Audiencia:** Autoridades gubernamentales, Ministerios, Fuerzas de Seguridad del Estado  
-
----
-
-## ÍNDICE
-
-1. [Resumen Ejecutivo](#1-resumen-ejecutivo)
-2. [El Problema Nacional](#2-el-problema-nacional)
-3. [La Solución: ConEG](#3-la-solución-coneg)
-4. [Módulo 1 — Sistema Nacional de Direcciones (NAR/CAR)](#4-módulo-1--sistema-nacional-de-direcciones-narcar)
-5. [Módulo 2 — Gestión de Emergencias](#5-módulo-2--gestión-de-emergencias)
-6. [Módulo 3 — Servicio Postal y Logística](#6-módulo-3--servicio-postal-y-logística)
-7. [El Código UAC — Identidad Geográfica Digital](#7-el-código-uac--identidad-geográfica-digital)
-8. [Impacto Nacional](#8-impacto-nacional)
-9. [Seguridad Nacional](#9-seguridad-nacional)
-10. [Cobertura Geográfica](#10-cobertura-geográfica)
-11. [Arquitectura Tecnológica](#11-arquitectura-tecnológica)
-12. [Marco Legal y Regulatorio](#12-marco-legal-y-regulatorio)
-13. [Modelo de Implementación](#13-modelo-de-implementación)
-14. [Retorno de Inversión (ROI)](#14-retorno-de-inversión-roi)
-15. [Casos de Uso Reales](#15-casos-de-uso-reales)
-16. [Comparativa Internacional](#16-comparativa-internacional)
-17. [Hoja de Ruta](#17-hoja-de-ruta)
-18. [Llamada a la Acción](#18-llamada-a-la-acción)
+**Versión:** 2.0 (borrador de trabajo)
+**Fecha:** diciembre de 2026
+**Sustituye a:** versión 1.0, de marzo de 2026
+**Dirigida a:** el Ministerio encargado de los Servicios Postales, como socio principal, y los ministerios encargados de la Sanidad, la Seguridad Nacional y el Interior
 
 ---
 
-## 1. Resumen Ejecutivo
+## Índice
 
-**ConEG** (Connect Equatorial Guinea) es la primera plataforma digital integrada diseñada específicamente para resolver la ausencia de un sistema postal tradicional en Guinea Ecuatorial.
-
-La plataforma unifica tres servicios críticos en una sola infraestructura:
-
-| Módulo | Función Principal |
-|--------|-------------------|
-| 📍 **Sistema Nacional de Direcciones** | Registro, codificación y verificación de direcciones |
-| 🚨 **Gestión de Emergencias** | Despacho, coordinación y respuesta a incidentes |
-| 📦 **Servicio Postal y Logística** | Entrega de paquetes, rastreo y gestión de pedidos |
-
-> **Visión:** Que cada ciudadano, edificio y negocio en Guinea Ecuatorial posea una dirección digital única, verificable e interconectada con los servicios del Estado.
-
----
-
-## 2. El Problema Nacional
-
-### Situación Actual
-
-Guinea Ecuatorial **no cuenta con un sistema postal estandarizado**. Esta ausencia genera consecuencias directas:
-
-- ❌ **Servicios de emergencia ineficientes** — Ambulancias y bomberos no pueden localizar direcciones exactas
-- ❌ **Exclusión financiera** — Los ciudadanos no pueden recibir correspondencia bancaria ni verificar domicilio
-- ❌ **Comercio limitado** — El comercio electrónico y la logística son prácticamente inexistentes
-- ❌ **Planificación urbana deficiente** — Sin datos georreferenciados, el desarrollo urbano carece de base
-- ❌ **Seguridad comprometida** — Las fuerzas de seguridad no disponen de un sistema de localización rápida
-- ❌ **Servicios gubernamentales fragmentados** — Cada ministerio gestiona ubicaciones de forma independiente
-
-### Costo de la Inacción
-
-| Área | Impacto Estimado |
-|------|-----------------|
-| Retrasos en emergencias | +15-30 min por incidente |
-| Pérdida en comercio electrónico | Mercado sin explotar de millones USD/año |
-| Inclusión financiera | Miles de ciudadanos sin acceso a servicios bancarios formales |
-| Recaudación fiscal | Negocios informales sin registro de ubicación |
+1. [Resumen y decisiones que se piden](#1-resumen-y-decisiones-que-se-piden)
+2. [El problema](#2-el-problema)
+3. [Qué es ConEG](#3-qué-es-coneg)
+4. [El código UAC](#4-el-código-uac)
+5. [Direcciones y domicilios](#5-direcciones-y-domicilios)
+6. [Correos](#6-correos)
+7. [Emergencias](#7-emergencias)
+8. [Quién hace qué](#8-quién-hace-qué)
+9. [Datos personales y seguridad](#9-datos-personales-y-seguridad)
+10. [Qué está listo y qué falta](#10-qué-está-listo-y-qué-falta)
+11. [Marco legal](#11-marco-legal)
+12. [Plan de implantación](#12-plan-de-implantación)
+13. [Costes y resultados](#13-costes-y-resultados)
+14. [Lo aprendido en otros países](#14-lo-aprendido-en-otros-países)
+15. [Riesgos](#15-riesgos)
+16. [Próximos pasos](#16-próximos-pasos)
 
 ---
 
-## 3. La Solución: ConEG
+## 1. Resumen y decisiones que se piden
 
-ConEG transforma la infraestructura digital de Guinea Ecuatorial mediante:
+ConEG da a cada lugar un código único, registra quién vive dónde y usa esa información para repartir el correo y enviar ayuda en una emergencia. El sitio web y las dos aplicaciones de teléfono ya están desarrollados. Antes de usarlos con datos reales a gran escala hacen falta una base legal, una solución para el alojamiento de los datos y personal formado.
 
-### Tres Pilares Integrados
+Se piden cuatro decisiones:
+
+1. **Designar al responsable:** el Ministerio encargado de los Servicios Postales, como supervisor gubernamental del sistema.
+2. **Tramitar el decreto de creación**, que también crea los ficheros públicos de datos.
+3. **Resolver el alojamiento de los datos** conforme a la Ley 1/2016 de Protección de Datos Personales.
+4. **Aprobar una primera fase de 12 meses** en Malabo, Bata y Ciudad de la Paz, con evaluación pública.
+
+---
+
+## 2. El problema
+
+Muchos lugares del país se describen con puntos de referencia y no con una dirección que cualquiera pueda encontrar. Esto tiene consecuencias:
+
+- **Correos:** el repartidor depende de llamadas y explicaciones para encontrar al destinatario.
+- **Emergencias:** quien llama debe explicar dónde está, a veces en un momento de tensión.
+- **Trámites:** es difícil demostrar dónde se vive.
+- **Planificación:** cada organismo describe los lugares a su manera y los datos no se pueden comparar.
+
+No se han encontrado mediciones nacionales de estos efectos. Por eso, el plan empieza por medir la situación de partida en las tres ciudades.
+
+---
+
+## 3. Qué es ConEG
+
+ConEG tiene cuatro módulos que comparten los mismos datos:
+
+| Módulo | Para qué sirve |
+| --- | --- |
+| Registro Nacional de Direcciones (NAR) | Saber qué lugares existen, dónde están y qué código tienen |
+| Direcciones Ciudadanas (CAR) | Saber qué domicilio declara cada persona |
+| Correos | Gestionar envíos desde la ventanilla hasta la entrega |
+| Emergencias | Recibir avisos, enviar unidades y seguir cada caso |
+
+Se usa de cuatro formas:
+
+- **Sitio web**, con páginas públicas y zonas de trabajo.
+- **Aplicación ConEG**, para los ciudadanos.
+- **Aplicación ConEG Staff**, para el personal.
+- **SMS**, para consultar un código sin internet.
+
+Funciona en español, francés e inglés. Los agentes de campo pueden registrar direcciones sin cobertura; los datos se envían cuando vuelve la conexión.
+
+---
+
+## 4. El código UAC
+
+Cada dirección aprobada recibe un código permanente. Ejemplo:
 
 ```
-┌─────────────────────────────────────────────────────┐
-│                  ConEG PLATFORM                      │
-│                                                      │
-│  ┌──────────┐  ┌──────────────┐  ┌───────────────┐  │
-│  │ 📍 NAR   │  │ 🚨 EMERGENCIA│  │ 📦 POSTAL     │  │
-│  │          │  │              │  │               │  │
-│  │ Registro │  │  Despacho    │  │  Entrega      │  │
-│  │ Nacional │  │  y Respuesta │  │  y Rastreo    │  │
-│  │ Direccion│  │  Incidentes  │  │  Paquetes     │  │
-│  └──────────┘  └──────────────┘  └───────────────┘  │
-│                                                      │
-│              🔗 Código UAC Unificado                 │
-│              🌐 Multilingüe (ES/FR/Fang)             │
-│              🔒 Seguridad de Grado Gubernamental     │
-└─────────────────────────────────────────────────────┘
+GQ-BN-MAL-001A23-PB
 ```
 
-### Características Diferenciadoras
+| Parte | Significado |
+| --- | --- |
+| GQ | Guinea Ecuatorial |
+| BN | Región: Bioko Norte |
+| MAL | Localidad: Malabo |
+| 001A23 | Secuencia propia del lugar |
+| PB | Caracteres de control, que ayudan a detectar errores al copiarlo |
 
-- **100% adaptado a Guinea Ecuatorial** — Regiones, ciudades y códigos del país
-- **Funciona sin infraestructura postal previa** — Crea el sistema desde cero
-- **Trilingüe** — Español, Francés e interfaz adaptable al Fang
-- **Opera en zonas remotas** — Diseñado para funcionar con conectividad limitada
-- **Soberanía de datos** — Toda la información se almacena bajo control nacional
+También tiene un **código corto**, como `MAL-4821-7`, para decirlo por teléfono o enviarlo por SMS.
 
----
+- El UAC **complementa** la calle o el punto de referencia. No los sustituye.
+- **No se reutiliza.**
+- **No acredita** por sí solo la propiedad, la residencia ni la legalidad de una construcción.
 
-## 4. Módulo 1 — Sistema Nacional de Direcciones (NAR/CAR)
+### Regiones y localidades incluidas hoy
 
-### ¿Qué es?
+| Región | Código | Localidades |
+| --- | --- | --- |
+| Annobón | AN | San Antonio de Palé (SAP) |
+| Bioko Norte | BN | Malabo (MAL), Rebola (REB), Baney (BAN) |
+| Bioko Sur | BS | Luba (LUB), Riaba (RIA), Moca (MOC) |
+| Centro Sur | CS | Evinayong (EVI), Acurenam (ACU), Niefang (NIE) |
+| Djibloho | DJ | Ciudad de la Paz (CDP) |
+| Kié-Ntem | KN | Ebebiyín (EBE), Mikomeseng (MIK), Ncue (NCU), Nsork Nsomo (NSO) |
+| Litoral | LI | Bata (BAT), Mbini (MBI), Kogo (KOG), Acalayong (ACA) |
+| Wele-Nzas | WN | Mongomo (MON), Añisoc (ANI), Aconibe (ACO), Nsok (NSK) |
 
-El **Registro Nacional de Direcciones (NAR)** es el catastro digital de direcciones del país. Cada dirección recibe un **Código Único de Dirección (UAC)** que la identifica de forma permanente.
+Son 23 localidades en 8 regiones. La lista debe ampliarse para cubrir todo el país.
 
-### Funcionalidades Principales
+### UAC y código postal digital
 
-| Funcionalidad | Descripción |
-|---------------|-------------|
-| **Registro de Direcciones** | Ciudadanos y autoridades pueden registrar direcciones con coordenadas GPS |
-| **Generación Automática de UAC** | Códigos únicos generados según estándar ISO |
-| **Verificación Oficial** | Proceso de verificación por autoridades municipales |
-| **Portal de Acceso Público** | Búsqueda pública de direcciones verificadas |
-| **Gestión de Solicitudes** | Flujo completo de solicitud → revisión → aprobación |
-| **Registro de Ciudadanos (CAR)** | Vinculación de personas a direcciones con privacidad controlada |
-
-### Roles del Sistema
-
-- **Ciudadano** — Solicita y gestiona sus direcciones
-- **Municipalidad** — Verifica y aprueba solicitudes
-- **Administrador Nacional** — Supervisión general del sistema
-- **Verificador Autorizado** — Inspección de campo
-
-### Ejemplo de Flujo
-
-```
-Ciudadano solicita dirección
-    → Municipalidad revisa documentación
-        → Verificador inspecciona en campo
-            → Dirección aprobada + UAC generado
-                → Ciudadano recibe su código único
-```
+El Ministerio de Transportes, Telecomunicaciones y Aviación Civil anunció para julio-diciembre de 2026 un Sistema Nacional de Códigos Postales Digitales, con 100 localidades. Los dos proyectos se completan: el código postal identifica una zona de reparto y el UAC, un lugar dentro de ella. Se propone una sola norma técnica para ambos.
 
 ---
 
-## 5. Módulo 2 — Gestión de Emergencias
+## 5. Direcciones y domicilios
 
-### ¿Qué es?
+### Cómo se registra una dirección
 
-Un sistema completo de **despacho y coordinación de emergencias** que utiliza las direcciones UAC para localización instantánea.
+1. Un ciudadano la solicita, o un agente de campo la captura en el lugar.
+2. El sistema comprueba los datos y señala posibles problemas. No decide.
+3. Un verificador o registrador del área la revisa. Si tiene dudas, pide una visita de campo.
+4. La aprueba, la corrige o la rechaza con un motivo. El ciudadano puede corregirla y enviarla de nuevo.
+5. Al aprobarla, recibe su UAC y su código corto.
 
-### Funcionalidades Principales
+Las direcciones residenciales quedan privadas. Las demás se publican y cualquiera puede buscarlas.
 
-| Funcionalidad | Descripción |
-|---------------|-------------|
-| **Centro de Despacho 112** | Interfaz para operadores de emergencia |
-| **Localización por UAC** | Ubicación instantánea al recibir un código UAC |
-| **Gestión de Unidades** | Seguimiento en tiempo real de patrullas, ambulancias y bomberos |
-| **Priorización de Incidentes** | Sistema de 5 niveles de prioridad |
-| **Solicitud de Refuerzos** | Protocolo estructurado de solicitud de apoyo |
-| **Protocolo Agente Caído** | Respuesta automática de máxima prioridad |
-| **Panel Supervisor** | Visión general de todas las operaciones en curso |
+### Cómo se declara un domicilio
 
-### Tipos de Emergencia Cubiertos
-
-- 🚔 Policial — Robos, asaltos, disturbios
-- 🚑 Médica — Accidentes, emergencias médicas
-- 🚒 Incendios — Incendios estructurales y forestales
-- 🌊 Desastres Naturales — Inundaciones, terremotos
-- ⚠️ Seguridad Pública — Amenazas diversas
-
-### Impacto Esperado
-
-| Métrica | Sin ConEG | Con ConEG |
-|---------|-----------|-----------|
-| Tiempo de localización | 15-45 min | < 2 min |
-| Tiempo de despacho | Manual, variable | Automatizado, < 1 min |
-| Coordinación entre unidades | Por radio, desorganizada | Digital, en tiempo real |
-| Registro de incidentes | En papel | Digital, completo, auditable |
+- Cada persona declara su domicilio principal con el código de una dirección registrada.
+- Elige su nivel de privacidad: privado, solo región o público.
+- Puede pedir que se verifique su residencia o su propiedad con documentos.
+- El tutor declara el domicilio de los menores y de las personas a su cargo.
 
 ---
 
-## 6. Módulo 3 — Servicio Postal y Logística
+## 6. Correos
 
-### ¿Qué es?
+| Función | Qué permite |
+| --- | --- |
+| Oficinas | Saber qué oficina recibe y cuál entrega cada envío |
+| Ventanilla | Registrar envíos, imprimir etiquetas y cobrar el franqueo con recibo |
+| Asignación | Dar cada envío a un repartidor de la oficina que entrega |
+| Reparto | Registrar la entrega con prueba, o el fallo y su motivo |
+| Seguimiento | Consultar el estado del envío en la aplicación o en una página pública |
+| Recogidas | Pedir que un repartidor recoja un paquete |
+| Apartados | Gestionar el alquiler y la entrega al titular |
+| Contra reembolso | Cobrar la mercancía al entregarla, separada del franqueo |
+| Correo internacional | Usar los números S10 de la Unión Postal Universal y seguir el paso por aduana |
+| Avisos por SMS | Informar al destinatario, que puede darse de baja |
 
-El primer **sistema de entrega postal digital** de Guinea Ecuatorial, que permite enviar y recibir paquetes usando códigos UAC.
-
-### Funcionalidades Principales
-
-| Funcionalidad | Descripción |
-|---------------|-------------|
-| **Creación de Pedidos** | Registro digital de envíos con UAC de origen y destino |
-| **Asignación de Agentes** | Distribución optimizada de rutas de entrega |
-| **Rastreo en Tiempo Real** | Seguimiento del estado del paquete por el remitente y destinatario |
-| **Prueba de Entrega** | Firma digital, foto y geolocalización |
-| **Cobro Contra Entrega (COD)** | Gestión de pagos en efectivo al momento de entrega |
-| **Preferencias de Entrega** | Ventanas horarias, instrucciones especiales, entrega segura |
-| **Importación Masiva** | Carga de pedidos en lote para empresas |
-
-### Cadena de Entrega
-
-```
-Remitente crea pedido (UAC origen → UAC destino)
-    → Sistema genera número de seguimiento
-        → Agente asignado recibe ruta optimizada
-            → Agente recoge paquete
-                → Agente entrega + captura prueba
-                    → Destinatario confirma recepción
-```
+El personal de ventanilla, el despachador, el repartidor y el supervisor tienen funciones separadas. Las tarifas, en francos CFA, las fija el supervisor.
 
 ---
 
-## 7. El Código UAC — Identidad Geográfica Digital
+## 7. Emergencias
 
-### Formato
+| Servicio | Número | Ministerio |
+| --- | --- | --- |
+| Policía | **114** | El encargado de la Seguridad Nacional |
+| Bomberos | **115** | Interior |
+| Emergencias médicas | **116** | El encargado de la Sanidad |
 
-```
-[PAÍS]-[REGIÓN]-[CIUDAD]-[SECUENCIA]-[VERIFICACIÓN]
-```
+1. El aviso llega por teléfono, por la web o por la aplicación.
+2. El despachador de la ciudad registra el lugar y la prioridad.
+3. El sistema propone bomberos o ambulancias según el caso. **El despachador decide** qué unidad va.
+4. La unidad recibe el caso en el teléfono y actualiza su estado hasta resolverlo.
+5. Si necesita refuerzos, el despachador reconoce la petición y el supervisor la decide. La alerta de agente caído tiene prioridad máxima.
 
-### Ejemplo
+El sistema también propone unir varios avisos de la misma emergencia. El supervisor ve los tiempos de respuesta y los casos de su área.
 
-```
-GQ-BN-MAL-001A00-7K
-```
+Los teléfonos no dependen de ConEG. Cada servicio debe conservar un procedimiento manual para los fallos del sistema.
 
-| Componente | Valor | Significado |
-|------------|-------|-------------|
-| GQ | País | Guinea Ecuatorial (ISO 3166-1) |
-| BN | Región | Bioko Norte |
-| MAL | Ciudad | Malabo |
-| 001A00 | Secuencia | Identificador único del edificio |
-| 7K | Verificación | Dígito de control anti-errores |
-
-### Regiones Codificadas
-
-| Código | Región |
-|--------|--------|
-| AN | Annobón |
-| BN | Bioko Norte |
-| BS | Bioko Sur |
-| CS | Centro Sur |
-| DJ | Djibloho |
-| KN | Kié-Ntem |
-| LI | Litoral |
-| WN | Wele-Nzas |
-
-### Ciudades Principales
-
-| Región | Ciudades (código) |
-|--------|-------------------|
-| Bioko Norte | Malabo (MAL), Rebola (REB), Baney (BAN) |
-| Bioko Sur | Luba (LUB), Riaba (RIA), Moca (MOC) |
-| Litoral | Bata (BAT), Mbini (MBI), Kogo (KOG), Acalayong (ACA) |
-| Centro Sur | Evinayong (EVI), Acurenam (ACU), Niefang (NIE) |
-| Djibloho | Ciudad de la Paz (CDP) |
-| Kié-Ntem | Ebebiyín (EBE), Mikomeseng (MIK) |
-| Wele-Nzas | Mongomo (MON), Añisoc (ANI), Aconibe (ACO) |
-| Annobón | San Antonio de Palé (SAP) |
-
-### Propiedades del UAC
-
-- ✅ **Único** — No existen dos direcciones con el mismo código
-- ✅ **Verificable** — El dígito de control detecta errores de transcripción
-- ✅ **Decodificable** — Se puede extraer región y ciudad del código
-- ✅ **Escalable** — Soporta millones de direcciones por ciudad
-- ✅ **Estándar** — Compatible con normas ISO internacionales
+ConEG **no** incluye control de fronteras, cruce con datos de inmigración ni análisis de inteligencia.
 
 ---
 
-## 8. Impacto Nacional
+## 8. Quién hace qué
 
-### Impacto Económico
+| Institución | Papel |
+| --- | --- |
+| **Ministerio encargado de los Servicios Postales** | **Socio principal y supervisor gubernamental.** Dirige el sistema, los registros y el servicio postal |
+| Ministerio encargado de la Sanidad | Emergencias médicas |
+| Ministerio encargado de la Seguridad Nacional | Emergencias policiales |
+| Ministerio del Interior | Emergencias por incendio |
+| Ministerios de Justicia, Hacienda y Obras Públicas | Protección de datos, presupuesto, y calles y catastro |
+| Correos | Oficinas, ventanilla y reparto |
+| Autoridades locales | Nombres de calles y puntos de referencia |
+| Operador tecnológico | Mantiene la plataforma por contrato, sin decidir sobre direcciones ni usar los datos para sus fines |
 
-| Área | Beneficio |
-|------|-----------|
-| **Comercio Electrónico** | Habilita entregas confiables → abre mercado de e-commerce |
-| **Inclusión Financiera** | Verificación de domicilio para cuentas bancarias y créditos |
-| **Inversión Extranjera** | Infraestructura postal atrae empresas internacionales |
-| **Recaudación Fiscal** | Registro de negocios con ubicación verificable |
-| **Empleo** | Creación de empleos en logística, verificación y soporte |
-
-### Impacto Social
-
-| Área | Beneficio |
-|------|-----------|
-| **Identidad Ciudadana** | Cada hogar tiene una dirección oficial reconocida |
-| **Acceso a Servicios** | Facilita acceso a servicios públicos y privados |
-| **Emergencias** | Respuesta más rápida salva vidas |
-| **Educación** | Localización precisa de escuelas y estudiantes |
-| **Salud** | Campañas de vacunación y seguimiento epidemiológico eficientes |
-
-### Impacto Gubernamental
-
-| Área | Beneficio |
-|------|-----------|
-| **Censo y Estadísticas** | Base de datos georreferenciada para planificación |
-| **Planificación Urbana** | Datos reales para desarrollo de infraestructura |
-| **Coordinación Ministerial** | Sistema unificado compartido entre instituciones |
-| **Modernización** | Posiciona a Guinea Ecuatorial como líder digital en la región |
-| **Transparencia** | Auditoría completa de todas las operaciones |
+Una Comisión Nacional de Direcciones, presidida por el Ministerio encargado de los Servicios Postales, coordina a las instituciones. No accede a datos personales.
 
 ---
 
-## 9. Seguridad Nacional
+## 9. Datos personales y seguridad
 
-### Capacidades de Seguridad
+### Lo que ya funciona
 
-ConEG proporciona herramientas críticas para la seguridad del Estado:
+- Cada persona ve sus propios datos y el personal, los de su función y su área.
+- La base de datos aplica estas reglas, no solo la aplicación.
+- Queda registrado quién aprueba cada dirección.
+- Los datos de quien avisa de una emergencia se guardan cifrados y cada lectura se registra. La clave está en el servidor; no es un cifrado de extremo a extremo.
+- Las consultas por SMS tienen un límite por teléfono, para evitar que alguien recorra los códigos.
 
-#### 🛡️ Control Fronterizo
-- Registro de direcciones en zonas fronterizas
-- Monitoreo de actividad en áreas sensibles
-- Cruce de datos con registros de inmigración
+### Lo que debe resolverse
 
-#### 🚔 Apoyo a Fuerzas de Seguridad
-- Localización instantánea de direcciones durante operaciones
-- Historial de incidentes por ubicación
-- Coordinación multi-agencia en tiempo real
+- **Alojamiento:** la base de datos está hoy en Estados Unidos. La Ley 1/2016 exige autorización previa para enviar datos personales a países sin protección comparable, salvo excepciones.
+- **Segundo factor de acceso** para el personal: todavía no existe.
+- **Auditoría externa** y pruebas de recuperación de las copias.
+- **Borrado de datos antiguos:** las funciones existen, pero falta confirmar que se ejecutan de forma programada.
 
-#### 🔐 Soberanía de Datos
-- Toda la información almacenada bajo jurisdicción nacional
-- Cifrado de datos sensibles (coordenadas, información personal)
-- Control de acceso basado en roles con auditoría completa
-- Cumplimiento con estándares internacionales de protección de datos
-
-#### 📊 Inteligencia y Análisis
-- Mapas de calor de incidentes por región
-- Análisis de patrones delictivos por zona
-- Informes automatizados para toma de decisiones
-
-### Niveles de Acceso
-
-| Nivel | Usuarios | Acceso |
-|-------|----------|--------|
-| **Ciudadano** | Público general | Solo direcciones propias y públicas |
-| **Municipal** | Funcionarios locales | Direcciones de su jurisdicción |
-| **Nacional** | Ministerios | Visión completa con restricciones |
-| **Seguridad** | Fuerzas del Estado | Acceso completo con auditoría |
-| **Administrador** | Equipo técnico | Gestión del sistema |
+Los datos, los códigos y la marca deben ser del Estado. Así se propone en el decreto y en el contrato.
 
 ---
 
-## 10. Cobertura Geográfica
+## 10. Qué está listo y qué falta
 
-### Fase 1 — Ciudades Principales (Año 1)
-
-| Ciudad | Región | Prioridad |
-|--------|--------|-----------|
-| **Malabo** | Bioko Norte | 🔴 Máxima |
-| **Bata** | Litoral | 🔴 Máxima |
-| **Ciudad de la Paz** | Djibloho | 🟠 Alta |
-
-### Fase 2 — Capitales Provinciales (Año 2)
-
-| Ciudad | Región |
-|--------|--------|
-| Ebebiyín | Kié-Ntem |
-| Mongomo | Wele-Nzas |
-| Evinayong | Centro Sur |
-| Luba | Bioko Sur |
-| San Antonio de Palé | Annobón |
-
-### Fase 3 — Cobertura Nacional Completa (Año 3)
-
-- Todas las ciudades y pueblos principales
-- Zonas rurales con acceso a servicios
-- Integración con catastro nacional existente
+| Elemento | Situación |
+| --- | --- |
+| Direcciones, domicilios, correos y emergencias | Desarrollado. Falta la prueba de aceptación con cada institución |
+| Sitio web y dos aplicaciones | Desarrollado, en tres idiomas |
+| Consulta y avisos por SMS | Desarrollado. Requiere un proveedor y un número operativo |
+| Conexión con sistemas de otros organismos y empresas | Existe una base técnica. Falta dar a cada entidad su propia clave y sus permisos |
+| Código postal digital | Pendiente de la norma nacional |
+| Segundo factor de acceso | Pendiente |
+| Localidades de todo el país | Hay 23. Falta ampliar la lista |
+| Alojamiento conforme a la Ley 1/2016 | Pendiente de autorización, excepción o traslado |
 
 ---
 
-## 11. Arquitectura Tecnológica
+## 11. Marco legal
 
-### Infraestructura
+| Paso | Instrumento | Cuándo |
+| --- | --- | --- |
+| 1 | Decreto de creación del sistema y de sus ficheros de datos | Mes 0 |
+| 2 | Puesta en marcha del Órgano Rector previsto en la Ley 1/2016, si aún no funciona | Antes de tratar datos reales a escala |
+| 3 | Órdenes y protocolos: norma del UAC, tarifas postales y emergencias | Meses 1 a 6 |
+| 4 | Contratación del operador conforme a la Ley 11/2025 | En paralelo |
+| 5 | Ley del Sistema Nacional de Direcciones | Tras evaluar la primera fase |
+| 6 | Reformas postal, de protección de datos y catastral | Después de la ley |
 
-```
-┌─────────────────────────────────┐
-│     Interfaz Web / Móvil        │
-│   (React, TypeScript, PWA)      │
-├─────────────────────────────────┤
-│     Capa de Seguridad           │
-│   (Auth, RLS, Cifrado E2E)      │
-├─────────────────────────────────┤
-│     52+ Funciones Edge           │
-│   (API, Procesamiento, Webhooks)│
-├─────────────────────────────────┤
-│     Base de Datos PostgreSQL     │
-│   (RLS, Auditoría, Backup)      │
-├─────────────────────────────────┤
-│     Infraestructura Cloud        │
-│   (Alta disponibilidad, CDN)    │
-└─────────────────────────────────┘
-```
+- **No se propone una ley de protección de datos desde cero**, porque ya existe la Ley 1/2016.
+- **No se propone un decreto-ley de emergencias.** Basta un protocolo de los tres ministerios.
+- **El decreto no basta por sí solo para empezar.** También hay que resolver el alojamiento de los datos.
+- **Nadie perderá un servicio por no tener UAC.**
 
-### Características Técnicas
-
-- **52+ Edge Functions** — Microservicios para cada operación crítica
-- **Row Level Security (RLS)** — Seguridad a nivel de registro en base de datos
-- **Cifrado E2E** — Datos sensibles cifrados punto a punto
-- **Auditoría completa** — Registro inmutable de todas las acciones
-- **API REST** — Integración con sistemas externos
-- **Autenticación multifactor** — Seguridad de acceso reforzada
-- **Respaldos automáticos** — Protección contra pérdida de datos
-- **Internacionalización** — Soporte nativo ES/FR/EN
+El detalle está en el [marco legislativo de ConEG](marco-legislativo-coneg.md). Debe revisarlo un jurista de Guinea Ecuatorial.
 
 ---
 
-## 12. Marco Legal y Regulatorio
+## 12. Plan de implantación
 
-### Iniciativas Legislativas Necesarias
+El mes 0 es la publicación del decreto.
 
-Para garantizar el éxito y la sostenibilidad de ConEG, se requieren las siguientes iniciativas legislativas:
+| Meses | Trabajo | Condición para seguir |
+| --- | --- | --- |
+| Antes del 0 | Acuerdo entre ministerios, revisión jurídica y consulta pública | Decreto aprobado |
+| 0 a 6 | Comisión, protección de datos, normas, contratación, formación y medición inicial | Alojamiento resuelto, operador contratado y personal formado |
+| 6 a 18 | Primera fase: Malabo, Bata y Ciudad de la Paz | Evaluación pública |
+| 18 a 24 | Proyecto de ley y preparación de la extensión | Ley aprobada |
+| 24 a 48 | Extensión al resto del país | Aceptación por localidad |
 
-| # | Iniciativa | Instrumento | Plazo |
-|---|-----------|-------------|-------|
-| 1 | **Decreto de Creación del SNDD** | Decreto Presidencial | Inmediato |
-| 2 | **Ley de Protección de Datos** | Ley Orgánica | 6 meses |
-| 3 | **Ley del Sistema Nacional de Direcciones** | Ley Orgánica | 9 meses |
-| 4 | **Decreto-Ley de Emergencias** | Decreto-Ley | 6 meses |
-| 5 | **Regulación Postal Digital** | Ley Ordinaria | 12 meses |
-| 6 | **Reforma Catastral** | Ley de Reforma | 18 meses |
-| 7 | **Decreto de Adopción Digital** | Decreto Presidencial | 12 meses |
+Se propone empezar la extensión por Ebebiyín, Mongomo, Evinayong, Luba y San Antonio de Palé.
 
-### Estrategia Recomendada
+### Qué debe aportar el Estado
 
-```
-FASE 1 → Decreto Presidencial (inicio inmediato del piloto)
-FASE 2 → Leyes de protección y emergencias (durante el piloto)
-FASE 3 → Leyes sustantivas (tras evaluación del piloto)
-FASE 4 → Reformas sectoriales (expansión nacional)
-```
-
-> **Nota:** El piloto en Malabo puede iniciar con un simple Decreto Presidencial, sin necesidad de esperar la aprobación de todas las leyes. El documento detallado de propuestas legislativas está disponible en `docs/marco-legislativo-coneg.md`.
+- Un director del proyecto con capacidad de decisión.
+- Verificadores, registradores y agentes de campo.
+- Personal de Correos y despachadores de emergencias.
+- Teléfonos, ordenadores y conexión en las oficinas.
+- Presupuesto para operar el sistema, no solo para crearlo.
 
 ---
 
-## 13. Modelo de Implementación
+## 13. Costes y resultados
 
-### Fases de Despliegue
+### Costes
 
-```
-FASE 1 (Meses 1-6)          FASE 2 (Meses 7-12)        FASE 3 (Meses 13-18)
-─────────────────           ──────────────────          ──────────────────
-• Despliegue en Malabo      • Expansión a Bata         • Cobertura nacional
-• Formación de personal     • Integración policial     • API pública
-• Registro piloto           • Sistema postal activo     • Servicios a terceros
-• Sistema de emergencias    • Portal ciudadano         • Dashboard ejecutivo
-```
+El precio saldrá del procedimiento de contratación. El presupuesto debe incluir:
 
-### Equipo de Implementación
+- implantación, mantenimiento y soporte;
+- alojamiento, mapas y SMS, que crecen con el uso;
+- personal, equipos y formación;
+- auditorías y cumplimiento de la protección de datos.
 
-| Rol | Responsabilidad |
-|-----|-----------------|
-| Director del Proyecto | Coordinación general con el Gobierno |
-| Equipo Técnico | Despliegue, configuración y mantenimiento |
-| Formadores | Capacitación de usuarios gubernamentales |
-| Verificadores de Campo | Validación de direcciones in situ |
-| Soporte | Asistencia técnica continua 24/7 |
+### Resultados que se medirán
 
-### Requisitos del Gobierno
+No se prometen cifras sin una medición previa. En los primeros 6 meses se medirá la situación de partida y se fijarán los objetivos.
 
-- Designación de una contraparte ministerial
-- Acceso a bases de datos existentes (catastro, censo)
-- Infraestructura de red en oficinas gubernamentales
-- Marco legal para adopción del sistema UAC
+| Área | Indicador |
+| --- | --- |
+| Direcciones | Número aprobado, tiempo de resolución y porcentaje de rechazos |
+| Correos | Entregas logradas en el primer intento y tiempo de entrega |
+| Emergencias | Tiempo desde el aviso hasta la llegada de la unidad |
+| Inclusión | Personas registradas mediante agente de campo o ventanilla |
+| Confianza | Reclamaciones, incidentes de seguridad y respuesta a los derechos |
 
----
+### Beneficios esperados
 
-## 14. Retorno de Inversión (ROI)
-
-### Beneficios Cuantificables
-
-| Indicador | Valor Estimado |
-|-----------|---------------|
-| Reducción tiempo de respuesta emergencias | 70-80% |
-| Nuevas direcciones registradas (Año 1) | 50,000+ |
-| Empleos directos creados | 200+ |
-| Ahorro en gestión documental | Significativo |
-| Nuevos negocios formalizados | Miles |
-
-### Beneficios No Cuantificables
-
-- Prestigio internacional como país innovador
-- Mejora en la percepción ciudadana del gobierno
-- Base para futuras iniciativas de gobierno digital
-- Atracción de inversión tecnológica extranjera
-- Reducción de la economía informal
+- Entregas más fáciles de completar y de comprobar.
+- Menos tiempo para entender dónde ocurre una emergencia.
+- Una forma común de nombrar los lugares en toda la Administración.
+- Más adelante, y con base legal, comprobación de direcciones para bancos y otras empresas.
 
 ---
 
-## 15. Casos de Uso Reales
+## 14. Lo aprendido en otros países
 
-### Caso 1: Emergencia Médica en Malabo
+| País | Qué muestra | Qué se aplica aquí |
+| --- | --- | --- |
+| Irlanda | La propiedad intelectual de Eircode es del ministro y el contrato tiene duración limitada | Bienes del Estado y contrato sin renovación automática |
+| India | El Departamento de Correos usa DIGIPIN como complemento de la dirección postal | El UAC no sustituye la calle ni el punto de referencia |
+| Ghana | Hubo críticas al coste, a los varios códigos por propiedad y a la dependencia de una aplicación | Un código por lugar, coste público y consulta por SMS |
+| Dinamarca | Abrir los datos de direcciones dio unos 62 millones de euros de beneficios directos entre 2005 y 2009, con un coste de unos 2 millones | Publicar datos no personales de forma gratuita |
 
-> Un ciudadano llama al 112 desde su hogar en el Barrio de Ela Nguema. Proporciona su código UAC **GQ-BN-MAL-034B12-5R**. El operador localiza la dirección exacta en menos de 5 segundos. La ambulancia más cercana recibe las coordenadas GPS directamente en su dispositivo. Tiempo de llegada: 8 minutos (vs. 35 minutos sin el sistema).
-
-### Caso 2: Empresa de E-Commerce en Bata
-
-> Una tienda online de Bata utiliza ConEG para entregar productos. El cliente proporciona su UAC al hacer el pedido. El repartidor recibe la ruta optimizada con navegación GPS hasta la puerta. Prueba de entrega con foto y firma digital. El comercio electrónico local se vuelve viable por primera vez.
-
-### Caso 3: Verificación Bancaria
-
-> Un ciudadano solicita un préstamo bancario. El banco verifica su dirección instantáneamente a través de la API de ConEG. El proceso que antes requería días de verificación manual ahora toma segundos. Más ciudadanos acceden a servicios financieros formales.
-
-### Caso 4: Planificación de la Nueva Capital — Ciudad de la Paz
-
-> El gobierno planifica la nueva capital en Djibloho. ConEG pre-registra todas las direcciones de los nuevos edificios durante la construcción. Cuando los residentes se trasladen, ya tendrán sus códigos UAC asignados. La ciudad nace digitalmente conectada desde el primer día.
+Son contextos distintos. Sirven como orientación, no como previsión de resultados.
 
 ---
 
-## 16. Comparativa Internacional
+## 15. Riesgos
 
-### Países sin Sistema Postal vs. Con ConEG
-
-| Característica | Sin Sistema | Con ConEG |
-|---------------|-------------|-----------|
-| Identificación de direcciones | Descripciones verbales | Código UAC único |
-| Tiempo de localización | Variable (minutos-horas) | Segundos |
-| Entrega de paquetes | Informal, poco fiable | Digital, rastreable |
-| Emergencias | Desorganizadas | Coordinadas en tiempo real |
-| Datos geográficos | Inexistentes | Completos y actualizados |
-| Comercio electrónico | Prácticamente inexistente | Habilitado |
-
-### Referentes Internacionales
-
-| Sistema | País | Similitud |
-|---------|------|-----------|
-| What3Words | Global | Codificación de ubicaciones |
-| Plus Codes (Google) | Global | Códigos de dirección |
-| eSNAP | Rwanda | Direcciones nacionales en África |
-| GhanaPostGPS | Ghana | Sistema postal digital africano |
-
-> **ConEG supera a estos sistemas** al integrar direcciones + emergencias + postal en una sola plataforma, con soporte multilingüe y adaptación específica para Guinea Ecuatorial.
+| Riesgo | Cómo reducirlo |
+| --- | --- |
+| Uso de datos sin base legal | No cargar datos reales a escala hasta tener el decreto y resolver el alojamiento |
+| Dos sistemas de códigos que compiten | Una sola norma para el UAC y el código postal |
+| Solicitudes acumuladas por falta de personal | Contratar y formar verificadores antes de abrir cada ciudad |
+| Fallo del sistema durante una emergencia | Teléfonos independientes y procedimiento manual probado |
+| Dependencia del proveedor | Licencia permanente, código en depósito y plan de salida |
+| Personas sin teléfono o internet | Agentes de campo, oficinas y SMS |
+| Falta de presupuesto tras el primer año | Aprobar el coste de operación desde el inicio |
 
 ---
 
-## 17. Hoja de Ruta
+## 16. Próximos pasos
 
-### 2026
-
-| Trimestre | Hito |
-|-----------|------|
-| **Q1** | ✅ Plataforma desarrollada y funcional |
-| **Q2** | Piloto en Malabo — 5,000 direcciones |
-| **Q3** | Expansión a Bata — Sistema de emergencias operativo |
-| **Q4** | 20,000 direcciones — Servicio postal activo |
-
-### 2027
-
-| Trimestre | Hito |
-|-----------|------|
-| **Q1** | Cobertura en 5 capitales provinciales |
-| **Q2** | Integración con sistema policial nacional |
-| **Q3** | API pública para sector privado |
-| **Q4** | 100,000 direcciones registradas |
-
-### 2028
-
-| Trimestre | Hito |
-|-----------|------|
-| **Q1-Q2** | Cobertura nacional completa |
-| **Q3-Q4** | Exportación del modelo a países vecinos |
+| Paso | Acción | Responsable | Plazo propuesto |
+| --- | --- | --- | --- |
+| 1 | Demostración con los cuatro ministerios y Correos | Ministerio encargado de los Servicios Postales y equipo de ConEG | 2 semanas |
+| 2 | Designar a un representante por institución | Cada ministerio | 1 mes |
+| 3 | Revisar el decreto y la situación de los datos | Juristas del Gobierno | 2 meses |
+| 4 | Coordinar el UAC con los códigos postales digitales | Ministerio encargado de los Servicios Postales | 2 meses |
+| 5 | Presentar el decreto al Consejo de Ministros | Ministerio encargado de los Servicios Postales | 3 meses |
 
 ---
 
-## 18. Llamada a la Acción
+## Más información
 
-### ¿Por qué ahora?
-
-1. **La plataforma está lista** — ConEG ya es funcional con 52+ servicios activos
-2. **El momento es oportuno** — La nueva capital (Ciudad de la Paz) necesita un sistema de direcciones desde su creación
-3. **La ventana de oportunidad** — Guinea Ecuatorial puede ser el primer país de África Central con un sistema postal digital completo
-4. **El costo de esperar** — Cada año sin sistema postal es un año de oportunidades económicas perdidas
-
-### Próximos Pasos Propuestos
-
-| Paso | Acción | Plazo |
-|------|--------|-------|
-| 1 | Reunión técnica de presentación detallada | 2 semanas |
-| 2 | Firma de acuerdo marco de cooperación | 1 mes |
-| 3 | Designación de equipo de contraparte | 1 mes |
-| 4 | Inicio del piloto en Malabo | 3 meses |
-| 5 | Evaluación del piloto y plan de expansión | 6 meses |
-
-### Contacto
-
-**ConEG — Plataforma Nacional de Servicios Digitales**  
-Conectando Guinea Ecuatorial con el futuro digital
-
----
-
-> *"Un país sin direcciones es un país invisible. ConEG hace visible a Guinea Ecuatorial."*
-
----
-
-**© 2026 ConEG — Todos los derechos reservados**  
-**Documento confidencial para uso gubernamental**
+- [Cómo funciona ConEG, módulo por módulo](coneg-como-funciona.md)
+- [Marco legislativo, con las fuentes consultadas](marco-legislativo-coneg.md#13-fuentes)

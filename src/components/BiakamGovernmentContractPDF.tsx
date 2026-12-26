@@ -168,7 +168,7 @@ const CONTRACT: LegalDocument = {
     { kind: 'table', columns: ['Elemento', 'Situación', 'Trabajo pendiente'], widths: [30, 35, 35], rows: [
       ['Direcciones, domicilios, correos y emergencias', 'Desarrollado', 'Prueba de aceptación con cada organismo'],
       ['Sitio web y dos aplicaciones', 'Desarrollado, en tres idiomas', 'Publicación a nombre del Estado'],
-      ['Localidades', '24, en 8 regiones', 'Ampliar la lista para la extensión nacional'],
+      ['Localidades', '23, en 8 regiones', 'Ampliar la lista para la extensión nacional'],
       ['Código postal digital', 'No incluido', 'Añadirlo cuando se apruebe la norma'],
       ['Segundo factor de acceso', 'No disponible', 'Desarrollar en el plazo de la cláusula 11'],
       ['Conservación y borrado de datos', 'Funciones creadas, ejecución por confirmar', 'Programar y comprobar'],

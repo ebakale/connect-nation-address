@@ -49,7 +49,7 @@ const DECREE: LegalDocument = {
 
     { kind: 'heading', text: 'CAPÍTULO II. EL CÓDIGO UAC' },
     { kind: 'article', title: 'Artículo 5. Formato y efectos', paragraphs: [
-      'El UAC se compone del código del país, la región, la localidad, una secuencia y caracteres de control. Ejemplo: GQ-BN-MAL-001A23-7K. Su código corto tiene la forma MAL-4821-7.',
+      'El UAC se compone del código del país, la región, la localidad, una secuencia y caracteres de control. Ejemplo: GQ-BN-MAL-001A23-PB. Su código corto tiene la forma MAL-4821-7.',
       'El UAC es un código oficial de localización ante la Administración. No acredita por sí solo la propiedad, la residencia ni la legalidad de una construcción.',
     ] },
     { kind: 'article', title: 'Artículo 6. Relación con el código postal', paragraphs: ['El código postal identifica una zona de reparto y el UAC, un lugar dentro de ella. El Ministerio encargado de los Servicios Postales aprobará una norma técnica única para ambos, de acuerdo con el Sistema Nacional de Códigos Postales Digitales.'] },

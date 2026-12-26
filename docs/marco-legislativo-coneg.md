@@ -141,7 +141,7 @@ El operador tecnológico no es miembro. Puede ser invitado a informar, sin voto.
 
 - Se propone cubrir **Malabo, Bata y Ciudad de la Paz**: las dos ciudades mayores y la capital declarada en enero de 2026.
 - Duración de 12 meses, con evaluación pública antes de extender el sistema.
-- La extensión sigue las 8 regiones y la lista oficial de localidades. El sistema tiene hoy 24; el plan de códigos postales prevé 100, por lo que habrá que ampliar la lista.
+- La extensión sigue las 8 regiones y la lista oficial de localidades. El sistema tiene hoy 23; el plan de códigos postales prevé 100, por lo que habrá que ampliar la lista.
 
 ---
 
@@ -158,7 +158,7 @@ El operador tecnológico no es miembro. Puede ser invitado a informar, sin voto.
 
 ### Título II. El código UAC
 
-- **Formato:** `GQ-BN-MAL-001A23-7K`, es decir, país, región, localidad, secuencia y caracteres de control. Las regiones siguen la norma ISO 3166-2:GQ.
+- **Formato:** `GQ-BN-MAL-001A23-PB`, es decir, país, región, localidad, secuencia y caracteres de control. Las regiones siguen la norma ISO 3166-2:GQ.
 - **Código corto:** `MAL-4821-7`, con un dígito de control, para decirlo por teléfono o enviarlo por SMS.
 - Los códigos son únicos, permanentes y no se reutilizan.
 - El código identifica un lugar. No acredita por sí solo la propiedad, la residencia ni la legalidad de una construcción.
