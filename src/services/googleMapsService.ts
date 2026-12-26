@@ -52,9 +52,11 @@ export const fetchApiKey = async (): Promise<string | null> => {
 
 /**
  * Load Google Maps SDK - singleton pattern ensures it only loads once
- * Returns immediately if already loaded
+ * Returns immediately if already loaded. Every map must load it here: Google's
+ * loader refuses to run again with other settings, and the map stays empty.
+ * `apiKey` is one the caller already has.
  */
-export const loadGoogleMaps = async (): Promise<typeof google.maps | null> => {
+export const loadGoogleMaps = async (apiKeyInHand?: string): Promise<typeof google.maps | null> => {
   // Already loaded - return immediately
   if (isGoogleMapsLoaded()) {
     return google.maps;
@@ -69,6 +71,7 @@ export const loadGoogleMaps = async (): Promise<typeof google.maps | null> => {
   loadPromise = (async () => {
     try {
       // Get API key (from cache or fetch)
+      if (apiKeyInHand) cachedApiKey = apiKeyInHand;
       const apiKey = await fetchApiKey();
       if (!apiKey) {
         throw new Error('No API key available');

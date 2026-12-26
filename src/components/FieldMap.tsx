@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Loader } from '@googlemaps/js-api-loader';
+import { loadGoogleMaps } from '@/services/googleMapsService';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { useSaveAreaMap } from '@/components/SaveAreaMap';
@@ -187,12 +187,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
         console.log('Using already loaded Google Maps');
       } else if (googleMapsApiKey) {
         // Load Google Maps via Loader if not already loaded
-        const loader = new Loader({
-          apiKey: googleMapsApiKey,
-          version: 'weekly',
-          libraries: ['places']
-        });
-        await loader.load();
+        await loadGoogleMaps(googleMapsApiKey);
       } else {
         // No API key and no pre-loaded Google Maps
         console.warn('Google Maps not available');

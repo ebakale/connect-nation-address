@@ -82,6 +82,7 @@ export const UniversalLocationPicker: React.FC<UniversalLocationPickerProps> = (
         open={open}
         onOpenChange={onOpenChange}
         onConfirm={onConfirm}
+        initialCenter={initialCenter}
       />
     </React.Suspense>
   );

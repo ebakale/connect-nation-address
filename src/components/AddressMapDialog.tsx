@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MapPin, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader } from '@googlemaps/js-api-loader';
+import { loadGoogleMaps } from '@/services/googleMapsService';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 
@@ -67,13 +67,7 @@ export function AddressMapDialog({ isOpen, onClose, address }: AddressMapDialogP
 
     const initializeMap = async () => {
       try {
-        const loader = new Loader({
-          apiKey: googleMapsApiKey,
-          version: 'weekly',
-          libraries: ['places']
-        });
-
-        await loader.load();
+        await loadGoogleMaps(googleMapsApiKey);
 
         // Initialize map
         map.current = new google.maps.Map(mapContainer.current!, {

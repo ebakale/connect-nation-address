@@ -185,4 +185,49 @@ test.describe('Smoke: address requests', () => {
     await expect.poll(() => sent.length).toBe(1);
     expect(sent[0]).toEqual({ p_request_id: 'req-2', p_uac: UAC, p_unit: '0-2' });
   });
+
+  // Google's loader is real; only the script it downloads is replaced
+  const fakeGoogle = async (page: Page) => {
+    await page.route('**/functions/v1/get-google-maps-token', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"apiKey":"test"}' }));
+    await page.route('https://maps.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: `(() => {
+      const listen = function (name, fn) { (this.on ??= {})[name] = fn; };
+      class Map { constructor(el) { el.dataset.drawn = 'yes'; el.addEventListener('click', () => this.on.click({ latLng: { lat: () => 3.76, lng: () => 8.79 } })); } }
+      class Marker { setPosition() {} setMap() {} }
+      class InfoWindow { open() {} }
+      class Size {} class Point {}
+      Map.prototype.addListener = Marker.prototype.addListener = listen;
+      Object.assign(google.maps, { Map, Marker, InfoWindow, Size, Point, MapTypeId: {}, event: { clearInstanceListeners() {} }, importLibrary: async () => ({}) });
+      const done = new URL(document.querySelector('script[src*="maps.googleapis.com"]').src).searchParams.get('callback');
+      done.split('.').reduce((o, k) => o[k], window)();
+    })()` }));
+  };
+
+  test('"Pick on Map" opens Google Maps, also a second time', async ({ page }) => {
+    await start(page);
+    await signInAs(page, ['citizen'], person);
+    await fakeGoogle(page);
+    await page.goto('/citizen/addresses?show=mine');
+    await page.getByRole('button', { name: /Request a new address/ }).click();
+    const map = page.getByTestId('google-location-map');
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('button', { name: 'Pick on Map' }).click();
+      await expect(map).toHaveAttribute('data-drawn', 'yes');
+      await map.click();
+      await page.getByRole('button', { name: 'Confirm Location' }).click();
+      await expect(map).toHaveCount(0);
+      await expect(page.getByText(/Position set \(3\.760000, 8\.790000\)/)).toBeVisible();
+    }
+  });
+
+  test('"Pick on Map" opens OpenStreetMap when there is no Google Maps', async ({ page }) => {
+    await start(page);
+    await signInAs(page, ['citizen'], person);
+    await page.route('https://*.tile.openstreetmap.org/**', (route) => route.abort());
+    await page.goto('/citizen/addresses?show=mine');
+    await page.getByRole('button', { name: /Request a new address/ }).click();
+    await page.getByRole('button', { name: 'Pick on Map' }).click();
+    await page.locator('.leaflet-container').click();
+    await page.getByRole('button', { name: 'Confirm Location' }).click();
+    await expect(page.getByText(/Position set/)).toBeVisible();
+  });
 });
