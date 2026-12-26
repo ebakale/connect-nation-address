@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { statusTone } from '@/lib/statusTone';
+import { webLink } from '@/lib/safeHtml';
 
 interface DeliveryProof {
   id: string;
@@ -510,7 +511,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                         src={deliveryProof.photo_url} 
                         alt={t('proof.photo')} 
                         className="rounded-lg max-w-full border cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => window.open(deliveryProof.photo_url!, '_blank')}
+                        onClick={() => { const photo = webLink(deliveryProof.photo_url); if (photo) window.open(photo, '_blank'); }}
                       />
                       <p className="text-xs text-muted-foreground mt-1">{t('proof.viewFullSize')}</p>
                     </div>

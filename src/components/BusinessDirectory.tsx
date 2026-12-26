@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
+import { webLink } from '@/lib/safeHtml';
 
 interface OrganizationAddress {
   id: string;
@@ -361,7 +362,7 @@ export function BusinessDirectory() {
                                 <div className="flex items-center gap-2">
                                   <Globe className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                   <a 
-                                    href={business.website_url.startsWith('http') ? business.website_url : `https://${business.website_url}`} 
+                                    href={webLink(business.website_url)} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
                                     className="text-primary hover:underline break-all"

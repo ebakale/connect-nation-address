@@ -4,6 +4,7 @@
 // browser (no outside service sees the address) and every value is escaped.
 import QRCode from 'qrcode';
 import type { TFunction } from 'i18next';
+import { escapeHtml } from '@/lib/safeHtml';
 
 export interface PrintableAddress {
   uac: string;
@@ -19,17 +20,14 @@ export interface PrintableAddress {
 
 const LOGO = '/lovable-uploads/ff1703fb-c7ab-498c-8bb5-931d66522fba.png';
 
-const escape = (value: string) =>
-  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-
 export const addressCardHtml = (a: PrintableAddress, qrDataUrl: string, t: TFunction, language: string, origin: string) => {
-  const lines = [a.building, a.unit, a.place].filter(Boolean).map((x) => escape(String(x)));
+  const lines = [a.building, a.unit, a.place].filter(Boolean).map((x) => escapeHtml(String(x)));
   const printed = new Date().toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' });
   return `<!DOCTYPE html>
-<html lang="${escape(language)}">
+<html lang="${escapeHtml(language)}">
 <head>
 <meta charset="utf-8">
-<title>${escape(a.uac)} · ConEG</title>
+<title>${escapeHtml(a.uac)} · ConEG</title>
 <style>
   @page { size: A5 landscape; margin: 10mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,32 +64,32 @@ export const addressCardHtml = (a: PrintableAddress, qrDataUrl: string, t: TFunc
 <body>
   <div class="card">
     <div class="head">
-      <span class="logo"><img src="${escape(origin + LOGO)}" alt=""></span>
+      <span class="logo"><img src="${escapeHtml(origin + LOGO)}" alt=""></span>
       <div>
         <div class="brand">ConEG</div>
-        <div class="sub">${escape(t('address:printCard.registry'))}</div>
+        <div class="sub">${escapeHtml(t('address:printCard.registry'))}</div>
       </div>
     </div>
     <div class="body">
       <div class="main">
-        <div class="label">${escape(t('address:printCard.code'))}</div>
-        <div class="uac">${escape(a.uac)}</div>
-        ${a.shortCode ? `<div class="short">${escape(t('address:printCard.shortCode'))}: ${escape(a.shortCode)}</div>` : ''}
+        <div class="label">${escapeHtml(t('address:printCard.code'))}</div>
+        <div class="uac">${escapeHtml(a.uac)}</div>
+        ${a.shortCode ? `<div class="short">${escapeHtml(t('address:printCard.shortCode'))}: ${escapeHtml(a.shortCode)}</div>` : ''}
         <div class="address">
           ${lines.map((l) => `<div>${l}</div>`).join('')}
-          <div class="town">${escape(a.city)}, ${escape(a.region)}</div>
-          <div>${escape(t('address:printCard.country'))}</div>
+          <div class="town">${escapeHtml(a.city)}, ${escapeHtml(a.region)}</div>
+          <div>${escapeHtml(t('address:printCard.country'))}</div>
         </div>
-        ${a.verified === undefined ? '' : `<div class="badge ${a.verified ? 'ok' : 'no'}">${escape(t(a.verified ? 'address:printCard.verified' : 'address:printCard.notVerified'))}</div>`}
+        ${a.verified === undefined ? '' : `<div class="badge ${a.verified ? 'ok' : 'no'}">${escapeHtml(t(a.verified ? 'address:printCard.verified' : 'address:printCard.notVerified'))}</div>`}
       </div>
       <div class="qr">
         <img src="${qrDataUrl}" alt="">
-        <p>${escape(t('address:printCard.scan'))}</p>
+        <p>${escapeHtml(t('address:printCard.scan'))}</p>
       </div>
     </div>
     <div class="foot">
-      <span>${escape(t('address:printCard.lookUp', { site: origin.replace(/^https?:\/\//, '') }))}</span>
-      <span>${escape(t('address:printCard.printedOn', { date: printed }))}</span>
+      <span>${escapeHtml(t('address:printCard.lookUp', { site: origin.replace(/^https?:\/\//, '') }))}</span>
+      <span>${escapeHtml(t('address:printCard.printedOn', { date: printed }))}</span>
     </div>
   </div>
 </body>

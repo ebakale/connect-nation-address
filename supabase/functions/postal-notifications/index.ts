@@ -134,6 +134,10 @@ function generateMessage(type: string, order: Record<string, unknown>): string {
   return messages[type] || `Update for your delivery order ${orderNumber}.`;
 }
 
+/** Names are typed by people: in the email they show as typed, never as formatting or links */
+const escapeHtml = (value: unknown): string =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
 async function sendEmailNotification(
   order: Record<string, unknown>,
   notificationType: string
@@ -158,10 +162,10 @@ async function sendEmailNotification(
         subject: `Delivery Update - ${order.order_number}`,
         html: `
           <h2>Delivery Update</h2>
-          <p>Dear ${order.recipient_name},</p>
-          <p>${generateMessage(notificationType, order)}</p>
-          <p>Track your delivery at: <a href="https://coneg.app/track?order=${order.order_number}">Track Package</a></p>
-          <p>Order Number: <strong>${order.order_number}</strong></p>
+          <p>Dear ${escapeHtml(order.recipient_name)},</p>
+          <p>${escapeHtml(generateMessage(notificationType, order))}</p>
+          <p>Track your delivery at: <a href="https://coneg.app/track?order=${encodeURIComponent(String(order.order_number))}">Track Package</a></p>
+          <p>Order Number: <strong>${escapeHtml(order.order_number)}</strong></p>
           <hr>
           <p>ConEG Postal Services</p>
         `,

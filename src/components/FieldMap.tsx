@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { loadGoogleMaps } from '@/services/googleMapsService';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { escapeHtml } from '@/lib/safeHtml';
 import { useSaveAreaMap } from '@/components/SaveAreaMap';
 
 import { FIELD_AGENT_ROLES, areaOfRoles } from '@/lib/roleArea';
@@ -254,10 +255,10 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
         content: `
           <div style="padding: 8px;">
             <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">
-              ${formatPlace(address)}${address.building ? `, ${address.building}` : ''}
+              ${escapeHtml(`${formatPlace(address)}${address.building ? `, ${address.building}` : ''}`)}
             </h3>
             <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
-              ${address.city}, ${address.region}
+              ${escapeHtml(`${address.city}, ${address.region}`)}
             </p>
             <div style="display: flex; gap: 4px; margin-bottom: 4px;">
               <span style="
@@ -278,7 +279,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
                 background: #dbeafe;
                 color: #1e40af;
               ">
-                ${(() => { const v = address.address_type || ''; const cleaned = v.replace(/[{}]/g,'').trim(); return (!v || v.includes('{{') || v.includes('}}') || cleaned.toLowerCase() === 'type' || cleaned === '') ? 'unknown' : cleaned; })()}
+                ${escapeHtml((() => { const v = address.address_type || ''; const cleaned = v.replace(/[{}]/g,'').trim(); return (!v || v.includes('{{') || v.includes('}}') || cleaned.toLowerCase() === 'type' || cleaned === '') ? 'unknown' : cleaned; })())}
               </span>
             </div>
              <p style="font-size: 10px; color: #999; margin: 0;">
@@ -320,10 +321,10 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
           content: `
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">
-                ${formatPlace(request)}${request.building ? `, ${request.building}` : ''}
+                ${escapeHtml(`${formatPlace(request)}${request.building ? `, ${request.building}` : ''}`)}
               </h3>
               <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
-                ${request.city}, ${request.region}
+                ${escapeHtml(`${request.city}, ${request.region}`)}
               </p>
               <div style="display: flex; gap: 4px; margin-bottom: 4px;">
                 <span style="
@@ -344,7 +345,7 @@ const FieldMap = ({ onClose }: FieldMapProps) => {
                   background: #dbeafe;
                   color: #1e40af;
                 ">
-                  ${request.address_type || 'unknown'}
+                  ${escapeHtml(request.address_type || 'unknown')}
                 </span>
               </div>
               <p style="font-size: 10px; color: #999; margin: 0;">

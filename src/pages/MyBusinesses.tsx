@@ -52,6 +52,7 @@ import { BusinessEditDialog } from "@/components/BusinessEditDialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
+import { webLink } from '@/lib/safeHtml';
 
 type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"]["Row"] & {
   addresses?: {
@@ -450,7 +451,7 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
                               <div className="flex items-center gap-2 col-span-full">
                                 <Globe className="h-3 w-3 text-muted-foreground" />
                                 <a 
-                                  href={business.website_url} 
+                                  href={webLink(business.website_url)} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
                                   className="text-primary hover:underline truncate"

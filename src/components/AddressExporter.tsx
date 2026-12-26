@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { escapeHtml } from '@/lib/safeHtml';
 
 interface Address {
   id: string;
@@ -107,12 +108,12 @@ export const AddressExporter: React.FC = () => {
     
     const placemarks = addresses.map(addr => `
     <Placemark>
-      <name>${addr.uac} - ${addr.building || formatPlace(addr)}</name>
+      <name>${escapeHtml(`${addr.uac} - ${addr.building || formatPlace(addr)}`)}</name>
       <description><![CDATA[
-        <strong>${t('uacLabel')}:</strong> ${addr.uac}<br/>
-        <strong>${t('addressLabel')}:</strong> ${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}<br/>
-        <strong>${t('typeLabel')}:</strong> ${addr.address_type}<br/>
-        ${addr.description ? '<strong>' + t('descriptionLabel') + ':</strong> ' + addr.description + '<br/>' : ''}
+        <strong>${t('uacLabel')}:</strong> ${escapeHtml(addr.uac)}<br/>
+        <strong>${t('addressLabel')}:</strong> ${escapeHtml(`${addr.building ? addr.building + ', ' : ''}${formatPlace(addr)}, ${addr.city}, ${addr.region}`)}<br/>
+        <strong>${t('typeLabel')}:</strong> ${escapeHtml(addr.address_type)}<br/>
+        ${addr.description ? '<strong>' + t('descriptionLabel') + ':</strong> ' + escapeHtml(addr.description) + '<br/>' : ''}
         <strong>${t('status')}:</strong> ${addr.verified ? t('verified') : t('unverified')} | ${addr.public ? t('public') : t('private')}
       ]]></description>
       <Point>

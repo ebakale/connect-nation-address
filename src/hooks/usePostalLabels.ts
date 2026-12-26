@@ -8,6 +8,7 @@ import jsPDF from 'jspdf';
 import type { PostalLabel, LabelType } from '@/types/postalEnhanced';
 import type { DeliveryOrder } from '@/types/postal';
 import { formatPlace } from '@/lib/addressPlace';
+import { escapeHtml } from '@/lib/safeHtml';
 import { fetchPoBox } from '@/hooks/usePoBoxes';
 import { poBoxLineParams } from '@/lib/poBox';
 import { fetchPostOfficeCode } from './usePostOfficeStaff';
@@ -47,9 +48,6 @@ export const usePostalLabels = () => {
     ];
     return labels[Math.min(priority - 1, 4)] || t('priority.normal');
   };
-
-  const escapeHtml = (text: string) =>
-    text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
   /** The big destination line: the address code, or the PO box and its town */
   const destinationLine = async (order: DeliveryOrder): Promise<string> => {
@@ -91,7 +89,7 @@ export const usePostalLabels = () => {
       <html>
       <head>
         <meta charset="UTF-8">
-        <title>${t('labels.title')} - ${order.order_number}</title>
+        <title>${t('labels.title')} - ${escapeHtml(order.order_number)}</title>
         <style>
           @page { size: 100mm 150mm; margin: 0; }
           * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -178,8 +176,8 @@ export const usePostalLabels = () => {
           
           <div class="section">
             <div class="section-title">${t('labels.from')}:</div>
-            <div class="sender-name">${order.sender_name || 'N/A'}</div>
-            ${order.sender_phone ? `<div class="sender-phone">Tel: ${order.sender_phone}</div>` : ''}
+            <div class="sender-name">${escapeHtml(order.sender_name || 'N/A')}</div>
+            ${order.sender_phone ? `<div class="sender-phone">Tel: ${escapeHtml(order.sender_phone)}</div>` : ''}
           </div>
           
           <div class="divider"></div>
@@ -187,21 +185,21 @@ export const usePostalLabels = () => {
           <div class="section qr-section">
             <div class="qr-left">
               <div class="section-title">${t('labels.to')}:</div>
-              <div class="recipient-name">${order.recipient_name || 'N/A'}</div>
+              <div class="recipient-name">${escapeHtml(order.recipient_name || 'N/A')}</div>
               <div class="uac-box">${destination}</div>
               ${office ? `<div class="sender-phone">${escapeHtml(t('labels.deliveryOffice', { code: office.code, name: office.name }))}</div>` : ''}
               ${order.recipient_address ? 
-                `<div class="address">${formatPlace(order.recipient_address)}, ${order.recipient_address.city}</div>` : ''}
-              ${order.recipient_phone ? `<div class="sender-phone">Tel: ${order.recipient_phone}</div>` : ''}
+                `<div class="address">${escapeHtml(`${formatPlace(order.recipient_address)}, ${order.recipient_address.city}`)}</div>` : ''}
+              ${order.recipient_phone ? `<div class="sender-phone">Tel: ${escapeHtml(order.recipient_phone)}</div>` : ''}
             </div>
             ${qrDataUrl ? `<img class="qr-code" src="${qrDataUrl}" alt="QR Code" />` : ''}
           </div>
           
           <div class="tracking-section">
             <div class="tracking-label">${t('labels.trackingNumber')}</div>
-            <div class="tracking-number">${s10TrackingNumber}</div>
-            <div class="order-number">${t('labels.order')}: ${order.order_number}</div>
-            <div class="package-info">${packageInfo.join(' | ')}</div>
+            <div class="tracking-number">${escapeHtml(s10TrackingNumber)}</div>
+            <div class="order-number">${t('labels.order')}: ${escapeHtml(order.order_number)}</div>
+            <div class="package-info">${escapeHtml(packageInfo.join(' | '))}</div>
           </div>
           
           ${order.cod_required && order.cod_amount ? 

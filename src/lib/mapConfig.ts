@@ -2,6 +2,7 @@
 import { fetchApiKey, loadGoogleMaps } from '@/services/googleMapsService';
 
 import i18n from '@/i18n/config';
+import { escapeHtml } from '@/lib/safeHtml';
 // Unified map configuration
 export const MAP_CONFIG = {
   // Default map settings
@@ -303,10 +304,10 @@ export const createStandardInfoWindow = (
 
   const infoContent = `
     <div style="padding: 8px; font-family: Arial, sans-serif; min-width: 200px;">
-      <div style="font-weight: 600; margin-bottom: 4px; color: #111;">${title}</div>
-      <div style="font-size: 12px; color: #6b7280; margin-bottom: 4px;">${content}</div>
-      ${metadata?.uac ? `<div style="font-size: 12px; color: #1d4ed8; font-weight: 600; margin-bottom: 4px;">UAC: ${metadata.uac}</div>` : ''}
-      ${metadata?.type ? `<div style="font-size: 11px; color: #6b7280; text-transform: capitalize; margin-bottom: 4px;">${metadata.type}</div>` : ''}
+      <div style="font-weight: 600; margin-bottom: 4px; color: #111;">${escapeHtml(title)}</div>
+      <div style="font-size: 12px; color: #6b7280; margin-bottom: 4px;">${escapeHtml(content)}</div>
+      ${metadata?.uac ? `<div style="font-size: 12px; color: #1d4ed8; font-weight: 600; margin-bottom: 4px;">UAC: ${escapeHtml(metadata.uac)}</div>` : ''}
+      ${metadata?.type ? `<div style="font-size: 11px; color: #6b7280; text-transform: capitalize; margin-bottom: 4px;">${escapeHtml(metadata.type)}</div>` : ''}
       ${metadata?.verified !== undefined ? `
         <div style="margin-bottom: 4px;">
           <span style="font-size: 10px; padding: 2px 6px; border-radius: 3px; ${metadata.verified ? 'background: #dcfce7; color: #16a34a;' : 'background: #fef3c7; color: #d97706;'}">

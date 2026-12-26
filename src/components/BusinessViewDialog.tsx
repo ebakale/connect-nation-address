@@ -12,6 +12,7 @@ import { OSM_CONFIG, createMarkerIcon } from '@/lib/osmConfig';
 import { useEffect } from 'react';
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
+import { webLink } from '@/lib/safeHtml';
 
 // Component to force map to recalculate size after dialog opens
 const MapInvalidator: React.FC = () => {
@@ -254,7 +255,7 @@ export function BusinessViewDialog({ business, open, onOpenChange }: BusinessVie
                 <div className="flex items-center gap-2 text-sm">
                   <Globe className="h-4 w-4 text-muted-foreground" />
                   <a 
-                    href={business.website_url}
+                    href={webLink(business.website_url)}
                     target="_blank"
                     rel="noopener noreferrer" 
                     className="text-primary hover:underline"

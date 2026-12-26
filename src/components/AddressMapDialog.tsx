@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { loadGoogleMaps } from '@/services/googleMapsService';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { escapeHtml } from '@/lib/safeHtml';
 
 interface AddressMapDialogProps {
   isOpen: boolean;
@@ -101,10 +102,10 @@ export function AddressMapDialog({ isOpen, onClose, address }: AddressMapDialogP
           content: `
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; margin-bottom: 4px;">
-                ${address.building ? `${address.building}, ` : ''}${formatPlace(address)}
+                ${escapeHtml(`${address.building ? `${address.building}, ` : ''}${formatPlace(address)}`)}
               </h3>
               <p style="font-size: 14px; color: #666; margin-bottom: 4px;">
-                ${address.city}, ${address.region}, ${address.country}
+                ${escapeHtml(`${address.city}, ${address.region}, ${address.country}`)}
               </p>
               <p style="font-size: 12px; color: #999;">
                 Coordinates: ${address.latitude}, ${address.longitude}

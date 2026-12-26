@@ -24,6 +24,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { BuildingUnits } from '@/components/AddressUnits';
+import { webLink } from '@/lib/safeHtml';
 
 interface VisitRequest {
   id: string;
@@ -238,7 +239,7 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
           )}
           {request.photo_url && (
             <Button asChild variant="outline" size="sm">
-              <a href={request.photo_url} target="_blank" rel="noopener noreferrer">
+              <a href={webLink(request.photo_url)} target="_blank" rel="noopener noreferrer">
                 <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
                 {t('dashboard:fieldVisits.applicantPhoto')}
               </a>

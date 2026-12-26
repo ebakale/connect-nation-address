@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { webLink } from '@/lib/safeHtml';
 
 interface Props {
   request: FieldVisitFields & { id: string; latitude?: number | null; longitude?: number | null };
@@ -89,7 +90,7 @@ export const FieldVisitPanel = ({ request, onChanged, send, openPhoto }: Props) 
             {away !== null ? t('dashboard:fieldVisits.agentWasAway', { metres: away }) : t('dashboard:fieldVisits.noPosition')}
           </p>
           {request.field_visit_photo_url && (
-            <a href={request.field_visit_photo_url} target="_blank" rel="noopener noreferrer"
+            <a href={webLink(request.field_visit_photo_url)} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
               <Camera className="h-3 w-3" aria-hidden="true" />
               {t('dashboard:fieldVisits.visitPhoto')}

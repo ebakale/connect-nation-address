@@ -8,6 +8,7 @@ import {
   isGoogleMapsLoaded 
 } from '@/services/googleMapsService';
 import { formatPlace } from '@/lib/addressPlace';
+import { escapeHtml } from '@/lib/safeHtml';
 
 interface AddressLocationMapProps {
   latitude: number;
@@ -107,9 +108,9 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
             <div style="padding: 8px;">
               <h3 style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">Requested Address</h3>
               <p style="font-size: 12px; margin: 0;">
-                ${address.building ? `${address.building}, ` : ''}${formatPlace(address)}<br/>
-                ${address.city}, ${address.region}<br/>
-                ${address.country}
+                ${escapeHtml(`${address.building ? `${address.building}, ` : ''}${formatPlace(address)}`)}<br/>
+                ${escapeHtml(`${address.city}, ${address.region}`)}<br/>
+                ${escapeHtml(address.country)}
               </p>
               <p style="font-size: 12px; color: #666; margin-top: 4px;">
                 Coordinates: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}

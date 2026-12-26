@@ -22,6 +22,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { isInEquatorialGuinea } from '@/lib/countryArea';
 import { loadGoogleMaps, isGoogleMapsLoaded } from '@/services/googleMapsService';
+import { htmlToText } from '@/lib/safeHtml';
 
 interface SearchResult {
   uac: string;
@@ -528,10 +529,7 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
                         <span className="text-xs font-medium text-primary">{index + 1}</span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p
-                          className="text-sm"
-                          dangerouslySetInnerHTML={{ __html: step.instructions }}
-                        />
+                        <p className="text-sm">{htmlToText(step.instructions)}</p>
                         <p className="text-xs text-muted-foreground mt-0.5">
                           {step.distance?.text} · {step.duration?.text}
                         </p>

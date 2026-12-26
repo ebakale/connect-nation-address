@@ -1,12 +1,10 @@
 // Money at the post office counter: amounts in CFA francs, and the printed receipt.
 import type { CounterPayment } from '@/types/postal';
+import { escapeHtml } from '@/lib/safeHtml';
 
 /** An amount in CFA francs, e.g. "1 500 FCFA" (no decimals: the franc has none) */
 export const formatFcfa = (amount: number | null | undefined, language?: string): string =>
   amount == null ? '—' : `${new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(amount)} FCFA`;
-
-const escapeHtml = (text: string) =>
-  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
 export interface ReceiptText {
   title: string;
