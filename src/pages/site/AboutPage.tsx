@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Building, Globe, MapPin } from 'lucide-react';
+import { ArrowRight, Flame, Globe, HeartPulse, Mail, MapPin, Shield } from 'lucide-react';
 import { SiteLayout, PageHeader, SectionHeading } from '@/components/site/SiteLayout';
 
 /** /about: what ConEG is, how it works and who is behind it. */
@@ -19,7 +19,11 @@ const AboutPage = () => {
     [t('site.about.accessServices'), t('site.about.accessServicesDesc')],
   ];
   const partners = [
-    { icon: Building, title: t('platform.ministryOfInterior'), desc: t('platform.governmentOversightPolicy') },
+    // The supervising ministry comes first, then the ministry behind each emergency service
+    { icon: Mail, title: t('platform.ministryOfPostalServices'), desc: t('platform.ministryOfPostalServicesDesc') },
+    { icon: HeartPulse, title: t('platform.ministryOfHealth'), desc: t('platform.ministryOfHealthDesc') },
+    { icon: Shield, title: t('platform.ministryOfNationalSecurity'), desc: t('platform.ministryOfNationalSecurityDesc') },
+    { icon: Flame, title: t('platform.ministryOfInterior'), desc: t('platform.ministryOfInteriorDesc') },
     { icon: MapPin, title: t('platform.localGovernments'), desc: t('platform.provincialImplementation') },
     { icon: Globe, title: t('platform.technologyPartners'), desc: t('platform.platformDevelopmentMaintenance') },
   ];
