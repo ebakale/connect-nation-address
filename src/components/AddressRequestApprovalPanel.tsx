@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { AddressRequestApproval } from "./AddressRequestApproval";
 import { AutoVerificationTools } from "./AutoVerificationTools";
 import { RejectedAddressesPanel } from "./RejectedAddressesPanel";
-import { PendingUnits, usePendingUnits } from "./AddressUnits";
+import { PendingUnits, usePendingUnits, useWaitingHomes } from "./AddressUnits";
 import { BusinessAddressRequestCard } from "./BusinessAddressRequestCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckSquare, Zap, XCircle, AlertTriangle, Building2, DoorOpen } from "lucide-react";
@@ -51,7 +51,7 @@ export function AddressRequestApprovalPanel() {
   const linkedRequest = params.get('request');
   // ?units=1 (also from My work): the homes in buildings waiting to be checked
   const [tab, setTab] = useState(params.has('units') ? 'units' : 'requests');
-  const pendingUnits = usePendingUnits().data?.length ?? 0;
+  const pendingUnits = (usePendingUnits().data?.length ?? 0) + (useWaitingHomes().data?.length ?? 0);
   useEffect(() => {
     if (!linkedRequest) return;
     if (manualReviewRequests.some((r) => r.id === linkedRequest)) setTab('manual-review');

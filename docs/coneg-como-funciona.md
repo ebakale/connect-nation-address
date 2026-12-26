@@ -67,11 +67,11 @@ La comprobación automática solo ordena el trabajo del revisor; la decisión es
 
 **Edificios y casas muy juntas.** Cada entrada de edificio tiene un solo código. Los apartamentos, locales y oficinas de dentro se distinguen por su planta y su puerta (por ejemplo, planta 3, puerta B), sin código propio. Una casa vecina tiene su propio código, por cerca que esté. Antes de aprobar, el sistema avisa de las direcciones a menos de 20 metros, o a menos de 50 en la misma calle; el revisor decide si es otro edificio, un duplicado o una vivienda de ese edificio.
 
-Las viviendas de un edificio las añade el personal o las propone un residente al declarar su domicilio, y las aprueba un revisor del área. La lista de viviendas de un edificio no es pública. La planta y la puerta aparecen en los envíos, las etiquetas, los avisos de emergencia y la tarjeta impresa del propio residente. Un envío con planta y puerta solo lo ven los residentes confirmados de esa vivienda.
+Las viviendas de un edificio las añade el personal o las propone un residente al declarar su domicilio, y las aprueba un revisor del área. Si otra persona está o estuvo registrada en la misma vivienda, quien la declare después espera a que un revisor lo confirme. La lista de viviendas de un edificio no es pública. La planta y la puerta aparecen en los envíos, las etiquetas, los avisos de emergencia y la tarjeta impresa del propio residente. Un envío con planta y puerta solo lo ven los residentes confirmados de esa vivienda.
 
 ## Direcciones ciudadanas (CAR)
 
-El registro ciudadano dice quién vive dónde: cada persona declara su domicilio eligiendo una dirección del registro nacional por su código. Si esa dirección está verificada en el registro nacional, la declaración queda confirmada sola, salvo que sea una vivienda de un edificio aún sin aprobar, que espera al revisor; si no, queda rechazada hasta que lo esté.
+El registro ciudadano dice quién vive dónde: cada persona declara su domicilio eligiendo una dirección del registro nacional por su código. Si esa dirección está verificada en el registro nacional, la declaración queda confirmada sola, salvo en un edificio si la vivienda aún no está aprobada o si otra persona está o estuvo registrada en ella: entonces espera al revisor; si no, queda rechazada hasta que lo esté.
 
 | Qué | Cómo funciona |
 | --- | --- |

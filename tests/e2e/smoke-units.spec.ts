@@ -70,6 +70,22 @@ test.describe('Smoke: homes in a building', () => {
     expect(sent[0]).toMatchObject({ p_unit_id: 'unit-1', p_approve: true });
   });
 
+  test('a second household in the same home is decided on its own', async ({ page }) => {
+    await start(page);
+    const home = { ...waiting, id: 'home-1', person_name: 'Ana Nsue', living_there: 1, others_waiting: 0 };
+    await signInAs(page, ['verifier'], { 'rpc/address_units_for_staff': [], 'rpc/homes_waiting_for_staff': [home] }, { scopes: verifier });
+    const sent = await record(page, 'rest/v1/rpc/decide_home', null);
+    await page.goto('/dashboard?view=verification-queue&units=1');
+    const card = page.getByTestId('pending-home');
+    await expect(card.getByText('Ana Nsue says they live or work here')).toBeVisible();
+    await expect(card.getByText('1 other household is confirmed here')).toBeVisible();
+    await card.getByRole('button', { name: 'Refuse' }).click();
+    await card.getByRole('textbox').fill('Does not live there');
+    await card.getByRole('button', { name: 'Refuse' }).click();
+    await expect.poll(() => sent.length).toBe(1);
+    expect(sent[0]).toEqual({ p_address_id: 'home-1', p_approve: false, p_reason: 'Does not live there' });
+  });
+
   test('a request in a registered building is approved as part of it', async ({ page }) => {
     await start(page);
     await signInAs(page, ['verifier'], { address_requests: [request] }, { scopes: verifier });

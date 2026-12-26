@@ -311,8 +311,10 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
       seeAll: to,
       load: async () => {
         // The database gives a reviewer only the ones of their area
-        const { data, error } = await supabase.rpc('address_units_for_staff');
-        if (error) throw error;
+        const [units, homes] = await Promise.all([supabase.rpc('address_units_for_staff'), supabase.rpc('homes_waiting_for_staff')]);
+        if (units.error) throw units.error;
+        if (homes.error) throw homes.error;
+        const data = [...units.data, ...homes.data].sort((a, b) => a.created_at.localeCompare(b.created_at));
         return {
           count: data.length,
           items: data.slice(0, SHOWN).map((u) => ({

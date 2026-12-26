@@ -4947,6 +4947,25 @@ export type Database = {
     Functions: {
       add_address_unit: { Args: { p_uac: string; p_unit: string }; Returns: string }
       decide_address_unit: { Args: { p_unit_id: string; p_approve: boolean; p_reason?: string }; Returns: undefined }
+      decide_home: { Args: { p_address_id: string; p_approve: boolean; p_reason?: string }; Returns: undefined }
+      homes_waiting_for_staff: {
+        Args: never
+        Returns: {
+          id: string
+          uac: string
+          unit: string
+          created_at: string
+          person_name: string | null
+          living_there: number
+          others_waiting: number
+          building: string | null
+          street: string | null
+          neighbourhood: string | null
+          landmark: string | null
+          city: string
+          region: string
+        }[]
+      }
       approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string }; Returns: Json }
       building_has_units: { Args: { p_uac: string }; Returns: boolean }
       set_order_unit: { Args: { p_order_id: string; p_unit: string }; Returns: undefined }

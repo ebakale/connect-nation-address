@@ -1,9 +1,10 @@
 // Units (apartments, shops and offices) of registered buildings, for registry
 // staff. Reviewers approve or refuse the units residents and field agents
-// proposed in their area; approving one confirms the homes that waited for it.
+// proposed in their area; approving one confirms the household that waited for
+// it. A second household in the same home is always decided on its own.
 // Everyone here can look a building up by its code and add a unit to it: a
 // reviewer's is approved at once, a field agent's waits for a reviewer.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { formatDistanceToNowStrict } from 'date-fns';
@@ -30,24 +31,72 @@ type Unit = Awaited<ReturnType<typeof fetchUnits>>[number];
 /** The units waiting for this reviewer */
 export const usePendingUnits = () => useQuery({ queryKey: ['address-units', 'pending'], queryFn: () => fetchUnits() });
 
+const fetchWaitingHomes = async () => {
+  const { data, error } = await supabase.rpc('homes_waiting_for_staff');
+  if (error) throw error;
+  return data ?? [];
+};
+type WaitingHome = Awaited<ReturnType<typeof fetchWaitingHomes>>[number];
+
+/** The households waiting in a home where someone else is or was registered */
+export const useWaitingHomes = () => useQuery({ queryKey: ['address-units', 'homes'], queryFn: fetchWaitingHomes });
+
 export const PendingUnits = () => {
   const { t } = useTranslation(['address', 'common']);
-  const { data: units = [], isLoading, isError } = usePendingUnits();
+  const pending = usePendingUnits();
+  const waiting = useWaitingHomes();
+  const units = pending.data ?? [];
+  const homes = waiting.data ?? [];
+  const isLoading = pending.isLoading || waiting.isLoading;
+  const isError = pending.isError || waiting.isError;
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">{t('address:units.reviewHint')}</p>
       {isLoading && <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />}
       {isError && <p className="text-sm text-destructive">{t('address:units.loadFailed')}</p>}
-      {!isLoading && !isError && units.length === 0 && (
+      {!isLoading && !isError && units.length + homes.length === 0 && (
         <p className="py-8 text-center text-muted-foreground">{t('address:units.nonePending')}</p>
       )}
       {units.map((u) => <PendingUnit key={u.id} unit={u} />)}
+      {homes.map((h) => <PendingHome key={h.id} home={h} />)}
       <BuildingUnits />
     </div>
   );
 };
 
 const PendingUnit = ({ unit }: { unit: Unit }) => {
+  const { t } = useTranslation('address');
+  return (
+    <DecisionCard testId="pending-unit" place={unit}
+      note={unit.waiting > 0 && <p>{t('units.waiting', { count: unit.waiting })}</p>}
+      decide={(approve, reason) => supabase.rpc('decide_address_unit', { p_unit_id: unit.id, p_approve: approve, p_reason: reason })} />
+  );
+};
+
+const PendingHome = ({ home }: { home: WaitingHome }) => {
+  const { t } = useTranslation('address');
+  return (
+    <DecisionCard testId="pending-home" place={home}
+      about={(
+        <>
+          <p className="text-sm">{t('units.saysLivesHere', { name: home.person_name ?? t('units.noName') })}</p>
+          {home.living_there > 0 && <p className="text-sm font-medium">{t('units.livingThere', { count: home.living_there })}</p>}
+          {home.others_waiting > 0 && <p className="text-sm">{t('units.othersWaiting', { count: home.others_waiting })}</p>}
+        </>
+      )}
+      decide={(approve, reason) => supabase.rpc('decide_home', { p_address_id: home.id, p_approve: approve, p_reason: reason })} />
+  );
+};
+
+interface DecisionCardProps {
+  testId: string;
+  place: Pick<Unit, 'id' | 'uac' | 'unit' | 'created_at' | 'building' | 'street' | 'neighbourhood' | 'landmark' | 'city' | 'region'>;
+  about?: ReactNode;
+  note?: ReactNode;
+  decide: (approve: boolean, reason?: string) => PromiseLike<{ error: unknown }>;
+}
+
+const DecisionCard = ({ testId, place, about, note, decide: send }: DecisionCardProps) => {
   const { t } = useTranslation(['address', 'common']);
   const queryClient = useQueryClient();
   const [refusing, setRefusing] = useState(false);
@@ -56,7 +105,7 @@ const PendingUnit = ({ unit }: { unit: Unit }) => {
 
   const decide = async (approve: boolean) => {
     setBusy(true);
-    const { error } = await supabase.rpc('decide_address_unit', { p_unit_id: unit.id, p_approve: approve, p_reason: approve ? undefined : reason.trim() });
+    const { error } = await send(approve, approve ? undefined : reason.trim());
     setBusy(false);
     if (error) {
       console.error('Unit not decided:', error);
@@ -68,23 +117,24 @@ const PendingUnit = ({ unit }: { unit: Unit }) => {
   };
 
   return (
-    <Card data-testid="pending-unit">
+    <Card data-testid={testId}>
       <CardContent className="space-y-3 p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
-            <p className="font-medium">{formatUnit(unit.unit, t)}</p>
-            <p className="flex flex-wrap items-center gap-2 font-mono text-xs">{unit.uac}<ShortAddressCode uac={unit.uac} /></p>
-            <p className="break-words text-sm text-muted-foreground">{formatAddressLine(unit)}</p>
+            <p className="font-medium">{formatUnit(place.unit, t)}</p>
+            <p className="flex flex-wrap items-center gap-2 font-mono text-xs">{place.uac}<ShortAddressCode uac={place.uac} /></p>
+            <p className="break-words text-sm text-muted-foreground">{formatAddressLine(place)}</p>
+            {about}
           </div>
           <div className="text-right text-xs text-muted-foreground">
-            <p>{formatDistanceToNowStrict(new Date(unit.created_at), { addSuffix: true })}</p>
-            {unit.waiting > 0 && <p>{t('address:units.waiting', { count: unit.waiting })}</p>}
+            <p>{formatDistanceToNowStrict(new Date(place.created_at), { addSuffix: true })}</p>
+            {note}
           </div>
         </div>
         {refusing ? (
           <div className="space-y-2">
-            <Label htmlFor={`refuse-${unit.id}`}>{t('address:units.refuseWhy')}</Label>
-            <Input id={`refuse-${unit.id}`} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Label htmlFor={`refuse-${place.id}`}>{t('address:units.refuseWhy')}</Label>
+            <Input id={`refuse-${place.id}`} value={reason} onChange={(e) => setReason(e.target.value)} />
             <div className="flex gap-2">
               <Button size="sm" variant="destructive" onClick={() => decide(false)} disabled={busy || !reason.trim()}>{t('address:units.refuse')}</Button>
               <Button size="sm" variant="outline" onClick={() => setRefusing(false)}>{t('common:buttons.cancel')}</Button>
