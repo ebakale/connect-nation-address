@@ -65,7 +65,7 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 - si es otro edificio, proceda y recibirá su propio código;
 - si es la misma dirección repetida, rechácela como duplicada.
 
-En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda. Ahí también puede buscar un edificio y añadir sus viviendas.
+En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Ahí también puede buscar un edificio y añadir sus viviendas.
 
 Las solicitudes de empresas están en su propia pestaña; las que alguien marcó, en Revisión Manual.
 

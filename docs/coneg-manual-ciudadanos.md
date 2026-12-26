@@ -99,7 +99,7 @@ El aviso llega al centro de despacho de su ciudad, que envía una unidad. Si var
 
 La pestaña Envíos reúne todo lo que llega a sus direcciones.
 
-- **Mis envíos**: los paquetes y cartas dirigidos a sus direcciones, con su estado y su historial. En un edificio, los envíos que indican planta y puerta solo los ve quien tiene confirmada esa vivienda.
+- **Mis envíos**: los paquetes y cartas dirigidos a sus direcciones, con su estado y su historial. En un edificio, los envíos que indican planta y puerta solo los ve quien tiene confirmada esa vivienda, y desde el día en que la declaró. Si espera un envío anterior a ese día, sígalo con su número.
 - **Quién paga**: normalmente el remitente paga el franqueo al enviar. Si el envío dice que lo paga el destinatario, usted lo paga al recibirlo (al repartidor o en la ventanilla) y recibe un recibo.
 - **Seguir un envío**: en la página de seguimiento de la web, con el número del envío, sin cuenta. Los envíos del extranjero se siguen con su número internacional.
 - **Solicitar una recogida**: pida que un repartidor recoja un paquete en su dirección, el día y la franja horaria que elija. Sigue la recogida en «Mis recogidas».
