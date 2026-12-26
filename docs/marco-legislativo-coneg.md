@@ -1,474 +1,423 @@
-# 🇬🇶 Marco Legislativo para la Implementación de ConEG
+# Marco legislativo de ConEG
 
-## Propuestas de Iniciativas Legislativas y Regulatorias
+## Propuesta de normas para el Sistema Nacional de Direcciones Digitales
 
-**Versión:** 1.0  
-**Fecha:** Marzo 2026  
-**Clasificación:** Documento Institucional — Uso Gubernamental  
-**Audiencia:** Presidencia, Ministerio de Justicia, Asamblea Nacional  
+**Versión:** 2.0 (borrador de trabajo)
+**Fecha:** diciembre de 2026
+**Sustituye a:** versión 1.0, de marzo de 2026
+**Ministerio impulsor:** Ministerio encargado de los Servicios Postales
 
----
-
-## ÍNDICE
-
-1. [Justificación](#1-justificación)
-2. [Decreto Presidencial Inicial](#2-decreto-presidencial-inicial)
-3. [Ley del Sistema Nacional de Direcciones](#3-ley-del-sistema-nacional-de-direcciones)
-4. [Regulación del Servicio Postal Digital](#4-regulación-del-servicio-postal-digital)
-5. [Ley de Protección de Datos y Privacidad](#5-ley-de-protección-de-datos-y-privacidad)
-6. [Marco de Emergencias y Seguridad](#6-marco-de-emergencias-y-seguridad)
-7. [Reforma Catastral y Urbanística](#7-reforma-catastral-y-urbanística)
-8. [Decreto de Adopción Digital Obligatoria](#8-decreto-de-adopción-digital-obligatoria)
-9. [Estrategia de Implementación Legislativa](#9-estrategia-de-implementación-legislativa)
-10. [Cronograma Legislativo](#10-cronograma-legislativo)
+> Este documento es una propuesta técnica. No es un dictamen jurídico: antes de tramitar cualquier texto debe revisarlo un jurista de Guinea Ecuatorial. Los puntos que hay que confirmar están en el [apartado 12](#12-puntos-que-debe-confirmar-un-jurista).
 
 ---
 
-## 1. Justificación
+## Índice
 
-### ¿Por qué se necesita un marco legislativo?
-
-La implementación de ConEG como plataforma nacional requiere respaldo legal para:
-
-- **Obligatoriedad** — Sin mandato legal, la adopción sería voluntaria e incompleta
-- **Legitimidad** — Los ciudadanos y empresas necesitan seguridad jurídica
-- **Interoperabilidad** — Los ministerios requieren base legal para compartir datos
-- **Protección** — Los datos sensibles de ciudadanos deben estar protegidos por ley
-- **Soberanía** — La propiedad y control de los datos nacionales debe estar garantizada
-- **Financiamiento** — La asignación presupuestaria requiere base legal
-
-### Principios Rectores
-
-| Principio | Descripción |
-|-----------|-------------|
-| **Soberanía Digital** | Los datos del sistema son propiedad del Estado ecuatoguineano |
-| **Privacidad por Diseño** | La protección de datos es un derecho fundamental |
-| **Inclusión Universal** | Todo ciudadano tiene derecho a una dirección oficial |
-| **Interoperabilidad** | Los sistemas estatales deben poder comunicarse |
-| **Transparencia** | Las operaciones del sistema son auditables |
-| **Progresividad** | La implementación es gradual y adaptativa |
+1. [Resumen](#1-resumen)
+2. [De qué se parte](#2-de-qué-se-parte)
+3. [Principios](#3-principios)
+4. [Quién hace qué](#4-quién-hace-qué)
+5. [Decreto de creación](#5-decreto-de-creación)
+6. [Ley del Sistema Nacional de Direcciones](#6-ley-del-sistema-nacional-de-direcciones)
+7. [Protección de datos](#7-protección-de-datos)
+8. [Servicio postal](#8-servicio-postal)
+9. [Emergencias](#9-emergencias)
+10. [Uso por la Administración, catastro y datos abiertos](#10-uso-por-la-administración-catastro-y-datos-abiertos)
+11. [Contratación, orden de trabajo e indicadores](#11-contratación-orden-de-trabajo-e-indicadores)
+12. [Puntos que debe confirmar un jurista](#12-puntos-que-debe-confirmar-un-jurista)
+13. [Fuentes](#13-fuentes)
 
 ---
 
-## 2. Decreto Presidencial Inicial
+## 1. Resumen
 
-### Propuesta: Decreto de Creación del Sistema Nacional de Direcciones Digitales
+ConEG da a cada lugar un código único (UAC), registra quién vive dónde y usa esa información para los correos y las emergencias. Para funcionar como servicio público necesita una base legal, pero no hace falta crearla toda desde cero.
 
-> **Instrumento:** Decreto Presidencial  
-> **Plazo de promulgación:** Inmediato (previo al piloto)  
-> **Objetivo:** Establecer la base legal mínima para iniciar el piloto en Malabo
+| Paso | Instrumento | Para qué | Cuándo |
+| --- | --- | --- | --- |
+| 1 | Decreto de creación | Crear el sistema, designar al ministerio responsable y crear los ficheros públicos de datos | Mes 0 |
+| 2 | Puesta en marcha del Órgano Rector de la Ley 1/2016 | Autorizar y vigilar el tratamiento de datos, incluido el alojamiento en el extranjero | Antes de tratar datos reales a escala |
+| 3 | Órdenes y protocolos ministeriales | Norma técnica del UAC, procedimiento de registro, tarifas postales, protocolo de emergencias | Meses 1 a 6 |
+| 4 | Contratación conforme a la Ley 11/2025 | Elegir al operador tecnológico | En paralelo a los pasos 2 y 3 |
+| 5 | Ley del Sistema Nacional de Direcciones | Valor legal de la dirección, obligaciones, cesión de datos y sanciones | Tras evaluar la primera fase |
+| 6 | Reformas postal, de protección de datos y catastral | Completar lo que las normas vigentes no cubren | Después de la ley |
 
-### Contenido Propuesto
-
-#### Artículo 1 — Objeto
-Se crea el **Sistema Nacional de Direcciones Digitales (SNDD)** como infraestructura oficial del Estado para la identificación, registro y codificación de direcciones en todo el territorio nacional.
-
-#### Artículo 2 — Código UAC
-Se establece el **Código Único de Dirección (UAC)** como estándar nacional de identificación de direcciones, con formato:
-
-```
-[PAÍS]-[REGIÓN]-[CIUDAD]-[SECUENCIA]-[VERIFICACIÓN]
-```
-
-#### Artículo 3 — Autoridad Competente
-Se designa al **[Ministerio correspondiente]** como autoridad responsable de la supervisión y regulación del SNDD.
-
-#### Artículo 4 — Plataforma Tecnológica
-Se adopta la plataforma **ConEG** como infraestructura tecnológica oficial del SNDD, incluyendo sus tres módulos:
-- Sistema Nacional de Direcciones (NAR/CAR)
-- Sistema de Gestión de Emergencias
-- Servicio Postal y Logística Digital
-
-#### Artículo 5 — Piloto en Malabo
-Se autoriza la implementación de un programa piloto en la ciudad de Malabo, provincia de Bioko Norte, con una duración inicial de seis (6) meses.
-
-#### Artículo 6 — Comisión Técnica
-Se crea una **Comisión Técnica Interministerial** para supervisar la implementación, compuesta por representantes de:
-- Ministerio del Interior
-- Ministerio de Seguridad Nacional
-- Ministerio de Telecomunicaciones
-- Ministerio de Obras Públicas y Urbanismo
-- Ministerio de Hacienda
-
-#### Artículo 7 — Financiamiento
-Se autoriza la asignación de los fondos necesarios del Presupuesto General del Estado para la ejecución del programa piloto.
-
-#### Artículo 8 — Vigencia
-El presente Decreto entra en vigor el día de su publicación en el Boletín Oficial del Estado.
+**Lo más urgente.** El sistema está hoy alojado en Estados Unidos. La Ley 1/2016 exige autorización previa para transferir datos personales a países sin protección comparable, salvo excepciones, y trata la transferencia no autorizada como infracción muy grave. Esto debe resolverse antes de ampliar el registro de personas.
 
 ---
 
-## 3. Ley del Sistema Nacional de Direcciones
+## 2. De qué se parte
 
-### Propuesta: Ley Orgánica del Sistema Nacional de Direcciones
+### Normas que ya existen
 
-> **Instrumento:** Ley Orgánica  
-> **Plazo:** Año 1 de implementación  
-> **Aprobación:** Asamblea Nacional
+| Norma | Qué aporta a ConEG |
+| --- | --- |
+| Ley Fundamental, art. 29 | Reserva al sector público el correo, las telecomunicaciones y el transporte. El Estado puede delegar, conceder o asociarse con particulares en la forma que establezca la ley |
+| Ley Fundamental, art. 13 | Protege el domicilio y el secreto de las comunicaciones |
+| Ley Fundamental, art. 69 | Indica las materias que solo puede regular una ley, entre ellas los derechos, las concesiones, las penas y los tributos |
+| Ley Fundamental, art. 81 | Limita los decretos-leyes al periodo entre sesiones del Parlamento, con autorización de la Cámara de los Diputados |
+| Ley 1/2016, de 22 de julio, de Protección de Datos Personales | Regula los ficheros públicos, los derechos de las personas, los encargados del tratamiento, las transferencias internacionales y las sanciones |
+| Ley 11/2025, de 12 de diciembre, de Contratos del Sector Público | Regula cómo contrata el Estado. La licitación abierta es la regla y el trato directo, la excepción justificada |
+| Decreto-Ley 02/2026, de 17 de junio | Fija los nombres actuales de los ministerios |
 
-### Títulos Principales
+### Lo que falta
 
-#### Título I — Disposiciones Generales
+- Una norma que cree el sistema y designe a su responsable.
+- El decreto que crea los ficheros públicos de datos, exigido por los artículos 17 y 19 de la Ley 1/2016.
+- La autorización o la excepción que ampare el alojamiento de datos fuera del país.
+- El valor legal de una dirección ConEG ante la Administración, los tribunales y las empresas.
+- La relación entre el UAC y el Sistema Nacional de Códigos Postales Digitales que el Ministerio de Transportes, Telecomunicaciones y Aviación Civil anunció para julio-diciembre de 2026.
 
-- **Objeto y ámbito de aplicación** — Regulación integral del sistema de direcciones
-- **Definiciones** — UAC, NAR, CAR, dirección verificada, dirección pendiente
-- **Principios** — Universalidad, unicidad, permanencia, verificabilidad
+### UAC y código postal digital
 
-#### Título II — El Código UAC
+Los dos deben formar un solo sistema, no competir:
 
-- **Formato oficial** — Estructura estandarizada del código
-- **Carácter obligatorio** — Obligatoriedad para todos los inmuebles del territorio
-- **Proceso de asignación** — Procedimiento administrativo de generación
-- **Validez legal** — Reconocimiento como identificador oficial de ubicación
-- **Protección** — Prohibición de falsificación o uso fraudulento
+- El **código postal** identifica una zona de reparto.
+- El **UAC** identifica un lugar concreto dentro de ella.
 
-#### Título III — Registro Nacional de Direcciones (NAR)
-
-- **Naturaleza jurídica** — Registro público de carácter administrativo
-- **Contenido** — Datos mínimos obligatorios por dirección
-- **Acceso** — Niveles de acceso público, municipal, nacional y de seguridad
-- **Rectificación** — Procedimiento para corrección de errores
-- **Certificaciones** — Emisión de certificados oficiales de dirección
-
-#### Título IV — Registro de Ciudadanos por Dirección (CAR)
-
-- **Vinculación persona-dirección** — Marco legal para asociar ciudadanos a direcciones
-- **Privacidad** — Niveles de privacidad (público, restringido, confidencial)
-- **Consentimiento** — Requisito de consentimiento del ciudadano
-- **Menores y dependientes** — Régimen especial para menores y personas dependientes
-- **Histórico** — Conservación del historial de direcciones
-
-#### Título V — Verificación y Control
-
-- **Verificadores autorizados** — Requisitos y acreditación
-- **Proceso de verificación** — Etapas: solicitud, inspección, aprobación
-- **Recursos** — Derecho de recurso ante denegación
-- **Sanciones** — Régimen sancionador por fraude o falsificación
-
-#### Título VI — Gobernanza
-
-- **Autoridad Nacional de Direcciones** — Creación del organismo rector
-- **Competencias municipales** — Delegación a municipios
-- **Coordinación interministerial** — Mecanismos de cooperación
-- **Presupuesto** — Financiación del sistema
+Se propone una sola norma técnica, aprobada por el Ministerio encargado de los Servicios Postales, que asigne a cada UAC su código postal. El sistema tendrá que incorporar ese campo cuando se aprueben los códigos.
 
 ---
 
-## 4. Regulación del Servicio Postal Digital
+## 3. Principios
 
-### Propuesta: Ley del Servicio Postal Digital Nacional
-
-> **Instrumento:** Ley Ordinaria  
-> **Plazo:** Año 1-2 de implementación
-
-### Contenido Principal
-
-#### Capítulo 1 — Servicio Postal Universal
-
-- **Definición** — El servicio postal digital como servicio público esencial
-- **Cobertura** — Obligación de cobertura en todo el territorio nacional
-- **Acceso** — Derecho de todo ciudadano a enviar y recibir correspondencia
-- **Tarifas** — Régimen tarifario regulado y accesible
-
-#### Capítulo 2 — Operadores Postales
-
-- **Licencias** — Requisitos para operar como servicio de entrega
-- **Obligaciones** — Estándares de servicio, tiempos de entrega, trazabilidad
-- **Garantías** — Seguros y responsabilidad por pérdida o daño
-- **Integración** — Obligación de usar el sistema UAC para direcciones
-
-#### Capítulo 3 — Prueba de Entrega Digital
-
-- **Validez legal** — Reconocimiento de la firma digital y foto como prueba
-- **Geolocalización** — Uso de coordenadas GPS como evidencia de entrega
-- **Conservación** — Plazo de conservación de pruebas (mínimo 5 años)
-- **Disputas** — Procedimiento de resolución de conflictos
-
-#### Capítulo 4 — Cobro Contra Entrega (COD)
-
-- **Regulación** — Marco legal para cobro en efectivo en punto de entrega
-- **Responsabilidad** — Obligaciones del agente de entrega respecto al dinero
-- **Remesas** — Plazos y procedimientos de remisión al remitente
-- **Protección al consumidor** — Derechos del destinatario
-
-#### Capítulo 5 — Importación Masiva y Comercio Electrónico
-
-- **Registro de empresas** — Obligación de registro de operadores de e-commerce
-- **Trazabilidad** — Requisitos de seguimiento de todos los envíos
-- **Aduanas** — Integración con el sistema aduanero para envíos internacionales
-- **Fiscalidad** — Régimen fiscal de las operaciones postales
+| Principio | Qué significa | Referencia |
+| --- | --- | --- |
+| Bien público | Los códigos, los registros y la marca son del Estado, aunque opere una empresa | Irlanda: la propiedad intelectual de Eircode es del ministro. La UPU trata las direcciones como infraestructura pública |
+| Un lugar, un código | No se dan varios códigos a la misma vivienda y los códigos no se reutilizan | Se evita la crítica hecha en Ghana a los varios códigos por propiedad |
+| Complementar, no sustituir | El UAC se añade a la calle o al punto de referencia, que siguen siendo válidos | India: DIGIPIN es una capa añadida a la dirección postal |
+| Decide una persona | Ninguna dirección se aprueba o rechaza de forma automática | Así funciona ConEG |
+| Nadie queda fuera | No se niega un servicio por no tener UAC. Hay alternativa sin teléfono ni internet | Agentes de campo, ventanilla y consulta por SMS |
+| Los datos justos | Solo se piden los necesarios y se guardan el tiempo necesario | Ley 1/2016, arts. 6 y 7 |
+| Quien hace no supervisa | El personal hace el trabajo; el supervisor lo controla | Regla que aplica la base de datos |
+| Sin dependencia de un proveedor | El Estado puede cambiar de operador sin perder datos ni servicio | Banco Mundial, guía de cláusulas contractuales de 2019 |
 
 ---
 
-## 5. Ley de Protección de Datos y Privacidad
+## 4. Quién hace qué
 
-### Propuesta: Ley de Protección de Datos Personales y Soberanía Digital
+Los ministerios se nombran por su función, para que las normas sigan siendo válidas si cambia su nombre. El cuadro indica el nombre actual que parece corresponder.
 
-> **Instrumento:** Ley Orgánica  
-> **Plazo:** Prioritario — antes o simultáneo al piloto  
-> **Referencia:** Inspirada en el RGPD europeo y la Convención de Malabo de la UA
+| Función | Papel en ConEG | Nombre actual, por confirmar |
+| --- | --- | --- |
+| **Servicios Postales** | **Socio principal y supervisor gubernamental.** Responsable del sistema, del registro nacional de direcciones y del servicio postal. Preside la Comisión | Transportes, Telecomunicaciones y Aviación Civil |
+| Sanidad | Emergencias médicas (116) | Sanidad e Infraestructuras Sanitarias |
+| Seguridad Nacional | Emergencias policiales (114) | Seguridad Nacional |
+| Interior | Emergencias por incendio (115) y enlace con las autoridades territoriales | Interior y Administración Territorial |
+| Justicia | Protección de datos, registros y calidad jurídica de los textos | Justicia, Culto y Derechos Humanos |
+| Hacienda | Presupuesto, tarifas y control del gasto | Hacienda, Presupuestos y Planificación Nacional |
+| Obras Públicas y ordenación del territorio | Nombres de calles, urbanismo y catastro | Obras Públicas, Ordenación Territorial y Vivienda |
 
-### Contenido Principal
+### Comisión Nacional de Direcciones
 
-#### Título I — Derechos Fundamentales Digitales
+- **Preside:** el Ministerio encargado de los Servicios Postales.
+- **Miembros:** los demás ministerios del cuadro, Correos y las autoridades locales. El Órgano Rector asiste como observador, para conservar su independencia.
+- **Funciones:** proponer la norma técnica, coordinar a los ministerios, seguir los indicadores y publicar un informe anual.
+- **Límite:** no aprueba direcciones concretas ni accede a datos personales.
 
-| Derecho | Descripción |
-|---------|-------------|
-| **Acceso** | Derecho a conocer qué datos personales se almacenan |
-| **Rectificación** | Derecho a corregir datos erróneos |
-| **Supresión** | Derecho a solicitar eliminación de datos (con excepciones) |
-| **Portabilidad** | Derecho a obtener copia de los datos propios |
-| **Oposición** | Derecho a oponerse al tratamiento en ciertos casos |
-| **Limitación** | Derecho a restringir el uso de sus datos |
-
-#### Título II — Datos de Geolocalización
-
-- **Categoría especial** — Las coordenadas GPS son datos sensibles
-- **Consentimiento** — Requisito de consentimiento expreso para recopilación
-- **Cifrado** — Obligación de cifrado de datos de ubicación
-- **Acceso restringido** — Solo personal autorizado puede acceder
-- **Retención** — Plazos máximos de conservación
-
-#### Título III — Niveles de Privacidad en ConEG
-
-| Nivel | Datos Visibles | Acceso |
-|-------|---------------|--------|
-| **Público** | Ciudad, región, tipo de dirección | Cualquier usuario |
-| **Restringido** | Calle, edificio, UAC | Usuarios autenticados con justificación |
-| **Confidencial** | Coordenadas GPS, datos personales | Solo autoridades con autorización judicial |
-
-#### Título IV — Soberanía de Datos
-
-- **Almacenamiento nacional** — Prohibición de transferir datos fuera de jurisdicción nacional sin autorización
-- **Infraestructura** — Los servidores principales deben estar bajo control del Estado
-- **Auditoría** — Derecho del Estado a auditar cualquier sistema que almacene datos ciudadanos
-- **Proveedores** — Obligaciones de los proveedores tecnológicos extranjeros
-
-#### Título V — Régimen Sancionador
-
-| Infracción | Sanción |
-|-----------|---------|
-| Acceso no autorizado a datos | Multa + responsabilidad penal |
-| Transferencia ilegal de datos | Multa grave + suspensión de licencia |
-| Falta de cifrado de datos sensibles | Multa + obligación de corrección inmediata |
-| Incumplimiento de retención | Multa + auditoría obligatoria |
+El operador tecnológico no es miembro. Puede ser invitado a informar, sin voto.
 
 ---
 
-## 6. Marco de Emergencias y Seguridad
+## 5. Decreto de creación
 
-### Propuesta: Decreto-Ley de Integración del Sistema Nacional de Emergencias
+**Instrumento:** Decreto en Consejo de Ministros. El borrador completo es el PDF «Decreto Presidencial».
 
-> **Instrumento:** Decreto-Ley  
-> **Plazo:** Coincidente con la activación del módulo de emergencias
+### Qué puede hacer el decreto
 
-### Contenido Principal
+- Crear el sistema como servicio público y designar al ministerio responsable.
+- Reconocer el UAC como código oficial de la Administración.
+- Crear los ficheros públicos de datos con el contenido del artículo 19 de la Ley 1/2016.
+- Crear la Comisión y regular la primera fase.
+- Fijar el procedimiento de registro, corrección y reclamación.
 
-#### Sección 1 — Sistema 112
+### Qué no debe hacer
 
-- **Número único de emergencias** — Establecimiento legal del 112 como número nacional
-- **Obligación de respuesta** — Estándares de tiempo de respuesta por tipo de emergencia
-- **Centro de operaciones** — Base legal para el centro de despacho unificado
-- **Interoperabilidad** — Obligación de coordinación entre cuerpos (policía, bomberos, sanitarios)
+- **Nombrar a una empresa, fijar su precio o darle exclusividad.** El operador se elige conforme a la Ley 11/2025.
+- **Crear sanciones, tasas o limitaciones de derechos.** Son materias reservadas a la ley.
+- **Obligar a los particulares a tener un UAC** para recibir un servicio.
 
-#### Sección 2 — Uso del UAC en Emergencias
+### Primera fase
 
-- **Prioridad** — Los servicios de emergencia tienen acceso prioritario al sistema de direcciones
-- **Exención de privacidad** — En situaciones de emergencia, se puede acceder a datos de ubicación sin consentimiento previo
-- **Registro obligatorio** — Todos los incidentes deben registrarse con código UAC
-- **Protección de datos** — Los datos de emergencia tienen régimen especial de protección
-
-#### Sección 3 — Protocolo "Agente Caído"
-
-- **Definición legal** — Marco legal para activación automática de máxima prioridad
-- **Obligaciones** — Todos los cuerpos de seguridad deben responder
-- **Coordinación** — Protocolo multi-agencia obligatorio
-- **Revisión** — Investigación obligatoria post-incidente
-
-#### Sección 4 — Compartición de Datos entre Agencias
-
-- **Acuerdos de nivel de servicio** — Protocolos de intercambio de información
-- **Autorización** — Niveles de autorización para acceso inter-agencia
-- **Auditoría** — Todo acceso queda registrado y es auditable
-- **Restricciones** — Datos de emergencia no pueden usarse para otros fines
-
-#### Sección 5 — Seguridad Nacional
-
-- **Control fronterizo** — Integración con sistemas de control migratorio
-- **Inteligencia** — Marco legal para análisis de patrones delictivos por ubicación
-- **Clasificación** — Niveles de clasificación de información de seguridad
-- **Supervisión judicial** — Requisito de autorización judicial para vigilancia
+- Se propone cubrir **Malabo, Bata y Ciudad de la Paz**: las dos ciudades mayores y la capital declarada en enero de 2026.
+- Duración de 12 meses, con evaluación pública antes de extender el sistema.
+- La extensión sigue las 8 regiones y la lista oficial de localidades. El sistema tiene hoy 24; el plan de códigos postales prevé 100, por lo que habrá que ampliar la lista.
 
 ---
 
-## 7. Reforma Catastral y Urbanística
+## 6. Ley del Sistema Nacional de Direcciones
 
-### Propuesta: Modificación de la Ley de Catastro y Urbanismo
+**Instrumento:** Ley, tramitada ante el Parlamento Nacional (Cámara de los Diputados y Senado).
+**Momento:** después de evaluar la primera fase, para legislar sobre resultados.
 
-> **Instrumento:** Ley de Reforma  
-> **Plazo:** Año 2 de implementación
+### Título I. Disposiciones generales
 
-### Modificaciones Principales
+- Objeto, definiciones y ámbito nacional.
+- El sistema es un servicio público y los registros son bienes del Estado.
+- Derecho de toda persona a tener una dirección registrada, gratis para uso personal.
 
-#### Integración UAC-Catastro
+### Título II. El código UAC
 
-- **Vinculación obligatoria** — Todo registro catastral debe incluir su código UAC
-- **Actualización** — El catastro existente debe actualizarse con códigos UAC
-- **Nuevas inscripciones** — No se permite inscripción catastral sin UAC asignado
-- **Interoperabilidad** — El catastro y ConEG deben sincronizarse automáticamente
+- **Formato:** `GQ-BN-MAL-001A23-7K`, es decir, país, región, localidad, secuencia y caracteres de control. Las regiones siguen la norma ISO 3166-2:GQ.
+- **Código corto:** `MAL-4821-7`, con un dígito de control, para decirlo por teléfono o enviarlo por SMS.
+- Los códigos son únicos, permanentes y no se reutilizan.
+- El código identifica un lugar. No acredita por sí solo la propiedad, la residencia ni la legalidad de una construcción.
+- El formato detallado va en una orden ministerial, para poder ajustarlo sin cambiar la ley.
 
-#### Planificación Urbana
+### Título III. Registro Nacional de Direcciones (NAR)
 
-- **Licencias de construcción** — Requisito de UAC previo para nuevas construcciones
-- **Planes de desarrollo** — Obligación de incorporar el sistema de direcciones en planes urbanos
-- **Ciudad de la Paz (Djibloho)** — Régimen especial para pre-asignación de UAC en la nueva capital
-- **Zonas rurales** — Adaptación del sistema para áreas de baja densidad
+El NAR es el registro de los **lugares**: dónde están y qué código tienen.
 
-#### Permisos y Licencias
+- Una dirección entra solo cuando la aprueba un verificador o registrador de su área.
+- La comprobación automática ordena el trabajo, pero no decide.
+- La visita de campo informa, pero no decide.
+- Todo rechazo lleva un motivo. La persona puede corregir la solicitud y enviarla de nuevo.
+- Las direcciones residenciales son privadas por defecto. Las demás se publican.
+- Plazo máximo de resolución: 15 días hábiles, o 30 si hace falta una visita de campo. El plazo se revisa con los datos de la primera fase.
 
-| Trámite | Requisito UAC |
-|---------|--------------|
-| Licencia de construcción | UAC pre-asignado obligatorio |
-| Licencia de apertura de negocio | UAC verificado del local |
-| Registro de propiedad | UAC vinculado al título |
-| Permiso de habitabilidad | UAC verificado y activo |
-| Alta de servicios públicos (agua, luz) | UAC del inmueble |
+### Título IV. Registro de Direcciones Ciudadanas (CAR)
 
----
+El CAR es el registro de **quién vive dónde**. Contiene datos personales y necesita más protección que el NAR.
 
-## 8. Decreto de Adopción Digital Obligatoria
+- Cada persona declara un domicilio principal y, si quiere, otras direcciones.
+- La declaración queda confirmada cuando la dirección está verificada en el NAR.
+- La persona elige el nivel de privacidad de cada dirección:
 
-### Propuesta: Decreto de Transformación Digital del Estado
+| Nivel en el sistema | Significado |
+| --- | --- |
+| Privado (`PRIVATE`) | No aparece en búsquedas públicas |
+| Solo región (`REGION_ONLY`) | Se muestra la región, no la dirección |
+| Público (`PUBLIC`) | Se puede encontrar en la búsqueda pública |
 
-> **Instrumento:** Decreto Presidencial  
-> **Plazo:** Año 1-2 de implementación
+- La residencia o la propiedad se verifican con documentos y, si hace falta, con visita y revisión legal.
+- El tutor declara el domicilio de los menores y de las personas a su cargo. El sistema no guarda su número de identidad.
+- El CAR no sustituye al registro civil, al censo ni al registro de la propiedad.
 
-### Contenido Principal
+### Título V. Derechos y reclamaciones
 
-#### Obligaciones para Entidades Públicas
+- Acceso gratuito, rectificación y cancelación en el plazo de 15 días de la Ley 1/2016.
+- Reclamación ante el Ministerio encargado de los Servicios Postales y, después, ante los tribunales.
+- Derecho a saber qué organismo ha consultado los datos propios, con las excepciones que fije la ley.
 
-- **Reconocimiento** — Todos los ministerios y organismos deben aceptar el UAC como identificador de dirección
-- **Integración** — Los sistemas informáticos del Estado deben integrar la API de ConEG
-- **Formación** — Obligación de capacitar al personal en el uso del sistema
-- **Plazos** — Calendario de adopción progresiva por ministerio
+### Título VI. Uso de los datos entre organismos
 
-#### Obligaciones para Entidades Financieras
+El artículo 21 de la Ley 1/2016 limita el intercambio de datos entre administraciones con competencias distintas. La ley debe autorizar de forma expresa:
 
-- **Verificación de domicilio** — Los bancos deben aceptar el UAC como prueba de dirección
-- **Integración API** — Obligación de conectarse a la API de verificación de ConEG
-- **Inclusión financiera** — No se puede denegar servicio bancario por falta de dirección tradicional si se posee UAC
+- el uso de la dirección por los servicios de emergencia, solo para atender un incidente;
+- la confirmación de una dirección a un organismo público, con respuesta de sí o no cuando sea suficiente;
+- los usos estadísticos con datos anónimos.
 
-#### Obligaciones para Empresas
+Todo otro uso policial o judicial exige autorización judicial o la que establezca la ley. Las consultas quedan registradas.
 
-- **Registro** — Las empresas deben registrar sus establecimientos con UAC
-- **Facturación** — El UAC debe aparecer en documentos fiscales como dirección oficial
-- **Logística** — Las empresas de transporte y distribución deben usar el sistema UAC
+### Título VII. Infracciones
 
-#### Incentivos
-
-| Incentivo | Beneficiario |
-|-----------|-------------|
-| Reducción tributaria temporal | Empresas que adopten tempranamente |
-| Trámites simplificados | Ciudadanos con UAC verificado |
-| Prioridad en licitaciones | Empresas integradas con ConEG |
-| Financiamiento preferente | PYMES con dirección UAC registrada |
+- Dar datos falsos a sabiendas, alterar placas o códigos, y consultar o ceder datos sin autorización.
+- Las sanciones por datos personales se remiten a la Ley 1/2016, para no castigar dos veces lo mismo.
+- No es infracción no tener UAC ni equivocarse de buena fe.
 
 ---
 
-## 9. Estrategia de Implementación Legislativa
+## 7. Protección de datos
 
-### Enfoque Recomendado: Gradual y Pragmático
+**No hace falta una ley nueva desde cero.** Ya existe la Ley 1/2016. Se propone aplicarla primero y mejorarla después.
 
-```
-FASE 1 — FUNDACIÓN (Meses 1-3)
-────────────────────────────────
-→ Decreto Presidencial Inicial
-→ Creación de Comisión Técnica
-→ Inicio del piloto sin necesidad de ley completa
+### Aplicar la ley vigente
 
-FASE 2 — PROTECCIÓN (Meses 3-6)
-────────────────────────────────
-→ Ley de Protección de Datos
-→ Decreto-Ley de Emergencias
-→ Primeras regulaciones de privacidad
+| Obligación | Artículo | Qué hay que hacer |
+| --- | --- | --- |
+| Crear los ficheros por decreto | 17 y 19 | Se incluyen en el anexo del decreto de creación |
+| Inscribirlos en el Registro General | 33 | Inscripción antes de la puesta en marcha |
+| Contrato escrito con el encargado | 8 | El operador trata los datos solo por instrucción del Estado, no los usa para sus fines y los devuelve o destruye al terminar |
+| Informar a las personas | 9 | Aviso claro en el alta, en la app y en las oficinas |
+| Atender derechos | 13 | Rectificación y cancelación en 15 días |
+| Autorizar transferencias al extranjero | 27 y 28 | Ver más abajo |
+| Limitar los datos policiales | 18 | Fichero específico y cancelación cuando dejen de ser necesarios |
 
-FASE 3 — CONSOLIDACIÓN (Meses 6-12)
-────────────────────────────────────
-→ Ley del Sistema Nacional de Direcciones
-→ Regulación Postal Digital
-→ Marco legal completo
+### Órgano Rector
 
-FASE 4 — EXPANSIÓN (Meses 12-18)
-─────────────────────────────────
-→ Reforma Catastral
-→ Decreto de Adopción Digital
-→ Integración con legislación existente
-```
+La ley prevé que se cree por decreto. La última información encontrada, de 2022, indicaba que todavía no funcionaba. Si sigue así, su creación es la primera medida, porque sin él nadie puede autorizar ni inscribir. Debe tener independencia, presupuesto y personal técnico, y no depender del operador.
 
-### Ventajas de este Enfoque
+### Alojamiento de los datos
 
-1. **Rapidez** — El piloto puede iniciar con un simple decreto
-2. **Flexibilidad** — Las leyes se pueden ajustar según la experiencia del piloto
-3. **Legitimidad** — Se demuestra funcionalidad antes de exigir cumplimiento
-4. **Aceptación** — Los ciudadanos ven beneficios antes de las obligaciones
+Hoy la base de datos está en Estados Unidos. Hay tres caminos, compatibles entre sí:
 
----
+1. **Regularizar:** pedir la autorización del artículo 27 o documentar la excepción del artículo 28 que se aplique, con garantías en el contrato.
+2. **Trasladar** a un país con protección comparable reconocida por el Órgano Rector.
+3. **Alojar en Guinea Ecuatorial**, cuando un centro de datos nacional pueda ofrecer electricidad, seguridad, copias y personal suficientes. Ya existe un plan técnico para ello.
 
-## 10. Cronograma Legislativo
+Se propone empezar por el primero de inmediato y decidir entre los otros dos en un plazo de 12 meses. Exigir alojamiento nacional desde el primer día pondría en riesgo el servicio.
 
-### 2026
+### Seguridad: lo que hay y lo que falta
 
-| Trimestre | Iniciativa | Instrumento |
-|-----------|-----------|-------------|
-| **Q1** | Decreto de creación del SNDD | Decreto Presidencial |
-| **Q1** | Creación de Comisión Técnica | Resolución ministerial |
-| **Q2** | Ley de Protección de Datos (borrador) | Proyecto de Ley Orgánica |
-| **Q2** | Decreto-Ley de Emergencias | Decreto-Ley |
-| **Q3** | Ley de Protección de Datos (aprobación) | Ley Orgánica |
-| **Q3** | Ley del Sistema Nacional de Direcciones (borrador) | Proyecto de Ley Orgánica |
-| **Q4** | Regulación Postal Digital (borrador) | Proyecto de Ley |
-| **Q4** | Ley del Sistema Nacional de Direcciones (aprobación) | Ley Orgánica |
+| Ya funciona | Debe exigirse, con plazo |
+| --- | --- |
+| Acceso por rol y por área, aplicado por la base de datos | Segundo factor de acceso para el personal |
+| Cifrado de los datos de quien avisa de una emergencia, y registro de cada lectura | Auditoría externa y prueba de intrusión anual |
+| Registro de quién aprueba cada dirección | Prueba de recuperación de copias, al menos dos veces al año |
+| Límite de consultas por SMS por teléfono, con registro guardado 90 días | Ejecución programada y comprobada de la política de conservación |
 
-### 2027
+### Mejorar la ley después
 
-| Trimestre | Iniciativa | Instrumento |
-|-----------|-----------|-------------|
-| **Q1** | Regulación Postal Digital (aprobación) | Ley Ordinaria |
-| **Q1** | Desarrollo reglamentario | Reglamentos ministeriales |
-| **Q2** | Decreto de Adopción Digital | Decreto Presidencial |
-| **Q3** | Reforma Catastral (borrador) | Proyecto de Ley de Reforma |
-| **Q4** | Reforma Catastral (aprobación) | Ley de Reforma |
+No se han encontrado en la Ley 1/2016 reglas sobre estas materias. Se propone añadirlas:
 
-### 2028
+- aviso de las brechas de seguridad al Órgano Rector en 72 horas y a las personas afectadas cuando haya riesgo alto;
+- evaluación de impacto para tratamientos de riesgo;
+- delegado de protección de datos en los organismos públicos;
+- derecho a llevarse los datos propios;
+- protección específica de la geolocalización.
 
-| Trimestre | Iniciativa | Instrumento |
-|-----------|-----------|-------------|
-| **Q1-Q2** | Reglamentos de desarrollo completo | Órdenes ministeriales |
-| **Q3-Q4** | Evaluación y ajuste del marco legislativo | Revisión legislativa |
+También se propone estudiar la adhesión al Convenio de Malabo de la Unión Africana, si el país no es parte todavía.
 
 ---
 
-## Anexo: Compatibilidad con Normativa Internacional
+## 8. Servicio postal
 
-### Tratados y Convenciones Aplicables
+**Instrumento:** primero órdenes ministeriales; después, una ley postal si hay que regular concesiones, operadores privados o sanciones.
 
-| Normativa | Relevancia |
-|-----------|-----------|
-| **Convención de Malabo (UA, 2014)** | Protección de datos y ciberseguridad en África |
-| **UPU (Unión Postal Universal)** | Estándares postales internacionales |
-| **ISO 19160** | Estándar internacional de direcciones |
-| **Acuerdo de la CEMAC** | Integración económica regional |
-| **ONU — Objetivos de Desarrollo Sostenible** | ODS 9 (Infraestructura), ODS 11 (Ciudades), ODS 16 (Instituciones) |
+### Por orden ministerial
 
-### Recomendación
+- **Tarifas de franqueo** en francos CFA, públicas y con recibo numerado. Toda anulación lleva motivo.
+- **Quién paga:** el remitente o, si así se indica, el destinatario antes de la entrega.
+- **Prueba de entrega:** firma, foto u otra prueba admitida por el sistema. Se fija su plazo de conservación.
+- **Contra reembolso:** cobra el valor de la mercancía y se liquida por separado del franqueo.
+- **Apartados de correos:** alquiler, renovación y entrega al titular.
+- **Correo internacional:** numeración S10 de la UPU, retención en aduana, pago de aranceles, despacho y devolución. Los derechos los fija la autoridad aduanera.
+- **Avisos por SMS**, con posibilidad de darse de baja.
+- **Separación de funciones** entre ventanilla, despachador, repartidor y supervisor.
 
-Se recomienda que toda la legislación propuesta sea **compatible con los estándares de la Unión Africana** y la **UPU**, facilitando así la futura interoperabilidad con sistemas de países vecinos y posicionando a Guinea Ecuatorial como referente regional.
+### Por ley
+
+- Alcance del servicio postal universal y su financiación.
+- Condiciones para operadores privados, dentro del artículo 29 de la Ley Fundamental.
+- Secreto postal, responsabilidad por pérdida e indemnizaciones.
+
+El envío con calle o punto de referencia se sigue aceptando. El UAC acelera la entrega, pero no es un requisito.
 
 ---
 
-> *"Un marco legal sólido es el cimiento sobre el que se construye la transformación digital de una nación."*
+## 9. Emergencias
+
+**Instrumento:** protocolo conjunto de los tres ministerios, aprobado por orden. No se propone un decreto-ley: la Ley Fundamental los limita a casos y momentos concretos, y aquí no hace falta.
+
+### Números
+
+| Servicio | Número | Ministerio |
+| --- | --- | --- |
+| Policía | **114** | El encargado de la Seguridad Nacional |
+| Bomberos | **115** | Interior |
+| Emergencias médicas | **116** | El encargado de la Sanidad |
+
+Los números deben confirmarse de forma oficial antes de publicar la norma, porque hay listas publicadas que no coinciden. Un número único puede estudiarse más adelante; mientras tanto, los tres siguen activos.
+
+### Contenido del protocolo
+
+- **Origen del incidente:** llamada telefónica o aviso desde la web o la app.
+- **Despacho humano:** el despachador de la ciudad decide qué unidad va. El sistema propone bomberos o ambulancias según el caso, pero no despacha solo.
+- **Refuerzos:** los reconoce el despachador y los aprueba el supervisor. La alerta de agente caído tiene prioridad máxima.
+- **Avisos duplicados:** el sistema los propone y una persona los une.
+- **Datos de quien avisa:** cifrados, visibles solo para quien atiende el caso, con registro de cada lectura.
+- **Domicilio:** la dirección se usa para llegar al lugar, no para vigilar a las personas.
+- **Avisos falsos:** la sanción debe estar en una ley.
+- **Continuidad:** si el sistema falla, las llamadas se atienden con el procedimiento manual.
+
+ConEG no incluye control de fronteras ni análisis de inteligencia. Estas materias quedan fuera de este marco.
 
 ---
 
-**© 2026 ConEG — Todos los derechos reservados**  
-**Documento confidencial para uso gubernamental**
+## 10. Uso por la Administración, catastro y datos abiertos
+
+### Uso por la Administración
+
+| Quién | Qué se propone |
+| --- | --- |
+| Organismos públicos | Aceptar el UAC en sus formularios en 12 meses, junto a la dirección habitual |
+| Empresas de servicios, bancos y telecomunicaciones | Uso voluntario, con incentivos y acceso técnico igual para todos |
+| Ciudadanos | Gratis y voluntario |
+
+No se propone negar trámites, cuentas ni suministros a quien no tenga UAC. Tampoco dar ventaja en los contratos públicos a las empresas integradas con el sistema.
+
+### Catastro y urbanismo
+
+- Añadir el UAC como referencia en el catastro y en las licencias de obra nueva.
+- Asignar los códigos de las nuevas urbanizaciones en la fase de planeamiento.
+- Coordinar los nombres de calles y las placas con las autoridades locales.
+- Mantener la separación: el catastro acredita la propiedad y ConEG, la ubicación.
+
+### Datos abiertos
+
+Publicar de forma gratuita la lista de localidades, calles, códigos postales y direcciones no residenciales, sin ningún dato personal. En Dinamarca, la apertura de los datos de direcciones dio beneficios directos de unos 62 millones de euros entre 2005 y 2009, con un coste de unos 2 millones.
+
+---
+
+## 11. Contratación, orden de trabajo e indicadores
+
+### Contratación del operador
+
+- Procedimiento conforme a la Ley 11/2025. Si se usa el trato directo, su justificación debe constar por escrito.
+- Contrato por tiempo limitado, sin renovación automática. Irlanda contrató 10 años con prórroga limitada.
+- El Estado conserva los datos, los códigos y la marca, y una licencia permanente de uso del software.
+- Depósito del código fuente ante un tercero, con condiciones claras de entrega.
+- Pagos por resultados aceptados y coste total publicado. En Ghana, el coste del sistema fue una de las principales críticas.
+- Plan de salida, traspaso a otro operador y formación de personal nacional.
+
+### Orden de trabajo
+
+El mes 0 es la publicación del decreto.
+
+| Meses | Trabajo | Condición para seguir |
+| --- | --- | --- |
+| Antes del 0 | Revisión jurídica, acuerdo entre ministerios, consulta pública | Texto aprobado en Consejo de Ministros |
+| 0 a 3 | Comisión constituida, Órgano Rector en funciones, inscripción de ficheros, solución para el alojamiento | Autorización o excepción documentada |
+| 1 a 6 | Norma técnica del UAC y del código postal, tarifas, protocolo de emergencias, contratación | Operador contratado y personal formado |
+| 6 a 18 | Primera fase en Malabo, Bata y Ciudad de la Paz | Evaluación pública |
+| 18 a 24 | Proyecto de ley al Parlamento Nacional | Ley aprobada |
+| 24 a 48 | Extensión a las demás localidades, reformas postal y catastral | Revisión a los 4 años |
+
+### Indicadores
+
+- Direcciones aprobadas por localidad y tiempo medio de resolución.
+- Porcentaje de solicitudes rechazadas y de reclamaciones aceptadas.
+- Entregas logradas en el primer intento.
+- Tiempo desde el aviso de emergencia hasta la llegada de la unidad.
+- Personas registradas mediante agente de campo o ventanilla.
+- Incidentes de seguridad y tiempo de respuesta a los derechos de las personas.
+
+---
+
+## 12. Puntos que debe confirmar un jurista
+
+1. Qué ministerio tiene hoy atribuidos los servicios postales. El Decreto-Ley 02/2026 no los menciona en el nombre de ningún ministerio.
+2. Si el Órgano Rector de la Ley 1/2016 ya funciona y qué países considera con protección comparable.
+3. El texto oficial de la Ley 11/2025. Para esta propuesta solo se consultaron resúmenes de un despacho y de la prensa institucional, sin acceso a su articulado.
+4. Si la operación por una empresa es un contrato de servicios, una concesión o una asociación público-privada, a la luz del artículo 29 de la Ley Fundamental.
+5. Si hay normas postales, catastrales o de telecomunicaciones vigentes que deban citarse o derogarse.
+6. Los números oficiales de emergencia.
+7. La norma que declara la capital en Ciudad de la Paz y sus plazos, para fijar la sede y los lugares de firma.
+8. Si el país es parte del Convenio de Malabo.
+9. El alcance exacto de la excepción por actividad administrativa del Estado en el consentimiento (artículo 10 de la Ley 1/2016).
+
+---
+
+## 13. Fuentes
+
+**Guinea Ecuatorial**
+
+- [Ley Fundamental de 2012](https://www.constituteproject.org/constitution/Equatorial_Guinea_2012?lang=es)
+- [Ley 1/2016 de Protección de Datos Personales](https://dataprotection.africa/wp-content/uploads/2022/09/Equatorial-Guinea_DPA.pdf) y [situación de su aplicación](https://dataprotection.africa/equatorial-guinea/)
+- [Denominación de los ministerios, Decreto-Ley 02/2026](https://www.guineaecuatorialpress.com/index.php/noticias/decreto_ley_que_establece_las_denominaciones_de_los_departamentos_ministeriales)
+- [Plan de julio a diciembre de 2026 y códigos postales digitales](https://www.guineaecuatorialpress.com/noticias/el_ministerio_de_transportes_presenta_su_plan_semestral_para_fortalecer_la_conectividad_terrestre_postal_y_digital)
+- [Resumen de la Ley 11/2025 de Contratos del Sector Público](https://jonesandsacristan.es/blog-single?id=72)
+- [Declaración de Ciudad de la Paz como capital](https://ahoraeg.com/politica/2026/01/02/guinea-ecuatorial-estrena-capital-la-ciudad-de-la-paz-en-la-provincia-de-djibloho-sustituye-oficialmente-a-malabo-tras-mas-de-medio-siglo/)
+
+**Otros países y organismos**
+
+- Irlanda: [propiedad de Eircode](https://www.oireachtas.ie/en/debates/question/2017-06-01/214/) y [prórroga del contrato](https://www.rte.ie/news/business/2023/1004/1408936-eircode-contract-extended-for-further-three-years)
+- India: [DIGIPIN, Departamento de Correos](https://www.indiapost.gov.in/digipin)
+- Ghana: [críticas a GhanaPostGPS](https://techlabari.com/?p=62624)
+- Dinamarca: [valor de los datos abiertos de direcciones](https://opendatahandbook.org/value-stories/en/danish-address-registry/)
+- UPU: [las direcciones como infraestructura](https://www.upu.int/UPU/media/upu/publications/whitePaperAddressingTheWorldEn.pdf)
+- Banco Mundial: [guía de cláusulas contractuales, 2019](https://ppp.worldbank.org/public-private-partnership/sites/default/files/2021-03/Guidance%20on%20PPP%20Contractual%20Provisions_2019%20edition.pdf)
+
+**Funcionamiento de ConEG**
+
+- [Cómo funciona el sistema, módulo por módulo](coneg-como-funciona.md)

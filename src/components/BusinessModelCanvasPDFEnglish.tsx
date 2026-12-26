@@ -1,198 +1,120 @@
-import jsPDF from 'jspdf';
 import { Button } from './ui/button';
 import { Download, FileText } from 'lucide-react';
+import { buildCanvasPdf, type BusinessCanvas } from '@/lib/canvasPdf';
+
+// The Spanish version, BusinessModelCanvasPDF, says the same: change both.
+const CANVAS: BusinessCanvas = {
+  title: 'BUSINESS MODEL CANVAS - BIAKAM',
+  subtitle: 'ConEG, the National Digital Address System of Equatorial Guinea',
+  footer: 'Biakam. Working document, December 2026. Revenue depends on the award of a public contract.',
+  partners: {
+    title: 'KEY PARTNERS',
+    items: [
+      'Ministry in charge of Postal Services: main partner and governmental supervisor',
+      'Ministry in charge of Health: medical emergencies (116)',
+      'Ministry in charge of National Security: police emergencies (114)',
+      'Ministry of Interior: fire emergencies (115)',
+      'Correos, the postal service: offices, counter and delivery',
+      'Local authorities: streets and landmarks',
+      'Data protection authority (Law 1/2016)',
+      'Telecoms operators and SMS provider',
+      'Hosting and map providers',
+      'Universal Postal Union: address and mail standards',
+    ],
+  },
+  activities: {
+    title: 'KEY ACTIVITIES',
+    items: [
+      'Maintain and improve the platform and both apps',
+      'Train registry, postal and emergency staff',
+      'Support the rollout town by town',
+      'Support, security and backups',
+      'Connect with other public systems',
+    ],
+  },
+  resources: {
+    title: 'KEY RESOURCES',
+    items: [
+      "Biakam's software, licensed to the State",
+      'Technical team and local trainers',
+      'Hosting, maps and SMS',
+      'Knowledge of how public services work',
+      'The data and codes belong to the State, not to Biakam',
+    ],
+  },
+  value: {
+    title: 'VALUE PROPOSITIONS',
+    items: [
+      'One unique code for each place, with a short version for phone calls and SMS',
+      'Works with a street or a landmark',
+      'A person responsible for the area approves each address',
+      'Homes are private and each person chooses what is shown',
+      'Emergencies: exact place, right unit and case follow-up',
+      'Post: the whole journey, from the counter to proof of delivery',
+      'Tariffs, receipts, PO boxes, pickups and international mail',
+      'Address capture without a connection, and lookup by SMS without internet',
+      'Spanish, French and English',
+      'One system for several ministries, with access according to role',
+    ],
+  },
+  relationships: {
+    title: 'CUSTOMER RELATIONSHIPS',
+    items: [
+      'Monthly committee with the ministry in charge',
+      'On-site training and manuals',
+      'Support with agreed response times',
+      'Transparency: reports and audits',
+      'Skills handed over to the national team',
+    ],
+  },
+  channels: {
+    title: 'CHANNELS',
+    items: [
+      'Public procurement (Law 11/2025)',
+      'Website and ConEG app',
+      'ConEG Staff app for employees',
+      'Post offices and field agents',
+      'SMS and emergency phone numbers',
+      'Interfaces for other systems',
+    ],
+  },
+  segments: {
+    title: 'CUSTOMER SEGMENTS',
+    items: [
+      'Paying customer: the State, through the Ministry in charge of Postal Services',
+      'User bodies: Correos, police, fire, medical services and the address registry',
+      'Users at no cost: citizens, residents and visitors',
+      'People without internet or a smartphone, through SMS and agents',
+      'Businesses that register their address',
+      'Later, with State authorisation: delivery, banking, telecoms and utility companies that need to check addresses',
+    ],
+  },
+  costs: {
+    title: 'COST STRUCTURE',
+    items: [
+      'Development, support and security team',
+      'Hosting, maps and SMS messages, which grow with use',
+      'Training and support on the ground',
+      'Audits, insurance, performance bond and source code escrow',
+      'Data protection compliance and a possible hosting move',
+      'Cash risk: public payments may arrive late',
+    ],
+  },
+  revenue: {
+    title: 'REVENUE STREAMS',
+    items: [
+      'Implementation, paid by accepted phase',
+      'Maintenance and support, as a monthly fee',
+      'Training, and developments ordered in writing',
+      'Hosting and SMS at documented cost, with a yearly limit',
+      'Possible share in services to businesses, if the State authorises it',
+      'Not Biakam revenue: postage, PO boxes, customs duties or the sale of data',
+    ],
+  },
+};
 
 const BusinessModelCanvasPDFEnglish = () => {
-  const generatePDF = () => {
-    const pdf = new jsPDF('landscape', 'mm', 'a4');
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    
-    // Set up colors
-    const primaryColor = '#2563eb';
-    const secondaryColor = '#f3f4f6';
-    const textColor = '#1f2937';
-    
-    // Title
-    pdf.setFontSize(24);
-    pdf.setTextColor(primaryColor);
-    pdf.text('BUSINESS MODEL CANVAS - BIAKAM', pageWidth / 2, 20, { align: 'center' });
-    pdf.setFontSize(16);
-    pdf.text('National Address System for Equatorial Guinea', pageWidth / 2, 30, { align: 'center' });
-    
-    // Grid setup
-    const startY = 45;
-    const cellHeight = (pageHeight - startY - 10) / 2;
-    const cellWidth = pageWidth / 5;
-    
-    // Helper function to add section
-    const addSection = (x: number, y: number, width: number, height: number, title: string, content: string[]) => {
-      pdf.setDrawColor(primaryColor);
-      pdf.setLineWidth(0.5);
-      pdf.rect(x, y, width, height);
-      
-      // Title background
-      pdf.setFillColor(primaryColor);
-      pdf.rect(x, y, width, 8, 'F');
-      
-      // Title text
-      pdf.setFontSize(10);
-      pdf.setTextColor(255, 255, 255);
-      pdf.text(title, x + 2, y + 5);
-      
-      // Content
-      pdf.setTextColor(textColor);
-      pdf.setFontSize(8);
-      let contentY = y + 12;
-      content.forEach((line, index) => {
-        if (contentY < y + height - 3) {
-          const lines = pdf.splitTextToSize(line, width - 4);
-          lines.forEach((splitLine: string) => {
-            if (contentY < y + height - 3) {
-              pdf.text(splitLine, x + 2, contentY);
-              contentY += 3;
-            }
-          });
-          contentY += 1;
-        }
-      });
-    };
-
-    // Top row sections
-    addSection(0, startY, cellWidth, cellHeight, 'KEY PARTNERS', [
-      '• Government of Equatorial Guinea',
-      '• Ministry of Interior and Security',
-      '• Emergency Services (Fire, Ambulance)',
-      '• State Security Forces',
-      '• Local telecommunications companies',
-      '• GPS/GIS technology providers',
-      '• International cooperation organizations',
-      '• Local universities for training',
-      '• Logistics and distribution companies',
-      '• Banks and financial institutions',
-      '• Local community organizations'
-    ]);
-    
-    addSection(cellWidth, startY, cellWidth, cellHeight, 'KEY ACTIVITIES', [
-      '• Software development and maintenance',
-      '• User training and capacity building',
-      '• Address registration and verification',
-      '• 24/7 technical support',
-      '• Continuous database updates',
-      '• Government system integration',
-      '• Technology consulting services',
-      '• System monitoring and analysis',
-      '• Security measures implementation',
-      '• Third-party API development',
-      '• Marketing and system promotion'
-    ]);
-    
-    addSection(cellWidth * 2, startY, cellWidth, cellHeight, 'VALUE PROPOSITIONS', [
-      '• First national address system',
-      '• Real-time precise location',
-      '• Enhanced emergency services',
-      '• Facilitates commercial development',
-      '• Reduces police response times',
-      '• Empowers citizens',
-      '• Modernizes national infrastructure',
-      '• Generates unique address codes',
-      '• Multi-language interface (Spanish, French, Fang)',
-      '• Works offline in remote areas',
-      '• Government services integration'
-    ]);
-    
-    addSection(cellWidth * 3, startY, cellWidth, cellHeight, 'CUSTOMER RELATIONSHIPS', [
-      '• Dedicated technical support',
-      '• Continuous on-site training',
-      '• Online self-service portal',
-      '• Automatic updates',
-      '• User community building',
-      '• Constant feedback and improvements',
-      '• Implementation assistance',
-      '• Complete technical documentation',
-      '• Webinars and workshops',
-      '• Local call center',
-      '• Regular technical visits'
-    ]);
-    
-    addSection(cellWidth * 4, startY, cellWidth, cellHeight, 'CUSTOMER SEGMENTS', [
-      '• Central and Regional Government',
-      '• State Security Forces',
-      '• Emergency Services',
-      '• Municipalities and Local Councils',
-      '• Logistics and delivery companies',
-      '• Banks and financial institutions',
-      '• Telecommunications companies',
-      '• Insurance companies',
-      '• International organizations',
-      '• Individual citizens',
-      '• E-commerce companies'
-    ]);
-    
-    // Bottom row sections
-    addSection(0, startY + cellHeight, cellWidth * 2, cellHeight, 'KEY RESOURCES', [
-      '• Specialized technical team',
-      '• Robust technology platform',
-      '• Georeferenced database',
-      '• GIS software licenses',
-      '• Server infrastructure',
-      '• Local support network',
-      '• Intellectual property and algorithms',
-      '• Strategic partnerships',
-      '• Financial capital for expansion',
-      '• Local market knowledge',
-      '• Security certifications'
-    ]);
-    
-    addSection(cellWidth * 2, startY + cellHeight, cellWidth, cellHeight, 'CHANNELS', [
-      '• Direct government sales',
-      '• Public tenders',
-      '• Local commercial partners',
-      '• Institutional web platform',
-      '• Mobile applications',
-      '• Citizen service centers',
-      '• Government events',
-      '• Local media',
-      '• Official social networks',
-      '• Technology partnerships',
-      '• Physical distribution channels'
-    ]);
-    
-    addSection(cellWidth * 3, startY + cellHeight, cellWidth, cellHeight, 'COST STRUCTURE', [
-      '• Software development and maintenance',
-      '• Technical and support staff',
-      '• Technology infrastructure (servers, hosting)',
-      '• Software licenses and tools',
-      '• Marketing and sales',
-      '• Training and capacity building',
-      '• Research and development',
-      '• Local operational costs',
-      '• Regulatory compliance',
-      '• Data security and backup',
-      '• Administrative expenses'
-    ]);
-    
-    addSection(cellWidth * 4, startY + cellHeight, cellWidth, cellHeight, 'REVENUE STREAMS', [
-      '• Government software licenses',
-      '• Implementation services',
-      '• Annual maintenance subscriptions',
-      '• Training and consulting',
-      '• APIs for private companies',
-      '• Address verification services',
-      '• Existing system integration',
-      '• Premium technical support',
-      '• Updates and improvements',
-      '• Data analysis services',
-      '• Developer licenses'
-    ]);
-    
-    // Footer
-    pdf.setFontSize(8);
-    pdf.setTextColor(100, 100, 100);
-    pdf.text('© 2024 Biakam - National Address System for Equatorial Guinea', pageWidth / 2, pageHeight - 5, { align: 'center' });
-    
-    pdf.save('Business-Model-Canvas-Biakam-Equatorial-Guinea-EN.pdf');
-  };
+  const generatePDF = () => buildCanvasPdf(CANVAS).save('Business-Model-Canvas-Biakam-Equatorial-Guinea-EN.pdf');
 
   return (
     <Button
