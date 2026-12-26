@@ -16,6 +16,19 @@ Added 26 December 2026. Not started. Do not give any organisation a key until st
 - [ ] **5. Signed notifications**, only if partners need them.
 - [ ] **6. Pilot with one bank.** Test key and invented data first, then a security review, then a real key.
 
+### Digital postal code
+
+Added 26 December 2026. Not started. Do not build until the ministry's format is known.
+
+Proposal: five digits for a delivery zone, such as `20104` (region 2, town 01, zone 04; `00` means the whole town). ConEG works it out from the address's position. The full code (UAC) and short code stay as they are.
+
+- [ ] **1. Ask the ministry about its format.** The Ministry of Transport, Telecommunications and Civil Aviation announced a national digital postal code system for July–December 2026. Adopt its format if there is one; if not, present this proposal.
+- [ ] **2. Get one standard approved** covering both the UAC and the postal code.
+- [ ] **3. Draw the pilot zones.** 10–20 zones in Malabo, with the couriers, following streets, rivers and neighbourhoods.
+- [ ] **4. Build it in ConEG.** Zones with code, boundary, office and start date; a screen to draw them; the code on every address, label, printed card, search result and SMS reply; orders sorted by zone. Codes are never reused, and the office is not part of the code.
+- [ ] **5. Pilot in Malabo for a month**, adjust, then extend to Bata and the other towns.
+- [ ] **6. Publish the codes** (map, search, free list) and register the format with the Universal Postal Union.
+
 ## Done
 
 Nothing yet.
