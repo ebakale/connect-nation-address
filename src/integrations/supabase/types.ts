@@ -215,6 +215,9 @@ export type Database = {
           neighbourhood: string | null
           photo_url: string | null
           proof_of_ownership_url: string | null
+          proof_path: string | null
+          requested_building_uac: string | null
+          requested_unit: string | null
           region: string
           rejected_at: string | null
           rejected_by: string | null
@@ -273,6 +276,9 @@ export type Database = {
           neighbourhood?: string | null
           photo_url?: string | null
           proof_of_ownership_url?: string | null
+          proof_path?: string | null
+          requested_building_uac?: string | null
+          requested_unit?: string | null
           region: string
           rejected_at?: string | null
           rejected_by?: string | null
@@ -330,6 +336,9 @@ export type Database = {
           neighbourhood?: string | null
           photo_url?: string | null
           proof_of_ownership_url?: string | null
+          proof_path?: string | null
+          requested_building_uac?: string | null
+          requested_unit?: string | null
           region?: string
           rejected_at?: string | null
           rejected_by?: string | null
@@ -5026,7 +5035,9 @@ export type Database = {
         Args: never
         Returns: { id: string; uac: string; unit: string; message: string; requested_at: string; sent_at: string | null }[]
       }
-      approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string }; Returns: Json }
+      approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string | null }; Returns: Json }
+      approve_organization_request: { Args: { p_request_id: string; p_ignore_duplicates?: boolean }; Returns: Json }
+      building_needs_unit: { Args: { p_uac: string }; Returns: boolean }
       building_has_units: { Args: { p_uac: string }; Returns: boolean }
       set_order_unit: { Args: { p_order_id: string; p_unit: string }; Returns: undefined }
       address_units_for_staff: {

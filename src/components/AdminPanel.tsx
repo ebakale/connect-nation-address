@@ -23,6 +23,7 @@ import { Shield } from 'lucide-react';
 import { TranslationAuditTool } from './TranslationAuditTool';
 import { SmsLookupLog } from './SmsLookupLog';
 import { FixMissingNARAddress } from './admin/FixMissingNARAddress';
+import { MoveOwnershipDocuments } from './admin/MoveOwnershipDocuments';
 
 const AdminPanel: React.FC = () => {
   const { t, i18n } = useTranslation('admin');
@@ -113,6 +114,7 @@ const AdminPanel: React.FC = () => {
               </div>
             </div>
             {hasSystemAdminAccess && <GoogleMapsImporter />}
+            {hasSystemAdminAccess && <MoveOwnershipDocuments />}
             {hasSystemAdminAccess && <SmsLookupLog />}
             {/* Registry repair: create the national address a request should have made */}
             {hasSystemAdminAccess && <FixMissingNARAddress />}

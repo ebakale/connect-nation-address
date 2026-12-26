@@ -1,3 +1,4 @@
+import { BuildingTypeSelect } from '@/components/BuildingTypeSelect';
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -259,25 +260,13 @@ export function AddressResubmissionDialog({
               {errors.building && <p className="text-sm text-destructive">{errors.building}</p>}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="address_type">{t('common:addressType')} *</Label>
-              <Select
-                value={formData.address_type}
-                onValueChange={(value) => handleInputChange('address_type', value)}
-              >
-                <SelectTrigger className={errors.address_type ? "border-destructive" : ""}>
-                  <SelectValue placeholder={t('selectAddressType')} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="residential">{t('addressTypes.residential')}</SelectItem>
-                  <SelectItem value="commercial">{t('addressTypes.commercial')}</SelectItem>
-                  <SelectItem value="industrial">{t('addressTypes.industrial')}</SelectItem>
-                  <SelectItem value="mixed">{t('addressTypes.mixed')}</SelectItem>
-                  <SelectItem value="institutional">{t('addressTypes.institutional')}</SelectItem>
-                </SelectContent>
-              </Select>
-              {errors.address_type && <p className="text-sm text-destructive">{errors.address_type}</p>}
-            </div>
+            {/* An organisation stays one; its details go with the new request */}
+            {rejectedAddress.address_type !== 'business' && (
+              <div className="space-y-2">
+                <Label htmlFor="address_type">{t('request.buildingType')} *</Label>
+                <BuildingTypeSelect id="address_type" value={formData.address_type} onChange={(value) => handleInputChange('address_type', value)} />
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label htmlFor="latitude">{t('latitude')} *</Label>

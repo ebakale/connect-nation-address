@@ -137,7 +137,7 @@ export const useCitizenAddresses = () => {
       console.error('Error setting primary address:', error);
       toast({
         title: i18n.t('common:notices.errorTitle'),
-        description: i18n.t('common:notices.primaryFailed'),
+        description: i18n.t(error?.code === '22023' ? 'address:units.severalHomes' : 'common:notices.primaryFailed'),
         variant: 'destructive'
       });
       throw error;
@@ -170,7 +170,7 @@ export const useCitizenAddresses = () => {
       console.error('Error adding secondary address:', error);
       toast({
         title: i18n.t('common:notices.errorTitle'),
-        description: i18n.t('common:notices.secondaryFailed'),
+        description: i18n.t(error?.code === '22023' ? 'address:units.severalHomes' : 'common:notices.secondaryFailed'),
         variant: 'destructive'
       });
       throw error;

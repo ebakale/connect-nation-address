@@ -94,7 +94,6 @@ const UnifiedDashboard = () => {
         return (
           <div className="max-w-4xl">
             <UnifiedAddressRequestFlow
-              initialMode="citizen"
               onComplete={goBack}
               onCancel={goBack}
             />

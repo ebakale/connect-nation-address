@@ -13,6 +13,7 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import CameraCapture from "@/components/CameraCapture";
 import { useTranslation } from 'react-i18next';
+import { BuildingTypeSelect } from "@/components/BuildingTypeSelect";
 import { AddressPlaceFields } from "@/components/AddressPlaceFields";
 import { hasStreetOrLandmark, placeForSaving } from "@/lib/addressPlace";
 import { isNetworkError, queueCapture, type CaptureInput } from "@/lib/captureQueue";
@@ -438,21 +439,8 @@ export const AddressCaptureForm = ({ onSave, onSuccess, onCancel, defaultRegion,
           </div>
 
           <div>
-            <Label htmlFor="address_type">{t('common:addressType')}</Label>
-            <Select value={formData.address_type} onValueChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))}>
-              <SelectTrigger className="bg-background">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-background border shadow-lg z-50">
-                <SelectItem value="residential">{t('residential')}</SelectItem>
-                <SelectItem value="commercial">{t('commercial')}</SelectItem>
-                <SelectItem value="industrial">{t('industrial')}</SelectItem>
-                <SelectItem value="government">{t('government')}</SelectItem>
-                <SelectItem value="educational">{t('educational')}</SelectItem>
-                <SelectItem value="healthcare">{t('healthcare')}</SelectItem>
-                <SelectItem value="other">{t('other')}</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label htmlFor="address_type">{t('address:request.buildingType')}</Label>
+            <BuildingTypeSelect id="address_type" value={formData.address_type} onChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))} />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

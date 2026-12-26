@@ -906,6 +906,8 @@
     "change": "Cambiar"
   },
   "citizenApp": {
+    "requestNew": "Solicitar una nueva dirección",
+    "requestNewHint": "Para un edificio que aún no tiene código de dirección",
     "tabs": {
       "home": "Inicio",
       "addresses": "Direcciones",

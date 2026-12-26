@@ -46,7 +46,7 @@ Una dirección entra en el registro solo cuando un verificador o registrador de 
 
 La comprobación automática solo ordena el trabajo del revisor; la decisión es siempre suya.
 
-**Cómo llega una solicitud.** Un ciudadano la envía desde la app (con la posición de su teléfono, la calle o un punto de referencia, la localidad y la región, una foto y el motivo), o un agente de campo la captura en el lugar. Las empresas tienen su propio formulario y sus solicitudes van a una pestaña aparte.
+**Cómo llega una solicitud.** Un ciudadano la envía desde la app (con la posición de su teléfono, la calle o un punto de referencia, la localidad y la región, una foto y el motivo), o un agente de campo la captura en el lugar. La solicitud es para el edificio: la planta y la puerta se dan al declarar el domicilio. Los negocios y las instituciones (escuelas, clínicas, ministerios) se registran con su propio formulario, en un edificio que ya tiene código o en un lugar nuevo, y sus solicitudes van a una pestaña aparte. Los documentos de propiedad o de representación son privados: los revisores del área solo pueden abrirlos mientras la solicitud está por decidir.
 
 **Comprobación automática.** Al revisar, el sistema comprueba la solicitud con reglas claras y la clasifica como «bien», «revisar» o «problema». Nunca aprueba ni rechaza:
 
@@ -63,7 +63,7 @@ La comprobación automática solo ordena el trabajo del revisor; la decisión es
 4. marcarla para revisión manual;
 5. pedir una visita de campo cuando duda (ver *Visitas de campo*).
 
-**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones residenciales quedan privadas; las demás se publican. El registrador gestiona después qué se publica o se retira de la búsqueda pública.
+**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones de viviendas, también en edificios mixtos, quedan privadas; las demás se publican. El registrador gestiona después qué se publica o se retira de la búsqueda pública.
 
 **Edificios y casas muy juntas.** Cada entrada de edificio tiene un solo código. Los apartamentos, locales y oficinas de dentro se distinguen por su planta y su puerta (por ejemplo, planta 3, puerta B), sin código propio. Una casa vecina tiene su propio código, por cerca que esté. Antes de aprobar, el sistema avisa de las direcciones a menos de 20 metros, o a menos de 50 en la misma calle; el revisor decide si es otro edificio, un duplicado o una vivienda de ese edificio.
 
@@ -71,7 +71,7 @@ Las viviendas de un edificio las añade el personal o las propone un residente a
 
 ## Direcciones ciudadanas (CAR)
 
-El registro ciudadano dice quién vive dónde: cada persona declara su domicilio eligiendo una dirección del registro nacional por su código. Si esa dirección está verificada en el registro nacional, la declaración queda confirmada sola, salvo en un edificio si la vivienda aún no está aprobada o si otra persona está o estuvo registrada en ella: entonces espera al revisor; si no, queda rechazada hasta que lo esté.
+El registro ciudadano dice quién vive dónde: cada persona declara su domicilio eligiendo una dirección del registro nacional por su código. Si esa dirección está verificada en el registro nacional, la declaración queda confirmada sola, salvo en un edificio si la vivienda aún no está aprobada o si otra persona está o estuvo registrada en ella: entonces espera al revisor; si no, queda rechazada hasta que lo esté. En un edificio con viviendas registradas hay que indicar la planta y la puerta.
 
 | Qué | Cómo funciona |
 | --- | --- |

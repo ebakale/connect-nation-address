@@ -907,6 +907,8 @@
     "change": "Modifier"
   },
   "citizenApp": {
+    "requestNew": "Demander une nouvelle adresse",
+    "requestNewHint": "Pour un bâtiment qui n'a pas encore de code d'adresse",
     "tabs": {
       "home": "Accueil",
       "addresses": "Adresses",

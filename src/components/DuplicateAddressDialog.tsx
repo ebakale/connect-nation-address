@@ -49,6 +49,8 @@ interface DuplicateAddressDialogProps {
   onRejectAsDuplicate?: () => void;
   /** Approve the request as a home, shop or office inside one of the matches, with no new code */
   onApproveAsUnit?: (uac: string, unit: string) => void;
+  /** The floor and door the request already gives */
+  requestedUnit?: string | null;
   actionLabel?: string;
   showActions?: boolean;
   requestCoordinates?: { lat: number; lng: number };
@@ -61,6 +63,7 @@ export function DuplicateAddressDialog({
   onProceedAnyway,
   onRejectAsDuplicate,
   onApproveAsUnit,
+  requestedUnit = null,
   actionLabel,
   showActions = true,
   requestCoordinates
@@ -173,7 +176,7 @@ export function DuplicateAddressDialog({
             )}
             {onApproveAsUnit && match.verified && building !== `${type}:${match.id}` && (
               <Button size="sm" className="text-xs flex items-center gap-1"
-                onClick={() => { setBuilding(`${type}:${match.id}`); setUnit(null); }}>
+                onClick={() => { setBuilding(`${type}:${match.id}`); setUnit(requestedUnit); }}>
                 <Building className="h-3 w-3" />
                 {t('units.sameBuilding')}
               </Button>
@@ -182,7 +185,7 @@ export function DuplicateAddressDialog({
           {onApproveAsUnit && building === `${type}:${match.id}` && (
             <div className="space-y-3 rounded-md border border-border bg-muted/40 p-3">
               <p className="text-sm text-muted-foreground">{t('units.sameBuildingHint')}</p>
-              <UnitFields onChange={setUnit} />
+              <UnitFields initial={requestedUnit} onChange={setUnit} />
               <Button size="sm" disabled={!unit} onClick={() => unit && onApproveAsUnit(match.uac, unit)}>
                 {t('units.approveAsUnit')}
               </Button>

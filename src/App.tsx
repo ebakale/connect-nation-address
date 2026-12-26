@@ -33,8 +33,8 @@ const TrackDelivery = lazyWithRetry(() => import("./pages/TrackDelivery"));
 const UnitsAndProfilesPage = lazyWithRetry(() =>
   import("./pages/UnitsAndProfilesPage").then((m) => ({ default: m.UnitsAndProfilesPage })));
 const CitizenApp = lazyWithRetry(() => import("./pages/citizen-app/CitizenApp"));
-const BusinessAddressRegistrationForm = lazyWithRetry(() =>
-  import("./components/BusinessAddressRegistrationForm").then((m) => ({ default: m.BusinessAddressRegistrationForm })));
+const RegisterOrganization = lazyWithRetry(() =>
+  import("./pages/RegisterOrganization").then((m) => ({ default: m.RegisterOrganization })));
 const PostalPage = lazyWithRetry(() => import("./pages/PostalPage"));
 const MyWorkPage = lazyWithRetry(() => import("./pages/MyWorkPage"));
 const MapPage = lazyWithRetry(() => import("./pages/MapPage"));
@@ -148,7 +148,7 @@ const AppRoutes = () => {
         <Route path="/field" element={staffPage(<ProtectedRoute><FieldPage /></ProtectedRoute>)} />
         <Route path="/police" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.police}><PoliceDashboard /></ProtectedRoute>)} />
         <Route path="/units-profiles" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.unitsProfiles}><UnitsAndProfilesPage /></ProtectedRoute>)} />
-        <Route path="/business/register" element={<ProtectedRoute><BusinessAddressRegistrationForm /></ProtectedRoute>} />
+        <Route path="/business/register" element={<ProtectedRoute><RegisterOrganization /></ProtectedRoute>} />
         <Route path="/my-businesses" element={<Navigate to="/citizen/addresses?show=businesses" replace />} />
         <Route path="/postal" element={staffPage(<ProtectedRoute roles={ROUTE_ROLES.postal}><PostalPage /></ProtectedRoute>)} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

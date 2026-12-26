@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { AddressRejectionDialog } from "./AddressRejectionDialog";
 import { AddressMapDialog } from "./AddressMapDialog";
 import { DuplicateAddressDialog } from "./DuplicateAddressDialog";
+import { BuildingTypeSelect } from "./BuildingTypeSelect";
+import { RequestDocument } from "./RequestDocument";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,6 +42,9 @@ interface AddressRequest extends FieldVisitFields {
   address_type: string;
   description?: string;
   photo_url?: string;
+  proof_path?: string | null;
+  proof_of_ownership_url?: string | null;
+  claimant_type?: string | null;
   justification: string;
   created_at: string;
   flagged?: boolean;
@@ -637,6 +642,10 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
                 </div>
               )}
 
+              <div className="pt-4">
+                <RequestDocument request={request} check={t('proof.checkOwner')} />
+              </div>
+
               {/* Asking a field agent to check the place, and what they found */}
               <div className="pt-4">
                 <FieldVisitPanel request={request} onChanged={onUpdate} />
@@ -841,17 +850,7 @@ function EditRequestForm({ request, onSave, onCancel }: EditRequestFormProps) {
         </div>
         <div>
           <Label htmlFor="address_type">{t('common:addressType')}</Label>
-          <Select value={formData.address_type} onValueChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="residential">{t('residential')}</SelectItem>
-              <SelectItem value="commercial">{t('commercial')}</SelectItem>
-              <SelectItem value="government">{t('government')}</SelectItem>
-              <SelectItem value="landmark">{t('landmark')}</SelectItem>
-            </SelectContent>
-          </Select>
+          <BuildingTypeSelect id="address_type" value={formData.address_type} onChange={(value) => setFormData(prev => ({ ...prev, address_type: value }))} />
         </div>
         <div>
           <Label htmlFor="latitude">{t('latitude')}</Label>

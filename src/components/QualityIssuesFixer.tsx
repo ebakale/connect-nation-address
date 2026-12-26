@@ -1,3 +1,4 @@
+import { BuildingTypeSelect } from '@/components/BuildingTypeSelect';
 import { useState, useEffect } from 'react';
 import i18n from '@/i18n/config';
 import { Card, CardContent } from "@/components/ui/card";
@@ -726,20 +727,8 @@ export function QualityIssuesFixer({ onClose, onIssuesFixed }: QualityIssuesFixe
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="address_type">Address Type</Label>
-                  <Select 
-                    value={editFormData.address_type || 'residential'} 
-                    onValueChange={(value) => setEditFormData({...editFormData, address_type: value})}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="residential">Residential</SelectItem>
-                      <SelectItem value="commercial">Commercial</SelectItem>
-                      <SelectItem value="industrial">Industrial</SelectItem>
-                      <SelectItem value="government">Government</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <BuildingTypeSelect id="address_type" value={editFormData.address_type || 'residential'}
+                    onChange={(value) => setEditFormData({...editFormData, address_type: value})} />
                 </div>
               </div>
               <div className="space-y-2">

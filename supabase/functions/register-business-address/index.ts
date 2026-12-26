@@ -10,6 +10,16 @@ const corsHeaders = {
 const optionalText = (value: unknown) =>
   typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 
+const answer = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+
+/** Floor and door as the registry keeps them: "3-B", "0-2", "5" (normalize_unit_code) */
+const UNIT = /^(?:-?[0-9]{1,2}-)?[A-Z0-9]{1,6}$/;
+
+// Whoever registers one of these must send proof that they may act for it.
+// The same list is in src/lib/organizations.ts.
+const INSTITUTIONS = ['HOSPITAL', 'SCHOOL', 'UNIVERSITY', 'GOVERNMENT_OFFICE', 'POLICE_STATION', 'FIRE_STATION', 'EMBASSY', 'AIRPORT', 'PORT'];
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -34,12 +44,55 @@ serve(async (req) => {
 
     const requestData = await req.json();
     
-    console.log('Registering business address for user:', user.id);
+    const name = optionalText(requestData.organizationName);
+    const category = optionalText(requestData.businessCategory)?.toUpperCase();
+    if (!name || !category) return answer({ error: 'The name and the kind of organisation are required' }, 400);
+
+    const unit = optionalText(requestData.unit);
+    if (unit && !UNIT.test(unit)) return answer({ error: 'Not a floor and door' }, 400);
+
+    // Only a document this person stored themselves
+    const proofPath = optionalText(requestData.proofPath);
+    if (proofPath && !proofPath.startsWith(`${user.id}/`)) return answer({ error: 'Not your document' }, 400);
+    if (INSTITUTIONS.includes(category) && !proofPath) {
+      return answer({ error: 'A document is needed to register an institution' }, 400);
+    }
+
+    // Where it is: a registered building, whose place is copied, or a new place
+    const uac = optionalText(requestData.uac)?.toUpperCase();
+    let place;
+    if (uac) {
+      const { data: building, error: buildingError } = await supabaseClient
+        .from('addresses')
+        .select('uac, latitude, longitude, street, neighbourhood, landmark, city, region, country, building')
+        .eq('uac', uac)
+        .eq('verified', true)
+        .maybeSingle();
+      if (buildingError) throw buildingError;
+      if (!building) return answer({ error: 'No verified building has that code' }, 404);
+      const { uac: code, ...rest } = building;
+      place = { ...rest, requested_building_uac: code };
+    } else {
+      const { latitude, longitude } = requestData;
+      const street = optionalText(requestData.street);
+      const landmark = optionalText(requestData.landmark);
+      const city = optionalText(requestData.city);
+      const region = optionalText(requestData.region);
+      if (typeof latitude !== 'number' || typeof longitude !== 'number' || !city || !region || !(street || landmark)) {
+        return answer({ error: 'The position, town, region and a street or landmark are required' }, 400);
+      }
+      place = {
+        latitude, longitude, street, landmark, city, region,
+        neighbourhood: optionalText(requestData.neighbourhood),
+        country: optionalText(requestData.country) ?? 'Equatorial Guinea',
+        building: optionalText(requestData.building),
+      };
+    }
 
     // Prepare organization metadata
     const organizationMetadata = {
-      organization_name: requestData.organizationName,
-      business_category: requestData.businessCategory,
+      organization_name: name,
+      business_category: category,
       business_address_type: requestData.businessAddressType || 'COMMERCIAL',
       business_registration_number: requestData.registrationNumber || null,
       tax_identification_number: requestData.taxId || null,
@@ -68,20 +121,14 @@ serve(async (req) => {
       .from('address_requests')
       .insert({
         requester_id: user.id,
-        latitude: requestData.latitude,
-        longitude: requestData.longitude,
-        // A street, or a landmark when the street has no name
-        street: optionalText(requestData.street),
-        neighbourhood: optionalText(requestData.neighbourhood),
-        landmark: optionalText(requestData.landmark),
-        city: requestData.city,
-        region: requestData.region,
-        country: requestData.country,
-        building: requestData.building || null,
+        ...place,
+        requested_unit: unit,
+        proof_path: proofPath,
+        claimant_type: 'representative',
         address_type: 'business',
         description: requestData.description || null,
         justification: `Business registration for ${organizationMetadata.organization_name}`,
-        photo_url: requestData.photoUrl || null,
+        photo_url: optionalText(requestData.photoUrl),
         status: 'pending',
         verification_analysis: {
           organization: organizationMetadata

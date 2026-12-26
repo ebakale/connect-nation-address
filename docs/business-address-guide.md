@@ -43,31 +43,16 @@ This guide explains how to register and manage business addresses in the Biakam 
 
 ## Registration Process
 
-### Step 1: Access Business Registration
+### Step 1: Open the form
 
-**Option A: Via Unified Address Request**
-1. Log in to Citizen Portal
-2. Click "Request Address"
-3. Select "Register Business"
+There is one form, "Register a business or institution", for shops, companies, schools, clinics, ministries and other organizations. Open it from "My Businesses" or from "Find or register my address".
 
-**Option B: Via My Businesses**
-1. Log in to Citizen Portal
-2. Navigate to "My Businesses"
-3. Click "Add New Business"
+### Step 2: Say where it is
 
-### Step 2: Select Address
+- Search for the building by its code, town, street or name. If it is registered, choose it and say whether the organization has the whole building or a floor and door inside it.
+- If the building is not in the list, register a new place: position, region, town, and a street or landmark are required.
 
-Choose how to link your business to an address:
-
-**Use Existing Address:**
-- Search by UAC code
-- Search by location/map
-- Browse verified addresses
-
-**Request New Address:**
-- If business location not in system
-- Submits NAR request first
-- Business registration proceeds after address approval
+Schools, hospitals, government offices, police and fire stations, embassies, airports and ports must add a document showing that the person may represent them. For other organizations the document is optional. It is private.
 
 ### Step 3: Business Information
 
@@ -82,12 +67,10 @@ Choose how to link your business to an address:
 
 ### Step 4: Contact Information
 
-**Required:**
+**Optional:**
 - Primary Contact Name
 - Primary Contact Phone
 - Primary Contact Email
-
-**Optional:**
 - Secondary Contact Phone
 - Website URL
 

@@ -31,7 +31,7 @@ El agente de campo va a los lugares: comprueba los que un revisor le pide y capt
 
 1. En el lugar, pulse «Capturar Ubicación Actual».
 2. Elija la región y la localidad y escriba la calle, o cómo llegar si no tiene nombre.
-3. Añada el edificio, el tipo de dirección y una foto.
+3. Añada el nombre del edificio, su uso y una foto. No ponga la planta ni la puerta.
 4. Pulse «Enviar para revisión». La dirección entra como solicitud y la ve en Mis Borradores hasta que se decide.
 
 **Viviendas en un edificio.** Al final de Visitas de Campo busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un verificador las aprueba. Un verificador también puede pedirle que visite una vivienda: aparece entre sus visitas con la planta, la puerta y el nombre de quien declara vivir allí. La foto de esa visita solo pueden abrirla usted y los revisores de la zona.
@@ -51,7 +51,7 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 
 **Revisar una solicitud de dirección** (Mi trabajo, Cola de Verificación o Panel del Registrador › Aprobación):
 
-1. Abra la tarjeta. Mire la ubicación en el mapa («Mapa»), la foto y el motivo.
+1. Abra la tarjeta. Mire la ubicación en el mapa («Mapa»), la foto, el motivo y el documento: asegúrese de que se refiere a ese edificio y está a nombre de quien lo solicita.
 2. Pulse «Comprobar con las reglas»: verá si faltan datos, si la posición está en la parte del país declarada y si hay direcciones iguales cerca. El resultado ayuda; no decide.
 3. Decida:
    - **Aprobar**: la dirección entra en el registro con su código.
@@ -67,7 +67,7 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 
 En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Cada tarjeta dice quién declara que vive allí y qué debe comprobar antes de aprobar. Si duda, pida una visita de campo o un documento, como un contrato de alquiler o un recibo del agua: el resultado de la visita y el documento aparecen en la misma tarjeta. No escriba en la petición quién más está registrado en la vivienda. Ahí también puede buscar un edificio y añadir sus viviendas.
 
-Las solicitudes de empresas están en su propia pestaña; las que alguien marcó, en Revisión Manual.
+Las solicitudes de negocios e instituciones están en su propia pestaña. La tarjeta dice si está en un edificio registrado y en qué planta y puerta; al aprobarla se registra allí, sin código nuevo. Si es una institución, compruebe con el documento que la persona puede representarla. Las solicitudes que alguien marcó están en Revisión Manual.
 
 **Verificar residencia o propiedad** (Verificación de Residencia): abra la solicitud, revise el documento y elija el nuevo estado (revisión de documentos, verificación de campo, revisión legal, aprobada o rechazada) con una nota.
 

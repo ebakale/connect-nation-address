@@ -18,7 +18,9 @@ export interface CitizenAppContext {
   secondaryAddresses: CitizenAddress[];
   addressHistory: CitizenAddress[];
   refetchAddresses: () => void;
+  /** Find an address, or straight to the request for a building with no code */
   openAddressFlow: () => void;
+  requestNewAddress: () => void;
   openPreferences: () => void;
   showOnMap: (address: MapAddress) => void;
   signOut: () => void;

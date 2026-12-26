@@ -29,12 +29,12 @@ Desde un resultado puede:
 
 ## Pedir una dirección nueva
 
-Si su vivienda o su negocio no está en el registro, pida que la añadan. Lo hace mejor desde el propio lugar, porque el teléfono toma la posición exacta.
+Si su edificio no está en el registro, pida que lo añadan. Lo hace mejor desde el propio lugar, porque el teléfono toma la posición exacta. Los negocios y las instituciones, como tiendas, escuelas o clínicas, tienen su propio formulario, «Registrar un negocio o institución»: busque el edificio, indique la planta y la puerta si está dentro, y añada un documento. Las instituciones deben demostrar con él que usted puede representarlas.
 
-1. En Direcciones pulse «Buscar o registrar mi dirección». Busque primero: si ya existe, solo tiene que declararla como suya.
-2. Si no existe, elija pedir una nueva y pulse «Obtener Ubicación» estando en el lugar.
+1. En Direcciones pulse «Solicitar una nueva dirección». También aparece debajo de los resultados al buscar. Si el edificio ya tiene código, no necesita otro: solo tiene que declarar allí su domicilio.
+2. En la entrada del edificio pulse «Usar mi ubicación», o márquelo en el mapa. La posición es obligatoria.
 3. Elija la región y la localidad de la lista y escriba la calle. Si la calle no tiene nombre, describa cómo llegar con algo que todos conozcan («detrás del mercado, casa con la puerta azul»).
-4. Añada el nombre del edificio si lo tiene, una foto del lugar y el motivo de la solicitud.
+4. Añada el nombre del edificio si lo tiene, su uso, una foto y el motivo. No ponga la planta ni la puerta: las dará al declarar su domicilio. Si es el propietario, añada un documento que lo demuestre. Solo pueden abrirlo usted y el personal del registro que lo comprueba.
 5. Envíela.
 
 **Después.** Un verificador de su zona la revisa. Puede pedir que un agente de campo vaya a comprobar el lugar. Sigue el estado en Direcciones › Mis solicitudes:
@@ -47,7 +47,7 @@ Si su vivienda o su negocio no está en el registro, pida que la añadan. Lo hac
 
 Su domicilio es la dirección donde vive. Lo declara eligiendo una dirección del registro; si esa dirección ya está verificada, su domicilio queda confirmado enseguida.
 
-- **Declarar su domicilio**: en Direcciones, «Buscar o registrar mi dirección», elija la dirección y confírmela como su domicilio.
+- **Declarar su domicilio**: en Direcciones, «Buscar o registrar mi dirección», elija la dirección, diga si es la casa entera o un apartamento y confírmela como su domicilio.
 - **Si vive en un apartamento**: el código es del edificio. Al declararlo elija «Un apartamento, local u oficina» e indique la planta y la puerta. Un verificador lo comprueba si nadie lo había registrado antes o si otra persona está o estuvo registrada en él; entonces queda confirmado. Si el verificador necesita un documento, la petición aparece en Inicio y en Direcciones: envíe ahí un PDF o una foto. Solo puede abrirlo el personal del registro que lo comprueba, y solo hasta que se decida sobre su vivienda. Nadie puede ver en público qué viviendas tiene un edificio ni quién vive en ellas.
 - **Me he mudado**: en Direcciones pulse «Me he mudado» y elija la nueva dirección. La anterior queda en su historial con sus fechas. Las personas a su cargo que viven con usted se mudan con usted.
 - **Otras direcciones**: «Añadir otra dirección» para el trabajo, una segunda vivienda o una residencia temporal.

@@ -13,12 +13,15 @@ import { AddressCheckResult } from '@/components/AddressCheckResult';
 import { DuplicateAddressDialog } from "./DuplicateAddressDialog";
 import { AddressMapDialog } from "./AddressMapDialog";
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
+import { isInstitution } from '@/lib/organizations';
+import { RequestDocument } from './RequestDocument';
 
 interface BusinessAddressRequest {
   id: string;
   requester_id?: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   street: string | null;
   neighbourhood?: string | null;
   landmark?: string | null;
@@ -29,6 +32,11 @@ interface BusinessAddressRequest {
   address_type: string;
   description?: string;
   photo_url?: string;
+  proof_path?: string | null;
+  proof_of_ownership_url?: string | null;
+  /** The registered building it says it is in, and its floor and door */
+  requested_building_uac?: string | null;
+  requested_unit?: string | null;
   justification: string;
   created_at: string;
   verification_analysis?: any;
@@ -70,7 +78,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
     
     setIsProcessing(true);
     try {
-      const { data, error } = await supabase.rpc('approve_business_address_request', {
+      const { data, error } = await supabase.rpc('approve_organization_request', {
         p_request_id: request.id,
         p_ignore_duplicates: ignoreDuplicates
       });
@@ -112,7 +120,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
   };
 
   // The shop or office is inside a building that already has its code
-  const handleApproveAsUnit = async (uac: string, unit: string) => {
+  const handleApproveAsUnit = async (uac: string, unit: string | null) => {
     setShowDuplicateDialog(false);
     setIsProcessing(true);
     const { error } = await supabase.rpc('approve_request_as_unit', { p_request_id: request.id, p_uac: uac, p_unit: unit });
@@ -188,7 +196,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
                   {t('business:approval.business')}
                 </Badge>
                 {orgData.business_category && (
-                  <Badge variant="outline">{orgData.business_category}</Badge>
+                  <Badge variant="outline">{t(`business:categories.${String(orgData.business_category).toUpperCase()}`, { defaultValue: orgData.business_category })}</Badge>
                 )}
                 {orgData.is_public_service && (
                   <Badge variant="default">{t('business:approval.publicService')}</Badge>
@@ -207,9 +215,18 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
                 <p className="text-sm break-words">
                   {formatPlace(request)}, {request.city}, {request.region}
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  {request.latitude.toFixed(6)}, {request.longitude.toFixed(6)}
-                </p>
+                {request.requested_unit && <p className="text-sm font-medium">{formatUnit(request.requested_unit, t)}</p>}
+                {request.requested_building_uac && (
+                  <p className="text-xs text-muted-foreground">
+                    {t('business:form.inBuilding')} <span className="break-all font-mono">{request.requested_building_uac}</span>
+                    {!request.requested_unit && ` · ${t('address:entireBuilding')}`}
+                  </p>
+                )}
+                {request.latitude !== null && request.longitude !== null && (
+                  <p className="text-xs text-muted-foreground">
+                    {request.latitude.toFixed(6)}, {request.longitude.toFixed(6)}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -285,6 +302,15 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
             </div>
           )}
 
+          {request.photo_url?.startsWith('https://') && (
+            <a href={request.photo_url} target="_blank" rel="noopener noreferrer">
+              <img src={request.photo_url} alt={t('business:form.photo')} className="max-h-48 rounded-md object-cover" />
+            </a>
+          )}
+
+          <RequestDocument request={request}
+            check={t(isInstitution(orgData.business_category) ? 'address:proof.checkInstitution' : 'address:proof.checkBusiness')} />
+
           {/* Rule check (verification_analysis holds the organisation details, not a check) */}
           {readAddressCheck(request.auto_verification_analysis) && (
             <AddressCheckResult check={readAddressCheck(request.auto_verification_analysis)!} />
@@ -306,7 +332,9 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           <div className="flex flex-col gap-2 pt-2">
             <div className="flex flex-col sm:flex-row gap-2">
               <Button
-                onClick={() => handleApprove(false)}
+                onClick={() => (request.requested_building_uac
+                  ? handleApproveAsUnit(request.requested_building_uac, request.requested_unit ?? null)
+                  : handleApprove(false))}
                 disabled={isProcessing || !hasCompleteMetadata}
                 className="flex-1 bg-gold hover:bg-gold/90"
                 title={!hasCompleteMetadata ? t('business:approval.cannotApproveIncomplete') : ''}
@@ -336,6 +364,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
               </Button>
               <Button
                 onClick={() => setShowMapDialog(true)}
+                disabled={request.latitude === null}
                 variant="outline"
                 className="flex-1"
               >
@@ -363,13 +392,14 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           duplicateAnalysis={duplicateAnalysis}
           onProceedAnyway={handleProceedWithDuplicates}
           onApproveAsUnit={handleApproveAsUnit}
-          requestCoordinates={{ lat: request.latitude, lng: request.longitude }}
+          requestedUnit={request.requested_unit}
+          requestCoordinates={request.latitude !== null && request.longitude !== null ? { lat: request.latitude, lng: request.longitude } : undefined}
           actionLabel={t('address:duplicates.proceedAnyway')}
         />
       )}
 
       {/* Map Dialog */}
-      <AddressMapDialog
+      {request.latitude !== null && request.longitude !== null && <AddressMapDialog
         isOpen={showMapDialog}
         onClose={() => setShowMapDialog(false)}
         address={{
@@ -384,7 +414,7 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           country: request.country,
           building: request.building
         }}
-      />
+      />}
 
       {/* Reject Dialog */}
       <Dialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>

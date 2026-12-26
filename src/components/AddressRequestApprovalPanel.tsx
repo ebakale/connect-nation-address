@@ -78,26 +78,19 @@ export function AddressRequestApprovalPanel() {
       const allRequests = (data || []) as AddressRequest[];
       
       
-      // Separate business requests (including commercial and institutional)
-      const businessData = allRequests.filter((request) => 
-        request.address_type === 'business' || 
-        request.address_type === 'commercial' || 
-        request.address_type === 'institutional'
-      );
+      // Organisations registering themselves. A request for a building of shops
+      // or offices is a request for an address like any other
+      const businessData = allRequests.filter((request) => request.address_type === 'business');
       
       // Regular address requests (non-business, not flagged)
       const filteredRequests = allRequests.filter((request) => 
         request.address_type !== 'business' &&
-        request.address_type !== 'commercial' &&
-        request.address_type !== 'institutional' &&
         !request.flagged
       );
       
       // Manual review requests (non-business, flagged only)
       const manualReviewData = allRequests.filter((request) => 
         request.address_type !== 'business' &&
-        request.address_type !== 'commercial' &&
-        request.address_type !== 'institutional' &&
         request.flagged
       );
       

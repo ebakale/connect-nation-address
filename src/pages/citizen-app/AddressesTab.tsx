@@ -2,7 +2,7 @@
 // The selected view is in the page address (?show=...), so links can open a view directly.
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Home, MoveRight, Plus, Printer, Search } from 'lucide-react';
+import { Home, MapPinPlus, MoveRight, Plus, Printer, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -109,6 +109,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
               <AddressCard key={a.id} address={a} kind={kindLabel(a.address_kind)} />
             ))}
             <ActionRow icon={Plus} title={t('citizenApp.addAddress')} hint={t('citizenApp.addAddressHint')} onClick={() => setAddOpen(true)} />
+            <ActionRow icon={MapPinPlus} title={t('citizenApp.requestNew')} hint={t('citizenApp.requestNewHint')} onClick={app.requestNewAddress} />
           </section>
           {app.addressHistory.length > 0 && (
             <section className="space-y-2">
@@ -121,6 +122,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
         <FilterContent value="requests" className="space-y-6">
           <section className="space-y-2">
             <SectionTitle>{t('citizenApp.addressRequests')}</SectionTitle>
+            <ActionRow icon={MapPinPlus} title={t('citizenApp.requestNew')} hint={t('citizenApp.requestNewHint')} onClick={app.requestNewAddress} />
             <AddressRequestStatus onRegisterAddress={app.openAddressFlow} />
           </section>
           <section className="space-y-2">
@@ -168,7 +170,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
             <DialogTitle>{t('citizenApp.addAddress')}</DialogTitle>
             <DialogDescription>{t('citizenApp.addAddressHint')}</DialogDescription>
           </DialogHeader>
-          <AddSecondaryAddressForm onSuccess={() => { setAddOpen(false); app.refetchAddresses(); }} />
+          <AddSecondaryAddressForm onRequestNew={() => { setAddOpen(false); app.requestNewAddress(); }} onSuccess={() => { setAddOpen(false); app.refetchAddresses(); }} />
         </DialogContent>
       </Dialog>
 
@@ -178,7 +180,7 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
             <DialogTitle>{t('citizenApp.moveHome')}</DialogTitle>
             <DialogDescription>{t('citizenApp.moveHomeHint')}</DialogDescription>
           </DialogHeader>
-          <SetPrimaryAddressForm onSuccess={() => { setMoveOpen(false); app.refetchAddresses(); }} />
+          <SetPrimaryAddressForm onRequestNew={() => { setMoveOpen(false); app.requestNewAddress(); }} onSuccess={() => { setMoveOpen(false); app.refetchAddresses(); }} />
         </DialogContent>
       </Dialog>
     </div>

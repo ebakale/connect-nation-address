@@ -35,6 +35,7 @@ const CitizenApp = () => {
 
   const [mapAddress, setMapAddress] = useState<MapAddress | null>(null);
   const [addressFlowOpen, setAddressFlowOpen] = useState(false);
+  const [flowStart, setFlowStart] = useState<'find' | 'request'>('find');
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   // The map is a step in the page history, so the phone's Back button closes it
@@ -77,6 +78,12 @@ const CitizenApp = () => {
     );
   }
 
+  const openFlow = (start: 'find' | 'request') => {
+    if (!isAuthenticated) return navigate('/auth');
+    setFlowStart(start);
+    setAddressFlowOpen(true);
+  };
+
   const app: CitizenAppContext = {
     isAuthenticated,
     userId: user?.id,
@@ -86,7 +93,8 @@ const CitizenApp = () => {
     secondaryAddresses,
     addressHistory,
     refetchAddresses: refetch,
-    openAddressFlow: () => (isAuthenticated ? setAddressFlowOpen(true) : navigate('/auth')),
+    openAddressFlow: () => openFlow('find'),
+    requestNewAddress: () => openFlow('request'),
     openPreferences: () => setPreferencesOpen(true),
     showOnMap: openMap,
     signOut,
@@ -143,7 +151,7 @@ const CitizenApp = () => {
             <DialogDescription>{t('citizenApp.noHomeBody')}</DialogDescription>
           </DialogHeader>
           <UnifiedAddressRequestFlow
-            initialMode="citizen"
+            start={flowStart}
             onComplete={() => { setAddressFlowOpen(false); refetch(); }}
             onCancel={() => setAddressFlowOpen(false)}
           />
