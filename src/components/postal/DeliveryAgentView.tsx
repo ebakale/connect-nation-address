@@ -17,6 +17,7 @@ import { AgentPickupsList } from './AgentPickupsList';
 import { OrderPostage } from './OrderPostage';
 import { DeliveryStatus } from '@/types/postal';
 import { toast } from 'sonner';
+import { formatUnit } from '@/lib/units';
 
 export const DeliveryAgentView = () => {
   const { t } = useTranslation('postal');
@@ -233,7 +234,10 @@ export const DeliveryAgentView = () => {
                     {/* Address */}
                     <div className="flex items-start gap-2 text-sm">
                       <MapPin className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
-                      <span className="break-all">{delivery.order.recipient_address_uac}</span>
+                      <span className="break-all">
+                        {delivery.order.recipient_address_uac}
+                        {delivery.order.recipient_unit && <strong className="block">{formatUnit(delivery.order.recipient_unit, t)}</strong>}
+                      </span>
                     </div>
 
                     {/* Package Info */}

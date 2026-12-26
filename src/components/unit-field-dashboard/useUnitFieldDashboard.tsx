@@ -592,7 +592,8 @@ export const useUnitFieldDashboard = ({
           city,
           region,
           country,
-          incident_uac
+          incident_uac,
+          incident_unit
         `)
         .contains('assigned_units', [unitInfo.unit_code])
         .order('priority_level', { ascending: false })

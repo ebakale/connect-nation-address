@@ -9,6 +9,8 @@ export interface PrintableAddress {
   uac: string;
   shortCode?: string | null;
   building?: string | null;
+  /** The person's own floor and door, already in words; never someone else's */
+  unit?: string | null;
   place: string;
   city: string;
   region: string;
@@ -21,7 +23,7 @@ const escape = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
 export const addressCardHtml = (a: PrintableAddress, qrDataUrl: string, t: TFunction, language: string, origin: string) => {
-  const lines = [a.building, a.place].filter(Boolean).map((x) => escape(String(x)));
+  const lines = [a.building, a.unit, a.place].filter(Boolean).map((x) => escape(String(x)));
   const printed = new Date().toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' });
   return `<!DOCTYPE html>
 <html lang="${escape(language)}">

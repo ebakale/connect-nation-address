@@ -11,6 +11,7 @@ import { formatPlace } from '@/lib/addressPlace';
 import { fetchPoBox } from '@/hooks/usePoBoxes';
 import { poBoxLineParams } from '@/lib/poBox';
 import { fetchPostOfficeCode } from './usePostOfficeStaff';
+import { formatUnit } from '@/lib/units';
 
 export const usePostalLabels = () => {
   const { t } = useTranslation('postal');
@@ -52,7 +53,7 @@ export const usePostalLabels = () => {
 
   /** The big destination line: the address code, or the PO box and its town */
   const destinationLine = async (order: DeliveryOrder): Promise<string> => {
-    if (!order.recipient_po_box_id) return order.recipient_address_uac || 'N/A';
+    if (!order.recipient_po_box_id) return [order.recipient_address_uac || 'N/A', formatUnit(order.recipient_unit, t)].filter(Boolean).join(' · ');
     const box = await fetchPoBox(order.recipient_po_box_id);
     return box ? t('poBox.line', poBoxLineParams(box)) : t('poBox.label');
   };
@@ -296,7 +297,9 @@ export const usePostalLabels = () => {
     doc.rect(5, 67, 90, 10, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text(destination, 50, 73, { align: 'center', maxWidth: 88 });
+    // A unit makes it longer: smaller, so it stays on one line in its box
+    doc.setFontSize(Math.min(10, 10 * 86 / doc.getTextWidth(destination)));
+    doc.text(destination, 50, 73, { align: 'center' });
 
     if (order.recipient_address) {
       doc.setFont('helvetica', 'normal');

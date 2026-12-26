@@ -34,6 +34,8 @@ El agente de campo va a los lugares: comprueba los que un revisor le pide y capt
 3. Añada el edificio, el tipo de dirección y una foto.
 4. Pulse «Enviar para revisión». La dirección entra como solicitud y la ve en Mis Borradores hasta que se decide.
 
+**Viviendas en un edificio.** Al final de Visitas de Campo busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un verificador las aprueba.
+
 El **Mapa de Campo** muestra su zona y sus envíos pendientes.
 
 **Sin cobertura.** Antes de salir, abra con conexión la página Capturar Dirección y el Mapa de Campo, acerque el mapa a su zona y pulse «Guardar el mapa de esta zona»: se guarda hasta el nivel de las calles. Sin conexión:
@@ -56,6 +58,14 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
    - **Editar**: corrija los datos (región y localidad se eligen de la lista) y apruebe.
    - **Rechazar**: escriba un motivo claro; el solicitante lo ve y puede corregir y reenviar.
    - **Pedir una visita de campo**, si duda: escriba qué debe comprobar el agente. El resultado aparece en la misma tarjeta.
+
+**Casas muy juntas y edificios.** Un código es de una entrada. Una casa vecina recibe el suyo, por cerca que esté; un apartamento o local usa el código de su edificio. Al aprobar, el sistema avisa si hay una dirección a menos de 20 metros, o en la misma calle a menos de 50:
+
+- si es una vivienda, local u oficina de ese edificio, pulse «Está en este edificio», indique la planta y la puerta y apruebe: no se crea otro código;
+- si es otro edificio, proceda y recibirá su propio código;
+- si es la misma dirección repetida, rechácela como duplicada.
+
+En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirman los domicilios que la esperaban. Ahí también puede buscar un edificio y añadir sus viviendas.
 
 Las solicitudes de empresas están en su propia pestaña; las que alguien marcó, en Revisión Manual.
 
@@ -82,7 +92,7 @@ El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. 
 
 1. Pulse «Nueva llamada».
 2. Elija el tipo de emergencia y la prioridad (1 es la más urgente).
-3. Indique el lugar: una dirección registrada o la descripción de quien llama.
+3. Indique el lugar: una dirección registrada o la descripción de quien llama. Con el código de un edificio, pregunte la planta y la puerta.
 4. Escriba lo que pasa y guarde. El incidente se abre listo para despachar.
 
 **Despachar.**
@@ -129,7 +139,7 @@ La ventanilla recibe los envíos, cobra y entrega el correo de los apartados. Tr
 **Recibir un envío.**
 
 1. En Pedidos pulse «Nueva Orden de Entrega» (o «Importación Masiva» para un archivo Excel o CSV).
-2. Escriba el remitente y el destinatario; busque la dirección del destinatario por su código o elija su apartado. La oficina que lo entrega se propone sola.
+2. Escriba el remitente y el destinatario; busque la dirección del destinatario por su código o elija su apartado. Si es un edificio, indique la planta y la puerta. La oficina que lo entrega se propone sola.
 3. Elija el tipo de paquete y el peso, y quién paga el franqueo: el remitente ahora, o el destinatario al recibirlo. Guarde.
 4. Si paga el remitente, cobre el franqueo («Cobrar franqueo»; el precio sale de la tarifa). Imprima la etiqueta.
 5. Pulse «Listo» para dejarlo listo para asignar.

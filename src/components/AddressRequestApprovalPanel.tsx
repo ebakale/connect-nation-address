@@ -8,9 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { AddressRequestApproval } from "./AddressRequestApproval";
 import { AutoVerificationTools } from "./AutoVerificationTools";
 import { RejectedAddressesPanel } from "./RejectedAddressesPanel";
+import { PendingUnits, usePendingUnits } from "./AddressUnits";
 import { BusinessAddressRequestCard } from "./BusinessAddressRequestCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckSquare, Zap, XCircle, AlertTriangle, Building2 } from "lucide-react";
+import { CheckSquare, Zap, XCircle, AlertTriangle, Building2, DoorOpen } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 
@@ -46,8 +47,11 @@ export function AddressRequestApprovalPanel() {
   const [businessRequests, setBusinessRequests] = useState<AddressRequest[]>([]);
   const [loading, setLoading] = useState(true);
   // ?request=<id> (from My work): open the tab that holds that request
-  const linkedRequest = useSearchParams()[0].get('request');
-  const [tab, setTab] = useState('requests');
+  const [params] = useSearchParams();
+  const linkedRequest = params.get('request');
+  // ?units=1 (also from My work): the homes in buildings waiting to be checked
+  const [tab, setTab] = useState(params.has('units') ? 'units' : 'requests');
+  const pendingUnits = usePendingUnits().data?.length ?? 0;
   useEffect(() => {
     if (!linkedRequest) return;
     if (manualReviewRequests.some((r) => r.id === linkedRequest)) setTab('manual-review');
@@ -132,7 +136,7 @@ export function AddressRequestApprovalPanel() {
         </CardHeader>
         <CardContent>
           <Tabs value={tab} onValueChange={setTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 gap-1">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-6 gap-1">
               <TabsTrigger value="requests" className="relative flex-col sm:flex-row text-xs sm:text-sm">
                 <CheckSquare className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">{t('pendingRequests')}</span>
@@ -174,6 +178,14 @@ export function AddressRequestApprovalPanel() {
                   >
                     {businessRequests.length}
                   </Badge>
+                )}
+              </TabsTrigger>
+              <TabsTrigger value="units" className="relative flex-col sm:flex-row text-xs sm:text-sm">
+                <DoorOpen className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">{t('units.tab')}</span>
+                <span className="sm:hidden">{t('units.tabShort')}</span>
+                {pendingUnits > 0 && (
+                  <Badge variant="secondary" className="ml-0 sm:ml-2 mt-1 sm:mt-0 h-4 w-4 sm:h-5 sm:w-5 rounded-full p-0 text-xs">{pendingUnits}</Badge>
                 )}
               </TabsTrigger>
               <TabsTrigger value="rejected" className="flex-col sm:flex-row text-xs sm:text-sm">
@@ -220,6 +232,10 @@ export function AddressRequestApprovalPanel() {
               )}
             </TabsContent>
             
+            <TabsContent value="units" className="mt-6">
+              <PendingUnits />
+            </TabsContent>
+
             <TabsContent value="rejected" className="mt-6">
               <RejectedAddressesPanel onUpdate={fetchData} />
             </TabsContent>

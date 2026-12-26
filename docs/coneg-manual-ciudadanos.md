@@ -34,12 +34,13 @@ Si su vivienda o su negocio no está en el registro, pida que la añadan. Lo hac
 1. En Direcciones pulse «Buscar o registrar mi dirección». Busque primero: si ya existe, solo tiene que declararla como suya.
 2. Si no existe, elija pedir una nueva y pulse «Obtener Ubicación» estando en el lugar.
 3. Elija la región y la localidad de la lista y escriba la calle. Si la calle no tiene nombre, describa cómo llegar con algo que todos conozcan («detrás del mercado, casa con la puerta azul»).
-4. Añada el edificio o la puerta si hace falta, una foto del lugar y el motivo de la solicitud.
+4. Añada el nombre del edificio si lo tiene, una foto del lugar y el motivo de la solicitud.
 5. Envíela.
 
 **Después.** Un verificador de su zona la revisa. Puede pedir que un agente de campo vaya a comprobar el lugar. Sigue el estado en Direcciones › Mis solicitudes:
 
 - **Aprobada**: la dirección tiene su código y puede declararla como su domicilio.
+- **Aprobada dentro de un edificio**: si su vivienda o local está en un edificio ya registrado, recibe el código del edificio con su planta y su puerta.
 - **Rechazada**: verá el motivo. Corrija lo que se indica y vuelva a enviarla desde la misma solicitud.
 
 ## Mi domicilio y otras direcciones
@@ -47,6 +48,7 @@ Si su vivienda o su negocio no está en el registro, pida que la añadan. Lo hac
 Su domicilio es la dirección donde vive. Lo declara eligiendo una dirección del registro; si esa dirección ya está verificada, su domicilio queda confirmado enseguida.
 
 - **Declarar su domicilio**: en Direcciones, «Buscar o registrar mi dirección», elija la dirección y confírmela como su domicilio.
+- **Si vive en un apartamento**: el código es del edificio. Al declararlo elija «Un apartamento, local u oficina» e indique la planta y la puerta. Si nadie lo había registrado antes, un verificador lo comprueba y entonces queda confirmado. Nadie puede ver en público qué viviendas tiene un edificio ni quién vive en ellas.
 - **Me he mudado**: en Direcciones pulse «Me he mudado» y elija la nueva dirección. La anterior queda en su historial con sus fechas. Las personas a su cargo que viven con usted se mudan con usted.
 - **Otras direcciones**: «Añadir otra dirección» para el trabajo, una segunda vivienda o una residencia temporal.
 - **Compartir su código**: «Compartir código» lo envía por mensaje, para que le lleguen visitas, taxis o envíos.
@@ -97,7 +99,7 @@ El aviso llega al centro de despacho de su ciudad, que envía una unidad. Si var
 
 La pestaña Envíos reúne todo lo que llega a sus direcciones.
 
-- **Mis envíos**: los paquetes y cartas dirigidos a sus direcciones, con su estado y su historial.
+- **Mis envíos**: los paquetes y cartas dirigidos a sus direcciones, con su estado y su historial. En un edificio, los envíos que indican planta y puerta solo los ve quien tiene confirmada esa vivienda.
 - **Quién paga**: normalmente el remitente paga el franqueo al enviar. Si el envío dice que lo paga el destinatario, usted lo paga al recibirlo (al repartidor o en la ventanilla) y recibe un recibo.
 - **Seguir un envío**: en la página de seguimiento de la web, con el número del envío, sin cuenta. Los envíos del extranjero se siguen con su número internacional.
 - **Solicitar una recogida**: pida que un repartidor recoja un paquete en su dirección, el día y la franja horaria que elija. Sigue la recogida en «Mis recogidas».

@@ -15,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from 'react-i18next';
 import { getCityCodes } from "@/lib/uacGenerator";
 import { readShortCode } from '@/lib/shortCode';
+import { UnitFields } from '@/components/UnitFields';
 
 interface CallIntakeDialogProps {
   open: boolean;
@@ -58,6 +59,7 @@ const CallIntakeDialog = ({ open, onOpenChange, onCreated, defaultCity }: CallIn
   const { t, i18n } = useTranslation('emergency');
   const { toast } = useToast();
   const [form, setForm] = useState(EMPTY);
+  const [unit, setUnit] = useState<string | null>(null);
   // Start with the call-taker's own town when the town is still empty
   useEffect(() => {
     if (open && defaultCity) setForm((f) => (f.city ? f : { ...f, city: defaultCity }));
@@ -91,6 +93,7 @@ const CallIntakeDialog = ({ open, onOpenChange, onCreated, defaultCity }: CallIn
           callerName: form.callerName.trim(),
           callerPhone: form.callerPhone.trim(),
           uac: form.uac.trim() || undefined,
+          unit: (form.uac.trim() && unit) || undefined,
           placeDescription: form.placeDescription.trim() || undefined,
           city: form.city.trim() || undefined,
           latitude: coordinates?.latitude,
@@ -110,6 +113,7 @@ const CallIntakeDialog = ({ open, onOpenChange, onCreated, defaultCity }: CallIn
         description: t('callIntake.createdDescription'),
       });
       setForm(EMPTY);
+      setUnit(null);
       onOpenChange(false);
       onCreated?.(data.incidentId);
     } catch (err) {
@@ -188,6 +192,8 @@ const CallIntakeDialog = ({ open, onOpenChange, onCreated, defaultCity }: CallIn
                 <p id="call-uac-wrong" className="text-xs text-destructive">{t('address:shortCode.wrongDigit')}</p>
               )}
             </div>
+            {/* Which home in the building, once there is a code */}
+            {form.uac.trim() && <UnitFields initial={unit} onChange={setUnit} />}
             <div className="space-y-1.5">
               <Label htmlFor="call-place">{t('callIntake.placeDescription')}</Label>
               <Input

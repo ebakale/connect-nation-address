@@ -44,6 +44,8 @@ export interface DeliveryOrder {
   // Recipient info: an address or a PO box, never both
   recipient_name: string;
   recipient_address_uac: string | null;
+  /** Floor and door inside the building, e.g. "3-B" (src/lib/units.ts) */
+  recipient_unit?: string | null;
   recipient_po_box_id?: string | null;
   recipient_phone: string | null;
   recipient_email: string | null;
@@ -213,6 +215,7 @@ export interface CreateDeliveryOrderInput {
   postage_paid_by?: PostagePayer;
   /** An address, or a PO box (recipient_po_box_id), not both */
   recipient_address_uac?: string | null;
+  recipient_unit?: string | null;
   recipient_po_box_id?: string | null;
   recipient_phone?: string;
   /** Left out, the database fills them in (see the post offices migration) */

@@ -17,6 +17,7 @@ import { CalendarIcon, Loader2 } from 'lucide-react';
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useCitizenAddresses } from '@/hooks/useCAR';
+import { UnitFields } from '@/components/UnitFields';
 import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
@@ -24,6 +25,9 @@ const formSchema = z.object({
   uac: z.string().min(1, 'UAC is required'),
   unit_uac: z.string().optional(),
   effective_from: z.date().optional(),
+}).refine((d) => d.scope !== 'UNIT' || !!d.unit_uac, {
+  path: ['unit_uac'],
+  message: 'address:units.required',
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -122,18 +126,11 @@ export function SetPrimaryAddressForm({ onSuccess }: SetPrimaryAddressFormProps)
             name="unit_uac"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('address:unitUac')}</FormLabel>
-                <FormControl>
-                  <Input 
-                    placeholder={t('address:unitUacPlaceholder')} 
-                    {...field} 
-                    className="font-mono"
-                  />
-                </FormControl>
-                <FormDescription>
-                  {t('address:unitUacDescription')}
-                </FormDescription>
-                <FormMessage />
+                <UnitFields onChange={(unit) => field.onChange(unit ?? '')} disabled={isSubmitting} />
+                <FormDescription>{t('address:units.fieldHint')}</FormDescription>
+                {form.formState.errors.unit_uac && (
+                  <p className="text-sm font-medium text-destructive">{t('address:units.required')}</p>
+                )}
               </FormItem>
             )}
           />

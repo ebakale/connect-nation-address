@@ -1,0 +1,179 @@
+// Units (apartments, shops and offices) of registered buildings, for registry
+// staff. Reviewers approve or refuse the units residents and field agents
+// proposed in their area; approving one confirms the homes that waited for it.
+// Everyone here can look a building up by its code and add a unit to it: a
+// reviewer's is approved at once, a field agent's waits for a reviewer.
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { formatDistanceToNowStrict } from 'date-fns';
+import { Building2, Loader2, Plus, Search } from 'lucide-react';
+import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import { formatAddressLine } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
+import { UnitFields } from '@/components/UnitFields';
+import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+const fetchUnits = async (uac?: string) => {
+  const { data, error } = await supabase.rpc('address_units_for_staff', uac ? { p_uac: uac } : {});
+  if (error) throw error;
+  return data ?? [];
+};
+type Unit = Awaited<ReturnType<typeof fetchUnits>>[number];
+
+/** The units waiting for this reviewer */
+export const usePendingUnits = () => useQuery({ queryKey: ['address-units', 'pending'], queryFn: () => fetchUnits() });
+
+export const PendingUnits = () => {
+  const { t } = useTranslation(['address', 'common']);
+  const { data: units = [], isLoading, isError } = usePendingUnits();
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{t('address:units.reviewHint')}</p>
+      {isLoading && <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />}
+      {isError && <p className="text-sm text-destructive">{t('address:units.loadFailed')}</p>}
+      {!isLoading && !isError && units.length === 0 && (
+        <p className="py-8 text-center text-muted-foreground">{t('address:units.nonePending')}</p>
+      )}
+      {units.map((u) => <PendingUnit key={u.id} unit={u} />)}
+      <BuildingUnits />
+    </div>
+  );
+};
+
+const PendingUnit = ({ unit }: { unit: Unit }) => {
+  const { t } = useTranslation(['address', 'common']);
+  const queryClient = useQueryClient();
+  const [refusing, setRefusing] = useState(false);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const decide = async (approve: boolean) => {
+    setBusy(true);
+    const { error } = await supabase.rpc('decide_address_unit', { p_unit_id: unit.id, p_approve: approve, p_reason: approve ? undefined : reason.trim() });
+    setBusy(false);
+    if (error) {
+      console.error('Unit not decided:', error);
+      toast.error(t('address:units.decideFailed'));
+      return;
+    }
+    toast.success(approve ? t('address:units.approved') : t('address:units.refused'));
+    queryClient.invalidateQueries({ queryKey: ['address-units'] });
+  };
+
+  return (
+    <Card data-testid="pending-unit">
+      <CardContent className="space-y-3 p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0 space-y-1">
+            <p className="font-medium">{formatUnit(unit.unit, t)}</p>
+            <p className="flex flex-wrap items-center gap-2 font-mono text-xs">{unit.uac}<ShortAddressCode uac={unit.uac} /></p>
+            <p className="break-words text-sm text-muted-foreground">{formatAddressLine(unit)}</p>
+          </div>
+          <div className="text-right text-xs text-muted-foreground">
+            <p>{formatDistanceToNowStrict(new Date(unit.created_at), { addSuffix: true })}</p>
+            {unit.waiting > 0 && <p>{t('address:units.waiting', { count: unit.waiting })}</p>}
+          </div>
+        </div>
+        {refusing ? (
+          <div className="space-y-2">
+            <Label htmlFor={`refuse-${unit.id}`}>{t('address:units.refuseWhy')}</Label>
+            <Input id={`refuse-${unit.id}`} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <div className="flex gap-2">
+              <Button size="sm" variant="destructive" onClick={() => decide(false)} disabled={busy || !reason.trim()}>{t('address:units.refuse')}</Button>
+              <Button size="sm" variant="outline" onClick={() => setRefusing(false)}>{t('common:buttons.cancel')}</Button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex gap-2">
+            <Button size="sm" onClick={() => decide(true)} disabled={busy}>{t('address:units.approve')}</Button>
+            <Button size="sm" variant="outline" onClick={() => setRefusing(true)} disabled={busy}>{t('address:units.refuse')}</Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+/** Look a building up by its code, see its units and add one */
+export const BuildingUnits = () => {
+  const { t } = useTranslation(['address', 'common']);
+  const queryClient = useQueryClient();
+  const [code, setCode] = useState('');
+  const [building, setBuilding] = useState<string | null>(null);
+  const [units, setUnits] = useState<Unit[]>([]);
+  const [unit, setUnit] = useState<string | null>(null);
+  const [round, setRound] = useState(0);
+  const [busy, setBusy] = useState(false);
+
+  const show = async (uac: string) => {
+    setBusy(true);
+    try {
+      const { data: resolved } = await supabase.rpc('resolve_address_code', { p_text: uac });
+      const found = resolved || uac.trim().toUpperCase();
+      setUnits(await fetchUnits(found));
+      setBuilding(found);
+    } catch (error) {
+      console.error('Units not loaded:', error);
+      toast.error(t('address:units.loadFailed'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const add = async () => {
+    if (!building || !unit) return;
+    setBusy(true);
+    const { data, error } = await supabase.rpc('add_address_unit', { p_uac: building, p_unit: unit });
+    setBusy(false);
+    if (error) {
+      toast.error(error.code === 'P0002' ? t('address:units.noBuilding') : error.code === '42501' ? t('address:units.notYourArea') : t('address:units.addFailed'));
+      return;
+    }
+    toast.success(data === 'approved' ? t('address:units.added') : t('address:units.addedWaiting'));
+    setUnit(null);
+    setRound((n) => n + 1);
+    queryClient.invalidateQueries({ queryKey: ['address-units'] });
+    show(building);
+  };
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-2 text-base"><Building2 className="h-4 w-4" />{t('address:units.buildingTitle')}</CardTitle>
+        <CardDescription>{t('address:units.buildingHint')}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim()) show(code); }}>
+          <Input value={code} onChange={(e) => setCode(e.target.value)} className="font-mono" autoComplete="off"
+            placeholder="MAL-4821-7 · GQ-BN-MAL-…" aria-label={t('address:units.buildingCode')} />
+          <Button type="submit" variant="outline" disabled={busy || !code.trim()} aria-label={t('address:units.showUnits')}><Search className="h-4 w-4" /></Button>
+        </form>
+        {building && (
+          <>
+            <p className="font-mono text-sm">{building}</p>
+            {units.length === 0 ? <p className="text-sm text-muted-foreground">{t('address:units.noneHere')}</p> : (
+              <ul className="flex flex-wrap gap-2">
+                {units.map((u) => (
+                  <li key={u.id}>
+                    <Badge variant={u.status === 'approved' ? 'success' : u.status === 'rejected' ? 'destructive' : 'outline'}>
+                      {formatUnit(u.unit, t)}{u.status !== 'approved' && ` · ${t(`address:units.status.${u.status}`)}`}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <UnitFields key={round} onChange={setUnit} disabled={busy} />
+            <Button onClick={add} disabled={busy || !unit}><Plus className="mr-2 h-4 w-4" />{t('address:units.add')}</Button>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+};

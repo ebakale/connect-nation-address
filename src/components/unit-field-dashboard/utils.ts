@@ -2,6 +2,8 @@
 // Part of UnitFieldDashboard (../UnitFieldDashboard.tsx).
 import { supabase } from '@/integrations/supabase/client';
 import { IncidentAssignment } from './types';
+import { formatUnit } from '@/lib/units';
+import i18n from '@/i18n/config';
 
 // Helper function to calculate distance between two coordinates
 export const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
@@ -42,7 +44,7 @@ export const getIncidentStatusColor = (status: string) => {
 
 export const formatLocation = (incident: IncidentAssignment) => {
   if (incident.incident_uac) {
-    return incident.incident_uac;
+    return [incident.incident_uac, formatUnit(incident.incident_unit, i18n.t)].filter(Boolean).join(' · ');
   }
 
   const addressParts = [

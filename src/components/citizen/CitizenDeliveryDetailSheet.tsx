@@ -135,7 +135,7 @@ export const CitizenDeliveryDetailSheet = ({ delivery, open, onOpenChange }: Cit
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span>{delivery.recipient_name}</span>
               </div>
-              <OrderDestination uac={delivery.recipient_address_uac} poBoxId={delivery.recipient_po_box_id} withIcon />
+              <OrderDestination uac={delivery.recipient_address_uac} poBoxId={delivery.recipient_po_box_id} unit={delivery.recipient_unit} withIcon />
             </div>
           </div>
 

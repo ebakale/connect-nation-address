@@ -15,9 +15,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
 
 interface OrganizationAddress {
   id: string;
+  /** Floor and door inside the building, e.g. "3-B" */
+  address_unit?: string | null;
   organization_name: string;
   business_category: string;
   business_address_type: string;
@@ -277,6 +280,7 @@ export function BusinessDirectory() {
                             )}
                             <p className="text-sm break-words">
                               {business.addresses.building && `${business.addresses.building}, `}
+                              {business.address_unit && `${formatUnit(business.address_unit, t)}, `}
                               {formatPlace(business.addresses)}
                             </p>
                             <p className="text-sm text-muted-foreground">

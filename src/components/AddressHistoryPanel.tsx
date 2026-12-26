@@ -1,3 +1,4 @@
+import { formatUnit } from '@/lib/units';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { History, Calendar, MapPin, Home, ArrowRight } from 'lucide-react';
@@ -67,8 +68,8 @@ export function AddressHistoryPanel({ addressHistory }: AddressHistoryPanelProps
                   <div>
                     <CardTitle className="text-lg font-mono">{address.uac}</CardTitle>
                     {address.unit_uac && (
-                      <CardDescription className="font-mono text-sm">
-                        {t('unit')}: {address.unit_uac}
+                      <CardDescription className="text-sm">
+                        {formatUnit(address.unit_uac, t)}
                       </CardDescription>
                     )}
                   </div>

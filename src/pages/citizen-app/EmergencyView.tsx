@@ -13,7 +13,7 @@ export const EmergencyView = ({ app }: { app: CitizenAppContext }) => {
   const home = app.primaryAddress;
   const prefilledAddress =
     home && home.latitude != null && home.longitude != null
-      ? { uac: home.uac, street: home.street ?? '', city: home.city ?? '', region: home.region ?? '', latitude: home.latitude, longitude: home.longitude }
+      ? { uac: home.uac, unit: home.unit_uac, street: home.street ?? '', city: home.city ?? '', region: home.region ?? '', latitude: home.latitude, longitude: home.longitude }
       : undefined;
 
   return (

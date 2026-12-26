@@ -51,6 +51,7 @@ import { BusinessViewDialog } from "@/components/BusinessViewDialog";
 import { BusinessEditDialog } from "@/components/BusinessEditDialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
 
 type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"]["Row"] & {
   addresses?: {
@@ -394,6 +395,7 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
                             </div>
                             <p className="text-sm">
                               {business.addresses.building && `${business.addresses.building}, `}
+                              {business.address_unit && `${formatUnit(business.address_unit, t)}, `}
                               {formatPlace(business.addresses)}
                             </p>
                             <p className="text-sm text-muted-foreground">

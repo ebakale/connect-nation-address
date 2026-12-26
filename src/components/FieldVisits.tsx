@@ -21,6 +21,7 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { BuildingUnits } from '@/components/AddressUnits';
 
 interface VisitRequest {
   id: string;
@@ -85,6 +86,7 @@ export const FieldVisits = () => {
       {data?.map((request) => (
         <VisitCard key={request.id} request={request} startOpen={linked === request.id} onDone={() => refetch()} />
       ))}
+      <BuildingUnits />
     </div>
   );
 };

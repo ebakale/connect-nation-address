@@ -8,6 +8,8 @@
 // marked delivered; that update is kept and shown as "changed at the office".
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
+import { formatUnit } from '@/lib/units';
+import i18n from '@/i18n/config';
 
 type DeliveryStatus = Database['public']['Enums']['delivery_status'];
 
@@ -118,13 +120,13 @@ const today = () => new Date().toISOString().slice(0, 10);
 const loadDeliveries = async (userId: string): Promise<FieldItem[]> => {
   const { data, error } = await supabase
     .from('delivery_assignments')
-    .select('route_sequence, order:delivery_orders(id, recipient_name, recipient_address_uac, status, priority_level, special_instructions, notes, requires_signature, requires_id_verification, cod_required, completed_at)')
+    .select('route_sequence, order:delivery_orders(id, recipient_name, recipient_address_uac, recipient_unit, status, priority_level, special_instructions, notes, requires_signature, requires_id_verification, cod_required, completed_at)')
     .eq('agent_id', userId)
     .order('route_sequence', { ascending: true, nullsFirst: false });
   if (error) throw error;
 
   type Order = {
-    id: string; recipient_name: string; recipient_address_uac: string; status: string; priority_level: number;
+    id: string; recipient_name: string; recipient_address_uac: string; recipient_unit: string | null; status: string; priority_level: number;
     special_instructions: string | null; notes: string | null; requires_signature: boolean;
     requires_id_verification: boolean; cod_required: boolean; completed_at: string | null;
   };
@@ -146,7 +148,7 @@ const loadDeliveries = async (userId: string): Promise<FieldItem[]> => {
     kind: 'delivery' as const,
     id: o.id,
     title: o.recipient_address_uac,
-    subtitle: o.recipient_name,
+    subtitle: [formatUnit(o.recipient_unit, i18n.t), o.recipient_name].filter(Boolean).join(' · '),
     note: o.special_instructions || o.notes,
     status: o.status,
     priority: o.priority_level ?? 3,
@@ -170,7 +172,7 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
 
   const { data: incidents, error: incidentError } = await supabase
     .from('emergency_incidents')
-    .select('id, incident_number, emergency_type, priority_level, status, location_address, location_latitude, location_longitude, dispatcher_notes, responded_at, resolved_at')
+    .select('id, incident_number, emergency_type, priority_level, status, location_address, incident_unit, location_latitude, location_longitude, dispatcher_notes, responded_at, resolved_at')
     .contains('assigned_units', [unit.code])
     .order('priority_level', { ascending: true })
     .order('dispatched_at', { ascending: true });
@@ -182,7 +184,7 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
       kind: 'incident' as const,
       id: i.id,
       title: i.incident_number,
-      subtitle: [i.emergency_type.replace(/_/g, ' ').replace(/^\w/, (c: string) => c.toUpperCase()), i.location_address].filter(Boolean).join(' · '),
+      subtitle: [i.emergency_type.replace(/_/g, ' ').replace(/^\w/, (c: string) => c.toUpperCase()), i.location_address, formatUnit(i.incident_unit, i18n.t)].filter(Boolean).join(' · '),
       note: i.dispatcher_notes,
       status: i.status,
       priority: i.priority_level,

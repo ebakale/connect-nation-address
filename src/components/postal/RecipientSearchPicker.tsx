@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { formatUnit, normalizeUnit } from '@/lib/units';
 
 export interface SelectedRecipientAddress {
   uac: string;
@@ -29,6 +30,8 @@ export interface SelectedRecipientAddress {
   public?: boolean;
   // Person/Dependent info for name search
   recipientName?: string;
+  /** The person's floor and door in the building, when they declared one */
+  unit?: string | null;
   isDependent?: boolean;
   dependentType?: string;
   guardianName?: string;
@@ -79,7 +82,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
   disabled = false,
   className,
 }) => {
-  const { t } = useTranslation('postal');
+  const { t } = useTranslation(['postal', 'address']);
   const [searchMode, setSearchMode] = useState<SearchMode>('address');
   const [query, setQuery] = useState('');
   const [addressResults, setAddressResults] = useState<any[]>([]);
@@ -193,6 +196,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
       latitude: address.latitude,
       longitude: address.longitude,
       recipientName: person.full_name,
+      unit: normalizeUnit(address.unit_uac),
       isDependent: person.is_dependent,
       dependentType: person.dependent_type,
       guardianName: person.guardian_name,
@@ -494,6 +498,7 @@ export const RecipientSearchPicker: React.FC<RecipientSearchPickerProps> = ({
                             <Badge variant="outline" className="font-mono text-xs">
                               {address.uac}
                             </Badge>
+                            {address.unit_uac && <span className="text-sm font-medium">{formatUnit(address.unit_uac, t)}</span>}
                             {address.status && (
                               <Badge variant="secondary" className="text-xs">
                                 {t(`address:citizenStatus.${address.status.toLowerCase()}`, { defaultValue: address.status })}

@@ -15,6 +15,7 @@ import { useDetailParam } from "@/hooks/useDetailParam";
 import { useSearchParams } from "react-router-dom";
 import { statusToneClass } from '@/lib/statusTone';
 import { possibleDuplicateIds } from '@/lib/incidentDuplicates';
+import { formatUnit } from '@/lib/units';
 
 interface EmergencyIncident {
   id: string;
@@ -39,6 +40,7 @@ interface EmergencyIncident {
   encrypted_longitude?: string;
   // Unencrypted fields for immediate police access
   incident_uac?: string;
+  incident_unit?: string | null;
   location_address?: string;
   location_latitude?: number;
   location_longitude?: number;
@@ -389,7 +391,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                   {/* Show location if available */}
                   {incident.incident_uac && (
                     <div className="text-xs text-primary font-mono truncate max-w-full">
-                      📍 {incident.incident_uac}
+                      📍 {incident.incident_uac}{incident.incident_unit && ` · ${formatUnit(incident.incident_unit, t)}`}
                     </div>
                   )}
                 </div>

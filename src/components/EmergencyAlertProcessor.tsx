@@ -13,6 +13,7 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import { toast } from "sonner";
 import { cn } from '@/lib/utils';
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
 
 interface EmergencyAlertData {
   message: string;
@@ -20,6 +21,8 @@ interface EmergencyAlertData {
   longitude: number;
   emergencyType: string;
   contactInfo?: string;
+  uac?: string;
+  unit?: string;
 }
 
 interface EmergencyAlertProcessorProps {
@@ -28,6 +31,8 @@ interface EmergencyAlertProcessorProps {
   className?: string;
   prefilledAddress?: {
     uac: string;
+    /** Floor and door of the person's own home in the building */
+    unit?: string | null;
     street: string | null;
     neighbourhood?: string | null;
     landmark?: string | null;
@@ -98,10 +103,12 @@ const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress, className }: Eme
     try {
       const alertData: EmergencyAlertData = {
         emergencyType: formData.emergencyType,
-        message: `${formData.message}${prefilledAddress ? `\n\nAddress: ${formatPlace(prefilledAddress)}, ${prefilledAddress.city}\nUAC: ${prefilledAddress.uac}` : ''}`,
+        message: `${formData.message}${prefilledAddress ? `\n\nAddress: ${formatPlace(prefilledAddress)}, ${prefilledAddress.city}\nUAC: ${prefilledAddress.uac}${prefilledAddress.unit ? `\n${formatUnit(prefilledAddress.unit, t)}` : ''}` : ''}`,
         latitude: useLat,
         longitude: useLng,
-        contactInfo: formData.contactInfo || undefined
+        contactInfo: formData.contactInfo || undefined,
+        uac: prefilledAddress?.uac,
+        unit: prefilledAddress?.unit || undefined
       };
       await processEmergencyAlert(alertData);
       toast.success(t('emergency:emergencyAlertSent'));
@@ -234,7 +241,7 @@ const EmergencyAlertProcessor = ({ onSuccess, prefilledAddress, className }: Eme
                   <MapPin className="h-4 w-4" />
                   {t('emergency:usingSearchAddress', { defaultValue: 'Using Address from Search' })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-1">{formatPlace(prefilledAddress)}, {prefilledAddress.city}</p>
+                <p className="text-xs text-muted-foreground mt-1">{prefilledAddress.unit && `${formatUnit(prefilledAddress.unit, t)}, `}{formatPlace(prefilledAddress)}, {prefilledAddress.city}</p>
                 <p className="text-xs text-muted-foreground/70">
                   UAC: {prefilledAddress.uac} | {prefilledAddress.latitude.toFixed(4)}, {prefilledAddress.longitude.toFixed(4)}
                 </p>

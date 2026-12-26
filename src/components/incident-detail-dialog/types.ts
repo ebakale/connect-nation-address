@@ -25,6 +25,8 @@ export interface EmergencyIncident {
   location_longitude?: number | null;
   location_address?: string | null;
   incident_uac?: string | null;
+  /** Floor and door inside the building, e.g. "3-B" */
+  incident_unit?: string | null;
   incident_message?: string | null;
   reporter_contact_info?: string;
   // Reporter profile information

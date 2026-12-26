@@ -292,7 +292,7 @@ export const DeliveryOrdersList = ({ showAssignmentPanel = false, reloadKey = 0 
                           <User className="h-4 w-4 shrink-0" />
                           <span className="truncate">{order.recipient_name}</span>
                         </div>
-                        <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} withIcon
+                        <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} unit={order.recipient_unit} withIcon
                           className="text-sm text-muted-foreground min-w-0 truncate" />
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Clock className="h-4 w-4 shrink-0" />

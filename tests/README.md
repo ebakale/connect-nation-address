@@ -16,6 +16,7 @@ None of them uses a real account or reaches the database. `e2e/helpers/fakeSessi
 | `smoke-detail-panel.spec.ts` | record details in a side panel |
 | `smoke-shared-map.spec.ts` | the shared map |
 | `smoke-field-mode.spec.ts` | field mode, offline included |
+| `smoke-units.spec.ts` | homes inside a building: declaring, checking, approving a request as one, orders and phone calls |
 | `smoke-store-apps.spec.ts` | the ConEG and ConEG Staff phone builds |
 
 To run them, from the project folder:

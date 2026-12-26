@@ -1,3 +1,4 @@
+import { formatUnit } from '@/lib/units';
 import { useState, useEffect } from 'react';
 import i18n from '@/i18n/config';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,9 @@ interface AddressRequestData {
   updated_at: string;
   approved_address_id?: string | null;
   approved_uac?: string;
+  /** Set when it was approved as a home inside a building already registered */
+  approved_building_uac?: string | null;
+  approved_unit?: string | null;
 }
 
 // Label key per status; the colour comes from statusTone
@@ -100,7 +104,7 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
       // Fetch requests with their approved address UACs
       const { data: requestsData, error } = await supabase
         .from('address_requests')
-        .select('id, requester_id, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, justification, status, reviewer_notes, rejection_reason, rejection_notes, rejected_by, rejected_at, photo_url, created_at, updated_at, approved_address_id')
+        .select('id, requester_id, country, region, city, street, neighbourhood, landmark, building, latitude, longitude, address_type, description, justification, status, reviewer_notes, rejection_reason, rejection_notes, rejected_by, rejected_at, photo_url, created_at, updated_at, approved_address_id, approved_building_uac, approved_unit')
         .eq('requester_id', user.id)
         .order('created_at', { ascending: false });
       
@@ -111,6 +115,9 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
       // For approved requests with approved_address_id, fetch the UAC
       const requestsWithUac = await Promise.all(
         (requestsData || []).map(async (request) => {
+          if (request.approved_building_uac) {
+            return { ...request, approved_uac: request.approved_building_uac };
+          }
           if (request.status === 'approved' && request.approved_address_id) {
             const { data: addressData } = await supabase
               .from('addresses')
@@ -301,6 +308,7 @@ export const AddressRequestStatus = ({ onRegisterAddress }: AddressRequestStatus
                         <div>
                           <p className="text-xs text-green-700 dark:text-green-300 font-medium">{t('yourUAC')}</p>
                           <p className="text-lg font-mono font-bold text-green-800 dark:text-green-200">{request.approved_uac}</p>
+                          {request.approved_unit && <p className="text-sm font-medium">{formatUnit(request.approved_unit, t)}</p>}
                         </div>
                       </div>
                       <div className="flex items-center gap-2">

@@ -10,6 +10,7 @@ export interface CitizenDelivery {
   package_type: string;
   recipient_name: string;
   recipient_address_uac: string | null;
+  recipient_unit?: string | null;
   recipient_po_box_id?: string | null;
   sender_name: string;
   sender_address_uac: string | null;
@@ -124,6 +125,7 @@ export const useCitizenDeliveries = () => {
         package_type: order.package_type,
         recipient_name: order.recipient_name,
         recipient_address_uac: order.recipient_address_uac,
+        recipient_unit: order.recipient_unit,
         recipient_po_box_id: order.recipient_po_box_id,
         sender_name: order.sender_name,
         sender_address_uac: order.sender_address_uac,

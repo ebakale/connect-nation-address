@@ -13,6 +13,7 @@ import { FilterTabs, FilterList, FilterTrigger } from '@/components/ui/filter-ta
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { CODSection } from './CODSection';
 import { PoBoxPicker } from './PoBoxPicker';
+import { OrderUnitFields } from './OrderUnitFields';
 import { CounterPaymentDialog } from './CounterPaymentDialog';
 import { postagePrice, takePostage } from '@/hooks/useCounterPayments';
 import { formatFcfa } from '@/lib/counterReceipt';
@@ -40,6 +41,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
   // Mail goes to a street address, or to a PO box at a post office
   const [destination, setDestination] = useState<'address' | 'po_box'>('address');
   const [poBox, setPoBox] = useState<PoBox | null>(null);
+  const [unit, setUnit] = useState<string | null>(null);
   // Offices: accepted at the clerk's own office; delivered by the office the
   // database works out from the address (or the box), unless the clerk picks one
   const { offices } = usePostOffices();
@@ -92,6 +94,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
       ...formData,
       recipient_address_uac: toBox ? null : formData.recipient_address_uac,
       recipient_po_box_id: toBox ? poBox!.id : null,
+      ...(!toBox && unit ? { recipient_unit: unit } : {}),
       // Left out, the database fills them in (box mail always goes to the box's office)
       ...(origin !== NONE ? { origin_office_id: origin } : {}),
       ...(!toBox && deliveryChoice !== AUTO ? { delivery_office_id: deliveryChoice } : {}),
@@ -191,6 +194,7 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                 <RecipientSearchPicker
                   onAddressSelect={(address, recipientName) => {
                     setValidatedAddress(address);
+                    setUnit(address.unit ?? null);
                     setFormData({ 
                       ...formData, 
                       recipient_address_uac: address.uac,
@@ -200,9 +204,11 @@ export const DeliveryOrderForm = ({ open, onClose }: DeliveryOrderFormProps) => 
                   }}
                   onClear={() => {
                     setValidatedAddress(null);
+                    setUnit(null);
                     setFormData({ ...formData, recipient_address_uac: '' });
                   }}
                 />
+                {validatedAddress && <OrderUnitFields uac={validatedAddress.uac} initial={validatedAddress.unit} onChange={setUnit} />}
               </div>
               )}
               <div className="space-y-2">

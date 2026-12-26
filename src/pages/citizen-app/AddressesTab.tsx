@@ -2,7 +2,7 @@
 // The selected view is in the page address (?show=...), so links can open a view directly.
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Home, MoveRight, Plus, Search } from 'lucide-react';
+import { Home, MoveRight, Plus, Printer, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -23,13 +23,16 @@ import type { CitizenAddress } from '@/types/car';
 import { ActionRow, SectionTitle, SignInCard, type CitizenAppContext } from './parts';
 import { kindLabel, statusLabel, toMapAddress } from './helpers';
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { printAddressCard } from '@/lib/printAddress';
+import { useShortCode } from '@/hooks/useShortCodes';
 
 const SIGNED_IN_VIEWS = ['mine', 'requests', 'household', 'businesses', 'saved', 'search'] as const;
 type View = (typeof SIGNED_IN_VIEWS)[number];
 
 export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [params, setParams] = useSearchParams();
   const [addOpen, setAddOpen] = useState(false);
   const [moveOpen, setMoveOpen] = useState(false);
@@ -40,17 +43,29 @@ export const AddressesTab = ({ app }: { app: CitizenAppContext }) => {
 
   const AddressCard = ({ address, kind }: { address: CitizenAddress; kind: string }) => {
     const onMap = toMapAddress(address);
+    const shortCode = useShortCode(address.uac);
+    const print = () => printAddressCard({
+      uac: address.uac, shortCode, building: address.building, unit: formatUnit(address.unit_uac, t),
+      place: formatPlace(address), city: address.city ?? '', region: address.region ?? '',
+    }, t, i18n.language);
     return (
       <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3">
         <div className="min-w-0 flex-1 space-y-1">
           <p className="break-all font-mono text-sm font-semibold">{address.uac}</p>
           <ShortAddressCode uac={address.uac} city={address.city} />
+          {address.unit_uac && <p className="text-sm font-medium">{formatUnit(address.unit_uac, t)}</p>}
           {formatPlace(address) && <p className="truncate text-xs text-muted-foreground">{formatPlace(address)}, {address.city}</p>}
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="muted">{kind}</Badge>
             {address.status && <Badge variant={statusTone(address.status)}>{statusLabel(address.status)}</Badge>}
           </div>
+          {address.unit_uac && address.status === 'SELF_DECLARED' && (
+            <p className="text-xs text-muted-foreground">{t('address:units.waitingNote')}</p>
+          )}
         </div>
+        <Button variant="outline" size="icon" className="min-h-[44px] min-w-[44px]" onClick={print} aria-label={t('address:units.printCard')} title={t('address:units.printCard')}>
+          <Printer className="h-4 w-4" />
+        </Button>
         {onMap && (
           <Button variant="outline" className="min-h-[44px]" onClick={() => app.showOnMap(onMap)}>
             {t('navigation.map')}

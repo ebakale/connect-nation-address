@@ -98,7 +98,7 @@ export const LabelPreview = ({ open, onClose, order }: LabelPreviewProps) => {
               <div className="border-t pt-4">
                 <p className="text-xs text-muted-foreground">{t('labels.to')}</p>
                 <p className="text-lg font-bold">{order.recipient_name}</p>
-                <p className="text-sm"><OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} /></p>
+                <p className="text-sm"><OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} unit={order.recipient_unit} /></p>
                 {office && <p className="text-xs text-muted-foreground">{t('labels.deliveryOffice', { code: office.code, name: office.name })}</p>}
                 {order.recipient_phone && <p className="text-sm">{order.recipient_phone}</p>}
               </div>

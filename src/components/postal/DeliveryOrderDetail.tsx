@@ -62,6 +62,7 @@ interface DeliveryOrder {
   sender_address_uac?: string | null;
   recipient_name: string;
   recipient_address_uac: string | null;
+  recipient_unit?: string | null;
   recipient_po_box_id?: string | null;
   origin_office_id?: string | null;
   delivery_office_id?: string | null;
@@ -306,7 +307,7 @@ export const DeliveryOrderDetail = ({ order, open, onOpenChange, onOrderUpdated 
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span>{order.recipient_name}</span>
               </div>
-              <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} withIcon />
+              <OrderDestination uac={order.recipient_address_uac} poBoxId={order.recipient_po_box_id} unit={order.recipient_unit} withIcon />
               {order.recipient_phone && (
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-muted-foreground" />

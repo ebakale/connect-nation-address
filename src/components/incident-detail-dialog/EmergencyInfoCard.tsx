@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MapPin, User, MessageSquare, AlertTriangle, Navigation } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
+import { formatUnit } from '@/lib/units';
 
 export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext }) => {
   const { incident, reporterInfo, sensitive, t } = view;
@@ -77,6 +78,7 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
                <div className="bg-primary/5 border border-primary/20 p-3 rounded-lg">
                  <p className="text-xs font-medium text-primary mb-1">{t('incidentDetails.unifiedAddressCode')}</p>
                  <p className="font-mono text-xs sm:text-sm lg:text-base font-semibold text-primary break-all overflow-hidden">{incident.incident_uac}</p>
+                 {incident.incident_unit && <p className="mt-1 text-sm font-semibold sm:text-base">{formatUnit(incident.incident_unit, t)}</p>}
                </div>
              )}
 

@@ -13,12 +13,16 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2 } from 'lucide-react';
 import { useCitizenAddresses } from '@/hooks/useCAR';
+import { UnitFields } from '@/components/UnitFields';
 import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
   scope: z.enum(['BUILDING', 'UNIT'] as const),
   uac: z.string().min(1, 'UAC is required'),
   unit_uac: z.string().optional(),
+}).refine((d) => d.scope !== 'UNIT' || !!d.unit_uac, {
+  path: ['unit_uac'],
+  message: 'address:units.required',
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -115,18 +119,11 @@ export function AddSecondaryAddressForm({ onSuccess }: AddSecondaryAddressFormPr
             name="unit_uac"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('address:unitUac')}</FormLabel>
-                <FormControl>
-                  <Input 
-                    placeholder={t('address:unitUacPlaceholder')} 
-                    {...field} 
-                    className="font-mono"
-                  />
-                </FormControl>
-                <FormDescription>
-                  {t('address:unitUacDescription')}
-                </FormDescription>
-                <FormMessage />
+                <UnitFields onChange={(unit) => field.onChange(unit ?? '')} disabled={isSubmitting} />
+                <FormDescription>{t('address:units.fieldHint')}</FormDescription>
+                {form.formState.errors.unit_uac && (
+                  <p className="text-sm font-medium text-destructive">{t('address:units.required')}</p>
+                )}
               </FormItem>
             )}
           />

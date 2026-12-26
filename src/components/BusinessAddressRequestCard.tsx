@@ -82,11 +82,11 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
         error?: string; 
         address_id?: string;
         requires_review?: boolean;
-        duplicate_analysis?: any;
+        duplicate_check?: any;
       };
       
-      if (result?.requires_review && result?.duplicate_analysis) {
-        setDuplicateAnalysis(result.duplicate_analysis);
+      if (result?.requires_review && result?.duplicate_check) {
+        setDuplicateAnalysis(result.duplicate_check);
         setShowDuplicateDialog(true);
         setIsProcessing(false);
         return;
@@ -109,6 +109,21 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
   const handleProceedWithDuplicates = () => {
     setShowDuplicateDialog(false);
     handleApprove(true);
+  };
+
+  // The shop or office is inside a building that already has its code
+  const handleApproveAsUnit = async (uac: string, unit: string) => {
+    setShowDuplicateDialog(false);
+    setIsProcessing(true);
+    const { error } = await supabase.rpc('approve_request_as_unit', { p_request_id: request.id, p_uac: uac, p_unit: unit });
+    setIsProcessing(false);
+    if (error) {
+      console.error('Business not approved as a unit:', error);
+      toast.error(t('address:approvalError'));
+      return;
+    }
+    toast.success(t('address:units.approvedAsUnit'));
+    onUpdate();
   };
 
   const handleReject = async () => {
@@ -347,6 +362,8 @@ export function BusinessAddressRequestCard({ request, onUpdate }: BusinessAddres
           onClose={() => setShowDuplicateDialog(false)}
           duplicateAnalysis={duplicateAnalysis}
           onProceedAnyway={handleProceedWithDuplicates}
+          onApproveAsUnit={handleApproveAsUnit}
+          requestCoordinates={{ lat: request.latitude, lng: request.longitude }}
           actionLabel={t('address:duplicates.proceedAnyway')}
         />
       )}

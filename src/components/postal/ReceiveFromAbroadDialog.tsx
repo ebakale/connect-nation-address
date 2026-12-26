@@ -18,6 +18,8 @@ import type { DeliveryOrder, PackageType, PoBox } from '@/types/postal';
 import { getErrorMessage } from '@/lib/utils';
 import { RecipientSearchPicker, SelectedRecipientAddress } from './RecipientSearchPicker';
 import { PoBoxPicker } from './PoBoxPicker';
+import { OrderUnitFields } from './OrderUnitFields';
+import { supabase } from '@/integrations/supabase/client';
 
 const PACKAGE_TYPES: PackageType[] = ['letter', 'document', 'registered_mail', 'express', 'small_parcel', 'medium_parcel', 'large_parcel'];
 const CURRENCIES = ['XAF', 'EUR', 'USD', 'GBP', 'CNY', 'NGN'];
@@ -64,6 +66,8 @@ export const ReceiveFromAbroadDialog = ({ onClose }: ReceiveFromAbroadDialogProp
     if (guess && !country) setCountry(guess);
   };
 
+  const [unit, setUnit] = useState<string | null>(null);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) return;
@@ -84,6 +88,10 @@ export const ReceiveFromAbroadDialog = ({ onClose }: ReceiveFromAbroadDialogProp
         declaredCurrency: currency,
         holdForCustoms: hold,
       });
+      if (destination === 'address' && unit) {
+        const { error } = await supabase.rpc('set_order_unit', { p_order_id: order.id, p_unit: unit });
+        if (error) toast.error(t('address:units.orderNotSaved'));
+      }
       setReceived(order);
       toast.success(t('international.received', { order: order.order_number }));
     } catch (err) {
@@ -165,10 +173,13 @@ export const ReceiveFromAbroadDialog = ({ onClose }: ReceiveFromAbroadDialogProp
                     if (box?.holder_name && !recipient) setRecipient(box.holder_name);
                   }} />
                 ) : (
+                  <div className="space-y-2">
                   <RecipientSearchPicker
-                    onAddressSelect={(a, name) => { setAddress(a); if (name && !recipient) setRecipient(name); }}
-                    onClear={() => setAddress(null)}
+                    onAddressSelect={(a, name) => { setAddress(a); setUnit(a.unit ?? null); if (name && !recipient) setRecipient(name); }}
+                    onClear={() => { setAddress(null); setUnit(null); }}
                   />
+                  {address && <OrderUnitFields uac={address.uac} initial={address.unit} onChange={setUnit} />}
+                  </div>
                 )}
               </div>
               <div className="space-y-2">

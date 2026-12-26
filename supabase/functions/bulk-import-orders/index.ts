@@ -11,6 +11,8 @@ interface ImportRow {
   sender_name: string;
   recipient_name: string;
   recipient_address_uac: string;
+  /** Floor and door inside a building, e.g. "3-B" */
+  recipient_unit?: string;
   recipient_phone?: string;
   recipient_email?: string;
   package_type?: string;
@@ -23,6 +25,13 @@ interface ImportRequest {
   job_id: string;
   rows: ImportRow[];
 }
+
+// "03-b" → "3-B", as the database keeps it; an unreadable one stops the row
+const unitCode = async (supabase: any, text: string): Promise<string> => {
+  const { data } = await supabase.rpc("normalize_unit_code", { p_text: String(text) });
+  if (!data) throw new Error(`Invalid unit: ${text}`);
+  return data as string;
+};
 
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
@@ -84,6 +93,7 @@ const handler = async (req: Request): Promise<Response> => {
             sender_name: row.sender_name,
             recipient_name: row.recipient_name,
             recipient_address_uac: row.recipient_address_uac,
+            ...(row.recipient_unit ? { recipient_unit: await unitCode(supabase, row.recipient_unit) } : {}),
             recipient_phone: row.recipient_phone,
             recipient_email: row.recipient_email,
             package_type: row.package_type || "letter",

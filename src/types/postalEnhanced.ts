@@ -256,6 +256,8 @@ export interface BulkImportRowData {
   sender_phone?: string;
   recipient_name: string;
   recipient_address_uac: string;
+  /** Floor and door inside a building, e.g. "3-B" */
+  recipient_unit?: string;
   recipient_phone?: string;
   recipient_email?: string;
   package_type: string;

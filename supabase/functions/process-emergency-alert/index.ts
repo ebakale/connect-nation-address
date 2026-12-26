@@ -125,6 +125,28 @@ serve(async (req) => {
     }
     const hasPosition = latitude !== null && latitude !== undefined;
 
+    // Someone reporting from their registered home names its code. Where houses
+    // stand close together the nearest address could be the neighbour's, so the
+    // code is used as long as the position agrees with it.
+    if (!isPhoneCall && typeof body.uac === 'string' && body.uac.trim()) {
+      const { data: address } = await supabase
+        .from('addresses')
+        .select('uac, latitude, longitude, street, city, region, country')
+        .eq('uac', body.uac.trim().toUpperCase())
+        .maybeSingle();
+      if (address && Math.abs(Number(address.latitude) - latitude) < 0.0003 && Math.abs(Number(address.longitude) - longitude) < 0.0003) {
+        knownAddress = address;
+      }
+    }
+
+    // Floor and door inside the building, only together with its code. An alert
+    // is never refused over it: one that cannot be read is left out.
+    let incidentUnit: string | null = null;
+    if (knownAddress && typeof body.unit === 'string' && body.unit.trim()) {
+      const { data: unit } = await supabase.rpc('normalize_unit_code', { p_text: body.unit });
+      incidentUnit = typeof unit === 'string' ? unit : null;
+    }
+
     console.log('Processing emergency alert:', { emergencyType, source: isPhoneCall ? 'phone_call' : 'citizen_app', hasPosition });
 
     // Encrypt sensitive data with real AES-256-GCM
@@ -289,6 +311,7 @@ serve(async (req) => {
         location_address: placeDescription
           ?? (hasPosition ? `Emergency Location: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}` : incidentCity),
         incident_uac: uacResult.uac,
+        ...(incidentUnit ? { incident_unit: incidentUnit } : {}),
         // Structured address fields (non-sensitive public info)
         street: uacResult.addressData?.street || null,
         city: incidentCity,

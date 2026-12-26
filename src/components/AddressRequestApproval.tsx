@@ -264,11 +264,33 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
     setPendingApproval(null);
   };
 
+  // The request is a home inside a building that already has its code
+  const handleApproveAsUnit = async (uac: string, unit: string) => {
+    if (!pendingApproval) return;
+    const { requestId } = pendingApproval;
+    setDuplicateDialogOpen(false);
+    setProcessing(requestId);
+    const { error } = await supabase.rpc('approve_request_as_unit', { p_request_id: requestId, p_uac: uac, p_unit: unit });
+    setProcessing(null);
+    if (error) {
+      console.error('Request not approved as a unit:', error);
+      toast.error(t('failedToApprove'));
+      return;
+    }
+    toast.success(t('units.approvedAsUnit'));
+    setDuplicateAnalysis(null);
+    setPendingApproval(null);
+    onUpdate();
+  };
+
   const handleCancelDuplicateApproval = () => {
     setDuplicateDialogOpen(false);
     setDuplicateAnalysis(null);
     setPendingApproval(null);
   };
+
+  // The request the duplicate dialog is about
+  const duplicateRequest = requests.find((r) => r.id === pendingApproval?.requestId);
 
   const handleViewOnMap = (request: AddressRequest) => {
     setSelectedMapAddress(request);
@@ -755,14 +777,15 @@ export function AddressRequestApproval({ requests, onUpdate }: AddressRequestApp
           onClose={handleCancelDuplicateApproval}
           duplicateAnalysis={duplicateAnalysis}
           onProceedAnyway={handleProceedWithDuplicates}
+          onApproveAsUnit={handleApproveAsUnit}
           onRejectAsDuplicate={() => {
             setDuplicateDialogOpen(false);
-            if (selectedRequest) {
-              handleReject(selectedRequest);
+            if (duplicateRequest) {
+              handleReject(duplicateRequest);
             }
           }}
           actionLabel={t('duplicates.proceedAnyway')}
-          requestCoordinates={selectedRequest ? { lat: selectedRequest.latitude, lng: selectedRequest.longitude } : undefined}
+          requestCoordinates={duplicateRequest ? { lat: duplicateRequest.latitude, lng: duplicateRequest.longitude } : undefined}
         />
       )}
     </>

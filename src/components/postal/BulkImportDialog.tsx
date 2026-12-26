@@ -11,6 +11,7 @@ import { useBulkImport } from '@/hooks/useBulkImport';
 import { BulkImportRowData } from '@/types/postalEnhanced';
 import { Upload, FileSpreadsheet, Download, CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import * as XLSX from 'xlsx';
+import { normalizeUnit } from '@/lib/units';
 
 interface BulkImportDialogProps {
   open: boolean;
@@ -45,6 +46,7 @@ export const BulkImportDialog = ({ open, onClose }: BulkImportDialogProps) => {
         sender_phone: row['sender_phone'] ? String(row['sender_phone']) : undefined,
         recipient_name: String(row['recipient_name'] || ''),
         recipient_address_uac: String(row['recipient_address_uac'] || ''),
+        recipient_unit: row['recipient_unit'] ? String(row['recipient_unit']) : undefined,
         recipient_phone: row['recipient_phone'] ? String(row['recipient_phone']) : undefined,
         recipient_email: row['recipient_email'] ? String(row['recipient_email']) : undefined,
         package_type: String(row['package_type'] || 'letter'),
@@ -60,6 +62,7 @@ export const BulkImportDialog = ({ open, onClose }: BulkImportDialogProps) => {
       parsed.forEach((row, index) => {
         if (!row.sender_name) errors.push({ row: index + 2, error: t('validation.senderNameRequired') });
         if (!row.recipient_name) errors.push({ row: index + 2, error: t('validation.recipientNameRequired') });
+        if (row.recipient_unit && !normalizeUnit(row.recipient_unit)) errors.push({ row: index + 2, error: t('address:units.badUnit', { unit: row.recipient_unit }) });
         if (!row.recipient_address_uac) errors.push({ row: index + 2, error: t('validation.recipientAddressRequired') });
       });
 
@@ -194,7 +197,7 @@ export const BulkImportDialog = ({ open, onClose }: BulkImportDialogProps) => {
                         <TableCell>{index + 2}</TableCell>
                         <TableCell>{row.sender_name}</TableCell>
                         <TableCell>{row.recipient_name}</TableCell>
-                        <TableCell className="font-mono text-xs">{row.recipient_address_uac}</TableCell>
+                        <TableCell className="font-mono text-xs">{[row.recipient_address_uac, row.recipient_unit].filter(Boolean).join(' · ')}</TableCell>
                         <TableCell>{row.package_type}</TableCell>
                       </TableRow>
                     ))}

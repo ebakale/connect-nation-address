@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { MapPin, Building, AlertTriangle, Eye, ExternalLink, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AddressMapDialog } from './AddressMapDialog';
+import { UnitFields } from '@/components/UnitFields';
 import { formatPlace } from '@/lib/addressPlace';
 
 export interface DuplicateMatch {
@@ -46,6 +47,8 @@ interface DuplicateAddressDialogProps {
   duplicateAnalysis: DuplicateAnalysis | null;
   onProceedAnyway?: () => void;
   onRejectAsDuplicate?: () => void;
+  /** Approve the request as a home, shop or office inside one of the matches, with no new code */
+  onApproveAsUnit?: (uac: string, unit: string) => void;
   actionLabel?: string;
   showActions?: boolean;
   requestCoordinates?: { lat: number; lng: number };
@@ -57,6 +60,7 @@ export function DuplicateAddressDialog({
   duplicateAnalysis,
   onProceedAnyway,
   onRejectAsDuplicate,
+  onApproveAsUnit,
   actionLabel,
   showActions = true,
   requestCoordinates
@@ -64,6 +68,10 @@ export function DuplicateAddressDialog({
   const { t } = useTranslation('address');
   const [mapDialogOpen, setMapDialogOpen] = useState(false);
   const [selectedMapAddress, setSelectedMapAddress] = useState<DuplicateMatch | null>(null);
+
+  // The match chosen as the building this request is in, and the unit in it
+  const [building, setBuilding] = useState<string | null>(null);
+  const [unit, setUnit] = useState<string | null>(null);
 
   if (!duplicateAnalysis) return null;
 
@@ -163,7 +171,23 @@ export function DuplicateAddressDialog({
                 {t('duplicates.getDirections')}
               </Button>
             )}
+            {onApproveAsUnit && match.verified && building !== `${type}:${match.id}` && (
+              <Button size="sm" className="text-xs flex items-center gap-1"
+                onClick={() => { setBuilding(`${type}:${match.id}`); setUnit(null); }}>
+                <Building className="h-3 w-3" />
+                {t('units.sameBuilding')}
+              </Button>
+            )}
           </div>
+          {onApproveAsUnit && building === `${type}:${match.id}` && (
+            <div className="space-y-3 rounded-md border border-border bg-muted/40 p-3">
+              <p className="text-sm text-muted-foreground">{t('units.sameBuildingHint')}</p>
+              <UnitFields onChange={setUnit} />
+              <Button size="sm" disabled={!unit} onClick={() => unit && onApproveAsUnit(match.uac, unit)}>
+                {t('units.approveAsUnit')}
+              </Button>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

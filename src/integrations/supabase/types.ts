@@ -178,6 +178,8 @@ export type Database = {
       }
       address_requests: {
         Row: {
+          approved_building_uac: string | null
+          approved_unit: string | null
           address_type: string
           approved_address_id: string | null
           auto_verification_analysis: Json | null
@@ -234,6 +236,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          approved_building_uac?: string | null
+          approved_unit?: string | null
           address_type?: string
           approved_address_id?: string | null
           auto_verification_analysis?: Json | null
@@ -289,6 +293,8 @@ export type Database = {
           verification_recommendations?: string[] | null
         }
         Update: {
+          approved_building_uac?: string | null
+          approved_unit?: string | null
           address_type?: string
           approved_address_id?: string | null
           auto_verification_analysis?: Json | null
@@ -439,6 +445,43 @@ export type Database = {
           code?: string
           created_at?: string
           uac?: string
+        }
+        Relationships: []
+      }
+      address_units: {
+        Row: {
+          created_at: string
+          id: string
+          proposed_by: string | null
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          uac: string
+          unit: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          proposed_by?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          uac: string
+          unit: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          proposed_by?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          uac?: string
+          unit?: string
         }
         Relationships: []
       }
@@ -1491,6 +1534,7 @@ export type Database = {
       }
       delivery_orders: {
         Row: {
+          recipient_unit: string | null
           alternate_recipient_name: string | null
           alternate_recipient_phone: string | null
           cod_amount: number | null
@@ -1536,6 +1580,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          recipient_unit?: string | null
           alternate_recipient_name?: string | null
           alternate_recipient_phone?: string | null
           cod_amount?: number | null
@@ -1580,6 +1625,7 @@ export type Database = {
           weight_grams?: number | null
         }
         Update: {
+          recipient_unit?: string | null
           alternate_recipient_name?: string | null
           alternate_recipient_phone?: string | null
           cod_amount?: number | null
@@ -1965,6 +2011,7 @@ export type Database = {
       }
       emergency_incidents: {
         Row: {
+          incident_unit: string | null
           merged_at: string | null
           merged_by: string | null
           merged_into_id: string | null
@@ -2017,6 +2064,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          incident_unit?: string | null
           merged_at?: string | null
           merged_by?: string | null
           merged_into_id?: string | null
@@ -2068,6 +2116,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          incident_unit?: string | null
           merged_at?: string | null
           merged_by?: string | null
           merged_into_id?: string | null
@@ -3006,6 +3055,7 @@ export type Database = {
       }
       organization_addresses: {
         Row: {
+          address_unit: string | null
           address_id: string | null
           appointment_required: boolean | null
           authority_type: string | null
@@ -3048,6 +3098,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          address_unit?: string | null
           address_id?: string | null
           appointment_required?: boolean | null
           authority_type?: string | null
@@ -3089,6 +3140,7 @@ export type Database = {
           wheelchair_accessible?: boolean | null
         }
         Update: {
+          address_unit?: string | null
           address_id?: string | null
           appointment_required?: boolean | null
           authority_type?: string | null
@@ -4893,6 +4945,31 @@ export type Database = {
       }
     }
     Functions: {
+      add_address_unit: { Args: { p_uac: string; p_unit: string }; Returns: string }
+      decide_address_unit: { Args: { p_unit_id: string; p_approve: boolean; p_reason?: string }; Returns: undefined }
+      approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string }; Returns: Json }
+      building_has_units: { Args: { p_uac: string }; Returns: boolean }
+      set_order_unit: { Args: { p_order_id: string; p_unit: string }; Returns: undefined }
+      address_units_for_staff: {
+        Args: { p_uac?: string }
+        Returns: {
+          id: string
+          uac: string
+          unit: string
+          status: string
+          rejection_reason: string | null
+          created_at: string
+          building: string | null
+          street: string | null
+          neighbourhood: string | null
+          landmark: string | null
+          city: string
+          region: string
+          latitude: number | null
+          longitude: number | null
+          waiting: number
+        }[]
+      }
       is_assigned_agent: { Args: { p_order_id: string }; Returns: boolean }
       postage_taken: { Args: { p_order_id: string }; Returns: boolean }
       unmerge_incident: { Args: { p_duplicate_id: string }; Returns: undefined }

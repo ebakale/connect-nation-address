@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import type { BulkImportJob, BulkImportOrder, ImportStatus, BulkImportRowData } from '@/types/postalEnhanced';
 import type { PackageType } from '@/types/postal';
+import { normalizeUnit } from '@/lib/units';
 
 const VALID_PACKAGE_TYPES: PackageType[] = [
   'letter', 'small_parcel', 'medium_parcel', 'large_parcel',
@@ -172,6 +173,7 @@ export const useBulkImport = () => {
             sender_phone: row.sender_phone || null,
             recipient_name: row.recipient_name,
             recipient_address_uac: addressData.uac,
+            ...(row.recipient_unit ? { recipient_unit: normalizeUnit(row.recipient_unit) } : {}),
             recipient_phone: row.recipient_phone || null,
             recipient_email: row.recipient_email || null,
             package_type: row.package_type as PackageType,
@@ -268,6 +270,7 @@ export const useBulkImport = () => {
       'sender_phone',
       'recipient_name',
       'recipient_address_uac',
+      'recipient_unit',
       'recipient_phone',
       'recipient_email',
       'package_type',
@@ -283,6 +286,7 @@ export const useBulkImport = () => {
       '+240222123456',
       'María López',
       'GQ-BN-MAL-001A00-XY',
+      '3-B',
       '+240222654321',
       'maria@example.com',
       'letter',

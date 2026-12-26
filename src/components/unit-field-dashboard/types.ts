@@ -26,6 +26,7 @@ export interface IncidentAssignment {
   region?: string | null;
   country?: string | null;
   incident_uac?: string | null;
+  incident_unit?: string | null;
 }
 
 export interface UnitInfo {

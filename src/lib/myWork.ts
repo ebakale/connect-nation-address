@@ -5,10 +5,12 @@
 // or most urgent few. A row opens the task itself: the page opens on that item
 // with its action ready (the dispatch controls, the request's decision, ...).
 // Row-level security still decides what each person may read.
-import { AlertTriangle, MapPin, Package, PackageCheck, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
+import { AlertTriangle, Building2, MapPin, Package, PackageCheck, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import type { WorkRoles } from '@/lib/workRoles';
 import { formatPlace } from '@/lib/addressPlace';
+import { formatUnit } from '@/lib/units';
+import i18n from '@/i18n/config';
 
 export interface WorkItem {
   id: string;
@@ -293,6 +295,28 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
             id: r.id, title: formatPlace(r), detail: [r.city, r.region].filter(Boolean).join(', '), since: r.created_at,
             // Opens the request with its approve and reject buttons
             to: `${to}&request=${r.id}`,
+          })),
+        };
+      },
+    });
+  }
+
+  if (work.reviewAddressRequests) {
+    const to = `${work.registrar ? '/dashboard?view=registrar-dashboard&tab=approval' : '/dashboard?view=verification-queue'}&units=1`;
+    queues.push({
+      id: 'address-units',
+      title: 'address:units.tab',
+      empty: 'address:units.nonePending',
+      icon: Building2,
+      seeAll: to,
+      load: async () => {
+        // The database gives a reviewer only the ones of their area
+        const { data, error } = await supabase.rpc('address_units_for_staff');
+        if (error) throw error;
+        return {
+          count: data.length,
+          items: data.slice(0, SHOWN).map((u) => ({
+            id: u.id, title: formatUnit(u.unit, i18n.t), detail: [formatPlace(u), u.city].filter(Boolean).join(', '), since: u.created_at, to,
           })),
         };
       },
