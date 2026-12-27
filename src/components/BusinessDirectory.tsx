@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { 
   Building2, MapPin, Phone, Mail, Clock, Users, Accessibility, Search, 
   ChevronDown, ChevronUp, Globe, CheckCircle2, FileText, Hash, Car,
-  Bus, Languages, Briefcase, ExternalLink, Calendar, Shield
+  Bus, Languages, Briefcase, Calendar, Shield
 } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
 import { webLink } from '@/lib/safeHtml';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface OrganizationAddress {
   id: string;
@@ -66,6 +67,7 @@ interface OrganizationAddress {
 
 export function BusinessDirectory() {
   const { t } = useTranslation(['business', 'address', 'common']);
+  const { showPlace } = useMapWindow();
   const [businesses, setBusinesses] = useState<OrganizationAddress[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -293,13 +295,13 @@ export function BusinessDirectory() {
                               className="mt-2 gap-2"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                window.open(
-                                  `https://www.google.com/maps/search/?api=1&query=${business.addresses?.latitude},${business.addresses?.longitude}`,
-                                  '_blank'
-                                );
+                                showPlace({
+                                  lat: business.addresses!.latitude, lng: business.addresses!.longitude,
+                                  title: business.organization_name, subtitle: `${formatPlace(business.addresses)}, ${business.addresses!.city}`,
+                                });
                               }}
                             >
-                              <ExternalLink className="h-3 w-3" />
+                              <MapPin className="h-3 w-3" />
                               {t('search.viewOnMap')}
                             </Button>
                           </div>

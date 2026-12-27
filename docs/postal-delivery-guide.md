@@ -192,18 +192,17 @@ View delivery details
   ↓
 Click "Start Delivery" / Update status to "Out for Delivery"
   ↓
-Navigate to address (two options)
-  ├── IN-APP ROUTING: Click "Show Route"
-  │   ├── RouteMapView displays embedded map
+Navigate to address
+  ├── IN-APP ROUTE: Click "Navigate"
+  │   ├── The route opens inside ConEG on Google Maps
   │   ├── Visual route polyline from current location
   │   ├── Distance and estimated travel time
   │   ├── Turn-by-turn directions panel
   │   └── Auto-fit map to show full route
   │
-  └── EXTERNAL MAPS: Click "Navigate"
+  └── SPOKEN GUIDANCE: On the route screen, click "Open in navigation app"
       ├── Opens Apple Maps (iOS)
-      ├── Opens Google Maps (Android)
-      └── Web fallback available
+      └── Opens Google Maps (Android and web)
   ↓
 Arrive at location
   ├── System verifies GPS proximity
@@ -546,8 +545,8 @@ Notification logged
 | Feature | Description |
 |---------|-------------|
 | My Deliveries | Personal delivery queue for the day |
-| In-App Routing | Embedded Leaflet/OSRM route map |
-| GPS Navigation | External maps (Apple Maps/Google Maps) |
+| In-App Routing | Route on Google Maps inside ConEG; without Google Maps or a connection, the place on OpenStreetMap |
+| GPS Navigation | "Open in navigation app" on the route screen (Apple Maps/Google Maps) |
 | Status Updates | Mark out for delivery, arrived, completed |
 | Signature Capture | Digital signature pad integration |
 | Photo Evidence | Camera capture with GPS overlay |

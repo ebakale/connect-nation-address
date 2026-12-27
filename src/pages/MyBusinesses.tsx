@@ -53,6 +53,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
 import { webLink } from '@/lib/safeHtml';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 type OrganizationAddress = Database["public"]["Tables"]["organization_addresses"]["Row"] & {
   addresses?: {
@@ -77,6 +78,7 @@ interface MyBusinessesProps {
 
 export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
   const { t } = useTranslation(['business', 'common']);
+  const { showPlace } = useMapWindow();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [businesses, setBusinesses] = useState<OrganizationAddress[]>([]);
@@ -190,10 +192,6 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
       console.error('Error deleting business:', error);
       toast.error(error.message || t('business:deleteError'));
     }
-  };
-
-  const openGoogleMaps = (lat: number, lng: number) => {
-    window.open(`https://www.google.com/maps?q=${lat},${lng}`, '_blank');
   };
 
   const getStatusBadge = (status: string | null, verified: boolean) => {
@@ -406,7 +404,10 @@ export default function MyBusinesses({ embedded = false }: MyBusinessesProps) {
                               variant="outline" 
                               size="sm" 
                               className="mt-2"
-                              onClick={() => openGoogleMaps(business.addresses!.latitude, business.addresses!.longitude)}
+                              onClick={() => showPlace({
+                                lat: business.addresses!.latitude, lng: business.addresses!.longitude,
+                                title: business.organization_name, subtitle: `${formatPlace(business.addresses)}, ${business.addresses!.city}`,
+                              })}
                             >
                               <Map className="h-3 w-3 mr-1" />
                               {t('common:viewOnMap')}

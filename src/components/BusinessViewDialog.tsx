@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
 import { webLink } from '@/lib/safeHtml';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 // Component to force map to recalculate size after dialog opens
 const MapInvalidator: React.FC = () => {
@@ -53,6 +54,7 @@ interface BusinessViewDialogProps {
 
 export function BusinessViewDialog({ business, open, onOpenChange }: BusinessViewDialogProps) {
   const { t } = useTranslation(['business', 'common', 'address']);
+  const { showRoute } = useMapWindow();
 
   if (!business) return null;
 
@@ -71,20 +73,10 @@ export function BusinessViewDialog({ business, open, onOpenChange }: BusinessVie
 
   const handleGetDirections = () => {
     if (!hasCoordinates) return;
-    const { latitude, longitude } = business.addresses!;
-    const label = encodeURIComponent(business.organization_name || 'Business Location');
-    
-    // Try to open in native maps app, fallback to Google Maps
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isAndroid = /Android/.test(navigator.userAgent);
-    
-    if (isIOS) {
-      window.open(`maps://maps.apple.com/?daddr=${latitude},${longitude}&q=${label}`, '_blank');
-    } else if (isAndroid) {
-      window.open(`geo:${latitude},${longitude}?q=${latitude},${longitude}(${label})`, '_blank');
-    } else {
-      window.open(`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`, '_blank');
-    }
+    showRoute({
+      lat: business.addresses!.latitude, lng: business.addresses!.longitude,
+      title: business.organization_name, subtitle: `${formatPlace(business.addresses)}, ${business.addresses!.city}`,
+    });
   };
 
   const businessMarkerIcon = L.icon({

@@ -3,11 +3,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { MapPin, Building, AlertTriangle, Eye, ExternalLink, Navigation } from 'lucide-react';
+import { MapPin, Building, AlertTriangle, Eye, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AddressMapDialog } from './AddressMapDialog';
 import { UnitFields } from '@/components/UnitFields';
 import { formatPlace } from '@/lib/addressPlace';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 export interface DuplicateMatch {
   id: string;
@@ -69,6 +70,7 @@ export function DuplicateAddressDialog({
   requestCoordinates
 }: DuplicateAddressDialogProps) {
   const { t } = useTranslation('address');
+  const { showRoute } = useMapWindow();
   const [mapDialogOpen, setMapDialogOpen] = useState(false);
   const [selectedMapAddress, setSelectedMapAddress] = useState<DuplicateMatch | null>(null);
 
@@ -89,15 +91,6 @@ export function DuplicateAddressDialog({
   const handleViewOnMap = (match: DuplicateMatch) => {
     setSelectedMapAddress(match);
     setMapDialogOpen(true);
-  };
-
-  const handleOpenInMaps = (match: DuplicateMatch) => {
-    if (match.latitude && match.longitude) {
-      window.open(
-        `https://www.google.com/maps/search/?api=1&query=${match.latitude},${match.longitude}`,
-        '_blank'
-      );
-    }
   };
 
   const renderMatchCard = (match: DuplicateMatch, type: 'coordinate' | 'address') => (
@@ -148,26 +141,11 @@ export function DuplicateAddressDialog({
               <Eye className="h-3 w-3" />
               {t('duplicates.viewOnMap')}
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => handleOpenInMaps(match)}
-              className="text-xs flex items-center gap-1"
-              disabled={!match.latitude || !match.longitude}
-            >
-              <ExternalLink className="h-3 w-3" />
-              {t('duplicates.openInMaps')}
-            </Button>
             {requestCoordinates && match.latitude && match.longitude && (
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => {
-                  window.open(
-                    `https://www.google.com/maps/dir/${requestCoordinates.lat},${requestCoordinates.lng}/${match.latitude},${match.longitude}`,
-                    '_blank'
-                  );
-                }}
+                onClick={() => showRoute({ lat: match.latitude!, lng: match.longitude!, title: match.uac, subtitle: formatPlace(match) }, requestCoordinates)}
                 className="text-xs flex items-center gap-1"
               >
                 <Navigation className="h-3 w-3" />

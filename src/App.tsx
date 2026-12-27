@@ -14,6 +14,7 @@ import { lazyWithRetry } from "./lib/lazyWithRetry";
 import { ROUTE_ROLES } from "./lib/routeAccess";
 import { useUserRole, type UserRole } from "./hooks/useUserRole";
 import { AccessDenied } from "./components/AccessDenied";
+import { MapWindowProvider } from "./components/MapWindowProvider";
 import { OtherAppNotice, StaffAppGate } from "./components/OtherAppNotice";
 import { isCitizenApp, isStaffApp, startPath } from "./lib/appTarget";
 
@@ -58,7 +59,7 @@ const App = () => {
               <Toaster />
               <Sonner />
               <BrowserRouter>
-                <AppRoutes />
+                <MapWindowProvider><AppRoutes /></MapWindowProvider>
               </BrowserRouter>
             </TooltipProvider>
           </UnifiedAuthProvider>

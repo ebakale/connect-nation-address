@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import i18n from '@/i18n/config';
 import { Button } from '@/components/ui/button';
-import { X, Satellite, Map as MapIcon, ExternalLink, Maximize2 } from 'lucide-react';
+import { X, Satellite, Map as MapIcon, Maximize2 } from 'lucide-react';
 import { 
   loadGoogleMaps, 
   isGoogleMapsLoaded 
@@ -151,11 +151,6 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
     }
   }, [mapType, isApiReady]);
 
-  const openInNewWindow = () => {
-    const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=16&t=h`;
-    window.open(mapUrl, '_blank');
-  };
-
   const toggleFullscreen = () => {
     setIsFullscreen(!isFullscreen);
   };
@@ -212,15 +207,6 @@ export const AddressLocationMap: React.FC<AddressLocationMapProps> = ({
           
           {allowResize && (
             <div className="flex gap-1">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={openInNewWindow}
-                className="touch-target bg-background/95 backdrop-blur-sm p-2"
-                title="Open in Google Maps"
-              >
-                <ExternalLink className="h-3 w-3" />
-              </Button>
               <Button
                 variant="outline"
                 size="sm"

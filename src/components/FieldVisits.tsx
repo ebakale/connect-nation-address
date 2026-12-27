@@ -8,7 +8,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { Camera, CheckCircle2, ExternalLink, Loader2, LocateFixed, MapPinned, XCircle, HelpCircle } from 'lucide-react';
+import { Camera, CheckCircle2, Loader2, LocateFixed, MapPinned, XCircle, HelpCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,6 +25,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { BuildingUnits } from '@/components/AddressUnits';
 import { webLink } from '@/lib/safeHtml';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface VisitRequest {
   id: string;
@@ -106,6 +107,7 @@ export const FieldVisits = () => {
 
 const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; startOpen: boolean; onDone: () => void }) => {
   const { t } = useTranslation(['dashboard', 'address', 'common']);
+  const { showPlace } = useMapWindow();
   const { user } = useAuth();
   const { home } = request;
   const card = useRef<HTMLDivElement>(null);
@@ -123,7 +125,6 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
   }, [startOpen]);
 
   const hasPoint = request.latitude != null && request.longitude != null;
-  const mapUrl = hasPoint ? `https://www.google.com/maps/search/?api=1&query=${request.latitude},${request.longitude}` : null;
   const away = position && hasPoint ? distanceMetres(position, { lat: request.latitude!, lng: request.longitude! }) : null;
   // A report is needed unless the place matches
   const needsReport = result !== null && result !== 'matches';
@@ -229,12 +230,12 @@ const VisitCard = ({ request, startOpen, onDone }: { request: VisitRequest; star
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          {mapUrl && (
-            <Button asChild variant="outline" size="sm">
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" />
-                {t('dashboard:fieldVisits.openMap')}
-              </a>
+          {hasPoint && (
+            <Button variant="outline" size="sm" onClick={() => showPlace({
+              lat: request.latitude!, lng: request.longitude!, title: request.building || formatPlace(request), subtitle: `${request.city}, ${request.region}`,
+            })}>
+              <MapPinned className="mr-2 h-4 w-4" aria-hidden="true" />
+              {t('dashboard:fieldVisits.openMap')}
             </Button>
           )}
           {request.photo_url && (

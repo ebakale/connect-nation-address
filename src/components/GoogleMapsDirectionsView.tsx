@@ -22,21 +22,21 @@ import {
 import { useTranslation } from 'react-i18next';
 import { isInEquatorialGuinea } from '@/lib/countryArea';
 import { loadGoogleMaps, isGoogleMapsLoaded } from '@/services/googleMapsService';
+import { PlaceMap } from '@/components/PlaceMap';
+import { openNavigationApp } from '@/lib/NavigationService';
 import { htmlToText } from '@/lib/safeHtml';
 
-interface SearchResult {
+interface Destination {
   uac: string;
   readable: string;
   coordinates: {
     lat: number;
     lng: number;
   };
-  type: string;
-  verified: boolean;
 }
 
 interface GoogleMapsDirectionsViewProps {
-  destination: SearchResult;
+  destination: Destination;
   origin?: { lat: number; lng: number } | null;
   onClose: () => void;
 }
@@ -73,6 +73,11 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
 
   // Load Google Maps using singleton service
   useEffect(() => {
+    // Google can neither draw its map nor find the way without a connection
+    if (!navigator.onLine) {
+      setLoadError(t('directions.offline'));
+      return;
+    }
     if (isGoogleMapsLoaded()) {
       setIsLoaded(true);
       setTravelMode(google.maps.TravelMode.DRIVING);
@@ -85,7 +90,8 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
         setTravelMode(google.maps.TravelMode.DRIVING);
       })
       .catch((err) => {
-        setLoadError(err.message || 'Failed to load Google Maps');
+        console.error('Google Maps not loaded:', err);
+        setLoadError(t('directions.noRouteMap'));
       });
   }, []);
 
@@ -215,26 +221,14 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
     setDirectionsResponse(null);
   };
 
-  const openInExternalMaps = () => {
-    const destLat = destination.coordinates.lat;
-    const destLng = destination.coordinates.lng;
-    const userAgent = navigator.userAgent || navigator.vendor;
-
-    let url = '';
-    if (/iPad|iPhone|iPod/.test(userAgent)) {
-      url = userLocation
-        ? `maps://maps.apple.com/?saddr=${userLocation.lat},${userLocation.lng}&daddr=${destLat},${destLng}&dirflg=d`
-        : `maps://maps.apple.com/?daddr=${destLat},${destLng}&dirflg=d`;
-    } else if (/android/i.test(userAgent)) {
-      url = `google.navigation:q=${destLat},${destLng}&mode=d`;
-    } else {
-      url = userLocation
-        ? `https://www.google.com/maps/dir/${userLocation.lat},${userLocation.lng}/${destLat},${destLng}`
-        : `https://www.google.com/maps/dir//${destLat},${destLng}`;
-    }
-
-    window.open(url, '_blank');
-  };
+  const navigationAppButton = (
+    <Button variant="outline" size="sm" onClick={() => openNavigationApp({
+      latitude: destination.coordinates.lat, longitude: destination.coordinates.lng, origin: providedOrigin,
+    })}>
+      <ExternalLink className="h-4 w-4 mr-1" aria-hidden="true" />
+      {t('directions.openInNavigationApp')}
+    </Button>
+  );
 
   const recenterMap = () => {
     if (mapRef.current && userLocation) {
@@ -368,19 +362,23 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
     );
   }
 
+  // Without Google Maps there is no route, but the place can still be shown
   if (loadError) {
     return (
-      <div className="fixed inset-0 z-50 bg-background flex items-center justify-center p-4">
-        <Card className="max-w-md w-full">
-          <CardContent className="pt-6 text-center space-y-4">
-            <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-            <h2 className="text-lg font-semibold">{t('directions.unableToLoadMaps')}</h2>
-            <p className="text-muted-foreground">
-              {loadError || t('directions.mapsLoadError')}
+      <div className="fixed inset-0 z-50 bg-background flex flex-col">
+        <div className="flex items-start justify-between gap-3 p-4 pt-[max(1rem,env(safe-area-inset-top))] border-b">
+          <div className="min-w-0 space-y-2">
+            <h2 className="font-semibold break-words">{t('directions.to', { place: destination.uac })}</h2>
+            <p className="flex items-start gap-2 text-sm text-muted-foreground" role="status">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{loadError}
             </p>
-            <Button onClick={onClose}>{t('buttons.close')}</Button>
-          </CardContent>
-        </Card>
+            {navigationAppButton}
+          </div>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label={t('buttons.close')}>
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
+        <PlaceMap plain place={{ ...destination.coordinates, title: destination.uac }} className="flex-1" />
       </div>
     );
   }
@@ -388,29 +386,25 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-background flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex items-center gap-3">
           <Navigation className="h-5 w-5 text-primary" />
           <div>
             <h2 className="font-semibold text-sm sm:text-base">{t('directions.title')}</h2>
             <p className="text-xs text-muted-foreground truncate max-w-[200px] sm:max-w-none">
-              To: {destination.uac}
+              {t('directions.to', { place: destination.uac })}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={openInExternalMaps}>
-            <ExternalLink className="h-4 w-4 mr-1" />
-            <span className="hidden sm:inline">{t('directions.openInMaps')}</span>
-          </Button>
-          <Button variant="ghost" size="icon" onClick={onClose}>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label={t('buttons.close')}>
             <X className="h-5 w-5" />
           </Button>
         </div>
       </div>
 
       {/* Travel mode selector */}
-      <div className="flex items-center gap-2 p-3 border-b bg-muted/30">
+      <div className="flex flex-wrap items-center gap-2 p-3 border-b bg-muted/30">
         <Button
           variant={travelMode === google.maps?.TravelMode?.DRIVING ? 'default' : 'outline'}
           size="sm"
@@ -438,6 +432,7 @@ const GoogleMapsDirectionsView: React.FC<GoogleMapsDirectionsViewProps> = ({
           <Bus className="h-4 w-4 mr-1" />
           {t('directions.transit')}
         </Button>
+        <div className="sm:ml-auto">{navigationAppButton}</div>
       </div>
 
       {/* Map container */}

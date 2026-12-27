@@ -7,7 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { openNavigation } from '@/lib/NavigationService';
+import { useMapWindow } from '@/hooks/useMapWindow';
 import { isUUID } from './utils';
 import { useIncidentSensitiveData } from '@/hooks/useIncidentSensitiveData';
 import { IncidentDetailDialogProps } from './types';
@@ -45,15 +45,10 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const [showEvidenceCapture, setShowEvidenceCapture] = useState(false);
   const [evidenceRefresh, setEvidenceRefresh] = useState(0);
 
-  // Navigation handler
+  const { showRoute } = useMapWindow();
   const handleNavigate = () => {
     if (incident.location_latitude && incident.location_longitude) {
-      openNavigation({
-        latitude: Number(incident.location_latitude),
-        longitude: Number(incident.location_longitude),
-        label: incident.incident_number
-      });
-      toast.success(t('navigation.openingMaps'));
+      showRoute({ lat: Number(incident.location_latitude), lng: Number(incident.location_longitude), title: incident.incident_number });
     }
   };
 

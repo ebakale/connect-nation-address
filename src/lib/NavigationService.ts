@@ -3,51 +3,25 @@ import { Capacitor } from '@capacitor/core';
 export interface NavigationOptions {
   latitude: number;
   longitude: number;
-  label?: string;
+  /** Where to start; without it, the navigation app uses the phone's position */
+  origin?: { lat: number; lng: number } | null;
 }
 
 /**
- * Opens external navigation app with destination coordinates
- * Detects platform and uses appropriate URL scheme
+ * Hands the way over to the phone's navigation app, for spoken guidance. Maps and
+ * routes open inside ConEG (useMapWindow): only the route screen offers this.
  */
-export const openNavigation = async (options: NavigationOptions): Promise<boolean> => {
-  const { latitude, longitude, label } = options;
-  
-  if (!latitude || !longitude) {
-    console.error('NavigationService: Invalid coordinates');
-    return false;
-  }
-
+export const openNavigationApp = ({ latitude, longitude, origin }: NavigationOptions) => {
+  const to = `${latitude},${longitude}`;
+  const from = origin ? `${origin.lat},${origin.lng}` : null;
   const platform = Capacitor.getPlatform();
-  const encodedLabel = encodeURIComponent(label || 'Destination');
 
-  try {
-    let url: string;
-
-    if (platform === 'ios') {
-      // iOS Maps app
-      url = `maps://?daddr=${latitude},${longitude}&dirflg=d`;
-    } else if (platform === 'android') {
-      // Google Maps on Android (will open app if installed)
-      url = `google.navigation:q=${latitude},${longitude}&mode=d`;
-      
-      // Try Google Maps first, fallback to geo: intent
-      try {
-        window.open(url, '_system');
-        return true;
-      } catch {
-        url = `geo:${latitude},${longitude}?q=${latitude},${longitude}(${encodedLabel})`;
-      }
-    } else {
-      // Web fallback - Google Maps in new tab
-      url = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}&travelmode=driving`;
-    }
-
-    window.open(url, '_blank');
-    return true;
-  } catch (error) {
-    console.error('NavigationService: Failed to open navigation', error);
-    return false;
+  if (platform === 'android') {
+    window.open(`google.navigation:q=${to}&mode=d`, '_system');
+  } else if (platform === 'ios' || /iPad|iPhone|iPod/.test(navigator.userAgent)) {
+    window.open(`https://maps.apple.com/?daddr=${to}${from ? `&saddr=${from}` : ''}&dirflg=d`, '_blank');
+  } else {
+    window.open(`https://www.google.com/maps/dir/?api=1&destination=${to}${from ? `&origin=${from}` : ''}&travelmode=driving`, '_blank');
   }
 };
 

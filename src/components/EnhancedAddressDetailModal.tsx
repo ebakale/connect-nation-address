@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
   MapPin, Navigation, Share2, QrCode, Copy, Check, 
-  Phone, Mail, MessageCircle, ExternalLink, 
+  Phone, Mail, MessageCircle, 
   Clock, Shield, Target, Calculator, Loader2, Map
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -21,6 +21,7 @@ import GoogleMapsDirectionsView from '@/components/GoogleMapsDirectionsView';
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 import { useShortCode } from '@/hooks/useShortCodes';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface AddressData {
   uac: string;
@@ -62,6 +63,7 @@ export const EnhancedAddressDetailModal: React.FC<EnhancedAddressDetailModalProp
   const [directionsOrigin, setDirectionsOrigin] = useState<{ lat: number; lng: number; name: string } | undefined>(undefined);
   const { toast } = useToast();
   const { t } = useTranslation(['common', 'dashboard']);
+  const { showPlace } = useMapWindow();
   const shortCode = useShortCode(address?.uac);
   const { location, getCurrentPosition } = useEnhancedGeolocation({
     enableHighAccuracy: true,
@@ -219,9 +221,7 @@ Shared from Equatorial Guinea Address Portal`;
           coordinates: {
             lat: address.latitude,
             lng: address.longitude
-          },
-          type: address.addressType,
-          verified: address.verified
+          }
         }}
         origin={directionsOrigin}
         onClose={() => setShowInAppDirections(false)}
@@ -426,16 +426,13 @@ Shared from Equatorial Guinea Address Portal`;
                 </div>
 
                 <Button 
-                  onClick={() => {
-                    const url = `https://www.google.com/maps?q=${address.latitude},${address.longitude}`;
-                    window.open(url, '_blank');
-                  }}
+                  onClick={() => showPlace({ lat: address.latitude, lng: address.longitude, title: address.uac, subtitle: addressText })}
                   variant="outline"
                   className="w-full justify-start h-8 text-xs"
                   size="sm"
                 >
-                  <ExternalLink className="h-3 w-3 mr-1" />
-                  {t('common:viewOnGoogleMaps')}
+                  <MapPin className="h-3 w-3 mr-1" />
+                  {t('common:viewOnMap')}
                 </Button>
 
                 <SaveLocationButton

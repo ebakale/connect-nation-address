@@ -2,7 +2,7 @@
 // officers. One list for today, the next stop or assignment on top with big
 // buttons, and every update saved on the phone first, so it works without a
 // connection (src/hooks/useFieldWork.ts).
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
@@ -21,6 +21,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useFieldWork, type NewFieldAction } from '@/hooks/useFieldWork';
 import { isDone, type FieldItem, type FieldKind } from '@/lib/fieldQueue';
 import { cn } from '@/lib/utils';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 type Sheet =
   | { type: 'delivered'; item: FieldItem }
@@ -28,14 +29,11 @@ type Sheet =
   | { type: 'resolved'; item: FieldItem }
   | null;
 
-const directions = (item: FieldItem) =>
-  item.lat !== null && item.lng !== null
-    ? `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}`
-    : null;
-
 const FieldPage = () => {
   const { t } = useTranslation();
   const { user, signOut } = useAuth();
+  // Downloaded now, so that a place can also be shown without a connection
+  useEffect(() => { import('@/components/MapWindow').catch(() => {}); }, []);
   const { roles, rolesReady } = useUserRole();
   const [searchParams] = useSearchParams();
   const tab = searchParams.get('tab') === 'me' ? 'me' : 'today';
@@ -245,7 +243,7 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
   onOnScene: () => void;
 }) => {
   const { t } = useTranslation();
-  const route = directions(item);
+  const { showRoute } = useMapWindow();
   const big = 'h-[52px] rounded-md text-base font-bold';
   return (
     <section aria-labelledby="field-next" className="space-y-3 rounded-md border border-border bg-card p-5 shadow-sm" data-testid="field-next">
@@ -267,11 +265,9 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
         {item.note && <p className="text-muted-foreground">{item.note}</p>}
       </div>
 
-      {route ? (
-        <Button asChild className={cn(big, 'w-full')}>
-          <a href={route} target="_blank" rel="noreferrer">
-            <Navigation className="mr-2 h-5 w-5" aria-hidden="true" />{t('fieldMode.navigate')}
-          </a>
+      {item.lat !== null && item.lng !== null ? (
+        <Button className={cn(big, 'w-full')} onClick={() => showRoute({ lat: item.lat!, lng: item.lng!, title: item.title, subtitle: item.subtitle })}>
+          <Navigation className="mr-2 h-5 w-5" aria-hidden="true" />{t('fieldMode.navigate')}
         </Button>
       ) : (
         <p className="text-sm text-muted-foreground">{t('fieldMode.noPosition')}</p>

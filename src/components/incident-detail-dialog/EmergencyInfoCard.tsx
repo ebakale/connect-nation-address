@@ -5,9 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { MapPin, User, MessageSquare, AlertTriangle, Navigation } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
 import { formatUnit } from '@/lib/units';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext }) => {
   const { incident, reporterInfo, sensitive, t } = view;
+  const { showRoute } = useMapWindow();
   // Plain fields when the report has them, otherwise the decrypted ones
   const message = incident.incident_message || sensitive?.message;
   const contact = incident.reporter_contact_info || reporterInfo.contact || sensitive?.contact_info;
@@ -143,64 +145,7 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
             <Button 
               size="sm" 
               variant="outline"
-              onClick={async () => {
-                const dest = `${latitude},${longitude}`;
-
-                try {
-                  // Request location permission and get current position
-                  const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-                    if (!('geolocation' in navigator)) {
-                      reject(new Error('Geolocation not supported'));
-                      return;
-                    }
-
-                    navigator.geolocation.getCurrentPosition(
-                      resolve,
-                      reject,
-                      {
-                        enableHighAccuracy: true,
-                        timeout: 10000,
-                        maximumAge: 0,
-                      }
-                    );
-                  });
-
-                  const origin = `${position.coords.latitude},${position.coords.longitude}`;
-
-                  // iOS-specific navigation handling
-                  const userAgent = navigator.userAgent || navigator.vendor;
-                  if (/iPad|iPhone|iPod/.test(userAgent)) {
-                    // Use Apple Maps on iOS
-                    const appleUrl = `maps://maps.apple.com/?saddr=${origin}&daddr=${dest}`;
-                    try {
-                      window.location.href = appleUrl;
-                    } catch (error) {
-                      // Fallback to web maps
-                      const webUrl = `https://maps.apple.com/?saddr=${origin}&daddr=${dest}`;
-                      window.location.href = webUrl;
-                    }
-                  } else {
-                    // Use Google Maps for other platforms
-                    const url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}`;
-                    window.open(url, '_blank');
-                  }
-
-                } catch (error) {
-                  // Fallback: open with destination only
-                  const userAgent = navigator.userAgent || navigator.vendor;
-                  if (/iPad|iPhone|iPod/.test(userAgent)) {
-                    const appleUrl = `maps://maps.apple.com/?daddr=${dest}`;
-                    try {
-                      window.location.href = appleUrl;
-                    } catch (error) {
-                      window.location.href = `https://maps.apple.com/?daddr=${dest}`;
-                    }
-                  } else {
-                    const url = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
-                    window.open(url, '_blank');
-                  }
-                }
-               }}
+              onClick={() => showRoute({ lat: Number(latitude), lng: Number(longitude), title: incident.incident_number })}
                className="w-full text-xs sm:text-sm"
              >
                <Navigation className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />

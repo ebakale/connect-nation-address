@@ -15,6 +15,7 @@ import AddressDirections from './AddressDirections';
 import type { AddressParts } from '@/lib/addressPlace';
 import AddressCard from './AddressCard';
 import { SaveLocationButton } from './SaveLocationButton';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface SearchResult {
   uac: string;
@@ -39,6 +40,7 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
   const [showDirections, setShowDirections] = useState(!!autoShowDirections);
   const { toast } = useToast();
   const { t } = useTranslation('common');
+  const { showPlace } = useMapWindow();
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
@@ -48,26 +50,7 @@ const AddressMapViewer: React.FC<AddressMapViewerProps> = ({ address, onBack, au
     });
   };
 
-  const openInMaps = () => {
-    const lat = address.coordinates.lat;
-    const lng = address.coordinates.lng;
-    const userAgent = navigator.userAgent || navigator.vendor;
-    
-    let url = '';
-    
-    if (/iPad|iPhone|iPod/.test(userAgent)) {
-      // iOS - Apple Maps
-      url = `http://maps.apple.com/?q=${lat},${lng}`;
-    } else if (/android/i.test(userAgent)) {
-      // Android - Google Maps
-      url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-    } else {
-      // Desktop - Google Maps
-      url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-    }
-    
-    window.open(url, '_blank');
-  };
+  const openInMaps = () => showPlace({ ...address.coordinates, title: address.uac, subtitle: address.readable });
 
   // The address's parts as given. Without them, show the one-line text as the
   // place and leave the rest empty: taking the text apart guessed wrongly (a

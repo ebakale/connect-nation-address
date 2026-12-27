@@ -19,6 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface AddressDetailModalProps {
   isOpen: boolean;
@@ -50,6 +51,7 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
 }) => {
   const { toast } = useToast();
   const { t } = useTranslation('common');
+  const { showRoute } = useMapWindow();
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text).then(() => {
@@ -62,32 +64,10 @@ const AddressDetailModal: React.FC<AddressDetailModalProps> = ({
 
   const getDirections = () => {
     if (!address) return;
-    
-    const { latitude: lat, longitude: lng } = address;
-    
-    // Detect user's device/browser and open appropriate map app
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isAndroid = /Android/.test(navigator.userAgent);
-    
-    let url;
-    
-    if (isIOS) {
-      url = `maps://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`;
-      setTimeout(() => {
-        window.open(`https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`);
-      }, 25);
-    } else if (isAndroid) {
-      url = `intent://navigate?q=${lat},${lng}#Intent;scheme=google.navigation;package=com.google.android.apps.maps;end`;
-      setTimeout(() => {
-        window.open(`https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`);
-      }, 25);
-    } else {
-      url = `https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`;
-    }
-    
-    if (url) {
-      window.open(url, '_blank');
-    }
+    showRoute({
+      lat: address.latitude, lng: address.longitude, title: address.uac,
+      subtitle: [address.building, formatPlace(address), address.city, address.region].filter(Boolean).join(', '),
+    });
   };
 
   const getTypeColor = (type: string) => {

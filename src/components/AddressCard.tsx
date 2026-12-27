@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Copy, ExternalLink, Check, Navigation } from 'lucide-react';
+import { MapPin, Copy, Check, Navigation } from 'lucide-react';
 import { QRCodeGenerator } from '@/components/QRCodeGenerator';
 import { useTranslation } from 'react-i18next';
 import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
+import { useMapWindow } from '@/hooks/useMapWindow';
 
 interface AddressData {
   uac: string;
@@ -37,6 +38,7 @@ interface AddressCardProps {
 const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
   const [copied, setCopied] = useState(false);
   const { t } = useTranslation('common');
+  const { showRoute } = useMapWindow();
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -51,41 +53,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
     return `${lat.toFixed(6)}° N, ${lng.toFixed(6)}° E`;
   };
 
-  const getDirections = () => {
-    const { lat, lng } = address.coordinates;
-    const addressString = oneLine;
-    
-    // Detect user's device/browser and open appropriate map app
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isAndroid = /Android/.test(navigator.userAgent);
-    
-    let url;
-    
-    if (isIOS) {
-      // iOS: Try Apple Maps first, fallback to Google Maps
-      url = `maps://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`;
-      
-      // Fallback to Google Maps if Apple Maps fails
-      setTimeout(() => {
-        window.open(`https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`);
-      }, 25);
-    } else if (isAndroid) {
-      // Android: Use Google Maps intent
-      url = `intent://navigate?q=${lat},${lng}#Intent;scheme=google.navigation;package=com.google.android.apps.maps;end`;
-      
-      // Fallback to web version
-      setTimeout(() => {
-        window.open(`https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`);
-      }, 25);
-    } else {
-      // Desktop: Open Google Maps in new tab
-      url = `https://maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`;
-    }
-    
-    if (url) {
-      window.open(url, '_blank');
-    }
-  };
+  const getDirections = () => showRoute({ ...address.coordinates, title: address.uac, subtitle: oneLine });
 
   return (
     <Card className="w-full max-w-md shadow-card hover:shadow-elegant transition-all duration-300">
@@ -176,7 +144,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ address, onViewMap }) => {
         <div className="flex flex-col sm:flex-row gap-2 pt-2">
           <div className="flex gap-2 flex-1">
             <Button variant="default" size="sm" onClick={onViewMap} className="flex-1 min-w-0">
-              <ExternalLink className="h-4 w-4" />
+              <MapPin className="h-4 w-4" />
               <span className="ml-2 truncate">{t('viewOnMap')}</span>
             </Button>
             <Button 

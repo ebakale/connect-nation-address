@@ -177,7 +177,7 @@ El repartidor entrega los envíos y hace las recogidas que le asignan, desde **M
 4. Si no puede entregarlo, registre el fallo y su motivo (nadie en casa, dirección no encontrada…).
 5. En la pestaña Recogidas, siga los mismos pasos para cada recogida.
 
-El botón «Navegar» de cada envío le guía hasta su dirección.
+El botón «Navegar» de cada envío muestra la ruta dentro de ConEG. Para oír las indicaciones mientras conduce, pulse allí «Abrir en la app de navegación».
 
 ## Correos: supervisor postal
 

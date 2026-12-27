@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { 
   Search, MapPin, CheckCircle, AlertTriangle, Info, 
   Navigation, Share2, QrCode, Mail, MessageCircle, 
-  Compass, Layers, Building, ExternalLink, Copy, Printer
+  Compass, Layers, Building, Copy, Printer
 } from 'lucide-react';
 import { 
   Accordion,
@@ -31,6 +31,8 @@ import { formatPlace } from '@/lib/addressPlace';
 import { ShortAddressCode } from '@/components/ShortAddressCode';
 
 import { printAddressCard } from '@/lib/printAddress';
+import { useMapWindow } from '@/hooks/useMapWindow';
+
 interface PublicAddress {
   uac: string;
   /** Short code to say aloud, e.g. MAL-4821-7 */
@@ -49,6 +51,11 @@ interface PublicAddress {
   completenessScore: number;
   distance?: number;
 }
+
+const placeOf = (a: PublicAddress) => ({
+  lat: a.latitude, lng: a.longitude, title: a.uac,
+  subtitle: [a.building, formatPlace(a), a.city, a.region].filter(Boolean).join(', '),
+});
 
 interface SearchResult {
   results: PublicAddress[];
@@ -102,6 +109,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
   };
 
   const { t, i18n } = useTranslation(["common","address"]);
+  const { showPlace, showRoute } = useMapWindow();
 
   const ITEMS_PER_PAGE = 5;
   const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
@@ -555,15 +563,15 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                                   <span className="ml-2 font-mono text-xs">
                                     {address.latitude.toFixed(5)}, {address.longitude.toFixed(5)}
                                   </span>
-                                  <a
-                                    href={`https://www.google.com/maps?q=${address.latitude},${address.longitude}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                                  <button
+                                    type="button"
+                                    onClick={() => showPlace(placeOf(address))}
                                     className="inline-flex ml-1 text-primary hover:text-primary/80"
-                                    title={t('address:publicPortal.viewOnMap', { defaultValue: 'View on map' })}
+                                    aria-label={t('address:publicPortal.viewOnMap')}
+                                    title={t('address:publicPortal.viewOnMap')}
                                   >
-                                    <ExternalLink className="h-3 w-3" />
-                                  </a>
+                                    <MapPin className="h-3 w-3" />
+                                  </button>
                                 </div>
                                 {address.distance && (
                                   <div>
@@ -591,10 +599,7 @@ export function PublicAccessPortal({ onNavigateToEmergency }: PublicAccessPortal
                                     variant="outline" 
                                     size="sm"
                                     className="w-full justify-start text-xs h-8"
-                                    onClick={() => {
-                                      const url = `https://www.google.com/maps?q=${address.latitude},${address.longitude}`;
-                                      window.open(url, '_blank');
-                                    }}
+                                    onClick={() => showRoute(placeOf(address))}
                                   >
                                     <Navigation className="h-3.5 w-3.5 mr-1.5" />
                                     {t('address:getDirections')}

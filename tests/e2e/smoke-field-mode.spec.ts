@@ -42,10 +42,17 @@ test.describe('Smoke: field mode', () => {
     await expect(page.getByRole('heading', { name: 'Today: 0 of 2 done' })).toBeVisible();
     await expect(nextCard(page)).toContainText('GQ-BN-MAL-000001');
     await expect(nextCard(page)).toContainText('Blue gate, ring twice');
-    await expect(nextCard(page).getByRole('link', { name: 'Navigate' })).toHaveAttribute('href', /destination=3\.752,8\.774/);
+    // The way there opens in ConEG: without Google Maps, the place on OpenStreetMap
+    await nextCard(page).getByRole('button', { name: 'Navigate' }).click();
+    await expect(page.getByTestId('route-window').getByRole('button', { name: 'GQ-BN-MAL-000001' })).toBeVisible();
+    await expect(page.getByText(/The route cannot be drawn right now/)).toBeVisible();
+    await page.getByRole('button', { name: 'Close' }).click();
 
     await context.setOffline(true);
     await expect(connection(page)).toContainText('Offline');
+    await nextCard(page).getByRole('button', { name: 'Navigate' }).click();
+    await expect(page.getByText(/There is no connection, so the route cannot be drawn/)).toBeVisible();
+    await page.getByRole('button', { name: 'Close' }).click();
     await nextCard(page).getByRole('button', { name: 'Delivered' }).click();
     await page.getByLabel('Received by').fill('Ana Nsue');
     await page.getByRole('button', { name: 'Confirm delivery' }).click();

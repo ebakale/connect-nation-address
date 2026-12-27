@@ -22,7 +22,7 @@ En la página de búsqueda escriba el código de la dirección (por ejemplo GQ-B
 
 Desde un resultado puede:
 
-1. **verla en el mapa** o pedir **cómo llegar**;
+1. **verla en el mapa** o pedir **cómo llegar**: la ruta se abre dentro de ConEG, con la distancia, el tiempo y los pasos. Para oír las indicaciones, pulse «Abrir en la app de navegación»;
 2. **copiar o compartir** su código;
 3. **imprimirla**: sale una tarjeta con el código, la dirección y un código QR para pegarla en la puerta o entregarla;
 4. **avisar de una emergencia** en esa dirección.

@@ -8,10 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { 
   Navigation, 
   MapPin, 
-  Smartphone, 
   Search, 
   Copy,
-  ExternalLink,
   Target,
   Loader2,
   CheckCircle,
@@ -184,104 +182,6 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
 
     return () => clearTimeout(timeoutId);
   }, [uacQuery, originType]);
-
-  const getDirections = () => {
-    const destLat = destination.coordinates.lat;
-    const destLng = destination.coordinates.lng;
-    
-    // Validate coordinates
-    if (!destLat || !destLng || isNaN(destLat) || isNaN(destLng)) {
-      toast({
-        title: t('address:directions.invalidCoordinates'),
-        description: t('address:directions.invalidDestCoordinates'),
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    let url = '';
-    
-    if (originType === 'uac' && originAddress) {
-      // Directions from specific address
-      const originLat = originAddress.coordinates.lat;
-      const originLng = originAddress.coordinates.lng;
-      
-      if (!originLat || !originLng || isNaN(originLat) || isNaN(originLng)) {
-        toast({
-          title: t('address:directions.invalidCoordinates'),
-          description: t('address:directions.invalidOriginCoordinates'),
-          variant: "destructive",
-        });
-        return;
-      }
-      
-      const userAgent = navigator.userAgent || navigator.vendor;
-      
-      if (/iPad|iPhone|iPod/.test(userAgent)) {
-        // iOS - Use proper Apple Maps URL scheme
-        url = `maps://maps.apple.com/?saddr=${originLat},${originLng}&daddr=${destLat},${destLng}&dirflg=d`;
-      } else if (/android/i.test(userAgent)) {
-        // Android - Use Google Maps intent
-        url = `google.navigation:q=${destLat},${destLng}&mode=d`;
-      } else {
-        // Desktop - Google Maps web
-        url = `https://www.google.com/maps/dir/${originLat},${originLng}/${destLat},${destLng}`;
-      }
-    } else if (originType === 'current') {
-      // Directions from current location
-      const userAgent = navigator.userAgent || navigator.vendor;
-      
-      if (/iPad|iPhone|iPod/.test(userAgent)) {
-        // iOS - Apple Maps with current location
-        if (currentLocation && currentLocation.lat && currentLocation.lng) {
-          url = `maps://maps.apple.com/?saddr=${currentLocation.lat},${currentLocation.lng}&daddr=${destLat},${destLng}&dirflg=d`;
-        } else {
-          url = `maps://maps.apple.com/?daddr=${destLat},${destLng}&dirflg=d`;
-        }
-      } else if (/android/i.test(userAgent)) {
-        // Android - Google Maps navigation
-        url = `google.navigation:q=${destLat},${destLng}&mode=d`;
-      } else {
-        // Desktop - Google Maps web
-        if (currentLocation && currentLocation.lat && currentLocation.lng) {
-          url = `https://www.google.com/maps/dir/${currentLocation.lat},${currentLocation.lng}/${destLat},${destLng}`;
-        } else {
-          url = `https://www.google.com/maps/dir/My+Location/${destLat},${destLng}`;
-        }
-      }
-    }
-    
-    if (url) {
-      // For mobile apps, try the native scheme first, then fallback to web
-      const userAgent = navigator.userAgent || navigator.vendor;
-      
-      if (/iPad|iPhone|iPod/.test(userAgent) && url.startsWith('maps://')) {
-        // Try Apple Maps first, fallback to web
-        const webUrl = url.replace('maps://maps.apple.com', 'https://maps.apple.com');
-        try {
-          window.location.href = url;
-        } catch (error) {
-          window.open(webUrl, '_blank');
-        }
-      } else if (/android/i.test(userAgent) && url.startsWith('google.navigation')) {
-        // Try Google Maps app, fallback to web
-        const webUrl = `https://www.google.com/maps/dir//${destLat},${destLng}`;
-        try {
-          window.location.href = url;
-        } catch (error) {
-          window.open(webUrl, '_blank');
-        }
-      } else {
-        window.open(url, '_blank');
-      }
-    } else {
-      toast({
-        title: t('address:directions.navigationError'),
-        description: t('address:directions.navigationErrorDesc'),
-        variant: "destructive",
-      });
-    }
-  };
 
   return (
     <Card className="w-full max-w-2xl">
@@ -508,20 +408,7 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
           >
             <Map className="h-5 w-5" />
             <span className="font-semibold">
-              Navigate In-App
-            </span>
-          </Button>
-
-          {/* External Maps Button */}
-          <Button 
-            variant="outline"
-            onClick={getDirections}
-            disabled={originType === 'uac' && !originAddress}
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <ExternalLink className="h-4 w-4" />
-            <span>
-              {t('address:directions.navigate')} (External App)
+              {t('common:directions.showRoute')}
             </span>
           </Button>
 
@@ -547,19 +434,6 @@ const AddressDirections: React.FC<AddressDirectionsProps> = ({ destination, onCl
           <Button variant="secondary" onClick={onClose}>
             {t('common:buttons.close')}
           </Button>
-        </div>
-
-        {/* Info */}
-        <div className="p-3 bg-muted/50 rounded-lg">
-          <div className="flex items-start gap-2">
-            <Smartphone className="h-4 w-4 text-muted-foreground mt-0.5" />
-            <div className="text-xs text-muted-foreground">
-              <p className="font-medium mb-1">Navigation Apps</p>
-              <p>• On mobile: Opens your default maps app</p>
-              <p>• On desktop: Opens Google Maps in browser</p>
-              <p>• Supports Apple Maps (iOS) and Google Maps</p>
-            </div>
-          </div>
         </div>
       </CardContent>
 
