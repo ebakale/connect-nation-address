@@ -215,4 +215,62 @@ test.describe('Smoke: address requests', () => {
     await page.getByRole('button', { name: 'Confirm Location' }).click();
     await expect(page.getByText(/Position set/)).toBeVisible();
   });
+
+  // What buildings_on_map gives: a name, a place and a code
+  const onMap = { uac: UAC, building: 'Edificio A', street: 'Calle A', neighbourhood: null, landmark: null, city: 'Malabo', region: 'Bioko Norte', latitude: 3.75, longitude: 8.7833 };
+
+  test('a citizen chooses their building on Google Maps and declares their home in it', async ({ page }) => {
+    await start(page);
+    await signInAs(page, ['citizen'], person);
+    await fakeGoogle(page);
+    const asked = await record(page, 'rest/v1/rpc/buildings_on_map', [onMap]);
+    await page.goto('/citizen/addresses?show=mine');
+    await page.getByRole('button', { name: /Request a new address/ }).click();
+    await page.getByRole('button', { name: 'Pick on Map' }).click();
+    await expect(page.getByText(/The blue markers are registered buildings/)).toBeVisible();
+    await expect.poll(() => asked.length).toBeGreaterThan(0);
+    expect(asked[0]).toEqual({ p_south: 3.74, p_west: 8.77, p_north: 3.76, p_east: 8.79 });
+    const tap = () => page.evaluate(() => {
+      type Fake = { options: { title?: string }; on: { click: () => void } };
+      (window as unknown as { markers: Fake[] }).markers.find((m) => m.options.title === 'Edificio A, Calle A')!.on.click();
+    });
+    await tap();
+    await expect(page.getByTestId('map-building')).toContainText(UAC);
+    await expect(page.getByRole('button', { name: 'Confirm Location' })).toBeDisabled();
+    // Tapping the map instead goes back to marking a place
+    await page.getByTestId('google-location-map').click();
+    await expect(page.getByTestId('map-building')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Confirm Location' })).toBeEnabled();
+    await tap();
+    await page.getByRole('button', { name: 'This is my building' }).click();
+    await expect(page.getByTestId('address-request-form')).toHaveCount(0);
+    await expect(page.locator('input[name="uac"]')).toHaveValue(UAC);
+  });
+
+  test('an organisation chooses its building on OpenStreetMap', async ({ page }) => {
+    await start(page);
+    await signInAs(page, ['citizen'], { ...person, 'rpc/buildings_on_map': [onMap] });
+    await page.route('https://*.tile.openstreetmap.org/**', (route) => route.abort());
+    await page.goto('/business/register');
+    await page.getByTestId('building-finder').getByRole('button').last().click();
+    await page.getByRole('button', { name: 'Pick on Map' }).click();
+    await page.getByRole('button', { name: 'Edificio A, Calle A' }).click();
+    await page.getByRole('button', { name: 'This is my building' }).click();
+    await expect(page.getByTestId('organization-form')).toContainText(UAC);
+    await expect(page.getByTestId('position-field')).toHaveCount(0);
+  });
+
+  test('the map asks people to zoom in when it shows too much', async ({ page }) => {
+    await start(page);
+    await signInAs(page, ['citizen'], { ...person, 'rpc/buildings_on_map': [onMap] });
+    await page.route('https://*.tile.openstreetmap.org/**', (route) => route.abort());
+    await page.goto('/citizen/addresses?show=mine');
+    await page.getByRole('button', { name: /Request a new address/ }).click();
+    await page.getByRole('button', { name: 'Pick on Map' }).click();
+    const marker = page.getByRole('button', { name: 'Edificio A, Calle A' });
+    await expect(marker).toBeVisible();
+    for (let i = 0; i < 3; i++) { await page.getByRole('button', { name: 'Zoom out' }).click(); await page.waitForTimeout(400); }
+    await expect(page.getByText(/Zoom in to see the buildings/)).toBeVisible();
+    await expect(marker).toHaveCount(0);
+  });
 });

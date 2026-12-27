@@ -32,7 +32,7 @@ Desde un resultado puede:
 Si su edificio no está en el registro, pida que lo añadan. Lo hace mejor desde el propio lugar, porque el teléfono toma la posición exacta. Los negocios y las instituciones, como tiendas, escuelas o clínicas, tienen su propio formulario, «Registrar un negocio o institución»: busque el edificio, indique la planta y la puerta si está dentro, y añada un documento. Las instituciones deben demostrar con él que usted puede representarlas.
 
 1. En Direcciones pulse «Solicitar una nueva dirección». También aparece debajo de los resultados al buscar. Si el edificio ya tiene código, no necesita otro: solo tiene que declarar allí su domicilio.
-2. En la entrada del edificio pulse «Usar mi ubicación», o márquelo en el mapa. La posición es obligatoria.
+2. En la entrada del edificio pulse «Usar mi ubicación», o abra el mapa. Los marcadores azules son edificios que ya tienen código: si ve el suyo, tóquelo y pulse «Este es mi edificio» para declarar allí su domicilio. Si no está, toque el lugar donde se encuentra. La posición es obligatoria.
 3. Elija la región y la localidad de la lista y escriba la calle. Si la calle no tiene nombre, describa cómo llegar con algo que todos conozcan («detrás del mercado, casa con la puerta azul»).
 4. Añada el nombre del edificio si lo tiene, su uso, una foto y el motivo. No ponga la planta ni la puerta: las dará al declarar su domicilio. Si es el propietario, añada un documento que lo demuestre. Solo pueden abrirlo usted y el personal del registro que lo comprueba.
 5. Envíela.

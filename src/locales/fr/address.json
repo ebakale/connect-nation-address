@@ -1625,6 +1625,12 @@
     "industrial": "Industriel",
     "mixed": "Mixte : logements avec bureaux ou commerces"
   },
+  "mapBuildings": {
+    "ready": "Les repères bleus sont des bâtiments enregistrés. Touchez le vôtre si vous le voyez ; sinon, touchez l'endroit où il se trouve. Les maisons privées ne sont pas affichées.",
+    "zoomIn": "Zoomez pour voir les bâtiments déjà enregistrés.",
+    "failed": "Les bâtiments enregistrés n'ont pas pu être chargés. Vous pouvez quand même marquer l'endroit.",
+    "choose": "C'est mon bâtiment"
+  },
   "finder": {
     "label": "Trouvez le bâtiment",
     "placeholder": "Code, ville, rue ou nom du bâtiment",

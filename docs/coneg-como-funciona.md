@@ -63,7 +63,7 @@ La comprobación automática solo ordena el trabajo del revisor; la decisión es
 4. marcarla para revisión manual;
 5. pedir una visita de campo cuando duda (ver *Visitas de campo*).
 
-**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones de viviendas, también en edificios mixtos, quedan privadas; las demás se publican. El registrador gestiona después qué se publica o se retira de la búsqueda pública.
+**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones de viviendas, también en edificios mixtos, quedan privadas; las demás se publican. En el mapa para pedir una dirección, quien ha iniciado sesión ve las públicas y los edificios con viviendas o locales registrados por planta y puerta (solo nombre, lugar y código, nunca quién vive allí); las casas privadas no aparecen. El registrador gestiona después qué se publica o se retira de la búsqueda pública.
 
 **Edificios y casas muy juntas.** Cada entrada de edificio tiene un solo código. Los apartamentos, locales y oficinas de dentro se distinguen por su planta y su puerta (por ejemplo, planta 3, puerta B), sin código propio. Una casa vecina tiene su propio código, por cerca que esté. Antes de aprobar, el sistema avisa de las direcciones a menos de 20 metros, o a menos de 50 en la misma calle; el revisor decide si es otro edificio, un duplicado o una vivienda de ese edificio.
 

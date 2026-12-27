@@ -31,6 +31,8 @@ export function UnifiedAddressRequestFlow({ start = 'find', onComplete, onCancel
   const [uac, setUac] = useState('');
   const [sentBy, setSentBy] = useState<'citizen' | 'organization'>('citizen');
 
+  const declareIn = (code: string) => { setUac(code); setStep('declare'); };
+
   const steps = [
     { label: t('address:flow.find'), icon: Search },
     { label: t('address:flow.details'), icon: FileText },
@@ -63,7 +65,7 @@ export function UnifiedAddressRequestFlow({ start = 'find', onComplete, onCancel
             <>
               <div className="space-y-2">
                 <p className="flex items-center gap-2 font-medium"><Home className="h-4 w-4" aria-hidden="true" />{t('address:flow.home')}</p>
-                <BuildingFinder onSelect={(building) => { setUac(building.uac); setStep('declare'); }}
+                <BuildingFinder onSelect={(building) => declareIn(building.uac)}
                   onNotListed={() => setStep('request')} notListedLabel={t('address:finder.notListed')} />
               </div>
               <div className="space-y-2 border-t border-border pt-4">
@@ -75,7 +77,7 @@ export function UnifiedAddressRequestFlow({ start = 'find', onComplete, onCancel
             </>
           )}
           {step === 'request' && (
-            <AddressRequestForm onSuccess={() => { setSentBy('citizen'); setStep('sent'); }} onCancel={() => setStep('find')} />
+            <AddressRequestForm onSuccess={() => { setSentBy('citizen'); setStep('sent'); }} onCancel={() => setStep('find')} onBuilding={declareIn} />
           )}
           {step === 'organization' && (
             <OrganizationForm onSuccess={() => { setSentBy('organization'); setStep('sent'); }} onCancel={() => setStep('find')} />

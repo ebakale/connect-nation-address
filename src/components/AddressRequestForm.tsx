@@ -26,9 +26,11 @@ interface AddressRequestFormProps {
   onSuccess: () => void;
   /** Back to the search, also when the building turns out to have a code */
   onCancel: () => void;
+  /** The building was found on the map: it has a code, so there is nothing to request */
+  onBuilding: (uac: string) => void;
 }
 
-export const AddressRequestForm = ({ onSuccess, onCancel }: AddressRequestFormProps) => {
+export const AddressRequestForm = ({ onSuccess, onCancel, onBuilding }: AddressRequestFormProps) => {
   const { t } = useTranslation(['address', 'common']);
   const { user } = useAuth();
   const [form, setForm] = useState({
@@ -90,7 +92,7 @@ export const AddressRequestForm = ({ onSuccess, onCancel }: AddressRequestFormPr
     <form noValidate onSubmit={(e) => { e.preventDefault(); send(false); }} className="space-y-5" data-testid="address-request-form">
       <Alert><AlertDescription>{t('address:request.buildingOnly')}</AlertDescription></Alert>
 
-      <PositionField value={position} onChange={(p) => { setPosition(p); setAlreadyThere(false); }}
+      <PositionField value={position} onChange={(p) => { setPosition(p); setAlreadyThere(false); }} onBuilding={(building) => onBuilding(building.uac)}
         error={tried && !position ? t('address:request.positionRequired') : undefined} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

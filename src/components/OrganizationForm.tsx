@@ -16,6 +16,7 @@ import { FileField } from '@/components/FileField';
 import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 import { PositionField, type Position } from '@/components/PositionField';
 import { PremisesChoice, type Premises } from '@/components/PremisesChoice';
+import type { MapBuilding } from '@/hooks/useBuildingsOnMap';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { hasStreetOrLandmark, placeForSaving } from '@/lib/addressPlace';
@@ -47,7 +48,7 @@ export const OrganizationForm = ({ onSuccess, onCancel }: OrganizationFormProps)
   const { t } = useTranslation(['business', 'address', 'common']);
   const { user } = useAuth();
   // The registered building it is in, or a place with no code yet
-  const [where, setWhere] = useState<FoundBuilding | 'new' | null>(null);
+  const [where, setWhere] = useState<FoundBuilding | MapBuilding | 'new' | null>(null);
   const [scope, setScope] = useState<Premises>();
   const [unit, setUnit] = useState<string | null>(null);
   const [position, setPosition] = useState<Position | null>(null);
@@ -139,7 +140,7 @@ export const OrganizationForm = ({ onSuccess, onCancel }: OrganizationFormProps)
 
       {where === 'new' && (
         <>
-          <PositionField value={position} onChange={setPosition} error={tried && !position ? t('address:request.positionRequired') : undefined} />
+          <PositionField value={position} onChange={setPosition} onBuilding={choosePlace} error={tried && !position ? t('address:request.positionRequired') : undefined} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <Label htmlFor="region">{t('common:region')} *</Label>

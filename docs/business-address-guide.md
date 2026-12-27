@@ -50,7 +50,7 @@ There is one form, "Register a business or institution", for shops, companies, s
 ### Step 2: Say where it is
 
 - Search for the building by its code, town, street or name. If it is registered, choose it and say whether the organization has the whole building or a floor and door inside it.
-- If the building is not in the list, register a new place: position, region, town, and a street or landmark are required.
+- If the building is not in the list, register a new place: position, region, town, and a street or landmark are required. The map shows registered buildings as blue markers: if you see yours, tap it and press "This is my building".
 
 Schools, hospitals, government offices, police and fire stations, embassies, airports and ports must add a document showing that the person may represent them. For other organizations the document is optional. It is private.
 

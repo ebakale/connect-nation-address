@@ -4,6 +4,7 @@ import { OSMLocationPicker } from '@/components/OSMLocationPicker';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 import { MapPin, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import type { MapBuilding } from '@/hooks/useBuildingsOnMap';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 interface UniversalLocationPickerProps {
@@ -11,6 +12,8 @@ interface UniversalLocationPickerProps {
   onOpenChange: (open: boolean) => void;
   onConfirm: (lat: number, lng: number) => void;
   initialCenter?: [number, number];
+  /** Shows registered buildings, and is called when the person chooses one instead of a point */
+  onBuilding?: (building: MapBuilding) => void;
 }
 
 // Dynamic import for Google Maps location picker
@@ -20,7 +23,8 @@ export const UniversalLocationPicker: React.FC<UniversalLocationPickerProps> = (
   open,
   onOpenChange,
   onConfirm,
-  initialCenter
+  initialCenter,
+  onBuilding
 }) => {
   const { t } = useTranslation('dashboard');
   const { provider, googleMapsError, isLoading, retryGoogleMaps } = useMapProvider();
@@ -59,6 +63,7 @@ export const UniversalLocationPicker: React.FC<UniversalLocationPickerProps> = (
           onOpenChange={onOpenChange}
           onConfirm={onConfirm}
           initialCenter={initialCenter}
+          onBuilding={onBuilding}
         />
       </>
     );
@@ -83,6 +88,7 @@ export const UniversalLocationPicker: React.FC<UniversalLocationPickerProps> = (
         onOpenChange={onOpenChange}
         onConfirm={onConfirm}
         initialCenter={initialCenter}
+        onBuilding={onBuilding}
       />
     </React.Suspense>
   );

@@ -1297,6 +1297,12 @@
     "industrial": "Industrial",
     "mixed": "Mixed: homes with offices or shops"
   },
+  "mapBuildings": {
+    "ready": "The blue markers are registered buildings. Tap yours if you see it; if not, tap the place where it is. Private houses are not shown.",
+    "zoomIn": "Zoom in to see the buildings that are already registered.",
+    "failed": "The registered buildings could not be loaded. You can still mark the place.",
+    "choose": "This is my building"
+  },
   "finder": {
     "label": "Find the building",
     "placeholder": "Code, town, street or building name",

@@ -4,9 +4,10 @@ import type { Page } from '@playwright/test';
 export const fakeGoogle = async (page: Page) => {
   await page.route('**/functions/v1/get-google-maps-token', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"apiKey":"test"}' }));
   await page.route('https://maps.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: `(() => {
-    const listen = function (name, fn) { (this.on ??= {})[name] = fn; };
-    class Map { constructor(el) { el.dataset.drawn = 'yes'; el.addEventListener('click', () => this.on.click({ latLng: { lat: () => 3.76, lng: () => 8.79 } })); } }
-    class Marker { constructor() { (window.markers ??= []).push(this); } setPosition() {} setMap() {} }
+    const listen = function (name, fn) { (this.on ??= {})[name] = fn; if (name === 'idle') setTimeout(fn); return { remove() {} }; };
+    class Map { constructor(el) { el.dataset.drawn = 'yes'; el.addEventListener('click', () => this.on.click({ latLng: { lat: () => 3.76, lng: () => 8.79 } })); }
+      getBounds() { return { toJSON: () => ({ south: 3.74, west: 8.77, north: 3.76, east: 8.79 }) }; } }
+    class Marker { constructor(options) { this.options = options; (window.markers ??= []).push(this); } setPosition() {} setMap(map) { if (!map) window.markers = window.markers.filter((m) => m !== this); } }
     class InfoWindow {
       constructor(options) { this.content = options.content; }
       close() {}

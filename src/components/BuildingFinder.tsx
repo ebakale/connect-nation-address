@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
-import { formatPlace } from '@/lib/addressPlace';
+import { formatPlace, type AddressPlace } from '@/lib/addressPlace';
 import type { Database } from '@/integrations/supabase/types';
 
 export type FoundBuilding = Database['public']['Functions']['search_addresses_safely']['Returns'][number];
@@ -75,7 +75,7 @@ export const BuildingFinder = ({ onSelect, onNotListed, notListedLabel }: Buildi
 };
 
 /** A registered building in three short lines: place, town, code */
-export const BuildingLine = ({ building }: { building: Pick<FoundBuilding, 'uac' | 'city' | 'region'> & Partial<FoundBuilding> }) => (
+export const BuildingLine = ({ building }: { building: AddressPlace & Pick<FoundBuilding, 'uac' | 'city' | 'region'> & { building?: string | null } }) => (
   <span className="min-w-0 flex-1 text-sm">
     <span className="block font-medium">{[building.building, formatPlace(building)].filter(Boolean).join(', ')}</span>
     <span className="block text-xs text-muted-foreground">{building.city}, {building.region}</span>

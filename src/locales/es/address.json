@@ -1775,6 +1775,12 @@
     "industrial": "Industrial",
     "mixed": "Mixto: viviendas con oficinas o tiendas"
   },
+  "mapBuildings": {
+    "ready": "Los marcadores azules son edificios registrados. Toque el suyo si lo ve; si no, toque el lugar donde está. Las casas privadas no se muestran.",
+    "zoomIn": "Acerque el mapa para ver los edificios ya registrados.",
+    "failed": "No se pudieron cargar los edificios registrados. Puede marcar el lugar igualmente.",
+    "choose": "Este es mi edificio"
+  },
   "finder": {
     "label": "Busque el edificio",
     "placeholder": "Código, ciudad, calle o nombre del edificio",

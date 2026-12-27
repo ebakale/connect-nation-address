@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { UniversalLocationPicker } from '@/components/UniversalLocationPicker';
+import type { MapBuilding } from '@/hooks/useBuildingsOnMap';
 import { useEnhancedGeolocation } from '@/hooks/useEnhancedGeolocation';
 
 export interface Position { latitude: number; longitude: number }
@@ -14,12 +15,14 @@ interface PositionFieldProps {
   value: Position | null;
   onChange: (position: Position | null) => void;
   error?: string;
+  /** The person found their building on the map: it has its code already */
+  onBuilding: (building: MapBuilding) => void;
 }
 
 const inRange = (text: string, limit: number) => text.trim() !== '' && Math.abs(Number(text)) <= limit;
 
 /** Where the building is: the phone's location, a point on the map, or typed coordinates */
-export const PositionField = ({ value, onChange, error }: PositionFieldProps) => {
+export const PositionField = ({ value, onChange, error, onBuilding }: PositionFieldProps) => {
   const { t } = useTranslation(['address', 'common']);
   const { getCurrentPosition, loading } = useEnhancedGeolocation();
   const [mapOpen, setMapOpen] = useState(false);
@@ -75,6 +78,7 @@ export const PositionField = ({ value, onChange, error }: PositionFieldProps) =>
       {error && <p className="text-sm font-medium text-destructive" role="alert">{error}</p>}
       <UniversalLocationPicker open={mapOpen} onOpenChange={setMapOpen}
         initialCenter={value ? [value.latitude, value.longitude] : undefined}
+        onBuilding={(building) => { setMapOpen(false); onBuilding(building); }}
         onConfirm={(latitude, longitude) => { setMapOpen(false); onChange({ latitude, longitude }); }} />
     </div>
   );

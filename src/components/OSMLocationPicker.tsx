@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { MapContainer, Marker, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { OfflineTileLayer } from '@/components/map/OfflineTileLayer';
@@ -6,12 +6,16 @@ import { OSM_CONFIG, createMarkerIcon } from '@/lib/osmConfig';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
+import { BUILDING_ICON, BuildingOnMap, CHOSEN_BUILDING_ICON, buildingName } from '@/components/BuildingOnMap';
+import { useBuildingsOnMap, type MapArea, type MapBuilding } from '@/hooks/useBuildingsOnMap';
 
 interface OSMLocationPickerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: (lat: number, lng: number) => void;
   initialCenter?: [number, number];
+  /** Shows registered buildings, and is called when the person chooses one instead of a point */
+  onBuilding?: (building: MapBuilding) => void;
 }
 
 // Create draggable marker icon
@@ -53,14 +57,39 @@ const LocationSelector: React.FC<{
   );
 };
 
+const buildingIcon = L.icon({ iconUrl: BUILDING_ICON, iconSize: [28, 28], iconAnchor: [14, 14] });
+const chosenBuildingIcon = L.icon({ iconUrl: CHOSEN_BUILDING_ICON, iconSize: [38, 38], iconAnchor: [19, 19] });
+
+/** Registered buildings, loaded again each time the map stops moving */
+const Buildings = ({ buildings, chosen, onTap, load }: {
+  buildings: MapBuilding[]; chosen?: string; onTap: (building: MapBuilding) => void; load: (area: MapArea) => void;
+}) => {
+  const map = useMapEvents({ moveend: () => loadShown() });
+  const loadShown = useCallback(() => {
+    const area = map.getBounds();
+    load({ south: area.getSouth(), west: area.getWest(), north: area.getNorth(), east: area.getEast() });
+  }, [map, load]);
+  useEffect(loadShown, [loadShown]);
+
+  return buildings.map((b) => (
+    <Marker key={b.uac} position={[b.latitude, b.longitude]} title={buildingName(b)} alt={buildingName(b)}
+      icon={b.uac === chosen ? chosenBuildingIcon : buildingIcon} eventHandlers={{ click: () => onTap(b) }} />
+  ));
+};
+
 export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
   open,
   onOpenChange,
   onConfirm,
-  initialCenter
+  initialCenter,
+  onBuilding
 }) => {
   const { t } = useTranslation('dashboard');
   const [selectedPosition, setSelectedPosition] = useState<[number, number] | null>(null);
+
+  const [building, setBuilding] = useState<MapBuilding | null>(null);
+  const { buildings, status, load } = useBuildingsOnMap();
+  useEffect(() => { if (open) setBuilding(null); }, [open]);
 
   const handleConfirm = useCallback(() => {
     if (selectedPosition) {
@@ -94,8 +123,12 @@ export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
             <OfflineTileLayer attribution={OSM_CONFIG.attribution} url={OSM_CONFIG.tileLayer} />
             <LocationSelector
               position={selectedPosition}
-              onPositionChange={setSelectedPosition}
+              onPositionChange={(position) => { setBuilding(null); setSelectedPosition(position); }}
             />
+            {onBuilding && (
+              <Buildings buildings={buildings} chosen={building?.uac} load={load}
+                onTap={(b) => { setSelectedPosition(null); setBuilding(b); }} />
+            )}
           </MapContainer>
         </div>
 
@@ -108,6 +141,8 @@ export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
             <p>{t('map.clickToSelect', 'Click on the map to select a location')}</p>
           )}
         </div>
+
+        {onBuilding && <BuildingOnMap building={building} status={status} onChoose={onBuilding} />}
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose}>

@@ -5037,6 +5037,20 @@ export type Database = {
       }
       approve_request_as_unit: { Args: { p_request_id: string; p_uac: string; p_unit: string | null }; Returns: Json }
       approve_organization_request: { Args: { p_request_id: string; p_ignore_duplicates?: boolean }; Returns: Json }
+      buildings_on_map: {
+        Args: { p_east: number; p_north: number; p_south: number; p_west: number }
+        Returns: {
+          building: string | null
+          city: string
+          landmark: string | null
+          latitude: number
+          longitude: number
+          neighbourhood: string | null
+          region: string
+          street: string | null
+          uac: string
+        }[]
+      }
       building_needs_unit: { Args: { p_uac: string }; Returns: boolean }
       building_has_units: { Args: { p_uac: string }; Returns: boolean }
       set_order_unit: { Args: { p_order_id: string; p_unit: string }; Returns: undefined }
