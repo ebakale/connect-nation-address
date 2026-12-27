@@ -1,28 +1,23 @@
 // GPS, battery, signal and duty status.
 // Part of UnitFieldDashboard (../UnitFieldDashboard.tsx).
 import { Card, CardContent } from '@/components/ui/card';
-import { Radio, Battery, Wifi, Locate } from 'lucide-react';
+import { Radio, Battery, Locate } from 'lucide-react';
 import type { UnitFieldDashboardContext } from './useUnitFieldDashboard';
 
 export const SystemStatusBar = ({ field }: { field: UnitFieldDashboardContext }) => {
   const {
     batteryLevel,
     gpsEnabled,
-    signalStrength,
     t,
     unitInfo,
   } = field;
   return (
     <Card>
       <CardContent className="pt-4">
-        <div className="grid grid-cols-4 gap-4 text-sm">
+        <div className="grid grid-cols-3 gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Battery className="h-4 w-4" />
-            <span>{t('fieldDashboard.battery')}: {batteryLevel}%</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Wifi className="h-4 w-4" />
-            <span>{t('fieldDashboard.signal')}: {signalStrength}/4</span>
+            <span>{t('fieldDashboard.battery')}: {batteryLevel === null ? t('fieldDashboard.na') : `${batteryLevel}%`}</span>
           </div>
           <div className="flex items-center gap-2">
             <Locate className="h-4 w-4" />

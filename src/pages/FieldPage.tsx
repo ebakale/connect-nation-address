@@ -21,6 +21,8 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useFieldWork, type NewFieldAction } from '@/hooks/useFieldWork';
 import { isDone, type FieldItem, type FieldKind } from '@/lib/fieldQueue';
 import { cn } from '@/lib/utils';
+import { nextStep, type UnitStep } from '@/lib/unitStatus';
+import { useUnitPosition } from '@/hooks/useUnitPosition';
 import { useMapWindow } from '@/hooks/useMapWindow';
 import { OfficerAlertButton } from '@/components/OfficerAlertButton';
 
@@ -51,15 +53,17 @@ const FieldPage = () => {
 
   const open = field.items.filter((i) => !isDone(i));
   const done = field.items.filter(isDone);
+  // The centre sees where the unit is while it has something to attend
+  useUnitPosition(field.unit?.id, open.some((i) => i.kind === 'incident'));
   const next = open.find((i) => i.id === chosenId) ?? open[0] ?? null;
   const comingUp = open.filter((i) => i !== next);
   const waitingFor = (item: FieldItem) => field.waiting.some((a) => a.recordId === item.id);
 
-  const act = (item: FieldItem, action: Omit<NewFieldAction, 'kind' | 'recordId' | 'from' | 'unit' | 'respondedAt'>) => {
+  const act = (item: FieldItem, action: Omit<NewFieldAction, 'kind' | 'recordId' | 'from' | 'unit'>) => {
     const original = field.items.find((i) => i.id === item.id);
     field.act({
       kind: item.kind, recordId: item.id, from: original?.status ?? item.status,
-      unit: field.unit, respondedAt: item.respondedAt ?? null, ...action,
+      unit: field.unit, ...action,
     });
     setSheet(null);
     setChosenId(null);
@@ -148,7 +152,7 @@ const FieldPage = () => {
               item={next}
               number={field.items.indexOf(field.items.find((i) => i.id === next.id)!) + 1}
               onAction={(type) => setSheet({ type, item: next })}
-              onOnScene={() => act(next, { to: 'on_scene' })}
+              onStep={(to) => act(next, { to })}
             />
           ) : field.items.length > 0 || rolesReady ? (
             <Empty>
@@ -240,15 +244,16 @@ const ConnectionBar = ({ online, waiting, savedAt }: { online: boolean; waiting:
   );
 };
 
-const NextCard = ({ item, number, onAction, onOnScene }: {
+const NextCard = ({ item, number, onAction, onStep }: {
   item: FieldItem;
   number: number;
   onAction: (type: 'delivered' | 'not-delivered' | 'resolved') => void;
-  onOnScene: () => void;
+  onStep: (to: UnitStep) => void;
 }) => {
   const { t } = useTranslation();
   const { showRoute } = useMapWindow();
   const big = 'h-[52px] rounded-md text-base font-bold';
+  const step = item.kind === 'incident' ? nextStep(item.status) : null;
   return (
     <section aria-labelledby="field-next" className="space-y-3 rounded-md border border-border bg-card p-5 shadow-sm" data-testid="field-next">
       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
@@ -271,7 +276,7 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
       </div>
 
       {item.lat !== null && item.lng !== null ? (
-        <Button className={cn(big, 'w-full')} onClick={() => showRoute({ lat: item.lat!, lng: item.lng!, title: item.title, subtitle: item.subtitle })}>
+        <Button variant={item.kind === 'incident' ? 'outline' : 'default'} className={cn(big, 'w-full')} onClick={() => showRoute({ lat: item.lat!, lng: item.lng!, title: item.title, subtitle: item.subtitle })}>
           <Navigation className="mr-2 h-5 w-5" aria-hidden="true" />{t('fieldMode.navigate')}
         </Button>
       ) : (
@@ -295,19 +300,14 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2.5">
+        step && (
           <Button
-            variant={item.status === 'on_scene' ? 'outline' : 'default'}
-            className={big}
-            disabled={item.status === 'on_scene'}
-            onClick={onOnScene}
+            className={cn('h-16 w-full rounded-md text-xl font-bold', step === 'resolved' && 'bg-success text-success-foreground hover:bg-success/90')}
+            onClick={() => (step === 'resolved' ? onAction('resolved') : onStep(step))}
           >
-            {t('fieldMode.onScene')}
+            {t(`emergency:unitSteps.do.${step}`)}
           </Button>
-          <Button className={cn(big, 'bg-success text-success-foreground hover:bg-success/90')} onClick={() => onAction('resolved')}>
-            {t('fieldMode.resolved')}
-          </Button>
-        </div>
+        )
       )}
     </section>
   );
@@ -374,7 +374,7 @@ const ActionSheet = ({ sheet, onClose, onSubmit }: {
               {sheet.type !== 'not-delivered' && (
                 <div className="space-y-2">
                   <Label htmlFor="field-note">
-                    {sheet.type === 'resolved' ? t('fieldMode.sheet.whatHappened') : t('fieldMode.sheet.note')}
+                    {t('fieldMode.sheet.note')}
                   </Label>
                   <Textarea id="field-note" rows={3} className="text-base" value={note} onChange={(e) => setNote(e.target.value)} />
                 </div>
@@ -389,7 +389,7 @@ const ActionSheet = ({ sheet, onClose, onSubmit }: {
                 </Button>
               )}
               {sheet.type === 'resolved' && (
-                <Button className="h-12 text-base" disabled={!note.trim()} onClick={() => submit({ to: 'resolved' })}>
+                <Button className="h-12 text-base" onClick={() => submit({ to: 'resolved' })}>
                   {t('fieldMode.sheet.confirmResolved')}
                 </Button>
               )}

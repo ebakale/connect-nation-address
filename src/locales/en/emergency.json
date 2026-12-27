@@ -27,32 +27,31 @@
     "status": {
       "reported": "Reported",
       "dispatched": "Dispatched",
-      "en_route": "En route",
       "on_scene": "On scene",
-      "investigating": "Investigating",
       "resolved": "Resolved",
-      "closed": "Closed"
+      "closed": "Closed",
+      "responding": "On the way"
     },
     "help": {
       "reported": "Incident has been reported",
       "dispatched": "Units have been assigned",
-      "en_route": "Units are on their way",
       "on_scene": "Units have arrived",
-      "investigating": "Investigation under way",
       "resolved": "Incident has been resolved",
-      "closed": "Incident is closed"
+      "closed": "Incident is closed",
+      "responding": "Units are on their way"
     },
     "titleDone": "Incident status (finished)",
     "title": "Update incident status",
-    "intro": "Change the incident status and add a short note for the record.",
+    "intro": "Change the incident status. You can add a note for the record.",
     "newStatus": "New status",
     "pickStatus": "Choose the new status",
     "lockedLine": "This incident is resolved and cannot be changed.",
     "lockedHelp": "Ask a supervisor if it needs reopening.",
-    "note": "Note",
+    "note": "Note (optional)",
     "notePlaceholder": "What changed, and what was done",
     "saving": "Saving…",
-    "save": "Update status"
+    "save": "Update status",
+    "noteHint": "Dispatch and the supervisors see this note."
   },
   "incidentsShown": "{{shown}} of {{total}} incidents",
   "title": "Report Emergency",
@@ -905,59 +904,18 @@
       "policeOfficer": "Police Officer"
     },
     "unitLead": "Unit Lead",
-    "assignTask": "Assign Task to {{name}}",
-    "taskAssignment": "Task Assignment",
-    "taskPlaceholder": "Describe the task or assignment...",
-    "priorities": {
-      "low": "Low Priority",
-      "normal": "Normal Priority",
-      "high": "High Priority",
-      "urgent": "Urgent"
-    },
-    "additionalNotes": "Additional Notes",
-    "notesPlaceholder": "Any additional instructions or context...",
-    "assignTaskButton": "Assign Task",
-    "statuses": {
-      "onPatrol": "On Patrol",
-      "onBreak": "On Break"
-    },
-    "onDuty": "On Duty",
-    "noActiveAssignment": "No active assignment",
     "noMembers": "No unit members found.",
     "contactSupervisor": "Contact your supervisor to be assigned to this unit.",
     "performanceSummary": "Unit Performance Summary",
     "teamAvailability": "Team Availability",
     "avgResponseTime": "Avg Response Time",
     "incidentsToday": "Incidents Today",
-    "officerStatusUpdated": "Officer status updated to {{status}}",
-    "failedToUpdateStatus": "Failed to update officer status",
-    "taskAssigned": "Task assigned to {{name}}",
-    "failedToAssignTask": "Failed to assign task",
     "openingCommunication": "Opening secure communication channel..."
   },
   "unitStatusManager": {
-    "title": "Unit Status - {{unitCode}}",
-    "statuses": {
-      "available": "Available",
-      "dispatched": "Dispatched",
-      "enRoute": "En Route",
-      "onScene": "On Scene",
-      "busy": "Busy",
-      "unavailable": "Unavailable"
-    },
-    "updateStatus": "Update status",
-    "locationPlaceholder": "Current location or notes (optional)",
-    "includeGPS": "Include GPS location",
-    "statusUpdated": "Status Updated",
     "statusUpdatedTo": "Unit status updated to {{status}}",
     "failedToUpdateStatus": "Failed to update unit status",
-    "responseRecorded": "Response Recorded",
-    "markedAsResponded": "Marked as responded to incident",
-    "failedToUpdateIncident": "Failed to update incident status",
-    "noUnitAssignment": "No unit assignment found",
-    "activeAssignments": "Active Assignments ({{count}})",
-    "priorityLevel": "Priority {{level}}",
-    "markAsResponded": "Mark as Responded"
+    "automatic": "While the unit attends an emergency, its status changes on its own with each step."
   },
   "policeAdminDashboard": {
     "accessDenied": "Access Denied",
@@ -1394,8 +1352,6 @@
     "resolvedIncidentsCannotBeModified": "Resolved/closed incidents cannot be modified",
     "incidentUpdatedSuccessfully": "Incident updated successfully",
     "failedToUpdateIncident": "Failed to update incident",
-    "incidentAlreadyResolved": "Incident is already resolved/closed",
-    "incidentMarkedComplete": "Incident marked as complete",
     "failedToAssignIncident": "Failed to assign incident",
     "incidentReopenedSuccessfully": "Incident reopened successfully",
     "failedToReopenIncident": "Failed to reopen incident",
@@ -1410,9 +1366,7 @@
     "failedToReassignDispatcher": "Failed to reassign dispatcher",
     "noNoteContent": "No note content",
     "noFieldNotesAvailable": "No field notes available",
-    "markComplete": "Mark Complete",
     "assignDispatcher": "Assign Dispatcher",
-    "dispatchUnit": "Dispatch Unit",
     "timeline": "Timeline",
     "reported": "Reported",
     "dispatched": "Dispatched",
@@ -1535,16 +1489,10 @@
     "openDashboard": "Unit Command Dashboard",
     "privileges": "Leadership Privileges",
     "manageStatus": "Manage unit status & location",
-    "assignTasks": "Assign tasks to team members",
     "coordinateResponses": "Coordinate unit responses",
     "accessPerformanceData": "Access unit performance data"
   },
   "incidentList": {
-    "dispatchUnitToIncident": "Dispatch Unit to Incident",
-    "selectAvailableUnitToDispatch": "Select an available unit to dispatch to this incident",
-    "selectAUnit": "Select a Unit",
-    "cancel": "Cancel",
-    "dispatchUnit": "Dispatch Unit",
     "status": "Status",
     "priority": "Priority",
     "reported": "Reported",
@@ -1786,9 +1734,6 @@
   },
   "callIntake": {
     "newCall": "New call",
-    "title": "New phone call",
-    "description": "Enter an emergency reported by phone. What the caller says and their details are stored encrypted, and the incident is assigned to you.",
-    "type": "Type of emergency",
     "priority": "Priority",
     "priorities": {
       "1": "1 – Critical",
@@ -1799,30 +1744,32 @@
     },
     "what": "What the caller reports",
     "whatPlaceholder": "What is happening, who is involved, any danger on scene",
-    "place": "Where",
     "placeHint": "Give at least one: an address code, a description of the place or a town.",
     "uac": "Address code (if the caller knows it)",
     "placeDescription": "Description of the place",
     "placeDescriptionPlaceholder": "Landmark, neighbourhood, directions",
     "city": "Town",
     "coordinates": "Map position (optional)",
-    "caller": "Caller",
     "callerName": "Name",
     "callerPhone": "Phone number",
-    "cancel": "Cancel",
-    "submit": "Create incident",
     "submitting": "Creating…",
     "created": "Incident {{number}} created",
-    "createdDescription": "It is assigned to you. Dispatch a unit from its details.",
     "errors": {
-      "needType": "Choose the type of emergency.",
-      "needMessage": "Write what the caller reports.",
       "needPlace": "Give an address code, a description of the place or a town.",
       "badCoordinates": "The map position should be two numbers, latitude then longitude, such as 3.7500, 8.7833.",
       "failed": "The incident could not be created. Try again."
-    }
+    },
+    "steps": {
+      "1": "What is happening?",
+      "2": "Where?",
+      "3": "Which units to send?"
+    },
+    "stepOf": "Step {{step}} of 3",
+    "more": "Notes, caller and position (optional)",
+    "back": "Back",
+    "next": "Save and choose units",
+    "later": "Do not send a unit now"
   },
-
   "centre": {
     "title": "Dispatch centre",
     "accounts": "Dispatchers and accounts",
@@ -1858,7 +1805,8 @@
       "offline": "Out of service",
       "off_duty": "Off duty",
       "on_duty": "On duty",
-      "maintenance": "Maintenance"
+      "maintenance": "Maintenance",
+      "out_of_service": "Out of service"
     },
     "now": {
       "waiting": "Waiting for a unit",
@@ -2007,7 +1955,6 @@
     "unitDeleted": "Unit deleted",
     "unitDeleteFailed": "Couldn't delete the unit"
   },
-
   "merge": {
     "title": "Same emergency",
     "possibleDuplicate": "Possible duplicate",
@@ -2056,5 +2003,40 @@
     "failedHint": "Call by radio or phone now, and try again.",
     "title": "OFFICER IN DANGER",
     "open": "Open"
+  },
+  "dispatchUnits": {
+    "title": "Send units",
+    "loading": "Loading units",
+    "loadFailed": "The units could not be loaded.",
+    "tryAgain": "Try again",
+    "none": "No free unit here.",
+    "missing": "No free unit of: {{services}}",
+    "suggested": "Recommended",
+    "distance": "{{km}} km away",
+    "otherTowns": "Show units from other towns",
+    "pick": "Choose a unit",
+    "send_one": "Send {{count}} unit",
+    "send_other": "Send {{count}} units",
+    "sent": "Sent: {{units}}",
+    "useRadio": "The app could not warn {{units}}. Call them by radio."
+  },
+  "unitSteps": {
+    "title": "Units sent",
+    "stage": {
+      "dispatched": "Sent",
+      "responding": "On the way",
+      "on_scene": "On scene",
+      "resolved": "Finished"
+    },
+    "do": {
+      "responding": "On the way",
+      "on_scene": "On scene",
+      "resolved": "Finished"
+    },
+    "notYet": "Not yet",
+    "confirmFinish": "Yes, finished",
+    "changed": "This incident is no longer with that unit, or was joined to another one.",
+    "failed": "Not saved. Try again, or report it by radio.",
+    "details": "Open details"
   }
 }

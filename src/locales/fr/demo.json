@@ -754,7 +754,7 @@
           "notes": "CRITIQUE: Expliquez que cela diffuse à TOUT le personnel de police immédiatement."
         },
         "16": {
-          "action": "Incident résolu: Miguel clique sur \"Marquer Terminé\"",
+          "action": "Incident résolu: Miguel appuie sur \"Terminé\"",
           "screen": "Dialogue de résolution avec champ de notes",
           "notes": "Montrez le flux de clôture de l'incident."
         }

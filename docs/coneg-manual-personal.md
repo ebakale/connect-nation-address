@@ -88,37 +88,36 @@ Si una región acumula solicitudes, asigne más verificadores a esa región.
 
 El centro de despacho es común a la policía, los bomberos y las ambulancias. El despachador recibe las llamadas y avisos de su ciudad y envía las unidades de los tres servicios. Trabaja en el **Centro de Despacho**. Su mapa de incidentes se abre en su ciudad o región.
 
-**Registrar una llamada.**
+**Registrar una llamada.** Pulse «Nueva llamada». Son tres pasos y uno lleva al siguiente.
 
-1. Pulse «Nueva llamada».
-2. Elija el tipo de emergencia y la prioridad (1 es la más urgente).
-3. Indique el lugar: una dirección registrada o la descripción de quien llama. Con el código de un edificio, pregunte la planta y la puerta.
-4. Escriba lo que pasa y guarde. El incidente se abre listo para despachar.
+1. **¿Qué ocurre?** Pulse el tipo de emergencia. La prioridad se pone sola; puede cambiarla en el paso siguiente (1 es la más urgente).
+2. **¿Dónde?** Escriba la descripción del lugar o el código de dirección. Su localidad ya está puesta. Con el código de un edificio, pregunte la planta y la puerta. Las notas, el nombre, el teléfono y la posición son opcionales. Pulse «Guardar y elegir unidades»: desde ese momento la llamada está guardada.
+3. **¿Qué unidades enviar?** Las recomendadas ya están marcadas. Cambie lo que haga falta y pulse «Enviar».
 
 **Despachar.**
 
 1. Abra el incidente desde Mi trabajo (los controles de despacho salen arriba) o desde la lista.
 2. Si el sistema muestra avisos parecidos cerca (mismo tipo, a menos de 500 m, en 30 minutos), compruebe si son la misma emergencia y fusione el duplicado en el principal.
-3. Elija la unidad: para un incendio salen primero las de bomberos, para una emergencia médica las ambulancias.
-4. Pulse «Despachar Unidad». La unidad recibe el aviso y el incidente pasa a despachado.
+3. Revise las unidades marcadas: el sistema propone la unidad libre más cercana de cada servicio que hace falta. Si no hay ninguna libre, lo dice; pulse «Ver unidades de otras localidades».
+4. Pulse «Enviar». El equipo recibe el aviso y el incidente pasa a despachado. Si la aplicación no pudo avisar a una unidad, se lo dice: llámela por radio.
 
 Si aparece un error, lea el motivo bajo el mensaje.
 
-**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones). En «Servicios y seguridad» verá qué servicios atienden y quién manda en el lugar; marque ahí los peligros para los equipos (arma, fuego, gas, contagio, personas atrapadas). Las notas del despachador las ven todos los que atienden. Las pruebas policiales no las ve. Si un refuerzo es de vida o muerte, pulse «Vidas en peligro: enviar ya» y elija la unidad: sale de inmediato y el supervisor lo revisa después.
+**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. En «Unidades enviadas» verá por dónde va cada unidad; si le informan por radio, pulse usted el paso por ellas. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones). En «Servicios y seguridad» verá qué servicios atienden y quién manda en el lugar; marque ahí los peligros para los equipos (arma, fuego, gas, contagio, personas atrapadas). Las notas del despachador las ven todos los que atienden. Las pruebas policiales no las ve. Si un refuerzo es de vida o muerte, pulse «Vidas en peligro: enviar ya» y elija la unidad: sale de inmediato y el supervisor lo revisa después.
 
 ## Emergencias: policía, bomberos y ambulancias en el campo
 
 Quien trabaja en el campo atiende los incidentes asignados a su unidad desde **Mi Unidad** o desde el **Modo de campo** del teléfono.
 
 1. Cuando su unidad recibe un incidente, aparece en Mi trabajo y en Mi Unidad. Ábralo: verá el tipo, la prioridad, la dirección y el mensaje.
-2. Al salir, cambie el estado a **En camino**; al llegar, a **En el lugar**.
+2. Un solo botón grande avanza con usted: al salir pulse **En camino**; al llegar, **En el lugar**. La hora y el estado de la unidad se registran solos.
 3. Durante la intervención añada notas. Solo las ve su servicio, salvo que marque «Compartir con los demás servicios que atienden». La policía añade además pruebas (fotos, descripción), que solo ve la policía. Si hay un peligro, márquelo en «Servicios y seguridad»: lo ven todos los equipos.
 4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique a qué servicio pide ayuda, qué necesita y la urgencia. Decide el supervisor del servicio que envía la unidad.
-5. Al terminar, pulse **Marcar Completo** con una nota de cierre. Desde entonces ya no verá el nombre ni el teléfono de quien avisó.
+5. Al terminar, pulse **Terminado** y confirme; en el modo de campo puede añadir una nota. Su unidad queda libre. Si atienden varias unidades, el incidente se cierra cuando termina la última. Desde entonces ya no verá el nombre ni el teléfono de quien avisó.
 
 **Botón EMERGENCIA.** Solo si está en peligro. Está arriba en **Mi unidad** y en el modo de campo. Púlselo dos veces: se abre un incidente urgente con su posición y se avisa a los despachadores de turno, al supervisor de su servicio y al jefe del centro. Está avisado solo si lee «ALERTA ENVIADA»; si lee que no se envió, o que no hay nadie de turno, llame por radio o teléfono. Necesita conexión.
 
-Active la ubicación del teléfono: el centro de despacho ve dónde está su unidad. El jefe de unidad tiene además las herramientas de mando de su unidad (miembros, mensajes, estado).
+Active la ubicación del teléfono: mientras tenga ConEG abierto y esté de servicio, el centro de despacho ve dónde está su unidad. En «Estado de la unidad» diga solo si está libre, ocupada, fuera de servicio o fuera de turno. El jefe de unidad tiene además su propia página (incidentes, miembros, mensajes, estado).
 
 ## Emergencias: supervisor de servicio y jefe del centro
 

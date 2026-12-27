@@ -4,16 +4,16 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { MapPin, Users, Car, History, Settings, LogIn, LogOut, Navigation2, Camera } from 'lucide-react';
+import { MapPin, Users, Car, History, Settings, LogIn, LogOut, Navigation2 } from 'lucide-react';
 import { RequestBackupDialog } from '../RequestBackupDialog';
 import { RequestResourcesDialog } from '../RequestResourcesDialog';
+import { MANUAL_UNIT_STATUSES } from '@/lib/unitStatus';
 import type { UnitFieldDashboardContext } from './useUnitFieldDashboard';
 
 export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) => {
   const {
     currentLocation,
     currentUAC,
-    handleEvidenceUpload,
     isUpdatingLocation,
     setCurrentLocation,
     setShowHistory,
@@ -68,11 +68,10 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="available">{t('fieldDashboard.unitStatus.available')}</SelectItem>
-                <SelectItem value="busy">{t('fieldDashboard.unitStatus.busy')}</SelectItem>
-                <SelectItem value="en_route">{t('fieldDashboard.unitStatus.en_route')}</SelectItem>
-                <SelectItem value="on_scene">{t('fieldDashboard.unitStatus.on_scene')}</SelectItem>
-                <SelectItem value="out_of_service">{t('fieldDashboard.unitStatus.out_of_service')}</SelectItem>
+                {/* The others follow the incident's steps; the current one always shows */}
+                {[...new Set([...MANUAL_UNIT_STATUSES, unitStatus])].map((value) => (
+                  <SelectItem key={value} value={value}>{t(`emergency:centre.unitStatus.${value}`, { defaultValue: value })}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -151,22 +150,6 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
                 <History className="h-4 w-4 mr-2" />
                 {t('fieldDashboard.viewHistory')}
               </Button>
-
-              <label className="cursor-pointer">
-                <Button variant="outline" asChild className="w-full text-xs">
-                  <span>
-                    <Camera className="h-4 w-4 mr-2" />
-                    {t('fieldDashboard.evidence')}
-                  </span>
-                </Button>
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*,video/*"
-                  className="hidden"
-                  onChange={handleEvidenceUpload}
-                />
-              </label>
             </div>
           </div>
         </CardContent>

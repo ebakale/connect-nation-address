@@ -692,7 +692,7 @@ The system provides a unified flow for all address-related requests:
 2. CLASSIFICATION (Dispatcher)
    ↓
    - Categorize incident type
-   - Assign priority level (CRITICAL=4, HIGH=3, MEDIUM=2, LOW=1)
+   - Assign priority level (1 = most urgent, 5 = least)
    - Identify required resources
    - Locate nearest UAC address
    - Calculate proximity to available units
@@ -708,17 +708,14 @@ The system provides a unified flow for all address-related requests:
 
 4. FIELD RESPONSE (Police Operator)
    ↓
-   - Accept assignment
    - Navigate to location using UAC
-   - Update status: responding → on_scene
+   - One button for each step: on the way → on scene → finished (`unit_step()`)
    - Request backup if needed via RequestBackupDialog
    - Submit field updates
 
 5. RESOLUTION
    ↓
-   - Mark incident RESOLVED
-   - Submit final report
-   - Record outcome and actions taken
+   - The incident resolves when its last unit finishes; the unit is free again
    - resolved_at timestamp set
    - Calculate response time metrics
    - Notify reporter (if applicable)
@@ -738,6 +735,9 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Backup**: decided by the supervisor of the service that sends the unit; after 5 minutes without an answer it passes to the centre manager (`escalate_unanswered_backup()`, every minute with `pg_cron`).
 - **Shifts**: staff pages give a sign of life every minute (`duty_heartbeat()`); signing out ends the shift (`end_duty()`). After 5 minutes without one, a person counts as off duty. A new report goes to the dispatcher on duty who covers the city and has the fewest open cases (`pick_dispatcher()`); with nobody on duty it stays unassigned and every dispatcher of the city sees it.
 - **Emergency button** (`officer_alert()`): field staff press it twice; it opens a priority 1 incident (`is_officer_down`) at their position, or the unit's last one, and tells the dispatchers on duty who cover the place (all who cover it when none is on duty), the supervisors of their service and the centre manager. Pressed again within 30 minutes, it updates the same incident. Warnings reach open screens only: there are no push notifications.
+- **Taking a call**: three steps (what, where, which units). The incident is saved before the third, so a call that is cut is not lost. The type presets the priority; notes and the caller's details are optional.
+- **Unit steps** (`unit_step()`): the crew, or a dispatcher when they report by radio, moves a unit from on the way to on scene to finished. The function records the time and the log entry in `emergency_incidents.unit_progress`, only moves forward, and ignores a repeated step. The incident resolves when its last unit finishes. The reporter is told through the `notifyStatus` action.
+- **Unit status**: follows the incidents on its own (sent, on the way, on scene, free; `refresh_unit_status()`). Crews set only free, busy, out of service or off duty, and may change nothing else of their unit (`limit_crew_unit_changes()`). Their position is shared every minute while ConEG is open and they are on duty.
 - **Dispatch time**: `dispatched_at` is the time of the first unit sent and does not change when units change later (`keep_dispatch_time()`).
 
 #### Several Reports of One Emergency (Merging)

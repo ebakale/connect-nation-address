@@ -16,8 +16,9 @@ import { useTranslation } from 'react-i18next';
 import { 
   Users, Shield, TrendingUp, MapPin,
   UserPlus, UserMinus, AlertTriangle, 
-  Target, RefreshCw, Settings
+  RefreshCw, Settings
 } from 'lucide-react';
+import { updateUnit } from '@/lib/unitStatus';
 import { UnitCommunicationsPanel } from './UnitCommunicationsPanel';
 
 import { POLICE_ROLES, areasOfRoles } from '@/lib/roleArea';
@@ -85,11 +86,8 @@ export const UnitLeadershipDashboard: React.FC = () => {
   const [performanceMetrics, setPerformanceMetrics] = useState<PerformanceMetrics | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showAddMemberDialog, setShowAddMemberDialog] = useState(false);
-  const [showIncidentAssignDialog, setShowIncidentAssignDialog] = useState(false);
   const [selectedOfficerId, setSelectedOfficerId] = useState<string>('');
   const [memberRole, setMemberRole] = useState<string>('officer');
-  const [availableIncidents, setAvailableIncidents] = useState<any[]>([]);
-  const [selectedIncidentIds, setSelectedIncidentIds] = useState<string[]>([]);
   const [teamMessage, setTeamMessage] = useState('');
   const [showMessageDialog, setShowMessageDialog] = useState(false);
 
@@ -97,7 +95,6 @@ export const UnitLeadershipDashboard: React.FC = () => {
     if (user && !roleLoading) {
       fetchManagedUnits();
       fetchAvailableOfficers();
-      fetchAvailableIncidents();
     }
   }, [user, roleLoading]);
 
@@ -228,7 +225,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
         .from('emergency_incidents')
         .select('*')
         .contains('assigned_units', [selectedUnit.unit_code])
-        .order('priority_level', { ascending: false })
+        .order('priority_level', { ascending: true })
         .order('reported_at', { ascending: false });
 
       if (error) throw error;
@@ -238,22 +235,6 @@ export const UnitLeadershipDashboard: React.FC = () => {
     }
   };
 
-  const fetchAvailableIncidents = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('emergency_incidents')
-        .select('*')
-        .in('status', ['reported', 'dispatched'])
-        .is('assigned_units', null)
-        .order('priority_level', { ascending: false })
-        .order('reported_at', { ascending: false });
-
-      if (error) throw error;
-      setAvailableIncidents(data || []);
-    } catch (error) {
-      console.error('Error fetching available incidents:', error);
-    }
-  };
 
   const calculatePerformanceMetrics = async () => {
     if (!selectedUnit) return;
@@ -345,58 +326,11 @@ export const UnitLeadershipDashboard: React.FC = () => {
     }
   };
 
-  const assignIncidentsToUnit = async () => {
-    if (!selectedUnit || selectedIncidentIds.length === 0) return;
-
-    setIsLoading(true);
-    try {
-      // Update each selected incident to include this unit
-      for (const incidentId of selectedIncidentIds) {
-        const { error } = await supabase
-          .from('emergency_incidents')
-          .update({
-            assigned_units: [selectedUnit.unit_code],
-            status: 'dispatched',
-            dispatched_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', incidentId);
-
-        if (error) throw error;
-      }
-
-      toast({ 
-        title: t('common:success'), 
-        description: `${selectedIncidentIds.length} ${t('incident')}(s) ${t('assigned')} ${t('to')} ${selectedUnit.unit_code}` 
-      });
-      
-      setShowIncidentAssignDialog(false);
-      setSelectedIncidentIds([]);
-      fetchUnitIncidents();
-      fetchAvailableIncidents();
-    } catch (error) {
-      console.error('Error assigning incidents:', error);
-      toast({ title: t('common:error'), description: t('failedToAssignIncidents'), variant: 'destructive' });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-
   const updateUnitStatus = async (newStatus: string) => {
     if (!selectedUnit) return;
 
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({ 
-          status: newStatus,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', selectedUnit.id);
-
-      if (error) throw error;
-
+      await updateUnit(selectedUnit.id, { status: newStatus });
       setSelectedUnit({ ...selectedUnit, status: newStatus });
       toast({ title: t('common:success'), description: t('unitManagement.messages.unitStatusUpdated') });
     } catch (error) {
@@ -672,58 +606,6 @@ export const UnitLeadershipDashboard: React.FC = () => {
             <TabsContent value="incidents" className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{t('unitLeadershipDashboard.incidentManagement')}</h3>
-                <Dialog open={showIncidentAssignDialog} onOpenChange={setShowIncidentAssignDialog}>
-                  <DialogTrigger asChild>
-                    <Button>
-                      <Target className="h-4 w-4 mr-2" />
-                      {t('unitLeadershipDashboard.assignIncidents')}
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-2xl">
-                    <DialogHeader>
-                      <DialogTitle>{t('unitLeadershipDashboard.assignIncidentsTo')} {selectedUnit.unit_code}</DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-4">
-                      <div className="max-h-96 overflow-y-auto space-y-2">
-                        {availableIncidents.map(incident => (
-                          <div key={incident.id} className="flex items-center space-x-2 p-3 border rounded">
-                            <input
-                              type="checkbox"
-                              id={incident.id}
-                              checked={selectedIncidentIds.includes(incident.id)}
-                              onChange={(e) => {
-                                if (e.target.checked) {
-                                  setSelectedIncidentIds([...selectedIncidentIds, incident.id]);
-                                } else {
-                                  setSelectedIncidentIds(selectedIncidentIds.filter(id => id !== incident.id));
-                                }
-                              }}
-                              className="rounded"
-                            />
-                            <label htmlFor={incident.id} className="flex-1 cursor-pointer">
-                              <div className="flex items-center justify-between">
-                                <div>
-                                  <p className="font-medium">{incident.incident_number}</p>
-                                  <p className="text-sm text-muted-foreground">{incident.incident_message}</p>
-                                </div>
-                                <Badge className={getPriorityColor(incident.priority_level)}>
-                                  {t('unitLeadershipDashboard.priority')} {incident.priority_level}
-                                </Badge>
-                              </div>
-                            </label>
-                          </div>
-                        ))}
-                      </div>
-                      <Button 
-                        onClick={assignIncidentsToUnit}
-                        disabled={selectedIncidentIds.length === 0 || isLoading}
-                        className="w-full"
-                      >
-                        {t('assign')} {selectedIncidentIds.length} {t('incident')}(s)
-                      </Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
               </div>
 
               <div className="grid gap-4">
@@ -747,7 +629,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
                           </div>
                         </div>
                         <div className="text-right">
-                          <Badge variant="outline">{incident.status}</Badge>
+                          <Badge variant="outline">{t(`statusLabels.${incident.status}`)}</Badge>
                           <p className="text-xs text-muted-foreground mt-1">
                             {incident.dispatched_at && new Date(incident.dispatched_at).toLocaleString()}
                           </p>

@@ -201,9 +201,7 @@ test.describe('Smoke: homes in a building', () => {
     await page.goto('/police?tab=dispatch');
     await page.getByRole('button', { name: /call/i }).first().click();
     const dialog = page.getByRole('dialog');
-    await dialog.locator('#call-type').click();
-    await page.getByRole('option').first().click();
-    await dialog.locator('#call-message').fill('Smoke on the third floor');
+    await dialog.getByRole('button', { name: 'Fire' }).click();
     await expect(page.getByTestId('unit-fields')).toHaveCount(0);
     await dialog.locator('#call-uac').fill(UAC);
     await chooseUnit(page, 'Floor 3', 'B');

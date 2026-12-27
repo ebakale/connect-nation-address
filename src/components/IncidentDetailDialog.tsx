@@ -8,6 +8,7 @@ import { AssignmentCard } from './incident-detail-dialog/AssignmentCard';
 import { SafetyCard } from './incident-detail-dialog/SafetyCard';
 import { MergeCard } from './incident-detail-dialog/MergeCard';
 import { EvidenceCard } from './incident-detail-dialog/EvidenceCard';
+import { UnitSteps } from '@/components/UnitSteps';
 import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionButtons';
 import { TimelineCard } from './incident-detail-dialog/TimelineCard';
 import { ActivityLogCard } from './incident-detail-dialog/ActivityLogCard';
@@ -22,6 +23,15 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
     <div className="space-y-6">
       {/* Header with Key Information */}
       <IncidentHeader view={view} stacked={props.stacked} />
+      {/* The next step of each unit, one button at a time */}
+      {!view.isResolved && (
+        <UnitSteps
+          incident={incident}
+          unitNames={view.unitNames}
+          canMove={(unit) => view.isPoliceDispatcher || view.isAdmin || view.userUnits.includes(unit)}
+          onChanged={() => { void view.loadIncidentLogs(); props.onUpdate?.(); }}
+        />
+      )}
       {/* Opened from My work to dispatch: the dispatch controls first */}
       {props.focusAction === 'dispatch' && view.canAssignUnits && (
         <div data-testid="incident-focus-action" className="rounded-lg border border-primary/40 bg-primary/5 p-3">

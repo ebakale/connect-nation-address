@@ -217,6 +217,20 @@ serve(async (req) => {
         break;
       }
 
+      case 'notifyStatus': {
+        // After unit_step(), which already saved the change: tell the reporter
+        if (onlyOversees) return refuse('This is for dispatchers and officers; supervisors oversee it');
+        const update = {
+          type: isResolved ? 'resolution' : 'status_update',
+          oldStatus: data?.oldStatus,
+          newStatus: incidentRow.status,
+        };
+        await supabase.functions.invoke('notify-incident-reporter', { body: { incidentId, ...update } });
+        await notifyMergedReporters(supabase, incidentId, update);
+        result = { success: true, message: 'Reporter told' };
+        break;
+      }
+
       case 'assignOperator': {
         // Dispatchers can reassign incidents to other dispatchers in the same city;
         // country-wide supervisors and system admins can reassign anywhere

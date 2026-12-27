@@ -27,32 +27,31 @@
     "status": {
       "reported": "Signalé",
       "dispatched": "Envoyé",
-      "en_route": "En route",
       "on_scene": "Sur place",
-      "investigating": "En enquête",
       "resolved": "Résolu",
-      "closed": "Clos"
+      "closed": "Clos",
+      "responding": "En route"
     },
     "help": {
       "reported": "L'incident a été signalé",
       "dispatched": "Des unités ont été affectées",
-      "en_route": "Les unités sont en route",
       "on_scene": "Les unités sont arrivées",
-      "investigating": "Enquête en cours",
       "resolved": "L'incident a été résolu",
-      "closed": "L'incident est clos"
+      "closed": "L'incident est clos",
+      "responding": "Les unités sont en route"
     },
     "titleDone": "Statut de l'incident (terminé)",
     "title": "Modifier le statut de l'incident",
-    "intro": "Modifiez le statut de l'incident et ajoutez une courte note pour le registre.",
+    "intro": "Changez l'état de l'incident. Vous pouvez ajouter une note.",
     "newStatus": "Nouveau statut",
     "pickStatus": "Choisissez le nouveau statut",
     "lockedLine": "Cet incident est résolu et ne peut pas être modifié.",
     "lockedHelp": "Demandez à un superviseur de le rouvrir si nécessaire.",
-    "note": "Note",
+    "note": "Note (facultatif)",
     "notePlaceholder": "Ce qui a changé et ce qui a été fait",
     "saving": "Enregistrement…",
-    "save": "Modifier le statut"
+    "save": "Modifier le statut",
+    "noteHint": "Le centre et les superviseurs voient cette note."
   },
   "incidentsShown": "{{shown}} sur {{total}} incidents",
   "title": "Signaler Urgence",
@@ -628,59 +627,18 @@
       "policeOfficer": "Officier de Police"
     },
     "unitLead": "Chef d'Unité",
-    "assignTask": "Assigner une Tâche à {{name}}",
-    "taskAssignment": "Affectation de Tâche",
-    "taskPlaceholder": "Décrivez la tâche ou l'affectation...",
-    "priorities": {
-      "low": "Priorité Basse",
-      "normal": "Priorité Normale",
-      "high": "Priorité Haute",
-      "urgent": "Urgent"
-    },
-    "additionalNotes": "Notes Supplémentaires",
-    "notesPlaceholder": "Toute instruction supplémentaire ou contexte...",
-    "assignTaskButton": "Assigner la Tâche",
-    "statuses": {
-      "onPatrol": "En Patrouille",
-      "onBreak": "En Pause"
-    },
-    "onDuty": "En Service",
-    "noActiveAssignment": "Aucune affectation active",
     "noMembers": "Aucun membre d'unité trouvé.",
     "contactSupervisor": "Contactez votre superviseur pour être affecté à cette unité.",
     "performanceSummary": "Résumé de Performance d'Unité",
     "teamAvailability": "Disponibilité de l'Équipe",
     "avgResponseTime": "Temps de Réponse Moyen",
     "incidentsToday": "Incidents Aujourd'hui",
-    "officerStatusUpdated": "Statut de l'officier mis à jour à {{status}}",
-    "failedToUpdateStatus": "Échec de la mise à jour du statut de l'officier",
-    "taskAssigned": "Tâche assignée à {{name}}",
-    "failedToAssignTask": "Échec de l'assignation de la tâche",
     "openingCommunication": "Ouverture du canal de communication sécurisé..."
   },
   "unitStatusManager": {
-    "title": "Statut d'Unité - {{unitCode}}",
-    "statuses": {
-      "available": "Disponible",
-      "dispatched": "Dépêché",
-      "enRoute": "En Route",
-      "onScene": "Sur Les Lieux",
-      "busy": "Occupé",
-      "unavailable": "Indisponible"
-    },
-    "updateStatus": "Mettre à jour le statut",
-    "locationPlaceholder": "Localisation actuelle ou notes (optionnel)",
-    "includeGPS": "Inclure la localisation GPS",
-    "statusUpdated": "Statut Mis à Jour",
     "statusUpdatedTo": "Statut de l'unité mis à jour à {{status}}",
     "failedToUpdateStatus": "Échec de la mise à jour du statut de l'unité",
-    "responseRecorded": "Réponse Enregistrée",
-    "markedAsResponded": "Marqué comme ayant répondu à l'incident",
-    "failedToUpdateIncident": "Échec de la mise à jour du statut de l'incident",
-    "noUnitAssignment": "Aucune affectation d'unité trouvée",
-    "activeAssignments": "Affectations Actives ({{count}})",
-    "priorityLevel": "Priorité {{level}}",
-    "markAsResponded": "Marquer comme Répondu"
+    "automatic": "Pendant une intervention, l'état de l'unité change tout seul à chaque étape."
   },
   "policeAdminDashboard": {
     "accessDenied": "Accès Refusé",
@@ -1189,8 +1147,6 @@
     "resolvedIncidentsCannotBeModified": "Les incidents résolus/fermés ne peuvent pas être modifiés",
     "incidentUpdatedSuccessfully": "Incident mis à jour avec succès",
     "failedToUpdateIncident": "Échec de la mise à jour de l'incident",
-    "incidentAlreadyResolved": "L'incident est déjà résolu/fermé",
-    "incidentMarkedComplete": "Incident marqué comme complet",
     "failedToAssignIncident": "Échec de l'assignation de l'incident",
     "incidentReopenedSuccessfully": "Incident rouvert avec succès",
     "failedToReopenIncident": "Échec de la réouverture de l'incident",
@@ -1205,9 +1161,7 @@
     "failedToReassignDispatcher": "Échec de la réassignation du répartiteur",
     "noNoteContent": "Aucun contenu de note",
     "noFieldNotesAvailable": "Aucune note de terrain disponible",
-    "markComplete": "Marquer Complet",
     "assignDispatcher": "Assigner Répartiteur",
-    "dispatchUnit": "Dépêcher Unité",
     "timeline": "Chronologie",
     "reported": "Signalé",
     "dispatched": "Dépêché",
@@ -1342,16 +1296,10 @@
     "openDashboard": "Tableau de Commandement d'Unité",
     "privileges": "Privilèges de Direction",
     "manageStatus": "Gérer le statut et la localisation de l'unité",
-    "assignTasks": "Assigner des tâches aux membres de l'équipe",
     "coordinateResponses": "Coordonner les réponses de l'unité",
     "accessPerformanceData": "Accéder aux données de performance"
   },
   "incidentList": {
-    "dispatchUnitToIncident": "Dépêcher une Unité vers l'Incident",
-    "selectAvailableUnitToDispatch": "Sélectionnez une unité disponible à dépêcher vers cet incident",
-    "selectAUnit": "Sélectionner une Unité",
-    "cancel": "Annuler",
-    "dispatchUnit": "Dépêcher l'Unité",
     "status": "Statut",
     "priority": "Priorité",
     "reported": "Signalé",
@@ -1614,9 +1562,6 @@
   },
   "callIntake": {
     "newCall": "Nouvel appel",
-    "title": "Nouvel appel téléphonique",
-    "description": "Enregistrez une urgence reçue par téléphone. Ce que dit l'appelant et ses coordonnées sont chiffrés, et l'incident vous est attribué.",
-    "type": "Type d'urgence",
     "priority": "Priorité",
     "priorities": {
       "1": "1 – Critique",
@@ -1627,30 +1572,32 @@
     },
     "what": "Ce que signale l'appelant",
     "whatPlaceholder": "Ce qui se passe, les personnes concernées, tout danger sur place",
-    "place": "Où",
     "placeHint": "Indiquez au moins un élément : un code d'adresse, une description du lieu ou une localité.",
     "uac": "Code d'adresse (si l'appelant le connaît)",
     "placeDescription": "Description du lieu",
     "placeDescriptionPlaceholder": "Repère, quartier, indications",
     "city": "Localité",
     "coordinates": "Position sur la carte (facultatif)",
-    "caller": "Appelant",
     "callerName": "Nom",
     "callerPhone": "Téléphone",
-    "cancel": "Annuler",
-    "submit": "Créer l'incident",
     "submitting": "Création…",
     "created": "Incident {{number}} créé",
-    "createdDescription": "Il vous est attribué. Envoyez une unité depuis ses détails.",
     "errors": {
-      "needType": "Choisissez le type d'urgence.",
-      "needMessage": "Écrivez ce que signale l'appelant.",
       "needPlace": "Indiquez un code d'adresse, une description du lieu ou une localité.",
       "badCoordinates": "La position doit être deux nombres, latitude puis longitude, par exemple 3.7500, 8.7833.",
       "failed": "L'incident n'a pas pu être créé. Réessayez."
-    }
+    },
+    "steps": {
+      "1": "Que se passe-t-il ?",
+      "2": "Où ?",
+      "3": "Quelles unités envoyer ?"
+    },
+    "stepOf": "Étape {{step}} sur 3",
+    "more": "Notes, appelant et position (facultatif)",
+    "back": "Retour",
+    "next": "Enregistrer et choisir les unités",
+    "later": "Ne pas envoyer d'unité maintenant"
   },
-
   "centre": {
     "title": "Centre d'intervention",
     "accounts": "Personnel et comptes",
@@ -1684,9 +1631,10 @@
       "busy": "Occupée",
       "unavailable": "Indisponible",
       "offline": "Hors service",
-      "off_duty": "Hors service",
+      "off_duty": "En repos",
       "on_duty": "En service",
-      "maintenance": "Maintenance"
+      "maintenance": "Maintenance",
+      "out_of_service": "Hors service"
     },
     "now": {
       "waiting": "En attente d'une unité",
@@ -1840,7 +1788,6 @@
     "unitDeleted": "Unité supprimée",
     "unitDeleteFailed": "Impossible de supprimer l'unité"
   },
-
   "merge": {
     "title": "Même urgence",
     "possibleDuplicate": "Doublon possible",
@@ -1889,5 +1836,40 @@
     "failedHint": "Appelez tout de suite par radio ou téléphone, puis réessayez.",
     "title": "AGENT EN DANGER",
     "open": "Ouvrir"
+  },
+  "dispatchUnits": {
+    "title": "Envoyer des unités",
+    "loading": "Chargement des unités",
+    "loadFailed": "Les unités n'ont pas pu être chargées.",
+    "tryAgain": "Réessayer",
+    "none": "Aucune unité libre ici.",
+    "missing": "Aucune unité libre de : {{services}}",
+    "suggested": "Recommandée",
+    "distance": "à {{km}} km",
+    "otherTowns": "Voir les unités d'autres localités",
+    "pick": "Choisissez une unité",
+    "send_one": "Envoyer {{count}} unité",
+    "send_other": "Envoyer {{count}} unités",
+    "sent": "Envoyé : {{units}}",
+    "useRadio": "L'application n'a pas pu prévenir {{units}}. Appelez-les par radio."
+  },
+  "unitSteps": {
+    "title": "Unités envoyées",
+    "stage": {
+      "dispatched": "Envoyée",
+      "responding": "En route",
+      "on_scene": "Sur place",
+      "resolved": "Terminé"
+    },
+    "do": {
+      "responding": "En route",
+      "on_scene": "Sur place",
+      "resolved": "Terminé"
+    },
+    "notYet": "Pas encore",
+    "confirmFinish": "Oui, terminé",
+    "changed": "Cet incident n'est plus confié à cette unité ou a été joint à un autre.",
+    "failed": "Non enregistré. Réessayez ou signalez-le par radio.",
+    "details": "Voir les détails"
   }
 }

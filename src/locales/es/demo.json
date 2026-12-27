@@ -754,7 +754,7 @@
           "notes": "CRÍTICO: Explique que esto transmite a TODO el personal policial inmediatamente."
         },
         "16": {
-          "action": "Incidente resuelto: Miguel hace clic en \"Marcar Completado\"",
+          "action": "Incidente resuelto: Miguel pulsa \"Terminado\"",
           "screen": "Diálogo de resolución con campo de notas",
           "notes": "Muestre el flujo de cierre del incidente."
         }

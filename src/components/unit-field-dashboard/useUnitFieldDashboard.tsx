@@ -8,9 +8,11 @@ import { useAuth } from '@/hooks/useAuth';
 import { Geolocation } from '@capacitor/geolocation';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
-import { formatLocation, calculateDistance } from './utils';
-import { UnitInfo, IncidentAssignment, FieldAction } from './types';
+import { calculateDistance } from './utils';
+import { UnitInfo, IncidentAssignment } from './types';
 import { formatPlace } from '@/lib/addressPlace';
+import { updateUnit } from '@/lib/unitStatus';
+import { useUnitPosition } from '@/hooks/useUnitPosition';
 
 export const useUnitFieldDashboard = ({ 
   unitIncidents, 
@@ -22,20 +24,18 @@ export const useUnitFieldDashboard = ({
   const [assignments, setAssignments] = useState<IncidentAssignment[]>([]);
   const [selectedIncident, setSelectedIncident] = useState<IncidentAssignment | null>(null);
   const { t } = useTranslation(['common', 'emergency']);
-  const [actionDialog, setActionDialog] = useState<{ action: FieldAction; incident: IncidentAssignment } | null>(null);
-  const [actionNotes, setActionNotes] = useState('');
   const [currentLocation, setCurrentLocation] = useState('');
   const [currentUAC, setCurrentUAC] = useState<string>('');
   const [isUpdatingLocation, setIsUpdatingLocation] = useState(false);
   const [unitMembers, setUnitMembers] = useState<any[]>([]);
   const [unitStatus, setUnitStatus] = useState<string>('available');
-  const [shiftStatus, setShiftStatus] = useState<'on_duty' | 'off_duty' | 'break'>('off_duty');
+  // A unit is on duty unless it said otherwise
+  const shiftStatus = unitStatus === 'off_duty' ? 'off_duty' : 'on_duty';
+  useUnitPosition(unitInfo?.id, shiftStatus === 'on_duty');
   const [incidentHistory, setIncidentHistory] = useState<IncidentAssignment[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [gpsEnabled, setGpsEnabled] = useState(false);
-  const [batteryLevel, setBatteryLevel] = useState(100);
-  const [signalStrength, setSignalStrength] = useState(4);
-  const [evidenceFiles, setEvidenceFiles] = useState<File[]>([]);
+  const [batteryLevel, setBatteryLevel] = useState<number | null>(null);
   const [communicationLog, setCommunicationLog] = useState<any[]>([]);
   const [recentMessages, setRecentMessages] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -69,10 +69,15 @@ export const useUnitFieldDashboard = ({
   useEffect(() => {
     fetchUnitInfo();
     fetchRecentMessages();
-    initializeGPS();
+    setGpsEnabled('geolocation' in navigator);
     checkBatteryStatus();
     setupRealtimeSubscription();
   }, [user]);
+
+  // The open incident follows the list, so its next step shows at once
+  useEffect(() => {
+    setSelectedIncident((open) => (open && assignments.find((a) => a.id === open.id)) || open);
+  }, [assignments]);
 
   useEffect(() => {
     if (unitInfo) {
@@ -181,24 +186,6 @@ export const useUnitFieldDashboard = ({
     }
   };
 
-  const initializeGPS = () => {
-    if ('geolocation' in navigator) {
-      setGpsEnabled(true);
-      // Auto-update location every 5 minutes when on duty
-      if (shiftStatus === 'on_duty') {
-        const interval = setInterval(() => {
-          navigator.geolocation.getCurrentPosition((position) => {
-            const { latitude, longitude } = position.coords;
-            // Auto-update unit location
-            updateUnitLocationCoordinates(latitude, longitude);
-          });
-        }, 300000); // 5 minutes
-
-        return () => clearInterval(interval);
-      }
-    }
-  };
-
   const checkBatteryStatus = () => {
     if ('getBattery' in navigator) {
       (navigator as any).getBattery().then((battery: any) => {
@@ -211,18 +198,16 @@ export const useUnitFieldDashboard = ({
     }
   };
 
-  const updateUnitStatus = async (newStatus: string) => {
+  const saveUnitStatus = async (newStatus: string) => {
     if (!unitInfo) return;
+    await updateUnit(unitInfo.id, { status: newStatus });
+    setUnitStatus(newStatus);
+  };
 
+  const updateUnitStatus = async (newStatus: string) => {
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({ status: newStatus })
-        .eq('id', unitInfo.id);
-
-      if (error) throw error;
-      setUnitStatus(newStatus);
-      toast({ title: t('unitStatusUpdated'), description: `${t('status')} changed to ${newStatus}` });
+      await saveUnitStatus(newStatus);
+      toast({ title: i18n.t('common:notices.unitStatusSaved') });
     } catch (error) {
       console.error('Error updating unit status:', error);
       toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.unitStatusFailed'), variant: 'destructive' });
@@ -230,63 +215,16 @@ export const useUnitFieldDashboard = ({
   };
 
   const toggleShift = async () => {
-    const newStatus = shiftStatus === 'off_duty' ? 'on_duty' : 'off_duty';
-    
+    const starting = shiftStatus === 'off_duty';
     try {
-      // Log shift change
-      if (user) await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: '00000000-0000-0000-0000-000000000000', // System log
-          user_id: user.id,
-          action: newStatus === 'on_duty' ? 'shift_start' : 'shift_end',
-          details: { 
-            unit_code: unitInfo?.unit_code,
-            timestamp: new Date().toISOString()
-          }
-        });
-
-      setShiftStatus(newStatus);
-      
-      if (newStatus === 'on_duty') {
-        await updateUnitStatus('available');
-        initializeGPS();
-      } else {
-        await updateUnitStatus('off_duty');
-      }
-
-      toast({ 
-        title: i18n.t('common:notices.shiftSavedTitle'), 
-        description: newStatus === 'on_duty' ? i18n.t('common:notices.shiftOn') : i18n.t('common:notices.shiftOff') 
+      await saveUnitStatus(starting ? 'available' : 'off_duty');
+      toast({
+        title: i18n.t('common:notices.shiftSavedTitle'),
+        description: starting ? i18n.t('common:notices.shiftOn') : i18n.t('common:notices.shiftOff')
       });
     } catch (error) {
       console.error('Error updating shift:', error);
       toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.shiftFailed'), variant: 'destructive' });
-    }
-  };
-
-  const updateUnitLocationCoordinates = async (latitude: number, longitude: number) => {
-    if (!unitInfo) return;
-
-    try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({ 
-          location_latitude: latitude,
-          location_longitude: longitude,
-          location_updated_at: new Date().toISOString()
-        })
-        .eq('id', unitInfo.id);
-
-      if (error) throw error;
-      
-      setUnitInfo(prev => prev ? {
-        ...prev,
-        location_latitude: latitude,
-        location_longitude: longitude
-      } : null);
-    } catch (error) {
-      console.error('Error updating coordinates:', error);
     }
   };
 
@@ -501,32 +439,6 @@ export const useUnitFieldDashboard = ({
   };
 
 
-  const handleEvidenceUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files || []);
-    setEvidenceFiles(prev => [...prev, ...files]);
-    toast({ title: i18n.t('common:notices.evidenceAddedTitle'), description: i18n.t('common:notices.evidenceAdded', { count: files.length }) });
-  };
-
-  const getCurrentLocation = () => {
-    if (!gpsEnabled || !('geolocation' in navigator)) {
-      toast({ title: i18n.t('common:notices.gpsUnavailableTitle'), description: i18n.t('common:notices.gpsUnavailable'), variant: 'destructive' });
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        await updateUnitLocationCoordinates(latitude, longitude);
-        toast({ title: i18n.t('common:notices.locationSavedTitle'), description: i18n.t('common:notices.gpsSaved') });
-      },
-      (error) => {
-        console.error('GPS error:', error);
-        toast({ title: i18n.t('common:notices.gpsErrorTitle'), description: i18n.t('common:notices.gpsFailed'), variant: 'destructive' });
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-    );
-  };
-
   const fetchAssignments = async () => {
     if (!unitInfo) {
       return;
@@ -537,127 +449,18 @@ export const useUnitFieldDashboard = ({
         .from('emergency_incidents')
         .select('*')
         .contains('assigned_units', [unitInfo.unit_code])
-        .order('priority_level', { ascending: false })
+        .order('priority_level', { ascending: true })
         .order('dispatched_at', { ascending: true });
 
       if (error) throw error;
       
       // Assigned incidents already filtered by this unit's code; no additional hardcoded filtering
       const validAssignments = (data || []);
-      console.log('UnitFieldDashboard: Found assignments for unit', unitInfo.unit_code, validAssignments);
       setAssignments(validAssignments);
     } catch (error) {
       console.error('Error fetching assignments:', error);
     }
   };
-
-  const executeFieldAction = async () => {
-    if (!actionDialog || !user || !unitInfo) return;
-
-    const { action, incident } = actionDialog;
-
-    try {
-      const actionData: any = {
-        user_id: user.id,
-        unit_code: unitInfo.unit_code,
-        unit_name: unitInfo.unit_name,
-        notes: actionNotes.trim() || null,
-        timestamp: new Date().toISOString()
-      };
-
-      // Update incident status if applicable
-      if (action.newStatus) {
-        const updateData: any = {
-          status: action.newStatus,
-          updated_at: new Date().toISOString()
-        };
-
-        if (action.newStatus === 'responding' && !incident.responded_at) {
-          updateData.responded_at = new Date().toISOString();
-        }
-        if (action.newStatus === 'resolved') {
-          updateData.resolved_at = new Date().toISOString();
-        }
-
-        const { error: updateError } = await supabase
-          .from('emergency_incidents')
-          .update(updateData)
-          .eq('id', incident.id);
-
-        if (updateError) throw updateError;
-      }
-
-      // Update unit status if needed
-      if (action.newStatus && ['responding', 'on_scene'].includes(action.newStatus)) {
-        await supabase
-          .from('emergency_units')
-          .update({ 
-            status: action.newStatus === 'responding' ? 'dispatched' : 'busy',
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', unitInfo.id);
-      }
-
-      // Log the action
-      await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: incident.id,
-          user_id: user.id,
-          action: action.action,
-          details: actionData
-        });
-
-      // Handle special actions
-      if (action.action === 'request_backup') {
-        // Process backup request through edge function
-        const { data: backupResult, error: backupError } = await supabase.functions.invoke('process-backup-request', {
-          body: {
-            incident_id: incident.id,
-            requesting_unit_code: unitInfo.unit_code,
-            requesting_unit_name: unitInfo.unit_name,
-            reason: actionNotes || 'No reason provided',
-            priority_level: incident.priority_level,
-            location: formatLocation(incident),
-            incident_number: incident.incident_number
-          }
-        });
-
-        if (backupError) {
-          console.error('Backup request failed:', backupError);
-          throw new Error('Failed to send backup request');
-        }
-
-        toast({
-          title: t('backupRequestedSuccessfully'),
-          description: `${t('backupRequestSentToSupervisors')} ${backupResult?.notifications_sent || 0} ${t('notificationsSent')}`
-        });
-        
-        // Skip the general success toast for backup requests since we show specific message above
-        setActionDialog(null);
-        setActionNotes('');
-        return;
-      }
-
-      await fetchAssignments();
-      await fetchUnitInfo();
-      
-      setActionDialog(null);
-      setActionNotes('');
-
-      toast({
-        title: t('actionCompleted'),
-        description: `${action.label} ${t('executedSuccessfullyFor')} ${incident.incident_number}`
-      });
-    } catch (error) {
-      console.error('Error executing field action:', error);
-      toast({
-        title: t('common:error'),
-        description: t('failedToExecuteAction'),
-        variant: "destructive"
-      });
-    }
-  };;
 
   const updateUnitLocation = async () => {
     if (!unitInfo || !currentLocation.trim()) return;
@@ -693,12 +496,7 @@ export const useUnitFieldDashboard = ({
         updateData.location_longitude = coordinates.lng;
       }
 
-      const { error } = await supabase
-        .from('emergency_units')
-        .update(updateData)
-        .eq('id', unitInfo.id);
-
-      if (error) throw error;
+      await updateUnit(unitInfo.id, updateData);
 
       await fetchUnitInfo();
       setCurrentLocation('');
@@ -840,17 +638,12 @@ export const useUnitFieldDashboard = ({
       // Set current UAC state for display
       setCurrentUAC(nearestUAC?.uac ?? '');
 
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({
-          current_location: locationDescription,
-          location_latitude: latitude,
-          location_longitude: longitude,
-          location_updated_at: new Date().toISOString(),
-        })
-        .eq('id', unitInfo.id);
-
-      if (error) throw error;
+      await updateUnit(unitInfo.id, {
+        current_location: locationDescription,
+        location_latitude: latitude,
+        location_longitude: longitude,
+        location_updated_at: new Date().toISOString(),
+      });
 
       await fetchUnitInfo();
 
@@ -891,10 +684,6 @@ export const useUnitFieldDashboard = ({
     selectedIncident,
     setSelectedIncident,
     t,
-    actionDialog,
-    setActionDialog,
-    actionNotes,
-    setActionNotes,
     currentLocation,
     setCurrentLocation,
     currentUAC,
@@ -906,7 +695,6 @@ export const useUnitFieldDashboard = ({
     unitStatus,
     setUnitStatus,
     shiftStatus,
-    setShiftStatus,
     incidentHistory,
     setIncidentHistory,
     showHistory,
@@ -915,10 +703,6 @@ export const useUnitFieldDashboard = ({
     setGpsEnabled,
     batteryLevel,
     setBatteryLevel,
-    signalStrength,
-    setSignalStrength,
-    evidenceFiles,
-    setEvidenceFiles,
     communicationLog,
     setCommunicationLog,
     recentMessages,
@@ -933,20 +717,15 @@ export const useUnitFieldDashboard = ({
     setShowLocationPicker,
     fetchUnitInfo,
     fetchUnitMembers,
-    initializeGPS,
     checkBatteryStatus,
     updateUnitStatus,
     toggleShift,
-    updateUnitLocationCoordinates,
     sendQuickMessage,
     sendRadioCode,
     fetchRecentMessages,
     acknowledgeMessage,
     setupRealtimeSubscription,
-    handleEvidenceUpload,
-    getCurrentLocation,
     fetchAssignments,
-    executeFieldAction,
     updateUnitLocation,
     updateLocationWithGPS,
     unitIncidents,

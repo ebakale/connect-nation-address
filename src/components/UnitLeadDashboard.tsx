@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
-  Crown, Users, MapPin, Radio, Activity, Clock, 
+  Crown, Users, MapPin, Radio, Clock, 
   AlertTriangle, CheckCircle, MessageSquare,
   Shield, Navigation
 } from 'lucide-react';
@@ -16,6 +16,10 @@ import { UnitStatusManager } from './UnitStatusManager';
 import { UnitMemberManager } from './UnitMemberManager';
 import { SendUnitMessageDialog } from './SendUnitMessageDialog';
 import { RequestBackupDialog } from './RequestBackupDialog';
+import { UnitSteps } from './UnitSteps';
+import IncidentDetailDialog from './IncidentDetailDialog';
+import { DetailPanel } from '@/components/staff/DetailPanel';
+import type { EmergencyIncident } from './incident-detail-dialog/types';
 
 interface UnitInfo {
   id: string;
@@ -41,15 +45,7 @@ interface UnitInfo {
   }>;
 }
 
-interface ActiveIncident {
-  id: string;
-  incident_number: string;
-  emergency_type: string;
-  priority_level: number;
-  status: string;
-  reported_at: string;
-  location_address?: string | null;
-}
+type ActiveIncident = Omit<EmergencyIncident, 'reporter_contact_info'>;
 
 interface UnitLeadDashboardProps {
   userUnit: UnitInfo;
@@ -60,9 +56,10 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
   const { user } = useAuth();
   const { t } = useTranslation('emergency');
   const [activeIncidents, setActiveIncidents] = useState<ActiveIncident[]>([]);
+  const [openIncident, setOpenIncident] = useState<string | null>(null);
+  const opened = activeIncidents.find((i) => i.id === openIncident) ?? null;
   const [unitStats, setUnitStats] = useState({
     totalMembers: 0,
-    availableMembers: 0,
     activeIncidents: 0,
     /** Minutes from dispatch to response; null when no incident has both */
     responseTime: null as number | null
@@ -81,26 +78,20 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
     if (!userUnit?.id) return;
     
     try {
-      setLoading(true);
       
       // Fetch active incidents assigned to this unit (by unit code)
       const { data: incidents, error: incidentsError } = await supabase
         .from('emergency_incidents')
         .select('*')
         .contains('assigned_units', [userUnit.unit_code])
-        .in('status', ['reported', 'dispatched', 'responding', 'responded']);
+        .in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
+        .order('priority_level', { ascending: true });
 
       if (incidentsError) throw incidentsError;
       setActiveIncidents(incidents || []);
 
       // Calculate unit stats
       const totalMembers = userUnit.emergency_unit_members?.length || 0;
-      
-      // For available members, assume members not currently assigned to active incidents are available
-      const busyMembers = incidents?.reduce((acc, incident) => {
-        return acc + (incident.assigned_units?.length || 0);
-      }, 0) || 0;
-      const availableMembers = Math.max(0, totalMembers - Math.min(busyMembers, totalMembers));
       
       // Calculate average response time from recent incidents
       const respondedIncidents = incidents?.filter(i => i.responded_at && i.dispatched_at) || [];
@@ -115,7 +106,6 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
 
       setUnitStats({
         totalMembers,
-        availableMembers,
         activeIncidents: incidents?.length || 0,
         responseTime: avgResponseTime === null ? null : Math.round(avgResponseTime)
       });
@@ -201,7 +191,9 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'available': return 'bg-green-500';
-      case 'dispatched': return 'bg-orange-500';
+      case 'dispatched':
+      case 'en_route': return 'bg-orange-500';
+      case 'on_scene':
       case 'busy': return 'bg-red-500';
       default: return 'bg-gray-500';
     }
@@ -242,7 +234,7 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
       </Card>
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
@@ -250,18 +242,6 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
               <div>
                 <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.teamMembers')}</p>
                 <p className="text-2xl font-bold">{unitStats.totalMembers}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-green-600" />
-              <div>
-                <p className="text-sm text-muted-foreground">{t('common:status.available')}</p>
-                <p className="text-2xl font-bold">{unitStats.availableMembers}</p>
               </div>
             </div>
           </CardContent>
@@ -336,6 +316,17 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
                           <span>{t('common:address')}: {sanitizeAddressDisplay(incident.location_address)}</span>
                         </div>
                       )}
+                      <div className="mt-3 space-y-2">
+                        <UnitSteps
+                          incident={incident}
+                          canMove={(code) => code === userUnit.unit_code}
+                          unitNames={{ [userUnit.unit_code]: userUnit.unit_name }}
+                          onChanged={() => { void fetchUnitData(); onRefresh?.(); }}
+                        />
+                        <Button variant="outline" className="w-full" onClick={() => setOpenIncident(incident.id)}>
+                          {t('unitSteps.details')}
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -348,13 +339,9 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
 
         {/* Team Management Tab */}
         <TabsContent value="team">
-          <UnitMemberManager 
-            unit={userUnit} 
+          <UnitMemberManager
+            unit={userUnit}
             onMessage={() => setTab('communications')}
-            onUpdate={() => {
-              fetchUnitData();
-              onRefresh?.();
-            }} 
           />
         </TabsContent>
 
@@ -471,6 +458,12 @@ export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, 
           </Card>
         </TabsContent>
       </Tabs>
+
+      {opened && (
+        <DetailPanel open onOpenChange={(open) => { if (!open) setOpenIncident(null); }} title={t('incidentDetailsTitle')}>
+          <IncidentDetailDialog incident={opened} onUpdate={() => { void fetchUnitData(); onRefresh?.(); }} stacked />
+        </DetailPanel>
+      )}
     </div>
   );
 };

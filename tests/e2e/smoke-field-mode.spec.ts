@@ -96,29 +96,44 @@ test.describe('Smoke: field mode', () => {
     await expect(nextCard(page).getByRole('link', { name: 'Open the delivery screen' })).toHaveAttribute('href', '/postal?tab=my-deliveries');
   });
 
-  test("an officer sees their unit's assignment and marks it on scene", async ({ page }) => {
+  test("an officer takes their unit's assignment step by step with one button", async ({ page, context }) => {
     await signInAs(page, ['police_operator'], {
       emergency_unit_members: [{ emergency_units: { id: 'unit-1', unit_code: 'U-07', unit_name: 'Patrol 7' } }],
+      // An ambulance is already there: this unit still has to set off
       emergency_incidents: [{
-        id: 'inc-1', incident_number: 'INC-0001', emergency_type: 'medical', priority_level: 1, status: 'dispatched',
+        id: 'inc-1', incident_number: 'INC-0001', emergency_type: 'medical', priority_level: 1, status: 'on_scene',
+        assigned_units: ['U-07', 'A-01'], unit_progress: { 'A-01': { on_scene: '2027-01-12T10:00:00Z' } },
         location_address: 'Calle de Argelia', location_latitude: 3.75, location_longitude: 8.78,
-        dispatcher_notes: 'Man collapsed outside the market', responded_at: null, resolved_at: null,
+        dispatcher_notes: 'Man collapsed outside the market', resolved_at: null,
       }],
       emergency_units: [],
-      emergency_incident_logs: [],
     }, { echoWrites: true });
+    // The update stays on the phone until the server confirms it
+    const steps: Record<string, unknown>[] = [];
+    await page.route('**/rest/v1/rpc/unit_step', async (route) => {
+      steps.push(route.request().postDataJSON());
+      await route.fulfill({ json: [{ applied: true, incident_status: 'on_scene', previous_status: 'on_scene' }] });
+    });
     await page.goto('/field');
     await expect(page.getByText('Patrol 7')).toBeVisible();
     await expect(nextCard(page)).toContainText('Assignment · P1');
     await expect(nextCard(page)).toContainText('Man collapsed outside the market');
+    await expect(nextCard(page)).toContainText('Dispatched');
 
-    const sent = page.waitForRequest((r) => r.method() === 'PATCH' && r.url().includes('/rest/v1/emergency_incidents'));
+    await context.setOffline(true);
+    await nextCard(page).getByRole('button', { name: 'On the way' }).click();
+    await expect(nextCard(page).getByRole('button', { name: 'On the way' })).toHaveCount(0);
     await nextCard(page).getByRole('button', { name: 'On scene' }).click();
-    expect((await sent).postDataJSON()).toMatchObject({ status: 'on_scene' });
+    // Finishing asks once, and the note is optional
+    await nextCard(page).getByRole('button', { name: 'Finished' }).click();
+    await page.getByRole('button', { name: 'Mark resolved' }).click();
+    await expect(page.getByRole('heading', { name: 'Today: 1 of 1 done' })).toBeVisible();
+    expect(steps).toHaveLength(0);
 
-    // Closing an incident asks what happened
-    await nextCard(page).getByRole('button', { name: 'Resolved' }).click();
-    await expect(page.getByRole('button', { name: 'Mark resolved' })).toBeDisabled();
+    await context.setOffline(false);
+    await expect.poll(() => steps.map((s) => s.p_step)).toEqual(['responding', 'on_scene', 'resolved']);
+    expect(steps[0]).toMatchObject({ p_incident: 'inc-1', p_unit: 'U-07' });
+    expect(steps[0].p_at).toBeTruthy();
   });
 
   test('staff without field work are pointed to the full menu', async ({ page }) => {

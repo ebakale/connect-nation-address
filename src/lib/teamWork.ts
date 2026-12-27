@@ -330,6 +330,9 @@ export const reassign = async (item: TeamItem, from: string, to: string, byUserI
     const unique = [...new Set(units.includes(to) ? units : [...units, to])];
     const { error: updateError } = await supabase.from('emergency_incidents').update({ assigned_units: unique }).eq('id', item.id);
     fail(updateError);
+    // Its crew hears of it; the move itself is saved either way
+    const { error: noticeError } = await supabase.functions.invoke('notify-unit-assignment', { body: { incidentId: item.id, unitCode: to } });
+    if (noticeError) console.error('Crew not warned:', to, noticeError);
     return;
   }
   if (item.kind === 'delivery') {

@@ -14,6 +14,7 @@ import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel'
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import { useDetailParam } from '@/hooks/useDetailParam';
 import { EMERGENCY_SERVICES, serviceOf } from '@/lib/emergencyServices';
+import { OUT_OF_SERVICE } from '@/lib/unitStatus';
 import { canonicalCity, samePlace } from '@/lib/places';
 import type { PoliceDashboardContext } from '@/pages/police-dashboard/usePoliceDashboard';
 import { Figure } from './Figure';
@@ -21,7 +22,6 @@ import { covers, minutesSince, useCentreUnits, useDispatchers } from './useCentr
 
 /** A call should have a unit on its way within these minutes */
 const TARGET_MINUTES = 5;
-const OUT_OF_SERVICE = ['offline', 'unavailable', 'maintenance', 'off_duty'];
 const ALL = 'all';
 
 export const NowSection = ({ police, cities }: { police: PoliceDashboardContext; cities: string[] | null }) => {

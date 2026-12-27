@@ -1,6 +1,6 @@
 // Types and constants.
 // Part of IncidentDetailDialog (../IncidentDetailDialog.tsx).
-
+import type { Json } from '@/integrations/supabase/types';
 
 export interface EmergencyIncident {
   id: string;
@@ -14,6 +14,8 @@ export interface EmergencyIncident {
   resolved_at?: string | null;
   assigned_operator_id?: string | null;
   assigned_units?: string[] | null;
+  /** When each unit took each step (src/lib/unitStatus.ts) */
+  unit_progress?: Json | null;
   dispatcher_notes?: string | null;
   /** Services that see and attend it, dangers to the crews (src/lib/emergencyServices.ts) */
   services?: string[] | null;

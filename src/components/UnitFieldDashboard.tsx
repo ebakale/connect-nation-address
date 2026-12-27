@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { supabase } from '@/integrations/supabase/client';
+import { updateUnit } from '@/lib/unitStatus';
 import { AlertTriangle, MapPin, MessageSquare, Settings } from 'lucide-react';
 import { UniversalLocationPicker } from './UniversalLocationPicker';
 import { findNearestUAC } from './unit-field-dashboard/utils';
@@ -13,8 +13,6 @@ import { IncidentsTab } from './unit-field-dashboard/IncidentsTab';
 import { MapTab } from './unit-field-dashboard/MapTab';
 import { OperationsTab } from './unit-field-dashboard/OperationsTab';
 import { CommunicationsTab } from './unit-field-dashboard/CommunicationsTab';
-import { FieldActionDialog } from './unit-field-dashboard/FieldActionDialog';
-import { EvidenceFilesCard } from './unit-field-dashboard/EvidenceFilesCard';
 import { IncidentHistoryCard } from './unit-field-dashboard/IncidentHistoryCard';
 import { IncidentDetailsDialog } from './unit-field-dashboard/IncidentDetailsDialog';
 
@@ -96,16 +94,15 @@ export const UnitFieldDashboard: React.FC<UnitFieldDashboardProps> = (props) => 
         onConfirm={async (lat, lng) => {
           if (!unitInfo) return;
           const desc = `Manual: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-          const { error } = await supabase
-            .from('emergency_units')
-            .update({
+          try {
+            await updateUnit(unitInfo.id, {
               current_location: desc,
               location_latitude: lat,
               location_longitude: lng,
               location_updated_at: new Date().toISOString(),
-            })
-            .eq('id', unitInfo.id);
-          if (error) {
+            });
+          } catch (error) {
+            console.error('Error saving the unit position:', error);
             toast({ title: t('fieldDashboard.errorTitle'), description: t('fieldDashboard.failedToSaveManualLocation'), variant: 'destructive' });
             return;
           }
@@ -117,11 +114,6 @@ export const UnitFieldDashboard: React.FC<UnitFieldDashboardProps> = (props) => 
         }}
       />
 
-
-      <FieldActionDialog field={field} />
-
-      {/* Evidence Files */}
-      <EvidenceFilesCard field={field} />
 
       {/* Incident History */}
       <IncidentHistoryCard field={field} />

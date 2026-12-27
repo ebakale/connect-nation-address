@@ -36,8 +36,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   // What the caller said, their contact and position, read through decrypt-incident-data
   const sensitive = useIncidentSensitiveData([incident])[incident.id];
   const [userUnits, setUserUnits] = useState<string[]>([]);
-  const [dispatchingUnit, setDispatchingUnit] = useState('');
-  const [availableOfficers, setAvailableOfficers] = useState<{id: string, label: string, coverage_city?: string}[]>([]);
   const [availableOperators, setAvailableOperators] = useState<{id: string, name: string, role: string}[]>([]);
   // Who called, as far as this person may know: dispatchers always, the services
   // attending while the incident is open (decrypt-incident-data decides)
@@ -58,46 +56,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
       showRoute({ lat: Number(incident.location_latitude), lng: Number(incident.location_longitude), title: incident.incident_number });
     }
   };
-
-  // Fetch available emergency units for dispatch
-  const fetchAvailableOfficers = async () => {
-    try {
-      // Get available emergency units, filtered by incident city when available
-      let query = supabase
-        .from('emergency_units')
-        .select(`
-          id,
-          unit_code,
-          unit_name,
-          unit_type,
-          status,
-          coverage_city,
-          emergency_unit_members(officer_id)
-        `)
-        .eq('status', 'available');
-
-      if (incident.city) {
-        query = query.eq('coverage_city', incident.city);
-      }
-
-      const { data: units, error: unitsError } = await query;
-      if (unitsError) throw unitsError;
-
-      const unitOptions = (units || []).map((unit: any) => {
-        const memberCount = unit.emergency_unit_members?.length || 0;
-        return {
-          id: unit.id,
-          label: `${unit.unit_code} - ${unit.unit_name} (${String(unit.unit_type).toUpperCase()}) - ${memberCount} officers`,
-          coverage_city: unit.coverage_city || undefined,
-        };
-      });
-
-      setAvailableOfficers(unitOptions);
-    } catch (error) {
-      console.error('Error fetching units:', error);
-    }
-  };
-
 
   // Fetch available operators via edge function (scope-aware)
   const fetchAvailableOperators = async () => {
@@ -277,10 +235,13 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
 
   useEffect(() => {
     loadIncidentLogs();
-    fetchAvailableOfficers();
     fetchAvailableOperators();
-    loadUserUnits();
   }, [incident.id, user?.id]);
+
+  // The person's role may load after the incident opens
+  useEffect(() => {
+    void loadUserUnits();
+  }, [user?.id, isPoliceOperator]);
 
   useEffect(() => {
     if (incident.assigned_operator_id) {
@@ -312,72 +273,33 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
         setIsEditing(false);
         return;
       }
+      const save = async (action: string, data: object) => {
+        const { error } = await supabase.functions.invoke('police-incident-actions', { body: { action, incidentId: incident.id, data } });
+        if (error) throw error;
+      };
       // Update status if changed
       if (editData.status !== incident.status) {
-        const { error } = await supabase.functions.invoke('police-incident-actions', {
-          body: {
-            action: 'updateStatus',
-            incidentId: incident.id,
-            data: {
-              status: editData.status,
-              oldStatus: incident.status
-            }
-          }
-        });
-        if (error) throw error;
+        await save('updateStatus', { status: editData.status, oldStatus: incident.status });
       }
 
       // Update priority if changed
       if (editData.priority_level !== incident.priority_level) {
-        await supabase.functions.invoke('police-incident-actions', {
-          body: {
-            action: 'updatePriority',
-            incidentId: incident.id,
-            data: {
-              priority: editData.priority_level,
-              oldPriority: incident.priority_level
-            }
-          }
-        });
+        await save('updatePriority', { priority: editData.priority_level, oldPriority: incident.priority_level });
       }
 
       // Update notes if changed
-      if (editData.dispatcher_notes !== incident.dispatcher_notes) {
-        await supabase.functions.invoke('police-incident-actions', {
-          body: {
-            action: 'addNote',
-            incidentId: incident.id,
-            data: {
-              notes: editData.dispatcher_notes
-            }
-          }
-        });
+      if (editData.dispatcher_notes !== (incident.dispatcher_notes || '')) {
+        await save('addNote', { notes: editData.dispatcher_notes });
       }
 
       // Update operator assignment if changed
-      if (editData.assigned_operator_id !== incident.assigned_operator_id) {
-        await supabase.functions.invoke('police-incident-actions', {
-          body: {
-            action: 'assignOperator',
-            incidentId: incident.id,
-            data: {
-              operatorId: editData.assigned_operator_id || null
-            }
-          }
-        });
+      if (editData.assigned_operator_id !== (incident.assigned_operator_id || '')) {
+        await save('assignOperator', { operatorId: editData.assigned_operator_id || null });
       }
 
       // Update units if changed
-      if (JSON.stringify(editData.assigned_units) !== JSON.stringify(incident.assigned_units)) {
-        await supabase.functions.invoke('police-incident-actions', {
-          body: {
-            action: 'assignUnits',
-            incidentId: incident.id,
-            data: {
-              units: editData.assigned_units
-            }
-          }
-        });
+      if (JSON.stringify(editData.assigned_units) !== JSON.stringify(incident.assigned_units || [])) {
+        await save('assignUnits', { units: editData.assigned_units });
       }
 
       toast.success(t('incidentDetails.incidentUpdatedSuccessfully'));
@@ -386,34 +308,8 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
       loadIncidentLogs();
     } catch (error) {
       console.error('Error updating incident:', error);
-      toast.error(t('incidentDetails.failedToUpdateIncident'));
-    }
-  };
-
-  const handleMarkComplete = async () => {
-    try {
-      if (isResolved) {
-        toast.error(t('incidentDetails.incidentAlreadyResolved'));
-        return;
-      }
-      const { error } = await supabase.functions.invoke('police-incident-actions', {
-        body: {
-          action: 'markComplete',
-          incidentId: incident.id,
-          data: {
-            notes: 'Incident marked as complete by operator'
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      toast.success(t('incidentDetails.incidentMarkedComplete'));
-      onUpdate?.();
-      loadIncidentLogs();
-    } catch (error) {
-      console.error('Error marking incident complete:', error);
-      toast.error(i18n.t('common:notices.incidentCompleteFailed'));
+      const reason = await functionErrorMessage(error);
+      toast.error(t('incidentDetails.failedToUpdateIncident'), reason ? { description: reason } : undefined);
     }
   };
 
@@ -434,96 +330,16 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     });
   };
 
-  const handleDispatchIncident = async () => {
-    if (!dispatchingUnit.trim()) {
-      toast.error(i18n.t('common:notices.pickUnit'));
-      return;
-    }
-    if (incident.status === 'resolved' || incident.status === 'closed') {
-      toast.error(i18n.t('common:notices.dispatchClosed'));
-      return;
-    }
-
-    try {
-      // Get unit information
-      const { data: unitData, error: unitError } = await supabase
-        .from('emergency_units')
-        .select('unit_code, unit_name')
-        .eq('id', dispatchingUnit)
-        .single();
-
-      if (unitError) throw unitError;
-
-      const currentUnits = incident?.assigned_units || [];
-      
-      // Add the unit code to assigned units (avoid duplicates)
-      const unitCode = unitData.unit_code;
-      const newUnits = currentUnits.includes(unitCode) 
-        ? currentUnits 
-        : [...currentUnits, unitCode];
-
-      // Use the police-incident-actions edge function for consistent logging
-      const { error } = await supabase.functions.invoke('police-incident-actions', {
-        body: {
-          action: 'assignUnits',
-          incidentId: incident.id,
-          data: {
-            units: newUnits,
-            unitName: unitData.unit_name,
-            unitCode: unitCode
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      // Send notification to assigned unit
-      await supabase.functions.invoke('notify-unit-assignment', {
-        body: {
-          incidentId: incident.id,
-          unitCode: unitCode,
-          unitName: unitData.unit_name,
-          incidentNumber: incident?.incident_number,
-          emergencyType: incident?.emergency_type,
-          priority: incident?.priority_level,
-          location: incident?.location_address || `${incident?.location_latitude}, ${incident?.location_longitude}`
-        }
-      });
-
-      // Also update operator assignment and status if needed
-      await supabase
-        .from('emergency_incidents')
-        .update({
-          assigned_operator_id: user?.id,
-          status: incident?.status === 'reported' ? 'dispatched' : incident?.status,
-          dispatched_at: incident?.status === 'reported' ? new Date().toISOString() : incident?.dispatched_at
-        })
-        .eq('id', incident.id);
-
-      toast.success(i18n.t('common:notices.unitDispatched', { name: unitData.unit_name, code: unitCode }));
-      setDispatchingUnit('');
-      
-      // Trigger refresh of incident data
-      if (onUpdate) {
-        onUpdate();
-      }
-    } catch (error) {
-      console.error('Error assigning incident:', error);
-      // Say why, when the server said
-      const reason = await functionErrorMessage(error);
-      toast.error(t('incidentDetails.failedToAssignIncident'), reason ? { description: reason } : undefined);
-    }
-  };
   // Permission checks - restrict modifications for resolved incidents
   const isResolved = incident.status === 'resolved' || incident.status === 'closed';
   // Working the incident is for dispatchers and officers; supervisors oversee it
   // (notes, reopening) and reassign units from My work (src/lib/workRoles.ts)
   const canEdit = isPoliceDispatcher && !isResolved;
-  const canComplete = isPoliceOperator && !isResolved;
   const canAssignUnits = isPoliceDispatcher && !isResolved; // Only dispatchers can assign/reassign units to active incidents
   const canAddNotes = isServiceSupervisor || isPoliceDispatcher || isPoliceOperator; // Notes allowed on all incidents
   const canRequestBackup = isPoliceOperator && !isResolved;
-  const canUpdateStatus = (isPoliceDispatcher || isPoliceOperator) && !isResolved; // Unit members can update status of their assigned incidents
+  // Crews move their unit step by step (UnitSteps); the status by hand is for dispatchers
+  const canUpdateStatus = isPoliceDispatcher && !isResolved;
   const canReopenIncident = isServiceSupervisor && isResolved; // Only a service's supervisors reopen, not the centre manager
   // Evidence stays with the service that gathered it: neither dispatchers nor the centre manager see it
   const canSeeEvidence = isAdmin || emergencyServices.length > 0;
@@ -617,6 +433,7 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
 
   return {
     user,
+    isAdmin,
     isPoliceSupervisor,
     isPoliceDispatcher,
     isPoliceOperator,
@@ -642,10 +459,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     sensitive,
     userUnits,
     setUserUnits,
-    dispatchingUnit,
-    setDispatchingUnit,
-    availableOfficers,
-    setAvailableOfficers,
     availableOperators,
     setAvailableOperators,
     newNote,
@@ -659,7 +472,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     evidenceRefresh,
     setEvidenceRefresh,
     handleNavigate,
-    fetchAvailableOfficers,
     fetchAvailableOperators,
     reassignDispatcher,
     loadUserUnits,
@@ -669,13 +481,10 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     loadIncidentLogs,
     handleEdit,
     handleSave,
-    handleMarkComplete,
     addUnit,
     removeUnit,
-    handleDispatchIncident,
     isResolved,
     canEdit,
-    canComplete,
     canAssignUnits,
     canAddNotes,
     canRequestBackup,

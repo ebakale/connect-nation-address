@@ -19,10 +19,8 @@ export const IncidentDetailsDialog = ({ field }: { field: UnitFieldDashboardCont
             </DialogHeader>
             <IncidentDetailDialog
               incident={selectedIncident}
-              onUpdate={() => {
-                fetchAssignments();
-                setSelectedIncident(null);
-              }}
+              // Stays open: the next step comes right after
+              onUpdate={() => void fetchAssignments()}
             />
           </DialogContent>
         </Dialog>

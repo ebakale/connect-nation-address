@@ -6,6 +6,12 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+const TYPES: Record<string, string> = {
+  police: 'Policía', fire: 'Incendio', medical: 'Emergencia médica', accident: 'Accidente', assault: 'Agresión',
+  theft: 'Robo', burglary: 'Allanamiento', domestic_violence: 'Violencia doméstica', disturbance: 'Disturbio',
+  suspicious_activity: 'Actividad sospechosa', rescue: 'Rescate', natural_disaster: 'Desastre natural', other: 'Otra emergencia',
+};
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
@@ -15,150 +21,78 @@ serve(async (req) => {
     const caller = await requireCaller(req, ['admin', 'police_operator', 'police_dispatcher', 'police_supervisor'], { allowInternal: true });
     if (caller instanceof Response) return caller;
 
+    // The service key: the crew's phones and notices are not the caller's to read or write
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_ANON_KEY') ?? ''
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      { auth: { autoRefreshToken: false, persistSession: false } },
     );
+    const { incidentId, unitCode } = await req.json();
 
-    const { incidentId, unitCode, unitName, incidentNumber, emergencyType, priority, location } = await req.json();
+    const [{ data: incident, error: incidentError }, { data: unit, error: unitError }] = await Promise.all([
+      supabase.from('emergency_incidents')
+        .select('id, incident_number, emergency_type, priority_level, assigned_units, incident_uac, incident_unit, street, city')
+        .eq('id', incidentId).single(),
+      supabase.from('emergency_units')
+        .select('id, unit_code, unit_name, emergency_unit_members(officer_id)')
+        .eq('unit_code', unitCode).single(),
+    ]);
+    if (incidentError) throw incidentError;
+    if (unitError) throw unitError;
+    const sent: string[] = incident.assigned_units ?? [];
+    if (!sent.includes(unit.unit_code) && !sent.includes(unit.id)) throw new Error('This unit was not sent to the incident');
 
-    console.log(`Sending notification for incident ${incidentNumber} to unit ${unitCode}`);
+    const officers = (unit.emergency_unit_members ?? []).map((m: { officer_id: string }) => m.officer_id);
+    const { data: crew, error: crewError } = officers.length
+      ? await supabase.from('profiles').select('user_id, phone').in('user_id', officers)
+      : { data: [], error: null };
+    if (crewError) throw crewError;
 
-    // Get unit members for notification
-    const { data: unitMembers, error: membersError } = await supabase
-      .from('emergency_units')
-      .select(`
-        unit_code,
-        emergency_unit_members(
-          officer_id,
-          profiles(
-            user_id,
-            full_name,
-            phone,
-            email
-          )
-        )
-      `)
-      .eq('unit_code', unitCode)
-      .single();
+    const place = [incident.incident_uac, incident.incident_unit, incident.street, incident.city].filter(Boolean).join(', ');
+    const type = TYPES[incident.emergency_type] ?? incident.emergency_type.replace(/_/g, ' ');
+    const message = [
+      `${unit.unit_code}: acuda a ${incident.incident_number}`,
+      `${type} · Prioridad ${incident.priority_level}`,
+      place,
+    ].filter(Boolean).join('\n');
 
-    if (membersError) {
-      console.error('Error fetching unit members:', membersError);
-      throw membersError;
+    // Each member is told in the app, and by SMS when they have a phone
+    let recipients = 0;
+    if (officers.length) {
+      const { error: noticeError } = await supabase.from('emergency_notifications').insert(officers.map((user_id: string) => ({
+        user_id,
+        incident_id: incident.id,
+        title: `Nueva emergencia · ${incident.incident_number}`,
+        message,
+        type: 'unit_assignment',
+        priority_level: incident.priority_level,
+        read: false,
+        metadata: { unit_code: unit.unit_code, unit_name: unit.unit_name, incident_number: incident.incident_number, emergency_type: incident.emergency_type },
+      })));
+      if (noticeError) console.error('Error creating notifications:', noticeError);
+      else recipients = officers.length;
+    }
+    const phones = (crew ?? []).map((p: { phone: string | null }) => p.phone).filter(Boolean);
+    if (phones.length) {
+      const { error: smsError } = await supabase.from('sms_fallback_queue').insert(phones.map((phone_number: string) => ({
+        phone_number, message_content: message, priority: incident.priority_level, status: 'pending',
+      })));
+      if (smsError) console.error('Error queuing SMS:', smsError);
     }
 
-    console.log(`Found ${unitMembers?.emergency_unit_members?.length || 0} members for unit ${unitCode}`);
-
-    // Prepare notification message
-    const message = `🚨 EMERGENCY DISPATCH
-Unit: ${unitCode} (${unitName})
-Incident: ${incidentNumber}
-Type: ${emergencyType.toUpperCase()}
-Priority: ${priority}
-Location: ${location}
-Time: ${new Date().toLocaleString()}
-
-Please respond immediately.`;
-
-    const notifications = [];
-
-    // Send notifications to all unit members
-    if (unitMembers?.emergency_unit_members) {
-      for (const member of unitMembers.emergency_unit_members) {
-        const rawProfile: any = (member as any).profiles;
-        const profile: any = Array.isArray(rawProfile) ? rawProfile[0] : rawProfile;
-        if (!profile) continue;
-
-        const fullName = (profile?.full_name as string) || 'Unknown';
-        const userId = profile?.user_id as string | undefined;
-        const phone = profile?.phone as string | null | undefined;
-        const email = profile?.email as string | null | undefined;
-
-        console.log(`Preparing notification for officer ${fullName}`);
-
-        // Create in-app notification
-        if (userId) {
-          const { error: notificationError } = await supabase
-            .from('emergency_notifications')
-            .insert({
-              user_id: userId,
-              incident_id: incidentId,
-              title: `Emergency Dispatch - ${incidentNumber}`,
-              message: message,
-              type: 'unit_assignment',
-              priority_level: priority,
-              read: false,
-              metadata: {
-                unit_code: unitCode,
-                unit_name: unitName,
-                incident_number: incidentNumber,
-                emergency_type: emergencyType
-              }
-            });
-
-          if (notificationError) {
-            console.error('Error creating notification:', notificationError);
-          } else {
-            console.log(`In-app notification created for ${fullName}`);
-          }
-        }
-
-        // Add SMS notification to queue if phone number exists
-        if (phone) {
-          console.log(`Adding SMS to queue for ${phone}`);
-          
-          const { error: smsError } = await supabase
-            .from('sms_fallback_queue')
-            .insert({
-              phone_number: phone,
-              message_content: message,
-              priority: priority,
-              location_data: location,
-              status: 'pending'
-            });
-
-          if (smsError) {
-            console.error('Error queuing SMS:', smsError);
-          } else {
-            console.log(`SMS queued for ${phone}`);
-          }
-        }
-
-        notifications.push({
-          officer: fullName,
-          phone: phone || null,
-          email: email || null,
-          notified: true
-        });
-      }
-    }
-
-    // Log the notification event
-    await supabase
-      .from('emergency_incident_logs')
-      .insert({
-        incident_id: incidentId,
-        user_id: 'system',
+    // How many were told, not who or on which phone
+    if (caller.userId) {
+      const { error: logError } = await supabase.from('emergency_incident_logs').insert({
+        incident_id: incident.id,
+        user_id: caller.userId,
         action: 'notification_sent',
-        details: {
-          unit_code: unitCode,
-          unit_name: unitName,
-          notification_count: notifications.length,
-          notification_methods: ['in_app', 'sms'],
-          recipients: notifications,
-          timestamp: new Date().toISOString()
-        }
+        details: { unit_code: unit.unit_code, unit_name: unit.unit_name, notification_count: recipients, timestamp: new Date().toISOString() },
       });
-
-    console.log(`Notifications sent successfully. Total recipients: ${notifications.length}`);
+      if (logError) console.error('Error logging the notification:', logError);
+    }
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
-        message: 'Notifications sent successfully',
-        recipients: notifications.length,
-        details: notifications
-      }),
+      JSON.stringify({ success: true, recipients }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { updateUnit as saveUnit } from '@/lib/unitStatus';
 import i18n from '@/i18n/config';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -231,12 +232,7 @@ const UnitManagement: React.FC = () => {
     if (!selectedUnit) return;
 
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update(unitForm)
-        .eq('id', selectedUnit.id);
-
-      if (error) throw error;
+      await saveUnit(selectedUnit.id, unitForm);
 
       toast.success(t('emergency:responseServices.unitUpdated'));
       setShowEditDialog(false);
@@ -315,12 +311,7 @@ const UnitManagement: React.FC = () => {
 
   const updateUnitStatus = async (unitId: string, newStatus: string) => {
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({ status: newStatus })
-        .eq('id', unitId);
-
-      if (error) throw error;
+      await saveUnit(unitId, { status: newStatus });
 
       toast.success(i18n.t('common:notices.unitStatusSaved'));
       fetchUnits();

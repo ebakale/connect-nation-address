@@ -7,7 +7,9 @@ import { AlertTriangle, MapPin, ArrowRight } from 'lucide-react';
 import type { UnitFieldDashboardContext } from './useUnitFieldDashboard';
 
 export const IncidentsTab = ({ field }: { field: UnitFieldDashboardContext }) => {
-  const { assignments, setSelectedIncident, t } = field;
+  const { setSelectedIncident, t } = field;
+  // Finished ones are in the history
+  const assignments = field.assignments.filter((i) => !['resolved', 'closed'].includes(i.status));
   return (
     <TabsContent value="incidents" className="space-y-4">
       <Card>
@@ -60,7 +62,7 @@ export const IncidentsTab = ({ field }: { field: UnitFieldDashboardContext }) =>
               ))}
             </div>
           ) : (
-            <p className="text-muted-foreground text-center py-8">No active assignments</p>
+            <p className="text-muted-foreground text-center py-8">{t('emergency:unitLeadDashboard.noActiveIncidents')}</p>
           )}
         </CardContent>
       </Card>

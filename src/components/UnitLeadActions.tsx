@@ -38,7 +38,6 @@ export const UnitLeadActions: React.FC<UnitLeadActionsProps> = ({ onOpenUnitDash
           <p className="font-medium mb-1">{t('unitLeadActions.privileges')}:</p>
           <ul className="space-y-1">
             <li>• {t('unitLeadActions.manageStatus')}</li>
-            <li>• {t('unitLeadActions.assignTasks')}</li>
             <li>• {t('unitLeadActions.coordinateResponses')}</li>
             <li>• {t('unitLeadActions.accessPerformanceData')}</li>
           </ul>

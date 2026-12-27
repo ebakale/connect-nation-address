@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState, useEffect, useMemo } from "react";
 import { 
@@ -74,9 +73,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   const { t } = useTranslation(['common', 'emergency']);
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [priorityFilter, setPriorityFilter] = useState<string>('all');
-  const [assignDialog, setAssignDialog] = useState<string | null>(null);
-  const [dispatchingUnit, setDispatchingUnit] = useState('');
-  const [availableOfficers, setAvailableOfficers] = useState<{id: string, label: string, coverage_city?: string}[]>([]);
   const [unitNames, setUnitNames] = useState<Record<string, string>>({});
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(5);
@@ -91,40 +87,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   
   // Pagination constants
   const incidentsPerPage = 5;
-
-  // Fetch available emergency units for assignment
-  const fetchAvailableOfficers = async () => {
-    try {
-      // Get emergency units (available ones)
-      const { data: units, error: unitsError } = await supabase
-        .from('emergency_units')
-        .select(`
-          id,
-          unit_code,
-          unit_name,
-          unit_type,
-          status,
-          coverage_city,
-          emergency_unit_members(officer_id)
-        `)
-        .eq('status', 'available');
-
-      if (unitsError) throw unitsError;
-
-      const unitOptions = (units || []).map((unit: any) => {
-        const memberCount = unit.emergency_unit_members?.length || 0;
-        return {
-          id: unit.id,
-          label: `${unit.unit_code} - ${unit.unit_name} (${String(unit.unit_type).toUpperCase()}) - ${memberCount} officers`,
-          coverage_city: unit.coverage_city || undefined,
-        };
-      });
-
-      setAvailableOfficers(unitOptions);
-    } catch (error) {
-      console.error('Error fetching units:', error);
-    }
-  };
 
   // Fetch unit names for display
   const fetchUnitNames = async () => {
@@ -147,7 +109,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
   };
 
   useEffect(() => {
-    fetchAvailableOfficers();
     fetchUnitNames();
   }, [incidents]);
 
@@ -173,88 +134,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
     }
   };
 
-
-  const handleDispatchIncident = async (incidentId: string) => {
-    if (!dispatchingUnit.trim()) {
-      toast.error(t('emergency:pleaseSelectUnitToDispatch'));
-      return;
-    }
-
-    try {
-      // Get unit information
-      const { data: unitData, error: unitError } = await supabase
-        .from('emergency_units')
-        .select('unit_code, unit_name')
-        .eq('id', dispatchingUnit)
-        .single();
-
-      if (unitError) throw unitError;
-
-      const incident = incidents.find(i => i.id === incidentId);
-      if (incident?.status === 'resolved' || incident?.status === 'closed') {
-        toast.error(t('emergency:cannotDispatchToResolvedIncident'));
-        setAssignDialog(null);
-        return;
-      }
-      const currentUnits = incident?.assigned_units || [];
-      
-      // Add the unit code to assigned units (avoid duplicates)
-      const unitCode = unitData.unit_code;
-      const newUnits = currentUnits.includes(unitCode) 
-        ? currentUnits 
-        : [...currentUnits, unitCode];
-
-      // Use the police-incident-actions edge function for consistent logging
-      const { error } = await supabase.functions.invoke('police-incident-actions', {
-        body: {
-          action: 'assignUnits',
-          incidentId: incidentId,
-          data: {
-            units: newUnits,
-            unitName: unitData.unit_name,
-            unitCode: unitCode
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      // Send notification to assigned unit
-      await supabase.functions.invoke('notify-unit-assignment', {
-        body: {
-          incidentId: incidentId,
-          unitCode: unitCode,
-          unitName: unitData.unit_name,
-          incidentNumber: incident?.incident_number,
-          emergencyType: incident?.emergency_type,
-          priority: incident?.priority_level,
-          location: incident?.location_address || `${incident?.location_latitude}, ${incident?.location_longitude}`
-        }
-      });
-
-      // Also update operator assignment and status if needed
-      await supabase
-        .from('emergency_incidents')
-        .update({
-          assigned_operator_id: user?.id,
-          status: incident?.status === 'reported' ? 'dispatched' : incident?.status,
-          dispatched_at: incident?.status === 'reported' ? new Date().toISOString() : incident?.dispatched_at
-        })
-        .eq('id', incidentId);
-
-      toast.success(t('emergency:unitDispatchedToIncident', { unitName: unitData.unit_name, unitCode: unitCode }));
-      setAssignDialog(null);
-      setDispatchingUnit('');
-      
-      // Trigger refresh of incident data
-      if (onUpdate) {
-        onUpdate();
-      }
-    } catch (error) {
-      console.error('Error assigning incident:', error);
-      toast.error(t('emergency:failedToAssignIncident'));
-    }
-  };
 
   const filteredIncidents = incidents.filter(incident => {
     if (statusFilter !== 'all' && incident.status !== statusFilter) return false;
@@ -491,48 +370,6 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
       )}
 
       {/* Assignment Dialog */}
-      <Dialog open={!!assignDialog} onOpenChange={() => setAssignDialog(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('emergency:incidentList.dispatchUnitToIncident')}</DialogTitle>
-            <DialogDescription>
-              {t('emergency:incidentList.selectAvailableUnitToDispatch')}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            <Select value={dispatchingUnit} onValueChange={setDispatchingUnit}>
-              <SelectTrigger>
-                <SelectValue placeholder={t('emergency:incidentList.selectAUnit')} />
-              </SelectTrigger>
-              <SelectContent className="bg-background z-50">
-                {availableOfficers
-                  .filter((officer) => {
-                    const inc = incidents.find((i) => i.id === assignDialog);
-                    if (!inc || !inc.city) return true;
-                    return officer.coverage_city === inc.city;
-                  })
-                  .map((officer) => (
-                    <SelectItem key={officer.id} value={officer.id}>
-                      {officer.label}
-                    </SelectItem>
-                  ))}
-              </SelectContent>
-            </Select>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setAssignDialog(null)}>
-                {t('emergency:incidentList.cancel')}
-              </Button>
-              <Button 
-                onClick={() => assignDialog && handleDispatchIncident(assignDialog)}
-                disabled={!dispatchingUnit}
-              >
-                {t('emergency:incidentList.dispatchUnit')}
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
       {/* The open incident, beside the list */}
       {openIncident && (
         <DetailPanel
@@ -542,10 +379,8 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
         >
           <IncidentDetailDialog
             incident={openIncident}
-            onUpdate={() => {
-              onUpdate?.();
-              detail.close();
-            }}
+            // Stays open: the next step comes right after
+            onUpdate={onUpdate}
             isResolvedView={isResolvedIncidents}
             hideResolvedOption={!isResolvedIncidents}
             stacked

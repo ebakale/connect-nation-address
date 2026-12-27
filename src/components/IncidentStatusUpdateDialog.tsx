@@ -28,7 +28,7 @@ interface IncidentStatusUpdateDialogProps {
 }
 
 // Labels and descriptions come from emergency:statusDialog.status.<value> / .help.<value>
-const STATUS_VALUES = ['reported', 'dispatched', 'en_route', 'on_scene', 'investigating', 'resolved', 'closed'] as const;
+const STATUS_VALUES = ['reported', 'dispatched', 'responding', 'on_scene', 'resolved', 'closed'] as const;
 const statusLabel = (value: string) => i18n.t(`emergency:statusDialog.status.${value}`, value.replace('_', ' '));
 
 export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProps> = ({
@@ -61,15 +61,6 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
       toast({
         title: i18n.t('common:notices.noChangeTitle'),
         description: i18n.t('common:notices.noChange'),
-        variant: 'destructive'
-      });
-      return;
-    }
-
-    if (!message.trim()) {
-      toast({
-        title: i18n.t('common:notices.noteNeededTitle'),
-        description: i18n.t('common:notices.noteNeeded'),
         variant: 'destructive'
       });
       return;
@@ -235,7 +226,7 @@ export const IncidentStatusUpdateDialog: React.FC<IncidentStatusUpdateDialogProp
                 className="resize-none"
               />
               <p className="text-xs text-muted-foreground">
-                This message will be logged and visible to dispatch and supervisors.
+                {t('emergency:statusDialog.noteHint')}
               </p>
             </div>
           )}

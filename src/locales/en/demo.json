@@ -754,7 +754,7 @@
           "notes": "CRITICAL: Explain this broadcasts to ALL police staff immediately."
         },
         "16": {
-          "action": "Incident resolved: Miguel clicks \"Mark Complete\"",
+          "action": "Incident resolved: Miguel presses \"Finished\"",
           "screen": "Resolution dialog with notes field",
           "notes": "Show incident closure workflow."
         }

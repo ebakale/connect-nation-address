@@ -2025,6 +2025,7 @@ export type Database = {
         Row: {
           backup_service: string | null
           hazards: string[]
+          unit_progress: Json
           attended_services: string[]
           services: string[]
           incident_unit: string | null
@@ -2082,6 +2083,7 @@ export type Database = {
         Insert: {
           backup_service?: string | null
           hazards?: string[]
+          unit_progress?: Json
           attended_services?: string[]
           services?: string[]
           incident_unit?: string | null
@@ -2138,6 +2140,7 @@ export type Database = {
         Update: {
           backup_service?: string | null
           hazards?: string[]
+          unit_progress?: Json
           attended_services?: string[]
           services?: string[]
           incident_unit?: string | null
@@ -5137,6 +5140,10 @@ export type Database = {
       duty_heartbeat: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Tables"]["emergency_operator_sessions"]["Row"][]
+      }
+      unit_step: {
+        Args: { p_incident: string; p_unit: string; p_step: string; p_note?: string | null; p_at?: string }
+        Returns: { applied: boolean; incident_status: string; previous_status: string }[]
       }
       officer_alert: {
         Args: { p_latitude?: number | null; p_longitude?: number | null; p_title?: string | null }

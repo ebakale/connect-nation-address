@@ -1,17 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import { 
   Users, Crown, Shield, Award, Star, User, 
-  MessageSquare, Settings, Activity, 
+  MessageSquare, Activity, 
   Phone, Mail} from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 
 interface UnitInfo {
@@ -34,22 +27,12 @@ interface UnitInfo {
 
 interface UnitMemberManagerProps {
   unit: UnitInfo;
-  onUpdate: () => void;
   /** Opens the unit's messages (the Communications tab of the unit lead's page) */
   onMessage?: () => void;
 }
 
-export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUpdate, onMessage }) => {
-  const { user } = useAuth();
+export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onMessage }) => {
   const { t } = useTranslation('emergency');
-  const [selectedMember, setSelectedMember] = useState<any>(null);
-  const [isAssignmentDialogOpen, setIsAssignmentDialogOpen] = useState(false);
-  const [assignmentData, setAssignmentData] = useState({
-    task: '',
-    notes: '',
-    priority: 'normal'
-  });
-
   const getRoleIcon = (role: string, isLead: boolean) => {
     if (isLead) {
       return <Crown className="h-4 w-4 text-yellow-600" />;
@@ -74,35 +57,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
     }
   };
 
-  const updateMemberStatus = async (memberId: string, status: string) => {
-    try {
-      // This would typically update a member status table
-      // For now, we'll show a success message
-      toast.success(t('unitMemberManager.officerStatusUpdated', { status }));
-      onUpdate();
-    } catch (error) {
-      console.error('Error updating member status:', error);
-      toast.error(t('unitMemberManager.failedToUpdateStatus'));
-    }
-  };
-
-  const assignTask = async () => {
-    if (!selectedMember || !assignmentData.task) return;
-
-    try {
-      // In a real implementation, this would create a task assignment record
-      toast.success(t('unitMemberManager.taskAssigned', { name: selectedMember.profiles.full_name }));
-      
-      setIsAssignmentDialogOpen(false);
-      setAssignmentData({ task: '', notes: '', priority: 'normal' });
-      setSelectedMember(null);
-      onUpdate();
-    } catch (error) {
-      console.error('Error assigning task:', error);
-      toast.error(t('unitMemberManager.failedToAssignTask'));
-    }
-  };
-
   return (
     <div className="space-y-6">
       <Card>
@@ -118,7 +72,7 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
         <CardContent>
           <div className="space-y-4">
             {unit.emergency_unit_members && unit.emergency_unit_members.length > 0 ? (
-              unit.emergency_unit_members
+              [...unit.emergency_unit_members]
                 .sort((a, b) => {
                   // Sort: lead first, then by role priority
                   if (a.is_lead && !b.is_lead) return -1;
@@ -149,7 +103,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {/* Status Indicator */}
                       {/* Quick Actions */}
                       <div className="flex gap-1">
                         {onMessage && (
@@ -164,75 +117,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
                           </Button>
                         )}
                         
-                        <Dialog open={isAssignmentDialogOpen && selectedMember?.id === member.id}
-                                onOpenChange={(open) => {
-                                  setIsAssignmentDialogOpen(open);
-                                  if (open) setSelectedMember(member);
-                                }}>
-                          <DialogTrigger asChild>
-                            <Button variant="ghost" size="sm">
-                              <Settings className="h-4 w-4" />
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent>
-                            <DialogHeader>
-                              <DialogTitle>{t('unitMemberManager.assignTask', { name: member.profiles.full_name })}</DialogTitle>
-                            </DialogHeader>
-                            <div className="space-y-4">
-                              <div>
-                                <Label>{t('unitMemberManager.taskAssignment')}</Label>
-                                <Textarea
-                                  placeholder={t('unitMemberManager.taskPlaceholder')}
-                                  value={assignmentData.task}
-                                  onChange={(e) => setAssignmentData({...assignmentData, task: e.target.value})}
-                                />
-                              </div>
-                              
-                              <div>
-                                <Label>{t('common:priority')}</Label>
-                                <Select
-                                  value={assignmentData.priority}
-                                  onValueChange={(value) => setAssignmentData({...assignmentData, priority: value})}
-                                >
-                                  <SelectTrigger>
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    <SelectItem value="low">{t('unitMemberManager.priorities.low')}</SelectItem>
-                                    <SelectItem value="normal">{t('unitMemberManager.priorities.normal')}</SelectItem>
-                                    <SelectItem value="high">{t('unitMemberManager.priorities.high')}</SelectItem>
-                                    <SelectItem value="urgent">{t('unitMemberManager.priorities.urgent')}</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                              </div>
-
-                              <div>
-                                <Label>{t('unitMemberManager.additionalNotes')}</Label>
-                                <Textarea
-                                  placeholder={t('unitMemberManager.notesPlaceholder')}
-                                  value={assignmentData.notes}
-                                  onChange={(e) => setAssignmentData({...assignmentData, notes: e.target.value})}
-                                />
-                              </div>
-
-                              <Button onClick={assignTask} className="w-full">
-                                {t('unitMemberManager.assignTaskButton')}
-                              </Button>
-                            </div>
-                          </DialogContent>
-                        </Dialog>
-
-                        <Select onValueChange={(value) => updateMemberStatus(member.id, value)}>
-                          <SelectTrigger className="w-24">
-                            <SelectValue placeholder={t('common:status.status')} />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="available">{t('common:status.available')}</SelectItem>
-                            <SelectItem value="busy">{t('common:status.busy')}</SelectItem>
-                            <SelectItem value="patrol">{t('unitMemberManager.statuses.onPatrol')}</SelectItem>
-                            <SelectItem value="break">{t('unitMemberManager.statuses.onBreak')}</SelectItem>
-                          </SelectContent>
-                        </Select>
                       </div>
                     </div>
                   </div>
@@ -255,15 +139,6 @@ export const UnitMemberManager: React.FC<UnitMemberManagerProps> = ({ unit, onUp
                     </div>
                   </div>
 
-                  {/* Current Assignment Info */}
-                  <div className="mt-2 flex items-center gap-2 text-xs">
-                    <Badge variant="secondary" className="text-xs">
-                      {t('unitMemberManager.onDuty')}
-                    </Badge>
-                    <span className="text-muted-foreground">
-                      {t('unitMemberManager.noActiveAssignment')}
-                    </span>
-                  </div>
                 </CardContent>
               </Card>
             ))

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { updateUnit as saveUnit } from '@/lib/unitStatus';
 import i18n from '@/i18n/config';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -327,12 +328,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
 
   const updateUnitStatus = async (unitId: string, newStatus: string) => {
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({ status: newStatus })
-        .eq('id', unitId);
-
-      if (error) throw error;
+      await saveUnit(unitId, { status: newStatus });
 
       await fetchUnits();
       toast({
@@ -352,21 +348,16 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
   const updateUnit = async () => {
     if (!selectedUnit) return;
     try {
-      const { error } = await supabase
-        .from('emergency_units')
-        .update({
-          unit_code: editUnit.unit_code,
-          unit_name: editUnit.unit_name,
-          unit_type: editUnit.unit_type,
-          service: editUnit.service,
-          coverage_region: editUnit.coverage_region,
-          coverage_city: editUnit.coverage_city,
-          radio_frequency: editUnit.radio_frequency || null,
-          vehicle_id: editUnit.vehicle_id || null
-        })
-        .eq('id', selectedUnit.id);
-
-      if (error) throw error;
+      await saveUnit(selectedUnit.id, {
+        unit_code: editUnit.unit_code,
+        unit_name: editUnit.unit_name,
+        unit_type: editUnit.unit_type,
+        service: editUnit.service,
+        coverage_region: editUnit.coverage_region,
+        coverage_city: editUnit.coverage_city,
+        radio_frequency: editUnit.radio_frequency || null,
+        vehicle_id: editUnit.vehicle_id || null
+      });
 
       await fetchUnits();
       setIsEditDialogOpen(false);

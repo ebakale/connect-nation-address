@@ -1,7 +1,6 @@
 // Types and constants.
 // Part of UnitFieldDashboard (../UnitFieldDashboard.tsx).
-import React from 'react';
-import { MapPin, Navigation, CheckCircle, Users, Flag } from 'lucide-react';
+import type { Json } from '@/integrations/supabase/types';
 
 export interface IncidentAssignment {
   id: string;
@@ -19,6 +18,7 @@ export interface IncidentAssignment {
   resolved_at?: string | null;
   assigned_operator_id?: string | null;
   assigned_units?: string[] | null;
+  unit_progress?: Json | null;
   dispatcher_notes?: string | null;
   language_code?: string | null;
   street?: string | null;
@@ -41,54 +41,6 @@ export interface UnitInfo {
   radio_frequency?: string;
   vehicle_id?: string;
 }
-
-export interface FieldAction {
-  action: string;
-  label: string;
-  icon: React.ComponentType<any>;
-  color: string;
-  newStatus?: string;
-  requiresNotes?: boolean;
-}
-
-export const fieldActions: FieldAction[] = [
-  {
-    action: 'accept_assignment',
-    label: 'Accept Assignment',
-    icon: CheckCircle,
-    color: 'bg-green-500',
-    newStatus: 'dispatched'
-  },
-  {
-    action: 'en_route',
-    label: 'En Route',
-    icon: Navigation,
-    color: 'bg-blue-500',
-    newStatus: 'responding'
-  },
-  {
-    action: 'on_scene',
-    label: 'On Scene',
-    icon: MapPin,
-    color: 'bg-orange-500',
-    newStatus: 'on_scene'
-  },
-  {
-    action: 'request_backup',
-    label: 'Request Backup',
-    icon: Users,
-    color: 'bg-red-500',
-    requiresNotes: true
-  },
-  {
-    action: 'complete_incident',
-    label: 'Complete Incident',
-    icon: Flag,
-    color: 'bg-gray-500',
-    newStatus: 'resolved',
-    requiresNotes: true
-  }
-];
 
 export interface UnitFieldDashboardProps {
   unitIncidents: any[];

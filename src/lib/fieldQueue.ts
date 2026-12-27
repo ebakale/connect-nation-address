@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { formatUnit } from '@/lib/units';
 import i18n from '@/i18n/config';
+import { stageOf, tellReporter } from '@/lib/unitStatus';
 
 type DeliveryStatus = Database['public']['Enums']['delivery_status'];
 
@@ -32,8 +33,6 @@ export interface FieldItem {
   lng: number | null;
   /** Why this stop needs the full delivery screen (signature, ID, cash), if it does */
   needsFullScreen: 'signature' | 'id' | 'cash' | null;
-  /** For incidents: when the unit first responded, if it has */
-  respondedAt?: string | null;
 }
 
 export interface FieldUnit {
@@ -65,7 +64,6 @@ export interface FieldAction {
   receivedBy?: string;
   note?: string;
   unit?: FieldUnit | null;
-  respondedAt?: string | null;
   /** The status change itself is saved; only the record of it is left */
   statusSaved?: boolean;
   /** Set when the server refused it for good */
@@ -82,8 +80,6 @@ const ALLOWED_FROM: Record<string, string[]> = {
   'delivery:delivered': ['assigned', 'out_for_delivery', 'failed_delivery'],
   'delivery:failed_delivery': ['assigned', 'out_for_delivery'],
   'delivery:address_not_found': ['assigned', 'out_for_delivery', 'failed_delivery'],
-  'incident:on_scene': ['reported', 'dispatched', 'responding'],
-  'incident:resolved': ['reported', 'dispatched', 'responding', 'on_scene'],
 };
 
 // ---- Storage, per user --------------------------------------------------------
@@ -189,12 +185,12 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
       subtitle: [i.emergency_type.replace(/_/g, ' ').replace(/^\w/, (c: string) => c.toUpperCase()), i.location_address, formatUnit(i.incident_unit, i18n.t)].filter(Boolean).join(' · '),
       note: i.dispatcher_notes,
       warning: i.hazards?.length ? i.hazards.map((h) => i18n.t(`emergency:responseServices.hazardNames.${h}`)).join(' · ') : null,
-      status: i.status,
+      // Where this unit is with it; the incident may still be open for others
+      status: stageOf(i, unit.code),
       priority: i.priority_level,
       lat: i.location_latitude,
       lng: i.location_longitude,
       needsFullScreen: null,
-      respondedAt: i.responded_at,
     }));
   return { items, unit };
 };
@@ -221,36 +217,50 @@ const check = (error: Failure) => {
   throw Object.assign(new Error(error.message), { refused: true });
 };
 
-const table = (kind: FieldKind) => (kind === 'delivery' ? 'delivery_orders' : 'emergency_incidents');
-
-/** Moves the record to its new status, unless it has moved on meanwhile. Returns false if it has. */
-const applyStatus = async (action: FieldAction, userId: string) => {
+/** Moves a parcel to its new status, unless it has moved on meanwhile. Returns false if it has. */
+const applyDelivery = async (action: FieldAction, userId: string) => {
   const changes: Record<string, string> = { status: action.to, updated_at: action.at };
-  if (action.kind === 'delivery' && DELIVERY_DONE.includes(action.to)) {
+  if (DELIVERY_DONE.includes(action.to)) {
     changes.completed_at = action.at;
     changes.completed_by = userId;
   }
-  if (action.kind === 'incident') {
-    if (action.to === 'resolved') changes.resolved_at = action.at;
-    if (!action.respondedAt) changes.responded_at = action.at;
-  }
   const { data, error } = await supabase
-    .from(table(action.kind))
+    .from('delivery_orders')
     .update(changes)
     .eq('id', action.recordId)
-    .in('status', ALLOWED_FROM[`${action.kind}:${action.to}`] ?? [action.from])
+    .in('status', (ALLOWED_FROM[`delivery:${action.to}`] ?? [action.from]) as DeliveryStatus[])
     .select('id');
   check(error);
   if (Array.isArray(data) && data.length > 0) return true;
 
   // Nothing changed: either this update already went through, or someone else moved the record on
-  const { data: now, error: readError } = await supabase.from(table(action.kind)).select('status').eq('id', action.recordId).maybeSingle();
+  const { data: now, error: readError } = await supabase.from('delivery_orders').select('status').eq('id', action.recordId).maybeSingle();
   check(readError);
   if (!now || typeof now !== 'object' || !('status' in now)) throw new OfflineError('no answer');
   return now.status === action.to;
 };
 
-/** Records what happened, as the full screens do */
+/**
+ * Takes a step with an incident at the time it was pressed. unit_step() also
+ * records it and updates the unit, and ignores a step it already has. False if
+ * the incident is no longer this unit's.
+ */
+const applyStep = async (action: FieldAction) => {
+  if (!action.unit) return false;
+  const { data, error } = await supabase.rpc('unit_step', {
+    p_incident: action.recordId, p_unit: action.unit.code, p_step: action.to, p_note: action.note ?? null, p_at: action.at,
+  });
+  check(error);
+  const result = data?.[0];
+  if (!result) throw new OfflineError('no answer');
+  if (result.applied) void tellReporter(action.recordId, result.previous_status, result.incident_status);
+  return result.applied;
+};
+
+const applyStatus = (action: FieldAction, userId: string) =>
+  action.kind === 'incident' ? applyStep(action) : applyDelivery(action, userId);
+
+/** Records what happened, as the full screens do (an incident's step records itself) */
 const recordIt = async (action: FieldAction, userId: string) => {
   if (action.kind === 'delivery') {
     if (action.to === 'delivered') {
@@ -267,23 +277,7 @@ const recordIt = async (action: FieldAction, userId: string) => {
       reason: action.reason ?? null, notes: action.note ?? null,
     });
     check(error);
-    return;
   }
-
-  if (action.to === 'on_scene' && action.unit) {
-    const { error } = await supabase.from('emergency_units').update({ status: 'busy', updated_at: action.at }).eq('id', action.unit.id);
-    check(error);
-  }
-  const { error } = await supabase.from('emergency_incident_logs').insert({
-    incident_id: action.recordId,
-    user_id: userId,
-    action: action.to === 'resolved' ? 'complete_incident' : 'on_scene',
-    details: {
-      user_id: userId, unit_code: action.unit?.code, unit_name: action.unit?.name,
-      notes: action.note ?? null, timestamp: action.at, sent_from: 'field_mode',
-    },
-  });
-  check(error);
 };
 
 /**
