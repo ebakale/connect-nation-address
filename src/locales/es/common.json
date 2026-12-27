@@ -1132,7 +1132,7 @@
     "problemRefused": "{{record}}: el servidor rechazó su actualización",
     "problemHint": "Consulte con su supervisor antes de volver a intentarlo.",
     "dismiss": "Descartar",
-    "notForYou": "El modo de campo es para agentes postales y agentes de policía.",
+    "notForYou": "El modo de campo es para agentes postales, policía, bomberos y ambulancias.",
     "loading": "Cargando",
     "couldNotLoad": "No se pudo cargar la lista de hoy.",
     "tryAgain": "Reintentar",

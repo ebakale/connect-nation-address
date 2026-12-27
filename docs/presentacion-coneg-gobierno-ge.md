@@ -177,14 +177,14 @@ El personal de ventanilla, el despachador, el repartidor y el supervisor tienen 
 | Emergencias médicas | **116** | El encargado de la Sanidad |
 
 1. El aviso llega por teléfono, por la web o por la aplicación.
-2. El despachador de la ciudad registra el lugar y la prioridad.
+2. El centro de despacho, común a los tres servicios, lo recibe. El despachador de la ciudad registra el lugar y la prioridad.
 3. El sistema propone bomberos o ambulancias según el caso. **El despachador decide** qué unidad va.
 4. La unidad recibe el caso en el teléfono y actualiza su estado hasta resolverlo.
-5. Si necesita refuerzos, el despachador reconoce la petición y el supervisor la decide. La alerta de agente caído tiene prioridad máxima.
+5. Si necesita refuerzos, decide el supervisor del servicio que envía la unidad. Si hay vidas en peligro, el despachador la envía de inmediato. La alerta de agente caído tiene prioridad máxima.
 
 Si el lugar es un edificio, el aviso lleva la planta y la puerta. La unidad ve la ruta dentro de ConEG.
 
-El sistema también propone unir varios avisos de la misma emergencia. El supervisor ve los tiempos de respuesta y los casos de su área.
+El sistema también propone unir varios avisos de la misma emergencia. Cada servicio tiene su supervisor, que ve los tiempos de respuesta y los casos de su servicio en su área.
 
 Los teléfonos no dependen de ConEG. Cada servicio debe conservar un procedimiento manual para los fallos del sistema.
 

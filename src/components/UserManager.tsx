@@ -12,6 +12,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useUserRole } from '@/hooks/useUserRole';
+import { EMERGENCY_STAFF_ROLES, EMERGENCY_STAFF_ROLE_KEYS, shownRole, storedRole, type EmergencyStaffRole } from '@/lib/emergencyServices';
 import { Users, Search, UserCog, MapPin, Edit, Trash2, UserPlus, RefreshCw } from 'lucide-react';
 import { BulkUserImport } from './BulkUserImport';
 
@@ -42,9 +43,9 @@ const UserManager: React.FC = () => {
   const ITEMS_PER_PAGE = 5;
 
   // Helper function to format role display with verification domain
-  // Field crews of every service (police, fire, ambulance) are responders
-  const roleTitle = (role: string) => role === 'police_operator'
-    ? t('emergency:responseServices.responderRole')
+  // Emergency roles are shown per service (src/lib/emergencyServices.ts)
+  const roleTitle = (role: string) => role in EMERGENCY_STAFF_ROLES
+    ? t(`emergency:responseServices.roles.${role}`)
     : role.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
   const formatRoleDisplay = (roleData: { role: string; metadata: Array<{ scope_type: string; scope_value: string }> }) => {
@@ -81,6 +82,7 @@ const UserManager: React.FC = () => {
   const [wholeCountry, setWholeCountry] = useState(false);
   const [showScopeDialog, setShowScopeDialog] = useState(false);
   const [pendingAssignment, setPendingAssignment] = useState<{userId: string, role: string} | null>(null);
+  const pendingIsSupervisor = !!pendingAssignment && storedRole(pendingAssignment.role).role === 'police_supervisor';
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -100,17 +102,18 @@ const UserManager: React.FC = () => {
     password: '',
     role: 'citizen'
   });
-  const { isNationalPoliceSupervisor, hasAdminAccess, hasNDAAAccess, hasSystemAdminAccess } = useUserRole();
-  // Country-wide police supervisors manage police staff only, and registry (NDAA)
-  // admins registry staff only; the database and the account function enforce it too
-  const policeStaffMode = isNationalPoliceSupervisor && !hasAdminAccess;
+  const { nationalSupervisorOf, isCentreManager, hasAdminAccess, hasNDAAAccess, hasSystemAdminAccess } = useUserRole();
+  // Each service's country-wide supervisor manages its own staff, the centre manager
+  // the dispatchers, and registry (NDAA) admins registry staff only; the database and the account function enforce it too
+  const emergencyStaffMode = (nationalSupervisorOf !== null || isCentreManager) && !hasAdminAccess;
   const registryStaffMode = hasNDAAAccess && !hasSystemAdminAccess;
   const { toast } = useToast();
 
   // Define role sets based on user access
-  const policeRoles = [
-    'police_operator', 'police_dispatcher', 'police_supervisor'
-  ] as const;
+  const emergencyRoles: readonly EmergencyStaffRole[] = !emergencyStaffMode ? EMERGENCY_STAFF_ROLE_KEYS
+    : EMERGENCY_STAFF_ROLE_KEYS.filter((key) => key === 'police_dispatcher'
+        ? isCentreManager || nationalSupervisorOf === 'police'
+        : EMERGENCY_STAFF_ROLES[key].service === nationalSupervisorOf);
 
   const postalRoles = [
     'postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor'
@@ -122,14 +125,14 @@ const UserManager: React.FC = () => {
 
   const systemAdminRoles = ['admin', 'registrar', 'verifier', 'field_agent', 'citizen', 
        'property_claimant', 'partner', 'auditor', 'data_steward', 'support', 'moderator', 'user',
-       ...postalRoles, ...policeRoles] as const; // Only NDAA admins give the NDAA role
+       ...postalRoles, ...emergencyRoles]; // Only NDAA admins give the NDAA role
 
   const addressingRoles: readonly string[] = registryStaffMode
     ? registryRoles
     : hasNDAAAccess ? [...systemAdminRoles, 'ndaa_admin'] : systemAdminRoles;
 
   // New accounts start with a role the person may give out
-  const defaultNewRole = policeStaffMode ? 'police_operator' : registryStaffMode ? 'field_agent' : 'citizen';
+  const defaultNewRole = emergencyStaffMode ? emergencyRoles[0] : registryStaffMode ? 'field_agent' : 'citizen';
   useEffect(() => {
     setCreateForm((form) => ({ ...form, role: defaultNewRole }));
   }, [defaultNewRole]);
@@ -139,10 +142,10 @@ const UserManager: React.FC = () => {
   const geographicScopes = REGIONS;
 
   useEffect(() => {
-    if (policeStaffMode || hasAdminAccess) {
+    if (emergencyStaffMode || hasAdminAccess) {
       fetchUsers();
     }
-  }, [policeStaffMode, hasAdminAccess]);
+  }, [emergencyStaffMode, hasAdminAccess]);
 
   // Add a manual refresh function
 
@@ -161,31 +164,35 @@ const UserManager: React.FC = () => {
       let rolesToShow;
       if (hasSystemAdminAccess) {
         // System admins (admin role) can see all users
-        rolesToShow = [...policeRoles, ...addressingRoles];
+        rolesToShow = [...emergencyRoles, ...addressingRoles];
       } else if (hasNDAAAccess) {
         // NDAA admins only see registry staff
         rolesToShow = addressingRoles;
-      } else if (policeStaffMode) {
-        // Country-wide police supervisors only see police users
-        rolesToShow = policeRoles;
+      } else if (emergencyStaffMode) {
+        // Emergency leads only see the staff they manage
+        rolesToShow = emergencyRoles;
       } else {
         // Other roles only see addressing system users
         rolesToShow = addressingRoles;
       }
 
-      const { data: userRoles, error: rolesError } = await supabase
+      const { data: allRoles, error: rolesError } = await supabase
         .from('user_roles')
         .select(`
           user_id,
           role,
+          service,
           user_role_metadata!fk_user_role_metadata_user_role(
             scope_type,
             scope_value
           )
         `)
-        .in('role', rolesToShow);
+        .in('role', [...new Set(rolesToShow.map((r: string) => storedRole(r).role))] as any);
 
       if (rolesError) throw rolesError;
+      const shownRoles = (allRoles ?? [])
+        .map((r: any) => ({ ...r, role: shownRole(r.role, r.service) }))
+        .filter((r: any) => (rolesToShow as readonly string[]).includes(r.role));
 
       // Transform the data to group roles by user
       const usersMap = new Map<string, UserProfile>();
@@ -194,7 +201,7 @@ const UserManager: React.FC = () => {
       const includeAllProfiles = hasSystemAdminAccess;
       
       // Create user entries from profiles
-      const relevantUserIds = new Set(userRoles?.map((ur: any) => ur.user_id) || []);
+      const relevantUserIds = new Set(shownRoles.map((ur: any) => ur.user_id) );
       
       profiles?.forEach((profile: any) => {
         if (includeAllProfiles || relevantUserIds.has(profile.user_id)) {
@@ -212,7 +219,7 @@ const UserManager: React.FC = () => {
       });
 
       // Then, add roles to the corresponding users
-      userRoles?.forEach((userRole: any) => {
+      shownRoles.forEach((userRole: any) => {
         const user = usersMap.get(userRole.user_id);
         if (user) {
           user.roles.push({
@@ -235,11 +242,15 @@ const UserManager: React.FC = () => {
     }
   };
 
+  const needsArea = (role: string) => ['police_dispatcher', 'police_supervisor', 'registrar', 'verifier', 'field_agent',
+    'postal_dispatcher', 'postal_supervisor'].includes(storedRole(role).role);
+  // One role of each kind per person: a fire responder cannot also be a police one
+  const holdsKind = (user: UserProfile, role: string) =>
+    user.roles.some((r) => storedRole(r.role).role === storedRole(role).role);
+
   const assignRole = async (userId: string, role: string) => {
     // Check if role requires geographic scope
-    if (role === 'police_dispatcher' || role === 'police_supervisor' || 
-        role === 'registrar' || role === 'verifier' || role === 'field_agent' ||
-        role === 'postal_dispatcher' || role === 'postal_supervisor') {
+    if (needsArea(role)) {
       setPendingAssignment({ userId, role });
       setShowScopeDialog(true);
       return;
@@ -254,7 +265,8 @@ const UserManager: React.FC = () => {
         .from('user_roles')
         .insert({
           user_id: userId,
-          role: role as any
+          role: storedRole(role).role as any,
+          ...(storedRole(role).service ? { service: storedRole(role).service } : {})
         })
         .select()
         .single();
@@ -301,7 +313,7 @@ const UserManager: React.FC = () => {
         .from('user_roles')
         .delete()
         .eq('user_id', userId)
-        .eq('role', role as any);
+        .eq('role', storedRole(role).role as any);
 
       if (error) throw error;
 
@@ -422,7 +434,7 @@ const UserManager: React.FC = () => {
             organization: createForm.organization,
             phone: createForm.phone,
             password: createForm.password,
-            role: createForm.role
+            ...storedRole(createForm.role)
           }
         }
       });
@@ -472,13 +484,13 @@ const UserManager: React.FC = () => {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedUsers = filteredUsers.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  if (!policeStaffMode && !hasAdminAccess) {
+  if (!emergencyStaffMode && !hasAdminAccess) {
     return (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            {policeStaffMode ? t('userManagement.policeUserManagement') : t('userManagement.userManagement')}
+            {emergencyStaffMode ? t('userManagement.policeUserManagement') : t('userManagement.userManagement')}
           </CardTitle>
           <CardDescription>
             {t('userManagement.accessDenied')}
@@ -591,14 +603,12 @@ const UserManager: React.FC = () => {
                                 <SelectValue placeholder={t('userManagement.assignRole')} />
                               </SelectTrigger>
                               <SelectContent>
-                                 {(policeStaffMode ? policeRoles : addressingRoles).filter(role => 
-                                  !user.roles.some(userRole => userRole.role === role)
+                                 {(emergencyStaffMode ? emergencyRoles : addressingRoles).filter(role => 
+                                  !holdsKind(user, role)
                                 ).map((role) => (
                                    <SelectItem key={role} value={role}>
                                     {roleTitle(role)}
-                                     {(role === 'police_dispatcher' || role === 'police_supervisor' || 
-                                       role === 'registrar' || role === 'verifier' || role === 'field_agent' ||
-                                       role === 'postal_dispatcher' || role === 'postal_supervisor') && (
+                                     {needsArea(role) && (
                                        <span className="text-xs text-muted-foreground ml-1">({t('userManagement.requiresGeographicScope')})</span>
                                      )}
                                    </SelectItem>
@@ -692,14 +702,12 @@ const UserManager: React.FC = () => {
                             <SelectValue placeholder={t('userManagement.assignRole')} />
                           </SelectTrigger>
                           <SelectContent>
-                            {(policeStaffMode ? policeRoles : addressingRoles).filter(role => 
-                              !user.roles.some(userRole => userRole.role === role)
+                            {(emergencyStaffMode ? emergencyRoles : addressingRoles).filter(role => 
+                              !holdsKind(user, role)
                             ).map((role) => (
                               <SelectItem key={role} value={role}>
                                 {roleTitle(role)}
-                                 {(role === 'police_dispatcher' || role === 'police_supervisor' || 
-                                   role === 'registrar' || role === 'verifier' || role === 'field_agent' ||
-                                   role === 'postal_dispatcher' || role === 'postal_supervisor') && (
+                                 {needsArea(role) && (
                                    <span className="text-xs text-muted-foreground ml-1">({t('userManagement.requiresGeographicScope')})</span>
                                  )}
                               </SelectItem>
@@ -773,7 +781,7 @@ const UserManager: React.FC = () => {
               {filteredUsers.length === 0 && (
                 <div className="text-center py-8">
                   <UserCog className="mx-auto h-12 w-12 text-muted-foreground" />
-                  <p className="mt-2 text-muted-foreground">{policeStaffMode ? t('userManagement.noPoliceUsersFound') : t('userManagement.noAddressingUsersFound')}</p>
+                  <p className="mt-2 text-muted-foreground">{emergencyStaffMode ? t('userManagement.noPoliceUsersFound') : t('userManagement.noAddressingUsersFound')}</p>
                 </div>
               )}
             </div>
@@ -785,20 +793,20 @@ const UserManager: React.FC = () => {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <MapPin className="h-5 w-5" />
-              {(pendingAssignment?.role === 'registrar' || pendingAssignment?.role === 'verifier' || pendingAssignment?.role === 'field_agent' || pendingAssignment?.role === 'police_supervisor')
+              {(pendingAssignment?.role === 'registrar' || pendingAssignment?.role === 'verifier' || pendingAssignment?.role === 'field_agent' || pendingIsSupervisor)
                 ? t('userManagement.assignGeographicScope') 
                 : t('userManagement.assignCityScope')}
             </DialogTitle>
             <DialogDescription>
               {(pendingAssignment?.role === 'registrar' || pendingAssignment?.role === 'verifier' || pendingAssignment?.role === 'field_agent')
                 ? t('userManagement.assignRegistrarScopeDescription')
-                : pendingAssignment?.role === 'police_supervisor'
+                : pendingIsSupervisor
                   ? t('userManagement.assignSupervisorScopeDescription')
                   : t('userManagement.assignCityScopeDescription')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            {pendingAssignment?.role === 'police_supervisor' && (
+            {pendingIsSupervisor && (
               <div className="flex gap-2">
                 <Button variant={wholeCountry ? 'default' : 'outline'} size="sm" onClick={() => setWholeCountry(true)}>
                   {t('userManagement.wholeCountry')}
@@ -808,7 +816,7 @@ const UserManager: React.FC = () => {
                 </Button>
               </div>
             )}
-            {!(wholeCountry && pendingAssignment?.role === 'police_supervisor') && (
+            {!(wholeCountry && pendingIsSupervisor) && (
             <>
             <div className="space-y-2">
               <Label htmlFor="region-scope">{t('userManagement.selectRegion')}</Label>
@@ -902,7 +910,7 @@ const UserManager: React.FC = () => {
               </Button>
               <Button
                 onClick={() => {
-                  if (pendingAssignment?.role === 'police_supervisor' && wholeCountry) {
+                  if (pendingIsSupervisor && wholeCountry) {
                     assignRoleWithScope(pendingAssignment.userId, pendingAssignment.role, 'GQ', 'national');
                   } else if (pendingAssignment) {
                     // For addressing roles (registrar, verifier, field_agent), allow region-only or city-specific
@@ -927,7 +935,7 @@ const UserManager: React.FC = () => {
                   }
                 }}
                 disabled={
-                  !(wholeCountry && pendingAssignment?.role === 'police_supervisor') && (
+                  !(wholeCountry && pendingIsSupervisor) && (
                   !selectedGeographicScope || 
                   ((pendingAssignment?.role !== 'registrar' && pendingAssignment?.role !== 'verifier' && pendingAssignment?.role !== 'field_agent') && (!selectedCity || selectedCity === 'select')))
                 }
@@ -1023,10 +1031,10 @@ const UserManager: React.FC = () => {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <UserPlus className="h-5 w-5" />
-              {policeStaffMode ? t('userManagement.createNewPoliceUser') : t('userManagement.createNewUser')}
+              {emergencyStaffMode ? t('userManagement.createNewPoliceUser') : t('userManagement.createNewUser')}
             </DialogTitle>
             <DialogDescription>
-              {policeStaffMode ? t('userManagement.createPoliceUserDescription') : t('userManagement.createUserDescription')}
+              {emergencyStaffMode ? t('userManagement.createPoliceUserDescription') : t('userManagement.createUserDescription')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -1090,7 +1098,7 @@ const UserManager: React.FC = () => {
                   <SelectValue placeholder={t('userManagement.chooseRole')} />
                 </SelectTrigger>
                 <SelectContent>
-                  {(policeStaffMode ? policeRoles : addressingRoles).map((role) => (
+                  {(emergencyStaffMode ? emergencyRoles : addressingRoles).map((role) => (
                     <SelectItem key={role} value={role}>
                       {roleTitle(role)}
                     </SelectItem>

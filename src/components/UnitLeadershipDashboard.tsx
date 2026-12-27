@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
+import { serviceOf } from '@/lib/emergencyServices';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { 
@@ -34,6 +35,7 @@ interface UnitMember {
 }
 
 interface UnitInfo {
+  service?: string | null;
   id: string;
   unit_code: string;
   unit_name: string;
@@ -207,7 +209,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
           full_name,
           email,
           phone,
-          user_roles!inner (role)
+          user_roles!inner(role, service)
         `)
         .eq('user_roles.role', 'police_operator');
 
@@ -599,7 +601,7 @@ export const UnitLeadershipDashboard: React.FC = () => {
                                 <SelectValue placeholder={t('unitLeadershipDashboard.chooseAnOfficer')} />
                               </SelectTrigger>
                               <SelectContent>
-                                {availableOfficers.map(officer => (
+                                {availableOfficers.filter((o) => serviceOf(o.user_roles?.[0] ?? {}) === serviceOf(selectedUnit ?? {})).map(officer => (
                                   <SelectItem key={officer.user_id} value={officer.user_id}>
                                     {officer.full_name} ({officer.email})
                                   </SelectItem>

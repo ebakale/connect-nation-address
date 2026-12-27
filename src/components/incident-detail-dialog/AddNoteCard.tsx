@@ -2,6 +2,8 @@
 // Part of IncidentDetailDialog (../IncidentDetailDialog.tsx).
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { FileText } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
@@ -11,9 +13,12 @@ export const AddNoteCard = ({ view }: { view: IncidentDetailDialogContext }) => 
     addingNote,
     canAddNotes,
     handleAddNote,
+    isPoliceDispatcher,
     isResolved,
     newNote,
     setNewNote,
+    setShareNote,
+    shareNote,
     t,
   } = view;
   return (
@@ -49,6 +54,15 @@ export const AddNoteCard = ({ view }: { view: IncidentDetailDialogContext }) => 
                 {t('incidentDetails.addNote')}
               </Button>
             </div>
+            {/* A service's notes stay within it; dispatchers write for everyone attending */}
+            {isPoliceDispatcher ? (
+              <p className="mt-2 text-xs text-muted-foreground">{t('responseServices.noteForAll')}</p>
+            ) : (
+              <div className="mt-2 flex items-center gap-2">
+                <Checkbox id="share-note" checked={shareNote} onCheckedChange={(checked) => setShareNote(checked === true)} />
+                <Label htmlFor="share-note" className="text-xs font-normal">{t('responseServices.shareNote')}</Label>
+              </div>
+            )}
             <p className="text-xs text-muted-foreground mt-2">
               {t('incidentDetails.ctrlEnterToAdd')}
             </p>

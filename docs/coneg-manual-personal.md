@@ -4,7 +4,7 @@
 
 Cada persona del personal ve solo lo que sus roles le permiten, y empieza cada día en **Mi trabajo**, donde está todo lo que le toca hacer.
 
-- **Dónde trabajar**: en la web (sección de personal) o en la app de teléfono **ConEG Staff**. Los agentes de policía y los repartidores usan sobre todo el teléfono, con el **Modo de campo**.
+- **Dónde trabajar**: en la web (sección de personal) o en la app de teléfono **ConEG Staff**. Los agentes de policía, los bomberos, el personal de ambulancia y los repartidores usan sobre todo el teléfono, con el **Modo de campo**.
 - **Iniciar sesión**: con el correo y la contraseña que le dio su administrador.
 - **El menú** de la izquierda agrupa sus páginas por área (Registro, Emergencias, Correos, Administración) y «Lo tuyo» para su propia cuenta y su app Mi ConEG. Si no ve una página, su rol no la incluye.
 - **Recorrido guiado**: la primera vez, un recorrido le enseña dónde está cada cosa; puede repetirlo desde Mi trabajo, «Ver la visita otra vez».
@@ -86,7 +86,7 @@ Si una región acumula solicitudes, asigne más verificadores a esa región.
 
 ## Emergencias: despachador
 
-El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. Trabaja en el **Centro de Despacho**. Su mapa de incidentes se abre en su ciudad o región.
+El centro de despacho es común a la policía, los bomberos y las ambulancias. El despachador recibe las llamadas y avisos de su ciudad y envía las unidades de los tres servicios. Trabaja en el **Centro de Despacho**. Su mapa de incidentes se abre en su ciudad o región.
 
 **Registrar una llamada.**
 
@@ -104,33 +104,33 @@ El despachador recibe las llamadas y avisos de su ciudad y envía las unidades. 
 
 Si aparece un error, lea el motivo bajo el mensaje.
 
-**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones).
+**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones). En «Servicios y seguridad» verá qué servicios atienden y quién manda en el lugar; marque ahí los peligros para los equipos (arma, fuego, gas, contagio, personas atrapadas). Las notas del despachador las ven todos los que atienden. Las pruebas policiales no las ve. Si un refuerzo es de vida o muerte, pulse «Vidas en peligro: enviar ya» y elija la unidad: sale de inmediato y el supervisor lo revisa después.
 
-## Emergencias: agente de policía en el campo
+## Emergencias: policía, bomberos y ambulancias en el campo
 
-El agente atiende los incidentes asignados a su unidad desde **Mi Unidad** o desde el **Modo de campo** del teléfono.
+Quien trabaja en el campo atiende los incidentes asignados a su unidad desde **Mi Unidad** o desde el **Modo de campo** del teléfono.
 
 1. Cuando su unidad recibe un incidente, aparece en Mi trabajo y en Mi Unidad. Ábralo: verá el tipo, la prioridad, la dirección y el mensaje.
 2. Al salir, cambie el estado a **En camino**; al llegar, a **En el lugar**.
-3. Durante la intervención añada notas y pruebas (fotos, descripción).
-4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique qué necesita y la urgencia. El despachador la reconoce y el supervisor la aprueba.
-5. Al terminar, pulse **Marcar Completo** con una nota de cierre.
+3. Durante la intervención añada notas. Solo las ve su servicio, salvo que marque «Compartir con los demás servicios que atienden». La policía añade además pruebas (fotos, descripción), que solo ve la policía. Si hay un peligro, márquelo en «Servicios y seguridad»: lo ven todos los equipos.
+4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique a qué servicio pide ayuda, qué necesita y la urgencia. Decide el supervisor del servicio que envía la unidad.
+5. Al terminar, pulse **Marcar Completo** con una nota de cierre. Desde entonces ya no verá el nombre ni el teléfono de quien avisó.
 
 Active la ubicación del teléfono: el centro de despacho ve dónde está su unidad. El jefe de unidad tiene además las herramientas de mando de su unidad (miembros, mensajes, estado).
 
-## Emergencias: supervisor
+## Emergencias: supervisor de servicio y jefe del centro
 
-El supervisor de policía supervisa el trabajo de su área. No despacha ni cambia estados: eso es del despachador y de las unidades.
+Cada servicio (policía, bomberos, ambulancias) tiene su supervisor, que supervisa el trabajo de su servicio en su área y solo ve los incidentes que atiende su servicio. No despacha ni cambia estados: eso es del despachador y de las unidades.
 
 - **Mi trabajo › Su equipo**: incidentes sin unidad por ciudad e incidentes activos por unidad, con lo más antiguo primero.
 - **Reasignar**: en Su equipo pulse «Reasignar» junto a una unidad para pasar un incidente a otra.
 - **Supervisión**: incidentes y peticiones de refuerzos del día, y los resultados del área (tiempos de respuesta, unidades disponibles).
-- **Refuerzos**: apruebe o deniegue las peticiones que ha reconocido el despachador.
+- **Refuerzos**: apruebe o deniegue las peticiones para enviar unidades de su servicio, aunque las pida otro servicio. Si no responde en 5 minutos, decide el jefe del centro. Revise también los refuerzos que el despachador envió sin esperar.
 - **Reabrir**: un incidente resuelto o cerrado se puede reabrir si hace falta seguir investigando.
 - **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
-- **Unidades y personal**: crear unidades, asignar agentes y nombrar jefes de unidad.
+- **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad.
 
-Un supervisor que también es despachador puede despachar.
+Un supervisor que también es despachador puede despachar. El jefe del centro dirige a los despachadores: ve las emergencias de los tres servicios sin los datos de quien llama, decide los refuerzos sin respuesta y gestiona las cuentas de los despachadores. Lo nombra el administrador del sistema.
 
 ## Correos: ventanilla
 

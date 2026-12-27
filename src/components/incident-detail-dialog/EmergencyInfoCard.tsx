@@ -12,7 +12,7 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
   const { showRoute } = useMapWindow();
   // Plain fields when the report has them, otherwise the decrypted ones
   const message = incident.incident_message || sensitive?.message;
-  const contact = incident.reporter_contact_info || reporterInfo.contact || sensitive?.contact_info;
+  const contact = reporterInfo.contact;
   const latitude = incident.location_latitude ?? sensitive?.latitude ?? null;
   const longitude = incident.location_longitude ?? sensitive?.longitude ?? null;
   const hasCoordinates = latitude != null && longitude != null;
@@ -39,23 +39,23 @@ export const EmergencyInfoCard = ({ view }: { view: IncidentDetailDialogContext 
       )}
 
       {/* Reporter Information */}
-      {(incident.reporter_name || incident.reporter_email || reporterInfo.name || reporterInfo.email || contact) && (
+      {(reporterInfo.name || reporterInfo.email || contact) && (
         <div>
           <label className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <User className="h-4 w-4" />
             {t('incidentDetails.reporterInformation')}
           </label>
           <div className="mt-1 space-y-1">
-             {(incident.reporter_name || reporterInfo.name) && (
+             {reporterInfo.name && (
                <p className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                  <span className="text-sm font-medium shrink-0">{t('incidentDetails.name')}:</span>
-                 <span className="break-words">{incident.reporter_name || reporterInfo.name}</span>
+                 <span className="break-words">{reporterInfo.name}</span>
                </p>
              )}
-             {(incident.reporter_email || reporterInfo.email) && (
+             {reporterInfo.email && (
                <p className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                  <span className="text-sm font-medium shrink-0">{t('incidentDetails.email')}:</span>
-                 <span className="font-mono text-xs sm:text-sm break-all overflow-hidden">{incident.reporter_email || reporterInfo.email}</span>
+                 <span className="font-mono text-xs sm:text-sm break-all overflow-hidden">{reporterInfo.email}</span>
                </p>
              )}
              {contact && (

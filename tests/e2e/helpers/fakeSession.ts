@@ -21,6 +21,8 @@ export interface FakeSessionOptions {
   echoWrites?: boolean;
   /** Scopes of the user's roles, e.g. { police_supervisor: [{ scope_type: 'national', scope_value: 'GQ' }] } */
   scopes?: Record<string, { scope_type: string; scope_value: string }[]>;
+  /** Service of the user's emergency roles, e.g. { police_supervisor: 'fire' } */
+  services?: Record<string, string>;
 }
 
 export async function signInAs(page: Page, roles: string[], tables: Record<string, object[]> = {}, options: FakeSessionOptions = {}) {
@@ -55,7 +57,7 @@ export async function signInAs(page: Page, roles: string[], tables: Record<strin
       } else if (!read) body = single ? null : [];
       else body = single ? rows[0] ?? null : rows;
     } else if (url.pathname === '/rest/v1/user_roles') {
-      const rows = roles.map((role) => ({ id: `role-${role}`, user_id: USER_ID, role, user_role_metadata: options.scopes?.[role] ?? [] }));
+      const rows = roles.map((role) => ({ id: `role-${role}`, user_id: USER_ID, role, service: options.services?.[role] ?? null, user_role_metadata: options.scopes?.[role] ?? [] }));
       body = single ? rows[0] ?? null : rows;
     } else if (url.pathname.startsWith('/functions/v1/')) body = {};
     await route.fulfill({ status: body === null ? 406 : 200, contentType: 'application/json', body: JSON.stringify(body ?? {}) });

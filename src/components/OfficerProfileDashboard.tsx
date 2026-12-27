@@ -6,6 +6,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useUserRole } from '@/hooks/useUserRole';
+import { shownRole } from '@/lib/emergencyServices';
 import { useTranslation } from 'react-i18next';
 import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 import { 
@@ -21,7 +23,7 @@ interface OfficerProfile {
   phone?: string | null;
   organization?: string | null;
   created_at: string;
-  user_roles: Array<{ role: string }>;
+  user_roles: Array<{ role: string; service?: string | null }>;
   emergency_unit_members?: Array<{
     role: string;
     is_lead: boolean;
@@ -50,7 +52,8 @@ interface OfficerProfileDashboardProps {
 
 export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = ({ onClose }) => {
   const { user } = useAuth();
-  const { t } = useTranslation(['common', 'dashboard']);
+  const { t } = useTranslation(['common', 'dashboard', 'emergency']);
+  const { emergencyServices, isCentreManager, rolesReady } = useUserRole();
   const [officers, setOfficers] = useState<OfficerProfile[]>([]);
   const [officerStats, setOfficerStats] = useState<Record<string, OfficerStats>>({});
   const [expandedOfficers, setExpandedOfficers] = useState<Set<string>>(new Set());
@@ -58,8 +61,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
   const ITEMS_PER_PAGE = 5;
 
   useEffect(() => {
-    fetchOfficers();
-  }, []);
+    if (rolesReady) fetchOfficers();
+  }, [rolesReady]);
 
   const fetchOfficers = async () => {
     try {
@@ -128,8 +131,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
             const isSupervisorSelf = profile.user_id === user?.id;
             const isOperator = operatorIds.includes(profile.user_id);
             const user_roles = [
-              ...(isOperator ? [{ role: 'police_operator' }] : []),
-              ...(isSupervisorSelf ? [{ role: 'police_supervisor' }] : []),
+              ...(isOperator ? [{ role: 'police_operator', service: emergencyServices[0] }] : []),
+              ...(isSupervisorSelf ? [{ role: 'police_supervisor', service: isCentreManager ? 'centre' : emergencyServices[0] }] : []),
             ];
             const emergency_unit_members = isOperator
               ? validCityUnitsMembers.filter((m: any) => m.officer_id === profile.user_id)
@@ -147,7 +150,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       // Get user roles - filter based on supervisor scope if applicable
       const rolesQuery = supabase
         .from('user_roles')
-        .select('user_id, role, user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)')
+        .select('user_id, role, user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value), service')
         .in('role', ['police_operator', 'police_dispatcher', 'police_supervisor']);
 
       const { data: rolesData, error: rolesError } = await rolesQuery;
@@ -322,14 +325,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
     }
   };
 
-  const getRoleName = (role: string): string => {
-    switch (role) {
-      case 'police_supervisor': return t('dashboard:officerProfiles.supervisor');
-      case 'police_dispatcher': return t('dashboard:officerProfiles.dispatcher');
-      case 'police_operator': return t('dashboard:officerProfiles.operator');
-      default: return role;
-    }
-  };
+  const getRoleName = (role: string, service?: string | null): string =>
+    role ? t(`emergency:responseServices.roles.${shownRole(role, service)}`, { defaultValue: role }) : '';
 
   const getRankIcon = (score: number) => {
     if (score >= 90) return <Crown className="h-4 w-4 text-yellow-500" />;
@@ -460,7 +457,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
                             <h3 className="font-medium">{officer.full_name}</h3>
                             <div className={`w-2 h-2 rounded-full ${getRoleColor(primaryRole)}`} />
                           </div>
-                          <p className="text-sm text-muted-foreground">{getRoleName(primaryRole)}</p>
+                          <p className="text-sm text-muted-foreground">{getRoleName(primaryRole, officer.user_roles[0]?.service)}</p>
                         </div>
                       </div>
                       

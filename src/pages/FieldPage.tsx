@@ -174,6 +174,7 @@ const FieldPage = () => {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-mono text-[15px]">{item.title}</span>
                         <span className="block truncate text-xs text-muted-foreground">{item.subtitle}</span>
+                        {item.warning && <span className="block text-xs font-semibold text-destructive">⚠ {item.warning}</span>}
                       </span>
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     </button>
@@ -262,6 +263,7 @@ const NextCard = ({ item, number, onAction, onOnScene }: {
       <p className="font-mono text-[22px] font-semibold leading-tight">{item.title}</p>
       <div className="space-y-1 text-[15px] leading-snug text-foreground/80">
         <p>{item.subtitle}</p>
+        {item.warning && <p role="alert" className="font-semibold text-destructive">⚠ {item.warning}</p>}
         {item.note && <p className="text-muted-foreground">{item.note}</p>}
       </div>
 

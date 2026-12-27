@@ -2,9 +2,13 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.55.0";
 
-// Lets police staff read the sensitive parts of emergency reports: what the
+// Lets emergency staff read the sensitive parts of emergency reports: what the
 // caller said, how to reach them and where they are. process-emergency-alert
 // stores these only encrypted (AES-256-GCM); every read is logged.
+//
+// Dispatchers read every incident. Each service reads the incidents it attends,
+// with the caller's name and contact only while the incident is open. The centre
+// manager reads none of it (incident_access, migration 20270108120000).
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -89,17 +93,35 @@ serve(async (req) => {
     if (uniqueIds.length === 0) return json({ error: 'incidentId or incidentIds required' }, 400);
     if (uniqueIds.length > MAX_INCIDENTS) return json({ error: `At most ${MAX_INCIDENTS} incidents at a time` }, 400);
 
+    const { data: access, error: accessError } = await supabase
+      .rpc('incident_access', { p_user: user.id, p_incidents: uniqueIds });
+    if (accessError) throw accessError;
+    type Access = { id: string; can_read_details: boolean; can_read_caller: boolean };
+    const readable = new Map(((access ?? []) as Access[]).filter((a) => a.can_read_details).map((a) => [a.id, a]));
+    if (readable.size === 0) return json({ error: 'These incidents belong to another service' }, 403);
+
     const { data: rows, error } = await supabase
       .from('emergency_incidents')
-      .select('id, encrypted_message, encrypted_contact_info, encrypted_latitude, encrypted_longitude, encrypted_address')
-      .in('id', uniqueIds);
+      .select('id, reporter_id, encrypted_message, encrypted_contact_info, encrypted_latitude, encrypted_longitude, encrypted_address')
+      .in('id', [...readable.keys()]);
     if (error) throw error;
+
+    // The caller's name, for reports sent from an account
+    const reporterIds = (rows ?? []).filter((r) => r.reporter_id && readable.get(r.id)?.can_read_caller).map((r) => r.reporter_id);
+    const { data: reporters } = reporterIds.length
+      ? await supabase.from('profiles').select('user_id, full_name, email').in('user_id', reporterIds)
+      : { data: [] };
+    const reporterOf = new Map((reporters ?? []).map((p: any) => [p.user_id, p]));
 
     const incidents: Record<string, unknown> = {};
     for (const row of rows ?? []) {
+      const caller = readable.get(row.id)?.can_read_caller === true;
+      const reporter = caller ? reporterOf.get(row.reporter_id) : undefined;
       incidents[row.id] = {
         message: await readValue(row.encrypted_message),
-        contact_info: await readValue(row.encrypted_contact_info),
+        contact_info: caller ? await readValue(row.encrypted_contact_info) : null,
+        reporter_name: reporter?.full_name ?? null,
+        reporter_email: reporter?.email ?? null,
         latitude: toNumber(await readValue(row.encrypted_latitude)),
         longitude: toNumber(await readValue(row.encrypted_longitude)),
         address: await readValue(row.encrypted_address),

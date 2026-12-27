@@ -266,8 +266,8 @@ The verifier role uses **verification domain scope** to determine capabilities:
 
 ### Emergency Management Roles
 
-#### 7. Police Dispatcher
-**Purpose**: Emergency call handling, unit dispatch, and backup request coordination
+#### 7. Emergency Dispatcher (police_dispatcher)
+**Purpose**: Works in the dispatch centre shared by police, fire brigade and ambulances: emergency call handling, unit dispatch, and backup request coordination
 
 **Permissions**:
 - ✅ Receive and process emergency calls
@@ -282,15 +282,17 @@ The verifier role uses **verification domain scope** to determine capabilities:
   - Acknowledge receipt of backup requests
   - Mark backup units as en route
   - Mark backup units as on scene
-  - Escalate requests to supervisors
+  - Escalate requests to the supervisors and the centre manager
+  - Send a unit at once when lives are at risk; the supervisor reviews it afterwards
 - ❌ Cannot approve or deny backup requests (supervisor only)
+- ❌ Cannot see police evidence or a service's private notes
 - ❌ Cannot modify backup request priority (supervisor only)
 
 **Geographic Scope**: Dispatch center jurisdiction
 **Primary Dashboard**: Police Dashboard (`/police`)
 
 #### 8. Responder (police_operator)
-**Purpose**: Field response and incident handling, for crews of every service: police, fire brigade and ambulances. The role keeps its database name, `police_operator`; screens call it "Responder".
+**Purpose**: Field response and incident handling, for crews of every service: police, fire brigade and ambulances. The role keeps its database name, `police_operator`; `user_roles.service` says which service (empty means police), and screens show it as police officer, firefighter or ambulance crew. Responders see only incidents their service attends, and the caller's name and phone only while the incident is open.
 
 **Permissions**:
 - ✅ View assigned incidents
@@ -304,8 +306,8 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: Assigned patrol area
 **Primary Dashboard**: Police Dashboard (`/police`)
 
-#### 9. Police Supervisor
-**Purpose**: Tactical oversight, unit management, and backup request approval authority
+#### 9. Service Supervisor (police_supervisor)
+**Purpose**: One per service: police, fire brigade or ambulances (`user_roles.service`; empty means police). Sees only the incidents, units and staff of that service. Tactical oversight, unit management, and backup request approval authority
 
 **Permissions**:
 - ✅ Monitor all incidents in jurisdiction
@@ -316,7 +318,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Manage unit structures
 - ✅ **Backup Requests - Full Authority**:
   - All coordinator actions (acknowledge, en route, on scene)
-  - Approve backup requests
+  - Approve requests to send units of their own service, whichever service asked
   - Deny backup requests (with reason)
   - Modify backup request priority
   - Handle escalated requests from dispatchers
@@ -324,7 +326,18 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: One city or region, or the whole country (see below)
 **Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): today's incidents and backup requests, and performance. Units, the supervisor's team and officer profiles are on **Units & staff** (`/units-profiles`)
 
-#### 10. Country-wide Police Supervisor
+#### 10. Dispatch Centre Manager
+**Purpose**: Runs the shared dispatch centre. Stored as `police_supervisor` with service `centre`; only a system administrator can appoint one.
+
+**Permissions**:
+- ✅ See the incidents of all three services, without the caller's details, notes or evidence
+- ✅ Decide backup requests nobody answered in 5 minutes, or that a dispatcher escalated
+- ✅ Manage dispatcher accounts
+- ❌ Cannot dispatch, change status, merge incidents or manage units
+
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`)
+
+#### 11. Country-wide Police Supervisor
 **Purpose**: A police supervisor whose scope is the whole country. This replaces the former Police Admin role: the police module now has three roles (officer, dispatcher, supervisor).
 
 **Permissions**: everything a police supervisor can do, in every city, plus:
@@ -338,7 +351,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 
 ### Administrative Roles
 
-#### 11. Admin (System Admin)
+#### 12. Admin (System Admin)
 **Purpose**: Full system administration
 
 **Permissions**:
@@ -352,7 +365,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: National
 **Primary Dashboard**: Unified Dashboard → Admin view
 
-#### 12. Data Steward
+#### 13. Data Steward
 **Purpose**: Data quality and governance
 
 **Permissions**:
@@ -365,7 +378,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: National
 **Primary Dashboard**: Unified Dashboard → Quality view
 
-#### 13. Support
+#### 14. Support
 **Purpose**: User support and issue resolution
 
 **Permissions**:
@@ -377,7 +390,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: As assigned
 **Primary Dashboard**: Support Dashboard
 
-#### 14. Auditor
+#### 15. Auditor
 **Purpose**: System audit and compliance
 
 **Permissions**:
@@ -389,7 +402,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Geographic Scope**: National
 **Primary Dashboard**: Audit Dashboard
 
-#### 15. Partner
+#### 16. Partner
 **Purpose**: External partner API access
 
 **Permissions**:
@@ -713,7 +726,11 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 
 - **Services**: every unit has a service (`emergency_units.service`: `police`, `fire` or `ambulance`) and a type of unit for that service (fire engine, rescue unit, water tanker, fire command; ambulance, advanced life support ambulance, rapid medical car). Units that existed before services were added are police units.
 - **Suggested units**: when a dispatcher assigns units, the services the emergency calls for come first: fire brigade and ambulances for a fire or a rescue, ambulances for a medical call, ambulances and police for an accident, all three for a natural disaster, police otherwise. Any unit can still be sent.
-- **Crews**: field crews of every service use the Responder role (`police_operator`).
+- **Crews**: field crews of every service use `police_operator` with their service in `user_roles.service`; supervisors likewise with `police_supervisor`.
+- **Who sees an incident**: dispatchers, and the services attending it (`emergency_incidents.services`, worked out from the type and the units sent). The database applies this, not only the screens.
+- **Dangers to the crews** (`hazards`: weapon, fire, gas, contagion, trapped) and shared notes are visible to every service attending. Other notes stay within the service; evidence is police only.
+- **Command at the scene**: fire brigade for fires and rescues, and for accidents with fire or people trapped; police for crimes and other accidents. Medical decisions always belong to the medical crew.
+- **Backup**: decided by the supervisor of the service that sends the unit; after 5 minutes without an answer it passes to the centre manager (`escalate_unanswered_backup()`, every minute with `pg_cron`).
 
 #### Several Reports of One Emergency (Merging)
 

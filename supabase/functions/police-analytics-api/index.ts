@@ -43,10 +43,22 @@ serve(async (req) => {
 
     console.log(`Fetching analytics for time range: ${timeRange}, from ${startDate.toISOString()}`);
 
+    // Supervisors get the figures of their own service; system admins and the
+    // centre manager, those of every service (migration 20270108120000)
+    const [{ data: callerRoles }, { data: callerServices, error: servicesError }] = await Promise.all([
+      supabase.from("user_roles").select("role, service").eq("user_id", caller.userId),
+      supabase.rpc("emergency_services_of", { p_user: caller.userId }),
+    ]);
+    if (servicesError) throw servicesError;
+    const everyService = (callerRoles ?? []).some((r: { role: string; service: string | null }) =>
+      r.role === "admin" || r.role === "police_dispatcher" || r.service === "centre");
+    const services: string[] = everyService ? ["police", "fire", "ambulance"] : callerServices ?? [];
+
     // Fetch incidents data
     const { data: incidents, error: incidentsError } = await supabase
       .from("emergency_incidents")
       .select("*")
+      .overlaps("services", services)
       .gte("created_at", startDate.toISOString());
 
     if (incidentsError) {
@@ -57,7 +69,8 @@ serve(async (req) => {
     // Fetch units data
     const { data: units, error: unitsError } = await supabase
       .from("emergency_units")
-      .select("*");
+      .select("*")
+      .in("service", services);
 
     if (unitsError) {
       console.error("Error fetching units:", unitsError);

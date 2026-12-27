@@ -14,6 +14,7 @@ import { Upload, Download, Users, AlertCircle, CheckCircle, X } from 'lucide-rea
 import { supabase } from '@/integrations/supabase/client';
 
 import { canonicalCity, canonicalRegion } from '@/lib/places';
+import { EMERGENCY_STAFF_ROLE_KEYS, storedRole } from '@/lib/emergencyServices';
 
 /** A region or town area spelled as on the place list; null if it is not on it */
 const canonicalArea = (u: { scope_type?: string | null; scope_value?: string | null }) =>
@@ -49,6 +50,7 @@ export function BulkUserImport() {
   const csvTemplate = `full_name,email,organization,phone,role,scope_type,scope_value,password
 John Doe,john.doe@example.com,Police Department,+240123456789,police_operator,city,Malabo,SecurePass123
 Jane Smith,jane.smith@gov.gq,NAR Authority,+240987654321,registrar,region,Bioko Norte,StrongPass456
+Ana Nsue,ana.nsue@example.com,Fire Brigade,+240222333444,fire_operator,city,Bata,FirePass321
 Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePass789`;
 
   const downloadTemplate = () => {
@@ -91,7 +93,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
     const validRoles = [
       'citizen', 'property_claimant', 'field_agent', 'verifier', 
       'registrar', 'ndaa_admin', 'partner', 'auditor', 'data_steward', 'support',
-      'police_operator', 'police_dispatcher', 'police_supervisor'
+      ...EMERGENCY_STAFF_ROLE_KEYS
     ];
 
     users.forEach((user, index) => {
@@ -113,7 +115,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
       }
 
       // Scope validation for specific roles
-      if (['police_dispatcher', 'police_supervisor', 'field_agent', 'verifier', 'registrar'].includes(user.role)) {
+      if (['police_dispatcher', 'police_supervisor', 'field_agent', 'verifier', 'registrar'].includes(storedRole(user.role).role)) {
         if (!user.scope_type || !user.scope_value) {
           errors.push(`Line ${lineNum}: Role "${user.role}" requires scope_type and scope_value for ${user.email}`);
         }
@@ -178,7 +180,7 @@ Maria Garcia,maria@example.com,City Hall,+240555666777,verifier,city,Bata,SafePa
               organization: user.organization,
               phone: user.phone,
               password: user.password,
-              role: user.role,
+              ...storedRole(user.role),
               scope_type: user.scope_type || null,
               // The list's spelling, so the area matches requests
               scope_value: canonicalArea(user) ?? (user.scope_value || null)

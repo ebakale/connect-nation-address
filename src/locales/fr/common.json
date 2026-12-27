@@ -1136,7 +1136,7 @@
     "problemRefused": "{{record}} : le serveur a refusé votre mise à jour",
     "problemHint": "Voyez avec votre superviseur avant de réessayer.",
     "dismiss": "Ignorer",
-    "notForYou": "Le mode terrain est destiné aux agents postaux et aux policiers.",
+    "notForYou": "Le mode terrain est destiné aux agents postaux, à la police, aux pompiers et aux ambulances.",
     "loading": "Chargement",
     "couldNotLoad": "La liste du jour n'a pas pu être chargée.",
     "tryAgain": "Réessayer",

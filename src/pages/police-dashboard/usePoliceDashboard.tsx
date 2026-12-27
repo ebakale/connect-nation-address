@@ -17,7 +17,7 @@ const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'adm
 export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { role, roles, loading, hasPoliceAccess, isUnitLead, isNationalPoliceSupervisor } = useUserRole();
+  const { role, roles, loading, hasPoliceAccess, isUnitLead, isNationalPoliceSupervisor, isNationalSupervisor, isServiceSupervisor, isCentreManager } = useUserRole();
   // Every role counts, so a user with several (e.g. admin + police_supervisor)
   // gets the views of each; the checks below already let the broadest role win.
   const isAdmin = roles.includes('admin');
@@ -395,7 +395,7 @@ export const usePoliceDashboard = () => {
       ? (userCity || userUnit?.coverage_city)
       : (userUnit?.coverage_city || userCity);
     // Country-wide supervisors see the whole country
-    const nationwide = isNationalPoliceSupervisor;
+    const nationwide = isNationalSupervisor;
     
     if (!filterCity && !nationwide) return;
 
@@ -498,7 +498,7 @@ export const usePoliceDashboard = () => {
   const fetchLiveCounts = useCallback(async () => {
     // Wait for the roles, so the first count already has the right area
     if (loading || !hasPoliceAccess) return;
-    const nationwide = isNationalPoliceSupervisor || isAdmin;
+    const nationwide = isNationalSupervisor || isAdmin;
     let units = supabase.from('emergency_units').select('id', { count: 'exact', head: true }).eq('status', 'available');
     if (!nationwide && userCity) units = units.ilike('coverage_city', userCity);
     const sessions = supabase.from('emergency_operator_sessions').select('id', { count: 'exact', head: true })
@@ -509,7 +509,7 @@ export const usePoliceDashboard = () => {
       availableUnits: u.error ? null : u.count ?? 0,
       operatorsOnline: o.error ? null : o.count ?? 0,
     }));
-  }, [loading, hasPoliceAccess, isNationalPoliceSupervisor, isAdmin, userCity]);
+  }, [loading, hasPoliceAccess, isNationalSupervisor, isAdmin, userCity]);
 
   useEffect(() => {
     fetchLiveCounts();
@@ -523,13 +523,13 @@ export const usePoliceDashboard = () => {
 
   // Fetch incidents when user city or unit coverage changes
   useEffect(() => {
-    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || isNationalPoliceSupervisor) {
+    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || isNationalSupervisor) {
       fetchIncidents();
       fetchResolvedIncidents();
       fetchAreaIncidents();
       fetchUnitIncidents();
     }
-  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, isNationalPoliceSupervisor]);
+  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, isNationalSupervisor]);
 
   // Real-time subscription
   useEffect(() => {
@@ -593,6 +593,9 @@ export const usePoliceDashboard = () => {
     isPoliceDispatcher,
     isPoliceSupervisor,
     isNationalPoliceSupervisor,
+    isNationalSupervisor,
+    isServiceSupervisor,
+    isCentreManager,
     isAdmin,
     loading,
     hasPoliceAccess,

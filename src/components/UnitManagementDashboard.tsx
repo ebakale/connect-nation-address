@@ -58,6 +58,7 @@ interface UnitWithMembers extends EmergencyUnit {
 
 interface Officer {
   user_id: string;
+  user_roles?: { role: string; service?: string | null }[];
   full_name: string | null;
   email: string | null;
   phone?: string | null;
@@ -174,7 +175,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           full_name,
           email,
           phone,
-          user_roles!inner(role)
+          user_roles!inner(role, service)
         `)
         .in('user_roles.role', ['police_operator']); // Only operators can be assigned to units
 
@@ -396,12 +397,14 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     }
   };
 
-  const getUnassignedOfficers = () => {
+  const getUnassignedOfficers = (forUnit: UnitWithMembers) => {
     const assignedOfficerIds = units.flatMap(unit => 
       unit.emergency_unit_members.map(member => member.officer_id)
     );
     return availableOfficers.filter(officer => 
       !assignedOfficerIds.includes(officer.user_id)
+      // Units take responders of their own service
+      && serviceOf(officer.user_roles?.[0] ?? {}) === serviceOf(forUnit)
     );
   };
 
@@ -750,7 +753,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                                         <SelectValue placeholder={t('unitManagement.chooseAnOfficer')} />
                                       </SelectTrigger>
                                       <SelectContent>
-                                        {getUnassignedOfficers().map((officer) => (
+                                        {getUnassignedOfficers(unit).map((officer) => (
                                           <SelectItem key={officer.user_id} value={officer.user_id}>
                                             {officer.full_name}
                                           </SelectItem>

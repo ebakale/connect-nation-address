@@ -100,7 +100,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
         .from('emergency_notifications')
         .select('*')
         .eq('user_id', user.id)
-        .eq('type', 'backup_request')
+        .in('type', ['backup_request', 'backup_escalated', 'backup_sent_for_review'])
         .order('created_at', { ascending: false });
 
       if (receivedError) throw receivedError;
@@ -108,6 +108,8 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
       const receivedMap = new Map();
       const receivedItems = (receivedData || []) as BackupNotification[];
       receivedItems.forEach((item) => {
+        // One line per request, the newest; units sent without waiting are listed on their own
+        if (item.type === 'backup_sent_for_review') { receivedMap.set(item.id, item); return; }
         const key = `${item.incident_id}-${item.metadata?.requesting_unit || 'unknown'}`;
         // For received requests, exclude if user is the sender
         const sentSet = new Set();
@@ -233,6 +235,8 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
         return <Badge variant="default"><Shield className="h-3 w-3 mr-1" />{t('backupRequests.partial')}</Badge>;
       case 'approved':
         return <Badge className="bg-green-100 text-green-800"><CheckCircle className="h-3 w-3 mr-1" />{t('backupApproval.approved')}</Badge>;
+      case 'escalated':
+        return <Badge className="bg-amber-100 text-amber-800"><AlertTriangle className="h-3 w-3 mr-1" />{t('backupApproval.escalated')}</Badge>;
       case 'acknowledged':
         return <Badge className="bg-primary/10 text-primary"><Clock className="h-3 w-3 mr-1" />{t('backupApproval.acknowledged')}</Badge>;
       case 'denied':
@@ -335,7 +339,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
   }
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div data-testid="backup-received" className={`space-y-4 ${className}`}>
       {/* Header with unread count */}
       {unreadCount > 0 && (
         <div className="flex items-center justify-between">
@@ -386,7 +390,8 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
           <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg">
             <Shield className="h-5 w-5 text-orange-600" />
-            {t('backupRequests.fromUnitTitle', { unit: selectedNotification?.metadata?.requesting_unit_name || t('unit') })}
+            {selectedNotification?.type === 'backup_sent_for_review' ? t('backupApproval.reviewTitle')
+              : t('backupRequests.fromUnitTitle', { unit: selectedNotification?.metadata?.requesting_unit_name || selectedNotification?.metadata?.requesting_unit || t('unit') })}
           </DialogTitle>
           </DialogHeader>
           
@@ -468,6 +473,7 @@ export function BackupNotificationsPanel({ className }: BackupNotificationsPanel
                   <BackupApprovalActions
                     notificationId={selectedNotification.id}
                     incidentId={selectedNotification.incident_id}
+                    incidentNumber={selectedNotification.metadata?.incident_number}
                     requestingUnit={selectedNotification.metadata?.requesting_unit}
                     currentStatus={selectedNotification.backup_request_status || selectedNotification.backup_status}
                     priorityLevel={selectedNotification.priority_level}

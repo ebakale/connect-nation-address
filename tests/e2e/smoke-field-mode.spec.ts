@@ -124,6 +124,6 @@ test.describe('Smoke: field mode', () => {
   test('staff without field work are pointed to the full menu', async ({ page }) => {
     await signInAs(page, ['postal_clerk']);
     await page.goto('/field');
-    await expect(page.getByText('Field mode is for postal agents and police officers.')).toBeVisible();
+    await expect(page.getByText('Field mode is for postal agents, police, fire and ambulance crews.')).toBeVisible();
   });
 });

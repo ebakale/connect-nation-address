@@ -15,6 +15,9 @@ export interface EmergencyIncident {
   assigned_operator_id?: string | null;
   assigned_units?: string[] | null;
   dispatcher_notes?: string | null;
+  /** Services that see and attend it, dangers to the crews (src/lib/emergencyServices.ts) */
+  services?: string[] | null;
+  hazards?: string[] | null;
   language_code?: string | null;
   reporter_id?: string | null;
   /** Set when this report was merged into another incident */

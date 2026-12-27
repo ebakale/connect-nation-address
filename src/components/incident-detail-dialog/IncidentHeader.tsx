@@ -23,7 +23,6 @@ export const IncidentHeader = ({ view, stacked = false }: { view: IncidentDetail
     onUpdate,
     setShowEvidenceCapture,
     t,
-    user,
   } = view;
   return (
     <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-3 sm:p-4 md:p-6 rounded-lg border border-primary/20">
@@ -68,7 +67,7 @@ export const IncidentHeader = ({ view, stacked = false }: { view: IncidentDetail
           )}
 
           {canRequestBackup && (
-            <RequestBackupDialog unitId={user?.id || ''} unitCode="OFFICER">
+            <RequestBackupDialog incidentId={incident.id}>
               <Button variant="outline" size="sm" className="text-xs">
                 <Radio className="h-3 w-3 mr-1" />
                 {t('backup')}

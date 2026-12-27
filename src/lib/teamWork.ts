@@ -126,6 +126,8 @@ export const buildTeamGroups = (work: WorkRoles): TeamGroup[] => {
         const pairs = (data ?? []).flatMap((i) => (i.assigned_units ?? []).map((code) => ({ code, i })));
         const rows = groupBy(pairs, (p) => p.code, (code) => unitName.get(code) ?? code, (p) => p.i.reported_at);
         for (const row of rows) {
+          // The unit of another service attending the same incident: shown, but only that service moves it
+          if (!work.reassignsUnits || !unitName.has(row.key)) continue;
           row.items = pairs.filter((p) => p.code === row.key).map(({ i }) => ({
             id: i.id, kind: 'incident' as const, title: i.incident_number,
             detail: [i.emergency_type, i.city].filter(Boolean).join(' · '), since: i.reported_at,
@@ -285,7 +287,8 @@ export interface ReassignTarget {
 }
 
 /**
- * The targets that may take this record: any unit for an incident, any agent for
+ * The targets that may take this record: for an incident any unit the person sees
+ * (their own service's; every service's for admins), any agent for
  * a pickup, and for a delivery only agents of the office that delivers it (or
  * placed at no office), as the database requires (check_agent_office).
  */

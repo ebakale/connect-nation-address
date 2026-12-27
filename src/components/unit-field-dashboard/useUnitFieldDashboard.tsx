@@ -570,31 +570,7 @@ export const useUnitFieldDashboard = ({
     try {
       const { data, error } = await supabase
         .from('emergency_incidents')
-        .select(`
-          id,
-          incident_number,
-          emergency_type,
-          priority_level,
-          status,
-          reported_at,
-          location_address,
-          location_latitude,
-          location_longitude,
-          incident_message,
-          dispatched_at,
-          responded_at,
-          resolved_at,
-          assigned_operator_id,
-          assigned_units,
-          dispatcher_notes,
-          language_code,
-          street,
-          city,
-          region,
-          country,
-          incident_uac,
-          incident_unit
-        `)
+        .select('*')
         .contains('assigned_units', [unitInfo.unit_code])
         .order('priority_level', { ascending: false })
         .order('dispatched_at', { ascending: true });

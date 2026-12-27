@@ -7,6 +7,9 @@ import { supabase } from '@/integrations/supabase/client';
 export interface IncidentSensitiveData {
   message: string | null;
   contact_info: string | null;
+  /** The caller's account name, for reports sent from the app */
+  reporter_name?: string | null;
+  reporter_email?: string | null;
   latitude: number | null;
   longitude: number | null;
   address: string | null;

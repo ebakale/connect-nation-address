@@ -38,6 +38,19 @@ Added 27 December 2026. Not started. Ownership and home documents are never dele
 - [ ] **3. Tell people.** State the period where they add a document, in the citizens' manual and in the [retention policy](retention-policy.md).
 - [ ] **4. Check that it runs** in Supabase, together with the existing clean-up of old data.
 
+### Own roles for the fire brigade and ambulances
+
+Added 27 December 2026. Built in the code; not yet in use.
+
+Decided: police, fire brigade and ambulances share one dispatch centre (confirmed by the project owner on 27 December 2026).
+
+- [ ] **1. Get the ministries' agreement** in writing: Interior (fire), Health (ambulances) and National Security (police). ConEG now follows the proposal of 27 December 2026 (who decides, who approves backup, who sees what); change it if they decide otherwise.
+- [x] **2. Build the roles.** Responder and supervisor per service, shared dispatcher, centre manager.
+- [x] **3. Adapt the screens, notices and manuals.**
+- [ ] **4. Put it live**: run `20270108120000_5c9e2a74-81d3-4f6b-a0c7-3b7d1e94f258.sql` in Supabase, deploy the five functions it needs (`police-incident-actions`, `decrypt-incident-data`, `process-backup-request`, `admin-user-operations`, `police-analytics-api`) and publish the app.
+- [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
+- [ ] **6. Train** the dispatchers and the new staff.
+
 ## Done
 
 Nothing yet.

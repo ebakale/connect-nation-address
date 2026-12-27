@@ -5,6 +5,7 @@ import { IncidentHeader } from './incident-detail-dialog/IncidentHeader';
 import { AddNoteCard } from './incident-detail-dialog/AddNoteCard';
 import { EmergencyInfoCard } from './incident-detail-dialog/EmergencyInfoCard';
 import { AssignmentCard } from './incident-detail-dialog/AssignmentCard';
+import { SafetyCard } from './incident-detail-dialog/SafetyCard';
 import { MergeCard } from './incident-detail-dialog/MergeCard';
 import { EvidenceCard } from './incident-detail-dialog/EvidenceCard';
 import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionButtons';
@@ -12,7 +13,7 @@ import { TimelineCard } from './incident-detail-dialog/TimelineCard';
 import { ActivityLogCard } from './incident-detail-dialog/ActivityLogCard';
 import { cn } from '@/lib/utils';
 
-// Incident details for police staff. State and actions live in useIncidentDetailDialog; each card is its own file in ./incident-detail-dialog.
+// Incident details for emergency staff. State and actions live in useIncidentDetailDialog; each card is its own file in ./incident-detail-dialog.
 const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
   const view = useIncidentDetailDialog(props);
   const { incident, setEvidenceRefresh, setShowEvidenceCapture, showEvidenceCapture } = view;
@@ -37,6 +38,9 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
         onEvidenceUploaded={() => setEvidenceRefresh(prev => prev + 1)}
       />
 
+      {/* Services attending, command at the scene and dangers */}
+      <SafetyCard view={view} />
+
       {/* Several reports of the same emergency */}
       <MergeCard incident={incident} onChanged={props.onUpdate} />
 
@@ -53,7 +57,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
           <AssignmentCard view={view} />
 
         {/* Evidence Section */}
-        <EvidenceCard view={view} />
+        {view.canSeeEvidence && <EvidenceCard view={view} />}
 
 
         {/* Action Buttons (shown at the top instead when opened to dispatch) */}

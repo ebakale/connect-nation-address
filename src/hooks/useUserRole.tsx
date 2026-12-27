@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { ROUTE_ROLES } from '@/lib/routeAccess';
+import { EMERGENCY_SERVICES, type EmergencyService } from '@/lib/emergencyServices';
 
 export type UserRole = 
   | 'admin' | 'moderator' | 'user' 
@@ -33,8 +34,9 @@ export const useUserRole = () => {
   const [scopesByRole, setScopesByRole] = useState<Partial<Record<NonNullable<UserRole>, RoleMetadata[]>>>({});
   const [loading, setLoading] = useState(true);
   const [isUnitLead, setIsUnitLead] = useState(false);
-  // A police supervisor whose scope is the whole country (formerly police_admin)
-  const [isNationalPoliceSupervisor, setIsNationalPoliceSupervisor] = useState(false);
+  // The services the person works for as responder or supervisor (user_roles.service);
+  // 'centre' is the manager of the dispatch centre
+  const [emergencyRoles, setEmergencyRoles] = useState<{ supervisor: boolean; service: string; national: boolean }[]>([]);
   // Every role the user holds. `role` above is only the highest-priority one.
   const [roles, setRoles] = useState<NonNullable<UserRole>[]>([]);
   // Whose roles are loaded: lets callers tell "no roles" from "not loaded yet"
@@ -51,7 +53,7 @@ export const useUserRole = () => {
         }
         setRoles([]);
         setScopesByRole({});
-        setIsNationalPoliceSupervisor(false);
+        setEmergencyRoles([]);
         setRolesLoadedFor(null);
         setLoading(false);
         return;
@@ -60,16 +62,14 @@ export const useUserRole = () => {
       try {
         setLoading(true);
         // Fetch user roles and metadata (user can have multiple roles)
-        const { data: roleData, error: roleError } = await supabase
-          .from('user_roles')
-          .select(`
-            role,
-            user_role_metadata!fk_user_role_metadata_user_role(
-              scope_type,
-              scope_value
-            )
-          `)
-          .eq('user_id', user.id);
+        const scopes = 'user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)' as const;
+        const withService = await supabase.from('user_roles').select(`role, service, ${scopes}`).eq('user_id', user.id);
+        // 42703: a database where the service column does not exist yet. Without
+        // this, nobody could work until migration 20270108120000 is run.
+        const { data: roleData, error: roleError } = withService.error?.code === '42703'
+          ? await supabase.from('user_roles').select(`role, ${scopes}`).eq('user_id', user.id)
+              .then(({ data, error }) => ({ data: data?.map((r) => ({ ...r, service: null as string | null })) ?? null, error }))
+          : withService;
 
         if (roleError) {
           console.error('Error fetching user role:', roleError);
@@ -112,9 +112,13 @@ export const useUserRole = () => {
             byRole[key] = [...(byRole[key] ?? []), ...((r.user_role_metadata || []) as RoleMetadata[])];
           }
           setScopesByRole(byRole);
-          setIsNationalPoliceSupervisor(roleData.some(r =>
-            r.role === 'police_supervisor' && (r.user_role_metadata || []).some(m => m.scope_type === 'national')
-          ));
+          setEmergencyRoles(roleData
+            .filter(r => r.role === 'police_supervisor' || r.role === 'police_operator')
+            .map(r => ({
+              supervisor: r.role === 'police_supervisor',
+              service: r.service ?? 'police',
+              national: (r.user_role_metadata || []).some(m => m.scope_type === 'national'),
+            })));
         } else {
           console.log('No roleData found, setting to citizen');
           // Always set to citizen if we don't get role data back
@@ -122,7 +126,7 @@ export const useUserRole = () => {
           setRoles([]);
           setRoleMetadata([]);
           setScopesByRole({});
-          setIsNationalPoliceSupervisor(false);
+          setEmergencyRoles([]);
         }
       } catch (error) {
         console.error('Error fetching user role:', error);
@@ -186,6 +190,17 @@ export const useUserRole = () => {
   const isPoliceSupervisor = holds('police_supervisor');
   const isPoliceDispatcher = holds('police_dispatcher');
   const isPoliceRole = isPoliceOperator || isPoliceSupervisor || isPoliceDispatcher;
+  // Dispatch centre: its manager oversees the three services but works for none
+  const isCentreManager = emergencyRoles.some((r) => r.service === 'centre');
+  /** Supervises one service (police, fire brigade or ambulances), not the centre */
+  const isServiceSupervisor = isPoliceSupervisor && !isCentreManager;
+  const emergencyServices = EMERGENCY_SERVICES.filter((s) => emergencyRoles.some((r) => r.service === s));
+  /** The service whose country-wide supervisor the person is: gives its staff their roles */
+  const nationalSupervisorOf = (emergencyRoles.find((r) => r.supervisor && r.national && r.service !== 'centre')?.service ?? null) as EmergencyService | null;
+  // Police only: formerly police_admin, who also looks after the police settings
+  const isNationalPoliceSupervisor = nationalSupervisorOf === 'police';
+  /** Oversees the whole country: a service's country-wide supervisor or the centre manager */
+  const isNationalSupervisor = emergencyRoles.some((r) => r.supervisor && r.national);
   
   // Postal role checks
   const isPostalClerk = holds('postal_clerk');
@@ -403,6 +418,11 @@ export const useUserRole = () => {
     isPoliceSupervisor,
     isPoliceDispatcher,
     isNationalPoliceSupervisor,
+    isNationalSupervisor,
+    nationalSupervisorOf,
+    isServiceSupervisor,
+    isCentreManager,
+    emergencyServices,
     isPoliceRole,
     // Postal role checks
     isPostalClerk,
@@ -474,8 +494,8 @@ export const useUserRole = () => {
 
       // Emergency / Police
       viewIncidents:          isPoliceRole || hasAdminAccess,
-      dispatchUnits:          isPoliceDispatcher || isPoliceSupervisor,
-      manageUnits:            isPoliceSupervisor,
+      dispatchUnits:          isPoliceDispatcher || isServiceSupervisor,
+      manageUnits:            isServiceSupervisor,
 
       // System
       manageUsers:            isAdmin || hasNDAAAccess,

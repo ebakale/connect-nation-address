@@ -15,7 +15,7 @@ import { IncidentDetailDialogProps } from './types';
 import { functionErrorMessage } from '@/lib/functionError';
 export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = false, hideResolvedOption = false }: IncidentDetailDialogProps) => {
   const { user } = useAuth();
-  const { isPoliceSupervisor, isPoliceDispatcher, isPoliceOperator } = useUserRole();
+  const { isAdmin, isPoliceSupervisor, isServiceSupervisor, isPoliceDispatcher, isPoliceOperator, emergencyServices } = useUserRole();
   const { t } = useTranslation('emergency');
   
   const [logs, setLogs] = useState<any[]>([]);
@@ -33,14 +33,21 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const [availableUnits, setAvailableUnits] = useState<{ unit_code: string; unit_name: string; status: string; coverage_city?: string; service?: string | null }[]>([]);
   const [unitNames, setUnitNames] = useState<Record<string, string>>({});
   const [userNames, setUserNames] = useState<Record<string, string>>({});
-  const [reporterInfo, setReporterInfo] = useState<{ name?: string; email?: string; contact?: string }>({});
   // What the caller said, their contact and position, read through decrypt-incident-data
   const sensitive = useIncidentSensitiveData([incident])[incident.id];
   const [userUnits, setUserUnits] = useState<string[]>([]);
   const [dispatchingUnit, setDispatchingUnit] = useState('');
   const [availableOfficers, setAvailableOfficers] = useState<{id: string, label: string, coverage_city?: string}[]>([]);
   const [availableOperators, setAvailableOperators] = useState<{id: string, name: string, role: string}[]>([]);
+  // Who called, as far as this person may know: dispatchers always, the services
+  // attending while the incident is open (decrypt-incident-data decides)
+  const reporterInfo = {
+    name: sensitive?.reporter_name ?? undefined,
+    email: sensitive?.reporter_email ?? undefined,
+    contact: sensitive?.contact_info ?? undefined,
+  };
   const [newNote, setNewNote] = useState('');
+  const [shareNote, setShareNote] = useState(false);
   const [addingNote, setAddingNote] = useState(false);
   const [showEvidenceCapture, setShowEvidenceCapture] = useState(false);
   const [evidenceRefresh, setEvidenceRefresh] = useState(0);
@@ -115,16 +122,10 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   // Reassign dispatcher to another dispatcher in the same city
   const reassignDispatcher = async (newOperatorId: string) => {
     try {
-      await supabase.functions.invoke('police-incident-actions', {
-        body: { 
-          action: 'reassignOperator', 
-          incidentId: incident.id, 
-          data: { 
-            newOperatorId,
-            oldOperatorId: incident.assigned_operator_id
-          } 
-        }
+      const { error } = await supabase.functions.invoke('police-incident-actions', {
+        body: { action: 'assignOperator', incidentId: incident.id, data: { operatorId: newOperatorId } }
       });
+      if (error) throw error;
       toast.success(t('incidentDetails.dispatcherReassignedSuccessfully'));
       onUpdate?.();
       loadIncidentLogs();
@@ -235,7 +236,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const getActorDisplay = (log: any) => {
     const ZERO_UUID = '00000000-0000-0000-0000-000000000000';
     const reporterDisplay =
-      incident.reporter_name || incident.reporter_email || incident.reporter_contact_info ||
       reporterInfo.name || reporterInfo.email || reporterInfo.contact;
 
     // Prefer reporter identity for creation events
@@ -293,30 +293,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
       loadUnitNames();
     }
   }, [userUnits, isPoliceSupervisor, isPoliceDispatcher]);
-
-  // Ensure reporter info is available even if the log has a system user_id
-  useEffect(() => {
-    const loadReporter = async () => {
-      try {
-        if (incident.reporter_id && !incident.reporter_name && !incident.reporter_email) {
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('user_id, full_name, email')
-            .eq('user_id', incident.reporter_id)
-            .maybeSingle();
-          if (profile) {
-            setReporterInfo({ name: profile.full_name || undefined, email: profile.email || undefined, contact: incident.reporter_contact_info });
-            return;
-          }
-        }
-        // Fallback to any info already on the incident
-        setReporterInfo({ name: incident.reporter_name, email: incident.reporter_email, contact: incident.reporter_contact_info });
-      } catch (e) {
-        setReporterInfo({ name: incident.reporter_name, email: incident.reporter_email, contact: incident.reporter_contact_info });
-      }
-    };
-    loadReporter();
-  }, [incident.reporter_id, incident.reporter_name, incident.reporter_email, incident.reporter_contact_info]);
 
   const handleEdit = () => {
     setEditData({
@@ -545,48 +521,64 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const canEdit = isPoliceDispatcher && !isResolved;
   const canComplete = isPoliceOperator && !isResolved;
   const canAssignUnits = isPoliceDispatcher && !isResolved; // Only dispatchers can assign/reassign units to active incidents
-  const canAddNotes = isPoliceSupervisor || isPoliceDispatcher || isPoliceOperator; // Notes allowed on all incidents
+  const canAddNotes = isServiceSupervisor || isPoliceDispatcher || isPoliceOperator; // Notes allowed on all incidents
   const canRequestBackup = isPoliceOperator && !isResolved;
   const canUpdateStatus = (isPoliceDispatcher || isPoliceOperator) && !isResolved; // Unit members can update status of their assigned incidents
-  const canReopenIncident = isPoliceSupervisor && isResolved; // Only supervisors can reopen resolved incidents
-
-  // Debug logging
-  console.log('🔒 Incident permissions:', {
-    incidentId: incident.id,
-    status: incident.status,
-    isResolved,
-    isPoliceSupervisor,
-    isPoliceDispatcher,
-    isPoliceOperator,
-    canEdit,
-    canComplete,
-    canAddNotes,
-    canRequestBackup,
-    canUpdateStatus,
-    canReopenIncident,
-    userId: user?.id
-  });
+  const canReopenIncident = isServiceSupervisor && isResolved; // Only a service's supervisors reopen, not the centre manager
+  // Evidence stays with the service that gathered it: neither dispatchers nor the centre manager see it
+  const canSeeEvidence = isAdmin || emergencyServices.length > 0;
+  const canMarkHazards = canAddNotes && !isResolved;
 
   // Reopen incident function (supervisor only)
   const handleReopenIncident = async () => {
     try {
-      await supabase.functions.invoke('police-incident-actions', {
+      const { error } = await supabase.functions.invoke('police-incident-actions', {
         body: {
           action: 'updateStatus',
           incidentId: incident.id,
           data: {
+            status: 'reported',
             newStatus: 'reported',
             message: 'Incident reopened by supervisor for further investigation',
             updatedBy: user?.email || 'supervisor'
           }
         }
       });
+      if (error) throw error;
 
       toast.success(t('incidentDetails.incidentReopenedSuccessfully'));
       onUpdate?.();
     } catch (error) {
       console.error('Error reopening incident:', error);
       toast.error(t('incidentDetails.failedToReopenIncident'));
+    }
+  };
+
+  // Dangers to the crews: everyone attending sees them at once
+  // Kept here so the incident stays open while marking several
+  const [hazards, setHazards] = useState<string[]>(incident.hazards ?? []);
+  const savedHazards = (incident.hazards ?? []).join(',');
+  useEffect(() => setHazards(savedHazards ? savedHazards.split(',') : []), [incident.id, savedHazards]);
+  const [savingHazard, setSavingHazard] = useState(false);
+  const toggleHazard = async (hazard: string) => {
+    const next = hazards.includes(hazard) ? hazards.filter((h) => h !== hazard) : [...hazards, hazard];
+    setSavingHazard(true);
+    try {
+      const { error } = await supabase.functions.invoke('police-incident-actions', {
+        body: {
+          action: 'updateHazards',
+          incidentId: incident.id,
+          data: { hazards: next }
+        }
+      });
+      if (error) throw error;
+      setHazards(next);
+    } catch (error) {
+      console.error('Error updating hazards:', error);
+      const reason = await functionErrorMessage(error);
+      toast.error(t('responseServices.hazardFailed'), reason ? { description: reason } : undefined);
+    } finally {
+      setSavingHazard(false);
     }
   };
 
@@ -598,18 +590,21 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
 
     setAddingNote(true);
     try {
-      await supabase.functions.invoke('police-incident-actions', {
+      const { error } = await supabase.functions.invoke('police-incident-actions', {
         body: {
           action: 'addNote',
           incidentId: incident.id,
           data: {
-            notes: newNote.trim()
+            notes: newNote.trim(),
+            shared: shareNote
           }
         }
       });
+      if (error) throw error;
 
       toast.success(t('incidentDetails.noteAddedSuccessfully'));
       setNewNote('');
+      setShareNote(false);
       onUpdate?.();
       loadIncidentLogs();
     } catch (error) {
@@ -645,7 +640,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     setUserNames,
     reporterInfo,
     sensitive,
-    setReporterInfo,
     userUnits,
     setUserUnits,
     dispatchingUnit,
@@ -656,6 +650,8 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     setAvailableOperators,
     newNote,
     setNewNote,
+    shareNote,
+    setShareNote,
     addingNote,
     setAddingNote,
     showEvidenceCapture,
@@ -685,6 +681,11 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     canRequestBackup,
     canUpdateStatus,
     canReopenIncident,
+    canSeeEvidence,
+    canMarkHazards,
+    hazards,
+    toggleHazard,
+    savingHazard,
     handleReopenIncident,
     handleAddNote,
     incident,

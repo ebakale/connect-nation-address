@@ -214,9 +214,9 @@ VALUES (verifier_role_id, 'verification_domain', 'both');
 | **Verifier (Both)** | All scope | Edit draft | Yes | Yes | No | No | No |
 | **Registrar** | Province | Yes | Yes | Yes | Yes | No | Limited |
 | **CAR Admin** | All CAR | Manage CAR | No | Yes | No | No | Full CAR |
-| **Police Dispatcher** | Verified | No | No | No | No | Full | No |
-| **Police Operator** | Assigned | No | No | No | No | Own unit | No |
-| **Police Supervisor** | Region | No | No | No | No | Region | Limited |
+| **Emergency Dispatcher** (shared) | Verified | No | No | No | No | Full | No |
+| **Responder** (police, fire, ambulance) | Assigned | No | No | No | No | Own service | No |
+| **Service Supervisor** | Region | No | No | No | No | Own service, region | Limited |
 | **Police Admin** | All | No | No | No | No | Full | Police |
 | **NDAA Admin** | All | Yes | Yes | No | Yes | Read | NAR |
 | **Data Steward** | All | Quality ops | No | No | No | No | Quality |
@@ -355,7 +355,8 @@ CREATE TABLE emergency_incidents (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Only police personnel can view incidents
+-- Only emergency staff can view incidents. A restrictive policy (can_see_incident)
+-- further limits each service to the incidents it attends.
 CREATE POLICY "Police view incidents"
 ON emergency_incidents FOR SELECT
 USING (

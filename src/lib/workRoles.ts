@@ -29,8 +29,10 @@ export interface WorkRoles {
   reviewAddressRequests: boolean;
   /** CAR verifier or registrar: decides residency and ownership requests */
   reviewResidency: boolean;
-  /** Police supervisor or admin */
+  /** Emergency supervisor (any service), dispatch centre manager or admin */
   overseesPolice: boolean;
+  /** May move incidents between units: not the centre manager, who oversees only */
+  reassignsUnits: boolean;
   /** Postal supervisor or admin */
   overseesPostal: boolean;
   /** Registry admin or admin */
@@ -40,9 +42,10 @@ export interface WorkRoles {
 export interface WorkRolesInput {
   roles: readonly Role[] | readonly string[];
   verifierDomains?: { nar: boolean; car: boolean };
+  centreManager?: boolean;
 }
 
-export const workRoles = ({ roles, verifierDomains = { nar: true, car: true } }: WorkRolesInput): WorkRoles => {
+export const workRoles = ({ roles, verifierDomains = { nar: true, car: true }, centreManager = false }: WorkRolesInput): WorkRoles => {
   const has = (r: Role) => (roles as readonly string[]).includes(r);
   const admin = has('admin');
   const verifier = has('verifier');
@@ -58,6 +61,7 @@ export const workRoles = ({ roles, verifierDomains = { nar: true, car: true } }:
     reviewAddressRequests: registrar || (verifier && verifierDomains.nar),
     reviewResidency: registrar || (verifier && verifierDomains.car),
     overseesPolice: has('police_supervisor') || admin,
+    reassignsUnits: (has('police_supervisor') && !centreManager) || admin,
     overseesPostal: has('postal_supervisor') || admin,
     overseesRegistry: has('ndaa_admin') || admin,
   };
@@ -68,9 +72,9 @@ export const oversees = (w: WorkRoles) => w.overseesPolice || w.overseesPostal |
 
 /** What the signed-in person does and oversees (see workRoles) */
 export const useWorkRoles = (): WorkRoles => {
-  const { role, roles, canVerifyNAR, canVerifyCAR } = useUserRole();
+  const { role, roles, canVerifyNAR, canVerifyCAR, isCentreManager } = useUserRole();
   return useMemo(
-    () => workRoles({ roles: roles.length ? roles : role ? [role] : [], verifierDomains: { nar: canVerifyNAR, car: canVerifyCAR } }),
-    [role, roles, canVerifyNAR, canVerifyCAR],
+    () => workRoles({ roles: roles.length ? roles : role ? [role] : [], verifierDomains: { nar: canVerifyNAR, car: canVerifyCAR }, centreManager: isCentreManager }),
+    [role, roles, canVerifyNAR, canVerifyCAR, isCentreManager],
   );
 };

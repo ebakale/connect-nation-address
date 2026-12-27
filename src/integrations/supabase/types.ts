@@ -1984,6 +1984,7 @@ export type Database = {
       }
       emergency_incident_logs: {
         Row: {
+          service: string | null
           action: string
           details: Json | null
           id: string
@@ -1993,6 +1994,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          service?: string | null
           action: string
           details?: Json | null
           id?: string
@@ -2001,6 +2003,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          service?: string | null
           action?: string
           details?: Json | null
           id?: string
@@ -2020,6 +2023,10 @@ export type Database = {
       }
       emergency_incidents: {
         Row: {
+          backup_service: string | null
+          hazards: string[]
+          attended_services: string[]
+          services: string[]
           incident_unit: string | null
           merged_at: string | null
           merged_by: string | null
@@ -2073,6 +2080,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          backup_service?: string | null
+          hazards?: string[]
+          attended_services?: string[]
+          services?: string[]
           incident_unit?: string | null
           merged_at?: string | null
           merged_by?: string | null
@@ -2125,6 +2136,10 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          backup_service?: string | null
+          hazards?: string[]
+          attended_services?: string[]
+          services?: string[]
           incident_unit?: string | null
           merged_at?: string | null
           merged_by?: string | null
@@ -2750,6 +2765,7 @@ export type Database = {
       }
       incident_evidence: {
         Row: {
+          service: string | null
           captured_at: string
           created_at: string
           description: string | null
@@ -2763,6 +2779,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          service?: string | null
           captured_at?: string
           created_at?: string
           description?: string | null
@@ -2775,6 +2792,7 @@ export type Database = {
           officer_id: string
         }
         Update: {
+          service?: string | null
           captured_at?: string
           created_at?: string
           description?: string | null
@@ -4665,6 +4683,7 @@ export type Database = {
       }
       user_roles: {
         Row: {
+          service: string | null
           created_at: string
           id: string
           role: Database["public"]["Enums"]["app_role"]
@@ -4672,12 +4691,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          service?: string | null
           created_at?: string
           id?: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Update: {
+          service?: string | null
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -5093,6 +5114,28 @@ export type Database = {
       }
       merge_incidents: {
         Args: { p_duplicate_id: string; p_main_id: string; p_reason?: string }
+        Returns: undefined
+      }
+      backup_options: {
+        Args: { p_incident: string }
+        Returns: {
+          service: string
+          status: string
+          requested_at: string | null
+          can_decide: boolean
+          can_send_now: boolean
+        }[]
+      }
+      decide_backup: {
+        Args: { p_incident: string; p_approve: boolean; p_reason?: string; p_title?: string; p_message?: string }
+        Returns: undefined
+      }
+      escalate_backup: {
+        Args: { p_incident: string; p_notes?: string; p_title?: string; p_message?: string }
+        Returns: undefined
+      }
+      send_backup_now: {
+        Args: { p_incident: string; p_unit_code: string; p_title?: string; p_message?: string }
         Returns: undefined
       }
       can_merge_incidents: { Args: Record<PropertyKey, never>; Returns: boolean }

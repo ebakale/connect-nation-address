@@ -1,4 +1,5 @@
-// Supervision: one page for police supervisors, in place of the former
+// Supervision: one page for the supervisors of each service (police, fire brigade,
+// ambulances) and the dispatch centre manager, in place of the former
 // Coordination, Leadership, Management and police Admin pages.
 // A supervisor sees their city or region; a country-wide supervisor (formerly
 // police admin) sees the whole country and also manages settings and the audit log.
@@ -15,6 +16,7 @@ import { AlertTriangle, Clock, CheckCircle, MessageSquare, Users } from 'lucide-
 import IncidentList from '@/components/IncidentList';
 import { UnitStatusManager } from '@/components/UnitStatusManager';
 import { RequestBackupDialog } from '@/components/RequestBackupDialog';
+import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel';
 import { BackupRequestsSentPanel } from '@/components/BackupRequestsSentPanel';
 import { UnitPerformanceAnalytics } from '@/components/UnitPerformanceAnalytics';
 import { ResponseTimeTracker } from '@/components/ResponseTimeTracker';
@@ -30,8 +32,11 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
     fetchAreaIncidents,
     fetchUserUnit,
     isAdmin,
+    isCentreManager,
     isNationalPoliceSupervisor,
+    isNationalSupervisor,
     isPoliceSupervisor,
+    isServiceSupervisor,
     selectedIncident,
     setSelectedIncident,
     t,
@@ -42,7 +47,7 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
 
   if (!isPoliceSupervisor && !isAdmin) return null;
 
-  const area = isNationalPoliceSupervisor ? t('wholeCountry') : userUnit?.coverage_city || userCity;
+  const area = isNationalSupervisor ? t('wholeCountry') : userUnit?.coverage_city || userCity;
   const sections = [
     { value: 'today', label: t('supervisionSections.today') },
     { value: 'performance', label: t('supervisionSections.performance') },
@@ -74,7 +79,7 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
             {area}
           </Badge>
         )}
-        <p className="text-sm text-muted-foreground">{t('supervisionDescription')}</p>
+        <p className="text-sm text-muted-foreground">{t(isCentreManager ? 'responseServices.centreDescription' : 'supervisionDescription')}</p>
       </div>
 
       <Tabs value={section} onValueChange={setSection} className="space-y-4">
@@ -107,6 +112,14 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
             </Card>
 
             <div className="space-y-6">
+              {/* Requests to decide: units of one's own service; for the centre manager, those nobody answered */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">{t('responseServices.backupToDecide')}</CardTitle>
+                  <CardDescription>{t(isCentreManager ? 'responseServices.backupCentreHint' : 'responseServices.backupServiceHint')}</CardDescription>
+                </CardHeader>
+                <CardContent><BackupNotificationsPanel /></CardContent>
+              </Card>
               <BackupRequestsSentPanel />
               <Card>
                 <CardHeader>
@@ -114,7 +127,7 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
                   <CardDescription>{t('supervisorCoordinationTools')}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <RequestBackupDialog
+                  {isServiceSupervisor && <RequestBackupDialog
                     unitId={userUnit?.id || ''}
                     unitCode={userUnit?.unit_code || ''}
                     isSupervisor={isPoliceSupervisor}
@@ -123,9 +136,9 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
                       <MessageSquare className="mr-2 h-4 w-4" />
                       {t('requestRegionalBackup')}
                     </Button>
-                  </RequestBackupDialog>
+                  </RequestBackupDialog>}
                   <Button asChild variant="outline" className="mt-2 w-full">
-                    <Link to="/units-profiles?tab=team">
+                    <Link to={isCentreManager ? '/units-profiles' : '/units-profiles?tab=team'}>
                       <Users className="mr-2 h-4 w-4" />
                       {t('dashboard:unitsProfiles.title')}
                     </Link>
@@ -174,7 +187,7 @@ export const SupervisionTab = ({ police }: { police: PoliceDashboardContext }) =
             </Card>
           </div>
           <UnitPerformanceAnalytics />
-          {(isNationalPoliceSupervisor || isAdmin) && <PoliceAnalytics />}
+          {(isNationalSupervisor || isAdmin) && <PoliceAnalytics />}
         </TabsContent>
 
         {(isNationalPoliceSupervisor || isAdmin) && (

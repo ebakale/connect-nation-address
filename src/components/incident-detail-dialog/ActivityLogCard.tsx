@@ -8,8 +8,10 @@ import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
 export const ActivityLogCard = ({ view }: { view: IncidentDetailDialogContext }) => {
   const {
     currentPage,
+    incident,
     logs,
     logsPerPage,
+    reporterInfo,
     setCurrentPage,
     t,
     userNames,
@@ -36,7 +38,9 @@ export const ActivityLogCard = ({ view }: { view: IncidentDetailDialogContext })
                       </Badge>
                     </div>
                     <p className="text-sm font-medium mb-1">
-                      {userNames[log.user_id] || t('incidentDetails.unknownUser')}
+                      {userNames[log.user_id]
+                        || (log.user_id === incident.reporter_id && reporterInfo.name)
+                        || t(log.user_id === incident.reporter_id ? 'responseServices.caller' : 'incidentDetails.unknownUser')}
                     </p>
                     {(log.details?.message || log.details?.notes) && (
                       <p className="text-sm text-gray-700 mb-1">

@@ -1133,7 +1133,7 @@
     "problemRefused": "{{record}}: the server refused your update",
     "problemHint": "Check with your supervisor before trying again.",
     "dismiss": "Dismiss",
-    "notForYou": "Field mode is for postal agents and police officers.",
+    "notForYou": "Field mode is for postal agents, police, fire and ambulance crews.",
     "loading": "Loading",
     "couldNotLoad": "Today's list could not be loaded.",
     "tryAgain": "Try again",

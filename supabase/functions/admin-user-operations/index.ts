@@ -45,17 +45,20 @@ serve(async (req) => {
       .eq('user_id', user.id)
     
     // System admins manage every account. Each area's lead manages that area's
-    // staff only: registry (NDAA) admins, postal supervisors and country-wide
-    // police supervisors (formerly police_admin).
+    // staff only: registry (NDAA) admins, postal supervisors, the country-wide
+    // supervisor of each emergency service and the dispatch centre manager.
+    // Emergency roles go by service (can_manage_emergency_role, migration 20270108120000).
     const callerRoles: string[] = (userRoles || []).map((r: any) => r.role)
     const isSystemAdmin = callerRoles.includes('admin')
     const manageable = new Set<string>([
       ...(callerRoles.includes('ndaa_admin') ? REGISTRY_ROLES : []),
       ...(callerRoles.includes('postal_supervisor') ? POSTAL_ROLES : []),
-      ...(await isNationalPoliceSupervisor(supabaseAdmin, user.id) ? POLICE_ROLES : []),
     ])
 
-    if (!isSystemAdmin && manageable.size === 0) {
+    const leadsEmergencyStaff = await managesEmergencyRole(supabaseAdmin, user.id, 'police_dispatcher', null)
+      || (await supabaseAdmin.rpc('national_supervisor_service', { p_user: user.id })).data != null
+
+    if (!isSystemAdmin && manageable.size === 0 && !leadsEmergencyStaff) {
       return new Response(
         JSON.stringify({ error: 'Insufficient permissions' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -64,8 +67,8 @@ serve(async (req) => {
 
     if (!isSystemAdmin) {
       const allowed = operation === 'createUser'
-        ? manageable.has(userData?.role)
-        : await holdsOnlyManageableRoles(supabaseAdmin, userId, manageable)
+        ? manageable.has(userData?.role) || await managesEmergencyRole(supabaseAdmin, user.id, userData?.role, userData?.service)
+        : await holdsOnlyManageableRoles(supabaseAdmin, user.id, userId, manageable)
       if (!allowed) {
         return new Response(
           JSON.stringify({ error: 'You can only manage staff in your own area' }),
@@ -104,7 +107,9 @@ serve(async (req) => {
           .from('user_roles')
           .insert({
             user_id: newUser.user.id,
-            role: userData.role
+            role: userData.role,
+            // Emergency responders and supervisors belong to one service
+            ...(userData.service ? { service: userData.service } : {})
           })
           .select('id')
           .single()
@@ -194,24 +199,27 @@ serve(async (req) => {
 })
 
 // The roles each area's lead may give out, change or remove
-const POLICE_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor']
+const EMERGENCY_ROLES = ['police_operator', 'police_dispatcher', 'police_supervisor']
 const REGISTRY_ROLES = ['field_agent', 'verifier', 'registrar', 'ndaa_admin']
 const POSTAL_ROLES = ['postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor']
 
-// Whether the user is a police supervisor for the whole country (formerly
-// police_admin): see public.is_national_police_supervisor() in the migrations
-async function isNationalPoliceSupervisor(client: any, userId: string): Promise<boolean> {
-  const { data, error } = await client.rpc('is_national_police_supervisor', { _user_id: userId })
-  if (error) console.error('is_national_police_supervisor failed:', error)
+// Whether the caller may give out this emergency role in this service
+async function managesEmergencyRole(client: any, callerId: string, role: string, service: string | null | undefined): Promise<boolean> {
+  if (!EMERGENCY_ROLES.includes(role)) return false
+  const { data, error } = await client.rpc('can_manage_emergency_role', { p_user: callerId, p_role: role, p_service: service ?? null })
+  if (error) console.error('can_manage_emergency_role failed:', error)
   return data === true
 }
 
-// Whether a user holds at least one of the given roles and nothing beyond
+// Whether a user holds at least one role the caller manages and nothing beyond
 // them and the roles every account has
-async function holdsOnlyManageableRoles(client: any, userId: string, manageable: Set<string>): Promise<boolean> {
+async function holdsOnlyManageableRoles(client: any, callerId: string, userId: string, manageable: Set<string>): Promise<boolean> {
   if (!userId) return false
-  const { data } = await client.from('user_roles').select('role').eq('user_id', userId)
-  const roles: string[] = (data || []).map((r: any) => r.role)
-  return roles.some((r) => manageable.has(r)) &&
-    roles.every((r) => manageable.has(r) || r === 'citizen' || r === 'user')
+  const { data } = await client.from('user_roles').select('role, service').eq('user_id', userId)
+  let managed = 0
+  for (const r of (data || []) as { role: string; service: string | null }[]) {
+    if (manageable.has(r.role) || await managesEmergencyRole(client, callerId, r.role, r.service)) managed++
+    else if (r.role !== 'citizen' && r.role !== 'user') return false
+  }
+  return managed > 0
 }

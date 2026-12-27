@@ -24,6 +24,8 @@ export interface FieldItem {
   subtitle: string;
   /** Delivery instructions or the dispatcher's notes */
   note: string | null;
+  /** Dangers to the crew marked on an incident */
+  warning?: string | null;
   status: string;
   priority: number;
   lat: number | null;
@@ -172,7 +174,7 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
 
   const { data: incidents, error: incidentError } = await supabase
     .from('emergency_incidents')
-    .select('id, incident_number, emergency_type, priority_level, status, location_address, incident_unit, location_latitude, location_longitude, dispatcher_notes, responded_at, resolved_at')
+    .select('*')
     .contains('assigned_units', [unit.code])
     .order('priority_level', { ascending: true })
     .order('dispatched_at', { ascending: true });
@@ -186,6 +188,7 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
       title: i.incident_number,
       subtitle: [i.emergency_type.replace(/_/g, ' ').replace(/^\w/, (c: string) => c.toUpperCase()), i.location_address, formatUnit(i.incident_unit, i18n.t)].filter(Boolean).join(' · '),
       note: i.dispatcher_notes,
+      warning: i.hazards?.length ? i.hazards.map((h) => i18n.t(`emergency:responseServices.hazardNames.${h}`)).join(' · ') : null,
       status: i.status,
       priority: i.priority_level,
       lat: i.location_latitude,

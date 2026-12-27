@@ -24,7 +24,12 @@ interface BackupRequestPayload {
   supervisor_requested?: boolean
   is_officer_down?: boolean
   requested_by_supervisor?: boolean
+  /** The service asked to send a unit: police, fire or ambulance. The requester's own when missing. */
+  backup_service?: string
 }
+
+const SERVICES = ['police', 'fire', 'ambulance']
+const OPEN_STATUSES = ['reported', 'dispatched', 'responding', 'on_scene']
 
 Deno.serve(async (req) => {
   // Handle CORS preflight requests
@@ -51,9 +56,9 @@ Deno.serve(async (req) => {
     const payload = await req.json() as BackupRequestPayload
     
     // Handle both old and new parameter names
-    const requesting_unit_code = payload.requesting_unit_code || payload.requesting_unit || ''
-    const requesting_unit_name = payload.requesting_unit_name || payload.requesting_unit || ''
-    const incident_id = payload.incident_id || null
+    let requesting_unit_code = payload.requesting_unit_code || payload.requesting_unit || ''
+    let requesting_unit_name = payload.requesting_unit_name || payload.requesting_unit || ''
+    let incident_id = payload.incident_id || null
     const priority_level = payload.priority_level || payload.urgency_level || 2
     const location = payload.location || ''
     const incident_number = payload.incident_number || ''
@@ -61,8 +66,41 @@ Deno.serve(async (req) => {
     const is_officer_down = payload.is_officer_down || false
     const backup_type = payload.backup_type || 'general'
 
-    if (!currentUserId && payload.requested_by_user_id) {
-      currentUserId = payload.requested_by_user_id
+    // Only emergency staff ask for backup, each for the incidents they attend
+    const refuse = (status: number, error: string) => new Response(
+      JSON.stringify({ error }), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    if (!currentUserId) return refuse(401, 'Unauthorized')
+    const { data: callerRoles } = await supabaseClient
+      .from('user_roles').select('role').eq('user_id', currentUserId)
+      .in('role', ['police_operator', 'police_supervisor', 'police_dispatcher', 'admin'])
+    if (!callerRoles?.length) return refuse(403, 'Insufficient permissions')
+
+    // The unit asking: the one named, or the requester's own
+    const { data: membership } = await supabaseClient
+      .from('emergency_unit_members').select('emergency_units(unit_code, unit_name)')
+      .eq('officer_id', currentUserId).order('is_lead', { ascending: false }).limit(1).maybeSingle()
+    const ownUnit = membership?.emergency_units as unknown as { unit_code: string; unit_name: string } | null
+    const { data: named } = requesting_unit_code
+      ? await supabaseClient.from('emergency_units').select('unit_code').eq('unit_code', requesting_unit_code).maybeSingle()
+      : { data: null }
+    if (!named && ownUnit) {
+      requesting_unit_code = ownUnit.unit_code
+      requesting_unit_name = ownUnit.unit_name
+    }
+
+    // Without an incident named, the one that unit is working on
+    if (!incident_id && requesting_unit_code) {
+      const { data: current } = await supabaseClient
+        .from('emergency_incidents').select('id')
+        .contains('assigned_units', [requesting_unit_code]).in('status', OPEN_STATUSES)
+        .order('dispatched_at', { ascending: false }).limit(1).maybeSingle()
+      incident_id = current?.id ?? null
+    }
+    if (incident_id) {
+      const { data: access, error: accessError } = await supabaseClient
+        .rpc('incident_access', { p_user: currentUserId, p_incidents: [incident_id] })
+      if (accessError) throw accessError
+      if (!access?.[0]?.can_work) return refuse(403, 'This incident belongs to another service')
     }
 
     console.log('Processing backup request:', { 
@@ -124,6 +162,12 @@ Deno.serve(async (req) => {
       requestingUnit = { coverage_city: incident.city, coverage_region: incident.region }
     }
 
+    // The service asked: the one chosen, or the requesting unit's own
+    const { data: unitServices } = await supabaseClient
+      .from('emergency_units').select('service').eq('unit_code', requesting_unit_code).limit(1)
+    const backup_service = SERVICES.includes(payload.backup_service ?? '')
+      ? payload.backup_service! : (unitServices?.[0]?.service ?? 'police')
+
     // 3. Resolve recipients based on officer_down vs normal backup
     const recipientsMap = new Map<string, any>()
 
@@ -154,19 +198,19 @@ Deno.serve(async (req) => {
         cityRoleIds = (metaCity || []).map((m: any) => m.user_role_id)
       }
 
-      const cityScopedUsers = (supRoles || []).filter((r: any) => cityRoleIds.includes(r.id))
-      cityScopedUsers.forEach((u: any) => recipientsMap.set(u.user_id, u))
-
-      // Include country-wide supervisors (formerly police admins) whatever the city
-      const { data: nationalMeta } = await supabaseClient
-        .from('user_role_metadata')
-        .select('user_role_id')
-        .eq('scope_type', 'national')
-
-      const nationalRoleIds = (nationalMeta || []).map((m: any) => m.user_role_id)
+      // The dispatchers of the city, who send the unit
       ;(supRoles || [])
-        .filter((r: any) => r.role === 'police_supervisor' && nationalRoleIds.includes(r.id))
+        .filter((r: any) => r.role === 'police_dispatcher' && cityRoleIds.includes(r.id))
         .forEach((u: any) => recipientsMap.set(u.user_id, u))
+
+      // The supervisors of the service asked, who decide (city, region or whole country)
+      const { data: deciders, error: decidersError } = await supabaseClient.rpc('emergency_supervisors', {
+        p_service: backup_service,
+        p_city: requestingUnit?.coverage_city ?? null,
+        p_region: requestingUnit?.coverage_region ?? null,
+      })
+      if (decidersError) throw decidersError
+      ;(deciders || []).forEach((id: string) => recipientsMap.set(id, { user_id: id }))
     }
 
     const supervisors = Array.from(recipientsMap.values())
@@ -198,6 +242,7 @@ Deno.serve(async (req) => {
             location: location,
             reason: reason,
             backup_type: backup_type,
+            service: backup_service,
             is_officer_down: is_officer_down,
             request_timestamp: new Date().toISOString(),
             requested_by_user_id: currentUserId
@@ -222,6 +267,10 @@ Deno.serve(async (req) => {
         backup_requested_at: new Date().toISOString(),
         backup_requesting_unit: requesting_unit_code,
         backup_request_status: 'pending',
+        backup_service,
+        backup_approved_by: null,
+        backup_approved_at: null,
+        backup_denied_reason: null,
         backup_urgency_level: effectivePriority,
         updated_at: new Date().toISOString()
       }
@@ -239,6 +288,7 @@ Deno.serve(async (req) => {
 
       if (incidentUpdateError) {
         console.error('Error updating incident:', incidentUpdateError)
+        throw new Error('Failed to record the backup request')
       }
     }
 
@@ -257,6 +307,7 @@ Deno.serve(async (req) => {
             priority_level: effectivePriority,
             location: location,
             backup_type: backup_type,
+            service: backup_service,
             is_officer_down: is_officer_down,
             notifications_sent: notifications.length,
             original_units: incident?.assigned_units || [],

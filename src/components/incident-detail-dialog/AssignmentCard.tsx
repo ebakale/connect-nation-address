@@ -9,6 +9,9 @@ import { Edit, Save, X, Users } from 'lucide-react';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
 import { serviceOf, servicesFor, sortUnitsFor } from '@/lib/emergencyServices';
 
+// Notes of one's own service, and those shared with everyone attending
+const FIELD_NOTES = ['field_note_added', 'shared_note_added'];
+
 export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) => {
   const {
     addUnit,
@@ -199,14 +202,15 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
         <div>
           <label className="text-sm font-medium text-muted-foreground">{t('incidentDetails.fieldNotes')}</label>
           <div className="mt-1 space-y-2 max-h-48 overflow-y-auto">
-            {logs.filter(log => log.action === 'field_note_added').length > 0 ? (
+            {logs.filter(log => FIELD_NOTES.includes(log.action)).length > 0 ? (
               logs
-                .filter(log => log.action === 'field_note_added')
+                .filter(log => FIELD_NOTES.includes(log.action))
                 .map((log, index) => (
                   <div key={log.id || index} className="p-3 bg-primary/5 border border-primary/20 rounded">
                     <div className="flex justify-between items-start mb-1">
                       <span className="text-xs text-primary font-medium">
                         {userNames[log.user_id] || t('incidentDetails.unknownOfficer')}
+                        {' · '}{t(log.action === 'shared_note_added' ? 'responseServices.sharedNote' : 'responseServices.privateNote')}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {new Date(log.timestamp).toLocaleString()}

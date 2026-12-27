@@ -10,10 +10,15 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
+import { useUserRole } from '@/hooks/useUserRole';
+import { functionErrorMessage } from '@/lib/functionError';
+import { EMERGENCY_SERVICES, serviceOf, type EmergencyService } from '@/lib/emergencyServices';
 
 interface RequestBackupDialogProps {
   unitId?: string;
   unitCode?: string;
+  /** The incident backup is asked for; without it, the one the unit is working on */
+  incidentId?: string;
   children: React.ReactNode;
   isSupervisor?: boolean;
 }
@@ -21,6 +26,7 @@ interface RequestBackupDialogProps {
 export const RequestBackupDialog: React.FC<RequestBackupDialogProps> = ({ 
   unitId, 
   unitCode, 
+  incidentId,
   children,
   isSupervisor = false
 }) => {
@@ -38,6 +44,26 @@ export const RequestBackupDialog: React.FC<RequestBackupDialogProps> = ({
   const [selectedUnit, setSelectedUnit] = useState('');
   const [availableUnits, setAvailableUnits] = useState<any[]>([]);
 
+  // The service asked to send a unit: its supervisors decide. The requester's own unless they choose another
+  const { emergencyServices } = useUserRole();
+  const [chosenService, setChosenService] = useState<EmergencyService | null>(null);
+  const [ownUnit, setOwnUnit] = useState<{ id: string; unit_code: string; service: string | null } | null>(null);
+  const askedUnit = isSupervisor ? availableUnits.find((u) => u.id === selectedUnit) : ownUnit;
+  const service = chosenService ?? (askedUnit ? serviceOf(askedUnit) : emergencyServices[0] ?? 'police');
+
+  // Opened from an incident: the officer's own unit is the one asking
+  const fetchOwnUnit = async () => {
+    if (!user?.id) return;
+    const { data } = await supabase
+      .from('emergency_unit_members')
+      .select('emergency_units(id, unit_code, service)')
+      .eq('officer_id', user.id)
+      .order('is_lead', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    setOwnUnit((data?.emergency_units as unknown as typeof ownUnit) ?? null);
+  };
+
   // Fetch available units for supervisors
   const fetchAvailableUnits = async () => {
     if (!isSupervisor || !open) return;
@@ -45,7 +71,7 @@ export const RequestBackupDialog: React.FC<RequestBackupDialogProps> = ({
     try {
       const { data: units, error } = await supabase
         .from('emergency_units')
-        .select('id, unit_name, unit_code, unit_type, status')
+        .select('id, unit_name, unit_code, unit_type, status, service')
         .order('unit_code');
 
       if (error) throw error;
@@ -67,16 +93,41 @@ export const RequestBackupDialog: React.FC<RequestBackupDialogProps> = ({
       return;
     }
 
-    const currentUnitId = isSupervisor ? selectedUnit : unitId;
+    const currentUnitId = isSupervisor ? selectedUnit : unitId ?? ownUnit?.id;
     const currentUnitCode = isSupervisor 
       ? availableUnits.find(u => u.id === selectedUnit)?.unit_code 
-      : unitCode;
+      : unitCode ?? ownUnit?.unit_code;
+
+    if (!currentUnitId) {
+      toast.error(t('requestBackupDialog.noUnit'));
+      return;
+    }
 
     setLoading(true);
     try {
-      // First, send the backup request message
+      // The request itself: recorded on the incident and sent to the supervisors who decide
+      const { error: requestError } = await supabase.functions.invoke('process-backup-request', {
+        body: {
+          incident_id: incidentId,
+          requesting_unit: currentUnitCode,
+          unit_id: currentUnitId,
+          backup_service: service,
+          backup_type: backupType,
+          urgency_level: parseInt(urgency),
+          reason: reason,
+          location: currentLocation,
+          additional_units: parseInt(additionalUnits),
+          medical_support: medicalNeeded,
+          supervisor_requested: supervisorNeeded,
+          requested_by_supervisor: isSupervisor
+        }
+      });
+      if (requestError) throw requestError;
+
+      // And a message in the unit's channel, for its members and dispatchers
       const backupMessage = `BACKUP REQUEST - ${backupType.toUpperCase()}
 Unit: ${currentUnitCode}
+Service requested: ${service.toUpperCase()}
 Location: ${currentLocation || 'Current position'}
 Urgency: ${urgency === '1' ? 'URGENT' : urgency === '2' ? 'HIGH' : 'STANDARD'}
 Additional Units Needed: ${additionalUnits}
@@ -85,7 +136,7 @@ Supervisor Requested: ${supervisorNeeded ? 'YES' : 'NO'}
 Reason: ${reason}
 ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
 
-      const { data, error } = await supabase.functions.invoke('unit-communications', {
+      const { error } = await supabase.functions.invoke('unit-communications', {
         body: {
           action: 'send_message',
           message_content: backupMessage,
@@ -105,27 +156,7 @@ ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
         }
       });
 
-      if (error) throw error;
-
-      // Also call the process-backup-request function if it exists
-      try {
-        await supabase.functions.invoke('process-backup-request', {
-          body: {
-            requesting_unit: currentUnitCode,
-            unit_id: currentUnitId,
-            backup_type: backupType,
-            urgency_level: parseInt(urgency),
-            reason: reason,
-            location: currentLocation,
-            additional_units: parseInt(additionalUnits),
-            medical_support: medicalNeeded,
-            supervisor_requested: supervisorNeeded,
-            requested_by_supervisor: isSupervisor
-          }
-        });
-      } catch (backupError) {
-        console.log('Backup processing function not available, message sent to dispatch');
-      }
+      if (error) console.error('Backup requested, but the message could not be sent:', error);
 
       toast.success(t('requestBackupDialog.requestSentSuccessfully'));
       
@@ -138,10 +169,12 @@ ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
       setMedicalNeeded(false);
       setSupervisorNeeded(false);
       setSelectedUnit('');
+      setChosenService(null);
       setOpen(false);
     } catch (error) {
       console.error('Error requesting backup:', error);
-      toast.error(t('requestBackupDialog.failedToSendRequest'));
+      const why = await functionErrorMessage(error);
+      toast.error(t('requestBackupDialog.failedToSendRequest'), why ? { description: why } : undefined);
     } finally {
       setLoading(false);
     }
@@ -151,8 +184,10 @@ ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
   React.useEffect(() => {
     if (open && isSupervisor) {
       fetchAvailableUnits();
+    } else if (open && !unitId) {
+      fetchOwnUnit();
     }
-  }, [open, isSupervisor]);
+  }, [open, isSupervisor, unitId]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -168,7 +203,7 @@ ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
           <DialogDescription>
             {isSupervisor 
               ? t('requestBackupDialog.requestBackupSupervisor')
-              : t('requestBackupDialog.requestAdditionalUnits', { unitCode })
+              : t('requestBackupDialog.requestAdditionalUnits', { unitCode: unitCode ?? ownUnit?.unit_code ?? '' })
             }
           </DialogDescription>
         </DialogHeader>
@@ -192,6 +227,17 @@ ${isSupervisor ? 'Requested by: Supervisor' : ''}`;
             </div>
           )}
           
+          <div className="space-y-2">
+            <Label htmlFor="backup-service">{t('requestBackupDialog.serviceAsked')}</Label>
+            <Select value={service} onValueChange={(value) => setChosenService(value as EmergencyService)}>
+              <SelectTrigger id="backup-service"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {EMERGENCY_SERVICES.map((s) => <SelectItem key={s} value={s}>{t(`responseServices.names.${s}`)}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">{t('requestBackupDialog.serviceAskedHint')}</p>
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="backup-type">{t('requestBackupDialog.backupType')}</Label>

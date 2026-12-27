@@ -83,7 +83,7 @@ En una emergencia se llama a la **Policía (114)**, a los **Bomberos (115)** o a
 2. **Pulsa «Navegar».** La ruta se abre dentro de ConEG con la distancia, el tiempo y los pasos.
 3. **Pulsa «Abrir en la app de navegación»** si quiere oír las indicaciones mientras otro conduce o al conducir.
 4. **Actualiza el estado:** En camino y En el lugar. Añade notas y fotos.
-5. **Pide refuerzos** si los necesita. Ana reconoce la petición y Rosa la decide.
+5. **Pide refuerzos** si los necesita. Rosa decide; si hay vidas en peligro, Ana envía la unidad de inmediato.
 6. **Pulsa «Marcar Completo»** con una nota de cierre.
 
 **Qué destacar:** si no se puede calcular la ruta o no hay conexión, el lugar se muestra en OpenStreetMap. Sin conexión solo se ven las zonas del mapa guardadas antes.
@@ -92,7 +92,7 @@ En una emergencia se llama a la **Policía (114)**, a los **Bomberos (115)** o a
 
 1. **Abre Mi trabajo › Su equipo:** incidentes sin unidad por ciudad y activos por unidad.
 2. **Reasigna** un incidente a otra unidad.
-3. **Decide los refuerzos** que Ana ha reconocido.
+3. **Decide los refuerzos** que envían unidades de su servicio.
 4. **Abre Supervisión** para ver los incidentes del día, los tiempos de respuesta y las unidades disponibles.
 
 **Qué destacar:** la supervisora controla, pero no despacha.

@@ -76,8 +76,19 @@ serve(async (req) => {
     }
     const isResolved = ['resolved', 'closed'].includes(incidentRow.status);
 
+    // Each service works on its own incidents; dispatchers and system admins on
+    // all of them, and the centre manager on none (migration 20270108120000)
+    const refuse = (error: string) => new Response(
+      JSON.stringify({ error }),
+      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+    const { data: access, error: accessError } = await supabase
+      .rpc('incident_access', { p_user: user.id, p_incidents: [incidentId] });
+    if (accessError) throw accessError;
+    if (!access?.[0]?.can_work) return refuse('This incident belongs to another service');
+
     // A report merged into another incident is handled there; undo the merge to change it
-    const blockedOnMerged = ['updateStatus', 'assignUnits', 'assignOperator', 'updatePriority', 'markComplete'];
+    const blockedOnMerged = ['updateStatus', 'assignUnits', 'assignOperator', 'updatePriority', 'markComplete', 'updateHazards'];
     if (incidentRow.merged_into_id && blockedOnMerged.includes(action)) {
       return new Response(
         JSON.stringify({ error: 'This report was merged into another incident: undo the merge first' }),
@@ -86,7 +97,7 @@ serve(async (req) => {
     }
 
     // Block modifications on resolved/closed incidents (server-side hard stop)
-    const blockedOnResolved = ['assignUnits', 'assignOperator', 'updatePriority', 'markComplete'];
+    const blockedOnResolved = ['assignUnits', 'assignOperator', 'updatePriority', 'markComplete', 'updateHazards'];
     if (isResolved && blockedOnResolved.includes(action)) {
       return new Response(
         JSON.stringify({ error: 'Cannot modify a resolved/closed incident' }),
@@ -103,6 +114,20 @@ serve(async (req) => {
     const roleNames = (userRoles ?? []).map((r) => r.role);
     const onlyOversees = roleNames.includes('police_supervisor') && !roleNames.includes('admin')
       && !roleNames.some((r) => r === 'police_dispatcher' || r === 'police_operator');
+    const dispatches = roleNames.includes('police_dispatcher') || roleNames.includes('admin');
+    if (action === 'assignUnits' && !dispatches) {
+      const before: string[] = incidentRow.assigned_units ?? [];
+      const after: string[] = data?.units ?? [];
+      const moved = [...after.filter((u) => !before.includes(u)), ...before.filter((u) => !after.includes(u))];
+      const [{ data: mine, error: mineError }, { data: theirs, error: theirsError }] = await Promise.all([
+        supabase.rpc('emergency_services_of', { p_user: user.id }),
+        supabase.rpc('services_of_units', { p_units: moved }),
+      ]);
+      if (mineError || theirsError) throw mineError ?? theirsError;
+      if (!(theirs ?? []).every((s: string) => (mine ?? []).includes(s))) {
+        return refuse('You can only move units of your own service');
+      }
+    }
     if (onlyOversees) {
       const targetStatus = (data?.status ?? data?.newStatus) as string | undefined;
       const reopening = action === 'updateStatus' && isResolved && !!targetStatus
@@ -263,22 +288,26 @@ serve(async (req) => {
       }
 
       case 'addNote': {
-        // Determine which notes field to update based on user role
-        const isDispatcher = userRole === 'police_dispatcher' || userRole === 'police_supervisor';
-        const noteField = isDispatcher ? 'dispatcher_notes' : 'field_notes';
-        const actionType = isDispatcher ? 'dispatcher_note_added' : 'field_note_added';
-        
-        const { error: noteError } = await supabase
-          .from('emergency_incidents')
-          .update({ 
-            [noteField]: data.notes,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', incidentId);
+        // Dispatchers write for everyone attending. A note from a responder or
+        // supervisor stays within their service (the log marks it), unless they
+        // choose to share it.
+        const isDispatcher = dispatches;
+        const actionType = isDispatcher ? 'dispatcher_note_added'
+          : data.shared === true ? 'shared_note_added' : 'field_note_added';
 
-        if (noteError) throw noteError;
+        if (isDispatcher) {
+          const { error: noteError } = await supabase
+            .from('emergency_incidents')
+            .update({ 
+              dispatcher_notes: data.notes,
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', incidentId);
 
-        await supabase
+          if (noteError) throw noteError;
+        }
+
+        const { error: noteLogError } = await supabase
           .from('emergency_incident_logs')
           .insert({
             incident_id: incidentId,
@@ -291,8 +320,31 @@ serve(async (req) => {
               timestamp: new Date().toISOString()
             }
           });
+        if (noteLogError) throw noteLogError;
 
         result = { success: true, message: `${isDispatcher ? 'Dispatcher' : 'Field'} note added to incident` };
+        break;
+      }
+
+      case 'updateHazards': {
+        // Dangers to the crews (weapon, gas...): everyone attending sees them
+        const hazards = Array.isArray(data?.hazards) ? data.hazards : [];
+        const { error: hazardsError } = await supabase
+          .from('emergency_incidents')
+          .update({ hazards, updated_at: new Date().toISOString() })
+          .eq('id', incidentId);
+        if (hazardsError) throw hazardsError;
+
+        await supabase
+          .from('emergency_incident_logs')
+          .insert({
+            incident_id: incidentId,
+            user_id: user.id,
+            action: 'hazards_updated',
+            details: { old_hazards: incidentRow.hazards ?? [], new_hazards: hazards, timestamp: new Date().toISOString() }
+          });
+
+        result = { success: true, message: 'Hazards updated' };
         break;
       }
 

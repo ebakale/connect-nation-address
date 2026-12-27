@@ -12,27 +12,33 @@ import { useTranslation } from 'react-i18next';
 import { ROUTE_ROLES } from '@/lib/routeAccess';
 import { StaffLayout } from '@/components/staff/StaffLayout';
 
-// Units & staff: everything about police units and the people in them, in one place
+// Units & staff: everything about emergency units and the people in them, in one place
 // inside the ConEG Work layout. The open tab is in the page address (?tab=...), so
 // links, reloads and the back button keep it.
 //   Units     – every unit: create, edit, assign officers
 //   My team   – the units the person leads: members, incidents, performance, messages
 //   Officers  – officer profiles and performance
-//   Accounts  – police staff sign-in accounts (country-wide supervisors only;
+//   Accounts  – staff sign-in accounts (country-wide supervisors and the centre manager;
 //               system admins manage accounts in the Admin panel)
 export const UnitsAndProfilesPage: React.FC = () => {
-  const { loading, hasAnyRole, isNationalPoliceSupervisor } = useUserRole();
+  const { loading, hasAnyRole, isAdmin, nationalSupervisorOf, isCentreManager } = useUserRole();
   const { t } = useTranslation(['common', 'dashboard']);
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // Each service's country-wide supervisor gives its staff their accounts; the centre
+  // manager, the dispatchers theirs. Units belong to their service, not to the centre.
+  const managesAccounts = nationalSupervisorOf !== null || isCentreManager;
+  const managesUnits = !isCentreManager || isAdmin;
   const tabs = [
-    { value: 'units', label: t('dashboard:unitsProfiles.tabUnits') },
-    { value: 'team', label: t('dashboard:unitsProfiles.tabTeam') },
+    ...(managesUnits ? [
+      { value: 'units', label: t('dashboard:unitsProfiles.tabUnits') },
+      { value: 'team', label: t('dashboard:unitsProfiles.tabTeam') },
+    ] : []),
     { value: 'officers', label: t('dashboard:unitsProfiles.tabOfficers') },
-    ...(isNationalPoliceSupervisor ? [{ value: 'accounts', label: t('dashboard:unitsProfiles.tabAccounts') }] : []),
+    ...(managesAccounts ? [{ value: 'accounts', label: t('dashboard:unitsProfiles.tabAccounts') }] : []),
   ];
   const requested = searchParams.get('tab');
-  const tab = tabs.some((x) => x.value === requested) ? requested! : 'units';
+  const tab = tabs.some((x) => x.value === requested) ? requested! : tabs[0].value;
   // Switching tabs replaces the address, so Back leaves the page rather than stepping through tabs
   const openTab = (value: string) => setSearchParams({ tab: value }, { replace: true });
 
@@ -65,10 +71,10 @@ export const UnitsAndProfilesPage: React.FC = () => {
       <div className="mx-auto max-w-7xl">
         <Tabs value={tab} onValueChange={openTab} className="space-y-4">
           <ResponsiveTabsList tabs={tabs} value={tab} onValueChange={openTab} />
-          <TabsContent value="units"><UnitManagementDashboard /></TabsContent>
-          <TabsContent value="team"><UnitLeadershipDashboard /></TabsContent>
+          {managesUnits && <TabsContent value="units"><UnitManagementDashboard /></TabsContent>}
+          {managesUnits && <TabsContent value="team"><UnitLeadershipDashboard /></TabsContent>}
           <TabsContent value="officers"><OfficerProfileDashboard /></TabsContent>
-          {isNationalPoliceSupervisor && <TabsContent value="accounts"><UserManager /></TabsContent>}
+          {managesAccounts && <TabsContent value="accounts"><UserManager /></TabsContent>}
         </Tabs>
       </div>
     </StaffLayout>

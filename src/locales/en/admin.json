@@ -617,9 +617,9 @@
   "limitedGeographicAccess": "Your access is limited by geographic scope",
   "roleLabels": {
     "citizenOrSystem": "Citizen or system",
-    "policeDispatcher": "Police dispatcher",
-    "policeOperator": "Police officer",
-    "policeSupervisor": "Police supervisor",
+    "policeDispatcher": "Emergency dispatcher",
+    "policeOperator": "Responder (police, fire or ambulance)",
+    "policeSupervisor": "Service supervisor",
     "addressVerifier": "Address verifier",
     "addressRegistrar": "Address registrar",
     "carVerifier": "Citizen address verifier",

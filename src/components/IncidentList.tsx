@@ -30,6 +30,8 @@ interface EmergencyIncident {
   assigned_operator_id?: string | null;
   assigned_units?: string[] | null;
   dispatcher_notes?: string | null;
+  services?: string[] | null;
+  hazards?: string[] | null;
   language_code?: string | null;
   reporter_id?: string | null;
   /** Set when this report was merged into another incident */
@@ -405,6 +407,9 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                 <Badge className={getStatusColor(incident.status)} variant="outline">
                   {t(`emergency:statusLabels.${incident.status}`, { defaultValue: incident.status.replace(/_/g, ' ').toUpperCase() })}
                 </Badge>
+                {!isResolved && (incident.hazards ?? []).map((h) => (
+                  <Badge key={h} variant="destructive" className="whitespace-nowrap">{t(`emergency:responseServices.hazardNames.${h}`)}</Badge>
+                ))}
                 {duplicateIds.has(incident.id) && (
                   <Badge variant="warning" className="whitespace-nowrap">{t('emergency:merge.possibleDuplicate')}</Badge>
                 )}

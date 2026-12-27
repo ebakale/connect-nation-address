@@ -1,20 +1,27 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle, XCircle, Shield, Clock, Truck, AlertTriangle, ArrowUpCircle } from 'lucide-react';
+import { CheckCircle, XCircle, Shield, Clock, Truck, AlertTriangle, ArrowUpCircle, Siren } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from 'react-i18next';
 
+// Who decides a backup request is set in the database (backup_options and the
+// functions below, migration 20270108120000): a supervisor of the service that
+// would send the unit; the centre manager once it was passed on or nobody
+// answered in 5 minutes. Where lives are at risk a dispatcher sends it at once.
+interface BackupOptions { service: string; status: string; can_decide: boolean; can_send_now: boolean }
+
 interface BackupApprovalActionsProps {
   notificationId: string;
   incidentId: string;
+  incidentNumber?: string;
   requestingUnit?: string;
   currentStatus?: string;
   priorityLevel: number;
@@ -24,13 +31,14 @@ interface BackupApprovalActionsProps {
 export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
   notificationId,
   incidentId,
+  incidentNumber,
   requestingUnit,
   currentStatus = 'pending',
   priorityLevel,
   onStatusChange
 }) => {
   const { user } = useAuth();
-  const { isPoliceSupervisor, isAdmin, isPoliceDispatcher } = useUserRole();
+  const { isServiceSupervisor, isAdmin, isPoliceDispatcher } = useUserRole();
   const { t } = useTranslation('emergency');
   const [loading, setLoading] = useState(false);
   const [denyDialogOpen, setDenyDialogOpen] = useState(false);
@@ -40,10 +48,86 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
   const [escalateDialogOpen, setEscalateDialogOpen] = useState(false);
   const [escalateNotes, setEscalateNotes] = useState('');
 
-  // Role-based permissions
-  const canApprove = isPoliceSupervisor || isAdmin;
-  const canAcknowledge = isPoliceSupervisor || isAdmin || isPoliceDispatcher;
+  const [options, setOptions] = useState<BackupOptions | null>(null);
+  const [sendDialogOpen, setSendDialogOpen] = useState(false);
+  const [units, setUnits] = useState<{ unit_code: string; unit_name: string; status: string }[]>([]);
+  const [unitToSend, setUnitToSend] = useState('');
+
+  const loadOptions = useCallback(async () => {
+    const { data, error } = await supabase.rpc('backup_options', { p_incident: incidentId });
+    if (error) console.error('Error reading backup options:', error);
+    setOptions(data?.[0] ?? null);
+  }, [incidentId]);
+
+  // Again every half minute: after 5 minutes without an answer the centre manager may decide
+  useEffect(() => {
+    void loadOptions();
+    const timer = setInterval(loadOptions, 30_000);
+    return () => clearInterval(timer);
+  }, [loadOptions, currentStatus]);
+
+  // The request itself says where it stands; the panel's status may be worked out from the units
+  const status = options?.status ?? currentStatus;
+  const service = options?.service ?? 'police';
+  const serviceName = t(`responseServices.names.${service}`);
+  const canApprove = options?.can_decide === true;
+  const canSendNow = options?.can_send_now === true;
+  const canAcknowledge = isServiceSupervisor || isAdmin || isPoliceDispatcher;
   const canEscalate = isPoliceDispatcher && !canApprove;
+
+  const openSendDialog = async () => {
+    setSendDialogOpen(true);
+    const { data, error } = await supabase
+      .from('emergency_units')
+      .select('unit_code, unit_name, status')
+      .eq('service', service)
+      .order('unit_code');
+    if (error) console.error('Error loading units:', error);
+    // Free units first
+    setUnits((data ?? []).sort((a, b) => Number(b.status === 'available') - Number(a.status === 'available')));
+  };
+
+  const handleSendNow = async () => {
+    if (!unitToSend) return;
+    setLoading(true);
+    try {
+      const { error } = await supabase.rpc('send_backup_now', {
+        p_incident: incidentId,
+        p_unit_code: unitToSend,
+        p_title: t('backupApproval.reviewTitle'),
+        p_message: t('backupApproval.reviewMessage', { unit: unitToSend }),
+      });
+      if (error) throw error;
+      // Tell the crew, as when a dispatcher assigns a unit; the unit is already on the incident
+      const { data: incident } = await supabase
+        .from('emergency_incidents')
+        .select('incident_number, emergency_type, priority_level, location_address, location_latitude, location_longitude')
+        .eq('id', incidentId)
+        .maybeSingle();
+      const { error: notifyError } = await supabase.functions.invoke('notify-unit-assignment', {
+        body: {
+          incidentId,
+          unitCode: unitToSend,
+          unitName: units.find((u) => u.unit_code === unitToSend)?.unit_name,
+          incidentNumber: incident?.incident_number,
+          emergencyType: incident?.emergency_type,
+          priority: incident?.priority_level,
+          location: incident?.location_address || `${incident?.location_latitude}, ${incident?.location_longitude}`,
+        },
+      });
+      if (notifyError) console.error('The unit was sent but could not be notified:', notifyError);
+      toast.success(t('backupApproval.sentNow', { unit: unitToSend }));
+      setSendDialogOpen(false);
+      setUnitToSend('');
+      onStatusChange?.();
+    } catch (error) {
+      console.error('Error sending backup:', error);
+      toast.error(t('backupApproval.failedToSend'), { description: (error as { message?: string })?.message });
+    } finally {
+      setLoading(false);
+      void loadOptions();
+    }
+  };
 
   const handleAcknowledge = async (type: 'receipt' | 'en_route' | 'on_scene') => {
     if (!user) return;
@@ -106,67 +190,16 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     setLoading(true);
 
     try {
-      // Get incident details for context
-      const { data: incident } = await supabase
-        .from('emergency_incidents')
-        .select('incident_number, city, region')
-        .eq('id', incidentId)
-        .single();
-
-      // Find supervisors in the same geographic scope
-      const { data: supervisors } = await supabase
-        .from('user_roles')
-        .select('user_id')
-        .eq('role', 'police_supervisor');
-
-      if (supervisors && supervisors.length > 0) {
-        // Create escalation notifications for all supervisors
-        const notifications = supervisors.map(sup => ({
-          user_id: sup.user_id,
-          incident_id: incidentId,
-          title: t('backupApproval.escalatedTitle'),
-          message: t('backupApproval.escalatedMessage', { 
-            incident: incident?.incident_number,
-            notes: escalateNotes || t('backupApproval.noNotesProvided')
-          }),
-          type: 'backup_escalated',
-          priority_level: Math.max(0, priorityLevel - 1), // Increase priority
-          metadata: {
-            escalated_by: user.id,
-            escalated_at: new Date().toISOString(),
-            original_priority: priorityLevel,
-            escalation_notes: escalateNotes,
-            requesting_unit: requestingUnit
-          }
-        }));
-
-        await supabase.from('emergency_notifications').insert(notifications);
-      }
-
-      // Update incident to mark as escalated
-      await supabase
-        .from('emergency_incidents')
-        .update({ 
-          backup_request_status: 'escalated',
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', incidentId);
-
-      // Log the escalation
-      await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: incidentId,
-          user_id: user.id,
-          action: 'backup_escalated_to_supervisor',
-          details: {
-            notification_id: notificationId,
-            requesting_unit: requestingUnit,
-            escalation_notes: escalateNotes,
-            supervisors_notified: supervisors?.length || 0,
-            timestamp: new Date().toISOString()
-          }
-        });
+      const { error } = await supabase.rpc('escalate_backup', {
+        p_incident: incidentId,
+        p_notes: escalateNotes.trim() || undefined,
+        p_title: t('backupApproval.escalatedTitle'),
+        p_message: t('backupApproval.escalatedMessage', {
+          incident: incidentNumber ?? '',
+          notes: escalateNotes.trim() || t('backupApproval.noNotesProvided'),
+        }),
+      });
+      if (error) throw error;
 
       toast.success(t('backupApproval.escalationSent'));
       setEscalateDialogOpen(false);
@@ -185,58 +218,13 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     setLoading(true);
 
     try {
-      // Update incident with approval
-      const { error: updateError } = await supabase
-        .from('emergency_incidents')
-        .update({
-          backup_request_status: 'approved',
-          backup_approved_by: user.id,
-          backup_approved_at: new Date().toISOString(),
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', incidentId);
-
-      if (updateError) throw updateError;
-
-      // Create notification for requesting unit
-      const { data: requestingUsers } = requestingUnit
-        ? await supabase
-            .from('emergency_unit_members')
-            .select('officer_id')
-            .eq('unit_id', requestingUnit)
-            .eq('is_lead', true)
-        : { data: null };
-
-      if (requestingUsers && requestingUsers.length > 0) {
-        await supabase
-          .from('emergency_notifications')
-          .insert({
-            user_id: requestingUsers[0].officer_id,
-            incident_id: incidentId,
-            title: t('backupApproval.requestApproved'),
-            message: t('backupApproval.backupApprovedMessage'),
-            type: 'backup_approved',
-            priority_level: priorityLevel,
-            metadata: {
-              approved_by: user.id,
-              approved_at: new Date().toISOString()
-            }
-          });
-      }
-
-      // Log the action
-      await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: incidentId,
-          user_id: user.id,
-          action: 'backup_approved',
-          details: {
-            notification_id: notificationId,
-            requesting_unit: requestingUnit,
-            timestamp: new Date().toISOString()
-          }
-        });
+      const { error } = await supabase.rpc('decide_backup', {
+        p_incident: incidentId,
+        p_approve: true,
+        p_title: t('backupApproval.requestApproved'),
+        p_message: t('backupApproval.backupApprovedMessage'),
+      });
+      if (error) throw error;
 
       toast.success(t('backupApproval.requestApprovedSuccess'));
       onStatusChange?.();
@@ -256,59 +244,14 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     setLoading(true);
 
     try {
-      // Update incident with denial
-      const { error: updateError } = await supabase
-        .from('emergency_incidents')
-        .update({
-          backup_request_status: 'denied',
-          backup_denied_reason: denyReason,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', incidentId);
-
-      if (updateError) throw updateError;
-
-      // Create notification for requesting unit
-      const { data: requestingUsers } = requestingUnit
-        ? await supabase
-            .from('emergency_unit_members')
-            .select('officer_id')
-            .eq('unit_id', requestingUnit)
-            .eq('is_lead', true)
-        : { data: null };
-
-      if (requestingUsers && requestingUsers.length > 0) {
-        await supabase
-          .from('emergency_notifications')
-          .insert({
-            user_id: requestingUsers[0].officer_id,
-            incident_id: incidentId,
-            title: t('backupApproval.requestDenied'),
-            message: t('backupApproval.backupDeniedMessage', { reason: denyReason }),
-            type: 'backup_denied',
-            priority_level: priorityLevel,
-            metadata: {
-              denied_by: user.id,
-              denied_at: new Date().toISOString(),
-              reason: denyReason
-            }
-          });
-      }
-
-      // Log the action
-      await supabase
-        .from('emergency_incident_logs')
-        .insert({
-          incident_id: incidentId,
-          user_id: user.id,
-          action: 'backup_denied',
-          details: {
-            notification_id: notificationId,
-            requesting_unit: requestingUnit,
-            reason: denyReason,
-            timestamp: new Date().toISOString()
-          }
-        });
+      const { error } = await supabase.rpc('decide_backup', {
+        p_incident: incidentId,
+        p_approve: false,
+        p_reason: denyReason.trim(),
+        p_title: t('backupApproval.requestDenied'),
+        p_message: t('backupApproval.backupDeniedMessage', { reason: denyReason.trim() }),
+      });
+      if (error) throw error;
 
       toast.success(t('backupApproval.requestDeniedSuccess'));
       setDenyDialogOpen(false);
@@ -368,7 +311,7 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
   };
 
   const getStatusBadge = () => {
-    switch (currentStatus) {
+    switch (status) {
       case 'approved':
         return <Badge className="bg-green-100 text-green-800"><CheckCircle className="h-3 w-3 mr-1" />{t('backupApproval.approved')}</Badge>;
       case 'denied':
@@ -384,7 +327,7 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     }
   };
 
-  const isActionable = currentStatus === 'pending' || currentStatus === 'acknowledged' || currentStatus === 'escalated';
+  const isActionable = status === 'pending' || status === 'acknowledged' || status === 'escalated';
 
   return (
     <div className="space-y-4">
@@ -393,10 +336,26 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
         {getStatusBadge()}
       </div>
 
-      {isActionable && canAcknowledge && (
+      {isActionable && options && (
+        <p className="text-sm text-muted-foreground">
+          {canApprove && !isServiceSupervisor && !isAdmin
+            ? t('backupApproval.centreDecides', { service: serviceName })
+            : t('backupApproval.decidedBy', { service: serviceName })}
+        </p>
+      )}
+
+      {isActionable && (canAcknowledge || canApprove) && (
         <div className="space-y-3">
+          {/* Lives at risk: the unit goes first, its service's supervisors review it afterwards */}
+          {canSendNow && (
+            <Button variant="destructive" size="sm" onClick={openSendDialog} disabled={loading}>
+              <Siren className="h-4 w-4 mr-1" />
+              {t('backupApproval.sendNow')}
+            </Button>
+          )}
+
           {/* Acknowledgment Actions - Available to Dispatchers and Supervisors */}
-          <div className="flex flex-wrap gap-2">
+          {canAcknowledge && <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -415,10 +374,10 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
               <Truck className="h-4 w-4 mr-1" />
               {t('backupApproval.enRoute')}
             </Button>
-          </div>
+          </div>}
 
           {/* Escalation Action - Dispatchers Only (when they can't approve) */}
-          {canEscalate && currentStatus !== 'escalated' && (
+          {canEscalate && status !== 'escalated' && (
             <div className="pt-2 border-t">
               <p className="text-xs text-muted-foreground mb-2">
                 {t('backupApproval.dispatcherActionsOnly')}
@@ -448,7 +407,8 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
                 <CheckCircle className="h-4 w-4 mr-1" />
                 {t('backupApproval.approve')}
               </Button>
-              <Button
+              {/* The centre manager decides the request but does not change the incident */}
+              {canAcknowledge && <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setModifyDialogOpen(true)}
@@ -456,7 +416,7 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
               >
                 <AlertTriangle className="h-4 w-4 mr-1" />
                 {t('backupApproval.modifyPriority')}
-              </Button>
+              </Button>}
               <Button
                 variant="destructive"
                 size="sm"
@@ -470,6 +430,33 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
           )}
         </div>
       )}
+
+      {/* Send now Dialog */}
+      <Dialog open={sendDialogOpen} onOpenChange={setSendDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('backupApproval.sendNow')}</DialogTitle>
+            <DialogDescription>{t('backupApproval.sendNowDescription', { service: serviceName })}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2 py-4">
+            <Label htmlFor="unit-to-send">{t('backupApproval.unitToSend')}</Label>
+            <Select value={unitToSend} onValueChange={setUnitToSend}>
+              <SelectTrigger id="unit-to-send"><SelectValue placeholder={t('backupApproval.chooseUnit')} /></SelectTrigger>
+              <SelectContent>
+                {units.map((u) => (
+                  <SelectItem key={u.unit_code} value={u.unit_code}>{u.unit_code} - {u.unit_name} ({u.status})</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSendDialogOpen(false)}>{t('cancel')}</Button>
+            <Button variant="destructive" onClick={handleSendNow} disabled={loading || !unitToSend}>
+              {t('backupApproval.sendUnit')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Escalate Dialog */}
       <Dialog open={escalateDialogOpen} onOpenChange={setEscalateDialogOpen}>

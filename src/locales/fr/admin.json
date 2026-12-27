@@ -712,9 +712,9 @@
     "auditor": "Auditeur - Accès de conformité et médico-légal",
     "data_steward": "Gestionnaire de Données - Qualité des données et analytique",
     "support": "Support/Assistance - Support utilisateur et approvisionnement de comptes",
-    "police_operator": "Intervenant - Intervention sur le terrain : police, pompiers et ambulances",
-    "police_supervisor": "Superviseur de Police - Supervision des opérations d'urgence",
-    "police_dispatcher": "Répartiteur de Police - Routage d'appels d'urgence et coordination"
+    "police_operator": "Intervenant - Intervention sur le terrain : police, pompiers ou ambulances",
+    "police_supervisor": "Superviseur des urgences - Supervise son service (police, pompiers ou ambulances) ou dirige le centre de régulation",
+    "police_dispatcher": "Régulateur des urgences - Reçoit les appels et envoie les unités des trois services"
   },
   "permissionMatrix": "Matrice des Permissions",
   "permissionMatrixDescription": "Mappage complet des permissions pour tous les rôles et opérations",
@@ -892,9 +892,9 @@
 
   "roleLabels": {
     "citizenOrSystem": "Citoyen ou système",
-    "policeDispatcher": "Dispatcheur de police",
-    "policeOperator": "Agent de police",
-    "policeSupervisor": "Superviseur de police",
+    "policeDispatcher": "Régulateur des urgences",
+    "policeOperator": "Intervenant (police, pompiers ou ambulance)",
+    "policeSupervisor": "Superviseur du service",
     "addressVerifier": "Vérificateur d'adresses",
     "addressRegistrar": "Registraire d'adresses",
     "carVerifier": "Vérificateur d'adresses des citoyens",

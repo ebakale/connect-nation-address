@@ -2,7 +2,7 @@
 
 ## Visión general
 
-ConEG es el sistema nacional de direcciones de Guinea Ecuatorial: da a cada lugar un código único (UAC), registra dónde vive cada persona y lo usa para la policía y los correos. Funciona en español, francés e inglés.
+ConEG es el sistema nacional de direcciones de Guinea Ecuatorial: da a cada lugar un código único (UAC), registra dónde vive cada persona y lo usa para las emergencias (policía, bomberos y ambulancias) y los correos. Funciona en español, francés e inglés.
 
 Tiene cuatro módulos que comparten los mismos datos:
 
@@ -10,7 +10,7 @@ Tiene cuatro módulos que comparten los mismos datos:
 | --- | --- | --- |
 | Registro nacional de direcciones (NAR) | Lugares: existe, dónde está, qué código tiene | Ciudadanos (solicitan), agentes de campo, verificadores, registradores |
 | Direcciones ciudadanas (CAR) | Personas: quién vive dónde, residencia o propiedad, personas a cargo | Ciudadanos, verificadores, administradores del registro |
-| Emergencias y policía | Llamadas, incidentes, unidades, refuerzos | Despachadores, agentes, supervisores |
+| Emergencias y policía | Llamadas, incidentes, unidades, refuerzos | Despachadores, equipos de policía, bomberos y ambulancias, supervisores de cada servicio, jefe del centro |
 | Correos | Envíos, recogidas, apartados, oficinas, pagos, envíos internacionales, SMS | Ventanilla, despachadores, repartidores, supervisores |
 
 Todo funciona en un solo sitio web y en dos apps de teléfono hechas del mismo código:
@@ -28,7 +28,7 @@ Cada persona inicia sesión con su correo y tiene uno o varios roles; cada rol p
 | Área | Hace el trabajo | Supervisa | Qué hace el supervisor |
 | --- | --- | --- | --- |
 | Registro | Agente de campo, verificador, registrador | Administrador del registro | Ve todas las solicitudes, el trabajo por región y las visitas de campo; no aprueba ni rechaza |
-| Emergencias | Despachador, agente de policía | Supervisor de policía | Reabre incidentes, fusiona duplicados, aprueba refuerzos, pasa un incidente a otra unidad; no despacha ni cambia estados |
+| Emergencias | Despachador común; policía, bomberos y ambulancias | Supervisor de cada servicio; jefe del centro de despacho | Reabre incidentes, fusiona duplicados, aprueba refuerzos de su servicio, pasa un incidente a otra unidad; no despacha ni cambia estados. El jefe del centro dirige a los despachadores y decide los refuerzos sin respuesta |
 | Correos | Ventanilla, despachador postal, repartidor | Supervisor postal | Ve recepción y asignación por oficina y el trabajo de cada repartidor; reasigna; cancela, devuelve, aduanas; no recibe, asigna ni reparte |
 | Administración | — | Administrador del sistema | Usuarios, permisos, traducciones, herramientas; conserva todos los poderes como último recurso |
 
@@ -109,7 +109,7 @@ Los agentes de campo también **capturan direcciones nuevas** en el lugar para q
 
 ## Emergencias y policía
 
-Un incidente nace de una llamada o de un aviso desde la app, lo despacha un despachador de esa ciudad a una unidad, y la unidad lo atiende en el lugar hasta resolverlo.
+Un solo centro de despacho sirve a la policía, los bomberos y las ambulancias. Un incidente nace de una llamada o de un aviso desde la app, lo despacha un despachador de esa ciudad a una unidad, y la unidad lo atiende en el lugar hasta resolverlo.
 
 ![Un incidente pasa de reportado a resuelto; el supervisor puede reabrirlo](/docs/diagramas/estados-de-un-incidente.png)
 
@@ -120,15 +120,15 @@ El despachador asigna la unidad; los cambios de estado en el campo los hace la u
 - **Llamada telefónica**: el despachador pulsa «Nueva llamada» y registra el tipo, la prioridad (1 es la más urgente), el lugar y el mensaje.
 - **Aviso desde la web o la app**: el ciudadano elige el tipo de emergencia, su dirección o su posición y envía el aviso. La página muestra también los números a los que llamar.
 
-**Despacho.** Cada despachador ve los incidentes de su ciudad, en lista y en el mapa. Asigna una unidad; para un incendio el sistema propone primero las de bomberos y para una emergencia médica las ambulancias. La unidad recibe el aviso.
+**Despacho.** Cada despachador ve los incidentes de su ciudad, en lista y en el mapa. Asigna una unidad; para un incendio el sistema propone primero las de bomberos y para una emergencia médica las ambulancias. La unidad recibe el aviso. El incidente muestra qué servicios atienden, los peligros marcados y quién manda en el lugar: los bomberos en incendios y rescates, y en accidentes con fuego o personas atrapadas; la policía en delitos y en los demás accidentes. Las decisiones médicas son siempre del personal sanitario.
 
-**En el campo.** Los agentes de la unidad ven sus incidentes en «Mi unidad» y en el modo campo del teléfono. Actualizan el estado (en camino, en el lugar, resuelto), añaden notas y pruebas, y piden refuerzos si hace falta.
+**En el campo.** Los miembros de la unidad ven sus incidentes en «Mi unidad» y en el modo campo del teléfono. Actualizan el estado (en camino, en el lugar, resuelto), añaden notas (solo para su servicio o compartidas) y piden refuerzos si hace falta. Las pruebas son solo de la policía.
 
-**Refuerzos.** Una petición de refuerzos la reconoce el despachador y la aprueba o deniega el supervisor; si nadie responde, se escala.
+**Refuerzos.** La unidad elige a qué servicio pide ayuda y decide el supervisor del servicio que envía la unidad. Si hay vidas en peligro, el despachador la envía de inmediato y el supervisor lo revisa después. Si nadie responde en 5 minutos, decide el jefe del centro.
 
 **Duplicados.** Cuando varias personas avisan de la misma emergencia, el sistema propone los avisos del mismo tipo a menos de 500 m y 30 minutos. El despachador o el supervisor fusiona el duplicado en el incidente principal: el duplicado se cierra, sus unidades pasan al principal y sus datos quedan visibles. La fusión se puede deshacer mientras el principal sigue abierto.
 
-**Supervisión.** El supervisor ve los incidentes de su área, el trabajo de cada unidad, los tiempos de respuesta y los refuerzos. Puede reabrir un incidente resuelto y pasar un incidente a otra unidad. Las unidades y el personal se gestionan en «Unidades y personal».
+**Supervisión.** El supervisor ve los incidentes de su área que atiende su servicio, el trabajo de cada unidad, los tiempos de respuesta y los refuerzos. Puede reabrir un incidente resuelto y pasar un incidente a otra unidad. Las unidades y el personal se gestionan en «Unidades y personal».
 
 ## Correos
 
@@ -159,7 +159,7 @@ El correo internacional retenido en aduana entra en este recorrido cuando se des
 | Rol | Lista en Mi trabajo | Al pulsar se abre |
 | --- | --- | --- |
 | Despachador | Incidentes sin unidad de su ciudad | El incidente con los controles de despacho arriba |
-| Agente de policía | Incidentes de su unidad | El incidente en «Mi unidad» |
+| Policía, bomberos, ambulancias | Incidentes de su unidad | El incidente en «Mi unidad» |
 | Ventanilla | Envíos por recibir | El envío con su botón «Listo para asignar» |
 | Despachador postal | Envíos por asignar y recogidas | La asignación con el envío ya elegido, o la recogida con la elección de repartidor |
 | Repartidor | Sus entregas y recogidas | El envío o la recogida, resaltado |
@@ -186,11 +186,11 @@ Cualquiera puede encontrar una dirección pública sin iniciar sesión; las dire
 La base de datos (Supabase) aplica las reglas de acceso por sí misma, de modo que no se pueden saltar desde fuera de la app.
 
 - **Cada persona ve sus datos.** Un ciudadano solo ve sus solicitudes, sus direcciones, sus personas a cargo y sus envíos.
-- **El personal ve su área.** Verificadores y registradores leen y deciden solo las solicitudes de su área; los agentes de campo ven solo las visitas pedidas en su área; los despachadores trabajan los incidentes de su ciudad.
+- **El personal ve su área.** Verificadores y registradores leen y deciden solo las solicitudes de su área; los agentes de campo ven solo las visitas pedidas en su área; los despachadores trabajan los incidentes de su ciudad; la policía, los bomberos y las ambulancias ven solo los incidentes que atiende su servicio.
 - **Los supervisores supervisan.** La base de datos rechaza el trabajo del personal cuando lo intenta alguien que solo tiene el rol de supervisor; el administrador del sistema conserva todos los poderes como último recurso.
 - **Las aprobaciones se registran.** Quien aprueba queda registrado siempre como la persona que inició sesión, no como un nombre enviado por la app.
 - **Lugares escritos igual.** Regiones y localidades se eligen de una lista única y se comparan sin tildes, guiones ni mayúsculas.
-- **Privacidad.** Las direcciones residenciales no son públicas; los datos de quien avisa de una emergencia van cifrados; la consulta por SMS está limitada por teléfono.
+- **Privacidad.** Las direcciones residenciales no son públicas; los datos de quien avisa de una emergencia van cifrados, y el servicio que atiende solo los ve mientras el incidente está abierto; el jefe del centro no los ve; la consulta por SMS está limitada por teléfono.
 
 **Cómo se aplican los cambios.** Los cambios de la base de datos (migraciones) se aplican a mano en el editor SQL de Supabase, en orden; las funciones del servidor se despliegan con `npx supabase functions deploy`. Nada de esto se aplica solo al publicar el código.
 
