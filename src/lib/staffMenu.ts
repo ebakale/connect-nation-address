@@ -5,7 +5,7 @@
 // This only decides what the menu shows. Pages still check access themselves
 // (see ROUTE_ROLES), and row-level security decides what data each role can read.
 import {
-  Activity, BarChart3, Banknote, Building2, Globe, Camera, CheckCircle, Clock, Crown, Home, Inbox, Landmark,
+  Activity, BarChart3, Banknote, Building2, Globe, Headset, Camera, CheckCircle, Clock, Crown, Home, Inbox, Landmark,
   Map as MapIcon, MapPin, MapPinned, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
   Undo2, User, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
@@ -35,6 +35,8 @@ export interface StaffMenuInput {
   roles: readonly Role[];
   /** Verifiers' domains; a verifier with none set may verify both */
   verifierDomains?: { nar: boolean; car: boolean };
+  /** Manages the dispatch centre: their own page instead of a service's supervision */
+  centreManager?: boolean;
 }
 
 /**
@@ -54,6 +56,7 @@ const item = (id: string, label: string, icon: LucideIcon, to: string): StaffMen
 export function buildStaffMenu({
   roles,
   verifierDomains = { nar: true, car: true },
+  centreManager = false,
 }: StaffMenuInput): StaffMenuArea[] {
   const has = (r: Role) => roles.includes(r);
   const hasAny = (list: readonly Role[]) => list.some(has);
@@ -126,7 +129,8 @@ export function buildStaffMenu({
       items: [
         inPolice && policeOperator && !policeSupervisor && item('emergency:field', 'emergency:myUnit', Radio, tab('field')),
         inPolice && (policeDispatcher || admin) && item('emergency:dispatch', 'emergency:dispatchCenter', Activity, tab('dispatch')),
-        inPolice && (policeSupervisor || admin) && item('emergency:supervision', 'emergency:supervision', Users, tab('supervision')),
+        inPolice && centreManager && item('emergency:centre', 'emergency:centre.title', Headset, tab('centre')),
+        inPolice && ((policeSupervisor && !centreManager) || admin) && item('emergency:supervision', 'emergency:supervision', Users, tab('supervision')),
         // Units, the person's team, officers and police accounts, in one place
         canManageUnits && item('emergency:units-staff', 'dashboard:unitsProfiles.title', Shield, '/units-profiles?tab=units'),
       ].filter(Boolean) as StaffMenuItem[],

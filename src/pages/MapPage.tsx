@@ -11,7 +11,7 @@ import { useStaffMenuState } from '@/hooks/useStaffMenu';
 import { hasStaffWork } from '@/lib/staffMenu';
 import { buildMapLayers, type MapLayerKey } from '@/lib/mapLayers';
 
-import { FIELD_AGENT_ROLES, POLICE_ROLES, POSTAL_ROLES, REGISTRY_ROLES, areaOfRoles, cityOfRoles } from '@/lib/roleArea';
+import { FIELD_AGENT_ROLES, POLICE_ROLES, POSTAL_ROLES, REGISTRY_ROLES, areaOfRoles, citiesInArea } from '@/lib/roleArea';
 const MapPage = () => {
   const { t } = useTranslation();
   const { scopesByRole } = useUserRole();
@@ -31,8 +31,9 @@ const MapPage = () => {
       return params;
     }, { replace: true });
 
-  // A dispatcher's city, from their police roles only (src/lib/roleArea.ts)
-  const city = cityOfRoles(scopesByRole, POLICE_ROLES);
+  // The city or region of the person's emergency roles only (src/lib/roleArea.ts)
+  const area = areaOfRoles(scopesByRole, POLICE_ROLES);
+  const cities = useMemo(() => citiesInArea(area), [area]);
   // Where the map opens: the area of the person's police, postal or registry role
   const focus = areaOfRoles(scopesByRole, [...POLICE_ROLES, ...POSTAL_ROLES, ...REGISTRY_ROLES, ...FIELD_AGENT_ROLES])?.scope_value ?? null;
 
@@ -47,7 +48,7 @@ const MapPage = () => {
           layers={layers}
           enabled={enabled}
           onEnabledChange={setEnabled}
-          city={city}
+          cities={cities}
           focus={focus}
           className="h-[calc(100dvh-7.5rem)] min-h-[420px]"
         />

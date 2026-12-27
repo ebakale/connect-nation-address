@@ -1,6 +1,6 @@
 // State, data loading and actions for PoliceDashboard.
 // Part of PoliceDashboard (../PoliceDashboard.tsx).
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useAuth } from '@/hooks/useAuth';
@@ -10,7 +10,8 @@ import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { toast } from 'sonner';
 import { EmergencyIncident, DashboardStats } from './types';
 
-import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
+import { heartbeat } from '@/lib/duty';
+import { POLICE_ROLES, areaOfRoles, citiesInArea, cityOfRoles, scopesFromRows, type RoleScope } from '@/lib/roleArea';
 // Tabs that were merged into the Supervision tab
 const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'admin'];
 
@@ -32,6 +33,7 @@ export const usePoliceDashboard = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const defaultTab =
     isPoliceOperator && !isPoliceSupervisor ? 'field'
+    : isCentreManager ? 'centre'
     : isPoliceDispatcher ? 'dispatch'
     : isPoliceSupervisor ? 'supervision'
     : isAdmin ? 'dispatch'
@@ -59,6 +61,12 @@ export const usePoliceDashboard = () => {
   const [userUnit, setUserUnit] = useState<any>(null);
   const [userUnits, setUserUnits] = useState<any[]>([]);
   const [userCity, setUserCity] = useState<string | null>(null);
+  // A supervisor's own city or region; undefined until it has loaded, null without one
+  const [supervisedArea, setSupervisedArea] = useState<RoleScope | null | undefined>(undefined);
+  // The towns a supervisor answers for; null: no limit, or not a supervisor
+  const supervisedCities = isPoliceSupervisor && !isAdmin && !isNationalSupervisor ? citiesInArea(supervisedArea) : null;
+  // A centre manager without an area leads the whole centre, as the database has it (manages_centre_place)
+  const seesWholeCountry = isNationalSupervisor || (isCentreManager && supervisedArea === null);
   const [isDispatchSupervisor, setIsDispatchSupervisor] = useState<boolean>(false);
   const [showUnitLeadDashboard, setShowUnitLeadDashboard] = useState(false);
   const [userProfile, setUserProfile] = useState<{ full_name: string | null } | null>(null);
@@ -94,30 +102,8 @@ export const usePoliceDashboard = () => {
       if (!user || !hasPoliceAccess) return;
 
       try {
-        // Check for existing active session
-        const { data: existingSession } = await supabase
-          .from('emergency_operator_sessions')
-          .select('*')
-          .eq('operator_id', user.id)
-          .is('session_end', null)
-          .maybeSingle();
-
-        if (existingSession) {
-          setOperatorSession(existingSession);
-        } else {
-          // Create new session
-          const { data: newSession, error } = await supabase
-            .from('emergency_operator_sessions')
-            .insert({
-              operator_id: user.id,
-              status: 'active'
-            })
-            .select()
-            .single();
-
-          if (error) throw error;
-          setOperatorSession(newSession);
-        }
+        // The open shift, or a new one; the staff layout keeps it alive (src/lib/duty.ts)
+        setOperatorSession(await heartbeat());
       } catch (error) {
         console.error('Error initializing operator session:', error);
         toast.error(t('failedToInitializeOperatorSession'));
@@ -201,7 +187,9 @@ export const usePoliceDashboard = () => {
       if (roleError) throw roleError;
 
       // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
-      setUserCity(cityOfRoles(scopesFromRows(roleData), POLICE_ROLES));
+      const scopes = scopesFromRows(roleData);
+      setUserCity(cityOfRoles(scopes, POLICE_ROLES));
+      setSupervisedArea(areaOfRoles(scopes, ['police_supervisor']));
     } catch (error) {
       console.error('Error fetching user unit and city:', error);
     }
@@ -271,8 +259,9 @@ export const usePoliceDashboard = () => {
         query = user?.id
           ? query.or(`city.eq."${userCity.replace(/"/g, '')}",assigned_operator_id.eq.${user.id}`)
           : query.eq('city', userCity);
-      } else {
-        console.log('⚠️ No assigned city found for dispatcher');
+      } else if (supervisedCities && !isPoliceDispatcher) {
+        // A supervisor of a region
+        query = query.in('city', supervisedCities);
       }
 
       const { data: incidentsData, error } = await query;
@@ -335,6 +324,8 @@ export const usePoliceDashboard = () => {
       // Filter by user's assigned city
       if (userCity) {
         query = query.eq('city', userCity);
+      } else if (supervisedCities && !isPoliceDispatcher) {
+        query = query.in('city', supervisedCities);
       }
 
       const { data: incidentsData, error } = await query;
@@ -390,14 +381,13 @@ export const usePoliceDashboard = () => {
   const fetchAreaIncidents = async () => {
     if (!hasPoliceAccess) return;
 
-    // For supervisors, prioritize role metadata city over unit coverage city
-    const filterCity = isPoliceSupervisor 
-      ? (userCity || userUnit?.coverage_city)
-      : (userUnit?.coverage_city || userCity);
+    // Supervisors: the towns of their city or region first; others: their unit's
+    const ownCities = [isPoliceSupervisor ? userCity || userUnit?.coverage_city : userUnit?.coverage_city || userCity].filter(Boolean) as string[];
+    const cities = supervisedCities ?? ownCities;
     // Country-wide supervisors see the whole country
-    const nationwide = isNationalSupervisor;
+    const nationwide = seesWholeCountry;
     
-    if (!filterCity && !nationwide) return;
+    if (!cities.length && !nationwide) return;
 
     try {
       let query = supabase
@@ -408,7 +398,12 @@ export const usePoliceDashboard = () => {
       query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
         .order('priority_level', { ascending: false })
         .order('reported_at', { ascending: false });
-      if (!nationwide && filterCity) query = query.eq('city', filterCity);
+      if (!nationwide) {
+        // A call without a town is the centre manager's concern wherever they are
+        query = isCentreManager
+          ? query.or(`city.in.(${cities.map((c) => `"${c.replace(/"/g, '')}"`).join(',')}),city.is.null`)
+          : query.in('city', cities);
+      }
 
       const { data: incidentsData, error } = await query;
       if (error) throw error;
@@ -498,18 +493,21 @@ export const usePoliceDashboard = () => {
   const fetchLiveCounts = useCallback(async () => {
     // Wait for the roles, so the first count already has the right area
     if (loading || !hasPoliceAccess) return;
-    const nationwide = isNationalSupervisor || isAdmin;
+    const nationwide = seesWholeCountry || isAdmin;
     let units = supabase.from('emergency_units').select('id', { count: 'exact', head: true }).eq('status', 'available');
-    if (!nationwide && userCity) units = units.ilike('coverage_city', userCity);
+    if (!nationwide && supervisedCities) units = units.in('coverage_city', supervisedCities);
+    else if (!nationwide && userCity) units = units.ilike('coverage_city', userCity);
     const sessions = supabase.from('emergency_operator_sessions').select('id', { count: 'exact', head: true })
-      .eq('status', 'active').is('session_end', null);
+      // Without a sign of life for 5 minutes, nobody is there
+      .eq('status', 'active').is('session_end', null).gte('updated_at', new Date(Date.now() - 5 * 60_000).toISOString());
     const [u, o] = await Promise.all([units, sessions]);
     setDashboardStats((prev) => ({
       ...prev,
       availableUnits: u.error ? null : u.count ?? 0,
       operatorsOnline: o.error ? null : o.count ?? 0,
     }));
-  }, [loading, hasPoliceAccess, isNationalSupervisor, isAdmin, userCity]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- supervisedCities follows supervisedArea
+  }, [loading, hasPoliceAccess, seesWholeCountry, isAdmin, userCity, supervisedArea]);
 
   useEffect(() => {
     fetchLiveCounts();
@@ -523,13 +521,22 @@ export const usePoliceDashboard = () => {
 
   // Fetch incidents when user city or unit coverage changes
   useEffect(() => {
-    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || isNationalSupervisor) {
+    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || supervisedArea || seesWholeCountry) {
       fetchIncidents();
       fetchResolvedIncidents();
       fetchAreaIncidents();
       fetchUnitIncidents();
     }
-  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, isNationalSupervisor]);
+  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, supervisedArea, seesWholeCountry]);
+
+  // The subscription below lives as long as the page: it must call the current
+  // functions, not those of the first render, which did not know the area yet
+  const refresh = useRef(() => {});
+  refresh.current = () => {
+    fetchIncidents();
+    fetchResolvedIncidents();
+    fetchAreaIncidents();
+  };
 
   // Real-time subscription
   useEffect(() => {
@@ -544,11 +551,7 @@ export const usePoliceDashboard = () => {
           schema: 'public',
           table: 'emergency_incidents'
         },
-        () => {
-          fetchIncidents();
-          fetchResolvedIncidents();
-          fetchAreaIncidents();
-        }
+        () => refresh.current()
       )
       .subscribe();
 
@@ -572,16 +575,6 @@ export const usePoliceDashboard = () => {
       console.error('Error creating police users:', error);
       toast.error(t('failedToCreatePoliceUsers'));
     }
-  };
-
-  const handleSignOut = async () => {
-    if (operatorSession) {
-      await supabase
-        .from('emergency_operator_sessions')
-        .update({ session_end: new Date().toISOString(), status: 'offline' })
-        .eq('id', operatorSession.id);
-    }
-    signOut();
   };
 
   return {
@@ -627,6 +620,8 @@ export const usePoliceDashboard = () => {
     setUserUnits,
     userCity,
     setUserCity,
+    supervisedArea,
+    seesWholeCountry,
     isDispatchSupervisor,
     setIsDispatchSupervisor,
     showUnitLeadDashboard,
@@ -642,7 +637,6 @@ export const usePoliceDashboard = () => {
     fetchAreaIncidents,
     calculateDashboardStats,
     createPoliceUsers,
-    handleSignOut,
   };
 };
 

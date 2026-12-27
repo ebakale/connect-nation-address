@@ -20,6 +20,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { DetailPanelDockProvider } from '@/components/staff/DetailPanel';
 import { StaffSearch } from '@/components/staff/StaffSearch';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
+import { useUserRole } from '@/hooks/useUserRole';
+import { useDutyHeartbeat } from '@/lib/duty';
 
 interface StaffLayoutProps {
   /** Shown in the top bar */
@@ -31,7 +33,10 @@ interface StaffLayoutProps {
   children: ReactNode;
 }
 
-export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayoutProps) => (
+export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayoutProps) => {
+  // Emergency staff are on duty while a staff page is open
+  useDutyHeartbeat(useUserRole().isPoliceRole);
+  return (
   <SidebarProvider defaultOpen>
     <div className="flex min-h-screen w-full overflow-x-hidden bg-background">
       <StaffSidebar activeItemId={activeItemId} badges={badges} />
@@ -45,7 +50,8 @@ export const StaffLayout = ({ title, activeItemId, badges, children }: StaffLayo
       </div>
     </div>
   </SidebarProvider>
-);
+  );
+};
 
 const StaffSidebar = ({ activeItemId, badges }: Pick<StaffLayoutProps, 'activeItemId' | 'badges'>) => {
   const { t } = useTranslation();

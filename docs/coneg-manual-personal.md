@@ -130,7 +130,18 @@ Cada servicio (policía, bomberos, ambulancias) tiene su supervisor, que supervi
 - **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
 - **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad. Cada unidad necesita región y ciudad, dentro de su zona: el despachador solo ve las unidades de la ciudad del incidente.
 
-Un supervisor que también es despachador puede despachar. El jefe del centro dirige a los despachadores: ve las emergencias de los tres servicios sin los datos de quien llama, decide los refuerzos sin respuesta y gestiona las cuentas de los despachadores. Lo nombra el administrador del sistema.
+Un supervisor que también es despachador puede despachar.
+
+El jefe del centro dirige a los despachadores de su zona. Lo nombra el administrador del sistema. No envía unidades, no cambia estados y no ve los datos de quien llama. Trabaja en **Centro de despacho**, que tiene cuatro partes:
+
+- **Ahora**: emergencias sin unidad y cuánto llevan esperando, ciudades sin despachador de turno, refuerzos sin respuesta, mapa y unidades de los tres servicios.
+- **Despachadores**: quién está de turno y con cuántos casos. Con «Pasar a…» pasa un caso, o todos, a otro despachador que cubra esa ciudad. Aquí también escribe mensajes a uno o a todos y ve quién los ha leído.
+- **Resultados**: tiempo entre la llamada y el envío de la unidad, por despachador, ciudad y servicio; refuerzos fuera de plazo y emergencias cerradas.
+- **Accesos**: quién abrió los datos de una llamada y cuándo.
+
+**De turno.** Cuenta como de turno quien tiene ConEG abierto. Tras 5 minutos sin señal, o al cerrar la sesión, deja de estarlo y ya no recibe casos nuevos. Si hace una pausa, el despachador lo marca en «Tu Estado».
+
+Las cuentas de los despachadores se gestionan en **Unidades y personal**.
 
 ## Correos: ventanilla
 

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDistanceToNow } from 'date-fns';
+import { toast } from 'sonner';
 
 interface Notification {
   id: string;
@@ -27,7 +28,7 @@ const categoryConfig: Record<string, { icon: React.ComponentType<any>; label: st
   address: { icon: MapPin, label: 'Address Updates', types: ['address_update', 'address_approved', 'address_rejected', 'request_status'] },
   verification: { icon: Shield, label: 'Verification', types: ['verification_update', 'verification_approved', 'verification_rejected', 'residency_update'] },
   delivery: { icon: Package, label: 'Deliveries', types: ['delivery_update', 'delivery_status', 'pickup_ready'] },
-  emergency: { icon: AlertTriangle, label: 'Emergency', types: ['emergency', 'backup_request', 'backup_response', 'incident_update'] },
+  emergency: { icon: AlertTriangle, label: 'Emergency', types: ['emergency', 'backup_request', 'backup_response', 'backup_approved', 'backup_denied', 'backup_sent_for_review', 'incident_update', 'incident_assigned', 'centre_message'] },
 };
 
 function getCategoryForType(type: string): string {
@@ -85,7 +86,12 @@ export function NotificationCenter() {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'emergency_notifications', filter: `user_id=eq.${user.id}` },
         (payload) => {
-          setNotifications(prev => [payload.new as Notification, ...prev]);
+          const arrived = payload.new as Notification;
+          setNotifications(prev => [arrived, ...prev]);
+          // Written to be read now: shown at once, not only counted on the bell
+          if (arrived.type === 'centre_message' || arrived.type === 'incident_assigned') {
+            toast.info(arrived.title, { description: arrived.message, duration: 20_000 });
+          }
         }
       )
       .subscribe();
@@ -209,7 +215,7 @@ export function NotificationCenter() {
                           <span className="h-2 w-2 rounded-full bg-primary shrink-0 mt-1.5" />
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{notification.message}</p>
+                      <p className={cn("text-xs text-muted-foreground mt-0.5", notification.type === 'centre_message' ? "whitespace-pre-wrap break-words" : "line-clamp-2")}>{notification.message}</p>
                       <p className="text-[10px] text-muted-foreground mt-1">
                         {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
                       </p>

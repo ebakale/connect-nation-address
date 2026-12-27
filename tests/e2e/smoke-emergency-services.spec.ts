@@ -75,10 +75,11 @@ test('a dispatcher sends backup at once where lives are at risk', async ({ page 
 test('the centre manager oversees without units, evidence or notes', async ({ page }) => {
   await signInAs(page, ['police_supervisor'], { emergency_incidents: [INCIDENT], emergency_units: [] },
     { scopes: national, services: { police_supervisor: 'centre' } });
+  // An old link lands on the centre's page
   await page.goto('/police?tab=supervision');
   await expect(page.getByText(/without the caller's details/)).toBeVisible();
   await expect(page.getByRole('button', { name: /Request Regional Backup/i })).toHaveCount(0);
-  await page.goto(`/police?tab=supervision&incident=${INCIDENT.id}`);
+  await page.goto(`/police?tab=centre&incident=${INCIDENT.id}`);
   const safety = page.getByTestId('incident-safety');
   await expect(safety).toContainText('Command at the scene: Fire');
   await expect(safety).toContainText('Gas or chemicals');

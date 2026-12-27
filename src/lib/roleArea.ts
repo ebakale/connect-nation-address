@@ -6,7 +6,7 @@
 // any role" gave the dispatch board the verifier's area, or the review screens
 // the dispatcher's city. Reviewers have their own rule (src/lib/reviewScope.ts).
 // Areas are returned as the place list spells them (src/lib/places.ts).
-import { canonicalCity, canonicalRegion } from '@/lib/places';
+import { canonicalCity, canonicalRegion, citiesOf } from '@/lib/places';
 
 export const POLICE_ROLES = ['police_dispatcher', 'police_supervisor', 'police_operator'] as const;
 export const POSTAL_ROLES = ['postal_clerk', 'postal_agent', 'postal_dispatcher', 'postal_supervisor'] as const;
@@ -60,4 +60,18 @@ export const areasOfRoles = (byRole: ScopesByRole, roles: readonly string[], typ
   const scopes = roles.flatMap((r) => byRole[r] ?? []);
   if (scopes.some((m) => m.scope_type === 'national')) return [];
   return [...new Set(scopes.filter((m) => types.includes(m.scope_type) && m.scope_value).map((m) => spelled(m).scope_value))];
+};
+
+/** The towns of an area: the city itself, or those of the region; null for no area */
+export const citiesInArea = (area: RoleScope | null | undefined): string[] | null => {
+  if (!area) return null;
+  const towns = citiesOf(area.scope_value);
+  return towns.length ? [...towns] : [area.scope_value];
+};
+
+/** Whether someone with these areas works anywhere within (or around) another area */
+export const areasMeet = (theirs: readonly RoleScope[] | null | undefined, area: RoleScope): boolean => {
+  if (area.scope_type === 'national' || !theirs?.length || theirs.some((m) => m.scope_type === 'national')) return true;
+  const mine = citiesInArea(spelled(area)) ?? [];
+  return theirs.some((m) => (citiesInArea(spelled(m)) ?? []).some((c) => mine.includes(c)));
 };

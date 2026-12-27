@@ -9,6 +9,7 @@ import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { usePoliceDashboard } from './police-dashboard/usePoliceDashboard';
 import { FieldOperationsTab } from './police-dashboard/FieldOperationsTab';
 import { DispatchTab } from './police-dashboard/DispatchTab';
+import { CentreTab } from './police-dashboard/CentreTab';
 import { SupervisionTab } from './police-dashboard/SupervisionTab';
 
 // Police dashboard for officers, dispatchers, supervisors and unit leads, inside the
@@ -86,6 +87,7 @@ const PoliceDashboard = () => {
             <Tabs value={tab} className="space-y-3">
               <FieldOperationsTab police={police} />
               <DispatchTab police={police} />
+              <CentreTab police={police} />
               <SupervisionTab police={police} />
             </Tabs>
           </>

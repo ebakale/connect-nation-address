@@ -286,7 +286,7 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
       {/* Header with filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm sm:text-lg font-semibold">{t('emergency:activeIncidents')}</h3>
+          <h3 className="text-sm sm:text-lg font-semibold">{t(isResolvedIncidents ? 'emergency:resolved' : 'emergency:activeIncidents')}</h3>
           <p className="text-xs text-muted-foreground">
             {t('emergency:incidentsShown', { shown: filteredIncidents.length, total: incidents.length })}
           </p>
@@ -294,7 +294,8 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
         
         {/* Unassigned Units Alert */}
         {(() => {
-          const unassignedIncidents = filteredIncidents.filter(i => !i.assigned_units || i.assigned_units.length === 0);
+          // Closed incidents wait for nobody
+          const unassignedIncidents = isResolvedIncidents ? [] : filteredIncidents.filter(i => !i.assigned_units || i.assigned_units.length === 0);
           
           if (unassignedIncidents.length > 0) {
             return (

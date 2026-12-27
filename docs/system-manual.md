@@ -332,10 +332,15 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Permissions**:
 - ✅ See the incidents of all three services, without the caller's details, notes or evidence
 - ✅ Decide backup requests nobody answered in 5 minutes, or that a dispatcher escalated
+- ✅ See which dispatchers are on duty and their open cases; pass cases from one to another who covers the city (`reassign_incidents()`)
+- ✅ Send messages to one or all of their dispatchers, and see who read them
+- ✅ See the centre's figures (call to first unit sent, late backup) and closed incidents
+- ✅ See who opened the protected details of a call, not the details
 - ✅ Manage dispatcher accounts
 - ❌ Cannot dispatch, change status, merge incidents or manage units
 
-**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`)
+**Geographic Scope**: One city or region, or the whole country
+**Primary Dashboard**: Police Dashboard → Dispatch centre (`/police?tab=centre`): Now, Dispatchers, Results and Access
 
 #### 11. Country-wide Police Supervisor
 **Purpose**: A police supervisor whose scope is the whole country. This replaces the former Police Admin role: the police module now has three roles (officer, dispatcher, supervisor).
@@ -731,6 +736,8 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Dangers to the crews** (`hazards`: weapon, fire, gas, contagion, trapped) and shared notes are visible to every service attending. Other notes stay within the service; evidence is police only.
 - **Command at the scene**: fire brigade for fires and rescues, and for accidents with fire or people trapped; police for crimes and other accidents. Medical decisions always belong to the medical crew.
 - **Backup**: decided by the supervisor of the service that sends the unit; after 5 minutes without an answer it passes to the centre manager (`escalate_unanswered_backup()`, every minute with `pg_cron`).
+- **Shifts**: staff pages give a sign of life every minute (`duty_heartbeat()`); signing out ends the shift (`end_duty()`). After 5 minutes without one, a person counts as off duty. A new report goes to the dispatcher on duty who covers the city and has the fewest open cases (`pick_dispatcher()`); with nobody on duty it stays unassigned and every dispatcher of the city sees it.
+- **Dispatch time**: `dispatched_at` is the time of the first unit sent and does not change when units change later (`keep_dispatch_time()`).
 
 #### Several Reports of One Emergency (Merging)
 

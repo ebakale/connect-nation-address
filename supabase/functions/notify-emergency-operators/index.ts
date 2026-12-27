@@ -45,53 +45,30 @@ serve(async (req) => {
 
     console.log(`Incident location: ${incident.region}, ${incident.city}`);
 
-    // Find available dispatchers first for direct assignment
-    const { data: availableDispatchers } = await supabase
-      .from('emergency_operator_sessions')
-      .select(`
-        operator_id,
-        profiles!emergency_operator_sessions_operator_id_fkey (
-          user_id,
-          full_name,
-          email
-        )
-      `)
-      .eq('status', 'active')
-      .is('session_end', null);
+    // Staff without a sign of life for 5 minutes are not there (migration 20270110120000)
+    const seenSince = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+
+    // The dispatcher on duty who covers the place and has the fewest open cases.
+    // With nobody on duty it stays unassigned: every dispatcher of the city sees it.
+    const { data: pickedId, error: pickError } = await supabase
+      .rpc('pick_dispatcher', { p_city: incident.city, p_region: incident.region });
+    if (pickError) console.error('Could not choose a dispatcher:', pickError);
 
     let assignedDispatcher = null;
     const availableDispatchersList = [];
 
-    if (availableDispatchers) {
-      for (const session of availableDispatchers) {
-        const { data: userRoles } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', session.operator_id);
+    if (pickedId) {
+      const { data: profile } = await supabase
+        .from('profiles').select('user_id, full_name, email').eq('user_id', pickedId).maybeSingle();
+      assignedDispatcher = { user_id: pickedId, profiles: profile ?? { full_name: null, email: null } };
+      availableDispatchersList.push(assignedDispatcher);
 
-        const isDispatcher = userRoles?.some(role => role.role === 'police_dispatcher');
-        if (isDispatcher) {
-          availableDispatchersList.push({
-            user_id: session.operator_id,
-            profiles: session.profiles
-          });
-        }
-      }
-
-      // Auto-assign to first available dispatcher (in practice, use load balancing)
-      if (availableDispatchersList.length > 0) {
-        assignedDispatcher = availableDispatchersList[0];
-        console.log(`Auto-assigned to dispatcher: ${assignedDispatcher.profiles.full_name}`);
-        
-        // Update incident with assigned dispatcher
-        await supabase
-          .from('emergency_incidents')
-          .update({
-            assigned_operator_id: assignedDispatcher.user_id,
-            status: 'dispatched'
-          })
-          .eq('id', incidentId);
-      }
+      // The status stays "reported": it becomes "dispatched" when a unit is sent
+      const { error: assignError } = await supabase
+        .from('emergency_incidents')
+        .update({ assigned_operator_id: pickedId })
+        .eq('id', incidentId);
+      if (assignError) console.error('Could not assign the dispatcher:', assignError);
     }
 
     // Find supervisors for oversight notifications (not assignment)
@@ -120,6 +97,7 @@ serve(async (req) => {
         .select('operator_id')
         .eq('status', 'active')
         .is('session_end', null)
+          .gte('updated_at', seenSince)
         .in('operator_id', regionalSupervisors.map(s => s.user_id));
 
       if (activeSupervisors) {
@@ -175,7 +153,8 @@ serve(async (req) => {
           )
         `)
         .eq('status', 'active')
-        .is('session_end', null);
+        .is('session_end', null)
+          .gte('updated_at', seenSince);
 
       if (allActiveSessions) {
         for (const session of allActiveSessions) {
@@ -215,16 +194,6 @@ serve(async (req) => {
     // For demonstration, we'll log the notifications
     console.log('Would send notifications to operators:', notifications);
 
-    // Update incident with notification timestamp - status already set if dispatcher assigned
-    if (!assignedDispatcher) {
-      await supabase
-        .from('emergency_incidents')
-        .update({
-          dispatched_at: new Date().toISOString()
-        })
-        .eq('id', incidentId);
-    }
-
     // Log the notification
     await supabase
       .from('emergency_incident_logs')
@@ -259,7 +228,7 @@ serve(async (req) => {
         dispatchersNotified: availableDispatchersList.length,
         assignedDispatcher: assignedDispatcher?.profiles.full_name || null,
         incidentNumber: incidentNumber,
-        dispatchStatus: assignedDispatcher ? 'dispatched' : 'notified'
+        dispatchStatus: assignedDispatcher ? 'assigned' : 'notified'
       }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

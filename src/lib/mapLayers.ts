@@ -28,8 +28,8 @@ export interface MapBounds {
 }
 
 export interface MapLayerContext {
-  /** The city a dispatcher covers, if their role has one */
-  city: string | null;
+  /** The towns the person's emergency role covers; null for no limit */
+  cities: string[] | null;
   bounds: MapBounds | null;
   zoom: number;
 }
@@ -161,22 +161,22 @@ export const buildMapLayers = (areas: StaffMenuArea[]): MapLayer[] => {
     });
   }
 
-  const incidentTab = ids.has('emergency:dispatch') ? 'dispatch' : ids.has('emergency:coordination') ? 'coordination' : null;
+  const incidentTab = ['dispatch', 'centre', 'supervision'].find((tab) => ids.has(`emergency:${tab}`));
   if (incidentTab) {
     layers.push({
       key: 'incidents',
       label: 'sharedMap.layers.incidents',
       color: '#dc2626',
       live: true,
-      load: async ({ city }) => {
+      load: async ({ cities }) => {
         let query = supabase
           .from('emergency_incidents')
           .select('id, incident_number, emergency_type, priority_level, status, location_latitude, location_longitude')
           .in('status', ACTIVE_INCIDENT)
           .not('location_latitude', 'is', null)
           .limit(MAX_POINTS);
-        // Dispatchers work their own city, as on the dispatch page
-        if (city) query = query.eq('city', city);
+        // One's own city or region, as on the emergency pages
+        if (cities) query = query.in('city', cities);
         const { data, error } = await query;
         fail(error);
         return (data ?? []).filter((i) => located(i.location_latitude, i.location_longitude)).map((i) => ({

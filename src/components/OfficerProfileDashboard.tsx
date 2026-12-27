@@ -9,7 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { shownRole } from '@/lib/emergencyServices';
 import { useTranslation } from 'react-i18next';
-import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
+import { POLICE_ROLES, cityOfRoles, scopesFromRows, areasMeet } from '@/lib/roleArea';
 import { 
   Shield, Star, Phone, Mail, 
   Crown, User, Users as UsersIcon, Calendar, Award, 
@@ -98,7 +98,7 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
       if (profilesError) throw profilesError;
 
       // Supervisor with city scope: derive visible officers from unit members in that city
-      if (userRole === 'police_supervisor' && userCity && !isNationalSupervisor) {
+      if (userRole === 'police_supervisor' && !isCentreManager && userCity && !isNationalSupervisor) {
         const unitsQuery = supabase
           .from('emergency_unit_members')
           .select(`
@@ -177,7 +177,8 @@ export const OfficerProfileDashboard: React.FC<OfficerProfileDashboardProps> = (
             }
             
             // Include dispatchers (they work with all units)
-            return roleData.role === 'police_dispatcher';
+            return roleData.role === 'police_dispatcher'
+              && (!isCentreManager || areasMeet(roleData.user_role_metadata, supervisorScope));
           }) || [];
         } else {
           // If no scope defined, show all officers (fallback behavior)

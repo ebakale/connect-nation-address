@@ -25,9 +25,9 @@ interface SharedMapProps {
   layers: MapLayer[];
   enabled: MapLayerKey[];
   onEnabledChange: (keys: MapLayerKey[]) => void;
-  /** The city a dispatcher covers, if any */
-  city: string | null;
-  /** Where the map opens: the person's town or region; else their city, else the default */
+  /** The towns the person's emergency role covers; null for no limit */
+  cities: string[] | null;
+  /** Where the map opens: the person's town or region; else the default */
   focus?: string | null;
   className?: string;
 }
@@ -65,7 +65,7 @@ const ViewWatcher = ({ onView }: { onView: (view: View) => void }) => {
   return null;
 };
 
-export const SharedMap = ({ layers, enabled, onEnabledChange, city, focus, className }: SharedMapProps) => {
+export const SharedMap = ({ layers, enabled, onEnabledChange, cities, focus, className }: SharedMapProps) => {
   const { t } = useTranslation();
   const [view, setView] = useState<View | null>(null);
   const shown = useMemo(() => layers.filter((l) => enabled.includes(l.key)), [layers, enabled]);
@@ -73,8 +73,8 @@ export const SharedMap = ({ layers, enabled, onEnabledChange, city, focus, class
   const results = useQueries({
     queries: shown.map((layer) => ({
       // Addresses depend on where the map looks; the moving layers do not
-      queryKey: ['shared-map', layer.key, city, layer.minZoom ? viewKey(view) : null],
-      queryFn: () => layer.load({ city, bounds: view?.bounds ?? null, zoom: view?.zoom ?? START_ZOOM }),
+      queryKey: ['shared-map', layer.key, cities?.join() ?? null, layer.minZoom ? viewKey(view) : null],
+      queryFn: () => layer.load({ cities, bounds: view?.bounds ?? null, zoom: view?.zoom ?? START_ZOOM }),
       enabled: !layer.minZoom || !!view,
       refetchInterval: layer.live ? LIVE_REFRESH_MS : (false as const),
       // Keep the old points on screen while the new ones load
@@ -86,7 +86,7 @@ export const SharedMap = ({ layers, enabled, onEnabledChange, city, focus, class
     onEnabledChange(on ? [...enabled, key] : enabled.filter((k) => k !== key));
 
   const zoom = view?.zoom ?? START_ZOOM;
-  const area = placeCenter(focus ?? city);
+  const area = placeCenter(focus);
   const start: [number, number] = area ? [area.lat, area.lng] : OSM_CONFIG.defaultCenter;
 
   return (

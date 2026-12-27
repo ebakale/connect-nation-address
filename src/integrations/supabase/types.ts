@@ -5134,6 +5134,29 @@ export type Database = {
         Args: { p_incident: string; p_notes?: string; p_title?: string; p_message?: string }
         Returns: undefined
       }
+      duty_heartbeat: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Tables"]["emergency_operator_sessions"]["Row"][]
+      }
+      end_duty: { Args: Record<PropertyKey, never>; Returns: undefined }
+      centre_dispatchers: {
+        Args: Record<PropertyKey, never>
+        Returns: { user_id: string; full_name: string | null; places: string[]; duty: string; since: string | null; last_seen: string | null; open_incidents: number }[]
+      }
+      reassign_incidents: {
+        Args: { p_incidents: string[]; p_dispatcher: string; p_title?: string; p_message?: string }
+        Returns: number
+      }
+      send_dispatcher_message: { Args: { p_message: string; p_dispatcher?: string; p_title?: string }; Returns: number }
+      centre_messages: {
+        Args: Record<PropertyKey, never>
+        Returns: { message_id: string; message: string; sent_at: string; to_all: boolean; recipients: string[]; unread: string[] }[]
+      }
+      centre_figures: { Args: { p_from: string }; Returns: Json }
+      centre_access_log: {
+        Args: { p_from: string }
+        Returns: { user_id: string; full_name: string | null; role: string | null; service: string | null; incident_id: string; incident_number: string; city: string | null; last_at: string; times: number }[]
+      }
       send_backup_now: {
         Args: { p_incident: string; p_unit_code: string; p_title?: string; p_message?: string }
         Returns: undefined

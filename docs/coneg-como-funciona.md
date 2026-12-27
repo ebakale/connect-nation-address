@@ -120,11 +120,13 @@ El despachador asigna la unidad; los cambios de estado en el campo los hace la u
 - **Llamada telefónica**: el despachador pulsa «Nueva llamada» y registra el tipo, la prioridad (1 es la más urgente), el lugar y el mensaje.
 - **Aviso desde la web o la app**: el ciudadano elige el tipo de emergencia, su dirección o su posición y envía el aviso. La página muestra también los números a los que llamar.
 
-**Despacho.** Cada despachador ve los incidentes de su ciudad, en lista y en el mapa. Asigna una unidad; para un incendio el sistema propone primero las de bomberos y para una emergencia médica las ambulancias. La unidad recibe el aviso. El incidente muestra qué servicios atienden, los peligros marcados y quién manda en el lugar: los bomberos en incendios y rescates, y en accidentes con fuego o personas atrapadas; la policía en delitos y en los demás accidentes. Las decisiones médicas son siempre del personal sanitario.
+**Despacho.** Un aviso nuevo se da al despachador de turno que cubre la ciudad y tiene menos casos abiertos; si no hay nadie de turno, queda sin asignar y lo ven todos los despachadores de la ciudad. Cada despachador ve los incidentes de su ciudad, en lista y en el mapa. Asigna una unidad; para un incendio el sistema propone primero las de bomberos y para una emergencia médica las ambulancias. La unidad recibe el aviso. El incidente muestra qué servicios atienden, los peligros marcados y quién manda en el lugar: los bomberos en incendios y rescates, y en accidentes con fuego o personas atrapadas; la policía en delitos y en los demás accidentes. Las decisiones médicas son siempre del personal sanitario.
 
 **En el campo.** Los miembros de la unidad ven sus incidentes en «Mi unidad» y en el modo campo del teléfono. Actualizan el estado (en camino, en el lugar, resuelto), añaden notas (solo para su servicio o compartidas) y piden refuerzos si hace falta. Las pruebas son solo de la policía.
 
 **Refuerzos.** La unidad elige a qué servicio pide ayuda y decide el supervisor del servicio que envía la unidad. Si hay vidas en peligro, el despachador la envía de inmediato y el supervisor lo revisa después. Si nadie responde en 5 minutos, decide el jefe del centro.
+
+**Centro de despacho.** El jefe del centro ve en una sola página lo que espera unidad, las ciudades sin despachador de turno, los casos de cada despachador, los tiempos del centro y quién abrió los datos de una llamada. Puede pasar casos de un despachador a otro y enviarles mensajes; no envía unidades ni cambia estados.
 
 **Duplicados.** Cuando varias personas avisan de la misma emergencia, el sistema propone los avisos del mismo tipo a menos de 500 m y 30 minutos. El despachador o el supervisor fusiona el duplicado en el incidente principal: el duplicado se cierra, sus unidades pasan al principal y sus datos quedan visibles. La fusión se puede deshacer mientras el principal sigue abierto.
 

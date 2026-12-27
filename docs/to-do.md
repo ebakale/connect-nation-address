@@ -46,8 +46,8 @@ Decided: police, fire brigade and ambulances share one dispatch centre (confirme
 
 - [ ] **1. Get the ministries' agreement** in writing: Interior (fire), Health (ambulances) and National Security (police). ConEG now follows the proposal of 27 December 2026 (who decides, who approves backup, who sees what); change it if they decide otherwise.
 - [x] **2. Build the roles.** Responder and supervisor per service, shared dispatcher, centre manager.
-- [x] **3. Adapt the screens, notices and manuals.**
-- [ ] **4. Put it live**: run `20270108120000_5c9e2a74-81d3-4f6b-a0c7-3b7d1e94f258.sql` and then `20270109120000_e3b17f60-9a42-4d85-b6c1-2f8d5a70c94e.sql` in Supabase, deploy the five functions it needs (`police-incident-actions`, `decrypt-incident-data`, `process-backup-request`, `admin-user-operations`, `police-analytics-api`) and publish the app.
+- [x] **3. Adapt the screens, notices and manuals.** This includes the centre manager's own page (now, dispatchers, results, access) and messages to dispatchers.
+- [ ] **4. Put it live**: run `20270108120000_5c9e2a74-81d3-4f6b-a0c7-3b7d1e94f258.sql`, `20270109120000_e3b17f60-9a42-4d85-b6c1-2f8d5a70c94e.sql` and `20270110120000_b84f1d6e-27c5-4a93-9e0b-61c8d3a7f250.sql` in Supabase, in that order, deploy the six functions they need (`notify-emergency-operators`, `police-incident-actions`, `decrypt-incident-data`, `process-backup-request`, `admin-user-operations`, `police-analytics-api`) and publish the app.
 - [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
 - [ ] **6. Train** the dispatchers and the new staff.
 

@@ -179,7 +179,12 @@ serve(async (req) => {
     });
 
     const unitPerformance = (units ?? []).map(u => {
-      const counts = unitIncidentMap.get(u.id) || { incidents: 0, resolved: 0 };
+      // Incidents keep units by code; some older ones, by id
+      const byCode = unitIncidentMap.get(u.unit_code), byId = unitIncidentMap.get(u.id);
+      const counts = {
+        incidents: (byCode?.incidents ?? 0) + (byId?.incidents ?? 0),
+        resolved: (byCode?.resolved ?? 0) + (byId?.resolved ?? 0),
+      };
       return {
         unit: u.unit_name || u.unit_code,
         incidents: counts.incidents,

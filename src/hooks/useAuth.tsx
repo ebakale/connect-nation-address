@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import i18n from '@/i18n/config';
 import { User, Session } from '@supabase/supabase-js';
+import { endDuty } from '@/lib/duty';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from "sonner";
 
@@ -116,6 +117,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signOut = async () => {
     try {
+      await endDuty();
       // Revoke refresh token and clear current session
       await supabase.auth.signOut({ scope: 'global' });
     } catch (error: any) {
