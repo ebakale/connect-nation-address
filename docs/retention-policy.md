@@ -17,6 +17,8 @@ This document outlines the data retention policy for the Biakam National Address
 | Verified Addresses (NAR) | Indefinite | `addresses` table |
 | Pending Address Requests | Until resolved | `address_requests` table |
 | Citizen Addresses (CAR) | Indefinite (with history) | `citizen_address` table |
+| Homes in buildings | Indefinite | `address_units` table |
+| Ownership and home documents | No automatic deletion yet: period to be decided. Reviewers can no longer open them once the case is decided | Private `ownership-documents` and `home-documents` storage |
 | Business Listings | Indefinite | `organization_addresses` table |
 | Emergency Incidents | 30 days active, then limited access | `emergency_incidents` table |
 | Audit Logs | 1-7 years depending on type | Various audit tables |

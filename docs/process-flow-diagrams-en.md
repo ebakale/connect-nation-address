@@ -39,7 +39,7 @@ Address found?
 │ For CAR Declaration:                    │
 │   ├── Select: Primary or Secondary      │
 │   ├── Choose scope: BUILDING or UNIT    │
-│   ├── Enter unit_uac (if UNIT scope)    │
+│   ├── Floor and door (if UNIT scope)    │
 │   ├── Set privacy level                 │
 │   └── Submit declaration                │
 │                                         │
@@ -60,6 +60,7 @@ Request type?
 For CAR: trigger_auto_approve_citizen_address()
   ├── UAC in verified NAR?
   │   ├── YES → Status: CONFIRMED (instant)
+  │   │          (a home in a building may wait: see Section 4)
   │   │          log_auto_approval_event() records event
   │   └── NO → Status: SELF_DECLARED (manual review)
   ↓
@@ -78,6 +79,8 @@ Start
 Request Source:
   ├── Field Agent → Submits via AddressCaptureForm
   └── Citizen → Submits via Unified Address Request
+      ├── Picks the building on the map if it already has a code (no request)
+      └── Asks for the building; floor and door come with the home declaration
   ↓
 All submissions go to address_requests table
   ├── Status: 'pending'
@@ -88,7 +91,8 @@ All submissions go to address_requests table
 Reviewer can run the rule check (it never approves or rejects)
   ├── Street or landmark, town, region and country given
   ├── GPS inside the country, and on the island or mainland of its region
-  ├── Duplicate detection (via check_address_duplicates())
+  ├── Duplicate detection (via check_address_duplicates()): within 20 m,
+  │   or within 50 m on the same street
   └── A reason or description given
   ↓
 Rule check result (the request stays in the review queue)
@@ -105,7 +109,8 @@ Verifier reviews request in Review Queue
 Approval decision?
   ├── APPROVE → approve_address_request() called
   ├── REJECT → reject_address_request_with_feedback()
-  └── FLAG → flag_address_for_review() for corrections
+  ├── FLAG → flag_address_for_review() for corrections
+  └── IN A REGISTERED BUILDING → approve_request_as_unit(): floor and door, no new code
   ↓
 On APPROVE:
   ├── Address inserted into addresses table
@@ -228,8 +233,9 @@ Verifier reviews business request
   ├── Checks required fields (organization_name, business_category)
   └── Makes approval decision
   ↓
-On APPROVE: approve_business_address_request()
-  ├── Creates address record (if new)
+On APPROVE: approve_organization_request()
+  ├── Creates address record (if new), or keeps the building's code
+  │   with the floor and door
   ├── Creates organization_addresses record
   ├── Sets public = true (businesses always public)
   └── Business appears in Business Directory
@@ -267,13 +273,13 @@ Address Form Completion
   ├── Primary Address: 
   │   ├── UAC input (search or enter)
   │   ├── Scope selection (BUILDING or UNIT)
-  │   ├── Unit UAC (if UNIT scope)
+  │   ├── Floor and door (if UNIT scope)
   │   ├── Privacy level (PRIVATE, REGION_ONLY, PUBLIC)
   │   └── Effective date
   ├── Secondary Address:
   │   ├── UAC input
   │   ├── Scope selection
-  │   └── Unit UAC (if applicable)
+  │   └── Floor and door (if applicable)
   └── Residency Verification:
       ├── Verification type
       ├── Documents upload
@@ -287,6 +293,8 @@ System processes request via RPC functions
 Auto-Approval Check (for address declarations)
   ├── trigger_auto_approve_citizen_address() fires
   ├── Does UAC reference a verified NAR address?
+  │   ├── YES, but the home in the building is not approved, or someone
+  │   │     else is or was registered in it → waits in "Homes in buildings"
   │   ├── YES → Status set to CONFIRMED
   │   │         log_auto_approval_event() records AUTO_VERIFY event
   │   │         Citizen notified immediately
@@ -313,13 +321,31 @@ Citizen receives notification of status change
 End
 ```
 
+### Homes in Buildings
+
+```
+A resident declares a home by floor and door, or staff add it
+  ↓
+Is it approved, with nobody else registered there now or before?
+  ├── YES → CONFIRMED
+  └── NO → Waits for a verifier or registrar of the area
+             ├── Can ask for a field visit
+             ├── Can ask the resident for a document (private)
+             └── Approves or refuses the home, or this household
+  ↓
+On confirmation
+  ├── Mail that names the floor and door shows to the resident,
+  │   from the day they declared the home
+  └── The homes in a building and who lives in them are never public
+```
+
 ### CAR Address Types
 - **Primary Address (PRIMARY)**: Main residential address (one active per person)
 - **Secondary Address (SECONDARY)**: Additional addresses (work, vacation, etc.)
 - **Historical Addresses**: Previous addresses with effective_to dates
 - **Address Scopes**: 
   - `BUILDING` - Entire property/building
-  - `UNIT` - Specific unit within building (requires unit_uac)
+  - `UNIT` - One home or premises in the building, by floor and door (e.g. 3-B). The code is the building's
 
 ### Privacy Levels
 - **PRIVATE**: Only visible to owner and authorized officials
@@ -772,11 +798,13 @@ Key improvements include:
 - **Verification domain scoping** for flexible verifier permissions
 - **Geographic scoping** ensuring users see only relevant data
 - **Retention policy** with automatic archiving and anonymization
-- **Map fallback** to OpenStreetMap when Google Maps unavailable
+- **Homes in buildings** by floor and door, under one building code
+- **Maps and routes inside ConEG**, with a button for the phone's navigation app
+- **Map fallback** to OpenStreetMap when Google Maps unavailable (place only, no route)
 
 The system maintains data integrity and security while providing efficient workflows for all stakeholders.
 
 ---
 
-*Last Updated: December 2025*
-*Version: 4.0*
+*Last Updated: December 2026*
+*Version: 4.1*

@@ -84,7 +84,7 @@ Se propone una sola norma técnica, aprobada por el Ministerio encargado de los 
 | Principio | Qué significa | Referencia |
 | --- | --- | --- |
 | Bien público | Los códigos, los registros y la marca son del Estado, aunque opere una empresa | Irlanda: la propiedad intelectual de Eircode es del ministro. La UPU trata las direcciones como infraestructura pública |
-| Un lugar, un código | No se dan varios códigos a la misma vivienda y los códigos no se reutilizan | Se evita la crítica hecha en Ghana a los varios códigos por propiedad |
+| Un lugar, un código | Cada entrada de edificio tiene un solo código; las viviendas de dentro se distinguen por planta y puerta. Los códigos no se reutilizan | Se evita la crítica hecha en Ghana a los varios códigos por propiedad |
 | Complementar, no sustituir | El UAC se añade a la calle o al punto de referencia, que siguen siendo válidos | India: DIGIPIN es una capa añadida a la dirección postal |
 | Decide una persona | Ninguna dirección se aprueba o rechaza de forma automática | Así funciona ConEG |
 | Nadie queda fuera | No se niega un servicio por no tener UAC. Hay alternativa sin teléfono ni internet | Agentes de campo, ventanilla y consulta por SMS |
@@ -161,6 +161,7 @@ El operador tecnológico no es miembro. Puede ser invitado a informar, sin voto.
 - **Formato:** `GQ-BN-MAL-001A23-PB`, es decir, país, región, localidad, secuencia y caracteres de control. Las regiones siguen la norma ISO 3166-2:GQ.
 - **Código corto:** `MAL-4821-7`, con un dígito de control, para decirlo por teléfono o enviarlo por SMS.
 - Los códigos son únicos, permanentes y no se reutilizan.
+- Un código corresponde a una entrada de edificio. Las viviendas, los locales y las oficinas de dentro se identifican por su planta y su puerta, que no forman parte del código.
 - El código identifica un lugar. No acredita por sí solo la propiedad, la residencia ni la legalidad de una construcción.
 - El formato detallado va en una orden ministerial, para poder ajustarlo sin cambiar la ley.
 
@@ -173,6 +174,8 @@ El NAR es el registro de los **lugares**: dónde están y qué código tienen.
 - La visita de campo informa, pero no decide.
 - Todo rechazo lleva un motivo. La persona puede corregir la solicitud y enviarla de nuevo.
 - Las direcciones residenciales son privadas por defecto. Las demás se publican.
+- En el mapa para pedir una dirección, quien ha iniciado sesión puede ver el nombre, el lugar y el código de los edificios con viviendas registradas, nunca quién vive en ellos.
+- Quien registra una institución demuestra con un documento que puede representarla.
 - Plazo máximo de resolución: 15 días hábiles, o 30 si hace falta una visita de campo. El plazo se revisa con los datos de la primera fase.
 
 ### Título IV. Registro de Direcciones Ciudadanas (CAR)
@@ -180,7 +183,9 @@ El NAR es el registro de los **lugares**: dónde están y qué código tienen.
 El CAR es el registro de **quién vive dónde**. Contiene datos personales y necesita más protección que el NAR.
 
 - Cada persona declara un domicilio principal y, si quiere, otras direcciones.
-- La declaración queda confirmada cuando la dirección está verificada en el NAR.
+- La declaración queda confirmada cuando la dirección está verificada en el NAR. En un edificio con viviendas, un verificador la comprueba antes si la vivienda no está aprobada o si otra persona está o estuvo registrada en ella.
+- La lista de viviendas de un edificio no es pública.
+- Los documentos aportados son privados. El personal del registro del área los consulta solo mientras el caso está por decidir.
 - La persona elige el nivel de privacidad de cada dirección:
 
 | Nivel en el sistema | Significado |

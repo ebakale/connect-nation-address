@@ -22,7 +22,7 @@ The ConEG Postal Delivery Module is a comprehensive government postal services m
 - **Recipient Search by Name**: Search for recipients by name, including household dependents
 - **Agent Assignment**: Intelligent workload distribution across delivery agents
 - **In-App Routing**: Embedded turn-by-turn navigation with Leaflet/OSRM
-- **GPS Navigation**: External maps integration for field navigation
+- **Navigation**: Route inside ConEG, with a button to open it in the phone's navigation app
 - **Proof of Delivery**: Digital signature and photo capture with GPS verification
 - **Real-time Tracking**: Live delivery status updates for all stakeholders
 - **Pickup Requests**: Citizen-initiated package collection service
@@ -75,7 +75,7 @@ The ConEG Postal Delivery Module is a comprehensive government postal services m
 
 **Permissions**:
 - ✅ View assigned deliveries
-- ✅ Navigate using in-app routing or external maps
+- ✅ See the route inside ConEG, or open it in the phone's navigation app
 - ✅ Update delivery status (out for delivery, delivered, failed)
 - ✅ Capture proof of delivery (signature, photo)
 - ✅ Mark deliveries as complete or failed

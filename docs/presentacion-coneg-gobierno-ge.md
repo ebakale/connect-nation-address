@@ -2,9 +2,9 @@
 
 ## Presentación al Gobierno
 
-**Versión:** 2.0 (borrador de trabajo)
+**Versión:** 2.1 (borrador de trabajo)
 **Fecha:** diciembre de 2026
-**Sustituye a:** versión 1.0, de marzo de 2026
+**Sustituye a:** versión 2.0, de diciembre de 2026
 **Dirigida a:** el Ministerio encargado de los Servicios Postales, como socio principal, y los ministerios encargados de la Sanidad, la Seguridad Nacional y el Interior
 
 ---
@@ -76,6 +76,8 @@ Se usa de cuatro formas:
 
 Funciona en español, francés e inglés. Los agentes de campo pueden registrar direcciones sin cobertura; los datos se envían cuando vuelve la conexión.
 
+Los mapas y las rutas se abren dentro de ConEG. Quien quiera oír las indicaciones puede pasar la ruta a la aplicación de navegación de su teléfono.
+
 ---
 
 ## 4. El código UAC
@@ -98,6 +100,7 @@ También tiene un **código corto**, como `MAL-4821-7`, para decirlo por teléfo
 
 - El UAC **complementa** la calle o el punto de referencia. No los sustituye.
 - **No se reutiliza.**
+- **Un edificio, un código.** Las viviendas, los locales y las oficinas de dentro se distinguen por su planta y su puerta. Una casa vecina tiene su propio código, por cerca que esté.
 - **No acredita** por sí solo la propiedad, la residencia ni la legalidad de una construcción.
 
 ### Regiones y localidades incluidas hoy
@@ -125,7 +128,7 @@ El Ministerio de Transportes, Telecomunicaciones y Aviación Civil anunció para
 
 ### Cómo se registra una dirección
 
-1. Un ciudadano la solicita, o un agente de campo la captura en el lugar.
+1. Un ciudadano la solicita, o un agente de campo la captura en el lugar. El mapa muestra edificios que ya tienen código, para no pedirlo dos veces.
 2. El sistema comprueba los datos y señala posibles problemas. No decide.
 3. Un verificador o registrador del área la revisa. Si tiene dudas, pide una visita de campo.
 4. La aprueba, la corrige o la rechaza con un motivo. El ciudadano puede corregirla y enviarla de nuevo.
@@ -133,9 +136,12 @@ El Ministerio de Transportes, Telecomunicaciones y Aviación Civil anunció para
 
 Las direcciones residenciales quedan privadas. Las demás se publican y cualquiera puede buscarlas.
 
+Los negocios y las instituciones tienen su propio formulario. Quien registra una institución debe demostrar con un documento que puede representarla.
+
 ### Cómo se declara un domicilio
 
 - Cada persona declara su domicilio principal con el código de una dirección registrada.
+- En un edificio con viviendas indica también la planta y la puerta. Si la vivienda es nueva en el registro, o si otra persona está o estuvo registrada en ella, un verificador lo comprueba antes de confirmarla.
 - Elige su nivel de privacidad: privado, solo región o público.
 - Puede pedir que se verifique su residencia o su propiedad con documentos.
 - El tutor declara el domicilio de los menores y de las personas a su cargo.
@@ -156,6 +162,7 @@ Las direcciones residenciales quedan privadas. Las demás se publican y cualquie
 | Contra reembolso | Cobrar la mercancía al entregarla, separada del franqueo |
 | Correo internacional | Usar los números S10 de la Unión Postal Universal y seguir el paso por aduana |
 | Avisos por SMS | Informar al destinatario, que puede darse de baja |
+| Privacidad en edificios | Los envíos con planta y puerta solo los ven las personas confirmadas en esa vivienda, desde el día en que la declararon |
 
 El personal de ventanilla, el despachador, el repartidor y el supervisor tienen funciones separadas. Las tarifas, en francos CFA, las fija el supervisor.
 
@@ -174,6 +181,8 @@ El personal de ventanilla, el despachador, el repartidor y el supervisor tienen 
 3. El sistema propone bomberos o ambulancias según el caso. **El despachador decide** qué unidad va.
 4. La unidad recibe el caso en el teléfono y actualiza su estado hasta resolverlo.
 5. Si necesita refuerzos, el despachador reconoce la petición y el supervisor la decide. La alerta de agente caído tiene prioridad máxima.
+
+Si el lugar es un edificio, el aviso lleva la planta y la puerta. La unidad ve la ruta dentro de ConEG.
 
 El sistema también propone unir varios avisos de la misma emergencia. El supervisor ve los tiempos de respuesta y los casos de su área.
 
@@ -207,6 +216,8 @@ Una Comisión Nacional de Direcciones, presidida por el Ministerio encargado de 
 - Cada persona ve sus propios datos y el personal, los de su función y su área.
 - La base de datos aplica estas reglas, no solo la aplicación.
 - Queda registrado quién aprueba cada dirección.
+- Los documentos de propiedad y de domicilio son privados. El personal del registro de esa área puede abrirlos solo mientras el caso está por decidir.
+- La lista de viviendas de un edificio y quién vive en ellas no son públicas.
 - Los datos de quien avisa de una emergencia se guardan cifrados y cada lectura se registra. La clave está en el servidor; no es un cifrado de extremo a extremo.
 - Las consultas por SMS tienen un límite por teléfono, para evitar que alguien recorra los códigos.
 
@@ -225,7 +236,7 @@ Los datos, los códigos y la marca deben ser del Estado. Así se propone en el d
 
 | Elemento | Situación |
 | --- | --- |
-| Direcciones, domicilios, correos y emergencias | Desarrollado. Falta la prueba de aceptación con cada institución |
+| Direcciones, domicilios, viviendas en edificios, correos y emergencias | Desarrollado. Falta la prueba de aceptación con cada institución |
 | Sitio web y dos aplicaciones | Desarrollado, en tres idiomas |
 | Consulta y avisos por SMS | Desarrollado. Requiere un proveedor y un número operativo |
 | Conexión con sistemas de otros organismos y empresas | Existe una base técnica. Falta dar a cada entidad su propia clave y sus permisos |

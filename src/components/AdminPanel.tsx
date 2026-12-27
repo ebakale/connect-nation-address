@@ -7,8 +7,6 @@ import { PermissionMatrix } from './PermissionMatrix';
 import { WorkflowManager } from './WorkflowManager';
 import UserManager from './UserManager';
 import { UACManager } from './UACManager';
-import { RolesDocumentGenerator } from './RolesDocumentGenerator';
-import { SystemManualPDF } from './SystemManualPDF';
 import { StrategicOverviewPDF } from './StrategicOverviewPDF';
 import { QualityDashboard } from './QualityDashboard';
 import ApiWebhookManager from './ApiWebhookManager';
@@ -19,11 +17,26 @@ import { GoogleMapsImporter } from './GoogleMapsImporter';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
 import { useSearchParams } from 'react-router-dom';
-import { Shield } from 'lucide-react';
+import { Download, Shield } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { DOCUMENTS } from '@/lib/publicDocuments';
 import { TranslationAuditTool } from './TranslationAuditTool';
 import { SmsLookupLog } from './SmsLookupLog';
 import { FixMissingNARAddress } from './admin/FixMissingNARAddress';
 import { MoveOwnershipDocuments } from './admin/MoveOwnershipDocuments';
+
+/** The same manual as on the public Documentation page, so there is one version to keep up to date */
+const ManualLink = ({ name }: { name: string }) => {
+  const { t } = useTranslation('common');
+  return (
+    <Button asChild className="w-full flex items-center gap-2 text-xs px-3 py-2 h-auto min-h-8">
+      <a href={DOCUMENTS[name].pdf} download>
+        <Download className="h-3 w-3 shrink-0" aria-hidden="true" />
+        {t('common:download')}
+      </a>
+    </Button>
+  );
+};
 
 const AdminPanel: React.FC = () => {
   const { t, i18n } = useTranslation('admin');
@@ -146,7 +159,7 @@ const AdminPanel: React.FC = () => {
                     <p className="text-xs text-muted-foreground">
                       {t('admin:generateComprehensiveDocumentation')}
                     </p>
-                    <RolesDocumentGenerator />
+                    <ManualLink name="manual-personal" />
                   </div>
                 </Card>
                 <Card className="p-4">
@@ -155,7 +168,7 @@ const AdminPanel: React.FC = () => {
                     <p className="text-xs text-muted-foreground">
                       {t('admin:generateUserManualDescription')}
                     </p>
-                    <SystemManualPDF />
+                    <ManualLink name="manual-ciudadanos" />
                   </div>
                 </Card>
                 <Card className="p-4">

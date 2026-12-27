@@ -67,7 +67,7 @@ The Biakam National Address System is hosted on Supabase, a managed Backend-as-a
 - **Supabase Project**: 1 production instance (calegudnfdbeznyiebbh)
 - **Database**: PostgreSQL 15+ (8GB included in Pro plan)
 - **Edge Functions**: 52+ deployed functions
-- **Storage Buckets**: 2 buckets (address-photos, delivery-proof)
+- **Storage Buckets**: 6 buckets (address-photos, delivery-proof, incident-evidence, residency-documents, ownership-documents, home-documents)
 - **Authentication**: Email/password with JWT + offline fallback
 
 #### Database Schema (72+ tables)

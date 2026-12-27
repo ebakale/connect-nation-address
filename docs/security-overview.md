@@ -728,6 +728,18 @@ USING (
 );
 ```
 
+#### Private Documents
+
+Proof is never kept with the photos. These buckets are private (PDF or image, up to 10 MB):
+
+| Bucket | Holds | Who can open a file |
+| --- | --- | --- |
+| `ownership-documents` | Proof of ownership, or of representing an institution | Whoever sent it, and the reviewers of the area while the request is undecided |
+| `home-documents` | Proof of living in a home in a building | Whoever sent it, and the reviewers of the area and administrators while the home is undecided |
+| `residency-documents` | Proof for residency or ownership checks | Whoever sent it, and the staff who check it |
+
+The homes registered in a building, and who lives in them, are not public. Mail that names a floor and door shows only to the people confirmed in that home, from the day they declared it.
+
 ---
 
 ## 5. Application Security

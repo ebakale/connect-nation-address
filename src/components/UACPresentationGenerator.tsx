@@ -117,7 +117,7 @@ export const UACPresentationGenerator: React.FC = () => {
         fill: { color: 'E2E8F0' }
       });
       
-      slide3.addText('Ejemplo: GQ-BN-MAL-001A00-KS', {
+      slide3.addText('Ejemplo: GQ-BN-MAL-001A23-PB', {
         x: 0.5,
         y: 3.2,
         w: 9,
@@ -133,8 +133,9 @@ export const UACPresentationGenerator: React.FC = () => {
         'GQ = Guinea Ecuatorial (código ISO 3166-1)',
         'BN = Bioko Norte (código de región)', 
         'MAL = Malabo (código de ciudad)',
-        '001A00 = Identificador secuencial (número + alfanumérico)',
-        'KS = Letras de verificación (2 caracteres)'
+        '001A23 = Identificador secuencial (número + alfanumérico)',
+        'PB = Letras de verificación (2 caracteres)',
+        'Un edificio, un código: las viviendas se distinguen por planta y puerta'
       ];
       
       slide3.addText(breakdown.join('\n'), {

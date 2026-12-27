@@ -77,11 +77,10 @@ export const StrategicOverviewPDF: React.FC = () => {
     addHeading(`2. ${t('admin:strategicOverview.systemOverview')}`);
     addText(t('admin:strategicOverview.content.systemOverviewText'));
 
-    addHeading('2.1 Address Registry Module', 2);
-    addText(t('admin:strategicOverview.content.addressModuleDescription'));
-
-    addHeading('2.2 Police Operations Module', 2);
-    addText(t('admin:strategicOverview.content.policeModuleDescription'));
+    (['address', 'emergency', 'postal'] as const).forEach((module, i) => {
+      addHeading(`2.${i + 1} ${t(`admin:strategicOverview.${module}Module`)}`, 2);
+      addText(t(`admin:strategicOverview.content.${module}ModuleDescription`));
+    });
 
     // National Benefits Analysis
     addHeading(`3. ${t('admin:strategicOverview.nationalBenefits')}`);
@@ -110,9 +109,9 @@ export const StrategicOverviewPDF: React.FC = () => {
     pdf.setFontSize(8);
     pdf.setFont('helvetica', 'normal');
     
-    const footerText = i18n.language === 'es' ? 'Documento Estratégico - Connect Nation' :
-                       i18n.language === 'fr' ? 'Document Stratégique - Connect Nation' :
-                       'Strategic Document - Connect Nation';
+    const footerText = i18n.language === 'es' ? 'ConEG - Visión general' :
+                       i18n.language === 'fr' ? 'ConEG - Vue d\'ensemble' :
+                       'ConEG - Overview';
     
     pdf.text(footerText, margin, pageHeight - 10);
     pdf.text(`${t('admin:pdfContent.generatedOn')} ${new Date().toLocaleDateString(i18n.language)}`, margin, pageHeight - 5);

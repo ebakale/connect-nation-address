@@ -449,8 +449,8 @@ The system provides a unified flow for all address-related requests:
    ↓
    For CAR Declaration:
      - Select primary or secondary
-     - Choose scope (BUILDING or UNIT)
-     - Provide unit UAC if applicable
+     - Choose the whole building or one home in it (BUILDING or UNIT)
+     - For a home in a building, give the floor and door (e.g. 3-B)
      - Submit declaration
    
    For Business Registration:
@@ -462,7 +462,9 @@ The system provides a unified flow for all address-related requests:
 
 4. AUTO-APPROVAL CHECK
    ↓
-   - CAR: If UAC exists in verified NAR → auto-approve to CONFIRMED
+   - CAR: If UAC exists in verified NAR → auto-approve to CONFIRMED,
+     except a home in a building that is not approved yet, or where someone
+     else is or was registered: a reviewer of the area decides
    - Business: Requires manual review
    - NAR request: Standard verification workflow
 
@@ -517,9 +519,13 @@ The system provides a unified flow for all address-related requests:
 1. CITIZEN REQUEST SUBMISSION (Authenticated Citizen Portal Only)
    ↓
    - Citizen logs into Citizen Portal (authentication required)
-   - Accesses address request form
+   - Accesses address request form (for the building: floor and door are
+     given later, when declaring the home)
+   - Picks the building on the map if it already has a code (blue markers);
+     no second request is needed
    - Provides GPS coordinates or address details
-   - Uploads optional documentation
+   - Uploads optional documentation (kept private: only the requester and the
+     reviewers of the area can open it, the latter while it is undecided)
    - Submits request (status: pending)
 
 2. RULE CHECK (reviewer runs it; System)
@@ -589,8 +595,10 @@ The system provides a unified flow for all address-related requests:
    - Verifier reviews business request
    - Validates business information completeness
    - Checks organization_name and business_category required
-   - approve_business_address_request() function handles both:
-     - Address approval
+   - Institutions: check the document showing the person may represent them
+   - approve_organization_request() handles both:
+     - Address approval, or the floor and door in a registered building
+       (no new code)
      - Organization record creation
 
 4. AUTO-PUBLICATION
@@ -616,7 +624,7 @@ The system provides a unified flow for all address-related requests:
    - Login to citizen portal
    - Search for NAR verified address
    - Declare as primary or secondary residence
-   - Provide supporting information (unit_uac for apartments)
+   - For an apartment, give the floor and door
    - Select privacy level (PRIVATE, REGION_ONLY, PUBLIC)
    - Submit declaration
    - Status: SELF_DECLARED
@@ -626,6 +634,8 @@ The system provides a unified flow for all address-related requests:
    - Trigger: trigger_auto_approve_citizen_address()
    - Checks if UAC exists in verified NAR addresses
    - If verified NAR match found → Auto-approve to CONFIRMED
+   - A home in a building waits for a reviewer when it is not approved yet, or
+     when someone else is or was registered in it
    - If no match → Status remains SELF_DECLARED
    - Event logged via log_auto_approval_event()
 
@@ -789,16 +799,17 @@ This eliminates manual publishing steps while respecting residential privacy.
 
 ### Map Integration with Fallback
 
-**Primary**: Google Maps / Mapbox
-- Full-featured interactive maps
-- Turn-by-turn navigation
-- Street view integration
+**Primary**: Google Maps
+- Every map and route opens inside ConEG: one map window for a place, and a
+  route screen with distance, time and steps
+- "Open in navigation app" on the route screen hands over to Apple Maps
+  (iPhone) or Google Maps, for spoken guidance
 
 **Fallback**: OpenStreetMap / Leaflet
 - Automatic activation when Google Maps billing not enabled
 - Transparent failover to users
 - Warning banner displayed
-- All features work with OSM tiles
+- Places are shown on OSM, but routes need Google Maps and a connection
 
 **Universal Map Components**:
 - `UniversalFieldMap` - Field capture with fallback
@@ -1077,7 +1088,10 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
    - Examine GPS coordinates
    - Review photos for quality
    - Check address completeness
-   - Verify no duplicates nearby (system checks automatically)
+   - Verify no duplicates nearby: the system lists addresses within 20 m, or
+     within 50 m on the same street. A neighbouring house gets its own code;
+     a home in a registered building is approved with "It is in this
+     building", its floor and door, and no new code
    - Validate field agent notes
 
 3. **Make decision**
@@ -1098,9 +1112,15 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 4. **Quality criteria**
    - GPS accuracy verified
    - Photos clear and relevant
-   - No duplicate addresses within 20m
+   - Not the same address twice (a close neighbour is not a duplicate)
    - Address description complete
    - Meets naming standards
+
+#### Homes in buildings
+1. Open the "Homes in buildings" tab
+2. See who declares living there and whether someone else is or was registered
+3. If in doubt, ask for a field visit or a document (rental contract, water bill)
+4. Approve or refuse. Approving also confirms the resident who was waiting
 
 #### CAR Verification (if verification_domain includes 'car')
 1. Access Residency Verification queue
@@ -1126,14 +1146,15 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 3. **Declare residence**
    - Click "Declare This Address"
    - Choose type: Primary or Secondary
-   - Select scope: BUILDING or UNIT
-   - Enter unit UAC if applicable
+   - Say whether it is the whole house or one home in a building
+   - For a home in a building, give the floor and door
    - Set privacy level
    - Add personal notes (optional)
    - Submit declaration
 
 4. **Track verification**
-   - If UAC verified in NAR → auto-approved instantly
+   - If UAC verified in NAR → auto-approved instantly, unless a home in a
+     building needs a check
    - Otherwise, view status in dashboard
    - Receive email notifications
    - Respond to verification requests
@@ -1192,7 +1213,7 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - **Styling**: Tailwind CSS
 - **State Management**: TanStack Query
 - **Routing**: React Router v6
-- **Maps**: Google Maps, Mapbox, OpenStreetMap/Leaflet (fallback)
+- **Maps**: Google Maps, OpenStreetMap/Leaflet (fallback)
 - **i18n**: i18next, react-i18next
 - **Forms**: React Hook Form + Zod validation
 

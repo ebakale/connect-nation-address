@@ -103,7 +103,7 @@ The Citizen Portal requires user authentication and provides comprehensive addre
   - Classify as work, temporary, vacation, etc.
   - Manage different address scopes:
     - `BUILDING`: Entire building address
-    - `UNIT`: Specific unit within building
+    - `UNIT`: One home or premises in the building, by floor and door (the code is the building's)
   
 - **Address Lifecycle**:
   - Set effective dates for each address
@@ -119,7 +119,7 @@ The Citizen Portal requires user authentication and provides comprehensive addre
   - Organize locations by category
   
 - **Features**:
-  - One-click navigation to saved locations
+  - One-click route to saved locations, shown inside ConEG
   - Share saved locations with others
   - Export saved locations list
 
@@ -139,7 +139,7 @@ The Citizen Portal requires user authentication and provides comprehensive addre
   - New address creation
   - Address correction
   - Address update
-  - Building/unit addition
+  - Building addition (homes inside it are added when a resident declares theirs)
 
 #### 2. Track Request Status
 - **Comprehensive Tracking**:
@@ -186,7 +186,7 @@ The Citizen Portal requires user authentication and provides comprehensive addre
   - Manage document versions
   
 - **Document Security**:
-  - Encrypted document storage
+  - Private document storage; reviewers of the area open ownership and home documents only while the case is undecided
   - Access audit trail
   - Automatic expiration handling
   - Privacy consent management

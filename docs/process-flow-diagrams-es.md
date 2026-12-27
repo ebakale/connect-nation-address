@@ -39,7 +39,7 @@ Selecciona tipo de solicitud:
 │ Para Declaración CAR:                   │
 │   ├── Seleccionar: Primaria o Secundaria│
 │   ├── Elegir alcance: EDIFICIO o UNIDAD │
-│   ├── Ingresar unit_uac (si UNIDAD)     │
+│   ├── Planta y puerta (si UNIDAD)       │
 │   ├── Establecer nivel de privacidad    │
 │   └── Enviar declaración                │
 │                                         │
@@ -60,6 +60,7 @@ Sistema procesa solicitud
 Para CAR: trigger_auto_approve_citizen_address()
   ├── ¿UAC en NAR verificado?
   │   ├── SÍ → Estado: CONFIRMED (instantáneo)
+  │   │        (una vivienda de un edificio puede esperar: ver sección 4)
   │   │         log_auto_approval_event() registra evento
   │   └── NO → Estado: SELF_DECLARED (revisión manual)
   ↓
@@ -78,6 +79,8 @@ Inicio
 Fuente de solicitud:
   ├── Agente de Campo → Envía via AddressCaptureForm
   └── Ciudadano → Envía via Solicitud Unificada
+      ├── Elige el edificio en el mapa si ya tiene código (sin solicitud)
+      └── Pide la del edificio; planta y puerta se dan al declarar el domicilio
   ↓
 Todas las solicitudes van a tabla address_requests
   ├── Estado: 'pending'
@@ -88,7 +91,8 @@ Todas las solicitudes van a tabla address_requests
 El revisor puede lanzar la comprobación de reglas (nunca aprueba ni rechaza)
   ├── Calle o punto de referencia, ciudad, región y país indicados
   ├── GPS dentro del país, y en la isla o el continente de su región
-  ├── Detección de duplicados (via check_address_duplicates())
+  ├── Detección de duplicados (via check_address_duplicates()): a menos de 20 m,
+  │   o a menos de 50 m en la misma calle
   └── Motivo o descripción indicados
   ↓
 Resultado de la comprobación (la solicitud sigue en la cola de revisión)
@@ -105,7 +109,8 @@ Verificador revisa solicitud en Cola de Revisión
 ¿Decisión de aprobación?
   ├── APROBAR → approve_address_request() ejecutado
   ├── RECHAZAR → reject_address_request_with_feedback()
-  └── MARCAR → flag_address_for_review() para correcciones
+  ├── MARCAR → flag_address_for_review() para correcciones
+  └── EN UN EDIFICIO REGISTRADO → approve_request_as_unit(): planta y puerta, sin código nuevo
   ↓
 Al APROBAR:
   ├── Dirección insertada en tabla addresses
@@ -228,8 +233,9 @@ Verificador revisa solicitud de negocio
   ├── Verifica campos requeridos (organization_name, business_category)
   └── Toma decisión de aprobación
   ↓
-Al APROBAR: approve_business_address_request()
-  ├── Crea registro de dirección (si es nuevo)
+Al APROBAR: approve_organization_request()
+  ├── Crea registro de dirección (si es nuevo), o mantiene el código del
+  │   edificio con la planta y la puerta
   ├── Crea registro en organization_addresses
   ├── Establece public = true (negocios siempre públicos)
   └── Negocio aparece en Directorio de Negocios
@@ -267,13 +273,13 @@ Completar Formulario de Dirección
   ├── Dirección Primaria: 
   │   ├── Entrada de UAC (buscar o ingresar)
   │   ├── Selección de alcance (EDIFICIO o UNIDAD)
-  │   ├── UAC de unidad (si alcance UNIDAD)
+  │   ├── Planta y puerta (si alcance UNIDAD)
   │   ├── Nivel de privacidad (PRIVADO, SOLO_REGIÓN, PÚBLICO)
   │   └── Fecha efectiva
   ├── Dirección Secundaria:
   │   ├── Entrada de UAC
   │   ├── Selección de alcance
-  │   └── UAC de unidad (si aplica)
+  │   └── Planta y puerta (si aplica)
   └── Verificación de Residencia:
       ├── Tipo de verificación
       ├── Subida de documentos
@@ -287,6 +293,8 @@ Sistema procesa solicitud via funciones RPC
 Verificación de Auto-Aprobación (para declaraciones de direcciones)
   ├── trigger_auto_approve_citizen_address() se ejecuta
   ├── ¿UAC referencia dirección NAR verificada?
+  │   ├── SÍ, pero la vivienda del edificio no está aprobada, u otra persona
+  │   │     está o estuvo registrada en ella → espera en «Viviendas en edificios»
   │   ├── SÍ → Estado establecido a CONFIRMED
   │   │         log_auto_approval_event() registra evento AUTO_VERIFY
   │   │         Ciudadano notificado inmediatamente
@@ -313,13 +321,31 @@ Ciudadano recibe notificación de cambio de estado
 Fin
 ```
 
+### Viviendas en edificios
+
+```
+Un residente declara su vivienda por planta y puerta, o la añade el personal
+  ↓
+¿Está aprobada, sin otra persona registrada allí ahora o antes?
+  ├── SÍ → CONFIRMED
+  └── NO → Espera a un verificador o registrador del área
+             ├── Puede pedir una visita de campo
+             ├── Puede pedir un documento al residente (privado)
+             └── Aprueba o rechaza la vivienda, o a esa persona
+  ↓
+Al confirmarla
+  ├── El residente ve los envíos que indican su planta y puerta,
+  │   desde el día en que declaró la vivienda
+  └── Las viviendas de un edificio y quién vive en ellas nunca son públicas
+```
+
 ### Tipos de Direcciones CAR
 - **Dirección Primaria (PRIMARY)**: Dirección residencial principal (una activa por persona)
 - **Dirección Secundaria (SECONDARY)**: Direcciones adicionales (trabajo, vacaciones, etc.)
 - **Direcciones Históricas**: Direcciones previas con fechas effective_to
 - **Alcances de Dirección**: 
   - `BUILDING` - Propiedad/edificio completo
-  - `UNIT` - Unidad específica dentro del edificio (requiere unit_uac)
+  - `UNIT` - Una vivienda o local del edificio, por planta y puerta (p. ej. 3-B). El código es el del edificio
 
 ### Niveles de Privacidad
 - **PRIVATE**: Solo visible para propietario y oficiales autorizados
@@ -761,11 +787,13 @@ Las mejoras clave incluyen:
 - **Alcance de dominio de verificación** para permisos flexibles de verificadores
 - **Alcance geográfico** asegurando que usuarios vean solo datos relevantes
 - **Política de retención** con archivado y anonimización automáticos
-- **Fallback de mapas** a OpenStreetMap cuando Google Maps no está disponible
+- **Viviendas en edificios** por planta y puerta, con un solo código por edificio
+- **Mapas y rutas dentro de ConEG**, con un botón para la app de navegación del teléfono
+- **Fallback de mapas** a OpenStreetMap cuando Google Maps no está disponible (solo el lugar, sin ruta)
 
 El sistema mantiene la integridad y seguridad de datos mientras proporciona flujos de trabajo eficientes para todas las partes interesadas.
 
 ---
 
-*Última Actualización: Diciembre 2025*
-*Versión: 4.0*
+*Última Actualización: Diciembre 2026*
+*Versión: 4.1*
