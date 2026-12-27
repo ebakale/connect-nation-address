@@ -29,6 +29,15 @@ Proposal: five digits for a delivery zone, such as `20104` (region 2, town 01, z
 - [ ] **5. Pilot in Malabo for a month**, adjust, then extend to Bata and the other towns.
 - [ ] **6. Publish the codes** (map, search, free list) and register the format with the Universal Postal Union.
 
+### Deletion period for private documents
+
+Added 27 December 2026. Not started. Ownership and home documents are never deleted automatically. Reviewers can no longer open them once the case is decided, but the files stay in storage.
+
+- [ ] **1. Agree the period with a lawyer.** How long to keep each type after the decision, for approved and rejected cases, under Law 1/2016. Include the documents for residency or ownership checks.
+- [ ] **2. Build the automatic deletion.** It runs on a schedule, deletes the files whose period has ended and records what was deleted, without keeping the content.
+- [ ] **3. Tell people.** State the period where they add a document, in the citizens' manual and in the [retention policy](retention-policy.md).
+- [ ] **4. Check that it runs** in Supabase, together with the existing clean-up of old data.
+
 ## Done
 
 Nothing yet.
