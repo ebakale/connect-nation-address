@@ -51,7 +51,7 @@ Su domicilio es la dirección donde vive. Lo declara eligiendo una dirección de
 - **Si vive en un apartamento**: el código es del edificio. Al declararlo elija «Un apartamento, local u oficina» e indique la planta y la puerta. Un verificador lo comprueba si nadie lo había registrado antes o si otra persona está o estuvo registrada en él; entonces queda confirmado. Si el verificador necesita un documento, la petición aparece en Inicio y en Direcciones: envíe ahí un PDF o una foto. Solo puede abrirlo el personal del registro que lo comprueba, y solo hasta que se decida sobre su vivienda. Nadie puede ver en público qué viviendas tiene un edificio ni quién vive en ellas.
 - **Me he mudado**: en Direcciones pulse «Me he mudado» y elija la nueva dirección. La anterior queda en su historial con sus fechas. Las personas a su cargo que viven con usted se mudan con usted.
 - **Otras direcciones**: «Añadir otra dirección» para el trabajo, una segunda vivienda o una residencia temporal.
-- **Compartir su código**: «Compartir código» lo envía por mensaje, para que le lleguen visitas, taxis o envíos.
+- **Compartir su código**: en el teléfono, «Compartir código» le deja enviarlo por mensaje; en un ordenador, lo copia para que usted lo pegue donde quiera. Así le llegan visitas, taxis o envíos.
 
 **Privacidad.** En Cuenta decide quién puede ver cada dirección y si se puede encontrar en búsquedas públicas. Por defecto su domicilio no es público.
 
