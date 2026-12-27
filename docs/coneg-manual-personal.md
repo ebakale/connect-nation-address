@@ -117,7 +117,15 @@ Quien trabaja en el campo atiende los incidentes asignados a su unidad desde **M
 
 **Botón EMERGENCIA.** Solo si está en peligro. Está arriba en **Mi unidad** y en el modo de campo. Púlselo dos veces: se abre un incidente urgente con su posición y se avisa a los despachadores de turno, al supervisor de su servicio y al jefe del centro. Está avisado solo si lee «ALERTA ENVIADA»; si lee que no se envió, o que no hay nadie de turno, llame por radio o teléfono. Necesita conexión.
 
-Active la ubicación del teléfono: mientras tenga ConEG abierto y esté de servicio, el centro de despacho ve dónde está su unidad. En «Estado de la unidad» diga solo si está libre, ocupada, fuera de servicio o fuera de turno. El jefe de unidad tiene además su propia página (incidentes, miembros, mensajes, estado).
+Active la ubicación del teléfono: mientras tenga ConEG abierto y esté de servicio, el centro de despacho ve dónde está su unidad. En «Estado de la unidad» diga solo si está libre, ocupada, fuera de servicio o fuera de turno.
+
+**Jefe de unidad.** Al abrir **Mi unidad** ve su propia página, en el orden en que la necesita:
+
+- **Emergencia actual**: el botón del siguiente paso, «Navegar», los detalles y notas, y **Pedir refuerzos**: púlselo y elija Policía, Bomberos o Ambulancia. Debajo lee la respuesta y, si se deniega, el motivo.
+- **Mi equipo**: sus miembros, con un botón para llamarlos.
+- **Mensajes con el centro** y **Estado de la unidad**.
+
+Con «Volver a Operaciones de Campo» abre la página de los demás miembros (mapa, pruebas, historial).
 
 ## Emergencias: supervisor de servicio y jefe del centro
 
@@ -125,8 +133,9 @@ Cada servicio (policía, bomberos, ambulancias) tiene su supervisor, que supervi
 
 - **Mi trabajo › Su equipo**: incidentes sin unidad por ciudad e incidentes activos por unidad, con lo más antiguo primero.
 - **Reasignar**: en Su equipo pulse «Reasignar» junto a una unidad para pasar un incidente a otra.
-- **Supervisión**: incidentes y peticiones de refuerzos del día, y los resultados del área (tiempos de respuesta, unidades disponibles).
-- **Refuerzos**: apruebe o deniegue las peticiones para enviar unidades de su servicio, aunque las pida otro servicio. Si no responde en 5 minutos, decide el jefe del centro. Revise también los refuerzos que el despachador envió sin esperar.
+- **Supervisión**: todo su trabajo del día en una página. Arriba, lo que espera su decisión; debajo, el mapa, sus unidades y los incidentes del área. La pestaña Rendimiento muestra los resultados.
+- **Espera su decisión**: refuerzos que piden a su servicio, aunque los pida otro. Pulse «Aprobar Solicitud», o «Denegar Solicitud» y uno de los motivos. El despachador envía la unidad. Si no responde en 5 minutos, puede decidir también el jefe del centro. Ahí revisa también los refuerzos que el despachador envió sin esperar.
+- **Mis unidades**: qué hace cada una y desde cuándo, y el teléfono de su jefe. Con «Pasar a otra» pasa su incidente a una unidad libre.
 - **Reabrir**: un incidente resuelto o cerrado se puede reabrir si hace falta seguir investigando.
 - **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
 - **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad. Cada unidad necesita región y ciudad, dentro de su zona: el despachador solo ve las unidades de la ciudad del incidente.

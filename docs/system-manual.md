@@ -324,7 +324,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
   - Handle escalated requests from dispatchers
 
 **Geographic Scope**: One city or region, or the whole country (see below)
-**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): today's incidents and backup requests, and performance. Units, the supervisor's team and officer profiles are on **Units & staff** (`/units-profiles`)
+**Primary Dashboard**: Police Dashboard → Supervision (`/police?tab=supervision`): Today (backup waiting for a decision, map with units, the area's units with their lead's phone and passing an incident on, open incidents) and Performance. Units, the supervisor's team and officer profiles are on **Units & staff** (`/units-profiles`)
 
 #### 10. Dispatch Centre Manager
 **Purpose**: Runs the shared dispatch centre. Stored as `police_supervisor` with service `centre`; only a system administrator can appoint one.
@@ -738,6 +738,7 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Taking a call**: three steps (what, where, which units). The incident is saved before the third, so a call that is cut is not lost. The type presets the priority; notes and the caller's details are optional.
 - **Unit steps** (`unit_step()`): the crew, or a dispatcher when they report by radio, moves a unit from on the way to on scene to finished. The function records the time and the log entry in `emergency_incidents.unit_progress`, only moves forward, and ignores a repeated step. The incident resolves when its last unit finishes. The reporter is told through the `notifyStatus` action.
 - **Unit status**: follows the incidents on its own (sent, on the way, on scene, free; `refresh_unit_status()`). Crews set only free, busy, out of service or off duty, and may change nothing else of their unit (`limit_crew_unit_changes()`). Their position is shared every minute while ConEG is open and they are on duty.
+- **Unit lead's page** (`/police?tab=field` for a member with `is_lead`): current incident with its next step, backup in two taps (`process-backup-request`), team, messages with the centre (`unit-communications`) and unit status. The general field dashboard is one button away.
 - **Dispatch time**: `dispatched_at` is the time of the first unit sent and does not change when units change later (`keep_dispatch_time()`).
 
 #### Several Reports of One Emergency (Merging)

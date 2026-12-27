@@ -881,41 +881,11 @@
   "systemStatistics": "Estadísticas del Sistema",
   "overallIncidentMetrics": "Métricas generales de incidentes",
   "unitLeadDashboard": {
-    "title": "Panel de Liderazgo de Unidad",
-    "teamMembers": "Miembros del Equipo",
-    "avgResponse": "Respuesta Promedio",
-    "activeIncidentsAssigned": "Incidentes Activos Asignados a Tu Unidad",
-    "noActiveIncidents": "No hay incidentes activos asignados a tu unidad",
-    "leadershipCommunications": "Comunicaciones de Liderazgo",
-    "sendUnitMessage": "Enviar Mensaje a la Unidad",
-    "radio": "Radio",
-    "notAssigned": "No asignado",
-    "recentCommunications": "Comunicaciones Recientes",
-    "dispatch": "Despacho",
-    "unit": "Unidad",
-    "noCommunications": "No hay comunicaciones recientes",
-    "failedToFetchUnitData": "Error al obtener datos de la unidad",
-    "messageMarkedAsAcknowledged": "Mensaje marcado como confirmado",
-    "failedToAcknowledgeMessage": "Error al confirmar mensaje"
+    "noActiveIncidents": "No hay incidentes activos asignados a tu unidad"
   },
   "unitMemberManager": {
-    "title": "Gestión de Equipo de Unidad",
-    "description": "Gestionar asignaciones y coordinación para los miembros de tu unidad",
-    "roles": {
-      "lieutenant": "Teniente",
-      "sergeant": "Sargento",
-      "corporal": "Cabo",
-      "seniorOfficer": "Oficial Senior",
-      "policeOfficer": "Oficial de Policía"
-    },
     "unitLead": "Líder de Unidad",
-    "noMembers": "No se encontraron miembros de la unidad.",
-    "contactSupervisor": "Contacta a tu supervisor para ser asignado a esta unidad.",
-    "performanceSummary": "Resumen de Rendimiento de Unidad",
-    "teamAvailability": "Disponibilidad del Equipo",
-    "avgResponseTime": "Tiempo de Respuesta Promedio",
-    "incidentsToday": "Incidentes Hoy",
-    "openingCommunication": "Abriendo canal de comunicación seguro..."
+    "noMembers": "No se encontraron miembros de la unidad."
   },
   "unitStatusManager": {
     "statusUpdatedTo": "Estado de unidad actualizado a {{status}}",
@@ -2043,5 +2013,64 @@
     "changed": "Este incidente ya no es de esa unidad o se unió a otro.",
     "failed": "No se guardó. Inténtelo de nuevo o comuníquelo por radio.",
     "details": "Ver detalles"
+  },
+  "askBackup": {
+    "ask": "Pedir refuerzos",
+    "askAgain": "Pedir más refuerzos",
+    "who": "¿Quién tiene que venir?",
+    "failed": "LOS REFUERZOS NO SE PIDIERON. Llame por radio.",
+    "nobodyTold": "La petición se guardó, pero no se pudo avisar a nadie. Llame por radio.",
+    "state": {
+      "waiting": "Refuerzos pedidos ({{service}}): esperando respuesta, {{minutes}} min",
+      "approved": "Refuerzos aprobados ({{service}}): el despachador envía la unidad",
+      "sent": "Refuerzos enviados ({{service}})",
+      "denied": "Refuerzos denegados ({{service}})"
+    }
+  },
+  "leadPage": {
+    "radio": "radio {{channel}}",
+    "current": "Emergencia actual",
+    "none": "Su unidad no tiene ninguna emergencia.",
+    "navigate": "Navegar",
+    "notes": "Detalles y notas",
+    "next": "Después",
+    "team": "Mi equipo",
+    "call": "Llamar",
+    "messages": "Mensajes con el centro",
+    "write": "Escribir al centro de despacho",
+    "send": "Enviar mensaje",
+    "noMessages": "Sin mensajes.",
+    "you": "Usted",
+    "others": "Recibido",
+    "seen": "leído",
+    "confirm": "Leído"
+  },
+  "supervisorPage": {
+    "decisions": "Espera su decisión",
+    "decisionsHint": "Refuerzos que piden a su servicio. A los 5 minutos sin respuesta decide también el jefe del centro.",
+    "nothing": "No hay nada pendiente de su decisión.",
+    "asks": "{{unit}} pide refuerzos: {{service}}",
+    "sentAlready": "Un despachador ya envió refuerzos porque había vidas en peligro",
+    "freeUnits_one": "{{count}} unidad libre de ese servicio",
+    "freeUnits_other": "{{count}} unidades libres de ese servicio",
+    "reviewed": "Revisado",
+    "why": "¿Por qué se deniega?",
+    "refusals": {
+      "noneFree": "No hay unidades libres",
+      "enough": "Las unidades enviadas bastan",
+      "moreUrgent": "Hay una emergencia más urgente"
+    },
+    "back": "Volver",
+    "notDecided": "No se guardó. Puede que ya lo haya decidido otra persona.",
+    "units": "Mis unidades",
+    "noLead": "sin jefe de unidad",
+    "callLead": "Llamar a {{name}}",
+    "pass": "Pasar a otra",
+    "passTo": "¿A qué unidad?",
+    "nobodyFree": "No hay otra unidad libre.",
+    "passed": "{{incident}} pasa a {{unit}}",
+    "more": "Otras opciones",
+    "history": "Peticiones de refuerzos recibidas",
+    "freeUnits_many": "{{count}} unidades libres de ese servicio"
   }
 }

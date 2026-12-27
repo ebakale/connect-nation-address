@@ -29,6 +29,7 @@ interface BackupRequestPayload {
 }
 
 const SERVICES = ['police', 'fire', 'ambulance']
+const SERVICE_NAMES: Record<string, string> = { police: 'policía', fire: 'bomberos', ambulance: 'ambulancia' }
 const OPEN_STATUSES = ['reported', 'dispatched', 'responding', 'on_scene']
 
 Deno.serve(async (req) => {
@@ -81,8 +82,9 @@ Deno.serve(async (req) => {
       .eq('officer_id', currentUserId).order('is_lead', { ascending: false }).limit(1).maybeSingle()
     const ownUnit = membership?.emergency_units as unknown as { unit_code: string; unit_name: string } | null
     const { data: named } = requesting_unit_code
-      ? await supabaseClient.from('emergency_units').select('unit_code').eq('unit_code', requesting_unit_code).maybeSingle()
+      ? await supabaseClient.from('emergency_units').select('unit_code, unit_name').eq('unit_code', requesting_unit_code).maybeSingle()
       : { data: null }
+    if (named) requesting_unit_name = named.unit_name
     if (!named && ownUnit) {
       requesting_unit_code = ownUnit.unit_code
       requesting_unit_name = ownUnit.unit_name
@@ -220,11 +222,16 @@ Deno.serve(async (req) => {
     const notifications = []
     const notificationTitle = is_officer_down 
       ? `🚨🚨 OFFICER DOWN - ${requesting_unit_code} 🚨🚨`
-      : `🚨 BACKUP REQUESTED - ${incident_number || 'N/A'}`
+      : `🚨 REFUERZOS · ${incident_number || incident?.incident_number || requesting_unit_code}`
 
     const notificationMessage = is_officer_down
       ? `⚠️ EMERGENCY: Officer Down / Immediate Assistance Required\n\nUnit: ${requesting_unit_code} (${requesting_unit_name})\n📍 Location: ${location}\n💭 Situation: ${reason}\n\n🚨 ALL AVAILABLE UNITS RESPOND IMMEDIATELY 🚨`
-      : `Unit ${requesting_unit_code} (${requesting_unit_name}) has requested backup for ${incident_number || 'current incident'}.\n\n📍 Location: ${location}\n⚠️ Priority: ${effectivePriority}\n💭 Reason: ${reason}\n\nPlease review and assign additional units.`
+      : [
+          `La unidad ${requesting_unit_name || requesting_unit_code} pide refuerzos (${SERVICE_NAMES[backup_service]}).`,
+          location && `📍 ${location}`,
+          `Urgencia: ${effectivePriority}`,
+          reason && `💭 ${reason}`,
+        ].filter(Boolean).join('\n')
 
     if (supervisors && supervisors.length > 0) {
       for (const supervisor of supervisors) {

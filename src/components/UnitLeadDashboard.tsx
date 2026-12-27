@@ -1,467 +1,195 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+// The unit lead's page, top to bottom in the order it is needed: the current
+// emergency with its next step and backup in two taps, the team, messages with
+// the dispatch centre, and the unit's own status.
+import { useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { MapPin, Navigation, Phone, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Crown, Users, MapPin, Radio, Clock, 
-  AlertTriangle, CheckCircle, MessageSquare,
-  Shield, Navigation
-} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DetailPanel } from '@/components/staff/DetailPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { useTranslation } from 'react-i18next';
-import { toast } from '@/hooks/use-toast';
-import { UnitStatusManager } from './UnitStatusManager';
-import { UnitMemberManager } from './UnitMemberManager';
-import { SendUnitMessageDialog } from './SendUnitMessageDialog';
-import { RequestBackupDialog } from './RequestBackupDialog';
-import { UnitSteps } from './UnitSteps';
+import { useDetailParam } from '@/hooks/useDetailParam';
+import { useMapWindow } from '@/hooks/useMapWindow';
+import { useUnitPosition } from '@/hooks/useUnitPosition';
+import { serviceOf } from '@/lib/emergencyServices';
+import { OUT_OF_SERVICE, stageOf } from '@/lib/unitStatus';
+import { AskBackup } from './AskBackup';
 import IncidentDetailDialog from './IncidentDetailDialog';
-import { DetailPanel } from '@/components/staff/DetailPanel';
-import type { EmergencyIncident } from './incident-detail-dialog/types';
+import { UnitMessages } from './UnitMessages';
+import { UnitStatusManager } from './UnitStatusManager';
+import { UnitSteps } from './UnitSteps';
 
-interface UnitInfo {
-  id: string;
-  unit_code: string;
-  unit_name: string;
-  unit_type: string;
-  status: string;
-  location_latitude?: number;
-  location_longitude?: number;
-  current_location?: string;
-  radio_frequency?: string;
-  vehicle_id?: string;
-  emergency_unit_members: Array<{
-    id: string;
-    officer_id: string;
-    role: string;
-    is_lead: boolean;
-    profiles: {
-      full_name: string;
-      email: string;
-      phone?: string;
-    };
-  }>;
-}
-
-type ActiveIncident = Omit<EmergencyIncident, 'reporter_contact_info'>;
+const OPEN = ['reported', 'dispatched', 'responding', 'on_scene'];
+const LIVE_MS = 15_000;
 
 interface UnitLeadDashboardProps {
-  userUnit: UnitInfo;
+  userUnit: {
+    id: string;
+    unit_code: string;
+    unit_name: string;
+    status: string;
+    service?: string | null;
+    radio_frequency?: string | null;
+    emergency_unit_members?: {
+      id: string;
+      officer_id: string;
+      is_lead: boolean;
+      profiles: { full_name: string | null; phone?: string | null } | null;
+    }[];
+  };
   onRefresh?: () => void;
 }
 
-export const UnitLeadDashboard: React.FC<UnitLeadDashboardProps> = ({ userUnit, onRefresh }) => {
-  const { user } = useAuth();
+export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboardProps) => {
   const { t } = useTranslation('emergency');
-  const [activeIncidents, setActiveIncidents] = useState<ActiveIncident[]>([]);
-  const [openIncident, setOpenIncident] = useState<string | null>(null);
-  const opened = activeIncidents.find((i) => i.id === openIncident) ?? null;
-  const [unitStats, setUnitStats] = useState({
-    totalMembers: 0,
-    activeIncidents: 0,
-    /** Minutes from dispatch to response; null when no incident has both */
-    responseTime: null as number | null
-  });
-  const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState('incidents');
-  const [recentMessages, setRecentMessages] = useState<any[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-
-  useEffect(() => {
-    fetchUnitData();
-    fetchRecentMessages();
-  }, [userUnit?.id]);
-
-  const fetchUnitData = async () => {
-    if (!userUnit?.id) return;
-    
-    try {
-      
-      // Fetch active incidents assigned to this unit (by unit code)
-      const { data: incidents, error: incidentsError } = await supabase
+  const { user } = useAuth();
+  const { showRoute } = useMapWindow();
+  const detail = useDetailParam('incident');
+  const client = useQueryClient();
+  const queryKey = ['unit-incidents', unit.unit_code];
+  const query = useQuery({
+    queryKey,
+    queryFn: async () => {
+      const { data, error } = await supabase
         .from('emergency_incidents')
         .select('*')
-        .contains('assigned_units', [userUnit.unit_code])
-        .in('status', ['reported', 'dispatched', 'responding', 'on_scene'])
-        .order('priority_level', { ascending: true });
-
-      if (incidentsError) throw incidentsError;
-      setActiveIncidents(incidents || []);
-
-      // Calculate unit stats
-      const totalMembers = userUnit.emergency_unit_members?.length || 0;
-      
-      // Calculate average response time from recent incidents
-      const respondedIncidents = incidents?.filter(i => i.responded_at && i.dispatched_at) || [];
-      const avgResponseTime = respondedIncidents.length > 0 
-        ? respondedIncidents.reduce((acc, incident) => {
-            // both present: filtered above
-            const dispatchTime = new Date(incident.dispatched_at!).getTime();
-            const responseTime = new Date(incident.responded_at!).getTime();
-            return acc + ((responseTime - dispatchTime) / (1000 * 60)); // minutes
-          }, 0) / respondedIncidents.length
-        : null;
-
-      setUnitStats({
-        totalMembers,
-        activeIncidents: incidents?.length || 0,
-        responseTime: avgResponseTime === null ? null : Math.round(avgResponseTime)
-      });
-
-    } catch (error) {
-      console.error('Error fetching unit data:', error);
-      toast({
-        title: t('common:messages.loadingError'),
-        description: t('unitLeadDashboard.failedToFetchUnitData'),
-        variant: "destructive"
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchRecentMessages = async () => {
-    try {
-      const { data, error } = await supabase.functions.invoke('unit-communications', {
-        body: {
-          action: 'get_messages'
-        }
-      });
-
+        .contains('assigned_units', [unit.unit_code])
+        .in('status', OPEN)
+        .order('priority_level')
+        .order('reported_at');
       if (error) throw error;
+      // Who called is read apart, by whoever may know it (decrypt-incident-data)
+      return (data ?? []).map((i) => ({ ...i, reporter_contact_info: undefined }));
+    },
+    refetchInterval: LIVE_MS,
+  });
+  useUnitPosition(unit.id, !OUT_OF_SERVICE.includes(unit.status));
 
-      setRecentMessages(data.messages || []);
-      
-      // Count unread messages (not acknowledged)
-      const unread = (data.messages || []).filter((msg: any) => !msg.acknowledged && msg.type === 'incoming').length;
-      setUnreadCount(unread);
-    } catch (error) {
-      console.error('Error fetching messages:', error);
-    }
-  };
+  useEffect(() => {
+    const channel = supabase
+      .channel(`unit-lead-${unit.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'emergency_incidents' }, () => {
+        void client.invalidateQueries({ queryKey: ['unit-incidents', unit.unit_code] });
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [client, unit.id, unit.unit_code]);
 
-  const acknowledgeMessage = async (messageId: string) => {
-    try {
-      const { error } = await supabase.functions.invoke('unit-communications', {
-        body: { 
-          action: 'acknowledge_message',
-          message_id: messageId
-        }
-      });
-
-      if (error) throw error;
-
-      // Update local state
-      setRecentMessages(prev => 
-        prev.map(msg => 
-          msg.id === messageId 
-            ? { ...msg, acknowledged: true, acknowledged_at: new Date().toISOString() }
-            : msg
-        )
-      );
-
-      // Update unread count
-      setUnreadCount(prev => Math.max(0, prev - 1));
-
-      toast({
-        title: t('communications.messageAcknowledged'),
-        description: t('unitLeadDashboard.messageMarkedAsAcknowledged')
-      });
-    } catch (error) {
-      console.error('Error acknowledging message:', error);
-      toast({
-        title: t('common:messages.loadingError'),
-        description: t('unitLeadDashboard.failedToAcknowledgeMessage'),
-        variant: "destructive"
-      });
-    }
-  };
-
-  const getPriorityColor = (priority: number) => {
-    switch (priority) {
-      case 1: return 'bg-red-500';
-      case 2: return 'bg-orange-500';
-      case 3: return 'bg-yellow-500';
-      default: return 'bg-primary';
-    }
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'available': return 'bg-green-500';
-      case 'dispatched':
-      case 'en_route': return 'bg-orange-500';
-      case 'on_scene':
-      case 'busy': return 'bg-red-500';
-      default: return 'bg-gray-500';
-    }
-  };
-
-  const sanitizeAddressDisplay = (input?: string) => {
-    if (!input) return '';
-    return input.replace(/^\s*(Emergency Location|Dirección)\s*:\s*/i, '').trim();
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center p-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+  const changed = () => { void query.refetch(); onRefresh?.(); };
+  // This unit's part may be over while others still work on it
+  const mine = (query.data ?? []).filter((i) => stageOf(i, unit.unit_code) !== 'resolved');
+  // What the unit has started comes before what waits
+  const started = (i: (typeof mine)[number]) => stageOf(i, unit.unit_code) !== 'dispatched';
+  const [current, ...later] = [...mine].sort((a, b) => Number(started(b)) - Number(started(a)));
+  const opened = query.data?.find((i) => i.id === detail.id);
+  const typeOf = (i: { emergency_type: string }) => t(`emergencyTypeLabels.${i.emergency_type}`, { defaultValue: i.emergency_type });
+  const members = [...(unit.emergency_unit_members ?? [])].sort((a, b) => Number(b.is_lead) - Number(a.is_lead));
 
   return (
-    <div className="space-y-6">
-      {/* Unit Lead Header */}
-      <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Crown className="h-6 w-6 text-primary" />
-              <div>
-                <CardTitle className="text-xl">{t('unitLeadDashboard.title')}</CardTitle>
-                <CardDescription className="flex items-center gap-2">
-                  <Shield className="h-4 w-4" />
-                  {userUnit.unit_code} - {userUnit.unit_name}
-                </CardDescription>
-              </div>
-            </div>
-            <div className={`w-4 h-4 rounded-full ${getStatusColor(userUnit.status)}`} />
-          </div>
-        </CardHeader>
-      </Card>
-
-      {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" />
-              <div>
-                <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.teamMembers')}</p>
-                <p className="text-2xl font-bold">{unitStats.totalMembers}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-orange-600" />
-              <div>
-                <p className="text-sm text-muted-foreground">{t('activeIncidents')}</p>
-                <p className="text-2xl font-bold">{unitStats.activeIncidents}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-gold" />
-              <div>
-                <p className="text-sm text-muted-foreground">{t('unitLeadDashboard.avgResponse')}</p>
-                <p className="text-2xl font-bold">{unitStats.responseTime === null ? '—' : `${unitStats.responseTime}m`}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+    <div className="mx-auto max-w-3xl space-y-4" data-testid="unit-lead">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="truncate text-xl font-bold">{unit.unit_name}</h2>
+          <p className="text-sm text-muted-foreground">{[unit.unit_code, unit.radio_frequency && t('leadPage.radio', { channel: unit.radio_frequency })].filter(Boolean).join(' · ')}</p>
+        </div>
+        <Badge variant={unit.status === 'available' ? 'default' : 'secondary'} className="shrink-0">
+          {t(`centre.unitStatus.${unit.status}`, { defaultValue: unit.status ?? '—' })}
+        </Badge>
       </div>
 
-      {/* Main Content Tabs */}
-      <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 gap-1">
-          <TabsTrigger value="incidents">{t('activeIncidents')}</TabsTrigger>
-          <TabsTrigger value="team">{t('teamManagement')}</TabsTrigger>
-          <TabsTrigger value="status">{t('unitStatus')}</TabsTrigger>
-          <TabsTrigger value="communications">{t('communications.unitCommunications')}</TabsTrigger>
-        </TabsList>
-
-        {/* Active Incidents Tab */}
-        <TabsContent value="incidents" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <AlertTriangle className="h-5 w-5" />
-                {t('unitLeadDashboard.activeIncidentsAssigned')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {activeIncidents.length > 0 ? (
-                <div className="space-y-3">
-                  {activeIncidents.map((incident) => (
-                    <div key={incident.id} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-3 h-3 rounded-full ${getPriorityColor(incident.priority_level)}`} />
-                          <div>
-                            <p className="font-medium">{incident.incident_number}</p>
-                            <p className="text-sm text-muted-foreground">{t(`emergencyTypeLabels.${incident.emergency_type}`)}</p>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <Badge variant="outline">{t(`statusLabels.${incident.status}`)}</Badge>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {new Date(incident.reported_at).toLocaleTimeString()}
-                          </p>
-                        </div>
-                      </div>
-                      {incident.location_address && (
-                        <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
-                          <MapPin className="h-4 w-4" />
-                          <span>{t('common:address')}: {sanitizeAddressDisplay(incident.location_address)}</span>
-                        </div>
-                      )}
-                      <div className="mt-3 space-y-2">
-                        <UnitSteps
-                          incident={incident}
-                          canMove={(code) => code === userUnit.unit_code}
-                          unitNames={{ [userUnit.unit_code]: userUnit.unit_name }}
-                          onChanged={() => { void fetchUnitData(); onRefresh?.(); }}
-                        />
-                        <Button variant="outline" className="w-full" onClick={() => setOpenIncident(incident.id)}>
-                          {t('unitSteps.details')}
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-muted-foreground text-center py-8">{t('unitLeadDashboard.noActiveIncidents')}</p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* Team Management Tab */}
-        <TabsContent value="team">
-          <UnitMemberManager
-            unit={userUnit}
-            onMessage={() => setTab('communications')}
-          />
-        </TabsContent>
-
-        {/* Unit Status Tab */}
-        <TabsContent value="status">
-          <UnitStatusManager 
-            unit={userUnit} 
-            onUpdate={() => {
-              fetchUnitData();
-              onRefresh?.();
-            }} 
-          />
-        </TabsContent>
-
-        {/* Communications Tab */}
-        <TabsContent value="communications" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <MessageSquare className="h-5 w-5" />
-                {t('unitLeadDashboard.leadershipCommunications')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Command Actions */}
-              <div className="grid grid-cols-2 gap-3">
-                <SendUnitMessageDialog unitId={userUnit.id} unitCode={userUnit.unit_code}>
-                  <Button className="w-full text-xs" variant="outline">
-                    <MessageSquare className="h-4 w-4 mr-2" />
-                    {t('unitLeadDashboard.sendUnitMessage')}
-                  </Button>
-                </SendUnitMessageDialog>
-                
-                <RequestBackupDialog unitId={userUnit.id} unitCode={userUnit.unit_code}>
-                  <Button className="w-full text-xs" variant="outline">
-                    <Navigation className="h-4 w-4 mr-2" />
-                    {t('requestBackupDialog.requestBackup')}
-                  </Button>
-                </RequestBackupDialog>
-              </div>
-
-              <div className="flex items-center gap-2 p-3 bg-muted/50 rounded">
-                <Radio className="h-4 w-4" />
-                <span className="text-sm">{t('unitLeadDashboard.radio')}: {userUnit.radio_frequency || t('unitLeadDashboard.notAssigned')}</span>
-              </div>
-
-              {/* Recent Messages with Acknowledgment */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-medium">{t('unitLeadDashboard.recentCommunications')}</h4>
-                  {unreadCount > 0 && (
-                    <Badge variant="destructive">
-                      {unreadCount} {t('communications.unread')}
-                    </Badge>
-                  )}
-                </div>
-                
-                {recentMessages.length > 0 ? (
-                  <div className="space-y-3 max-h-80 overflow-y-auto">
-                    {recentMessages.map((comm) => (
-                      <div key={comm.id} className="border rounded-lg p-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className={`w-2 h-2 rounded-full ${
-                              comm.type === 'incoming' ? 'bg-primary' : 'bg-green-500'
-                            }`} />
-                            <span className="font-medium text-sm">
-                              {comm.type === 'incoming' ? t('unitLeadDashboard.dispatch') : t('unitLeadDashboard.unit')}
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {new Date(comm.timestamp).toLocaleTimeString()}
-                            </span>
-                          </div>
-                          {comm.acknowledged && (
-                            <CheckCircle className="h-4 w-4 text-green-500" />
-                          )}
-                        </div>
-                        <div className="mt-2">
-                          {comm.is_radio_code && (
-                            <div className="flex items-center gap-2 mb-1">
-                              <Radio className="h-3 w-3" />
-                              <span className="text-xs font-mono bg-muted px-1 rounded">
-                                {comm.radio_code}
-                              </span>
-                            </div>
-                          )}
-                          <p className="text-sm">{comm.message_content}</p>
-                          <div className="flex items-center justify-between mt-2">
-                            <div className="flex items-center gap-1">
-                              {comm.priority_level <= 2 && (
-                                <AlertTriangle className="h-3 w-3 text-red-500" />
-                              )}
-                            </div>
-                            {comm.type === 'incoming' && !comm.acknowledged && (
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="h-6 px-2 text-xs"
-                                onClick={() => acknowledgeMessage(comm.id)}
-                              >
-                                {t('common:buttons.confirm')}
-                              </Button>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-muted-foreground text-center py-4">{t('unitLeadDashboard.noCommunications')}</p>
+      <Card className={current ? 'border-2 border-primary' : undefined} data-testid="current-incident">
+        <CardHeader className="pb-3"><CardTitle className="text-lg">{t('leadPage.current')}</CardTitle></CardHeader>
+        <CardContent className="space-y-4">
+          {query.isError && <p role="alert" className="text-sm text-destructive">{t('centre.loadFailed')}</p>}
+          {query.isSuccess && !current && <p className="text-sm text-muted-foreground">{t('leadPage.none')}</p>}
+          {current && (
+            <>
+              <div className="space-y-1">
+                <p className="flex flex-wrap items-center gap-2 text-lg font-semibold">
+                  {typeOf(current)}
+                  <Badge variant={current.priority_level <= 1 ? 'destructive' : 'outline'}>P{current.priority_level}</Badge>
+                  <span className="text-sm font-normal text-muted-foreground">{current.incident_number}</span>
+                </p>
+                {(current.location_address || current.city) && (
+                  <p className="flex items-start gap-2 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    {[current.location_address, current.incident_unit, !current.location_address && current.city].filter(Boolean).join(' · ')}
+                  </p>
+                )}
+                {!!current.hazards?.length && (
+                  <p className="text-sm font-semibold text-destructive">⚠ {current.hazards.map((h) => t(`responseServices.hazardNames.${h}`)).join(', ')}</p>
                 )}
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+              <UnitSteps
+                incident={current}
+                canMove={(code) => code === unit.unit_code}
+                unitNames={{ [unit.unit_code]: unit.unit_name }}
+                onChanged={changed}
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="outline" className="h-12" disabled={!current.location_latitude || !current.location_longitude}
+                  onClick={() => showRoute({ lat: Number(current.location_latitude), lng: Number(current.location_longitude), title: current.incident_number })}
+                >
+                  <Navigation className="mr-2 h-5 w-5" aria-hidden="true" />{t('leadPage.navigate')}
+                </Button>
+                <Button variant="outline" className="h-12" onClick={() => detail.open(current.id)}>{t('leadPage.notes')}</Button>
+              </div>
+              <AskBackup key={current.id} incident={current} unit={unit} service={serviceOf(unit)} onChanged={changed} />
+            </>
+          )}
+          {later.length > 0 && (
+            <div className="space-y-2 border-t pt-3">
+              <p className="text-sm font-medium">{t('leadPage.next')}</p>
+              {later.map((i) => (
+                <Button key={i.id} variant="outline" className="h-11 w-full justify-between" onClick={() => detail.open(i.id)}>
+                  <span className="truncate">{typeOf(i)} · {i.incident_number}</span><span>P{i.priority_level}</span>
+                </Button>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card data-testid="unit-team">
+        <CardHeader className="pb-3"><CardTitle className="text-lg">{t('leadPage.team')}</CardTitle></CardHeader>
+        <CardContent>
+          {members.length === 0 && <p className="text-sm text-muted-foreground">{t('unitMemberManager.noMembers')}</p>}
+          <ul className="divide-y">
+            {members.map((m) => (
+              <li key={m.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="truncate font-medium">{m.profiles?.full_name ?? '—'}</span>
+                  {m.is_lead && <Star className="h-4 w-4 shrink-0 text-gold" aria-label={t('unitMemberManager.unitLead')} />}
+                </span>
+                {m.officer_id !== user?.id && m.profiles?.phone && (
+                  <Button asChild variant="outline" size="sm">
+                    <a href={`tel:${m.profiles.phone.replace(/[^+\d]/g, '')}`} aria-label={t('supervisorPage.callLead', { name: m.profiles.full_name ?? '' })}>
+                      <Phone className="mr-1 h-4 w-4" aria-hidden="true" />{t('leadPage.call')}
+                    </a>
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="pb-3"><CardTitle className="text-lg">{t('leadPage.messages')}</CardTitle></CardHeader>
+        <CardContent>{user && <UnitMessages unitId={unit.id} userId={user.id} />}</CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="pb-3"><CardTitle className="text-lg">{t('unitStatus')}</CardTitle></CardHeader>
+        <CardContent><UnitStatusManager unit={unit} onUpdate={changed} /></CardContent>
+      </Card>
 
       {opened && (
-        <DetailPanel open onOpenChange={(open) => { if (!open) setOpenIncident(null); }} title={t('incidentDetailsTitle')}>
-          <IncidentDetailDialog incident={opened} onUpdate={() => { void fetchUnitData(); onRefresh?.(); }} stacked />
+        <DetailPanel open onOpenChange={(open) => { if (!open) detail.close(); }} title={t('incidentDetailsTitle')}>
+          <IncidentDetailDialog incident={opened} onUpdate={changed} stacked />
         </DetailPanel>
       )}
     </div>

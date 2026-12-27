@@ -37,10 +37,14 @@ test('roles and command at the scene', () => {
 
 test('a fire supervisor decides backup of their service and manages only its staff', async ({ page }) => {
   await signInAs(page, ['police_supervisor'], {
-    emergency_incidents: [INCIDENT], emergency_notifications: [REQUEST], ...options({ can_decide: true }), 'rpc/decide_backup': [],
+    emergency_incidents: [{ ...INCIDENT, backup_requested: true, backup_request_status: 'pending', backup_service: 'fire' }],
+    emergency_notifications: [REQUEST], ...options({ can_decide: true }), 'rpc/decide_backup': [],
   }, { scopes: national, services: { police_supervisor: 'fire' } });
   const decided = calls(page, 'rpc/decide_backup');
   await page.goto('/police?tab=supervision');
+  await expect(page.getByTestId('decisions')).toContainText('asks for backup: Fire');
+  // The full request, with its history, is under the other options
+  await page.getByText('Other options').click();
   await page.getByTestId('backup-received').getByText('More water needed').click();
   await expect(page.getByText(/service that sends the unit: Fire/i)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Lives at risk: send now' })).toHaveCount(0);

@@ -18,7 +18,7 @@ const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'adm
 export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { role, roles, loading, hasPoliceAccess, isUnitLead, isNationalPoliceSupervisor, isNationalSupervisor, isServiceSupervisor, isCentreManager } = useUserRole();
+  const { role, roles, loading, hasPoliceAccess, isUnitLead, unitLeadReady, isNationalPoliceSupervisor, isNationalSupervisor, isServiceSupervisor, isCentreManager } = useUserRole();
   // Every role counts, so a user with several (e.g. admin + police_supervisor)
   // gets the views of each; the checks below already let the broadest role win.
   const isAdmin = roles.includes('admin');
@@ -71,7 +71,8 @@ export const usePoliceDashboard = () => {
   // A centre manager without an area leads the whole centre, as the database has it (manages_centre_place)
   const seesWholeCountry = isNationalSupervisor || (isCentreManager && supervisedArea === null);
   const [isDispatchSupervisor, setIsDispatchSupervisor] = useState<boolean>(false);
-  const [showUnitLeadDashboard, setShowUnitLeadDashboard] = useState(false);
+  // A unit's lead starts on their own page
+  const [showUnitLeadDashboard, setShowUnitLeadDashboard] = useState(true);
   const [userProfile, setUserProfile] = useState<{ full_name: string | null } | null>(null);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
@@ -135,7 +136,10 @@ export const usePoliceDashboard = () => {
             unit_type,
             coverage_region,
             coverage_city,
-            current_location
+            current_location,
+            status,
+            service,
+            radio_frequency
           )
         `)
         .eq('officer_id', user.id);
@@ -146,7 +150,7 @@ export const usePoliceDashboard = () => {
         .map((m: any) => m.emergency_units)
         .filter(Boolean);
 
-      const leadMembership = (unitMemberships || []).find((m: any) => m?.is_lead || m?.role === 'sergeant');
+      const leadMembership = (unitMemberships || []).find((m: any) => m?.is_lead) ?? (unitMemberships || []).find((m: any) => m?.role === 'sergeant');
       const primaryUnit = leadMembership?.emergency_units || units[0] || null;
 
       // If we have a primary unit, fetch its members
@@ -600,6 +604,7 @@ export const usePoliceDashboard = () => {
     loading,
     hasPoliceAccess,
     isUnitLead,
+    unitLeadReady,
     t,
     activeTab,
     setActiveTab,
@@ -631,7 +636,7 @@ export const usePoliceDashboard = () => {
     seesWholeCountry,
     isDispatchSupervisor,
     setIsDispatchSupervisor,
-    showUnitLeadDashboard,
+    showUnitLeadDashboard: showUnitLeadDashboard && isUnitLead,
     setShowUnitLeadDashboard,
     userProfile,
     setUserProfile,

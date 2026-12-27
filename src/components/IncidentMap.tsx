@@ -28,6 +28,16 @@ interface EmergencyIncident {
   city?: string | null;
 }
 
+interface MapUnit {
+  id: string;
+  unit_code: string;
+  unit_name: string;
+  status: string | null;
+  location_latitude: number | null;
+  location_longitude: number | null;
+  location_updated_at?: string | null;
+}
+
 interface IncidentMapProps {
   incidents: EmergencyIncident[];
   selectedIncident: EmergencyIncident | null;
@@ -35,6 +45,8 @@ interface IncidentMapProps {
   onSelectIncident: (incident: EmergencyIncident) => void;
   /** "View details" in a marker's window; without it, the same as selecting */
   onOpenIncident?: (incident: EmergencyIncident) => void;
+  /** Units to show with their last known position */
+  units?: MapUnit[];
   /** The town the person works in: the map opens there */
   focusCity?: string | null;
 }
@@ -42,7 +54,7 @@ interface IncidentMapProps {
 // Default center using unified configuration
 const DEFAULT_CENTER = MAP_CONFIG.defaultCenter;
 
-const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenIncident, focusCity }: IncidentMapProps) => {
+const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenIncident, units, focusCity }: IncidentMapProps) => {
   const { t, i18n } = useTranslation(['emergency', 'common']);
   const mapContainer = useRef<HTMLDivElement>(null);
   // One window at a time; the latest callbacks for the window's button
@@ -56,6 +68,8 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
   const [isApiReady, setIsApiReady] = useState(false);
   const [apiError, setApiError] = useState<string>('');
   const markers = useRef<google.maps.Marker[]>([]);
+  const unitMarkers = useRef<google.maps.Marker[]>([]);
+  const [mapReady, setMapReady] = useState(false);
 
   // Fetch Google Maps API key using unified configuration
   useEffect(() => {
@@ -209,6 +223,7 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
       
       // Add incident markers when map loads
       addIncidentMarkers();
+      setMapReady(true);
 
     } catch (error) {
       console.error('Error initializing Google Maps for incidents:', error);
@@ -274,6 +289,30 @@ const IncidentMap = ({ incidents, selectedIncident, onSelectIncident, onOpenInci
       addIncidentMarkers();
     }
   }, [incidents, isApiReady, focusCity]);
+
+  // Units are drawn on their own: they move often, and the map stays where it is
+  useEffect(() => {
+    if (!map.current || !mapReady) return;
+    unitMarkers.current = (units ?? [])
+      .filter((u) => u.location_latitude && u.location_longitude)
+      .map((u) => new google.maps.Marker({
+        map: map.current,
+        position: { lat: Number(u.location_latitude), lng: Number(u.location_longitude) },
+        title: [
+          `${u.unit_code} · ${u.unit_name}`,
+          t(`emergency:centre.unitStatus.${u.status}`, { defaultValue: u.status ?? '' }),
+          u.location_updated_at && new Date(u.location_updated_at).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' }),
+        ].filter(Boolean).join(' · '),
+        label: { text: u.unit_code, fontSize: '11px', fontWeight: '600', color: '#111827' },
+        icon: {
+          url: `data:image/svg+xml,${encodeURIComponent(
+            `<svg width="64" height="22" viewBox="0 0 64 22" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="62" height="20" rx="4" fill="white" stroke="${u.status === 'available' ? '#16a34a' : '#ea580c'}" stroke-width="2"/></svg>`,
+          )}`,
+          anchor: new google.maps.Point(32, 11),
+        },
+      }));
+    return () => { unitMarkers.current.forEach((m) => m.setMap(null)); unitMarkers.current = []; };
+  }, [units, mapReady, t, i18n.language]);
 
   const centerOnIncident = () => {
     if (!map.current || !selectedIncident?.location_latitude || !selectedIncident?.location_longitude) return;

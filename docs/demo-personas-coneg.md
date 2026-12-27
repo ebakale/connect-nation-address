@@ -83,17 +83,17 @@ En una emergencia se llama a la **Policía (114)**, a los **Bomberos (115)** o a
 2. **Pulsa «Navegar».** La ruta se abre dentro de ConEG con la distancia, el tiempo y los pasos.
 3. **Pulsa «Abrir en la app de navegación»** si quiere oír las indicaciones mientras otro conduce o al conducir.
 4. **Pulsa el botón de cada paso:** «En camino» al salir y «En el lugar» al llegar. Añade notas y fotos.
-5. **Pide refuerzos** si los necesita. Rosa decide; si hay vidas en peligro, Ana envía la unidad de inmediato.
+5. **Pulsa «Pedir refuerzos»** y elige el servicio, si los necesita. Rosa decide; si hay vidas en peligro, Ana envía la unidad de inmediato.
 6. **Pulsa «Terminado»** y confirma. Su unidad queda libre.
 
 **Qué destacar:** si no se puede calcular la ruta o no hay conexión, el lugar se muestra en OpenStreetMap. Sin conexión solo se ven las zonas del mapa guardadas antes.
 
 ## 7. Rosa Mangue: «Necesito ver cómo trabaja mi equipo»
 
-1. **Abre Mi trabajo › Su equipo:** incidentes sin unidad por ciudad y activos por unidad.
-2. **Reasigna** un incidente a otra unidad.
-3. **Decide los refuerzos** que envían unidades de su servicio.
-4. **Abre Supervisión** para ver los incidentes del día, los tiempos de respuesta y las unidades disponibles.
+1. **Abre Supervisión.** Arriba está lo que espera su decisión; debajo, el mapa, sus unidades y los incidentes.
+2. **Aprueba los refuerzos** con un botón, o los deniega y elige el motivo.
+3. **Mira Mis unidades:** qué hace cada una y desde cuándo. Llama al jefe de una unidad.
+4. **Pulsa «Pasar a otra»** para dar un incidente a una unidad libre.
 
 **Qué destacar:** la supervisora controla, pero no despacha.
 

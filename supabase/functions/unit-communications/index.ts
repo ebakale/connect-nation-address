@@ -378,25 +378,29 @@ const handler = async (req: Request): Promise<Response> => {
 
         if (!isDispatcher) {
           // Field officers see messages from their unit, broadcast alerts targeted to their unit, and messages TO their unit
-          const { data: unitMembership } = await supabaseClient
+          const { data: memberships, error: membershipError } = await supabaseClient
             .from('emergency_unit_members')
             .select('unit_id')
             .eq('officer_id', user.id)
-            .single()
+          if (membershipError) throw membershipError
+          const unitIds = (memberships ?? []).map(m => m.unit_id)
 
-          if (unitMembership) {
+          if (unitIds.length === 0) {
+            // In no unit: only what they wrote or was written to them
+            query = query.or(`from_user_id.eq.${user.id},to_user_id.eq.${user.id}`)
+          } else {
             // Get all unit members for this unit to check for messages directed to them
             const { data: unitMembers } = await supabaseClient
               .from('emergency_unit_members')
               .select('officer_id')
-              .eq('unit_id', unitMembership.unit_id)
+              .in('unit_id', unitIds)
 
             const memberIds = unitMembers?.map(m => m.officer_id) || []
 
             // Build OR conditions safely
             const conditions: string[] = [
-              `from_unit_id.eq.${unitMembership.unit_id}`,
-              `and(message_type.eq.broadcast_alert,metadata->>target_unit_id.eq.${unitMembership.unit_id})`
+              `from_unit_id.in.(${unitIds.join(',')})`,
+              `and(message_type.eq.broadcast_alert,metadata->>target_unit_id.in.(${unitIds.join(',')}))`
             ]
 
             if (memberIds.length > 0) {
@@ -421,7 +425,8 @@ const handler = async (req: Request): Promise<Response> => {
         return new Response(
           JSON.stringify({ 
             success: true, 
-            messages: messages || [],
+            // Whether the person wrote it or received it
+            messages: (messages || []).map((m) => ({ ...m, type: m.from_user_id === user.id ? 'outgoing' : 'incoming' })),
             message: 'Messages retrieved successfully' 
           }),
           { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

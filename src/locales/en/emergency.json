@@ -876,41 +876,11 @@
   "systemStatistics": "System Statistics",
   "overallIncidentMetrics": "Overall incident metrics",
   "unitLeadDashboard": {
-    "title": "Unit Lead Dashboard",
-    "teamMembers": "Team Members",
-    "avgResponse": "Avg Response",
-    "activeIncidentsAssigned": "Active Incidents Assigned to Your Unit",
-    "noActiveIncidents": "No active incidents assigned to your unit",
-    "leadershipCommunications": "Leadership Communications",
-    "sendUnitMessage": "Send Unit Message",
-    "radio": "Radio",
-    "notAssigned": "Not assigned",
-    "recentCommunications": "Recent Communications",
-    "dispatch": "Dispatch",
-    "unit": "Unit",
-    "noCommunications": "No recent communications",
-    "failedToFetchUnitData": "Failed to fetch unit data",
-    "messageMarkedAsAcknowledged": "Message marked as acknowledged",
-    "failedToAcknowledgeMessage": "Failed to acknowledge message"
+    "noActiveIncidents": "No active incidents assigned to your unit"
   },
   "unitMemberManager": {
-    "title": "Unit Team Management",
-    "description": "Manage assignments and coordination for your unit members",
-    "roles": {
-      "lieutenant": "Lieutenant",
-      "sergeant": "Sergeant",
-      "corporal": "Corporal",
-      "seniorOfficer": "Senior Officer",
-      "policeOfficer": "Police Officer"
-    },
     "unitLead": "Unit Lead",
-    "noMembers": "No unit members found.",
-    "contactSupervisor": "Contact your supervisor to be assigned to this unit.",
-    "performanceSummary": "Unit Performance Summary",
-    "teamAvailability": "Team Availability",
-    "avgResponseTime": "Avg Response Time",
-    "incidentsToday": "Incidents Today",
-    "openingCommunication": "Opening secure communication channel..."
+    "noMembers": "No unit members found."
   },
   "unitStatusManager": {
     "statusUpdatedTo": "Unit status updated to {{status}}",
@@ -2038,5 +2008,63 @@
     "changed": "This incident is no longer with that unit, or was joined to another one.",
     "failed": "Not saved. Try again, or report it by radio.",
     "details": "Open details"
+  },
+  "askBackup": {
+    "ask": "Ask for backup",
+    "askAgain": "Ask for more backup",
+    "who": "Who should come?",
+    "failed": "BACKUP WAS NOT REQUESTED. Call by radio.",
+    "nobodyTold": "The request was saved, but nobody could be told. Call by radio.",
+    "state": {
+      "waiting": "Backup requested ({{service}}): waiting for an answer, {{minutes}} min",
+      "approved": "Backup approved ({{service}}): the dispatcher sends the unit",
+      "sent": "Backup sent ({{service}})",
+      "denied": "Backup refused ({{service}})"
+    }
+  },
+  "leadPage": {
+    "radio": "radio {{channel}}",
+    "current": "Current emergency",
+    "none": "Your unit has no emergency.",
+    "navigate": "Navigate",
+    "notes": "Details and notes",
+    "next": "Next",
+    "team": "My team",
+    "call": "Call",
+    "messages": "Messages with the centre",
+    "write": "Write to the dispatch centre",
+    "send": "Send message",
+    "noMessages": "No messages.",
+    "you": "You",
+    "others": "Received",
+    "seen": "read",
+    "confirm": "Mark as read"
+  },
+  "supervisorPage": {
+    "decisions": "Waiting for your decision",
+    "decisionsHint": "Backup asked of your service. After 5 minutes without an answer the centre manager may decide too.",
+    "nothing": "Nothing is waiting for your decision.",
+    "asks": "{{unit}} asks for backup: {{service}}",
+    "sentAlready": "A dispatcher already sent backup because lives were at risk",
+    "freeUnits_one": "{{count}} free unit of that service",
+    "freeUnits_other": "{{count}} free units of that service",
+    "reviewed": "Reviewed",
+    "why": "Why is it refused?",
+    "refusals": {
+      "noneFree": "No unit is free",
+      "enough": "The units sent are enough",
+      "moreUrgent": "There is a more urgent emergency"
+    },
+    "back": "Back",
+    "notDecided": "Not saved. Someone else may have decided it already.",
+    "units": "My units",
+    "noLead": "no unit lead",
+    "callLead": "Call {{name}}",
+    "pass": "Pass on",
+    "passTo": "To which unit?",
+    "nobodyFree": "No other unit is free.",
+    "passed": "{{incident}} goes to {{unit}}",
+    "more": "Other options",
+    "history": "Backup requests received"
   }
 }

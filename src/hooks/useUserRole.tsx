@@ -34,6 +34,8 @@ export const useUserRole = () => {
   const [scopesByRole, setScopesByRole] = useState<Partial<Record<NonNullable<UserRole>, RoleMetadata[]>>>({});
   const [loading, setLoading] = useState(true);
   const [isUnitLead, setIsUnitLead] = useState(false);
+  // Whom that answer is about: until then nobody knows whether they lead a unit
+  const [unitLeadKnownFor, setUnitLeadKnownFor] = useState<string | null>(null);
   // The services the person works for as responder or supervisor (user_roles.service);
   // 'centre' is the manager of the dispatch centre
   const [emergencyRoles, setEmergencyRoles] = useState<{ supervisor: boolean; service: string; national: boolean }[]>([]);
@@ -247,6 +249,7 @@ export const useUserRole = () => {
           .select('is_lead')
           .eq('officer_id', user.id)
           .eq('is_lead', true)
+          .limit(1)
           .maybeSingle();
           
         if (error) {
@@ -255,10 +258,12 @@ export const useUserRole = () => {
           return;
         }
         
-        setIsUnitLead(!!data);
+        setIsUnitLead(data?.is_lead === true);
       } catch (error) {
         console.error('Error checking unit lead status:', error);
         setIsUnitLead(false);
+      } finally {
+        setUnitLeadKnownFor(user.id);
       }
     };
     
@@ -448,6 +453,7 @@ export const useUserRole = () => {
     hasCARManagementAccess,
     hasCARVerificationAccess,
     isUnitLead,
+    unitLeadReady: !!user?.id && unitLeadKnownFor === user.id,
     // Operational permissions
     canSearchVerifiedAddresses,
     canCreateDraftAddress,

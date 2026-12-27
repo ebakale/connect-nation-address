@@ -21,13 +21,14 @@ export const FieldOperationsTab = ({ police }: { police: PoliceDashboardContext 
     showUnitLeadDashboard,
     t,
     unitIncidents,
+    unitLeadReady,
     userUnit,
   } = police;
   return (
     <TabsContent value="field" className="space-y-4">
       {/* Always in sight, whatever the officer has open */}
       <OfficerAlertButton />
-      <div className="flex items-center gap-3 flex-wrap">
+      {!showUnitLeadDashboard && <div className="flex items-center gap-3 flex-wrap">
         <Badge variant="outline" className="flex items-center gap-2">
           <Radio className="h-3 w-3" />
            {isPoliceOperator && !isPoliceSupervisor && !isPoliceDispatcher 
@@ -41,7 +42,7 @@ export const FieldOperationsTab = ({ police }: { police: PoliceDashboardContext 
              : t('manageUnitAssignments')
            }
         </p>
-      </div>
+      </div>}
 
       {/* Show Unit Lead Dashboard if user is a unit lead */}
       {showUnitLeadDashboard && isUnitLead && userUnit && (
@@ -54,8 +55,8 @@ export const FieldOperationsTab = ({ police }: { police: PoliceDashboardContext 
         />
       )}
 
-      {/* Show standard field dashboard if not showing unit lead dashboard */}
-      {!showUnitLeadDashboard && (
+      {/* The field dashboard for everyone else, once it is known that they are not a lead */}
+      {!showUnitLeadDashboard && (unitLeadReady || !isPoliceOperator) && (
         <UnitFieldDashboard 
           unitIncidents={unitIncidents} 
           isFieldOperatorMode={isPoliceOperator && !isPoliceSupervisor && !isPoliceDispatcher}

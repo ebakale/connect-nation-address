@@ -76,7 +76,7 @@ const PoliceDashboard = () => {
           <UnitsOverview onClose={() => setShowUnitsOverview(false)} />
         ) : (
           <>
-            {showUnitLeadDashboard && (
+            {showUnitLeadDashboard && tab === 'field' && (
               <div className="mb-4 flex justify-start">
                 <Button variant="outline" onClick={() => setShowUnitLeadDashboard(false)}>
                   {t('returnToFieldOperations')}
