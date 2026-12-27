@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { shareText } from '@/lib/shareText';
 import { statusTone } from '@/lib/statusTone';
 import { ActionRow, SectionTitle, type CitizenAppContext } from './parts';
 import { statusLabel, toMapAddress } from './helpers';
@@ -20,16 +21,9 @@ export const HomeTab = ({ app }: { app: CitizenAppContext }) => {
 
   const shareCode = async () => {
     if (!home) return;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: t('citizenApp.myHome'), text: home.uac });
-      } catch {
-        // The person closed the share sheet
-      }
-      return;
-    }
-    await navigator.clipboard.writeText(home.uac);
-    toast({ title: t('citizenApp.codeCopied') });
+    const result = await shareText(t('citizenApp.myHome'), home.uac);
+    if (result === 'copied') toast({ title: t('citizenApp.codeCopied'), description: home.uac });
+    if (result === 'failed') toast({ variant: 'destructive', title: t('address:copyFailed'), description: home.uac });
   };
 
   return (

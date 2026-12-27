@@ -72,4 +72,59 @@ test.describe('Smoke: citizen app', () => {
     await expect(page.getByRole('link', { name: 'My ConEG' }).first()).toBeVisible();
     await expect(page.getByText('My Deliveries', { exact: true })).toHaveCount(0);
   });
+
+  const myHome = [{ id: 'home-1', person_id: 'person-1', address_kind: 'PRIMARY', status: 'CONFIRMED', scope: 'BUILDING', uac: 'GQ-BN-MAL-001A23-PB',
+    street: 'Calle A', city: 'Malabo', region: 'Bioko Norte', country: 'Equatorial Guinea', effective_from: '2026-01-01', effective_to: null, created_at: '2026-01-01T00:00:00Z' }];
+  const share = async (page: Page, options: { phone: boolean; sheet: 'opens' | 'closed' | 'refused'; copy?: boolean }) => {
+    await page.addInitScript(({ phone, sheet, copy }) => {
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (q) => (q === '(pointer: coarse)' ? { ...real(q), matches: phone } : real(q)) as MediaQueryList;
+      const log = window as unknown as { shared?: string; copied?: string };
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: { text: string }) => {
+        if (sheet !== 'opens') throw new DOMException('no', sheet === 'closed' ? 'AbortError' : 'NotAllowedError');
+        log.shared = data.text;
+      } });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => {
+        if (copy === false) throw new DOMException('no', 'NotAllowedError');
+        log.copied = text;
+      } } });
+      if (copy === false) document.execCommand = () => false;
+    }, options);
+    await signInAs(page, ['citizen'], { person: [{ id: 'person-1', auth_user_id: '00000000-0000-4000-8000-000000000001' }], citizen_address: myHome });
+    await page.goto('/citizen');
+    await page.getByRole('button', { name: 'Share code' }).click();
+    return () => page.evaluate(() => { const { shared, copied } = window as unknown as { shared?: string; copied?: string }; return { shared, copied }; });
+  };
+  const code = 'GQ-BN-MAL-001A23-PB';
+  const copiedNote = (page: Page) => page.getByText('Address code copied', { exact: true });
+
+  test('Share code copies the code on a computer and says so', async ({ page }) => {
+    const result = await share(page, { phone: false, sheet: 'refused' });
+    await expect(copiedNote(page)).toBeVisible();
+    expect((await result()).copied).toBe(code);
+  });
+
+  test('Share code opens the share sheet on a phone', async ({ page }) => {
+    const result = await share(page, { phone: true, sheet: 'opens' });
+    await expect.poll(async () => (await result()).shared).toBe(code);
+    expect((await result()).copied).toBeUndefined();
+  });
+
+  test('closing the share sheet copies nothing', async ({ page }) => {
+    const result = await share(page, { phone: true, sheet: 'closed' });
+    await page.waitForTimeout(500);
+    await expect(copiedNote(page)).toHaveCount(0);
+    expect(await result()).toEqual({});
+  });
+
+  test('when a phone refuses the share sheet, the code is copied', async ({ page }) => {
+    const result = await share(page, { phone: true, sheet: 'refused' });
+    await expect(copiedNote(page)).toBeVisible();
+    expect((await result()).copied).toBe(code);
+  });
+
+  test('when copying fails too, the button says so', async ({ page }) => {
+    await share(page, { phone: false, sheet: 'refused', copy: false });
+    await expect(page.getByText('Failed to copy to clipboard', { exact: true })).toBeVisible();
+  });
 });
