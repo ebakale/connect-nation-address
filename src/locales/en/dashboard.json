@@ -101,6 +101,12 @@
     "accessDeniedMessage": "You need supervisor or admin privileges to access unit management and officer profiles."
   },
   "unitManagement": {
+    "region": "Region",
+    "city": "City",
+    "noCity": "No city",
+    "cityRequired": "Choose the unit's city.",
+    "outsideArea": "That city is outside the area you supervise.",
+    "unitsWithoutCity": "These units have no city, so dispatchers cannot send them: {{units}}. Edit each one and choose its city.",
     "title": "Unit Management",
     "description": "Manage emergency units and officer assignments",
     "createNewUnit": "Create New Unit",

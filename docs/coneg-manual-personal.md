@@ -128,7 +128,7 @@ Cada servicio (policía, bomberos, ambulancias) tiene su supervisor, que supervi
 - **Refuerzos**: apruebe o deniegue las peticiones para enviar unidades de su servicio, aunque las pida otro servicio. Si no responde en 5 minutos, decide el jefe del centro. Revise también los refuerzos que el despachador envió sin esperar.
 - **Reabrir**: un incidente resuelto o cerrado se puede reabrir si hace falta seguir investigando.
 - **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
-- **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad.
+- **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad. Cada unidad necesita región y ciudad, dentro de su zona: el despachador solo ve las unidades de la ciudad del incidente.
 
 Un supervisor que también es despachador puede despachar. El jefe del centro dirige a los despachadores: ve las emergencias de los tres servicios sin los datos de quien llama, decide los refuerzos sin respuesta y gestiona las cuentas de los despachadores. Lo nombra el administrador del sistema.
 

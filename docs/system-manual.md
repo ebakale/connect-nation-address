@@ -724,7 +724,7 @@ The system provides a unified flow for all address-related requests:
 
 Police, fire brigade and ambulance units are dispatched from the same dispatch centre.
 
-- **Services**: every unit has a service (`emergency_units.service`: `police`, `fire` or `ambulance`) and a type of unit for that service (fire engine, rescue unit, water tanker, fire command; ambulance, advanced life support ambulance, rapid medical car). Units that existed before services were added are police units.
+- **Services**: every unit has a service (`emergency_units.service`: `police`, `fire` or `ambulance`) and a type of unit for that service (fire engine, rescue unit, water tanker, fire command; ambulance, advanced life support ambulance, rapid medical car). Units that existed before services were added are police units. Every new unit needs a city from the place list, within the area of the supervisor creating it; its region follows from the city. The database checks this (`check_unit_place()`).
 - **Suggested units**: when a dispatcher assigns units, the services the emergency calls for come first: fire brigade and ambulances for a fire or a rescue, ambulances for a medical call, ambulances and police for an accident, all three for a natural disaster, police otherwise. Any unit can still be sent.
 - **Crews**: field crews of every service use `police_operator` with their service in `user_roles.service`; supervisors likewise with `police_supervisor`.
 - **Who sees an incident**: dispatchers, and the services attending it (`emergency_incidents.services`, worked out from the type and the units sent). The database applies this, not only the screens.

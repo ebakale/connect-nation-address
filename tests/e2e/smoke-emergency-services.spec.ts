@@ -107,3 +107,39 @@ test('a responder marks dangers and keeps notes within the service unless shared
   await page.goto('/field');
   await expect(page.getByText('⚠ Gas or chemicals').first()).toBeVisible();
 });
+
+test('a unit needs a city, within the area of whoever creates it', async ({ page }) => {
+  const units = [
+    { id: 'u1', unit_code: 'AL-01', unit_name: 'Alpha', unit_type: 'patrol', status: 'available', service: 'police', coverage_city: 'Bata', coverage_region: 'Litoral', emergency_unit_members: [] },
+    { id: 'u2', unit_code: 'NO-02', unit_name: 'Lost', unit_type: 'patrol', status: 'available', service: 'police', coverage_city: null, coverage_region: null, emergency_unit_members: [] },
+  ];
+  await signInAs(page, ['police_supervisor'], { emergency_units: units },
+    { scopes: { police_supervisor: [{ scope_type: 'region', scope_value: 'Litoral' }] } });
+  const created = calls(page, 'rest/v1/emergency_units');
+  await page.goto('/units-profiles?tab=units');
+  await expect(page.getByRole('alert').filter({ hasText: 'NO-02' })).toContainText('no city');
+  await expect(page.getByText('Bata, Litoral')).toBeVisible();
+
+  await page.getByRole('button', { name: /Create/ }).first().click();
+  const form = page.getByRole('dialog');
+  await form.getByLabel('Unit Name').fill('Engine');
+  await form.getByLabel('Unit Code').fill('B-9');
+  await expect(form.getByRole('combobox', { name: 'Region' })).toHaveText('Litoral');
+  await expect(form.getByRole('button', { name: /^Create/ })).toBeDisabled();
+  await form.getByRole('combobox', { name: 'City' }).click();
+  await expect(page.getByRole('option')).toHaveText(['Bata', 'Mbini', 'Kogo', 'Acalayong']);
+  await page.getByRole('option', { name: 'Mbini' }).click();
+  await form.getByRole('button', { name: /^Create/ }).click();
+  await expect.poll(() => created.length).toBe(1);
+  expect(created[0]).toMatchObject({ unit_code: 'B-9', coverage_region: 'Litoral', coverage_city: 'Mbini' });
+});
+
+test('a city supervisor creates units in their own city', async ({ page }) => {
+  await signInAs(page, ['police_supervisor'], { emergency_units: [] },
+    { scopes: { police_supervisor: [{ scope_type: 'city', scope_value: 'Malabo' }] } });
+  await page.goto('/units-profiles?tab=units');
+  await page.getByRole('button', { name: /Create/ }).first().click();
+  const city = page.getByRole('dialog').getByRole('combobox', { name: 'City' });
+  await expect(city).toHaveText('Malabo');
+  await expect(city).toBeDisabled();
+});

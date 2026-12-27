@@ -246,6 +246,12 @@
   "myAddressRequests": "Mis Solicitudes de Dirección",
   "myAddressRequestsDesc": "Ver el estado de tus solicitudes de dirección enviadas",
   "unitManagement": {
+    "region": "Región",
+    "city": "Ciudad",
+    "noCity": "Sin ciudad",
+    "cityRequired": "Elija la ciudad de la unidad.",
+    "outsideArea": "Esa ciudad está fuera de la zona que usted supervisa.",
+    "unitsWithoutCity": "Estas unidades no tienen ciudad y los despachadores no pueden enviarlas: {{units}}. Edítelas y elija su ciudad.",
     "unitMembers": "Miembros de la unidad",
     "chooseAnOfficer": "Elija un agente",
     "assignOfficerTo": "Asignar un agente a {{unitCode}}",

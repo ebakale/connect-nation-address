@@ -246,6 +246,12 @@
   "myAddressRequests": "Mes Demandes d'Adresse",
   "myAddressRequestsDesc": "Voir le statut de vos demandes d'adresse soumises",
   "unitManagement": {
+    "region": "Région",
+    "city": "Ville",
+    "noCity": "Sans ville",
+    "cityRequired": "Choisissez la ville de l'unité.",
+    "outsideArea": "Cette ville est en dehors de la zone que vous supervisez.",
+    "unitsWithoutCity": "Ces unités n'ont pas de ville et les régulateurs ne peuvent pas les envoyer : {{units}}. Modifiez-les et choisissez leur ville.",
     "unitMembers": "Membres de l'unité",
     "chooseAnOfficer": "Choisissez un agent",
     "assignOfficerTo": "Affecter un agent à {{unitCode}}",

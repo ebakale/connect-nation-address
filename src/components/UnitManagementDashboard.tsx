@@ -14,6 +14,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { serviceOf, unitTypeKey } from '@/lib/emergencyServices';
 import { UnitServiceFields } from '@/components/emergency/UnitServiceFields';
+import { UnitPlaceFields } from '@/components/emergency/UnitPlaceFields';
+import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from 'react-i18next';
 import { POLICE_ROLES, cityOfRoles, scopesFromRows } from '@/lib/roleArea';
 import { 
@@ -28,6 +30,8 @@ interface EmergencyUnit {
   unit_name: string;
   unit_type: string;
   service?: string | null;
+  coverage_city?: string | null;
+  coverage_region?: string | null;
   status: string;
   radio_frequency?: string | null;
   vehicle_id?: string | null;
@@ -71,6 +75,7 @@ interface UnitManagementDashboardProps {
 export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = ({ onClose }) => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { isAdmin, rolesReady } = useUserRole();
   const { t } = useTranslation(['dashboard', 'common']);
   const [units, setUnits] = useState<UnitWithMembers[]>([]);
   const [availableOfficers, setAvailableOfficers] = useState<Officer[]>([]);
@@ -86,6 +91,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     unit_name: '',
     unit_type: 'patrol',
     service: 'police',
+    coverage_region: '',
+    coverage_city: '',
     radio_frequency: '',
     vehicle_id: ''
   });
@@ -101,14 +108,28 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
     unit_name: '',
     unit_type: 'patrol',
     service: 'police',
+    coverage_region: '',
+    coverage_city: '',
     radio_frequency: '',
     vehicle_id: ''
   });
 
   useEffect(() => {
-    fetchUnits();
+    if (rolesReady) fetchUnits();
+  }, [rolesReady, isAdmin]);
+  useEffect(() => {
     fetchAvailableOfficers();
   }, []);
+
+  // Why the database refused a unit's place, or the general message
+  const placeError = (error: unknown, fallback: string) => {
+    const message = (error as { message?: string } | null)?.message ?? '';
+    if (message.includes('UNIT_CITY_REQUIRED')) return t('unitManagement.cityRequired');
+    if (message.includes('UNIT_OUTSIDE_AREA')) return t('unitManagement.outsideArea');
+    return fallback;
+  };
+  const isComplete = (u: { unit_code: string; unit_name: string; coverage_city: string }) =>
+    !!(u.unit_code.trim() && u.unit_name.trim() && u.coverage_city);
 
   const fetchUnits = async () => {
     try {
@@ -147,8 +168,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
         `)
         .order('unit_code');
 
-      // Filter by user's assigned city if they have one
-      if (userCity) {
+      // Filter by user's assigned city if they have one; system admins see every unit
+      if (userCity && !isAdmin) {
         query = query.eq('coverage_city', userCity);
       }
 
@@ -189,20 +210,6 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
   const createUnit = async () => {
     try {
       if (!user) throw new Error('You must be signed in');
-      // Get current user's city scope to assign to new unit
-      const { data: roleData, error: roleError } = await supabase
-        .from('user_roles')
-        .select(`
-          role,
-          user_role_metadata!fk_user_role_metadata_user_role(scope_type, scope_value)
-        `)
-        .eq('user_id', user.id);
-
-      if (roleError) throw roleError;
-
-      // The city of the person's police roles, not of their other roles (src/lib/roleArea.ts)
-      const userCity = cityOfRoles(scopesFromRows(roleData), POLICE_ROLES);
-
       const { data, error } = await supabase
         .from('emergency_units')
         .insert({
@@ -212,7 +219,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           service: newUnit.service,
           radio_frequency: newUnit.radio_frequency || null,
           vehicle_id: newUnit.vehicle_id || null,
-          coverage_city: userCity, // Set coverage city based on supervisor's scope
+          coverage_region: newUnit.coverage_region,
+          coverage_city: newUnit.coverage_city,
           status: 'available'
         })
         .select()
@@ -227,19 +235,21 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
         unit_name: '',
         unit_type: 'patrol',
         service: 'police',
+        coverage_region: '',
+        coverage_city: '',
         radio_frequency: '',
         vehicle_id: ''
       });
 
       toast({
         title: i18n.t('common:notices.doneTitle'),
-        description: userCity ? i18n.t('common:notices.unitCreatedIn', { code: newUnit.unit_code, city: userCity }) : i18n.t('common:notices.unitCreated', { code: newUnit.unit_code })
+        description: i18n.t('common:notices.unitCreatedIn', { code: newUnit.unit_code, city: newUnit.coverage_city })
       });
     } catch (error) {
       console.error('Error creating unit:', error);
       toast({
         title: t('unitManagement.error'),
-        description: t('unitManagement.failedToCreateUnit'),
+        description: placeError(error, t('unitManagement.failedToCreateUnit')),
         variant: "destructive"
       });
     }
@@ -349,6 +359,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           unit_name: editUnit.unit_name,
           unit_type: editUnit.unit_type,
           service: editUnit.service,
+          coverage_region: editUnit.coverage_region,
+          coverage_city: editUnit.coverage_city,
           radio_frequency: editUnit.radio_frequency || null,
           vehicle_id: editUnit.vehicle_id || null
         })
@@ -368,7 +380,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
       console.error('Error updating unit:', error);
       toast({
         title: t('unitManagement.error'),
-        description: t('unitManagement.failedToUpdateUnit'),
+        description: placeError(error, t('unitManagement.failedToUpdateUnit')),
         variant: "destructive"
       });
     }
@@ -381,6 +393,8 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
       unit_name: unit.unit_name,
       unit_type: unit.unit_type,
       service: serviceOf(unit),
+      coverage_region: unit.coverage_region || '',
+      coverage_city: unit.coverage_city || '',
       radio_frequency: unit.radio_frequency || '',
       vehicle_id: unit.vehicle_id || ''
     });
@@ -496,7 +510,12 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
               <UnitServiceFields
                 idPrefix="create"
                 value={newUnit}
-                onChange={(next) => setNewUnit({ ...newUnit, ...next })}
+                onChange={(next) => setNewUnit((unit) => ({ ...unit, ...next }))}
+              />
+              <UnitPlaceFields
+                idPrefix="create"
+                value={newUnit}
+                onChange={(next) => setNewUnit((unit) => ({ ...unit, ...next }))}
               />
               <div className="space-y-2">
                 <Label htmlFor="vehicle_id">{t('unitManagement.vehicleId')}</Label>
@@ -519,7 +538,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
             </div>
             <div className="flex justify-end gap-2 mt-4">
               <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>{t('unitManagement.cancel')}</Button>
-              <Button onClick={createUnit}>{t('unitManagement.create')}</Button>
+              <Button onClick={createUnit} disabled={!isComplete(newUnit)}>{t('unitManagement.create')}</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -553,7 +572,12 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
               <UnitServiceFields
                 idPrefix="edit"
                 value={editUnit}
-                onChange={(next) => setEditUnit({ ...editUnit, ...next })}
+                onChange={(next) => setEditUnit((unit) => ({ ...unit, ...next }))}
+              />
+              <UnitPlaceFields
+                idPrefix="edit"
+                value={editUnit}
+                onChange={(next) => setEditUnit((unit) => ({ ...unit, ...next }))}
               />
               <div className="space-y-2">
                 <Label htmlFor="edit_vehicle_id">{t('unitManagement.vehicleId')}</Label>
@@ -576,7 +600,7 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
             </div>
             <div className="flex justify-end gap-2 mt-4">
               <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>{t('unitManagement.cancel')}</Button>
-              <Button onClick={updateUnit}>{t('unitManagement.saveChanges')}</Button>
+              <Button onClick={updateUnit} disabled={!isComplete(editUnit)}>{t('unitManagement.saveChanges')}</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -648,6 +672,11 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
+          {units.some((u) => !u.coverage_city) && (
+            <p role="alert" className="mx-4 mb-4 rounded-md border border-destructive/40 p-3 text-sm text-destructive">
+              {t('unitManagement.unitsWithoutCity', { units: units.filter((u) => !u.coverage_city).map((u) => u.unit_code).join(', ') })}
+            </p>
+          )}
           <div className="divide-y">
             {units.map((unit) => {
               const isExpanded = expandedUnits.has(unit.id);
@@ -670,6 +699,12 @@ export const UnitManagementDashboard: React.FC<UnitManagementDashboardProps> = (
                             <div className={`w-2 h-2 rounded-full ${getStatusColor(unit.status)}`} />
                           </div>
                           <p className="text-sm text-muted-foreground">{unit.unit_name}</p>
+                          <p className={`flex items-center gap-1 text-xs ${unit.coverage_city ? 'text-muted-foreground' : 'text-destructive'}`}>
+                            <MapPin className="h-3 w-3" />
+                            {unit.coverage_city
+                              ? [unit.coverage_city, unit.coverage_region].filter(Boolean).join(', ')
+                              : t('unitManagement.noCity')}
+                          </p>
                         </div>
                       </div>
                       
