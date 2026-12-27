@@ -116,6 +116,8 @@ Quien trabaja en el campo atiende los incidentes asignados a su unidad desde **M
 4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique a qué servicio pide ayuda, qué necesita y la urgencia. Decide el supervisor del servicio que envía la unidad.
 5. Al terminar, pulse **Marcar Completo** con una nota de cierre. Desde entonces ya no verá el nombre ni el teléfono de quien avisó.
 
+**Botón EMERGENCIA.** Solo si está en peligro. Está arriba en **Mi unidad** y en el modo de campo. Púlselo dos veces: se abre un incidente urgente con su posición y se avisa a los despachadores de turno, al supervisor de su servicio y al jefe del centro. Está avisado solo si lee «ALERTA ENVIADA»; si lee que no se envió, o que no hay nadie de turno, llame por radio o teléfono. Necesita conexión.
+
 Active la ubicación del teléfono: el centro de despacho ve dónde está su unidad. El jefe de unidad tiene además las herramientas de mando de su unidad (miembros, mensajes, estado).
 
 ## Emergencias: supervisor de servicio y jefe del centro

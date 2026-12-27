@@ -242,54 +242,18 @@ serve(async (req) => {
     const incidentCity: string | null = uacResult.addressData?.city || (isPhoneCall && typeof body.city === 'string' && body.city.trim() ? body.city.trim() : null);
     const incidentRegion: string | null = uacResult.addressData?.region || (isPhoneCall && typeof body.region === 'string' && body.region.trim() ? body.region.trim() : null);
     
-    // The call-taker keeps a phone call; app reports go to an available dispatcher in the city
+    // The call-taker keeps a phone call. An app report goes to the dispatcher on
+    // duty who covers the place and has the fewest open cases (pick_dispatcher,
+    // migration 20270110120000); with nobody on duty it stays unassigned and
+    // every dispatcher of the city sees it.
     let assignedDispatcherId: string | null = callTakerId;
-    if (!isPhoneCall) try {
-      const dispatchCity = incidentCity || 'Bata';
-      
-      const { data: cityDispatchers } = await supabase
-        .from('user_roles')
-        .select(`
-          user_id,
-          user_role_metadata!fk_user_role_metadata_user_role(scope_value),
-          profiles(full_name)
-        `)
-        .eq('role', 'police_dispatcher');
-
-      if (cityDispatchers && cityDispatchers.length > 0) {
-        const dispatcherCounts = await Promise.all(
-          cityDispatchers
-            .filter(d => d.user_role_metadata?.some(m => m.scope_value?.toLowerCase() === dispatchCity.toLowerCase()))
-            .map(async (dispatcher) => {
-              const { count } = await supabase
-                .from('emergency_incidents')
-                .select('*', { count: 'exact', head: true })
-                .eq('assigned_operator_id', dispatcher.user_id)
-                .in('status', ['reported', 'dispatched', 'responding', 'on_scene']);
-
-              const profiles = (dispatcher as any).profiles;
-              const fullName = Array.isArray(profiles) ? profiles[0]?.full_name : profiles?.full_name;
-              
-              return {
-                user_id: dispatcher.user_id,
-                count: count || 0,
-                name: fullName
-              };
-            })
-        );
-
-        if (dispatcherCounts.length > 0) {
-          const selectedDispatcher = dispatcherCounts.reduce((prev, current) => 
-            current.count < prev.count ? current : prev
-          );
-          assignedDispatcherId = selectedDispatcher.user_id;
-          console.log(`Auto-assigned incident to dispatcher: ${selectedDispatcher.name} (${selectedDispatcher.count} active incidents)`);
-        }
-      }
-    } catch (error) {
-      console.warn('Failed to auto-assign dispatcher:', error);
+    if (!isPhoneCall) {
+      const { data: pickedId, error: pickError } = await supabase
+        .rpc('pick_dispatcher', { p_city: incidentCity, p_region: incidentRegion });
+      if (pickError) console.error('Could not choose a dispatcher:', pickError);
+      assignedDispatcherId = pickedId ?? null;
     }
-    
+
     // Store sensitive data ONLY in encrypted fields — no plaintext duplicates
     const { data: incident, error: incidentError } = await supabase
       .from('emergency_incidents')

@@ -124,6 +124,8 @@ El despachador asigna la unidad; los cambios de estado en el campo los hace la u
 
 **En el campo.** Los miembros de la unidad ven sus incidentes en «Mi unidad» y en el modo campo del teléfono. Actualizan el estado (en camino, en el lugar, resuelto), añaden notas (solo para su servicio o compartidas) y piden refuerzos si hace falta. Las pruebas son solo de la policía.
 
+**Agente en peligro.** El botón EMERGENCIA de la unidad abre un incidente urgente con la posición del agente y avisa a los despachadores de turno, al supervisor de su servicio y al jefe del centro. El aviso se queda en sus pantallas, con un sonido. Necesita conexión: sin ella, el botón dice que la alerta no se envió.
+
 **Refuerzos.** La unidad elige a qué servicio pide ayuda y decide el supervisor del servicio que envía la unidad. Si hay vidas en peligro, el despachador la envía de inmediato y el supervisor lo revisa después. Si nadie responde en 5 minutos, decide el jefe del centro.
 
 **Centro de despacho.** El jefe del centro ve en una sola página lo que espera unidad, las ciudades sin despachador de turno, los casos de cada despachador, los tiempos del centro y quién abrió los datos de una llamada. Puede pasar casos de un despachador a otro y enviarles mensajes; no envía unidades ni cambia estados.

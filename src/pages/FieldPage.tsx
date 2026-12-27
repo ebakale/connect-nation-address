@@ -22,6 +22,7 @@ import { useFieldWork, type NewFieldAction } from '@/hooks/useFieldWork';
 import { isDone, type FieldItem, type FieldKind } from '@/lib/fieldQueue';
 import { cn } from '@/lib/utils';
 import { useMapWindow } from '@/hooks/useMapWindow';
+import { OfficerAlertButton } from '@/components/OfficerAlertButton';
 
 type Sheet =
   | { type: 'delivered'; item: FieldItem }
@@ -75,6 +76,8 @@ const FieldPage = () => {
         waiting={field.waiting.length}
         savedAt={field.savedAt}
       />
+
+      {roles.includes('police_operator') && <div className="px-4 pt-4"><OfficerAlertButton /></div>}
 
       {tab === 'me' ? (
         <main className="flex-1 space-y-4 px-4 py-5">

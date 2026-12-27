@@ -2046,5 +2046,20 @@
     "undoTitle": "¿Deshacer la fusión de {{number}}?",
     "undoText": "El aviso se reabre como estaba, con sus unidades, y quien lo comunicó deja de recibir las novedades del incidente principal.",
     "undone": "{{number}} vuelve a ser un aviso separado"
+  },
+  "officerAlert": {
+    "send": "EMERGENCIA",
+    "confirm": "Pulse otra vez para enviar",
+    "sending": "Enviando…",
+    "hint": "Solo si está en peligro.",
+    "sent": "ALERTA ENVIADA · {{number}}",
+    "told_one": "Se ha avisado a {{count}} persona.",
+    "told_other": "Se ha avisado a {{count}} personas.",
+    "noPosition": "No se pudo leer su posición: diga por radio dónde está.",
+    "nobody": "No hay ningún despachador de turno. Llame también por radio o teléfono.",
+    "failed": "LA ALERTA NO SE ENVIÓ",
+    "failedHint": "Llame ya por radio o teléfono y vuelva a intentarlo.",
+    "title": "AGENTE EN PELIGRO",
+    "open": "Abrir"
   }
 }

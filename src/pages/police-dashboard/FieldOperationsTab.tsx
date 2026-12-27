@@ -5,6 +5,7 @@ import { TabsContent } from '@/components/ui/tabs';
 import { Radio } from 'lucide-react';
 import { UnitFieldDashboard } from '@/components/UnitFieldDashboard';
 import { UnitLeadDashboard } from '@/components/UnitLeadDashboard';
+import { OfficerAlertButton } from '@/components/OfficerAlertButton';
 import { UnitLeadActions } from '@/components/UnitLeadActions';
 import type { PoliceDashboardContext } from './usePoliceDashboard';
 
@@ -24,6 +25,8 @@ export const FieldOperationsTab = ({ police }: { police: PoliceDashboardContext 
   } = police;
   return (
     <TabsContent value="field" className="space-y-4">
+      {/* Always in sight, whatever the officer has open */}
+      <OfficerAlertButton />
       <div className="flex items-center gap-3 flex-wrap">
         <Badge variant="outline" className="flex items-center gap-2">
           <Radio className="h-3 w-3" />

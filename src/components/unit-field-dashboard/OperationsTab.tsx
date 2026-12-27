@@ -4,7 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { MapPin, Users, Car, AlertCircle, History, Settings, LogIn, LogOut, Navigation2, Camera } from 'lucide-react';
+import { MapPin, Users, Car, History, Settings, LogIn, LogOut, Navigation2, Camera } from 'lucide-react';
 import { RequestBackupDialog } from '../RequestBackupDialog';
 import { RequestResourcesDialog } from '../RequestResourcesDialog';
 import type { UnitFieldDashboardContext } from './useUnitFieldDashboard';
@@ -13,7 +13,6 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
   const {
     currentLocation,
     currentUAC,
-    emergencyMode,
     handleEvidenceUpload,
     isUpdatingLocation,
     setCurrentLocation,
@@ -23,7 +22,6 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
     showHistory,
     t,
     toggleShift,
-    triggerEmergency,
     unitInfo,
     unitStatus,
     updateLocationWithGPS,
@@ -40,8 +38,8 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Shift and Emergency Controls */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Shift */}
+          <div className="grid gap-3">
             <Button 
               variant={shiftStatus === 'on_duty' ? 'destructive' : 'default'}
               onClick={toggleShift}
@@ -60,15 +58,6 @@ export const OperationsTab = ({ field }: { field: UnitFieldDashboardContext }) =
               )}
             </Button>
 
-            <Button 
-              variant="destructive"
-              onClick={triggerEmergency}
-              disabled={emergencyMode}
-              className="flex items-center gap-2"
-            >
-              <AlertCircle className="h-4 w-4" />
-              {t('fieldDashboard.emergencyButton')}
-            </Button>
           </div>
 
           {/* Unit Status */}

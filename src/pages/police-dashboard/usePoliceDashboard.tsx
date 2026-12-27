@@ -63,6 +63,9 @@ export const usePoliceDashboard = () => {
   const [userCity, setUserCity] = useState<string | null>(null);
   // A supervisor's own city or region; undefined until it has loaded, null without one
   const [supervisedArea, setSupervisedArea] = useState<RoleScope | null | undefined>(undefined);
+  // The same for a dispatcher, who may cover a region or the whole country instead of a city
+  const [dispatchArea, setDispatchArea] = useState<RoleScope | null | undefined>(undefined);
+  const dispatchCities = isPoliceDispatcher && !isAdmin ? citiesInArea(dispatchArea) : null;
   // The towns a supervisor answers for; null: no limit, or not a supervisor
   const supervisedCities = isPoliceSupervisor && !isAdmin && !isNationalSupervisor ? citiesInArea(supervisedArea) : null;
   // A centre manager without an area leads the whole centre, as the database has it (manages_centre_place)
@@ -190,6 +193,7 @@ export const usePoliceDashboard = () => {
       const scopes = scopesFromRows(roleData);
       setUserCity(cityOfRoles(scopes, POLICE_ROLES));
       setSupervisedArea(areaOfRoles(scopes, ['police_supervisor']));
+      setDispatchArea(areaOfRoles(scopes, ['police_dispatcher']));
     } catch (error) {
       console.error('Error fetching user unit and city:', error);
     }
@@ -259,6 +263,9 @@ export const usePoliceDashboard = () => {
         query = user?.id
           ? query.or(`city.eq."${userCity.replace(/"/g, '')}",assigned_operator_id.eq.${user.id}`)
           : query.eq('city', userCity);
+      } else if (dispatchCities && user?.id) {
+        // A dispatcher of a region: its towns, reports without a town, and their own cases
+        query = query.or(`city.in.(${dispatchCities.map((c) => `"${c}"`).join(',')}),city.is.null,assigned_operator_id.eq.${user.id}`);
       } else if (supervisedCities && !isPoliceDispatcher) {
         // A supervisor of a region
         query = query.in('city', supervisedCities);
@@ -281,9 +288,9 @@ export const usePoliceDashboard = () => {
           return true;
         }
         
-        // Dispatchers: see incidents assigned to them or any unassigned incidents
+        // Dispatchers: incidents assigned to them, any unassigned, and colleagues in danger
         if (isPoliceDispatcher) {
-          return incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
+          return incident.is_officer_down || incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
         }
         
         // Operators: only incidents assigned to their units
@@ -521,13 +528,13 @@ export const usePoliceDashboard = () => {
 
   // Fetch incidents when user city or unit coverage changes
   useEffect(() => {
-    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || supervisedArea || seesWholeCountry) {
+    if (userCity || userUnit?.coverage_city || (userUnits && userUnits.length > 0) || supervisedArea || seesWholeCountry || (isPoliceDispatcher && dispatchArea !== undefined)) {
       fetchIncidents();
       fetchResolvedIncidents();
       fetchAreaIncidents();
       fetchUnitIncidents();
     }
-  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, supervisedArea, seesWholeCountry]);
+  }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, supervisedArea, seesWholeCountry, isPoliceDispatcher, dispatchArea]);
 
   // The subscription below lives as long as the page: it must call the current
   // functions, not those of the first render, which did not know the area yet

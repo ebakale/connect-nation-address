@@ -2041,5 +2041,20 @@
     "undoTitle": "Undo the merge of {{number}}?",
     "undoText": "The report reopens as it was, with its units, and its reporter no longer gets the main incident's updates.",
     "undone": "{{number}} is a separate report again"
+  },
+  "officerAlert": {
+    "send": "EMERGENCY",
+    "confirm": "Press again to send",
+    "sending": "Sending…",
+    "hint": "Only if you are in danger.",
+    "sent": "ALERT SENT · {{number}}",
+    "told_one": "{{count}} person has been told.",
+    "told_other": "{{count}} people have been told.",
+    "noPosition": "Your position could not be read: say where you are by radio.",
+    "nobody": "No dispatcher is on duty. Call by radio or phone as well.",
+    "failed": "THE ALERT WAS NOT SENT",
+    "failedHint": "Call by radio or phone now, and try again.",
+    "title": "OFFICER IN DANGER",
+    "open": "Open"
   }
 }

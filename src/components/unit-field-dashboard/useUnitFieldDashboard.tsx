@@ -30,7 +30,6 @@ export const useUnitFieldDashboard = ({
   const [unitMembers, setUnitMembers] = useState<any[]>([]);
   const [unitStatus, setUnitStatus] = useState<string>('available');
   const [shiftStatus, setShiftStatus] = useState<'on_duty' | 'off_duty' | 'break'>('off_duty');
-  const [emergencyMode, setEmergencyMode] = useState(false);
   const [incidentHistory, setIncidentHistory] = useState<IncidentAssignment[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [gpsEnabled, setGpsEnabled] = useState(false);
@@ -264,40 +263,6 @@ export const useUnitFieldDashboard = ({
       console.error('Error updating shift:', error);
       toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.shiftFailed'), variant: 'destructive' });
     }
-  };
-
-  const triggerEmergency = async () => {
-    setEmergencyMode(true);
-    
-    try {
-      // Send emergency alert
-      await supabase.functions.invoke('notify-emergency-operators', {
-        body: {
-          type: 'officer_emergency',
-          unit_code: unitInfo?.unit_code,
-          officer_id: user?.id,
-          location: unitInfo?.current_location,
-          coordinates: {
-            latitude: unitInfo?.location_latitude,
-            longitude: unitInfo?.location_longitude
-          }
-        }
-      });
-
-      toast({ 
-        title: i18n.t('common:notices.alertSentTitle'), 
-        description: i18n.t('common:notices.alertSent'), 
-        variant: 'destructive' 
-      });
-    } catch (error) {
-      console.error('Error sending emergency alert:', error);
-      toast({ title: i18n.t('common:notices.errorTitle'), description: i18n.t('common:notices.alertFailed'), variant: 'destructive' });
-    }
-
-    // Auto-disable after 30 seconds unless manually disabled
-    setTimeout(() => {
-      if (emergencyMode) setEmergencyMode(false);
-    }, 30000);
   };
 
   const updateUnitLocationCoordinates = async (latitude: number, longitude: number) => {
@@ -942,8 +907,6 @@ export const useUnitFieldDashboard = ({
     setUnitStatus,
     shiftStatus,
     setShiftStatus,
-    emergencyMode,
-    setEmergencyMode,
     incidentHistory,
     setIncidentHistory,
     showHistory,
@@ -974,7 +937,6 @@ export const useUnitFieldDashboard = ({
     checkBatteryStatus,
     updateUnitStatus,
     toggleShift,
-    triggerEmergency,
     updateUnitLocationCoordinates,
     sendQuickMessage,
     sendRadioCode,

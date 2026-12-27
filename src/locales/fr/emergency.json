@@ -1874,5 +1874,20 @@
     "undoTitle": "Annuler la fusion de {{number}} ?",
     "undoText": "Le signalement est rouvert tel qu'il était, avec ses unités, et la personne qui l'a signalé ne reçoit plus les nouvelles de l'incident principal.",
     "undone": "{{number}} est de nouveau un signalement distinct"
+  },
+  "officerAlert": {
+    "send": "URGENCE",
+    "confirm": "Appuyez encore pour envoyer",
+    "sending": "Envoi…",
+    "hint": "Seulement si vous êtes en danger.",
+    "sent": "ALERTE ENVOYÉE · {{number}}",
+    "told_one": "{{count}} personne a été prévenue.",
+    "told_other": "{{count}} personnes ont été prévenues.",
+    "noPosition": "Votre position n'a pas pu être lue : dites par radio où vous êtes.",
+    "nobody": "Aucun répartiteur n'est en service. Appelez aussi par radio ou téléphone.",
+    "failed": "L'ALERTE N'A PAS ÉTÉ ENVOYÉE",
+    "failedHint": "Appelez tout de suite par radio ou téléphone, puis réessayez.",
+    "title": "AGENT EN DANGER",
+    "open": "Ouvrir"
   }
 }

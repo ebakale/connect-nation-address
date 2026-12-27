@@ -5138,6 +5138,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Tables"]["emergency_operator_sessions"]["Row"][]
       }
+      officer_alert: {
+        Args: { p_latitude?: number | null; p_longitude?: number | null; p_title?: string | null }
+        Returns: { incident_number: string; notified: number; dispatchers_on_duty: number }[]
+      }
       end_duty: { Args: Record<PropertyKey, never>; Returns: undefined }
       centre_dispatchers: {
         Args: Record<PropertyKey, never>

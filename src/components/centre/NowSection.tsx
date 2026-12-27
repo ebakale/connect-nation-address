@@ -106,7 +106,7 @@ export const NowSection = ({ police, cities }: { police: PoliceDashboardContext;
                     <li key={i.id}>
                       <button type="button" onClick={() => detail.open(i.id)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-muted/50">
                         <span className="min-w-0">
-                          <span className="block font-medium">{i.incident_number} · P{i.priority_level}</span>
+                          <span className="block font-medium">{i.incident_number} · P{i.priority_level}{(i as { is_officer_down?: boolean }).is_officer_down && <Badge variant="destructive" className="ml-2">{t('officerAlert.title')}</Badge>}</span>
                           <span className="block text-xs text-muted-foreground">
                             {[i.city ?? t('centre.noCity'), dispatcher?.full_name ?? t('centre.dispatchers.nobody')].join(' · ')}
                           </span>

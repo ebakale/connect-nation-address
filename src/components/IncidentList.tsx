@@ -32,6 +32,7 @@ interface EmergencyIncident {
   dispatcher_notes?: string | null;
   services?: string[] | null;
   hazards?: string[] | null;
+  is_officer_down?: boolean | null;
   language_code?: string | null;
   reporter_id?: string | null;
   /** Set when this report was merged into another incident */
@@ -260,6 +261,8 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
     if (priorityFilter !== 'all' && incident.priority_level.toString() !== priorityFilter) return false;
     return true;
   }).sort((a, b) => {
+    // A colleague in danger comes before everything
+    if (!!a.is_officer_down !== !!b.is_officer_down) return a.is_officer_down ? -1 : 1;
     // First, prioritize incidents with no units dispatched
     const aHasUnits = a.assigned_units && a.assigned_units.length > 0;
     const bHasUnits = b.assigned_units && b.assigned_units.length > 0;
@@ -408,6 +411,9 @@ const IncidentList = ({ incidents, onSelectIncident, selectedIncident, onUpdate,
                 <Badge className={getStatusColor(incident.status)} variant="outline">
                   {t(`emergency:statusLabels.${incident.status}`, { defaultValue: incident.status.replace(/_/g, ' ').toUpperCase() })}
                 </Badge>
+                {!isResolved && incident.is_officer_down && (
+                  <Badge variant="destructive" className="whitespace-nowrap">{t('emergency:officerAlert.title')}</Badge>
+                )}
                 {!isResolved && (incident.hazards ?? []).map((h) => (
                   <Badge key={h} variant="destructive" className="whitespace-nowrap">{t(`emergency:responseServices.hazardNames.${h}`)}</Badge>
                 ))}

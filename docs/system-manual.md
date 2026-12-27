@@ -737,6 +737,7 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Command at the scene**: fire brigade for fires and rescues, and for accidents with fire or people trapped; police for crimes and other accidents. Medical decisions always belong to the medical crew.
 - **Backup**: decided by the supervisor of the service that sends the unit; after 5 minutes without an answer it passes to the centre manager (`escalate_unanswered_backup()`, every minute with `pg_cron`).
 - **Shifts**: staff pages give a sign of life every minute (`duty_heartbeat()`); signing out ends the shift (`end_duty()`). After 5 minutes without one, a person counts as off duty. A new report goes to the dispatcher on duty who covers the city and has the fewest open cases (`pick_dispatcher()`); with nobody on duty it stays unassigned and every dispatcher of the city sees it.
+- **Emergency button** (`officer_alert()`): field staff press it twice; it opens a priority 1 incident (`is_officer_down`) at their position, or the unit's last one, and tells the dispatchers on duty who cover the place (all who cover it when none is on duty), the supervisors of their service and the centre manager. Pressed again within 30 minutes, it updates the same incident. Warnings reach open screens only: there are no push notifications.
 - **Dispatch time**: `dispatched_at` is the time of the first unit sent and does not change when units change later (`keep_dispatch_time()`).
 
 #### Several Reports of One Emergency (Merging)

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck, Package, MapPin, Shield, AlertTriangle, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -10,6 +11,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDistanceToNow } from 'date-fns';
 import { toast } from 'sonner';
+import i18n from '@/i18n/config';
+import { generateAlertTone } from '@/utils/notificationSounds';
+
+// Kept while the app is open: each page has its own bell, and one warning is enough
+const warned = new Set<string>();
 
 interface Notification {
   id: string;
@@ -19,6 +25,7 @@ interface Notification {
   read: boolean;
   created_at: string;
   priority_level: number;
+  incident_id?: string | null;
   metadata?: any;
 }
 
@@ -28,7 +35,7 @@ const categoryConfig: Record<string, { icon: React.ComponentType<any>; label: st
   address: { icon: MapPin, label: 'Address Updates', types: ['address_update', 'address_approved', 'address_rejected', 'request_status'] },
   verification: { icon: Shield, label: 'Verification', types: ['verification_update', 'verification_approved', 'verification_rejected', 'residency_update'] },
   delivery: { icon: Package, label: 'Deliveries', types: ['delivery_update', 'delivery_status', 'pickup_ready'] },
-  emergency: { icon: AlertTriangle, label: 'Emergency', types: ['emergency', 'backup_request', 'backup_response', 'backup_approved', 'backup_denied', 'backup_sent_for_review', 'incident_update', 'incident_assigned', 'centre_message'] },
+  emergency: { icon: AlertTriangle, label: 'Emergency', types: ['emergency', 'backup_request', 'backup_response', 'backup_approved', 'backup_denied', 'backup_sent_for_review', 'incident_update', 'incident_assigned', 'centre_message', 'officer_down'] },
 };
 
 function getCategoryForType(type: string): string {
@@ -47,12 +54,31 @@ function getNotificationIcon(type: string) {
 export function NotificationCenter() {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [open, setOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<NotificationCategory>('all');
   const [loading, setLoading] = useState(false);
 
   const unreadCount = notifications.filter(n => !n.read).length;
+
+  // A colleague in danger: stays on the screen, with a sound, until someone acts
+  const warnOfDanger = useCallback((n: Notification) => {
+    if (n.type !== 'officer_down' || n.read || warned.has(n.id)) return;
+    if (Date.now() - new Date(n.created_at).getTime() > 30 * 60_000) return;
+    warned.add(n.id);
+    generateAlertTone('critical', 1);
+    toast.error(n.title, {
+      id: n.id, description: n.message, duration: Infinity,
+      classNames: { toast: '!bg-destructive !text-destructive-foreground !border-destructive', description: '!text-destructive-foreground' },
+      action: n.incident_id
+        ? { label: i18n.t('emergency:officerAlert.open'), onClick: () => {
+            void supabase.from('emergency_notifications').update({ read: true, read_at: new Date().toISOString() }).eq('id', n.id).then();
+            navigate(`/police?incident=${n.incident_id}`);
+          } }
+        : undefined,
+    });
+  }, [navigate]);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) return;
@@ -67,18 +93,21 @@ export function NotificationCenter() {
 
       if (!error && data) {
         setNotifications(data);
+        (data as Notification[]).forEach(warnOfDanger);
       }
     } catch (e) {
       console.error('Failed to fetch notifications:', e);
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, warnOfDanger]);
 
   useEffect(() => {
     fetchNotifications();
 
     if (!user) return;
+    // In case the live connection drops: an alert must not wait for a reload
+    const timer = setInterval(fetchNotifications, 30_000);
 
     const channel = supabase
       .channel('notifications-realtime')
@@ -87,7 +116,8 @@ export function NotificationCenter() {
         { event: 'INSERT', schema: 'public', table: 'emergency_notifications', filter: `user_id=eq.${user.id}` },
         (payload) => {
           const arrived = payload.new as Notification;
-          setNotifications(prev => [arrived, ...prev]);
+          setNotifications(prev => [arrived, ...prev.filter((n) => n.id !== arrived.id)]);
+          warnOfDanger(arrived);
           // Written to be read now: shown at once, not only counted on the bell
           if (arrived.type === 'centre_message' || arrived.type === 'incident_assigned') {
             toast.info(arrived.title, { description: arrived.message, duration: 20_000 });
@@ -96,8 +126,8 @@ export function NotificationCenter() {
       )
       .subscribe();
 
-    return () => { supabase.removeChannel(channel); };
-  }, [user, fetchNotifications]);
+    return () => { clearInterval(timer); supabase.removeChannel(channel); };
+  }, [user, fetchNotifications, warnOfDanger]);
 
   const markAsRead = async (id: string) => {
     await supabase
