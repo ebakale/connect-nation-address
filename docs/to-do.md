@@ -40,10 +40,10 @@ Added 27 December 2026. Not started. Ownership and home documents are never dele
 
 ### Emergency reports from citizens
 
-Added 28 December 2026. Built; not yet live. Until it is, people should telephone 114, 115 or 116.
+Added 28 December 2026. Live since 28 December 2026, as reported by the owner.
 
-- [ ] **1. Put it live.** In Supabase, run migration `20270115120000`, then deploy `process-emergency-alert` and `notify-incident-reporter`. Then publish the app.
-- [ ] **2. Try it for real**: one report from Malabo and one from a town without a dispatcher; check who receives it and what the phone shows.
+- [x] **1. Put it live.** In Supabase, run migration `20270115120000`, then deploy `process-emergency-alert` and `notify-incident-reporter`. Then publish the app.
+- [x] **2. Try it for real**: one report from Malabo and one from a town without a dispatcher; check who receives it and what the phone shows.
 
 ### Own roles for the fire brigade and ambulances
 
@@ -55,6 +55,7 @@ Decided: police, fire brigade and ambulances share one dispatch centre (confirme
 - [x] **2. Build the roles.** Responder and supervisor per service, shared dispatcher, centre manager.
 - [x] **3. Adapt the screens, notices and manuals.** This includes the centre manager's own page (now, dispatchers, results, access), messages to dispatchers, calls and units step by step, and one page each for dispatchers, supervisors and field units, on the computer and the phone.
 - [x] **4. Put it live.** Done on 28 December 2026: the seven migrations (`20270108120000` to `20270114120000`) were checked in Supabase, the owner deployed the functions, and the app is published.
+- [ ] **Put the backup correction live**: run migration `20270116120000`, then deploy `process-backup-request`. Only supervisors who cover the place can decide, and region or national dispatchers are told too.
 - [ ] **Try it for real** with a test unit: a call, a unit sent, backup approved, a message, and the incident closed.
 - [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
 - [ ] **6. Train** the dispatchers and the new staff.

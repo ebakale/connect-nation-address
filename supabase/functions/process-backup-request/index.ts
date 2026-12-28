@@ -186,34 +186,19 @@ Deno.serve(async (req) => {
       allPoliceStaff?.forEach((u: any) => recipientsMap.set(u.user_id, u))
       console.log('Officer Down - notifying ALL police staff:', allPoliceStaff?.length || 0)
     } else {
-      // Normal backup: Notify city-scoped supervisors/dispatchers + all admins
-      const { data: supRoles } = await supabaseClient
-        .from('user_roles')
-        .select('id, user_id, role')
-        .in('role', ['police_supervisor', 'police_dispatcher'])
-
-      let cityRoleIds: string[] = []
-      if (requestingUnit?.coverage_city) {
-        const { data: metaCity } = await supabaseClient
-          .from('user_role_metadata')
-          .select('user_role_id')
-          .eq('scope_type', 'city')
-          .eq('scope_value', requestingUnit.coverage_city)
-
-        cityRoleIds = (metaCity || []).map((m: any) => m.user_role_id)
+      // The place of the emergency decides who is told; the unit's, if it has none
+      const place = {
+        p_city: incident?.city ?? requestingUnit?.coverage_city ?? null,
+        p_region: incident?.city ? incident.region : requestingUnit?.coverage_region ?? null,
       }
-
-      // The dispatchers of the city, who send the unit
-      ;(supRoles || [])
-        .filter((r: any) => r.role === 'police_dispatcher' && cityRoleIds.includes(r.id))
-        .forEach((u: any) => recipientsMap.set(u.user_id, u))
-
-      // The supervisors of the service asked, who decide (city, region or whole country)
-      const { data: deciders, error: decidersError } = await supabaseClient.rpc('emergency_supervisors', {
-        p_service: backup_service,
-        p_city: requestingUnit?.coverage_city ?? null,
-        p_region: requestingUnit?.coverage_region ?? null,
-      })
+      const [{ data: dispatchers, error: dispatchersError }, { data: deciders, error: decidersError }] = await Promise.all([
+        // Who sends the unit
+        supabaseClient.rpc('emergency_dispatchers', place),
+        // Who decides: the supervisors of the service asked
+        supabaseClient.rpc('emergency_supervisors', { p_service: backup_service, ...place }),
+      ])
+      if (dispatchersError) throw dispatchersError
+      ;(dispatchers || []).forEach((id: string) => recipientsMap.set(id, { user_id: id }))
       if (decidersError) throw decidersError
       ;(deciders || []).forEach((id: string) => recipientsMap.set(id, { user_id: id }))
     }
