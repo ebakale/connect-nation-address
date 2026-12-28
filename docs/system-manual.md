@@ -853,7 +853,8 @@ Citizens list the people who depend on them under Addresses → People in my car
 **Anonymization (24+ months)**:
 - PII removed from archives
 - Statistical data retained
-- Monthly cleanup via `anonymize_archived_records()`
+- Free-text notes and document paths removed too
+- The `archive-old-rejected` job runs `archive_old_rejected()` on the 1st of each month at 3:00 UTC: it archives, anonymizes and writes a line in `cleanup_audit_log`
 
 ### Post Offices
 
@@ -1261,6 +1262,7 @@ archive_old_rejected_requests() → JSONB
 archive_old_rejected_citizen_addresses() → JSONB
 archive_old_rejected_verifications() → JSONB
 anonymize_archived_records() → JSONB
+archive_old_rejected() → JSONB   -- monthly job: runs the four above
 
 -- Emergency operations
 generate_incident_number() → TEXT

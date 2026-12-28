@@ -24,7 +24,7 @@ export interface SystemState {
 }
 
 /** The jobs ConEG sets up, and after how many minutes without running one is late */
-const JOBS: Record<string, number> = { 'send-sms': 15, 'escalate-unanswered-backup': 15, 'forget-old-sms-lookups': 26 * 60 };
+const JOBS: Record<string, number> = { 'send-sms': 15, 'escalate-unanswered-backup': 15, 'forget-old-sms-lookups': 26 * 60, 'archive-old-rejected': 35 * 24 * 60 };
 /** Old rejected requests are archived every month */
 const CLEANUP_DAYS = 35;
 
@@ -57,7 +57,9 @@ export const SystemStatus = () => {
   const jobs = names.map((name) => { const job = data.jobs.find((j) => j.name === name); return { name, job, state: jobState(job, JOBS[name]) }; });
   const badJobs = jobs.filter((j) => j.state !== 'ok' && j.state !== 'waiting');
   const smsWrong = (['not_set_up', 'stuck', 'failed'] as const).filter((k) => data.sms[k] > 0);
-  const cleanupLate = !data.last_cleanup || Date.now() - new Date(data.last_cleanup).getTime() > CLEANUP_DAYS * 86_400_000;
+  // Just scheduled: its first day of the month has not come yet
+  const cleanupWaits = !data.last_cleanup && jobs.some((j) => j.name === 'archive-old-rejected' && j.state === 'waiting');
+  const cleanupLate = !cleanupWaits && (!data.last_cleanup || Date.now() - new Date(data.last_cleanup).getTime() > CLEANUP_DAYS * 86_400_000);
 
   const checks: { key: string; ok: boolean; text: ReactNode; more?: ReactNode }[] = [
     {
@@ -88,7 +90,7 @@ export const SystemStatus = () => {
       ),
       more: <Fold title={t('status.lookups.all')}><SmsLookupLog /></Fold>,
     },
-    { key: 'cleanup', ok: !cleanupLate, text: data.last_cleanup ? t('status.cleanup.last', { time: ago(data.last_cleanup) }) : t('status.cleanup.never') },
+    { key: 'cleanup', ok: !cleanupLate, text: data.last_cleanup ? t('status.cleanup.last', { time: ago(data.last_cleanup) }) : t(cleanupWaits ? 'status.cleanup.waiting' : 'status.cleanup.never') },
     // A one-time job: it is only here while something is left to do
     ...(data.public_documents > 0 ? [{
       key: 'documents', ok: false, text: t('status.documents.left', { count: data.public_documents }), more: <MoveOwnershipDocuments onDone={() => refetch()} />,

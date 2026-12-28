@@ -438,6 +438,7 @@ Retention Enforcement:
   - archive_old_rejected_citizen_addresses() execution
   - archive_old_rejected_verifications() execution
   - anonymize_archived_records() execution
+  - All four run by themselves on the 1st at 3:00 UTC: pg_cron job archive-old-rejected
   - Review cleanup_audit_log results
 ```
 

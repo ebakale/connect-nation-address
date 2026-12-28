@@ -31,26 +31,33 @@ Proposal: five digits for a delivery zone, such as `20104` (region 2, town 01, z
 
 ### Registry screens step by step
 
-Added 28 December 2026. Built, not yet live.
+Added 28 December 2026. Live since 28 December 2026, as reported by the owner.
 
-- [ ] **1. Put them live.** In Supabase, run migration `20270118120000`. Then publish the app.
+- [x] **1. Put them live.** In Supabase, run migration `20270118120000`. Then publish the app.
 - [ ] **2. Try them for real**: a field agent sends an address, a verifier decides it, a registrar joins two codes of one place.
 
 ### System administrator's pages
 
-Added 28 December 2026. Built, not yet live.
+Added 28 December 2026. Live since 28 December 2026, as reported by the owner.
 
-- [ ] **1. Put them live.** In Supabase, run migration `20270119120000` and deploy `admin-user-operations`. Then publish the app.
+- [x] **1. Put them live.** In Supabase, run migration `20270119120000` and deploy `admin-user-operations`. Then publish the app.
 - [ ] **2. Delete the functions no longer used** in Supabase: `import-google-maps-addresses`, `fix-missing-nar-address`, `save-translation-fix` and `suggest-translation`.
-- [ ] **3. Open System status** and deal with what it shows, including the monthly archiving of old rejected requests, which the project does not schedule.
+- [ ] **3. Open System status** and deal with what it shows, if anything is marked for review.
 - [ ] **4. Take away the unused roles** that Accounts lists, if anyone has one.
+
+### Monthly archiving of old rejected requests
+
+Added 28 December 2026. Built, not yet live. On the 1st of each month at 3:00 UTC, requests rejected over 6 months ago go to the archive, and those rejected over 24 months ago are no longer linked to a person.
+
+- [ ] **1. Put it live.** In Supabase, run migration `20270120120000`. Then publish the app.
+- [ ] **2. Check the first run** in System status, after 3:00 UTC on the 1st of the month.
 
 ### Deletion period for private documents
 
 Added 27 December 2026. Not started. Ownership and home documents are never deleted automatically. Reviewers can no longer open them once the case is decided, but the files stay in storage.
 
 - [ ] **1. Agree the period with a lawyer.** How long to keep each type after the decision, for approved and rejected cases, under Law 1/2016. Include the documents for residency or ownership checks.
-- [ ] **2. Build the automatic deletion.** It runs on a schedule, deletes the files whose period has ended and records what was deleted, without keeping the content.
+- [ ] **2. Build the automatic deletion.** It runs on a schedule, deletes the files whose period has ended (also files whose request was archived and no longer appears in the main tables) and records what was deleted, without keeping the content.
 - [ ] **3. Tell people.** State the period where they add a document, in the citizens' manual and in the [retention policy](retention-policy.md).
 - [ ] **4. Check that it runs** in Supabase, together with the existing clean-up of old data.
 

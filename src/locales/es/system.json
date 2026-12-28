@@ -131,7 +131,8 @@
       "names": {
         "send-sms": "Enviar los SMS",
         "escalate-unanswered-backup": "Avisar de los refuerzos sin respuesta",
-        "forget-old-sms-lookups": "Borrar las consultas por SMS de más de 90 días"
+        "forget-old-sms-lookups": "Borrar las consultas por SMS de más de 90 días",
+        "archive-old-rejected": "Archivar las solicitudes rechazadas antiguas"
       },
       "ok": "funciona",
       "waiting": "aún no le ha tocado ejecutarse",
@@ -163,8 +164,9 @@
     },
     "cleanup": {
       "title": "Archivo de solicitudes rechazadas antiguas",
-      "last": "Última vez: {{time}}. Debe hacerse cada mes.",
-      "never": "No hay constancia de que se haya hecho nunca. Debe hacerse cada mes."
+      "last": "Última vez: {{time}}. Se hace solo el día 1 de cada mes.",
+      "never": "No hay constancia de que se haya hecho nunca. Debe hacerse solo el día 1 de cada mes.",
+      "waiting": "Se hará solo, por primera vez, el próximo día 1."
     },
     "documents": {
       "title": "Documentos de propiedad",

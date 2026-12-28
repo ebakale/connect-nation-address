@@ -241,8 +241,8 @@ Al terminar, copie los datos y entrégueselos a la persona: la contraseña no se
 
 **Estado del sistema** dice si todo funciona y pone primero lo que hay que revisar:
 
-- **Tareas automáticas**: enviar los SMS, avisar de los refuerzos sin respuesta y borrar las consultas antiguas.
+- **Tareas automáticas**: enviar los SMS, avisar de los refuerzos sin respuesta, borrar las consultas antiguas y archivar las solicitudes rechazadas antiguas.
 - **Avisos por SMS**: los mensajes de los últimos 7 días que no salieron o no llegaron.
 - **Consultas de direcciones por SMS**: los teléfonos que parecen estar probando códigos.
-- **Archivo de solicitudes rechazadas antiguas**: cuándo se hizo por última vez. Debe hacerse cada mes.
+- **Archivo de solicitudes rechazadas antiguas**: cuándo se hizo por última vez. Se hace solo el día 1 de cada mes.
 - **Documentos de propiedad**: solo aparece si queda alguno en el almacenamiento público, con el botón para trasladarlos.

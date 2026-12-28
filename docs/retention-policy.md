@@ -50,7 +50,7 @@ This document outlines the data retention policy for the Biakam National Address
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                         │
 │  24+ MONTHS: ANONYMIZED                                                 │
-│  ├── PII removed (requester_id, person_id = NULL)                      │
+│  ├── PII removed (person links, notes and document paths)              │
 │  ├── Statistical data preserved                                         │
 │  ├── Retained for compliance/analytics                                  │
 │  └── anonymized_at timestamp set                                        │
@@ -139,7 +139,9 @@ CREATE TABLE rejected_verifications_archive (
 
 ### Monthly Cleanup Job
 
-A scheduled job runs on the 1st of each month at 3:00 AM to enforce retention policy.
+The `archive-old-rejected` job (pg_cron) runs `archive_old_rejected()` on the 1st of each month at 3:00 UTC. It does both phases in one go, all or nothing, and writes one line in `cleanup_audit_log`. System status shows when it last ran.
+
+An item waits for a later month while a residency request that is still kept depends on it. The uploaded files are not deleted: their period is still to be decided.
 
 #### Phase 1: Archive (6+ months)
 
@@ -330,24 +332,7 @@ Exported data is provided in JSON format for portability.
 -- delete_rejected_request()
 ```
 
-3. **Schedule Monthly Job** (via edge function or cron):
-```typescript
-// Monthly cleanup edge function
-// Runs on 1st of month at 3 AM
-export async function runRetentionCleanup() {
-  const results = {
-    requests: await supabase.rpc('archive_old_rejected_requests'),
-    carAddresses: await supabase.rpc('archive_old_rejected_citizen_addresses'),
-    verifications: await supabase.rpc('archive_old_rejected_verifications'),
-    anonymized: await supabase.rpc('anonymize_archived_records')
-  };
-  
-  // Log results
-  console.log('Retention cleanup completed:', results);
-  
-  return results;
-}
-```
+3. **Schedule Monthly Job**: migration `20270120120000` schedules it when pg_cron is enabled.
 
 ### Monitoring Retention
 

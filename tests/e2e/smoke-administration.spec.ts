@@ -169,7 +169,7 @@ test('a file is checked before any account is created', async ({ page }) => {
 
 const job = (name: string, more: object = {}) => ({ name, active: true, last_run: now(1), last_status: 'succeeded', message: null, failures: 0, ...more });
 const fine = {
-  scheduler: true, jobs: [job('send-sms'), job('escalate-unanswered-backup'), job('forget-old-sms-lookups', { last_run: now(600) })],
+  scheduler: true, jobs: [job('send-sms'), job('escalate-unanswered-backup'), job('forget-old-sms-lookups', { last_run: now(600) }), job('archive-old-rejected', { last_run: now(60 * 24 * 20) })],
   sms: { sent: 12, failed: 0, not_set_up: 0, stuck: 0 }, lookups: { total: 4, suspects: [] }, last_cleanup: now(60 * 24 * 5), public_documents: 0, checked_at: now(0),
 };
 const status = (page: Page, state: object) => page.route('**/rest/v1/rpc/system_status', (route) =>
@@ -181,6 +181,14 @@ test('the system status says when everything works', async ({ page }) => {
   await page.goto('/dashboard?view=system-status');
   await expect(page.getByTestId('system-summary')).toContainText('Everything works.');
   await expect(page.getByTestId('check-documents')).toHaveCount(0);
+});
+
+test('the monthly archiving is fine while it waits for its first day', async ({ page }) => {
+  await signInAs(page, ['admin']);
+  await status(page, { ...fine, last_cleanup: null, jobs: fine.jobs.map((j) => (j.name === 'archive-old-rejected' ? { ...j, last_run: null, last_status: null } : j)) });
+  await page.goto('/dashboard?view=system-status');
+  await expect(page.getByTestId('system-summary')).toContainText('Everything works.');
+  await expect(page.getByTestId('check-cleanup')).toContainText('for the first time on the next 1st of the month');
 });
 
 test('the system status puts what needs attention first', async ({ page }) => {

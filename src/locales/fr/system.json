@@ -131,7 +131,8 @@
       "names": {
         "send-sms": "Envoyer les SMS",
         "escalate-unanswered-backup": "Transmettre les demandes de renfort sans réponse",
-        "forget-old-sms-lookups": "Effacer les recherches par SMS de plus de 90 jours"
+        "forget-old-sms-lookups": "Effacer les recherches par SMS de plus de 90 jours",
+        "archive-old-rejected": "Archiver les anciennes demandes rejetées"
       },
       "ok": "fonctionne",
       "waiting": "n'a pas encore eu à s'exécuter",
@@ -163,8 +164,9 @@
     },
     "cleanup": {
       "title": "Archivage des anciennes demandes rejetées",
-      "last": "Dernière fois : {{time}}. À faire chaque mois.",
-      "never": "Rien n'indique que cela ait déjà été fait. À faire chaque mois."
+      "last": "Dernière fois : {{time}}. Se fait automatiquement le 1er de chaque mois.",
+      "never": "Rien n'indique que cela ait déjà été fait. Cela doit se faire automatiquement le 1er de chaque mois.",
+      "waiting": "Se fera automatiquement, pour la première fois, le 1er du mois prochain."
     },
     "documents": {
       "title": "Documents de propriété",

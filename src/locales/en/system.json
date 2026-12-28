@@ -131,7 +131,8 @@
       "names": {
         "send-sms": "Send text messages",
         "escalate-unanswered-backup": "Pass on unanswered backup requests",
-        "forget-old-sms-lookups": "Delete SMS lookups older than 90 days"
+        "forget-old-sms-lookups": "Delete SMS lookups older than 90 days",
+        "archive-old-rejected": "Archive old rejected requests"
       },
       "ok": "works",
       "waiting": "has not been due yet",
@@ -163,8 +164,9 @@
     },
     "cleanup": {
       "title": "Archiving of old rejected requests",
-      "last": "Last time: {{time}}. It must be done every month.",
-      "never": "There is no record of it ever being done. It must be done every month."
+      "last": "Last time: {{time}}. It is done by itself on the 1st of each month.",
+      "never": "There is no record of it ever being done. It should be done by itself on the 1st of each month.",
+      "waiting": "It will be done by itself for the first time on the next 1st of the month."
     },
     "documents": {
       "title": "Ownership documents",
