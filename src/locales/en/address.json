@@ -1351,7 +1351,6 @@
     "checkOwner": "Make sure that it is about this building and in the name of the person who asks.",
     "checkBusiness": "Make sure that it is about this business.",
     "checkInstitution": "Make sure that this person may represent the institution.",
-    "moveTitle": "Ownership documents",
     "moveBody": "Documents sent before January 2027 were stored where anyone with the link could open them. This moves them to private storage. It can be run again safely.",
     "move": "Move the old documents",
     "moveDone": "Documents moved: {{moved}}. None are left in public storage unless noted below.",

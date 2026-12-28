@@ -1,0 +1,175 @@
+{
+  "menu": {
+    "accounts": "Accounts",
+    "status": "System status"
+  },
+  "retry": "Try again",
+  "accounts": {
+    "new": "Create account",
+    "search": "Search by name, email, phone, role or area",
+    "show": "Show",
+    "nobody": "Nobody was found.",
+    "searching": "Searching…",
+    "others": "People without a staff role",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more",
+    "notForYou": "This page is for those who manage accounts.",
+    "loadFailed": "The accounts could not be loaded.",
+    "areas": {
+      "all": "Everyone",
+      "registry": "Registry",
+      "emergency": "Emergency",
+      "postal": "Postal",
+      "administration": "Administration",
+      "retired": "Unused roles"
+    },
+    "roles": {
+      "postal_clerk": "Counter clerk",
+      "postal_agent": "Delivery agent",
+      "postal_dispatcher": "Postal dispatcher",
+      "postal_supervisor": "Postal supervisor",
+      "admin": "System administrator",
+      "partner": "Partner",
+      "auditor": "Auditor",
+      "data_steward": "Data steward",
+      "support": "Support",
+      "moderator": "Moderator",
+      "property_claimant": "Property claimant"
+    },
+    "domain": {
+      "nar": "addresses only",
+      "car": "residency only"
+    },
+    "wholeCountry": "Whole country",
+    "wholeRegion": "The whole of {{region}}",
+    "area": "Work area",
+    "chooseArea": "Choose the area",
+    "noArea": "This role needs no area.",
+    "step": "Step {{step}} of 3: {{name}}",
+    "steps": {
+      "0": "the person",
+      "1": "their role",
+      "2": "their area"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Role",
+      "area": "Area",
+      "password": "Password"
+    },
+    "passwordHint": "The system suggests a safe password. You can change it (at least 8 characters).",
+    "continue": "Continue",
+    "back": "Back",
+    "create": "Create the account",
+    "finish": "Finish",
+    "save": "Save",
+    "cancel": "Cancel",
+    "created": "Account created",
+    "handOver": "Give these details to the person. The password cannot be seen later.",
+    "copy": "Copy the details",
+    "copied": "Copied",
+    "noRole": "They have no staff role.",
+    "retiredHint": "This role is no longer used: it opens no page of its own. You can take it away.",
+    "changeArea": "Change area",
+    "takeAway": "Take role away",
+    "takeAwaySure": "{{name}} will no longer have the role “{{role}}”. Take it away?",
+    "give": "Give the role",
+    "giveOne": "Give a role",
+    "giveAnother": "Give another role",
+    "details": "Change their details",
+    "newPassword": "New password",
+    "newPasswordHint": "If the person forgot their password, make another and give it to them. The old one stops working.",
+    "makePassword": "Make a new password",
+    "delete": "Delete the account",
+    "deleteHint": "If the person only changes post, take their role away instead of deleting the account.",
+    "deleteSure": "The account of {{name}} will be deleted and they can no longer sign in. This cannot be undone.",
+    "deleteNow": "Delete",
+    "emailTaken": "There is already an account with this email. Find it in the list and give it the role.",
+    "weakPassword": "The password is not valid. Use at least 8 characters.",
+    "badEmail": "The email is not valid.",
+    "notYours": "You can only manage the staff of your area.",
+    "failed": "It could not be saved. Try again.",
+    "import": {
+      "title": "Create several accounts from a file",
+      "hint": "Download the template, fill in one line per person in Excel, and upload it. If you leave the password empty, the system makes one.",
+      "template": "Download the template",
+      "roles": "Roles you can write: {{roles}}.",
+      "file": "CSV file",
+      "exampleName": "Ana Nsue",
+      "empty": "The file has no people.",
+      "line": "Line {{line}}",
+      "more_one": "and {{count}} more line",
+      "more_other": "and {{count}} more lines",
+      "problems": {
+        "name": "the name is missing",
+        "email": "the email is not valid",
+        "repeated": "the email is repeated",
+        "role": "the role is not on the list",
+        "area": "the area is missing or not on the list",
+        "password": "the password has fewer than 8 characters"
+      },
+      "progress": "Creating {{done}} of {{total}}…",
+      "create_one": "Create {{count}} account",
+      "create_other": "Create {{count}} accounts",
+      "made_one": "{{count}} account created.",
+      "made_other": "{{count}} accounts created."
+    }
+  },
+  "status": {
+    "fine": "Everything works.",
+    "wrong_one": "{{count}} thing needs attention.",
+    "wrong_other": "{{count}} things need attention.",
+    "refresh": "Refresh",
+    "good": "Fine",
+    "bad": "Needs attention",
+    "failed": "The system status could not be read.",
+    "jobs": {
+      "title": "Automatic tasks",
+      "noScheduler": "Automatic tasks are not switched on. The pg_cron extension must be enabled in Supabase.",
+      "names": {
+        "send-sms": "Send text messages",
+        "escalate-unanswered-backup": "Pass on unanswered backup requests",
+        "forget-old-sms-lookups": "Delete SMS lookups older than 90 days"
+      },
+      "ok": "works",
+      "waiting": "has not been due yet",
+      "missing": "is not scheduled",
+      "off": "is stopped",
+      "failed": "failed last time",
+      "late": "has not run for too long",
+      "failures_one": "{{count}} failure in 24 hours",
+      "failures_other": "{{count}} failures in 24 hours"
+    },
+    "sms": {
+      "title": "Text message notices (7 days)",
+      "ok_one": "{{count}} message sent, no failures.",
+      "ok_other": "{{count}} messages sent, no failures.",
+      "not_set_up_one": "{{count}} message was not sent because the SMS service is not set up. The Twilio details are missing in Supabase.",
+      "not_set_up_other": "{{count}} messages were not sent because the SMS service is not set up. The Twilio details are missing in Supabase.",
+      "stuck_one": "{{count}} message has waited more than 15 minutes.",
+      "stuck_other": "{{count}} messages have waited more than 15 minutes.",
+      "failed_one": "{{count}} message did not arrive.",
+      "failed_other": "{{count}} messages did not arrive.",
+      "see": "See the messages and why"
+    },
+    "lookups": {
+      "title": "Address lookups by SMS (7 days)",
+      "ok_one": "{{count}} lookup, no suspicious phone.",
+      "ok_other": "{{count}} lookups, no suspicious phone.",
+      "suspect": "{{misses}} wrong codes and {{limited}} tries over the limit. They may be trying codes.",
+      "all": "See all lookups"
+    },
+    "cleanup": {
+      "title": "Archiving of old rejected requests",
+      "last": "Last time: {{time}}. It must be done every month.",
+      "never": "There is no record of it ever being done. It must be done every month."
+    },
+    "documents": {
+      "title": "Ownership documents",
+      "left_one": "{{count}} document is still in public storage.",
+      "left_other": "{{count}} documents are still in public storage."
+    }
+  }
+}

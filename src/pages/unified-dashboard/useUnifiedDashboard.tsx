@@ -176,7 +176,6 @@ export const useUnifiedDashboard = () => {
       case 'capture-address': return t('dashboard:captureAddress');
       case 'field-map': return t('dashboard:fieldMapNav');
       case 'verification-queue': return t('dashboard:verificationQueue');
-      case 'analytics': return t('dashboard:analytics');
       case 'province-management': return t('dashboard:provinceManagement');
       case 'residency-verification': return t('dashboard:residencyVerification');
       case 'recent-searches': return t('dashboard:recentSearches');
@@ -196,7 +195,6 @@ export const useUnifiedDashboard = () => {
       case 'capture-address': return t('dashboard:captureAddressDescription');
       case 'field-map': return t('dashboard:viewAssignedAreas');
       case 'verification-queue': return t('dashboard:verificationQueueDescription');
-      case 'analytics': return t('dashboard:analyticsDescription');
       case 'province-management': return t('dashboard:provinceManagementDescription');
       case 'residency-verification': return t('dashboard:manageResidencyVerifications');
       case 'recent-searches': return t('dashboard:recentSearchesDesc');

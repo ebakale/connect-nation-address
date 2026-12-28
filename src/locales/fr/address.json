@@ -1679,7 +1679,6 @@
     "checkOwner": "Assurez-vous qu'il concerne ce bâtiment et qu'il est au nom de la personne qui fait la demande.",
     "checkBusiness": "Assurez-vous qu'il concerne cette entreprise.",
     "checkInstitution": "Assurez-vous que cette personne peut représenter l'institution.",
-    "moveTitle": "Documents de propriété",
     "moveBody": "Les documents envoyés avant janvier 2027 étaient stockés là où toute personne ayant le lien pouvait les ouvrir. Cette action les déplace vers le stockage privé. Elle peut être relancée sans risque.",
     "move": "Déplacer les anciens documents",
     "moveDone": "Documents déplacés : {{moved}}. Il n'en reste aucun dans le stockage public, sauf indication ci-dessous.",

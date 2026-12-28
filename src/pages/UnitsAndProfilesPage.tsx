@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { PeopleList } from '@/components/staffing/PeopleList';
 import { UnitsList } from '@/components/staffing/UnitsList';
-import UserManager from '@/components/UserManager';
+import { Accounts } from '@/components/accounts/Accounts';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { ResponsiveTabsList } from '@/components/ui/responsive-tabs';
@@ -17,7 +17,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 //   Units     – the units of the area: create, edit, their people and lead
 //   Staff     – the people of the service: phone and unit
 //   Accounts  – staff sign-in accounts (country-wide supervisors and the centre manager;
-//               system admins manage accounts in the Admin panel)
+//               system admins manage accounts in Administration › Accounts)
 export const UnitsAndProfilesPage: React.FC = () => {
   const { loading, hasAnyRole, isAdmin, nationalSupervisorOf, isCentreManager } = useUserRole();
   const { t } = useTranslation(['common', 'dashboard']);
@@ -68,7 +68,7 @@ export const UnitsAndProfilesPage: React.FC = () => {
           <ResponsiveTabsList tabs={tabs} value={tab} onValueChange={openTab} />
           {managesUnits && <TabsContent value="units"><UnitsList /></TabsContent>}
           <TabsContent value="staff"><PeopleList /></TabsContent>
-          {managesAccounts && <TabsContent value="accounts"><UserManager /></TabsContent>}
+          {managesAccounts && <TabsContent value="accounts"><Accounts /></TabsContent>}
         </Tabs>
       </div>
     </StaffLayout>

@@ -38,8 +38,6 @@ export const ProfileEditor = lazyWithRetry(() =>
   import("@/components/ProfileEditor").then((m) => ({ default: m.ProfileEditor })));
 
 
-export const AnalyticsReports = lazyWithRetry(() =>
-  import("@/components/AnalyticsReports").then((m) => ({ default: m.AnalyticsReports })));
 
 export const ProvinceManagement = lazyWithRetry(() =>
   import("@/components/ProvinceManagement").then((m) => ({ default: m.ProvinceManagement })));
@@ -57,7 +55,11 @@ export const AddressSearch = lazyWithRetry(() => import("@/components/AddressSea
 export const AddressDataManager = lazyWithRetry(() =>
   import("@/components/AddressDataManager").then((m) => ({ default: m.AddressDataManager })));
 
-export const AdminPanel = lazyWithRetry(() => import("@/components/AdminPanel"));
+export const Accounts = lazyWithRetry(() =>
+  import("@/components/accounts/Accounts").then((m) => ({ default: m.Accounts })));
+
+export const SystemStatus = lazyWithRetry(() =>
+  import("@/components/SystemStatus").then((m) => ({ default: m.SystemStatus })));
 
 export const AddressReviews = lazyWithRetry(() =>
   import("@/components/review/AddressReviews").then((m) => ({ default: m.AddressReviews })));

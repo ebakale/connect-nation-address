@@ -30,7 +30,7 @@ Cada persona inicia sesión con su correo y tiene uno o varios roles; cada rol p
 | Registro | Agente de campo, verificador, registrador | Administrador del registro | Ve todas las solicitudes, el trabajo por región y las visitas de campo; no aprueba ni rechaza |
 | Emergencias | Despachador común; policía, bomberos y ambulancias | Supervisor de cada servicio; jefe del centro de despacho | Reabre incidentes, fusiona duplicados, aprueba refuerzos de su servicio, pasa un incidente a otra unidad; no despacha ni cambia estados. El jefe del centro dirige a los despachadores y decide los refuerzos sin respuesta |
 | Correos | Ventanilla, despachador postal, repartidor | Supervisor postal | Ve recepción y asignación por oficina y el trabajo de cada repartidor; reasigna; cancela, devuelve, aduanas; no recibe, asigna ni reparte |
-| Administración | — | Administrador del sistema | Usuarios, permisos, traducciones, herramientas; conserva todos los poderes como último recurso |
+| Administración | — | Administrador del sistema | Cuentas del personal y estado del sistema; conserva todos los poderes como último recurso |
 
 Una persona con un rol de personal y otro de supervisor hace las dos cosas.
 

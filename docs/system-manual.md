@@ -358,63 +358,14 @@ The verifier role uses **verification domain scope** to determine capabilities:
 
 **Permissions**:
 - ✅ All system permissions across all modules
-- ✅ User and role management
-- ✅ System configuration
-- ✅ Integration management
-- ✅ Security settings
-- ✅ Backup and recovery operations
+- ✅ Every account: create, roles, area, password, delete
+- ✅ System status
 
 **Geographic Scope**: National
-**Primary Dashboard**: `/dashboard?view=registry-team`
+**Pages**: Administration → Accounts (`/dashboard?view=accounts`), System status (`/dashboard?view=system-status`) and Team (`/dashboard?view=registry-team`)
 
-#### 13. Data Steward
-**Purpose**: Data quality and governance
-
-**Permissions**:
-- ✅ Data quality monitoring
-- ✅ Duplicate detection and merging
-- ✅ Data cleanup operations
-- ✅ Quality metrics reporting
-- ❌ Cannot modify system configuration
-
-**Geographic Scope**: National
-**Primary Dashboard**: Unified Dashboard → Quality view
-
-#### 14. Support
-**Purpose**: User support and issue resolution
-
-**Permissions**:
-- ✅ View user profiles (limited)
-- ✅ View address data (read-only)
-- ✅ Access support tickets
-- ❌ Cannot modify data
-
-**Geographic Scope**: As assigned
-**Primary Dashboard**: Support Dashboard
-
-#### 15. Auditor
-**Purpose**: System audit and compliance
-
-**Permissions**:
-- ✅ Read-only access to all data
-- ✅ Access audit logs
-- ✅ Generate compliance reports
-- ❌ Cannot modify any data
-
-**Geographic Scope**: National
-**Primary Dashboard**: Audit Dashboard
-
-#### 16. Partner
-**Purpose**: External partner API access
-
-**Permissions**:
-- ✅ API access (verified addresses only)
-- ✅ Public address search
-- ❌ No dashboard access
-- ❌ Cannot modify data
-
-**Geographic Scope**: API only
-**Primary Dashboard**: None (API access)
+#### Unused roles
+`partner`, `auditor`, `data_steward`, `support`, `moderator` and `property_claimant` still exist in the database but open no page of their own. The app no longer gives them; Accounts lists anyone who still holds one so it can be taken away.
 
 ### Role Metadata and Scoping
 
@@ -966,7 +917,7 @@ Anyone can text an address code, full (`GQ-BN-MAL-001A00-AB`) or short (`MAL 482
 - **What can be sent**: the code with or without dashes or spaces, in any case, alone or with words such as "Dirección", "adresse" or "where is"; the town's name may replace its three letters (`Malabo 4821 7`). A short code with a wrong check digit gets "a digit is wrong"; a text with no code gets a short explanation. "AYUDA", "AIDE" or "HELP" explains how it works.
 - **Language**: French or English when the text has a word in that language (e.g. "adresse", "aide", "address", "where", "help"); otherwise Spanish.
 - **Limits**: each phone may make 10 lookups an hour and 30 a day. Past that it gets one "try again later" an hour, then no reply. Help texts don't count.
-- **Log**: every text is recorded (phone, text, outcome, address found) and kept 90 days; a daily job removes older ones. System admins see the last 7 days, with counts per outcome and a filter by phone, under Admin → System tools → SMS address lookups. Nobody else can read it.
+- **Log**: every text is recorded (phone, text, outcome, address found) and kept 90 days; a daily job removes older ones. System admins see the last 7 days, with counts per outcome and a filter by phone, under Administration → System status → Address lookups by SMS. Nobody else can read it.
 - **Setup**: in Twilio, set the number's "A message comes in" webhook to HTTP POST `https://<project>.supabase.co/functions/v1/sms-inbound`. The `sms-inbound` edge function checks each request's Twilio signature with the secret `TWILIO_AUTH_TOKEN` (the one used for sending) and refuses unsigned ones; without that secret it refuses everything. If Twilio calls another address (a proxy, a custom domain), set the secret `SMS_INBOUND_URL` to it. The replies are sent by Twilio as the answer to the incoming text; they don't go through the `send-sms` queue.
 
 ### Analytics and Reporting
@@ -984,7 +935,6 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - **Registry (CAR) analytics**: CAR Administration → Analytics shows coverage, quality and privacy on one page. The registry administrator's Team page shows figures and quality under Figures.
 - **Processing trends** (Quality dashboard): confirmed and pending registry addresses day by day over the last four weeks, from the daily snapshots in `car_quality_metrics`. A snapshot is saved each day the dashboard is opened, so the chart appears from the second day.
 - **Police unit performance**: for each unit, the incidents it was assigned to and the share now resolved or closed. The ten busiest units are listed.
-- **Integration health**: current figures per endpoint from `integration_health_metrics`; there is no history chart.
 - **Verification tools**: "Auto-verify" checks the pin's precision and compares the address with the map (`analyze-coordinates`); if no map service is configured it says it could not check rather than guessing. "Approve coordinates" on the map records that the verifier checked the pin. The address photo is shown for the verifier to judge by eye; there is no automatic photo analysis.
 
 ---
@@ -993,51 +943,29 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 
 ### System Configuration
 
-#### User Management
-**Location**: Unified Dashboard → User Manager
+#### Accounts
+**Location**: Administration → Accounts (system administrator); Team → Accounts (registry administrator); Units & staff → Accounts (country-wide emergency supervisors and the centre manager). Each lead sees and gives only the roles of their area.
 
-**Tasks**:
-- Create new users
-- Assign roles and permissions
-- Set geographic scope
-- Set verification domain (for verifiers)
-- Manage user status (active/inactive)
-- Reset passwords
-- View user activity logs
+- **Create**: three steps (person, role, area). The `admin-user-operations` function creates the sign-in account, completes the profile, and sets the role and its area; if any part fails, the account is removed so it can be tried again. The password is shown once.
+- **Roles that need an area**: field agent, verifier and registrar (region or town); emergency supervisors and the centre manager (whole country or one town); emergency and postal dispatchers and postal supervisors (one town).
+- **Change**: open the person to change an area, take a role away, give another, correct their details, make a new password, or delete the account. Nobody can delete their own account or take away their own administrator role.
+- **Several at once**: a CSV with name, email, phone, role, area and password (empty: one is made). It is checked before anything is created.
 
-#### Role Assignment
-```
-1. Navigate to User Manager
-2. Select user or create new
-3. Assign appropriate role(s):
-   - Registry roles: field_agent, verifier (national registry, citizen
-                     registry or both), registrar, ndaa_admin (runs both registries)
-   - Citizen role: citizen (auto-assigned)
-   - Police roles: police_operator, police_dispatcher,
-                   police_supervisor (one city or region, or the whole country)
-   - Admin roles: admin, data_steward, support, auditor
-4. Set geographic scope (national/province/city/district)
-5. Set verification domain if verifier (nar/car/both)
-6. Save and notify user
-```
+#### System status
+**Location**: Administration → System status. Read from `system_status()` (administrators only, reads only; migration `20270119120000`).
 
-#### System Settings
-- Emergency alert thresholds
-- Verification SLA targets
-- Auto-verification rules
-- Auto-publishing rules
-- API rate limits
-- Backup schedules
-- Notification preferences
-- Map provider configuration
-- Retention policy settings
+- **Automatic tasks**: each pg_cron job, when it last ran, and its failures in 24 hours. `send-sms` and `escalate-unanswered-backup` are late after 15 minutes, `forget-old-sms-lookups` after 26 hours.
+- **Text messages**: failed, waiting more than 15 minutes, or not sent because SMS is not set up (last 7 days).
+- **SMS address lookups**: phones over the limit or with 10 or more wrong codes in 7 days.
+- **Archiving**: the last entry of `cleanup_audit_log`; late after 35 days.
+- **Ownership documents**: shown only while some are left in public storage, with the button that moves them.
 
 ### Monitoring and Maintenance
 
 #### Daily Tasks
 - Review pending verification queue
 - Monitor emergency response metrics
-- Check system health dashboard
+- Check Administration → System status
 - Review audit logs for anomalies
 - Validate backup completion
 - Check edge function error rates
@@ -1048,7 +976,6 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - Performance metric reports
 - Database optimization
 - Security review
-- Translation audit
 
 #### Monthly Tasks
 - Comprehensive system audit
@@ -1371,8 +1298,6 @@ auto_update_incident_status() → TRIGGER
 - `admin-address-requests` - Request handling
 - `police-operator-management` - Police user ops
 - `cleanup-rejected-items` - Retention enforcement
-- `save-translation-fix` - Translation management
-- `suggest-translation` - AI translation suggestions
 
 ---
 
@@ -1454,9 +1379,8 @@ auto_update_incident_status() → TRIGGER
 
 **Solutions**:
 1. Check translation files for missing keys
-2. Use Translation Audit Tool to identify gaps
-3. Add fixes via save-translation-fix edge function
-4. Verify useTranslation hook has correct namespace
+2. Add the missing text to the three language files in `src/locales`
+3. Verify useTranslation hook has correct namespace
 
 ### Error Codes
 

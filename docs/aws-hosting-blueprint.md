@@ -35,7 +35,7 @@ This blueprint outlines the architecture, services, and migration strategy for h
 #### 1. National Address Registry (NAR) Module
 - **Tables**: addresses, address_requests, address_audit_log, address_search_audit, coverage_analytics, uac_sequence_counters
 - **Functions**: generate_uac, generate_unified_uac_unique, approve_address_request, check_address_duplicates
-- **Edge Functions**: verify-address, import-google-maps-addresses, export-nar-data, bulk-geocode
+- **Edge Functions**: verify-address, export-nar-data, bulk-geocode
 
 #### 2. Citizen Address Registry (CAR) Module
 - **Tables**: citizen_address, citizen_address_event, person, car_permissions, car_quality_metrics
@@ -320,7 +320,6 @@ Eviction Policy: volatile-lru
 | Supabase Function | Lambda Name | Runtime | Memory |
 |-------------------|-------------|---------|--------|
 | verify-address | address-verify | Node.js 18 | 512MB |
-| import-google-maps-addresses | address-import-gmaps | Node.js 18 | 1024MB |
 | export-nar-data | address-export-nar | Node.js 18 | 2048MB |
 | bulk-geocode | address-bulk-geocode | Node.js 18 | 1024MB |
 | validate-uac | address-validate-uac | Node.js 18 | 256MB |

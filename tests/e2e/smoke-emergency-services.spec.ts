@@ -53,9 +53,11 @@ test('a fire supervisor decides backup of their service and manages only its sta
   expect(decided[0]).toMatchObject({ p_incident: INCIDENT.id, p_approve: true });
 
   await page.goto('/units-profiles?tab=accounts');
-  await page.getByRole('button', { name: /Create|Add/ }).first().click();
-  await page.getByRole('dialog').getByRole('combobox').click();
-  await expect(page.getByRole('option')).toHaveText(['Firefighter', 'Fire brigade supervisor']);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByLabel('Full name').fill('Eva Nchama');
+  await page.getByLabel('Email', { exact: true }).fill('eva@example.com');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByTestId('roles').getByRole('button')).toHaveText(['Firefighter', 'Fire brigade supervisor']);
 });
 
 test('a dispatcher sends backup at once where lives are at risk', async ({ page }) => {

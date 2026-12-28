@@ -1,0 +1,175 @@
+{
+  "menu": {
+    "accounts": "Cuentas",
+    "status": "Estado del sistema"
+  },
+  "retry": "Reintentar",
+  "accounts": {
+    "new": "Crear cuenta",
+    "search": "Buscar por nombre, correo, teléfono, función o zona",
+    "show": "Mostrar",
+    "nobody": "No se encontró a nadie.",
+    "searching": "Buscando…",
+    "others": "Personas sin función de personal",
+    "showMore_one": "Mostrar {{count}} más",
+    "showMore_other": "Mostrar {{count}} más",
+    "notForYou": "Esta página es para quien gestiona cuentas.",
+    "loadFailed": "No se pudieron cargar las cuentas.",
+    "areas": {
+      "all": "Todos",
+      "registry": "Registro",
+      "emergency": "Emergencias",
+      "postal": "Correos",
+      "administration": "Administración",
+      "retired": "Funciones sin uso"
+    },
+    "roles": {
+      "postal_clerk": "Empleado de ventanilla",
+      "postal_agent": "Repartidor",
+      "postal_dispatcher": "Despachador postal",
+      "postal_supervisor": "Supervisor postal",
+      "admin": "Administrador del sistema",
+      "partner": "Socio",
+      "auditor": "Auditor",
+      "data_steward": "Gestor de datos",
+      "support": "Soporte",
+      "moderator": "Moderador",
+      "property_claimant": "Reclamante de propiedad"
+    },
+    "domain": {
+      "nar": "solo direcciones",
+      "car": "solo residencia"
+    },
+    "wholeCountry": "Todo el país",
+    "wholeRegion": "Toda la región de {{region}}",
+    "area": "Zona de trabajo",
+    "chooseArea": "Elija la zona",
+    "noArea": "Esta función no necesita zona.",
+    "step": "Paso {{step}} de 3: {{name}}",
+    "steps": {
+      "0": "la persona",
+      "1": "su función",
+      "2": "su zona"
+    },
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "role": "Función",
+      "area": "Zona",
+      "password": "Contraseña"
+    },
+    "passwordHint": "El sistema propone una contraseña segura. Puede cambiarla (mínimo 8 caracteres).",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "create": "Crear la cuenta",
+    "finish": "Terminar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "created": "Cuenta creada",
+    "handOver": "Entregue estos datos a la persona. La contraseña no se podrá ver después.",
+    "copy": "Copiar los datos",
+    "copied": "Copiado",
+    "noRole": "No tiene ninguna función de personal.",
+    "retiredHint": "Esta función ya no se usa: no abre ninguna página propia. Puede quitarla.",
+    "changeArea": "Cambiar la zona",
+    "takeAway": "Quitar la función",
+    "takeAwaySure": "{{name}} dejará de tener la función «{{role}}». ¿Quitarla?",
+    "give": "Dar la función",
+    "giveOne": "Dar una función",
+    "giveAnother": "Dar otra función",
+    "details": "Cambiar sus datos",
+    "newPassword": "Nueva contraseña",
+    "newPasswordHint": "Si la persona olvidó su contraseña, cree otra y entréguesela. La anterior dejará de funcionar.",
+    "makePassword": "Crear una contraseña nueva",
+    "delete": "Eliminar la cuenta",
+    "deleteHint": "Si la persona solo cambia de puesto, quítele la función en vez de eliminar la cuenta.",
+    "deleteSure": "Se eliminará la cuenta de {{name}} y ya no podrá entrar. No se puede deshacer.",
+    "deleteNow": "Eliminar",
+    "emailTaken": "Ya existe una cuenta con este correo. Búsquela en la lista y déle la función.",
+    "weakPassword": "La contraseña no es válida. Use al menos 8 caracteres.",
+    "badEmail": "El correo no es válido.",
+    "notYours": "Solo puede gestionar al personal de su área.",
+    "failed": "No se pudo guardar. Inténtelo de nuevo.",
+    "import": {
+      "title": "Crear varias cuentas desde un archivo",
+      "hint": "Descargue la plantilla, rellene una línea por persona en Excel y súbala. Si deja la contraseña vacía, el sistema crea una.",
+      "template": "Descargar la plantilla",
+      "roles": "Funciones que puede escribir: {{roles}}.",
+      "file": "Archivo CSV",
+      "exampleName": "Ana Nsue",
+      "empty": "El archivo no tiene personas.",
+      "line": "Línea {{line}}",
+      "more_one": "y {{count}} línea más",
+      "more_other": "y {{count}} líneas más",
+      "problems": {
+        "name": "falta el nombre",
+        "email": "el correo no es válido",
+        "repeated": "el correo está repetido",
+        "role": "la función no está en la lista",
+        "area": "falta la zona o no está en la lista",
+        "password": "la contraseña tiene menos de 8 caracteres"
+      },
+      "progress": "Creando {{done}} de {{total}}…",
+      "create_one": "Crear {{count}} cuenta",
+      "create_other": "Crear {{count}} cuentas",
+      "made_one": "{{count}} cuenta creada.",
+      "made_other": "{{count}} cuentas creadas."
+    }
+  },
+  "status": {
+    "fine": "Todo funciona.",
+    "wrong_one": "Hay {{count}} asunto que revisar.",
+    "wrong_other": "Hay {{count}} asuntos que revisar.",
+    "refresh": "Actualizar",
+    "good": "Correcto",
+    "bad": "Por revisar",
+    "failed": "No se pudo consultar el estado del sistema.",
+    "jobs": {
+      "title": "Tareas automáticas",
+      "noScheduler": "Las tareas automáticas no están activadas. Hay que activar la extensión pg_cron en Supabase.",
+      "names": {
+        "send-sms": "Enviar los SMS",
+        "escalate-unanswered-backup": "Avisar de los refuerzos sin respuesta",
+        "forget-old-sms-lookups": "Borrar las consultas por SMS de más de 90 días"
+      },
+      "ok": "funciona",
+      "waiting": "aún no le ha tocado ejecutarse",
+      "missing": "no está programada",
+      "off": "está parada",
+      "failed": "falló la última vez",
+      "late": "lleva demasiado tiempo sin ejecutarse",
+      "failures_one": "{{count}} fallo en 24 horas",
+      "failures_other": "{{count}} fallos en 24 horas"
+    },
+    "sms": {
+      "title": "Avisos por SMS (7 días)",
+      "ok_one": "{{count}} mensaje enviado, sin fallos.",
+      "ok_other": "{{count}} mensajes enviados, sin fallos.",
+      "not_set_up_one": "{{count}} mensaje no salió porque el servicio de SMS no está configurado. Faltan los datos de Twilio en Supabase.",
+      "not_set_up_other": "{{count}} mensajes no salieron porque el servicio de SMS no está configurado. Faltan los datos de Twilio en Supabase.",
+      "stuck_one": "{{count}} mensaje espera desde hace más de 15 minutos.",
+      "stuck_other": "{{count}} mensajes esperan desde hace más de 15 minutos.",
+      "failed_one": "{{count}} mensaje no llegó.",
+      "failed_other": "{{count}} mensajes no llegaron.",
+      "see": "Ver los mensajes y el motivo"
+    },
+    "lookups": {
+      "title": "Consultas de direcciones por SMS (7 días)",
+      "ok_one": "{{count}} consulta, ningún teléfono sospechoso.",
+      "ok_other": "{{count}} consultas, ningún teléfono sospechoso.",
+      "suspect": "{{misses}} códigos fallidos y {{limited}} intentos por encima del límite. Puede estar probando códigos.",
+      "all": "Ver todas las consultas"
+    },
+    "cleanup": {
+      "title": "Archivo de solicitudes rechazadas antiguas",
+      "last": "Última vez: {{time}}. Debe hacerse cada mes.",
+      "never": "No hay constancia de que se haya hecho nunca. Debe hacerse cada mes."
+    },
+    "documents": {
+      "title": "Documentos de propiedad",
+      "left_one": "{{count}} documento sigue en el almacenamiento público.",
+      "left_other": "{{count}} documentos siguen en el almacenamiento público."
+    }
+  }
+}

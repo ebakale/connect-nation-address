@@ -7,7 +7,7 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, CaptureSteps, FieldRound, UniversalFieldMap, AddressReviews, AddressCorrections, AddressPublishing, RegistryTeam, AnalyticsReports, ProvinceManagement, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyReviews, ResidencyVerificationManager, AdminPanel } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, CaptureSteps, FieldRound, UniversalFieldMap, AddressReviews, AddressCorrections, AddressPublishing, RegistryTeam, ProvinceManagement, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyReviews, ResidencyVerificationManager, Accounts, SystemStatus } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
 import { useWorkRoles } from '@/lib/workRoles';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
@@ -141,11 +141,8 @@ const UnifiedDashboard = () => {
         return <div className="mx-auto max-w-6xl"><RegistryTeam /></div>;
 
       case 'analytics':
-        return (
-          <div className="max-w-6xl">
-            <AnalyticsReports />
-          </div>
-        );
+        // Older links: the figures are part of the team page
+        return <Navigate to="/dashboard?view=registry-team&tab=figures" replace />;
 
       case 'province-management':
         return (
@@ -215,18 +212,19 @@ const UnifiedDashboard = () => {
         // Older links: the figures are part of CAR Administration
         return <CarAdminView dashboard={dashboard} />;
 
-      case 'admin-panel':
-        // The technical tools are the system administrator's
-        if (!hasSystemAdminAccess) return <Navigate to="/dashboard?view=registry-team" replace />;
-        return (
-          <div className="max-w-6xl space-y-6">
-            <AdminPanel />
-          </div>
-        );
+      case 'accounts':
+        // Everyone's accounts are the system administrator's; the registry's are in the team page
+        if (!hasSystemAdminAccess) return <Navigate to="/dashboard?view=registry-team&tab=accounts" replace />;
+        return <div className="mx-auto max-w-3xl"><Accounts /></div>;
 
+      case 'system-status':
+        if (!hasSystemAdminAccess) return <Navigate to="/dashboard?view=registry-team" replace />;
+        return <div className="mx-auto max-w-3xl"><SystemStatus /></div>;
+
+      case 'admin-panel':
       case 'integration':
-        // Older links: integrations are managed in Admin › API & Webhooks
-        return <Navigate to="/dashboard?view=admin-panel&tab=api-webhooks" replace />;
+        // Older links to the former administrator's page
+        return <Navigate to={`/dashboard?view=${hasSystemAdminAccess ? 'accounts' : 'registry-team'}`} replace />;
 
       default:
         return (

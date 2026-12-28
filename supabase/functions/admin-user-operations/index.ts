@@ -89,44 +89,51 @@ serve(async (req) => {
 
         if (signUpError) throw signUpError
 
-        // Create profile
-        const { error: profileInsertError } = await supabaseAdmin
-          .from('profiles')
-          .insert({
-            user_id: newUser.user.id,
-            full_name: userData.full_name,
-            email: userData.email,
-            organization: userData.organization,
-            phone: userData.phone
-          })
+        try {
+          // The database already made the profile and the citizen role when the
+          // account was created (handle_new_user), so both are completed, not repeated
+          const { error: profileInsertError } = await supabaseAdmin
+            .from('profiles')
+            .upsert({
+              user_id: newUser.user.id,
+              full_name: userData.full_name,
+              email: userData.email,
+              organization: userData.organization,
+              phone: userData.phone
+            }, { onConflict: 'user_id' })
 
-        if (profileInsertError) throw profileInsertError
+          if (profileInsertError) throw profileInsertError
 
-        // Assign role
-        const { data: roleData, error: roleError } = await supabaseAdmin
-          .from('user_roles')
-          .insert({
-            user_id: newUser.user.id,
-            role: userData.role,
-            // Emergency responders and supervisors belong to one service
-            ...(userData.service ? { service: userData.service } : {})
-          })
-          .select('id')
-          .single()
+          // Assign role
+          const { data: roleData, error: roleError } = await supabaseAdmin
+            .from('user_roles')
+            .upsert({
+              user_id: newUser.user.id,
+              role: userData.role,
+              // Emergency responders and supervisors belong to one service
+              ...(userData.service ? { service: userData.service } : {})
+            }, { onConflict: 'user_id,role' })
+            .select('id')
+            .single()
 
-        if (roleError) throw roleError
+          if (roleError) throw roleError
 
-        // Add scope if provided
-        if (roleData && userData.scope_type && userData.scope_value) {
-          const { error: scopeError } = await supabaseAdmin
-            .from('user_role_metadata')
-            .insert({
-              user_role_id: roleData.id,
-              scope_type: userData.scope_type,
-              scope_value: userData.scope_value
-            })
+          // Add scope if provided
+          if (roleData && userData.scope_type && userData.scope_value) {
+            const { error: scopeError } = await supabaseAdmin
+              .from('user_role_metadata')
+              .insert({
+                user_role_id: roleData.id,
+                scope_type: userData.scope_type,
+                scope_value: userData.scope_value
+              })
 
-          if (scopeError) throw scopeError
+            if (scopeError) throw scopeError
+          }
+        } catch (error) {
+          // Not half an account: otherwise trying again says the email is taken
+          await supabaseAdmin.auth.admin.deleteUser(newUser.user.id)
+          throw error
         }
 
         result = { 
@@ -173,6 +180,7 @@ serve(async (req) => {
       }
 
       case 'deleteUser': {
+        if (userId === user.id) throw new Error('You cannot delete your own account')
         const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(userId)
         if (deleteError) throw deleteError
         

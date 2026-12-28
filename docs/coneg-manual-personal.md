@@ -85,10 +85,10 @@ El administrador del registro supervisa el registro y organiza a su equipo, pero
 
 - **Trabajo pendiente**: por región, las solicitudes de dirección, las de residencia y las visitas que esperan, y cuántos revisores y agentes de campo hay. Un aviso en rojo dice dónde no hay nadie que pueda hacerlo.
 - **Personas**: el personal del registro, con su función, su zona y su teléfono.
-- **Cuentas**: da y quita los roles del registro (agente de campo, verificador, registrador, administrador del registro) y elige su área de la lista. Un rol sin área cubre todo el país.
+- **Cuentas**: da y quita los roles del registro (agente de campo, verificador, registrador, administrador del registro) y elige su zona. Crea las cuentas en tres pasos: la persona, su función y su zona.
 - **Cifras**: direcciones por región, tipo y estado, su evolución y la calidad del registro.
 
-Además tiene **Solicitudes de residencia**, para consultarlas, y **Administración CAR**, el registro ciudadano. Las herramientas técnicas son del administrador del sistema.
+Además tiene **Solicitudes de residencia**, para consultarlas, y **Administración CAR**, el registro ciudadano. Las cuentas del resto del personal y el estado del sistema son del administrador del sistema.
 
 Si una región acumula solicitudes, asigne más verificadores a esa región.
 
@@ -223,15 +223,26 @@ El supervisor postal supervisa las oficinas, el personal y el servicio. No recib
 
 ## Administrador del sistema
 
-El administrador del sistema gestiona las cuentas, los roles y la configuración. Conserva todos los poderes como último recurso, para emergencias o para corregir errores.
+El administrador del sistema da a cada persona su cuenta y vigila que el sistema funcione. Conserva todos los poderes como último recurso, para emergencias o para corregir errores. En **Administración** tiene tres páginas: Cuentas, Estado del sistema y Equipo (la del administrador del registro).
 
-**Dar una cuenta y un rol** (Administrador › Gestión de Usuarios):
+**Crear una cuenta** (Cuentas › Crear cuenta), en tres pasos:
 
-1. Cree el usuario con su nombre y correo, o impórtelos en bloque desde un CSV.
-2. Añádale uno o varios roles.
-3. Para un rol con zona (verificador, registrador, agente de campo, despachador, supervisor), elija la región y, si hace falta, la localidad de la lista. Sin zona, el rol cubre todo el país.
-4. Al personal de correos, destínelo a su oficina en Oficinas de correos.
+1. **La persona**: su nombre y su correo; el teléfono es opcional. El sistema propone una contraseña segura.
+2. **Su función**, por área: Registro, Emergencias, Correos o Administración.
+3. **Su zona**, si la función la necesita: la localidad, la región o todo el país.
 
-En la importación en bloque, una zona que no está en la lista se rechaza; las que solo difieren en tildes o guiones se guardan con la grafía de la lista.
+Al terminar, copie los datos y entrégueselos a la persona: la contraseña no se podrá ver después. Al personal de correos, destínelo además a su oficina en Oficinas de correos.
 
-**Otras pestañas de Administrador**: Permisos, Flujos de Trabajo, Sistema UAC, Calidad, Traducciones (revisar textos en los tres idiomas), Documentación, API y Webhooks, y Herramientas del Sistema (importar desde Google Maps, el registro de consultas por SMS y la reparación de direcciones que faltan en el registro).
+**Cambiar una cuenta.** Busque a la persona y pulse su nombre. Puede cambiar su zona, quitarle la función o darle otra, corregir sus datos, crear una contraseña nueva o eliminar la cuenta. Para dar una función a un ciudadano que ya tiene cuenta, escriba al menos tres letras de su nombre o su correo.
+
+**Funciones sin uso.** Las funciones que no abren ninguna página propia (socio, auditor, gestor de datos, soporte, moderador y reclamante de propiedad) ya no se dan. Si alguien tiene una, aparece un filtro con ese nombre para que pueda quitársela.
+
+**Crear varias cuentas.** Pulse «Crear varias cuentas desde un archivo», descargue la plantilla y rellene una línea por persona. El sistema comprueba el archivo antes de crear nada y señala las líneas con errores. Al final muestra las contraseñas para repartirlas.
+
+**Estado del sistema** dice si todo funciona y pone primero lo que hay que revisar:
+
+- **Tareas automáticas**: enviar los SMS, avisar de los refuerzos sin respuesta y borrar las consultas antiguas.
+- **Avisos por SMS**: los mensajes de los últimos 7 días que no salieron o no llegaron.
+- **Consultas de direcciones por SMS**: los teléfonos que parecen estar probando códigos.
+- **Archivo de solicitudes rechazadas antiguas**: cuándo se hizo por última vez. Debe hacerse cada mes.
+- **Documentos de propiedad**: solo aparece si queda alguno en el almacenamiento público, con el botón para trasladarlos.

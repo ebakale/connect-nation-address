@@ -1,7 +1,6 @@
 import { Separator } from "@/components/ui/separator";
-import { GoogleMapsImporter } from "@/components/GoogleMapsImporter";
 import { AddressExporter } from "@/components/AddressExporter";
-import { Import, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function AddressDataManager() {
@@ -14,17 +13,6 @@ export function AddressDataManager() {
         <p className="text-muted-foreground">
           {t('importExportAddresses')}
         </p>
-      </div>
-
-      <Separator />
-
-      {/* Google Maps Importer Section */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Import className="h-5 w-5 text-primary" />
-          <h3 className="text-lg font-semibold">{t('importAddresses')}</h3>
-        </div>
-        <GoogleMapsImporter />
       </div>
 
       <Separator />

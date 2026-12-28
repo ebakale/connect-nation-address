@@ -5806,6 +5806,7 @@ export type Database = {
       }
       sms_language: { Args: { p_text: string }; Returns: string }
       sms_plain: { Args: { p: string }; Returns: string }
+      system_status: { Args: never; Returns: Json }
       take_customs_duty: {
         Args: {
           p_method: string

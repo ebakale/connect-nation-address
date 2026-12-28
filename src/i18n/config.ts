@@ -10,7 +10,7 @@ type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 // Loaded at startup. Other files in locales/ (such as docs.json, used only by
 // the Documentation page) are loaded when a page first asks for them.
-const NAMESPACES = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo', 'registry'];
+const NAMESPACES = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo', 'registry', 'system'];
 
 // Translation files are downloaded per language, only when that language is
 // used (Vite builds each JSON file into its own small file). Previously all

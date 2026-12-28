@@ -1,0 +1,175 @@
+{
+  "menu": {
+    "accounts": "Comptes",
+    "status": "État du système"
+  },
+  "retry": "Réessayer",
+  "accounts": {
+    "new": "Créer un compte",
+    "search": "Rechercher par nom, e-mail, téléphone, fonction ou zone",
+    "show": "Afficher",
+    "nobody": "Personne n'a été trouvé.",
+    "searching": "Recherche…",
+    "others": "Personnes sans fonction de personnel",
+    "showMore_one": "Afficher {{count}} de plus",
+    "showMore_other": "Afficher {{count}} de plus",
+    "notForYou": "Cette page est destinée aux personnes qui gèrent les comptes.",
+    "loadFailed": "Les comptes n'ont pas pu être chargés.",
+    "areas": {
+      "all": "Tous",
+      "registry": "Registre",
+      "emergency": "Urgences",
+      "postal": "Poste",
+      "administration": "Administration",
+      "retired": "Fonctions inutilisées"
+    },
+    "roles": {
+      "postal_clerk": "Agent de guichet",
+      "postal_agent": "Livreur",
+      "postal_dispatcher": "Répartiteur postal",
+      "postal_supervisor": "Superviseur postal",
+      "admin": "Administrateur du système",
+      "partner": "Partenaire",
+      "auditor": "Auditeur",
+      "data_steward": "Gestionnaire de données",
+      "support": "Assistance",
+      "moderator": "Modérateur",
+      "property_claimant": "Demandeur de propriété"
+    },
+    "domain": {
+      "nar": "adresses uniquement",
+      "car": "résidence uniquement"
+    },
+    "wholeCountry": "Tout le pays",
+    "wholeRegion": "Toute la région de {{region}}",
+    "area": "Zone de travail",
+    "chooseArea": "Choisissez la zone",
+    "noArea": "Cette fonction n'a pas besoin de zone.",
+    "step": "Étape {{step}} sur 3 : {{name}}",
+    "steps": {
+      "0": "la personne",
+      "1": "sa fonction",
+      "2": "sa zone"
+    },
+    "fields": {
+      "name": "Nom complet",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "role": "Fonction",
+      "area": "Zone",
+      "password": "Mot de passe"
+    },
+    "passwordHint": "Le système propose un mot de passe sûr. Vous pouvez le changer (8 caractères minimum).",
+    "continue": "Continuer",
+    "back": "Retour",
+    "create": "Créer le compte",
+    "finish": "Terminer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "created": "Compte créé",
+    "handOver": "Remettez ces informations à la personne. Le mot de passe ne pourra plus être vu ensuite.",
+    "copy": "Copier les informations",
+    "copied": "Copié",
+    "noRole": "Cette personne n'a aucune fonction de personnel.",
+    "retiredHint": "Cette fonction n'est plus utilisée : elle n'ouvre aucune page propre. Vous pouvez la retirer.",
+    "changeArea": "Changer la zone",
+    "takeAway": "Retirer la fonction",
+    "takeAwaySure": "{{name}} n'aura plus la fonction « {{role}} ». La retirer ?",
+    "give": "Donner la fonction",
+    "giveOne": "Donner une fonction",
+    "giveAnother": "Donner une autre fonction",
+    "details": "Modifier ses informations",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordHint": "Si la personne a oublié son mot de passe, créez-en un autre et remettez-le-lui. L'ancien ne fonctionnera plus.",
+    "makePassword": "Créer un nouveau mot de passe",
+    "delete": "Supprimer le compte",
+    "deleteHint": "Si la personne change seulement de poste, retirez-lui la fonction au lieu de supprimer le compte.",
+    "deleteSure": "Le compte de {{name}} sera supprimé et la personne ne pourra plus se connecter. Cette action est irréversible.",
+    "deleteNow": "Supprimer",
+    "emailTaken": "Un compte existe déjà avec cet e-mail. Cherchez-le dans la liste et donnez-lui la fonction.",
+    "weakPassword": "Le mot de passe n'est pas valable. Utilisez au moins 8 caractères.",
+    "badEmail": "L'e-mail n'est pas valable.",
+    "notYours": "Vous ne pouvez gérer que le personnel de votre domaine.",
+    "failed": "L'enregistrement a échoué. Réessayez.",
+    "import": {
+      "title": "Créer plusieurs comptes à partir d'un fichier",
+      "hint": "Téléchargez le modèle, remplissez une ligne par personne dans Excel et envoyez-le. Si le mot de passe est vide, le système en crée un.",
+      "template": "Télécharger le modèle",
+      "roles": "Fonctions que vous pouvez écrire : {{roles}}.",
+      "file": "Fichier CSV",
+      "exampleName": "Ana Nsue",
+      "empty": "Le fichier ne contient personne.",
+      "line": "Ligne {{line}}",
+      "more_one": "et {{count}} autre ligne",
+      "more_other": "et {{count}} autres lignes",
+      "problems": {
+        "name": "le nom manque",
+        "email": "l'e-mail n'est pas valable",
+        "repeated": "l'e-mail est répété",
+        "role": "la fonction n'est pas dans la liste",
+        "area": "la zone manque ou n'est pas dans la liste",
+        "password": "le mot de passe a moins de 8 caractères"
+      },
+      "progress": "Création de {{done}} sur {{total}}…",
+      "create_one": "Créer {{count}} compte",
+      "create_other": "Créer {{count}} comptes",
+      "made_one": "{{count}} compte créé.",
+      "made_other": "{{count}} comptes créés."
+    }
+  },
+  "status": {
+    "fine": "Tout fonctionne.",
+    "wrong_one": "{{count}} point à vérifier.",
+    "wrong_other": "{{count}} points à vérifier.",
+    "refresh": "Actualiser",
+    "good": "Correct",
+    "bad": "À vérifier",
+    "failed": "L'état du système n'a pas pu être consulté.",
+    "jobs": {
+      "title": "Tâches automatiques",
+      "noScheduler": "Les tâches automatiques ne sont pas activées. Il faut activer l'extension pg_cron dans Supabase.",
+      "names": {
+        "send-sms": "Envoyer les SMS",
+        "escalate-unanswered-backup": "Transmettre les demandes de renfort sans réponse",
+        "forget-old-sms-lookups": "Effacer les recherches par SMS de plus de 90 jours"
+      },
+      "ok": "fonctionne",
+      "waiting": "n'a pas encore eu à s'exécuter",
+      "missing": "n'est pas programmée",
+      "off": "est arrêtée",
+      "failed": "a échoué la dernière fois",
+      "late": "ne s'est pas exécutée depuis trop longtemps",
+      "failures_one": "{{count}} échec en 24 heures",
+      "failures_other": "{{count}} échecs en 24 heures"
+    },
+    "sms": {
+      "title": "Avis par SMS (7 jours)",
+      "ok_one": "{{count}} message envoyé, sans échec.",
+      "ok_other": "{{count}} messages envoyés, sans échec.",
+      "not_set_up_one": "{{count}} message n'est pas parti car le service SMS n'est pas configuré. Il manque les données Twilio dans Supabase.",
+      "not_set_up_other": "{{count}} messages ne sont pas partis car le service SMS n'est pas configuré. Il manque les données Twilio dans Supabase.",
+      "stuck_one": "{{count}} message attend depuis plus de 15 minutes.",
+      "stuck_other": "{{count}} messages attendent depuis plus de 15 minutes.",
+      "failed_one": "{{count}} message n'est pas arrivé.",
+      "failed_other": "{{count}} messages ne sont pas arrivés.",
+      "see": "Voir les messages et la raison"
+    },
+    "lookups": {
+      "title": "Recherches d'adresses par SMS (7 jours)",
+      "ok_one": "{{count}} recherche, aucun téléphone suspect.",
+      "ok_other": "{{count}} recherches, aucun téléphone suspect.",
+      "suspect": "{{misses}} codes erronés et {{limited}} essais au-delà de la limite. Cette personne essaie peut-être des codes.",
+      "all": "Voir toutes les recherches"
+    },
+    "cleanup": {
+      "title": "Archivage des anciennes demandes rejetées",
+      "last": "Dernière fois : {{time}}. À faire chaque mois.",
+      "never": "Rien n'indique que cela ait déjà été fait. À faire chaque mois."
+    },
+    "documents": {
+      "title": "Documents de propriété",
+      "left_one": "{{count}} document est encore dans le stockage public.",
+      "left_other": "{{count}} documents sont encore dans le stockage public."
+    }
+  }
+}

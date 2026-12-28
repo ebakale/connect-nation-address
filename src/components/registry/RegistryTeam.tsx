@@ -1,6 +1,5 @@
 // The registry administrator's page: what waits in each region and who is there
-// to do it, the people, their accounts, and the figures. The technical tools
-// are the system administrator's (AdminPanel).
+// to do it, the people, their accounts, and the figures.
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
@@ -10,7 +9,8 @@ import { AlertTriangle, Loader2, Phone } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { AnalyticsReports } from '@/components/AnalyticsReports';
 import { QualityDashboard } from '@/components/QualityDashboard';
-import UserManager from '@/components/UserManager';
+import { Accounts } from '@/components/accounts/Accounts';
+import { useUserRole } from '@/hooks/useUserRole';
 import { Fold } from '@/components/review/AddressReviews';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -57,8 +57,10 @@ const useMembers = () => useQuery({
 export const RegistryTeam = () => {
   const { t } = useTranslation('registry');
   const { overseesRegistry } = useWorkRoles();
+  const { hasSystemAdminAccess } = useUserRole();
   const [params, setParams] = useSearchParams();
-  const tabs = ['waiting', 'people', 'accounts', 'figures'].map((value) => ({ value, label: t(`team.tabs.${value}`) }));
+  // The system administrator has everyone's accounts on their own page
+  const tabs = ['waiting', 'people', ...(hasSystemAdminAccess ? [] : ['accounts']), 'figures'].map((value) => ({ value, label: t(`team.tabs.${value}`) }));
   const tab = tabs.find((x) => x.value === params.get('tab'))?.value ?? 'waiting';
   const open = (value: string) => {
     const next = new URLSearchParams(params);
@@ -71,7 +73,7 @@ export const RegistryTeam = () => {
       <ResponsiveTabsList tabs={tabs} value={tab} onValueChange={open} />
       <TabsContent value="waiting"><Waiting /></TabsContent>
       <TabsContent value="people"><People /></TabsContent>
-      <TabsContent value="accounts"><UserManager /></TabsContent>
+      <TabsContent value="accounts"><Accounts /></TabsContent>
       <TabsContent value="figures" className="space-y-6"><AnalyticsReports /><Fold title={t('team.quality')}><QualityDashboard /></Fold></TabsContent>
     </Tabs>
   );

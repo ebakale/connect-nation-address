@@ -1829,7 +1829,6 @@
     "checkOwner": "Asegúrese de que se refiere a este edificio y está a nombre de quien lo solicita.",
     "checkBusiness": "Asegúrese de que se refiere a este negocio.",
     "checkInstitution": "Asegúrese de que esta persona puede representar a la institución.",
-    "moveTitle": "Documentos de propiedad",
     "moveBody": "Los documentos enviados antes de enero de 2027 se guardaron donde cualquiera con el enlace podía abrirlos. Esto los traslada al almacenamiento privado. Se puede repetir sin riesgo.",
     "move": "Trasladar los documentos antiguos",
     "moveDone": "Documentos trasladados: {{moved}}. No queda ninguno en el almacenamiento público, salvo que se indique abajo.",

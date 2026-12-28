@@ -7,7 +7,7 @@
 import {
   Activity, BarChart3, Banknote, Building2, Globe, Headset, Camera, CheckCircle, Clock, Crown, Home, Inbox, Landmark,
   Map as MapIcon, MapPin, MapPinned, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
-  Undo2, User, Users, Wallet, Wrench, type LucideIcon,
+  Undo2, User, UserCog, Users, Wallet, Wrench, type LucideIcon,
 } from 'lucide-react';
 import type { UserRole } from '@/hooks/useUserRole';
 import { ROUTE_ROLES } from './routeAccess';
@@ -105,16 +105,16 @@ export function buildStaffMenu({
     });
   }
 
-  // Administration: users, settings and figures for the whole system
+  // Administration: accounts, whether the system works, and the registry team
   if (adminAccess) {
     areas.push({
       key: 'administration',
       label: 'common:staffMenu.administration',
       items: [
+        // The registry administrator finds the accounts of their staff in the team page
+        admin && item('registry:accounts', 'system:menu.accounts', UserCog, view('accounts')),
+        admin && item('registry:system-status', 'system:menu.status', Activity, view('system-status')),
         item('registry:registry-team', 'registry:menu.team', Users, view('registry-team')),
-        // The registry administrator finds the figures in the team page, and has no technical tools
-        admin && item('registry:admin-panel', 'dashboard:admin', Settings, view('admin-panel')),
-        admin && item('registry:analytics', 'dashboard:analytics', BarChart3, view('analytics')),
       ].filter(Boolean) as StaffMenuItem[],
     });
   }

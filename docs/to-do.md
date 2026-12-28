@@ -11,7 +11,7 @@ Added 26 December 2026. Not started. Do not give any organisation a key until st
 - [ ] **1. Agree the rules.** Authorisation from the ministry in charge of Postal Services, a lawyer's confirmation of the data protection basis, and a signed agreement with each organisation (purpose, permitted data, price, penalties).
 - [ ] **2. Tighten the existing connection code.** Leave private homes out of the answers, remove approving and rejecting requests, and check the caller in every function. Needs no partner, so it can go first.
   - [ ] In Supabase, under Edge Functions → Secrets, check whether `API_MASTER_KEY` or any `GOV_API_KEY_…` is set, and remove those nobody uses.
-- [ ] **3. Give each organisation its own access.** Its own key with permissions, an expiry date, limits, a usage log and instant cancellation. Make the keys created in the admin screen work.
+- [ ] **3. Give each organisation its own access.** Its own key with permissions, an expiry date, limits, a usage log and instant cancellation. The old admin screen for keys was removed because its keys opened nothing; build a new one with keys that work.
 - [ ] **4. Build the address check with the person's approval.** The person approves in the ConEG app; the organisation gets only yes or no, the type of proof (declared or proven with documents) and the date.
 - [ ] **5. Signed notifications**, only if partners need them.
 - [ ] **6. Pilot with one bank.** Test key and invented data first, then a security review, then a real key.
@@ -35,6 +35,15 @@ Added 28 December 2026. Built, not yet live.
 
 - [ ] **1. Put them live.** In Supabase, run migration `20270118120000`. Then publish the app.
 - [ ] **2. Try them for real**: a field agent sends an address, a verifier decides it, a registrar joins two codes of one place.
+
+### System administrator's pages
+
+Added 28 December 2026. Built, not yet live.
+
+- [ ] **1. Put them live.** In Supabase, run migration `20270119120000` and deploy `admin-user-operations`. Then publish the app.
+- [ ] **2. Delete the functions no longer used** in Supabase: `import-google-maps-addresses`, `fix-missing-nar-address`, `save-translation-fix` and `suggest-translation`.
+- [ ] **3. Open System status** and deal with what it shows, including the monthly archiving of old rejected requests, which the project does not schedule.
+- [ ] **4. Take away the unused roles** that Accounts lists, if anyone has one.
 
 ### Deletion period for private documents
 
