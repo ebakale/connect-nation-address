@@ -2,13 +2,16 @@
 // its incident to another free unit in two taps.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRightLeft, Phone } from 'lucide-react';
+import { ArrowRightLeft, MessageSquare, Phone, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { supabase } from '@/integrations/supabase/client';
 import { serviceOf } from '@/lib/emergencyServices';
 import { reassign } from '@/lib/teamWork';
+import { telLink } from '@/lib/utils';
 import { OUT_OF_SERVICE, stageOf, stepsOf } from '@/lib/unitStatus';
 import { minutesSince } from '@/components/centre/useCentre';
 import type { AreaUnit, Incident } from './useSupervision';
@@ -19,17 +22,40 @@ interface UnitsCardProps {
   incidents: Incident[];
   loading: boolean;
   failed: boolean;
-  /** A service's supervisor may pass incidents between its units */
-  canPass: boolean;
+  /** A service's supervisor may pass incidents between its units and write to them */
+  canManage: boolean;
   userId: string;
   onOpen: (incidentId: string) => void;
   onChanged: () => void;
 }
 
-export const UnitsCard = ({ units, incidents, loading, failed, canPass, userId, onOpen, onChanged }: UnitsCardProps) => {
+export const UnitsCard = ({ units, incidents, loading, failed, canManage, userId, onOpen, onChanged }: UnitsCardProps) => {
   const { t } = useTranslation('emergency');
   const [passing, setPassing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const [writing, setWriting] = useState<string | null>(null);
+  const [text, setText] = useState('');
+
+  /** It reaches the unit's own page and phones (UnitMessages) */
+  const write = async (unit: AreaUnit) => {
+    setSaving(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('unit-communications', {
+        body: { action: 'send_message', message_type: 'text', message_content: text.trim(), priority_level: 2, to_unit_ids: [unit.id] },
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error('No confirmation');
+      toast.success(t('dispatchBoard.messageSent', { to: unit.unit_name }));
+      setText('');
+      setWriting(null);
+    } catch (error) {
+      console.error('Message not sent:', error);
+      toast.error(t('dispatchBoard.messageFailed'));
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const attending = (code: string) => incidents.filter((i) => i.assigned_units?.includes(code) && stageOf(i, code) !== 'resolved');
   const rank = (u: AreaUnit) => (attending(u.unit_code).length ? 0 : OUT_OF_SERVICE.includes(u.status ?? '') ? 2 : 1);
@@ -71,15 +97,26 @@ export const UnitsCard = ({ units, incidents, loading, failed, canPass, userId, 
                     <Badge variant={u.status === 'available' ? 'default' : 'secondary'}>
                       {t(`centre.unitStatus.${u.status}`, { defaultValue: u.status ?? '—' })}
                     </Badge>
+                    {canManage && (
+                      <Button size="icon" variant="outline" aria-expanded={writing === u.id} aria-label={t('supervisorPage.writeTo', { unit: u.unit_name })} onClick={() => setWriting(writing === u.id ? null : u.id)}>
+                        <MessageSquare className="h-4 w-4" />
+                      </Button>
+                    )}
                     {lead?.phone && (
                       <Button asChild size="icon" variant="outline">
-                        <a href={`tel:${lead.phone.replace(/[^+\d]/g, '')}`} aria-label={t('supervisorPage.callLead', { name: lead.full_name ?? u.unit_name })}>
+                        <a href={telLink(lead.phone)} aria-label={t('supervisorPage.callLead', { name: lead.full_name ?? u.unit_name })}>
                           <Phone className="h-4 w-4" />
                         </a>
                       </Button>
                     )}
                   </div>
                 </div>
+                {writing === u.id && (
+                  <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) void write(u); }}>
+                    <Input autoFocus className="h-11" value={text} onChange={(e) => setText(e.target.value)} aria-label={t('supervisorPage.writeTo', { unit: u.unit_name })} placeholder={t('supervisorPage.writeTo', { unit: u.unit_name })} />
+                    <Button type="submit" className="h-11" disabled={saving || !text.trim()} aria-label={t('leadPage.send')}><Send className="h-5 w-5" /></Button>
+                  </form>
+                )}
                 {attending(u.unit_code).map((i) => {
                   const stage = stageOf(i, u.unit_code);
                   const since = (stage !== 'dispatched' && stepsOf(i, u.unit_code)[stage]) || i.dispatched_at;
@@ -92,7 +129,7 @@ export const UnitsCard = ({ units, incidents, loading, failed, canPass, userId, 
                           {' · '}{t(`emergencyTypeLabels.${i.emergency_type}`, { defaultValue: i.emergency_type })}
                           {' · '}{t(`unitSteps.stage.${stage}`)}{since && ` · ${t('centre.minutes', { value: minutesSince(since) })}`}
                         </button>
-                        {canPass && passing !== key && (
+                        {canManage && passing !== key && (
                           <Button size="sm" variant="outline" onClick={() => setPassing(key)}>
                             <ArrowRightLeft className="mr-1 h-4 w-4" aria-hidden="true" />{t('supervisorPage.pass')}
                           </Button>

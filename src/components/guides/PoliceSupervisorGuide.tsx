@@ -212,11 +212,7 @@ export function PoliceSupervisorGuide() {
           <h3 className="font-semibold mt-4">{t('guides.policeSupervisor.unitPerformanceMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
             <li><strong>{t('guides.policeSupervisor.responseTimes')}</strong>{' '}{t('guides.policeSupervisor.averageTimeToReachIncidents')}</li>
-            <li><strong>{t('guides.policeSupervisor.resolutionTimes')}</strong>{' '}{t('guides.policeSupervisor.timeToHandleIncidents')}</li>
             <li><strong>{t('guides.policeSupervisor.incidentsPerShift')}</strong>{' '}{t('guides.policeSupervisor.workloadTracking')}</li>
-            <li><strong>{t('guides.policeSupervisor.statusCompliance')}</strong>{' '}{t('guides.policeSupervisor.timelyStatusUpdates')}</li>
-            <li><strong>{t('guides.policeSupervisor.backupRequests')}</strong>{' '}{t('guides.policeSupervisor.frequencyAndReasons')}</li>
-            <li><strong>{t('guides.policeSupervisor.evidenceCaptureRate')}</strong>{' '}{t('guides.policeSupervisor.documentationQuality')}</li>
           </ul>
 
           <h3 className="font-semibold mt-4">{t('guides.policeSupervisor.timeRangeOptions')}</h3>

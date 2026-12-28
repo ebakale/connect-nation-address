@@ -413,8 +413,8 @@ Unidad llega a la escena
   └── Oficial comienza manejo del incidente
   ↓
 Proceso de solicitud de respaldo (si es necesario)
-  ├── Líder de unidad abre RequestBackupDialog
-  ├── Especifica requisitos de respaldo
+  ├── Cualquier miembro pulsa «Pedir refuerzos»
+  ├── Elige el servicio: Policía, Bomberos o Ambulancia
   ├── Edge function process-backup-request activada
   ├── Notificaciones de emergencia creadas para unidades cercanas
   ├── Estado actualizado a "backup_requested"

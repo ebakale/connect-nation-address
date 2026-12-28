@@ -33,9 +33,7 @@ export const useUserRole = () => {
   // The scopes of each role on its own: a verifier's area is not a police officer's city
   const [scopesByRole, setScopesByRole] = useState<Partial<Record<NonNullable<UserRole>, RoleMetadata[]>>>({});
   const [loading, setLoading] = useState(true);
-  const [isUnitLead, setIsUnitLead] = useState(false);
   // Whom that answer is about: until then nobody knows whether they lead a unit
-  const [unitLeadKnownFor, setUnitLeadKnownFor] = useState<string | null>(null);
   // The services the person works for as responder or supervisor (user_roles.service);
   // 'centre' is the manager of the dispatch centre
   const [emergencyRoles, setEmergencyRoles] = useState<{ supervisor: boolean; service: string; national: boolean }[]>([]);
@@ -236,40 +234,6 @@ export const useUserRole = () => {
   const hasCARManagementAccess = isCARAdmin || hasSystemAdminAccess || hasRegistrarAccess;
   const hasCARVerificationAccess = hasCARAccess || hasVerifierAccess;
   
-  useEffect(() => {
-    const checkUnitLeadStatus = async () => {
-      if (!user?.id || !isPoliceOperator) {
-        setIsUnitLead(false);
-        return;
-      }
-      
-      try {
-        const { data, error } = await supabase
-          .from('emergency_unit_members')
-          .select('is_lead')
-          .eq('officer_id', user.id)
-          .eq('is_lead', true)
-          .limit(1)
-          .maybeSingle();
-          
-        if (error) {
-          console.error('Error checking unit lead status:', error);
-          setIsUnitLead(false);
-          return;
-        }
-        
-        setIsUnitLead(data?.is_lead === true);
-      } catch (error) {
-        console.error('Error checking unit lead status:', error);
-        setIsUnitLead(false);
-      } finally {
-        setUnitLeadKnownFor(user.id);
-      }
-    };
-    
-    checkUnitLeadStatus();
-  }, [user?.id, isPoliceOperator]);
-  
   // Operational Permissions based on the permission map
   const canSearchVerifiedAddresses = true; // All roles can search verified addresses
   
@@ -452,8 +416,6 @@ export const useUserRole = () => {
     // CAR access checks
     hasCARManagementAccess,
     hasCARVerificationAccess,
-    isUnitLead,
-    unitLeadReady: !!user?.id && unitLeadKnownFor === user.id,
     // Operational permissions
     canSearchVerifiedAddresses,
     canCreateDraftAddress,

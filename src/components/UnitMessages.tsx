@@ -1,4 +1,4 @@
-// A unit's messages with the dispatch centre, on its lead's page.
+// A unit's messages with the dispatch centre, for its crew.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -22,15 +22,18 @@ const call = async (body: Record<string, unknown>) => {
   return data;
 };
 
+export const useUnitMessages = (unitId: string | undefined) => useQuery({
+  queryKey: ['unit-messages', unitId],
+  enabled: !!unitId,
+  queryFn: async (): Promise<Message[]> => (await call({ action: 'get_messages' }))?.messages ?? [],
+  refetchInterval: 15_000,
+});
+
 export const UnitMessages = ({ unitId, userId }: { unitId: string; userId: string }) => {
   const { t } = useTranslation('emergency');
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
-  const messages = useQuery({
-    queryKey: ['unit-messages', unitId],
-    queryFn: async (): Promise<Message[]> => (await call({ action: 'get_messages' }))?.messages ?? [],
-    refetchInterval: 15_000,
-  });
+  const messages = useUnitMessages(unitId);
 
   const run = async (body: Record<string, unknown>) => {
     setSaving(true);

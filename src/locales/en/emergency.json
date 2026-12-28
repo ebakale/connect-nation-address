@@ -1699,7 +1699,6 @@
     "team": "Team",
     "performance": "Performance",
     "staff": "Police staff",
-    "settings": "Settings",
     "audit": "Audit log"
   },
   "callIntake": {
@@ -1786,11 +1785,8 @@
       "uncovered": "Cities with no dispatcher on duty",
       "allServices": "All services",
       "allCities": "All cities",
-      "waitingTitle": "Waiting for a unit",
-      "waitingHint": "The longest wait first; in red from {{minutes}} minutes.",
-      "nothingWaiting": "Every emergency has a unit.",
+      "waitingHint": "Those without a unit first; in red from {{minutes}} minutes.",
       "incidents": "Open emergencies",
-      "fullMap": "Map with units",
       "unitCounts": "{{free}} available, {{busy}} busy, {{out}} out of service",
       "noUnits": "No units"
     },
@@ -2020,7 +2016,9 @@
       "approved": "Backup approved ({{service}}): the dispatcher sends the unit",
       "sent": "Backup sent ({{service}})",
       "denied": "Backup refused ({{service}})"
-    }
+    },
+    "message": "WE NEED BACKUP: {{service}}. We have no emergency assigned: please register one at our position.",
+    "messageSent": "Request sent to the dispatch centre ({{service}}). If it is urgent, call by radio too."
   },
   "leadPage": {
     "radio": "radio {{channel}}",
@@ -2029,7 +2027,7 @@
     "navigate": "Navigate",
     "notes": "Details and notes",
     "next": "Next",
-    "team": "My team",
+    "team": "Team",
     "call": "Call",
     "messages": "Messages with the centre",
     "write": "Write to the dispatch centre",
@@ -2038,7 +2036,11 @@
     "you": "You",
     "others": "Received",
     "seen": "read",
-    "confirm": "Mark as read"
+    "confirm": "Mark as read",
+    "noUnit": "You are not in a unit yet. Ask your supervisor to add you to one.",
+    "myUnits": "My units",
+    "more": "More: units sent and history",
+    "photo": "Add a photo"
   },
   "supervisorPage": {
     "decisions": "Waiting for your decision",
@@ -2065,7 +2067,8 @@
     "nobodyFree": "No other unit is free.",
     "passed": "{{incident}} goes to {{unit}}",
     "more": "Other options",
-    "history": "Backup requests received"
+    "history": "Backup requests received",
+    "writeTo": "Write to {{unit}}"
   },
   "dispatchBoard": {
     "toDo": "What to do now",
@@ -2104,5 +2107,12 @@
     "comeBack": "Back to work",
     "dutyFailed": "Your status was not saved. Try again.",
     "closed": "Closed emergencies ({{count}})"
+  },
+  "performancePage": {
+    "cases": "Emergencies attended",
+    "closed": "Finished",
+    "arrival": "Time to arrive",
+    "byUnit": "By unit",
+    "hint": "The time runs from the first unit being sent to each one arriving. It is the middle value: half arrived sooner. “—” means there is no data."
   }
 }

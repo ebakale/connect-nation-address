@@ -1178,7 +1178,13 @@
       "confirmDelivered": "Confirm delivery",
       "confirmResolved": "Mark resolved",
       "cancel": "Cancel"
-    }
+    },
+    "unit": "Unit",
+    "notesAndPhotos": "Notes and photos",
+    "backupOffline": "Without a connection you cannot ask for backup here: call by radio.",
+    "needsConnection": "Messages and your team need a connection.",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread"
   },
   "site": {
     "tagline": "National digital services platform · Republic of Equatorial Guinea",

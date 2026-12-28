@@ -413,8 +413,8 @@ Unit arrives at scene
   └── Officer begins incident handling
   ↓
 Backup request process (if needed)
-  ├── Unit lead opens RequestBackupDialog
-  ├── Specifies backup requirements and urgency level
+  ├── Any member presses "Ask for backup"
+  ├── Chooses the service: Police, Fire brigade or Ambulance
   ├── process-backup-request edge function triggered
   ├── Emergency notifications sent to dispatchers/supervisors
   ├── Status updated to "backup_requested"

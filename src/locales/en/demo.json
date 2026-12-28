@@ -676,7 +676,7 @@
         "officer": { "role": "Responder", "name": "Officer Miguel Rodríguez" },
         "dispatcher": { "role": "Dispatcher", "name": "Elena García" }
       },
-      "modules": ["PoliceDashboard (Field tab)", "UnitFieldDashboard", "Evidence Capture", "Navigation"],
+      "modules": ["PoliceDashboard (Field tab)", "My unit", "Evidence Capture", "Navigation"],
       "steps": {
         "1": {
           "action": "Miguel opens the app on his mobile device",
@@ -684,8 +684,8 @@
           "notes": "Explain role-based tab selection."
         },
         "2": {
-          "action": "His UnitFieldDashboard shows current assignment notification",
-          "screen": "Assignment card with incident details, Accept button",
+          "action": "His \"My unit\" page shows the current emergency",
+          "screen": "Current emergency with place, dangers and one large button",
           "notes": "Point out mobile-optimized interface."
         },
         "3": {
@@ -734,19 +734,19 @@
           "notes": "Note: Evidence stored in Supabase storage bucket."
         },
         "12": {
-          "action": "Miguel needs additional resources, clicks \"Request Resources\"",
-          "screen": "RequestResourcesDialog opens with comprehensive form",
-          "notes": "Show the detailed resource request options."
+          "action": "Miguel needs help and presses \"Ask for backup\"",
+          "screen": "Three buttons: Police, Fire brigade and Ambulance",
+          "notes": "Show that it takes two taps and no form."
         },
         "13": {
-          "action": "He selects: Type: Medical, Urgency: High, Quantity: 1 ambulance",
-          "screen": "Form fields for resource type, urgency, quantity",
-          "notes": "Demonstrate the detailed request workflow."
+          "action": "He chooses Ambulance",
+          "screen": "The request is sent at once",
+          "notes": "Explain that the supervisor of the service sending the unit decides."
         },
         "14": {
-          "action": "Resource request sent, visible to dispatchers",
-          "screen": "Confirmation message",
-          "notes": "Explain resource coordination workflow."
+          "action": "The request reaches dispatch and the supervisor",
+          "screen": "The answer appears on the same page",
+          "notes": "Point out that a refusal shows its reason."
         },
         "15": {
           "action": "Critical situation: Miguel presses \"OFFICER DOWN\" button",
@@ -774,7 +774,7 @@
       "actors": {
         "supervisor": { "role": "Police Supervisor", "name": "Captain Isabel Ruiz" }
       },
-      "modules": ["PoliceDashboard", "UnitLeadershipDashboard", "PoliceAnalytics", "Audit Logs"],
+      "modules": ["Supervision", "Units & staff", "Performance", "Audit log"],
       "steps": {
         "1": {
           "action": "Captain Ruiz logs in and sees supervisor dashboard",
@@ -792,34 +792,34 @@
           "notes": "Show unit distribution across statuses."
         },
         "4": {
-          "action": "Captain reviews \"Backup Notifications\" panel",
-          "screen": "BackupNotificationsPanel showing pending/approved requests",
+          "action": "The Captain looks at \"Waiting for your decision\"",
+          "screen": "Pending backup requests, at the top of Supervision",
           "notes": "Demonstrate backup approval authority."
         },
         "5": {
           "action": "She sees a pending backup request from Unit Bravo-3",
-          "screen": "Request card with Approve/Deny/Escalate buttons",
+          "screen": "Request with Approve and Deny buttons",
           "notes": "Point out tiered approval: Supervisors approve, Dispatchers coordinate."
         },
         "6": {
-          "action": "Captain approves the backup request with note",
-          "screen": "Approval dialog with notes field",
+          "action": "The Captain approves the request with one button",
+          "screen": "The request leaves the list and the dispatcher sends the unit",
           "notes": "Show approval workflow and notification to requesting unit."
         },
         "7": {
-          "action": "She opens \"Performance Analytics\" tab",
-          "screen": "UnitPerformanceAnalytics with date range selector",
-          "notes": "Demonstrate customizable date ranges."
+          "action": "She opens the \"Performance\" tab",
+          "screen": "One table with a row for each unit",
+          "notes": "Show that choosing a period is all it takes."
         },
         "8": {
-          "action": "She selects date range: \"Last 7 Days\" using calendar picker",
-          "screen": "Date picker component, analytics refresh",
+          "action": "She chooses the period",
+          "screen": "The table refreshes",
           "notes": "Show dynamic data loading."
         },
         "9": {
-          "action": "Charts show: Response times, Incidents by type, Unit utilization",
-          "screen": "Recharts visualizations with bar/line graphs",
-          "notes": "Point out the visual analytics dashboard."
+          "action": "She sees emergencies attended, finished and arrival time for each unit",
+          "screen": "Three figures for the area and the table by unit",
+          "notes": "Point out that the time is the middle value, from the first unit sent."
         },
         "10": {
           "action": "Captain drills into the traffic accident incident",

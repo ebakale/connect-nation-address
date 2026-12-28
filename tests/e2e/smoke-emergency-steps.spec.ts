@@ -105,7 +105,8 @@ test.describe('Smoke: emergency steps', () => {
     const steps = await answer(page, 'rest/v1/rpc/unit_step', [{ applied: true, incident_status: 'responding', previous_status: 'dispatched' }]);
     const actions = await answer(page, 'functions/v1/police-incident-actions', { success: true });
     await page.goto('/police?tab=field&incident=inc-1');
-    const box = page.getByTestId('unit-steps');
+    // The page behind the sheet shows the same step
+    const box = page.getByRole('dialog').getByTestId('unit-steps');
     await expect(box.getByRole('button')).toHaveCount(1);
     await box.getByRole('button', { name: 'On the way' }).click();
     await expect.poll(() => steps.length).toBe(1);
@@ -117,10 +118,10 @@ test.describe('Smoke: emergency steps', () => {
   test('a unit status the database did not save is not shown as saved', async ({ page }) => {
     await signInAs(page, ['police_operator'], { emergency_unit_members: membership(), emergency_units: UNITS, emergency_incidents: [] }, OFFICER);
     await page.goto('/police?tab=field');
-    await page.getByRole('tab', { name: /Field Operations/ }).click();
     // The faked database changes no row
-    await page.getByRole('button', { name: 'End Shift' }).click();
-    await expect(page.getByText('End Shift')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Start Shift' })).toHaveCount(0);
+    const box = page.getByTestId('unit-status');
+    await box.getByRole('button', { name: 'Off duty' }).click();
+    await expect(page.getByText('Failed to update unit status')).toBeVisible();
+    await expect(box.getByRole('button', { name: 'Off duty' })).toHaveAttribute('aria-pressed', 'false');
   });
 });

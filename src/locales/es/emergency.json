@@ -1699,7 +1699,6 @@
     "team": "Equipo",
     "performance": "Rendimiento",
     "staff": "Personal policial",
-    "settings": "Configuración",
     "audit": "Registro de auditoría"
   },
   "callIntake": {
@@ -1786,11 +1785,8 @@
       "uncovered": "Ciudades sin despachador de turno",
       "allServices": "Todos los servicios",
       "allCities": "Todas las ciudades",
-      "waitingTitle": "Esperan una unidad",
-      "waitingHint": "Primero las que más esperan; en rojo desde {{minutes}} minutos.",
-      "nothingWaiting": "Todas las emergencias tienen unidad.",
+      "waitingHint": "Primero las que no tienen unidad; en rojo desde {{minutes}} minutos.",
       "incidents": "Emergencias abiertas",
-      "fullMap": "Mapa con unidades",
       "unitCounts": "{{free}} disponibles, {{busy}} ocupadas, {{out}} fuera de servicio",
       "noUnits": "Sin unidades"
     },
@@ -2025,7 +2021,9 @@
       "approved": "Refuerzos aprobados ({{service}}): el despachador envía la unidad",
       "sent": "Refuerzos enviados ({{service}})",
       "denied": "Refuerzos denegados ({{service}})"
-    }
+    },
+    "message": "PEDIMOS REFUERZOS: {{service}}. No tenemos ninguna emergencia asignada: registre una con nuestra posición.",
+    "messageSent": "Petición enviada al centro de despacho ({{service}}). Si es urgente, llame también por radio."
   },
   "leadPage": {
     "radio": "radio {{channel}}",
@@ -2034,7 +2032,7 @@
     "navigate": "Navegar",
     "notes": "Detalles y notas",
     "next": "Después",
-    "team": "Mi equipo",
+    "team": "Compañeros",
     "call": "Llamar",
     "messages": "Mensajes con el centro",
     "write": "Escribir al centro de despacho",
@@ -2043,7 +2041,11 @@
     "you": "Usted",
     "others": "Recibido",
     "seen": "leído",
-    "confirm": "Leído"
+    "confirm": "Leído",
+    "noUnit": "Aún no está en ninguna unidad. Pida a su supervisor que le añada a una.",
+    "myUnits": "Mis unidades",
+    "more": "Más: unidades enviadas e historial",
+    "photo": "Añadir una foto"
   },
   "supervisorPage": {
     "decisions": "Espera su decisión",
@@ -2071,7 +2073,8 @@
     "passed": "{{incident}} pasa a {{unit}}",
     "more": "Otras opciones",
     "history": "Peticiones de refuerzos recibidas",
-    "freeUnits_many": "{{count}} unidades libres de ese servicio"
+    "freeUnits_many": "{{count}} unidades libres de ese servicio",
+    "writeTo": "Escribir a {{unit}}"
   },
   "dispatchBoard": {
     "toDo": "Qué hacer ahora",
@@ -2112,5 +2115,12 @@
     "closed": "Emergencias cerradas ({{count}})",
     "otherUnits_many": "{{count}} ocupadas o fuera de servicio",
     "allUnits_many": "Todas las unidades de servicio ({{count}})"
+  },
+  "performancePage": {
+    "cases": "Emergencias atendidas",
+    "closed": "Terminadas",
+    "arrival": "Tiempo de llegada",
+    "byUnit": "Por unidad",
+    "hint": "El tiempo va desde que se envió la primera unidad hasta que llegó cada una. Es el valor central: la mitad llegó antes. «—» significa que no hay datos."
   }
 }

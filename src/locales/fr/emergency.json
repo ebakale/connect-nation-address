@@ -1527,7 +1527,6 @@
     "team": "Équipe",
     "performance": "Performance",
     "staff": "Personnel de police",
-    "settings": "Paramètres",
     "audit": "Journal d'audit"
   },
   "callIntake": {
@@ -1614,11 +1613,8 @@
       "uncovered": "Villes sans répartiteur en service",
       "allServices": "Tous les services",
       "allCities": "Toutes les villes",
-      "waitingTitle": "En attente d'une unité",
-      "waitingHint": "Les plus longues attentes d'abord ; en rouge à partir de {{minutes}} minutes.",
-      "nothingWaiting": "Chaque urgence a une unité.",
+      "waitingHint": "D'abord celles sans unité ; en rouge à partir de {{minutes}} minutes.",
       "incidents": "Urgences ouvertes",
-      "fullMap": "Carte avec les unités",
       "unitCounts": "{{free}} disponibles, {{busy}} occupées, {{out}} hors service",
       "noUnits": "Aucune unité"
     },
@@ -1853,7 +1849,9 @@
       "approved": "Renforts approuvés ({{service}}) : le répartiteur envoie l'unité",
       "sent": "Renforts envoyés ({{service}})",
       "denied": "Renforts refusés ({{service}})"
-    }
+    },
+    "message": "NOUS DEMANDONS DU RENFORT : {{service}}. Aucune urgence ne nous est attribuée : enregistrez-en une à notre position.",
+    "messageSent": "Demande envoyée au centre de répartition ({{service}}). En cas d'urgence, appelez aussi par radio."
   },
   "leadPage": {
     "radio": "radio {{channel}}",
@@ -1862,7 +1860,7 @@
     "navigate": "Itinéraire",
     "notes": "Détails et notes",
     "next": "Ensuite",
-    "team": "Mon équipe",
+    "team": "Équipe",
     "call": "Appeler",
     "messages": "Messages avec le centre",
     "write": "Écrire au centre de répartition",
@@ -1871,7 +1869,11 @@
     "you": "Vous",
     "others": "Reçu",
     "seen": "lu",
-    "confirm": "Lu"
+    "confirm": "Lu",
+    "noUnit": "Vous n'êtes encore dans aucune unité. Demandez à votre superviseur de vous y ajouter.",
+    "myUnits": "Mes unités",
+    "more": "Plus : unités envoyées et historique",
+    "photo": "Ajouter une photo"
   },
   "supervisorPage": {
     "decisions": "En attente de votre décision",
@@ -1899,7 +1901,8 @@
     "passed": "{{incident}} passe à {{unit}}",
     "more": "Autres options",
     "history": "Demandes de renforts reçues",
-    "freeUnits_many": "{{count}} unités libres de ce service"
+    "freeUnits_many": "{{count}} unités libres de ce service",
+    "writeTo": "Écrire à {{unit}}"
   },
   "dispatchBoard": {
     "toDo": "À faire maintenant",
@@ -1940,5 +1943,12 @@
     "closed": "Urgences clôturées ({{count}})",
     "otherUnits_many": "{{count}} occupées ou hors service",
     "allUnits_many": "Toutes les unités en service ({{count}})"
+  },
+  "performancePage": {
+    "cases": "Urgences traitées",
+    "closed": "Terminées",
+    "arrival": "Délai d'arrivée",
+    "byUnit": "Par unité",
+    "hint": "Le délai va de l'envoi de la première unité à l'arrivée de chacune. C'est la valeur médiane : la moitié est arrivée plus tôt. « — » signifie qu'il n'y a pas de données."
   }
 }

@@ -1,9 +1,8 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
-import { UnitManagementDashboard } from '@/components/UnitManagementDashboard';
-import { OfficerProfileDashboard } from '@/components/OfficerProfileDashboard';
-import { UnitLeadershipDashboard } from '@/components/UnitLeadershipDashboard';
+import { PeopleList } from '@/components/staffing/PeopleList';
+import { UnitsList } from '@/components/staffing/UnitsList';
 import UserManager from '@/components/UserManager';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
@@ -15,9 +14,8 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 // Units & staff: everything about emergency units and the people in them, in one place
 // inside the ConEG Work layout. The open tab is in the page address (?tab=...), so
 // links, reloads and the back button keep it.
-//   Units     – every unit: create, edit, assign officers
-//   My team   – the units the person leads: members, incidents, performance, messages
-//   Officers  – officer profiles and performance
+//   Units     – the units of the area: create, edit, their people and lead
+//   Staff     – the people of the service: phone and unit
 //   Accounts  – staff sign-in accounts (country-wide supervisors and the centre manager;
 //               system admins manage accounts in the Admin panel)
 export const UnitsAndProfilesPage: React.FC = () => {
@@ -30,11 +28,8 @@ export const UnitsAndProfilesPage: React.FC = () => {
   const managesAccounts = nationalSupervisorOf !== null || isCentreManager;
   const managesUnits = !isCentreManager || isAdmin;
   const tabs = [
-    ...(managesUnits ? [
-      { value: 'units', label: t('dashboard:unitsProfiles.tabUnits') },
-      { value: 'team', label: t('dashboard:unitsProfiles.tabTeam') },
-    ] : []),
-    { value: 'officers', label: t('dashboard:unitsProfiles.tabOfficers') },
+    ...(managesUnits ? [{ value: 'units', label: t('dashboard:unitsProfiles.tabUnits') }] : []),
+    { value: 'staff', label: t('dashboard:unitsProfiles.tabStaff') },
     ...(managesAccounts ? [{ value: 'accounts', label: t('dashboard:unitsProfiles.tabAccounts') }] : []),
   ];
   const requested = searchParams.get('tab');
@@ -71,9 +66,8 @@ export const UnitsAndProfilesPage: React.FC = () => {
       <div className="mx-auto max-w-7xl">
         <Tabs value={tab} onValueChange={openTab} className="space-y-4">
           <ResponsiveTabsList tabs={tabs} value={tab} onValueChange={openTab} />
-          {managesUnits && <TabsContent value="units"><UnitManagementDashboard /></TabsContent>}
-          {managesUnits && <TabsContent value="team"><UnitLeadershipDashboard /></TabsContent>}
-          <TabsContent value="officers"><OfficerProfileDashboard /></TabsContent>
+          {managesUnits && <TabsContent value="units"><UnitsList /></TabsContent>}
+          <TabsContent value="staff"><PeopleList /></TabsContent>
           {managesAccounts && <TabsContent value="accounts"><UserManager /></TabsContent>}
         </Tabs>
       </div>

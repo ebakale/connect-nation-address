@@ -676,7 +676,7 @@
         "officer": { "role": "Interviniente", "name": "Oficial Miguel Rodríguez" },
         "dispatcher": { "role": "Despachador", "name": "Elena García" }
       },
-      "modules": ["PoliceDashboard (pestaña Campo)", "Panel de Campo de Unidad", "Captura de Evidencia", "Navegación"],
+      "modules": ["PoliceDashboard (pestaña Campo)", "Mi unidad", "Captura de Evidencia", "Navegación"],
       "steps": {
         "1": {
           "action": "Miguel abre la app en su dispositivo móvil",
@@ -684,8 +684,8 @@
           "notes": "Explique la selección de pestaña basada en rol."
         },
         "2": {
-          "action": "Su UnitFieldDashboard muestra notificación de asignación actual",
-          "screen": "Tarjeta de asignación con detalles del incidente, botón Aceptar",
+          "action": "Su página «Mi unidad» muestra la emergencia actual",
+          "screen": "Emergencia actual con lugar, peligros y un solo botón grande",
           "notes": "Señale la interfaz optimizada para móvil."
         },
         "3": {
@@ -734,19 +734,19 @@
           "notes": "Note: Evidencia almacenada en bucket de almacenamiento Supabase."
         },
         "12": {
-          "action": "Miguel necesita recursos adicionales, hace clic en \"Solicitar Recursos\"",
-          "screen": "RequestResourcesDialog se abre con formulario completo",
-          "notes": "Muestre las opciones detalladas de solicitud de recursos."
+          "action": "Miguel necesita ayuda y pulsa «Pedir refuerzos»",
+          "screen": "Tres botones: Policía, Bomberos y Ambulancia",
+          "notes": "Muestre que se pide en dos toques, sin formulario."
         },
         "13": {
-          "action": "Selecciona: Tipo: Médico, Urgencia: Alta, Cantidad: 1 ambulancia",
-          "screen": "Campos del formulario para tipo de recurso, urgencia, cantidad",
-          "notes": "Demuestre el flujo detallado de solicitud."
+          "action": "Elige Ambulancia",
+          "screen": "La petición sale al momento",
+          "notes": "Explique que decide el supervisor del servicio que envía la unidad."
         },
         "14": {
-          "action": "Solicitud de recursos enviada, visible para despachadores",
-          "screen": "Mensaje de confirmación",
-          "notes": "Explique el flujo de coordinación de recursos."
+          "action": "La petición llega al despacho y al supervisor",
+          "screen": "La respuesta aparece en la misma página",
+          "notes": "Señale que, si se deniega, se lee el motivo."
         },
         "15": {
           "action": "Situación crítica: Miguel presiona el botón \"OFICIAL CAÍDO\"",
@@ -774,7 +774,7 @@
       "actors": {
         "supervisor": { "role": "Supervisor de Policía", "name": "Capitana Isabel Ruiz" }
       },
-      "modules": ["PoliceDashboard", "Panel de Liderazgo de Unidad", "Análisis Policial", "Registros de Auditoría"],
+      "modules": ["Supervisión", "Unidades y personal", "Rendimiento", "Registros de auditoría"],
       "steps": {
         "1": {
           "action": "La Capitana Ruiz inicia sesión y ve el panel de supervisor",
@@ -792,34 +792,34 @@
           "notes": "Muestre la distribución de unidades por estados."
         },
         "4": {
-          "action": "La Capitana revisa el panel \"Notificaciones de Respaldo\"",
-          "screen": "BackupNotificationsPanel mostrando solicitudes pendientes/aprobadas",
+          "action": "La Capitana mira «Espera su decisión»",
+          "screen": "Peticiones de refuerzo pendientes, arriba en Supervisión",
           "notes": "Demuestre la autoridad de aprobación de respaldo."
         },
         "5": {
           "action": "Ve una solicitud de respaldo pendiente de la Unidad Bravo-3",
-          "screen": "Tarjeta de solicitud con botones Aprobar/Denegar/Escalar",
+          "screen": "Petición con los botones Aprobar y Denegar",
           "notes": "Señale la aprobación escalonada: Supervisores aprueban, Despachadores coordinan."
         },
         "6": {
-          "action": "La Capitana aprueba la solicitud de respaldo con nota",
-          "screen": "Diálogo de aprobación con campo de notas",
+          "action": "La Capitana aprueba la petición con un botón",
+          "screen": "La petición desaparece de la lista y el despachador envía la unidad",
           "notes": "Muestre el flujo de aprobación y notificación a la unidad solicitante."
         },
         "7": {
-          "action": "Abre la pestaña \"Análisis de Rendimiento\"",
-          "screen": "UnitPerformanceAnalytics con selector de rango de fechas",
-          "notes": "Demuestre los rangos de fechas personalizables."
+          "action": "Abre la pestaña «Rendimiento»",
+          "screen": "Una tabla con una fila por unidad",
+          "notes": "Muestre que basta con elegir un periodo."
         },
         "8": {
-          "action": "Selecciona rango de fechas: \"Últimos 7 Días\" usando selector de calendario",
-          "screen": "Componente selector de fecha, los análisis se actualizan",
+          "action": "Elige el periodo",
+          "screen": "La tabla se actualiza",
           "notes": "Muestre la carga dinámica de datos."
         },
         "9": {
-          "action": "Los gráficos muestran: Tiempos de respuesta, Incidentes por tipo, Utilización de unidades",
-          "screen": "Visualizaciones Recharts con gráficos de barras/líneas",
-          "notes": "Señale el panel visual de análisis."
+          "action": "Ve emergencias atendidas, terminadas y tiempo de llegada de cada unidad",
+          "screen": "Tres cifras del área y la tabla por unidad",
+          "notes": "Señale que el tiempo es el valor central, desde la primera unidad enviada."
         },
         "10": {
           "action": "La Capitana profundiza en el incidente del accidente de tráfico",

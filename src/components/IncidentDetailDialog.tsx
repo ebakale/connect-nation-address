@@ -13,6 +13,9 @@ import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionBu
 import { TimelineCard } from './incident-detail-dialog/TimelineCard';
 import { ActivityLogCard } from './incident-detail-dialog/ActivityLogCard';
 import { BackupCard } from '@/components/dispatch/BackupCard';
+import { AskBackup } from '@/components/AskBackup';
+import { serviceOf } from '@/lib/emergencyServices';
+import { CrewView } from './incident-detail-dialog/CrewView';
 import { DispatcherView } from './incident-detail-dialog/DispatcherView';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +28,22 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
   if (view.isPoliceDispatcher && !view.isPoliceOperator && !view.isPoliceSupervisor && !view.isAdmin && !view.isResolved) {
     return <DispatcherView view={view} onUpdate={props.onUpdate} />;
   }
+
+  const evidenceCapture = (
+    <EvidenceCaptureDialog
+      open={showEvidenceCapture}
+      onOpenChange={setShowEvidenceCapture}
+      incidentId={incident.id}
+      incidentNumber={incident.incident_number}
+      onEvidenceUploaded={() => setEvidenceRefresh(prev => prev + 1)}
+    />
+  );
+  // The same for a crew: the next step first, and the rest at hand
+  if (view.isPoliceOperator && !view.isPoliceDispatcher && !view.isPoliceSupervisor && !view.isAdmin && !view.isResolved) {
+    return <>{evidenceCapture}<CrewView view={view} onUpdate={props.onUpdate} /></>;
+  }
+  // A supervisor asks another service for help on behalf of the first unit sent
+  const asking = view.isServiceSupervisor && !view.isResolved ? incident.assigned_units?.[0] : undefined;
 
   return (
     <div className="space-y-6">
@@ -39,6 +58,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
           onChanged={() => { void view.loadIncidentLogs(); props.onUpdate?.(); }}
         />
       )}
+      {asking && <AskBackup key={incident.id} incident={incident} unit={{ unit_code: asking }} service={serviceOf({ service: view.emergencyServices[0] })} onChanged={() => props.onUpdate?.()} />}
       {view.canAssignUnits && <BackupCard incident={incident} unitNames={view.unitNames} onChanged={() => props.onUpdate?.()} />}
       {/* Opened from My work to dispatch: the dispatch controls first */}
       {props.focusAction === 'dispatch' && view.canAssignUnits && (
@@ -47,14 +67,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
         </div>
       )}
 
-      {/* Evidence Capture Dialog */}
-      <EvidenceCaptureDialog
-        open={showEvidenceCapture}
-        onOpenChange={setShowEvidenceCapture}
-        incidentId={incident.id}
-        incidentNumber={incident.incident_number}
-        onEvidenceUploaded={() => setEvidenceRefresh(prev => prev + 1)}
-      />
+      {evidenceCapture}
 
       {/* Services attending, command at the scene and dangers */}
       <SafetyCard view={view} />

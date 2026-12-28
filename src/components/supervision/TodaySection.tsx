@@ -1,16 +1,13 @@
 // A supervisor's day on one page: what waits for their answer, the map, their
 // units and the open emergencies of their area.
 import { useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CheckCircle, Clock, Siren } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import IncidentList from '@/components/IncidentList';
 import IncidentMap from '@/components/IncidentMap';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import { UnitStatusManager } from '@/components/UnitStatusManager';
-import { RequestBackupDialog } from '@/components/RequestBackupDialog';
 import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel';
 import { Figure } from '@/components/centre/Figure';
 import { useDetailParam } from '@/hooks/useDetailParam';
@@ -25,7 +22,7 @@ import { useAreaUnits, useDecisions, type Incident } from './useSupervision';
 export const TodaySection = ({ police }: { police: PoliceDashboardContext }) => {
   const { t } = useTranslation('emergency');
   const {
-    areaIncidents, dashboardStats, fetchAreaIncidents, fetchUserUnit, isAdmin, isServiceSupervisor, isPoliceSupervisor,
+    areaIncidents, dashboardStats, fetchAreaIncidents, fetchUserUnit, isAdmin, isServiceSupervisor,
     seesWholeCountry, selectedIncident, setSelectedIncident, supervisedArea, user, userCity, userUnit,
   } = police;
   const { emergencyServices } = useUserRole();
@@ -74,7 +71,7 @@ export const TodaySection = ({ police }: { police: PoliceDashboardContext }) => 
         </Card>
         <UnitsCard
           units={units} incidents={incidents} loading={allUnits.isLoading} failed={allUnits.isError}
-          canPass={isServiceSupervisor || isAdmin} userId={user?.id ?? ''} onOpen={detail.open} onChanged={changed}
+          canManage={isServiceSupervisor || isAdmin} userId={user?.id ?? ''} onOpen={detail.open} onChanged={changed}
         />
       </div>
 
@@ -94,14 +91,6 @@ export const TodaySection = ({ police }: { police: PoliceDashboardContext }) => 
             <BackupNotificationsPanel />
           </div>
           <div className="space-y-3">
-            {isServiceSupervisor && (
-              <RequestBackupDialog unitId={userUnit?.id || ''} unitCode={userUnit?.unit_code || ''} isSupervisor={isPoliceSupervisor}>
-                <Button variant="outline" className="w-full">{t('requestRegionalBackup')}</Button>
-              </RequestBackupDialog>
-            )}
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/units-profiles?tab=team">{t('dashboard:unitsProfiles.title')}</Link>
-            </Button>
             {userUnit && <UnitStatusManager unit={userUnit} onUpdate={() => fetchUserUnit()} />}
           </div>
         </div>

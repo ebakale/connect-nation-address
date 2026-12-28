@@ -1183,7 +1183,14 @@
       "confirmDelivered": "Confirmer la livraison",
       "confirmResolved": "Marquer comme résolu",
       "cancel": "Annuler"
-    }
+    },
+    "unit": "Unité",
+    "notesAndPhotos": "Notes et photos",
+    "backupOffline": "Sans connexion, impossible de demander du renfort ici : appelez par radio.",
+    "needsConnection": "Les messages et l'équipe nécessitent une connexion.",
+    "unread_one": "{{count}} non lu",
+    "unread_many": "{{count}} non lus",
+    "unread_other": "{{count}} non lus"
   },
   "site": {
     "tagline": "Plateforme nationale de services numériques · République de Guinée équatoriale",

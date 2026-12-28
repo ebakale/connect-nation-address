@@ -98,6 +98,9 @@ Deno.serve(async (req) => {
         .order('dispatched_at', { ascending: false }).limit(1).maybeSingle()
       incident_id = current?.id ?? null
     }
+    // A request without an emergency would wait for an answer nobody can give: the
+    // unit writes to the dispatch centre instead (src/components/AskBackup.tsx)
+    if (!incident_id && !is_officer_down) return refuse(409, 'This unit has no open emergency')
     if (incident_id) {
       const { data: access, error: accessError } = await supabaseClient
         .rpc('incident_access', { p_user: currentUserId, p_incidents: [incident_id] })

@@ -676,7 +676,7 @@
         "officer": { "role": "Intervenant", "name": "Officier Miguel Rodríguez" },
         "dispatcher": { "role": "Répartiteur", "name": "Elena García" }
       },
-      "modules": ["PoliceDashboard (onglet Terrain)", "Tableau de Bord de Terrain de l'Unité", "Capture de Preuves", "Navigation"],
+      "modules": ["PoliceDashboard (onglet Terrain)", "Mon unité", "Capture de Preuves", "Navigation"],
       "steps": {
         "1": {
           "action": "Miguel ouvre l'application sur son appareil mobile",
@@ -684,8 +684,8 @@
           "notes": "Expliquez la sélection d'onglet basée sur le rôle."
         },
         "2": {
-          "action": "Son UnitFieldDashboard affiche la notification d'affectation actuelle",
-          "screen": "Carte d'affectation avec détails de l'incident, bouton Accepter",
+          "action": "Sa page « Mon unité » montre l'urgence en cours",
+          "screen": "Urgence en cours avec le lieu, les dangers et un seul grand bouton",
           "notes": "Soulignez l'interface optimisée pour mobile."
         },
         "3": {
@@ -734,19 +734,19 @@
           "notes": "Note: Preuves stockées dans le bucket de stockage Supabase."
         },
         "12": {
-          "action": "Miguel a besoin de ressources supplémentaires, clique sur \"Demander Ressources\"",
-          "screen": "RequestResourcesDialog s'ouvre avec formulaire complet",
-          "notes": "Montrez les options détaillées de demande de ressources."
+          "action": "Miguel a besoin d'aide et appuie sur « Demander des renforts »",
+          "screen": "Trois boutons : Police, Pompiers et Ambulance",
+          "notes": "Montrez que deux touches suffisent, sans formulaire."
         },
         "13": {
-          "action": "Il sélectionne: Type: Médical, Urgence: Haute, Quantité: 1 ambulance",
-          "screen": "Champs de formulaire pour le type de ressource, l'urgence, la quantité",
-          "notes": "Démontrez le flux de demande détaillé."
+          "action": "Il choisit Ambulance",
+          "screen": "La demande part aussitôt",
+          "notes": "Expliquez que le superviseur du service qui envoie l'unité décide."
         },
         "14": {
-          "action": "Demande de ressources envoyée, visible pour les répartiteurs",
-          "screen": "Message de confirmation",
-          "notes": "Expliquez le flux de coordination des ressources."
+          "action": "La demande arrive au centre et au superviseur",
+          "screen": "La réponse apparaît sur la même page",
+          "notes": "Signalez qu'un refus indique son motif."
         },
         "15": {
           "action": "Situation critique: Miguel appuie sur le bouton \"OFFICIER À TERRE\"",
@@ -774,7 +774,7 @@
       "actors": {
         "supervisor": { "role": "Superviseur de Police", "name": "Capitaine Isabel Ruiz" }
       },
-      "modules": ["PoliceDashboard", "Tableau de Bord de Direction des Unités", "Analytique Police", "Journaux d'Audit"],
+      "modules": ["Supervision", "Unités et personnel", "Performance", "Journal d'audit"],
       "steps": {
         "1": {
           "action": "La Capitaine Ruiz se connecte et voit le tableau de bord superviseur",
@@ -792,34 +792,34 @@
           "notes": "Montrez la distribution des unités par statuts."
         },
         "4": {
-          "action": "La Capitaine examine le panneau \"Notifications de Renfort\"",
-          "screen": "BackupNotificationsPanel montrant les demandes en attente/approuvées",
+          "action": "La Capitaine regarde « En attente de votre décision »",
+          "screen": "Demandes de renfort en attente, en haut de Supervision",
           "notes": "Démontrez l'autorité d'approbation des renforts."
         },
         "5": {
           "action": "Elle voit une demande de renfort en attente de l'Unité Bravo-3",
-          "screen": "Carte de demande avec boutons Approuver/Refuser/Escalader",
+          "screen": "Demande avec les boutons Approuver et Refuser",
           "notes": "Soulignez l'approbation par paliers: Les Superviseurs approuvent, les Répartiteurs coordonnent."
         },
         "6": {
-          "action": "La Capitaine approuve la demande de renfort avec une note",
-          "screen": "Dialogue d'approbation avec champ de notes",
+          "action": "La Capitaine approuve la demande d'un seul bouton",
+          "screen": "La demande quitte la liste et le répartiteur envoie l'unité",
           "notes": "Montrez le flux d'approbation et la notification à l'unité demandeuse."
         },
         "7": {
-          "action": "Elle ouvre l'onglet \"Analytique de Performance\"",
-          "screen": "UnitPerformanceAnalytics avec sélecteur de plage de dates",
-          "notes": "Démontrez les plages de dates personnalisables."
+          "action": "Elle ouvre l'onglet « Performance »",
+          "screen": "Un tableau avec une ligne par unité",
+          "notes": "Montrez qu'il suffit de choisir une période."
         },
         "8": {
-          "action": "Elle sélectionne la plage de dates: \"7 Derniers Jours\" avec le sélecteur de calendrier",
-          "screen": "Composant sélecteur de date, les analyses se rafraîchissent",
+          "action": "Elle choisit la période",
+          "screen": "Le tableau se met à jour",
           "notes": "Montrez le chargement dynamique des données."
         },
         "9": {
-          "action": "Les graphiques affichent: Temps de réponse, Incidents par type, Utilisation des unités",
-          "screen": "Visualisations Recharts avec graphiques à barres/lignes",
-          "notes": "Soulignez le tableau de bord d'analyse visuelle."
+          "action": "Elle voit les urgences traitées, terminées et le temps d'arrivée de chaque unité",
+          "screen": "Trois chiffres pour la zone et le tableau par unité",
+          "notes": "Signalez que le temps est la valeur médiane, depuis la première unité envoyée."
         },
         "10": {
           "action": "La Capitaine approfondit l'incident de l'accident de la route",

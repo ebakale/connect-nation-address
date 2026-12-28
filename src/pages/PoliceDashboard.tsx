@@ -21,9 +21,7 @@ const PoliceDashboard = () => {
     hasPoliceAccess,
     loading,
     setShortcutsOpen,
-    setShowUnitLeadDashboard,
     shortcutsOpen,
-    showUnitLeadDashboard,
     signOut,
     t,
   } = police;
@@ -69,16 +67,8 @@ const PoliceDashboard = () => {
   return (
     <StaffLayout title={current ? t(current.label) : t('policeCommandCenter')} activeItemId={current?.id}>
       <div className="mx-auto max-w-7xl">
-        {showUnitLeadDashboard && tab === 'field' && (
-          <div className="mb-4 flex justify-start">
-            <Button variant="outline" onClick={() => setShowUnitLeadDashboard(false)}>
-              {t('returnToFieldOperations')}
-            </Button>
-          </div>
-        )}
-
         <Tabs value={tab} className="space-y-3">
-          <FieldOperationsTab police={police} />
+          <FieldOperationsTab />
           <DispatchTab police={police} />
           <CentreTab police={police} />
           <SupervisionTab police={police} />

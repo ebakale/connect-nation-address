@@ -54,8 +54,10 @@ test('now: what waits, uncovered towns, and units of the manager\'s region', asy
   const reads = requests(page, '/rest/v1/emergency_incidents', 'GET');
   await page.goto('/police');
   await expect(page.getByText('Litoral', { exact: true }).first()).toBeVisible();
-  const waiting = page.getByTestId('centre-waiting');
-  await expect(waiting.getByRole('listitem')).toHaveCount(2);
+  const waiting = page.getByTestId('centre-incidents');
+  // One list: those without a unit first, the longest wait on top
+  await expect(waiting.getByRole('listitem')).toHaveCount(3);
+  await expect(waiting.getByRole('listitem').last()).toContainText('P1: Sent');
   await expect(waiting.getByRole('listitem').first()).toContainText('INC-1');
   await expect(waiting.getByRole('listitem').first()).toContainText('Ana');
   // Mbini has an incident, and Ana only covers Bata
@@ -149,4 +151,20 @@ test('the centre manager\'s staff page lists their dispatchers', async ({ page }
   await page.waitForLoadState('networkidle');
   // Before, a city manager was given the members of the city's units
   expect(members).toHaveLength(0);
+});
+
+test('the centre manager decides, in one tap, only backup nobody answered in time', async ({ page }) => {
+  const asked = { backup_requested: true, backup_request_status: 'pending', backup_service: 'fire', backup_requesting_unit: 'P1' };
+  await asCentre(page, { ...TABLES, emergency_notifications: [], emergency_incidents: [
+    incident(1, { ...asked, backup_requested_at: ago(8) }), incident(2, { ...asked, backup_requested_at: ago(1) }),
+    incident(3, { ...asked, backup_request_status: 'escalated', backup_requested_at: ago(2) }),
+  ] });
+  const decided = requests(page, 'rpc/decide_backup', 'POST');
+  await page.goto('/police');
+  const box = page.getByTestId('decisions');
+  await expect(box.getByRole('listitem')).toHaveCount(2);
+  await expect(box).not.toContainText('INC-2');
+  await box.getByRole('listitem').first().getByRole('button', { name: 'Approve' }).click();
+  await expect.poll(() => decided.length).toBe(1);
+  expect(decided[0].body).toMatchObject({ p_incident: TABLES.emergency_incidents[0].id, p_approve: true });
 });

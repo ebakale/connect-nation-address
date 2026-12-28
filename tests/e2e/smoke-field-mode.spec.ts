@@ -119,8 +119,11 @@ test.describe('Smoke: field mode', () => {
     await expect(nextCard(page)).toContainText('Assignment · P1');
     await expect(nextCard(page)).toContainText('Man collapsed outside the market');
     await expect(nextCard(page)).toContainText('Dispatched');
+    await expect(nextCard(page).getByRole('button', { name: 'Ask for backup' })).toBeVisible();
+    await expect(nextCard(page).getByRole('link', { name: 'Notes and photos' })).toHaveAttribute('href', '/police?tab=field&incident=inc-1');
 
     await context.setOffline(true);
+    await expect(nextCard(page)).toContainText('call by radio');
     await nextCard(page).getByRole('button', { name: 'On the way' }).click();
     await expect(nextCard(page).getByRole('button', { name: 'On the way' })).toHaveCount(0);
     await nextCard(page).getByRole('button', { name: 'On scene' }).click();
@@ -134,6 +137,34 @@ test.describe('Smoke: field mode', () => {
     await expect.poll(() => steps.map((s) => s.p_step)).toEqual(['responding', 'on_scene', 'resolved']);
     expect(steps[0]).toMatchObject({ p_incident: 'inc-1', p_unit: 'U-07' });
     expect(steps[0].p_at).toBeTruthy();
+  });
+
+  test('a crew asks for backup and reads the centre\'s messages on the phone, in their language', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('i18nextLng', 'es'));
+    await signInAs(page, ['police_operator'], {
+      emergency_unit_members: [{ id: 'm1', officer_id: 'ana', is_lead: true, profiles: { full_name: 'Ana Nsue', phone: '+240 111' }, emergency_units: { id: 'unit-1', unit_code: 'U-07', unit_name: 'Patrol 7', service: 'police' } }],
+      emergency_incidents: [{ id: 'inc-1', incident_number: 'INC-0001', emergency_type: 'fire', priority_level: 1, status: 'dispatched', assigned_units: ['U-07'], unit_progress: {}, location_address: 'Calle 1', resolved_at: null }],
+      emergency_units: [],
+    });
+    const asked: any[] = [];
+    await page.route('**/functions/v1/process-backup-request', async (route) => {
+      if (route.request().method() === 'OPTIONS') return route.fallback();
+      asked.push(route.request().postDataJSON());
+      await route.fulfill({ json: { success: true, notifications_sent: 1 } });
+    });
+    await page.route('**/functions/v1/unit-communications', async (route) => {
+      if (route.request().method() === 'OPTIONS') return route.fallback();
+      await route.fulfill({ json: { success: true, messages: [{ id: 'a', from_user_id: 'centre', message_content: 'Calle cortada', acknowledged: false, created_at: new Date().toISOString() }] } });
+    });
+    await page.goto('/field');
+    await expect(nextCard(page)).toContainText('Incendio');
+    await nextCard(page).getByRole('button', { name: 'Pedir refuerzos' }).click();
+    await nextCard(page).getByRole('button', { name: 'Bomberos' }).click();
+    await expect.poll(() => asked.length).toBe(1);
+    expect(asked[0]).toMatchObject({ incident_id: 'inc-1', requesting_unit: 'U-07', backup_service: 'fire' });
+    await page.getByRole('link', { name: /Unidad/ }).click();
+    await expect(page.getByText('Calle cortada')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Llamar a Ana Nsue' })).toHaveAttribute('href', 'tel:+240111');
   });
 
   test('staff without field work are pointed to the full menu', async ({ page }) => {

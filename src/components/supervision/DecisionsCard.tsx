@@ -12,18 +12,21 @@ import { serviceOf } from '@/lib/emergencyServices';
 import { minutesSince } from '@/components/centre/useCentre';
 import type { AreaUnit, Decision } from './useSupervision';
 
-const LATE_MINUTES = 5;
+/** Without an answer by then, the centre manager may decide too */
+export const LATE_MINUTES = 5;
 const REFUSALS = ['noneFree', 'enough', 'moreUrgent'] as const;
 
 interface DecisionsCardProps {
   decisions: Decision[] | undefined;
   failed: boolean;
-  units: AreaUnit[];
+  units: Pick<AreaUnit, 'unit_code' | 'unit_name' | 'status' | 'service'>[];
+  /** Which requests come here */
+  hint?: string;
   onOpen: (incidentId: string) => void;
   onChanged: () => void;
 }
 
-export const DecisionsCard = ({ decisions, failed, units, onOpen, onChanged }: DecisionsCardProps) => {
+export const DecisionsCard = ({ decisions, failed, units, hint, onOpen, onChanged }: DecisionsCardProps) => {
   const { t } = useTranslation('emergency');
   const [refusing, setRefusing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -78,7 +81,7 @@ export const DecisionsCard = ({ decisions, failed, units, onOpen, onChanged }: D
           {t('supervisorPage.decisions')}
           {!!decisions?.length && <Badge variant="destructive">{decisions.length}</Badge>}
         </CardTitle>
-        <CardDescription>{t('supervisorPage.decisionsHint')}</CardDescription>
+        <CardDescription>{hint ?? t('supervisorPage.decisionsHint')}</CardDescription>
       </CardHeader>
       <CardContent>
         {failed && <p role="alert" className="text-sm text-destructive">{t('centre.loadFailed')}</p>}

@@ -49,6 +49,7 @@ export interface EmergencyIncident {
   backup_service?: string | null;
   backup_requested_at?: string | null;
   backup_requesting_unit?: string | null;
+  backup_denied_reason?: string | null;
 }
 
 export interface DecryptedIncident {

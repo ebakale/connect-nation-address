@@ -15,3 +15,6 @@ export function getErrorMessage(error: unknown, fallback = "Unknown error"): str
   if (typeof error === "string" && error) return error;
   return fallback;
 }
+
+/** A phone number as a link that calls it */
+export const telLink = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`

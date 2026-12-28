@@ -33,12 +33,26 @@ export interface FieldItem {
   lng: number | null;
   /** Why this stop needs the full delivery screen (signature, ID, cash), if it does */
   needsFullScreen: 'signature' | 'id' | 'cash' | null;
+  /** The unit that attends an incident: a person can be in several */
+  unit?: FieldUnit;
+  /** What asking for backup needs to know (src/components/AskBackup.tsx) */
+  backup?: {
+    id: string;
+    priority_level: number;
+    location_address: string | null;
+    backup_requested: boolean | null;
+    backup_request_status: string | null;
+    backup_service: string | null;
+    backup_requested_at: string | null;
+    backup_denied_reason: string | null;
+  };
 }
 
 export interface FieldUnit {
   id: string;
   code: string;
   name: string;
+  service?: string | null;
 }
 
 export interface FieldSnapshot {
@@ -157,32 +171,34 @@ const loadDeliveries = async (userId: string): Promise<FieldItem[]> => {
 };
 
 const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit: FieldUnit | null }> => {
-  const { data: membership, error } = await supabase
+  const { data: memberships, error } = await supabase
     .from('emergency_unit_members')
-    .select('emergency_units(id, unit_code, unit_name)')
+    .select('emergency_units(id, unit_code, unit_name, service)')
     .eq('officer_id', userId)
-    .limit(1)
-    .maybeSingle();
+    .order('is_lead', { ascending: false });
   if (error) throw error;
-  const u = membership?.emergency_units as unknown as { id: string; unit_code: string; unit_name: string } | null;
-  if (!u) return { items: [], unit: null };
-  const unit = { id: u.id, code: u.unit_code, name: u.unit_name };
+  const units: FieldUnit[] = (memberships ?? [])
+    .map((m) => m.emergency_units as unknown as { id: string; unit_code: string; unit_name: string; service?: string | null } | null)
+    .filter((u) => !!u)
+    .map((u) => ({ id: u.id, code: u.unit_code, name: u.unit_name, service: u.service }));
+  if (units.length === 0) return { items: [], unit: null };
 
   const { data: incidents, error: incidentError } = await supabase
     .from('emergency_incidents')
     .select('*')
-    .contains('assigned_units', [unit.code])
+    .overlaps('assigned_units', units.map((u) => u.code))
     .order('priority_level', { ascending: true })
     .order('dispatched_at', { ascending: true });
   if (incidentError) throw incidentError;
 
   const items = (incidents ?? [])
     .filter((i) => !INCIDENT_DONE.includes(i.status) || !!i.resolved_at?.startsWith(today()))
-    .map((i) => ({
+    .map((i) => ({ i, unit: units.find((u) => i.assigned_units?.includes(u.code)) ?? units[0] }))
+    .map(({ i, unit }) => ({
       kind: 'incident' as const,
       id: i.id,
       title: i.incident_number,
-      subtitle: [i.emergency_type.replace(/_/g, ' ').replace(/^\w/, (c: string) => c.toUpperCase()), i.location_address, formatUnit(i.incident_unit, i18n.t)].filter(Boolean).join(' · '),
+      subtitle: [i18n.t(`emergency:emergencyTypeLabels.${i.emergency_type}`, { defaultValue: i.emergency_type.replace(/_/g, ' ') }), i.location_address, formatUnit(i.incident_unit, i18n.t)].filter(Boolean).join(' · '),
       note: i.dispatcher_notes,
       warning: i.hazards?.length ? i.hazards.map((h) => i18n.t(`emergency:responseServices.hazardNames.${h}`)).join(' · ') : null,
       // Where this unit is with it; the incident may still be open for others
@@ -191,8 +207,19 @@ const loadIncidents = async (userId: string): Promise<{ items: FieldItem[]; unit
       lat: i.location_latitude,
       lng: i.location_longitude,
       needsFullScreen: null,
+      unit,
+      backup: {
+        id: i.id,
+        priority_level: i.priority_level,
+        location_address: i.location_address,
+        backup_requested: i.backup_requested,
+        backup_request_status: i.backup_request_status,
+        backup_service: i.backup_service,
+        backup_requested_at: i.backup_requested_at,
+        backup_denied_reason: i.backup_denied_reason,
+      },
     }));
-  return { items, unit };
+  return { items, unit: units[0] };
 };
 
 /** Loads the day's stops and incidents for the kinds of field work the person does */

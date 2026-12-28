@@ -278,8 +278,6 @@ export function PoliceOperatorGuide() {
           <ol className="list-decimal list-inside space-y-2 ml-4">
             <li>{t('guides.policeOperator.clickRequestBackupOnActive')}</li>
             <li>{t('guides.policeOperator.selectBackupTypeAdditionalOfficers')}</li>
-            <li>{t('guides.policeOperator.setUrgencyLevel15')}</li>
-            <li>{t('guides.policeOperator.addDescriptionOfSituation')}</li>
             <li>{t('guides.policeOperator.submitNotifiesDispatchAndSupervisor')}</li>
           </ol>
 
@@ -407,10 +405,7 @@ export function PoliceOperatorGuide() {
           <h3 className="font-semibold mt-4">{t('guides.policeOperator.keyMetrics')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
             <li><strong>{t('guides.policeOperator.responseTime')}</strong>{' '}{t('guides.policeOperator.timeFromDispatchToOn')}</li>
-            <li><strong>{t('guides.policeOperator.resolutionTime')}</strong>{' '}{t('guides.policeOperator.timeFromOnSceneTo')}</li>
             <li><strong>{t('guides.policeOperator.incidentsHandled')}</strong>{' '}{t('guides.policeOperator.totalCountPerShift')}</li>
-            <li><strong>{t('guides.policeOperator.statusUpdateCompliance')}</strong>{' '}{t('guides.policeOperator.timelyStatusChanges')}</li>
-            <li><strong>{t('guides.policeOperator.evidenceCaptured')}</strong>{' '}{t('guides.policeOperator.documentationQuality')}</li>
           </ul>
 
           <p className="mt-4 text-sm text-muted-foreground">{t('guides.policeOperator.viewYourPerformanceStatisticsIn')}</p>

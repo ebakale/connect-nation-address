@@ -49,7 +49,7 @@ export const useDispatchers = () => useQuery({
 export const useCentreUnits = () => useQuery({
   queryKey: ['centre', 'units'],
   queryFn: async () => unwrap(await supabase
-    .from('emergency_units').select('id, unit_code, unit_name, status, service, coverage_city').order('unit_code')),
+    .from('emergency_units').select('id, unit_code, unit_name, status, service, coverage_city, location_latitude, location_longitude, location_updated_at').order('unit_code')),
   refetchInterval: LIVE_MS,
 });
 

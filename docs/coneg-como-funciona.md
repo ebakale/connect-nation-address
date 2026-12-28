@@ -132,7 +132,7 @@ El despachador asigna la unidad; los cambios de estado en el campo los hace la u
 
 **Duplicados.** Cuando varias personas avisan de la misma emergencia, el sistema propone los avisos del mismo tipo a menos de 500 m y 30 minutos. El despachador o el supervisor fusiona el duplicado en el incidente principal: el duplicado se cierra, sus unidades pasan al principal y sus datos quedan visibles. La fusión se puede deshacer mientras el principal sigue abierto.
 
-**Supervisión.** El supervisor ve los incidentes de su área que atiende su servicio, el trabajo de cada unidad, los tiempos de respuesta y los refuerzos. Lo tiene en una sola página: arriba lo que espera su decisión, que aprueba o deniega con un botón, y debajo el mapa y sus unidades. Puede reabrir un incidente resuelto y pasar un incidente a otra unidad. El jefe de unidad tiene también su página: la emergencia actual con su siguiente paso, los refuerzos en dos toques, su equipo y los mensajes con el centro. Las unidades y el personal se gestionan en «Unidades y personal».
+**Supervisión.** El supervisor ve los incidentes de su área que atiende su servicio, el trabajo de cada unidad, los tiempos de respuesta y los refuerzos. Lo tiene en una sola página: arriba lo que espera su decisión, que aprueba o deniega con un botón, y debajo el mapa y sus unidades. Puede reabrir un incidente resuelto y pasar un incidente a otra unidad. Quien trabaja en el campo tiene también su página: la emergencia actual con su siguiente paso, los refuerzos en dos toques, sus compañeros y los mensajes con el centro. En el teléfono tiene lo mismo. Las unidades y el personal se gestionan en «Unidades y personal».
 
 ## Correos
 

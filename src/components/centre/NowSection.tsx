@@ -1,20 +1,20 @@
-// Centre manager, "Now": what waits for a unit, towns without a dispatcher,
-// backup to decide, the map and the units of the three services.
+// Centre manager, "Now": towns without a dispatcher, backup to decide, the open
+// emergencies with those without a unit first, the map and the units of the three services.
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CheckCircle, Clock, Headset } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import IncidentList from '@/components/IncidentList';
+import IncidentDetailDialog from '@/components/IncidentDetailDialog';
 import IncidentMap from '@/components/IncidentMap';
-import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel';
+import { DetailPanel } from '@/components/staff/DetailPanel';
+import { DecisionsCard, LATE_MINUTES } from '@/components/supervision/DecisionsCard';
+import { useDecisions } from '@/components/supervision/useSupervision';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
 import { useDetailParam } from '@/hooks/useDetailParam';
 import { EMERGENCY_SERVICES, serviceOf } from '@/lib/emergencyServices';
-import { OUT_OF_SERVICE } from '@/lib/unitStatus';
+import { OUT_OF_SERVICE, stageOf } from '@/lib/unitStatus';
 import { canonicalCity, samePlace } from '@/lib/places';
 import type { PoliceDashboardContext } from '@/pages/police-dashboard/usePoliceDashboard';
 import { Figure } from './Figure';
@@ -26,7 +26,7 @@ const ALL = 'all';
 
 export const NowSection = ({ police, cities }: { police: PoliceDashboardContext; cities: string[] | null }) => {
   const { t } = useTranslation('emergency');
-  const { areaIncidents, fetchAreaIncidents, selectedIncident, setSelectedIncident, supervisedArea } = police;
+  const { areaIncidents, fetchAreaIncidents, selectedIncident, setSelectedIncident, supervisedArea, user } = police;
   const [service, setService] = useState(ALL);
   const [city, setCity] = useState(ALL);
   const detail = useDetailParam('incident');
@@ -46,8 +46,18 @@ export const NowSection = ({ police, cities }: { police: PoliceDashboardContext;
     (service === ALL || s.includes(service)) && (city === ALL || samePlace(c, city));
   const incidents = areaIncidents.filter((i) => inFilter((i as { services?: string[] }).services ?? [], i.city));
   const shownUnits = ownUnits.filter((u) => inFilter([serviceOf(u)], u.coverage_city));
-  const waiting = incidents.filter((i) => !i.assigned_units?.length)
-    .sort((a, b) => a.reported_at.localeCompare(b.reported_at));
+  const waiting = incidents.filter((i) => !i.assigned_units?.length);
+  const inDanger = (i: (typeof incidents)[number]) => !!(i as { is_officer_down?: boolean }).is_officer_down;
+  // A colleague in danger, then those without a unit, then what waits longest
+  const listed = [...incidents].sort((a, b) => Number(inDanger(b)) - Number(inDanger(a))
+    || Number(!!a.assigned_units?.length) - Number(!!b.assigned_units?.length)
+    || a.reported_at.localeCompare(b.reported_at));
+  const opened = areaIncidents.find((i) => i.id === detail.id);
+
+  // Every service's requests, once passed on or unanswered in time (can_decide_backup)
+  const decisions = useDecisions(user?.id, null, areaIncidents.map((i) => i.id));
+  const toDecide = decisions.data?.filter((d) => d.kind === 'decide'
+    && (d.incident.backup_request_status === 'escalated' || minutesSince(d.since) >= LATE_MINUTES));
 
   const onDuty = (dispatchers.data ?? []).filter((d) => d.duty === 'active');
   const uncovered = dispatchers.data ? towns.filter((town) => !onDuty.some((d) => covers(d, town))) : [];
@@ -90,28 +100,42 @@ export const NowSection = ({ police, cities }: { police: PoliceDashboardContext;
         </Select>
       </div>
 
+      <DecisionsCard
+        decisions={toDecide} failed={decisions.isError} units={ownUnits} hint={t('responseServices.backupCentreHint')}
+        onOpen={detail.open} onChanged={() => { void decisions.refetch(); void fetchAreaIncidents(); }}
+      />
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card data-testid="centre-waiting">
+        <Card data-testid="centre-incidents">
           <CardHeader>
-            <CardTitle className="text-lg">{t('centre.now.waitingTitle')}</CardTitle>
+            <CardTitle className="text-lg">{t('centre.now.incidents')}</CardTitle>
             <CardDescription>{t('centre.now.waitingHint', { minutes: TARGET_MINUTES })}</CardDescription>
           </CardHeader>
           <CardContent>
-            {waiting.length === 0 ? <p className="text-sm text-muted-foreground">{t('centre.now.nothingWaiting')}</p> : (
-              <ul className="max-h-80 divide-y overflow-y-auto">
-                {waiting.map((i) => {
+            {incidents.length === 0 ? <p className="text-sm text-muted-foreground">{t('dispatchBoard.nothing')}</p> : (
+              <ul className="max-h-[40rem] divide-y overflow-y-auto">
+                {listed.map((i) => {
                   const minutes = minutesSince(i.reported_at);
+                  const sent = !!i.assigned_units?.length;
                   const dispatcher = dispatchers.data?.find((d) => d.user_id === i.assigned_operator_id);
                   return (
                     <li key={i.id}>
                       <button type="button" onClick={() => detail.open(i.id)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left hover:bg-muted/50">
                         <span className="min-w-0">
-                          <span className="block font-medium">{i.incident_number} · P{i.priority_level}{(i as { is_officer_down?: boolean }).is_officer_down && <Badge variant="destructive" className="ml-2">{t('officerAlert.title')}</Badge>}</span>
+                          <span className="block font-medium">
+                            {t(`emergencyTypeLabels.${i.emergency_type}`, { defaultValue: i.emergency_type })} · P{i.priority_level}
+                            {inDanger(i) && <Badge variant="destructive" className="ml-2">{t('officerAlert.title')}</Badge>}
+                          </span>
                           <span className="block text-xs text-muted-foreground">
-                            {[i.city ?? t('centre.noCity'), dispatcher?.full_name ?? t('centre.dispatchers.nobody')].join(' · ')}
+                            {[i.incident_number, i.city ?? t('centre.noCity'), dispatcher?.full_name ?? t('centre.dispatchers.nobody')].join(' · ')}
+                          </span>
+                          <span className={`block text-xs ${sent ? 'text-muted-foreground' : 'font-semibold text-destructive'}`}>
+                            {sent
+                              ? i.assigned_units!.map((code) => `${code}: ${t(`unitSteps.stage.${stageOf(i, code)}`)}`).join(' · ')
+                              : t('centre.now.waiting')}
                           </span>
                         </span>
-                        <Badge variant={minutes >= TARGET_MINUTES ? 'destructive' : 'secondary'} className="shrink-0">
+                        <Badge variant={!sent && minutes >= TARGET_MINUTES ? 'destructive' : 'secondary'} className="shrink-0">
                           {t('centre.minutes', { value: minutes })}
                         </Badge>
                       </button>
@@ -123,33 +147,14 @@ export const NowSection = ({ police, cities }: { police: PoliceDashboardContext;
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">{t('responseServices.backupToDecide')}</CardTitle>
-            <CardDescription>{t('responseServices.backupCentreHint')}</CardDescription>
-          </CardHeader>
-          <CardContent><BackupNotificationsPanel /></CardContent>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader><CardTitle className="text-lg">{t('centre.now.incidents')}</CardTitle></CardHeader>
-          <CardContent>
-            <IncidentList incidents={incidents} onUpdate={fetchAreaIncidents} selectedIncident={selectedIncident} onSelectIncident={setSelectedIncident} />
-          </CardContent>
-        </Card>
-
         <div className="space-y-6">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-lg">{t('map')}</CardTitle>
-              <Button asChild variant="outline" size="sm"><Link to="/map">{t('centre.now.fullMap')}</Link></Button>
-            </CardHeader>
+            <CardHeader><CardTitle className="text-lg">{t('map')}</CardTitle></CardHeader>
             <CardContent>
               <MapErrorBoundary>
                 <IncidentMap
                   incidents={incidents}
+                  units={shownUnits}
                   selectedIncident={selectedIncident}
                   onSelectIncident={setSelectedIncident}
                   onOpenIncident={(i) => detail.open(i.id)}
@@ -191,6 +196,12 @@ export const NowSection = ({ police, cities }: { police: PoliceDashboardContext;
           </Card>
         </div>
       </div>
+
+      {opened && (
+        <DetailPanel open onOpenChange={(open) => { if (!open) detail.close(); }} title={t('incidentDetailsTitle')}>
+          <IncidentDetailDialog incident={opened} onUpdate={fetchAreaIncidents} stacked />
+        </DetailPanel>
+      )}
     </div>
   );
 };

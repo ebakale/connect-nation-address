@@ -235,13 +235,14 @@ const handler = async (req: Request): Promise<Response> => {
             .select()
           if (sendError) throw sendError
 
+          const fromCentre = userRoles.some(r => r.role === 'police_dispatcher')
           const { data: crew, error: crewError } = await supabaseClient
             .from('emergency_unit_members').select('officer_id').in('unit_id', targets)
           if (crewError) console.error('Error reading the crews:', crewError)
           const officers = [...new Set((crew ?? []).map(m => m.officer_id))].filter(id => id !== user.id)
           if (officers.length > 0) {
             const { error: noticeError } = await supabaseClient.from('emergency_notifications').insert(officers.map(id => ({
-              user_id: id, type: 'unit_message', title: 'Mensaje del centro de despacho', message: message_content,
+              user_id: id, type: 'unit_message', title: fromCentre ? 'Mensaje del centro de despacho' : 'Mensaje de su supervisor', message: message_content,
               priority_level: priority_level || 2, metadata: { sender_id: user.id }
             })))
             if (noticeError) console.error('Message sent, but the crews were not notified:', noticeError)

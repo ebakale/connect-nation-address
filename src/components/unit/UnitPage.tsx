@@ -1,10 +1,11 @@
-// The unit lead's page, top to bottom in the order it is needed: the current
-// emergency with its next step and backup in two taps, the team, messages with
-// the dispatch centre, and the unit's own status.
-import { useEffect } from 'react';
+// A crew member's page, top to bottom in the order it is needed: the current
+// emergency with its next step and backup in two taps, the team, and messages
+// with the dispatch centre. The unit's own status is for its lead, or for
+// anybody in it while it has none.
+import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Navigation, Phone, Star } from 'lucide-react';
+import { MapPin, Navigation } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,48 +16,47 @@ import { useDetailParam } from '@/hooks/useDetailParam';
 import { useMapWindow } from '@/hooks/useMapWindow';
 import { useUnitPosition } from '@/hooks/useUnitPosition';
 import { serviceOf } from '@/lib/emergencyServices';
+import { formatUnit } from '@/lib/units';
 import { OUT_OF_SERVICE, stageOf } from '@/lib/unitStatus';
-import { AskBackup } from './AskBackup';
-import IncidentDetailDialog from './IncidentDetailDialog';
-import { UnitMessages } from './UnitMessages';
-import { UnitStatusManager } from './UnitStatusManager';
-import { UnitSteps } from './UnitSteps';
+import { AskBackup } from '@/components/AskBackup';
+import IncidentDetailDialog from '@/components/IncidentDetailDialog';
+import { UnitMessages } from '@/components/UnitMessages';
+import { UnitStatusManager } from '@/components/UnitStatusManager';
+import { UnitSteps } from '@/components/UnitSteps';
+import { UnitTeam, useUnitTeam } from './UnitTeam';
+import { useMyUnits, type MyUnit } from './useMyUnits';
 
 const OPEN = ['reported', 'dispatched', 'responding', 'on_scene'];
 const LIVE_MS = 15_000;
 
-interface UnitLeadDashboardProps {
-  userUnit: {
-    id: string;
-    unit_code: string;
-    unit_name: string;
-    status: string;
-    service?: string | null;
-    radio_frequency?: string | null;
-    emergency_unit_members?: {
-      id: string;
-      officer_id: string;
-      is_lead: boolean;
-      profiles: { full_name: string | null; phone?: string | null } | null;
-    }[];
-  };
-  onRefresh?: () => void;
-}
+export const UnitPage = () => {
+  const { t } = useTranslation('emergency');
+  const { user } = useAuth();
+  const units = useMyUnits(user?.id);
+  if (units.isError) return <p role="alert" className="text-sm text-destructive">{t('centre.loadFailed')}</p>;
+  if (!units.data) return null;
+  if (units.data.length === 0) {
+    return <Card><CardContent className="py-10 text-center text-muted-foreground">{t('leadPage.noUnit')}</CardContent></Card>;
+  }
+  return <Units units={units.data} onRefresh={() => void units.refetch()} />;
+};
 
-export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboardProps) => {
+const Units = ({ units, onRefresh }: { units: MyUnit[]; onRefresh: () => void }) => {
   const { t } = useTranslation('emergency');
   const { user } = useAuth();
   const { showRoute } = useMapWindow();
   const detail = useDetailParam('incident');
   const client = useQueryClient();
-  const queryKey = ['unit-incidents', unit.unit_code];
+  const [chosen, setChosen] = useState<string | null>(null);
+  const codes = units.map((u) => u.unit_code);
+  const key = codes.join(',');
   const query = useQuery({
-    queryKey,
+    queryKey: ['unit-incidents', key],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('emergency_incidents')
         .select('*')
-        .contains('assigned_units', [unit.unit_code])
+        .overlaps('assigned_units', codes)
         .in('status', OPEN)
         .order('priority_level')
         .order('reported_at');
@@ -66,30 +66,46 @@ export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboa
     },
     refetchInterval: LIVE_MS,
   });
-  useUnitPosition(unit.id, !OUT_OF_SERVICE.includes(unit.status));
 
   useEffect(() => {
     const channel = supabase
-      .channel(`unit-lead-${unit.id}`)
+      .channel(`unit-page-${key}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'emergency_incidents' }, () => {
-        void client.invalidateQueries({ queryKey: ['unit-incidents', unit.unit_code] });
+        void client.invalidateQueries({ queryKey: ['unit-incidents', key] });
       })
       .subscribe();
     return () => { void supabase.removeChannel(channel); };
-  }, [client, unit.id, unit.unit_code]);
+  }, [client, key]);
 
-  const changed = () => { void query.refetch(); onRefresh?.(); };
   // This unit's part may be over while others still work on it
-  const mine = (query.data ?? []).filter((i) => stageOf(i, unit.unit_code) !== 'resolved');
+  const openOf = (code: string) => (query.data ?? []).filter((i) => i.assigned_units?.includes(code) && stageOf(i, code) !== 'resolved');
+  // Of several units, the one with an emergency
+  const unit = units.find((u) => u.id === chosen) ?? units.find((u) => openOf(u.unit_code).length > 0) ?? units[0];
+  useUnitPosition(unit.id, !OUT_OF_SERVICE.includes(unit.status));
+  const team = useUnitTeam(unit.id);
+  const setsStatus = unit.isLead || (team.isSuccess && !team.data.some((m) => m.is_lead));
+
+  const changed = () => { void query.refetch(); onRefresh(); };
   // What the unit has started comes before what waits
-  const started = (i: (typeof mine)[number]) => stageOf(i, unit.unit_code) !== 'dispatched';
-  const [current, ...later] = [...mine].sort((a, b) => Number(started(b)) - Number(started(a)));
+  const started = (i: ReturnType<typeof openOf>[number]) => stageOf(i, unit.unit_code) !== 'dispatched';
+  const [current, ...later] = openOf(unit.unit_code).sort((a, b) => Number(started(b)) - Number(started(a)));
   const opened = query.data?.find((i) => i.id === detail.id);
   const typeOf = (i: { emergency_type: string }) => t(`emergencyTypeLabels.${i.emergency_type}`, { defaultValue: i.emergency_type });
-  const members = [...(unit.emergency_unit_members ?? [])].sort((a, b) => Number(b.is_lead) - Number(a.is_lead));
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4" data-testid="unit-lead">
+    <div className="mx-auto max-w-3xl space-y-4" data-testid="unit-page">
+      {units.length > 1 && (
+        <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('leadPage.myUnits')}>
+          {units.map((u) => {
+            const waiting = openOf(u.unit_code).length;
+            return (
+              <Button key={u.id} variant={u.id === unit.id ? 'default' : 'outline'} aria-pressed={u.id === unit.id} className="h-auto min-h-12 whitespace-normal" onClick={() => setChosen(u.id)}>
+                {u.unit_name}{waiting > 0 && <Badge variant="destructive" className="ml-2">{waiting}</Badge>}
+              </Button>
+            );
+          })}
+        </div>
+      )}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="truncate text-xl font-bold">{unit.unit_name}</h2>
@@ -104,7 +120,12 @@ export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboa
         <CardHeader className="pb-3"><CardTitle className="text-lg">{t('leadPage.current')}</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {query.isError && <p role="alert" className="text-sm text-destructive">{t('centre.loadFailed')}</p>}
-          {query.isSuccess && !current && <p className="text-sm text-muted-foreground">{t('leadPage.none')}</p>}
+          {query.isSuccess && !current && (
+            <>
+              <p className="text-sm text-muted-foreground">{t('leadPage.none')}</p>
+              <AskBackup key={unit.id} incident={null} unit={unit} service={serviceOf(unit)} onChanged={changed} />
+            </>
+          )}
           {current && (
             <>
               <div className="space-y-1">
@@ -115,7 +136,7 @@ export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboa
                 </p>
                 {(current.location_address || current.city) && (
                   <p className="flex items-start gap-2 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    {[current.location_address, current.incident_unit, !current.location_address && current.city].filter(Boolean).join(' · ')}
+                    {[current.location_address, formatUnit(current.incident_unit, t), !current.location_address && current.city].filter(Boolean).join(' · ')}
                   </p>
                 )}
                 {!!current.hazards?.length && (
@@ -153,28 +174,9 @@ export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboa
         </CardContent>
       </Card>
 
-      <Card data-testid="unit-team">
+      <Card>
         <CardHeader className="pb-3"><CardTitle className="text-lg">{t('leadPage.team')}</CardTitle></CardHeader>
-        <CardContent>
-          {members.length === 0 && <p className="text-sm text-muted-foreground">{t('unitMemberManager.noMembers')}</p>}
-          <ul className="divide-y">
-            {members.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="truncate font-medium">{m.profiles?.full_name ?? '—'}</span>
-                  {m.is_lead && <Star className="h-4 w-4 shrink-0 text-gold" aria-label={t('unitMemberManager.unitLead')} />}
-                </span>
-                {m.officer_id !== user?.id && m.profiles?.phone && (
-                  <Button asChild variant="outline" size="sm">
-                    <a href={`tel:${m.profiles.phone.replace(/[^+\d]/g, '')}`} aria-label={t('supervisorPage.callLead', { name: m.profiles.full_name ?? '' })}>
-                      <Phone className="mr-1 h-4 w-4" aria-hidden="true" />{t('leadPage.call')}
-                    </a>
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </CardContent>
+        <CardContent>{user && <UnitTeam unitId={unit.id} userId={user.id} />}</CardContent>
       </Card>
 
       <Card>
@@ -182,10 +184,12 @@ export const UnitLeadDashboard = ({ userUnit: unit, onRefresh }: UnitLeadDashboa
         <CardContent>{user && <UnitMessages unitId={unit.id} userId={user.id} />}</CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className="pb-3"><CardTitle className="text-lg">{t('unitStatus')}</CardTitle></CardHeader>
-        <CardContent><UnitStatusManager unit={unit} onUpdate={changed} /></CardContent>
-      </Card>
+      {setsStatus && (
+        <Card>
+          <CardHeader className="pb-3"><CardTitle className="text-lg">{t('unitStatus')}</CardTitle></CardHeader>
+          <CardContent><UnitStatusManager unit={unit} onUpdate={changed} /></CardContent>
+        </Card>
+      )}
 
       {opened && (
         <DetailPanel open onOpenChange={(open) => { if (!open) detail.close(); }} title={t('incidentDetailsTitle')}>

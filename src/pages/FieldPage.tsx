@@ -7,8 +7,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import {
-  AlertTriangle, CheckCircle2, ChevronRight, ClipboardList, CloudOff, Loader2, LogOut, Map as MapIcon,
-  Navigation, RefreshCw, User, XCircle,
+  AlertTriangle, Camera, CheckCircle2, ChevronRight, ClipboardList, CloudOff, Loader2, LogOut, Map as MapIcon,
+  MessageSquare, Navigation, RefreshCw, User, XCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +25,10 @@ import { nextStep, type UnitStep } from '@/lib/unitStatus';
 import { useUnitPosition } from '@/hooks/useUnitPosition';
 import { useMapWindow } from '@/hooks/useMapWindow';
 import { OfficerAlertButton } from '@/components/OfficerAlertButton';
+import { AskBackup } from '@/components/AskBackup';
+import { UnitMessages, useUnitMessages } from '@/components/UnitMessages';
+import { UnitTeam } from '@/components/unit/UnitTeam';
+import { serviceOf } from '@/lib/emergencyServices';
 
 type Sheet =
   | { type: 'delivered'; item: FieldItem }
@@ -39,7 +43,8 @@ const FieldPage = () => {
   useEffect(() => { import('@/components/MapWindow').catch(() => {}); }, []);
   const { roles, rolesReady } = useUserRole();
   const [searchParams] = useSearchParams();
-  const tab = searchParams.get('tab') === 'me' ? 'me' : 'today';
+  const requested = searchParams.get('tab');
+  const tab = requested === 'me' || requested === 'unit' ? requested : 'today';
 
   const roleKinds: FieldKind[] | null = rolesReady
     ? [
@@ -54,8 +59,10 @@ const FieldPage = () => {
   const open = field.items.filter((i) => !isDone(i));
   const done = field.items.filter(isDone);
   // The centre sees where the unit is while it has something to attend
-  useUnitPosition(field.unit?.id, open.some((i) => i.kind === 'incident'));
   const next = open.find((i) => i.id === chosenId) ?? open[0] ?? null;
+  const attending = [next, ...open].find((i) => i?.kind === 'incident');
+  useUnitPosition(attending?.unit?.id ?? field.unit?.id, !!attending);
+  const responder = roles.includes('police_operator');
   const comingUp = open.filter((i) => i !== next);
   const waitingFor = (item: FieldItem) => field.waiting.some((a) => a.recordId === item.id);
 
@@ -63,7 +70,7 @@ const FieldPage = () => {
     const original = field.items.find((i) => i.id === item.id);
     field.act({
       kind: item.kind, recordId: item.id, from: original?.status ?? item.status,
-      unit: field.unit, ...action,
+      unit: item.unit ?? field.unit, ...action,
     });
     setSheet(null);
     setChosenId(null);
@@ -81,7 +88,7 @@ const FieldPage = () => {
         savedAt={field.savedAt}
       />
 
-      {roles.includes('police_operator') && <div className="px-4 pt-4"><OfficerAlertButton /></div>}
+      {responder && <div className="px-4 pt-4"><OfficerAlertButton /></div>}
 
       {tab === 'me' ? (
         <main className="flex-1 space-y-4 px-4 py-5">
@@ -102,6 +109,23 @@ const FieldPage = () => {
             <LogOut className="mr-2 h-5 w-5" aria-hidden="true" />
             {t('fieldMode.signOut')}
           </Button>
+        </main>
+      ) : tab === 'unit' ? (
+        <main className="flex-1 space-y-4 px-4 py-5">
+          <h1 className="text-2xl font-bold">{field.unit?.name ?? t('fieldMode.unit')}</h1>
+          {!field.online ? <Empty><p>{t('fieldMode.needsConnection')}</p></Empty>
+            : field.unit && user ? (
+              <>
+                <section className="space-y-3 rounded-md border border-border bg-card p-4">
+                  <h2 className="font-semibold">{t('emergency:leadPage.messages')}</h2>
+                  <UnitMessages unitId={field.unit.id} userId={user.id} />
+                </section>
+                <section className="space-y-2 rounded-md border border-border bg-card p-4">
+                  <h2 className="font-semibold">{t('emergency:leadPage.team')}</h2>
+                  <UnitTeam unitId={field.unit.id} userId={user.id} />
+                </section>
+              </>
+            ) : !field.loading && <Empty><p>{t('emergency:leadPage.noUnit')}</p></Empty>}
         </main>
       ) : (
         <main className="flex-1 space-y-4 px-4 py-5">
@@ -153,6 +177,8 @@ const FieldPage = () => {
               number={field.items.indexOf(field.items.find((i) => i.id === next.id)!) + 1}
               onAction={(type) => setSheet({ type, item: next })}
               onStep={(to) => act(next, { to })}
+              online={field.online}
+              onChanged={() => void field.reload()}
             />
           ) : field.items.length > 0 || rolesReady ? (
             <Empty>
@@ -212,7 +238,7 @@ const FieldPage = () => {
         </main>
       )}
 
-      <BottomBar tab={tab} />
+      <BottomBar tab={tab} unitId={responder ? field.unit?.id : undefined} userId={user?.id} />
 
       <ActionSheet sheet={sheet} onClose={() => setSheet(null)} onSubmit={act} />
     </div>
@@ -244,11 +270,13 @@ const ConnectionBar = ({ online, waiting, savedAt }: { online: boolean; waiting:
   );
 };
 
-const NextCard = ({ item, number, onAction, onStep }: {
+const NextCard = ({ item, number, online, onAction, onStep, onChanged }: {
   item: FieldItem;
   number: number;
   onAction: (type: 'delivered' | 'not-delivered' | 'resolved') => void;
   onStep: (to: UnitStep) => void;
+  online: boolean;
+  onChanged: () => void;
 }) => {
   const { t } = useTranslation();
   const { showRoute } = useMapWindow();
@@ -309,6 +337,21 @@ const NextCard = ({ item, number, onAction, onStep }: {
           </Button>
         )
       )}
+
+      {item.kind === 'incident' && step && (online ? (
+        <div className="space-y-2.5 border-t border-border pt-3">
+          {item.backup && item.unit && (
+            <AskBackup key={item.id} incident={item.backup} unit={{ id: item.unit.id, unit_code: item.unit.code }} service={serviceOf(item.unit)} onChanged={onChanged} />
+          )}
+          <Button asChild variant="outline" className="h-12 w-full text-base">
+            <Link to={`/police?tab=field&incident=${item.id}`}>
+              <Camera className="mr-2 h-5 w-5" aria-hidden="true" />{t('fieldMode.notesAndPhotos')}
+            </Link>
+          </Button>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t('fieldMode.backupOffline')}</p>
+      ))}
     </section>
   );
 };
@@ -402,15 +445,18 @@ const ActionSheet = ({ sheet, onClose, onSubmit }: {
   );
 };
 
-const BottomBar = ({ tab }: { tab: 'today' | 'me' }) => {
+const BottomBar = ({ tab, unitId, userId }: { tab: 'today' | 'unit' | 'me'; unitId?: string; userId?: string }) => {
   const { t } = useTranslation();
+  const messages = useUnitMessages(unitId);
+  const unread = (messages.data ?? []).filter((m) => m.from_user_id !== userId && !m.acknowledged).length;
   const tabs = [
     { key: 'today', to: '/field', label: t('fieldMode.today'), icon: ClipboardList },
+    ...(unitId ? [{ key: 'unit', to: '/field?tab=unit', label: t('fieldMode.unit'), icon: MessageSquare }] : []),
     { key: 'map', to: '/map', label: t('fieldMode.map'), icon: MapIcon },
     { key: 'me', to: '/field?tab=me', label: t('fieldMode.me'), icon: User },
   ];
   return (
-    <nav aria-label={t('fieldMode.title')} className="sticky bottom-0 grid grid-cols-3 border-t border-border bg-background px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+    <nav aria-label={t('fieldMode.title')} className={cn('sticky bottom-0 grid border-t border-border bg-background px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2', unitId ? 'grid-cols-4' : 'grid-cols-3')}>
       {tabs.map(({ key, to, label, icon: Icon }) => (
         <Link
           key={key}
@@ -421,7 +467,12 @@ const BottomBar = ({ tab }: { tab: 'today' | 'me' }) => {
             key === tab ? 'font-bold text-primary' : 'font-medium text-muted-foreground',
           )}
         >
-          <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+          <span className="relative">
+            <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+            {key === 'unit' && unread > 0 && (
+              <span className="absolute -right-3 -top-2 min-w-5 rounded-full bg-destructive px-1 text-center text-xs font-bold text-destructive-foreground" aria-label={t('fieldMode.unread', { count: unread })}>{unread}</span>
+            )}
+          </span>
           {label}
         </Link>
       ))}

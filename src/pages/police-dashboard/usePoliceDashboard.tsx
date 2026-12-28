@@ -18,7 +18,7 @@ const LEGACY_SUPERVISOR_TABS = ['coordination', 'leadership', 'management', 'adm
 export const usePoliceDashboard = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { role, roles, loading, hasPoliceAccess, isUnitLead, unitLeadReady, isNationalPoliceSupervisor, isNationalSupervisor, isServiceSupervisor, isCentreManager } = useUserRole();
+  const { role, roles, loading, hasPoliceAccess, isNationalPoliceSupervisor, isNationalSupervisor, isServiceSupervisor, isCentreManager } = useUserRole();
   // Every role counts, so a user with several (e.g. admin + police_supervisor)
   // gets the views of each; the checks below already let the broadest role win.
   const isAdmin = roles.includes('admin');
@@ -46,7 +46,6 @@ export const usePoliceDashboard = () => {
   const [incidents, setIncidents] = useState<EmergencyIncident[]>([]);
   const [resolvedIncidents, setResolvedIncidents] = useState<EmergencyIncident[]>([]);
   const [areaIncidents, setAreaIncidents] = useState<EmergencyIncident[]>([]);
-  const [unitIncidents, setUnitIncidents] = useState<EmergencyIncident[]>([]);
   const [selectedIncident, setSelectedIncident] = useState<EmergencyIncident | null>(null);
   const [dashboardStats, setDashboardStats] = useState<DashboardStats>({
     activeIncidents: 0,
@@ -70,8 +69,6 @@ export const usePoliceDashboard = () => {
   // A centre manager without an area leads the whole centre, as the database has it (manages_centre_place)
   const seesWholeCountry = isNationalSupervisor || (isCentreManager && supervisedArea === null);
   const [isDispatchSupervisor, setIsDispatchSupervisor] = useState<boolean>(false);
-  // A unit's lead starts on their own page
-  const [showUnitLeadDashboard, setShowUnitLeadDashboard] = useState(true);
   const [userProfile, setUserProfile] = useState<{ full_name: string | null } | null>(null);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
@@ -203,48 +200,6 @@ export const usePoliceDashboard = () => {
   };
 
   // Fetch unit-specific incidents (for "My Unit" tab)
-  const fetchUnitIncidents = async () => {
-    if (!hasPoliceAccess || !userUnits.length) return;
-
-    try {
-      const userUnitCodes = userUnits.map(u => u.unit_code);
-      
-      let query = supabase
-        .from('emergency_incidents')
-        .select('*');
-
-      // Supervisors see all incidents assigned to their units regardless of status
-      if (!isPoliceSupervisor) {
-        query = query.in('status', ['reported', 'dispatched', 'responding', 'on_scene']);
-      }
-
-      query = query.order('priority_level', { ascending: false })
-        .order('reported_at', { ascending: false });
-
-      const { data: incidentsData, error } = await query;
-      if (error) throw error;
-
-      const enrichedIncidents = incidentsData?.map(incident => ({
-        ...incident,
-        reporter_name: t('unknown'),
-        reporter_email: ''
-      })) || [];
-
-      // Filter for incidents assigned to user's units
-      const unitSpecificIncidents = enrichedIncidents.filter(incident => {
-        if (!incident.assigned_units || incident.assigned_units.length === 0) {
-          return false; // Unit tab only shows assigned incidents
-        }
-        
-        return incident.assigned_units.some((unit: string) => userUnitCodes.includes(unit));
-      });
-
-      setUnitIncidents(unitSpecificIncidents);
-    } catch (error) {
-      console.error('Error fetching unit incidents:', error);
-    }
-  };
-
   // Fetch active incidents - filtered by user's city
   const fetchIncidents = async () => {
     if (!hasPoliceAccess) return;
@@ -535,7 +490,6 @@ export const usePoliceDashboard = () => {
       fetchIncidents();
       fetchResolvedIncidents();
       fetchAreaIncidents();
-      fetchUnitIncidents();
     }
   }, [userCity, userUnit?.coverage_city, userUnits.length, hasPoliceAccess, isPoliceSupervisor, supervisedArea, seesWholeCountry, isPoliceDispatcher, dispatchArea]);
 
@@ -602,8 +556,6 @@ export const usePoliceDashboard = () => {
     isAdmin,
     loading,
     hasPoliceAccess,
-    isUnitLead,
-    unitLeadReady,
     t,
     activeTab,
     setActiveTab,
@@ -616,8 +568,6 @@ export const usePoliceDashboard = () => {
     setResolvedIncidents,
     areaIncidents,
     setAreaIncidents,
-    unitIncidents,
-    setUnitIncidents,
     selectedIncident,
     setSelectedIncident,
     dashboardStats,
@@ -634,14 +584,11 @@ export const usePoliceDashboard = () => {
     seesWholeCountry,
     isDispatchSupervisor,
     setIsDispatchSupervisor,
-    showUnitLeadDashboard: showUnitLeadDashboard && isUnitLead,
-    setShowUnitLeadDashboard,
     userProfile,
     setUserProfile,
     shortcutsOpen,
     setShortcutsOpen,
     fetchUserUnit,
-    fetchUnitIncidents,
     fetchIncidents,
     fetchResolvedIncidents,
     fetchAreaIncidents,

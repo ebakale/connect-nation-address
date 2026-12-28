@@ -337,7 +337,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
   const canEdit = isPoliceDispatcher && !isResolved;
   const canAssignUnits = isPoliceDispatcher && !isResolved; // Only dispatchers can assign/reassign units to active incidents
   const canAddNotes = isServiceSupervisor || isPoliceDispatcher || isPoliceOperator; // Notes allowed on all incidents
-  const canRequestBackup = isPoliceOperator && !isResolved;
   // Crews move their unit step by step (UnitSteps); the status by hand is for dispatchers
   const canUpdateStatus = isPoliceDispatcher && !isResolved;
   const canReopenIncident = isServiceSupervisor && isResolved; // Only a service's supervisors reopen, not the centre manager
@@ -437,6 +436,8 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     isPoliceSupervisor,
     isPoliceDispatcher,
     isPoliceOperator,
+    isServiceSupervisor,
+    emergencyServices,
     t,
     logs,
     setLogs,
@@ -487,7 +488,6 @@ export const useIncidentDetailDialog = ({ incident, onUpdate, isResolvedView = f
     canEdit,
     canAssignUnits,
     canAddNotes,
-    canRequestBackup,
     canUpdateStatus,
     canReopenIncident,
     canSeeEvidence,

@@ -94,6 +94,7 @@ En una emergencia se llama a la **Policía (114)**, a los **Bomberos (115)** o a
 2. **Aprueba los refuerzos** con un botón, o los deniega y elige el motivo.
 3. **Mira Mis unidades:** qué hace cada una y desde cuándo. Llama al jefe de una unidad.
 4. **Pulsa «Pasar a otra»** para dar un incidente a una unidad libre.
+5. **Abre Rendimiento** y elige un periodo: una fila por unidad.
 
 **Qué destacar:** la supervisora controla, pero no despacha.
 

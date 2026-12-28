@@ -2,8 +2,7 @@
 // Part of IncidentDetailDialog (../IncidentDetailDialog.tsx).
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { AlertTriangle, Calendar, Edit, Radio, Camera, ExternalLink } from 'lucide-react';
-import { RequestBackupDialog } from '@/components/RequestBackupDialog';
+import { AlertTriangle, Calendar, Edit, Camera, ExternalLink } from 'lucide-react';
 import { IncidentStatusUpdateDialog } from '@/components/IncidentStatusUpdateDialog';
 import { getStatusColor, getPriorityColor } from './utils';
 import type { IncidentDetailDialogContext } from './useIncidentDetailDialog';
@@ -19,7 +18,6 @@ export const IncidentHeader = ({ view, stacked = false, actions = true, actionsO
 }) => {
   const {
     canReopenIncident,
-    canRequestBackup,
     canUpdateStatus,
     handleNavigate,
     handleReopenIncident,
@@ -47,15 +45,6 @@ export const IncidentHeader = ({ view, stacked = false, actions = true, actionsO
           <Camera className="h-3 w-3 mr-1" />
           {t('evidence.capture')}
         </Button>
-      )}
-
-      {canRequestBackup && (
-        <RequestBackupDialog incidentId={incident.id}>
-          <Button variant="outline" size="sm" className="text-xs">
-            <Radio className="h-3 w-3 mr-1" />
-            {t('backup')}
-          </Button>
-        </RequestBackupDialog>
       )}
 
       {canUpdateStatus && (

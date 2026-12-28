@@ -112,20 +112,21 @@ Quien trabaja en el campo atiende los incidentes asignados a su unidad desde **M
 1. Cuando su unidad recibe un incidente, aparece en Mi trabajo y en Mi Unidad. Ábralo: verá el tipo, la prioridad, la dirección y el mensaje.
 2. Un solo botón grande avanza con usted: al salir pulse **En camino**; al llegar, **En el lugar**. La hora y el estado de la unidad se registran solos.
 3. Durante la intervención añada notas. Solo las ve su servicio, salvo que marque «Compartir con los demás servicios que atienden». La policía añade además pruebas (fotos, descripción), que solo ve la policía. Si hay un peligro, márquelo en «Servicios y seguridad»: lo ven todos los equipos.
-4. Si necesita ayuda, pulse **Solicitar Refuerzos** e indique a qué servicio pide ayuda, qué necesita y la urgencia. Decide el supervisor del servicio que envía la unidad.
+4. Si necesita ayuda, pulse **Pedir refuerzos** y elija Policía, Bomberos o Ambulancia. Decide el supervisor del servicio que envía la unidad. En la misma página lee la respuesta y, si se deniega, el motivo. Si no tiene ninguna emergencia abierta, la petición llega al despachador como mensaje urgente.
 5. Al terminar, pulse **Terminado** y confirme; en el modo de campo puede añadir una nota. Su unidad queda libre. Si atienden varias unidades, el incidente se cierra cuando termina la última. Desde entonces ya no verá el nombre ni el teléfono de quien avisó.
 
 **Botón EMERGENCIA.** Solo si está en peligro. Está arriba en **Mi unidad** y en el modo de campo. Púlselo dos veces: se abre un incidente urgente con su posición y se avisa a los despachadores de turno, al supervisor de su servicio y al jefe del centro. Está avisado solo si lee «ALERTA ENVIADA»; si lee que no se envió, o que no hay nadie de turno, llame por radio o teléfono. Necesita conexión.
 
 Active la ubicación del teléfono: mientras tenga ConEG abierto y esté de servicio, el centro de despacho ve dónde está su unidad. En «Estado de la unidad» diga solo si está libre, ocupada, fuera de servicio o fuera de turno.
 
-**Jefe de unidad.** Al abrir **Mi unidad** ve su propia página, en el orden en que la necesita:
+**Mi unidad.** Todos los miembros ven la misma página, en el orden en que la necesitan:
 
-- **Emergencia actual**: el botón del siguiente paso, «Navegar», los detalles y notas, y **Pedir refuerzos**: púlselo y elija Policía, Bomberos o Ambulancia. Debajo lee la respuesta y, si se deniega, el motivo.
-- **Mi equipo**: sus miembros, con un botón para llamarlos.
-- **Mensajes con el centro** y **Estado de la unidad**.
+- **Emergencia actual**: el botón del siguiente paso, «Navegar», «Detalles y notas» (también fotos) y «Pedir refuerzos».
+- **Compañeros**: los miembros de la unidad, con un botón para llamarlos.
+- **Mensajes con el centro**: escriba al despachador y lea lo que le envían el centro y su supervisor.
+- **Estado de la unidad**: lo cambia el jefe de unidad o, si no hay jefe, cualquier miembro.
 
-Con «Volver a Operaciones de Campo» abre la página de los demás miembros (mapa, pruebas, historial).
+Si está en varias unidades, elija arriba con cuál trabaja. En el Modo de campo del teléfono tiene lo mismo: la emergencia y los refuerzos en «Hoy», y los mensajes y compañeros en «Unidad».
 
 ## Emergencias: supervisor de servicio y jefe del centro
 
@@ -133,18 +134,18 @@ Cada servicio (policía, bomberos, ambulancias) tiene su supervisor, que supervi
 
 - **Mi trabajo › Su equipo**: incidentes sin unidad por ciudad e incidentes activos por unidad, con lo más antiguo primero.
 - **Reasignar**: en Su equipo pulse «Reasignar» junto a una unidad para pasar un incidente a otra.
-- **Supervisión**: todo su trabajo del día en una página. Arriba, lo que espera su decisión; debajo, el mapa, sus unidades y los incidentes del área. La pestaña Rendimiento muestra los resultados.
+- **Supervisión**: todo su trabajo del día en una página. Arriba, lo que espera su decisión; debajo, el mapa, sus unidades y los incidentes del área. En la pestaña Rendimiento, elija un periodo y vea por unidad las emergencias atendidas, las terminadas y el tiempo de llegada.
 - **Espera su decisión**: refuerzos que piden a su servicio, aunque los pida otro. Pulse «Aprobar Solicitud», o «Denegar Solicitud» y uno de los motivos. El despachador envía la unidad. Si no responde en 5 minutos, puede decidir también el jefe del centro. Ahí revisa también los refuerzos que el despachador envió sin esperar.
-- **Mis unidades**: qué hace cada una y desde cuándo, y el teléfono de su jefe. Con «Pasar a otra» pasa su incidente a una unidad libre.
+- **Mis unidades**: qué hace cada una y desde cuándo, y el teléfono de su jefe. Con «Pasar a otra» pasa su incidente a una unidad libre. También puede escribir un mensaje a la unidad.
 - **Reabrir**: un incidente resuelto o cerrado se puede reabrir si hace falta seguir investigando.
 - **Fusionar**: puede unir avisos duplicados, y deshacer una fusión mientras el incidente principal siga abierto.
-- **Unidades y personal**: crear unidades de su servicio, asignar personal y nombrar jefes de unidad. Cada unidad necesita región y ciudad, dentro de su zona: el despachador solo ve las unidades de la ciudad del incidente.
+- **Unidades y personal**: en «Unidades», cree unidades de su servicio y pulse una para añadir o quitar personas y nombrar a su jefe. En «Personal», busque a una persona y vea su teléfono y su unidad. Cada unidad necesita región y ciudad, dentro de su zona: el despachador solo ve las unidades de la ciudad del incidente.
 
 Un supervisor que también es despachador puede despachar.
 
 El jefe del centro dirige a los despachadores de su zona. Lo nombra el administrador del sistema. No envía unidades, no cambia estados y no ve los datos de quien llama. Trabaja en **Centro de despacho**, que tiene cuatro partes:
 
-- **Ahora**: emergencias sin unidad y cuánto llevan esperando, ciudades sin despachador de turno, refuerzos sin respuesta, mapa y unidades de los tres servicios.
+- **Ahora**: emergencias sin unidad y cuánto llevan esperando, ciudades sin despachador de turno, refuerzos sin respuesta en 5 minutos, con «Aprobar» y «Denegar»; una sola lista de emergencias abiertas, y el mapa con las unidades de los tres servicios.
 - **Despachadores**: quién está de turno y con cuántos casos. Con «Pasar a…» pasa un caso, o todos, a otro despachador que cubra esa ciudad. Aquí también escribe mensajes a uno o a todos y ve quién los ha leído.
 - **Resultados**: tiempo entre la llamada y el envío de la unidad, por despachador, ciudad y servicio; refuerzos fuera de plazo y emergencias cerradas.
 - **Accesos**: quién abrió los datos de una llamada y cuándo.
