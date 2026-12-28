@@ -34,6 +34,10 @@ export interface DispatchIncident {
 export const backupToSend = (i: Pick<DispatchIncident, 'backup_requested' | 'backup_request_status' | 'backup_service'>) =>
   (i.backup_requested && i.backup_request_status === 'approved' ? serviceOf({ service: i.backup_service ?? 'police' }) : null);
 
+/** Backup asked for, or approved and not sent yet: every dispatcher of the area sees it, whoever has the case */
+export const backupIsOpen = (i: Pick<DispatchIncident, 'backup_requested' | 'backup_request_status'>) =>
+  !!i.backup_requested && ['pending', 'acknowledged', 'escalated', 'approved'].includes(i.backup_request_status ?? 'pending');
+
 /** Straight-line kilometres from a unit to the incident; null when either position is unknown */
 export const distanceKm = (unit: DispatchableUnit, incident: DispatchIncident): number | null => {
   const [a, b, c, d] = [unit.location_latitude, unit.location_longitude, incident.location_latitude, incident.location_longitude];

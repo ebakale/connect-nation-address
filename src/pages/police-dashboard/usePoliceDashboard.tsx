@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useAuth } from '@/hooks/useAuth';
+import { backupIsOpen } from '@/lib/dispatchUnits';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
@@ -246,9 +247,10 @@ export const usePoliceDashboard = () => {
           return true;
         }
         
-        // Dispatchers: incidents assigned to them, any unassigned, and colleagues in danger
+        // Dispatchers: incidents assigned to them, any unassigned, colleagues in
+        // danger, and backup to send, even when another dispatcher has the case
         if (isPoliceDispatcher) {
-          return incident.is_officer_down || incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
+          return incident.is_officer_down || backupIsOpen(incident) || incident.assigned_operator_id === user?.id || !incident.assigned_operator_id;
         }
         
         // Operators: only incidents assigned to their units
@@ -518,8 +520,11 @@ export const usePoliceDashboard = () => {
         () => refresh.current()
       )
       .subscribe();
+    // In case the live connection drops: the list must not wait for a reload
+    const timer = setInterval(() => refresh.current(), 30_000);
 
     return () => {
+      clearInterval(timer);
       supabase.removeChannel(channel);
     };
   }, [hasPoliceAccess]);

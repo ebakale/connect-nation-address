@@ -119,7 +119,7 @@ export function NotificationCenter() {
           setNotifications(prev => [arrived, ...prev.filter((n) => n.id !== arrived.id)]);
           warnOfDanger(arrived);
           // Written to be read now: shown at once, not only counted on the bell
-          if (arrived.type === 'centre_message' || arrived.type === 'incident_assigned') {
+          if (['centre_message', 'incident_assigned', 'backup_approved', 'backup_denied'].includes(arrived.type)) {
             toast.info(arrived.title, { description: arrived.message, duration: 20_000 });
           }
         }

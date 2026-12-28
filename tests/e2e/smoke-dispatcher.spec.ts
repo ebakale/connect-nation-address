@@ -79,6 +79,22 @@ test('approved backup opens with a unit of that service already chosen', async (
   await expect(box.getByRole('checkbox', { name: /F1/ })).not.toBeChecked();
 });
 
+test("backup in a colleague's case is seen too, and appears without the live connection", async ({ page }) => {
+  await page.clock.install();
+  const row = (extra: object) => incident(1, { status: 'on_scene', assigned_units: ['P2'], assigned_operator_id: 'colleague', backup_service: 'ambulance', ...extra });
+  const rows = [row({}), incident(2, { status: 'on_scene', assigned_units: ['P2'], assigned_operator_id: 'colleague' }), incident(3)];
+  await signIn(page, { emergency_units: [unit('P2', { status: 'on_scene' }), unit('A1', { service: 'ambulance' })], emergency_incidents: rows });
+  await page.goto('/police?tab=dispatch');
+  await expect(page.getByTestId('to-do')).toContainText('INC-0003');
+  await expect(page.getByTestId('to-do')).not.toContainText('INC-0001');
+  rows[0] = row({ backup_requested: true, backup_request_status: 'approved' });
+  await page.clock.runFor(31_000);
+  await expect(page.getByTestId('to-do-backup')).toContainText('INC-0001');
+  await expect(page.getByTestId('to-do')).not.toContainText('INC-0002');
+  await page.getByTestId('to-do-backup').getByRole('button').click();
+  await expect(page.getByTestId('incident-focus-action').getByRole('checkbox', { name: /A1/ })).toBeChecked();
+});
+
 test('a message reaches a unit that never wrote, or all of those on duty', async ({ page }) => {
   await signIn(page, { emergency_incidents: [], emergency_units: [unit('P1'), unit('P2', { status: 'on_scene' }), unit('P3', { status: 'off_duty' })] });
   const sent = await answer(page, 'functions/v1/unit-communications', { success: true, messages: [
