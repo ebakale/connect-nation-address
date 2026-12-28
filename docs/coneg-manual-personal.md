@@ -227,13 +227,13 @@ El administrador del sistema da a cada persona su cuenta y vigila que el sistema
 
 **Crear una cuenta** (Cuentas › Crear cuenta), en tres pasos:
 
-1. **La persona**: su nombre y su correo; el teléfono es opcional. El sistema propone una contraseña segura.
+1. **La persona**: su nombre y su correo; el teléfono es opcional. El sistema propone una contraseña segura. Si ya hay alguien con ese nombre, muestra su correo y su teléfono para que compruebe que no es la misma persona.
 2. **Su función**, por área: Registro, Emergencias, Correos o Administración.
 3. **Su zona**, si la función la necesita: la localidad, la región o todo el país.
 
 Al terminar, copie los datos y entrégueselos a la persona: la contraseña no se podrá ver después. Al personal de correos, destínelo además a su oficina en Oficinas de correos.
 
-**Cambiar una cuenta.** Busque a la persona y pulse su nombre. Puede cambiar su zona, quitarle la función o darle otra, corregir sus datos, crear una contraseña nueva o eliminar la cuenta. La lista muestra al personal. Para encontrar a un ciudadano, por ejemplo para darle una función, escriba al menos tres letras de su nombre, correo o teléfono; el filtro «Ciudadanos» dice cuántos hay y busca solo entre ellos.
+**Cambiar una cuenta.** Busque a la persona y pulse su nombre. Puede cambiar su zona, quitarle la función o darle otra, corregir sus datos, crear una contraseña nueva o eliminar la cuenta. La lista muestra al personal; los filtros «Ciudadanos» y «Todos los usuarios» muestran a los demás. Si dos personas tienen el mismo nombre, distíngalas por el correo y el teléfono, que aparecen debajo. Para guardar en un archivo de Excel la lista del filtro elegido, pulse «Descargar lista» y escriba para qué la necesita. El archivo no incluye documentos de identidad, fechas de nacimiento ni domicilios. Cada descarga queda registrada en Estado del sistema, con su nombre y el motivo; guarde el archivo en un lugar seguro y bórrelo cuando ya no lo necesite.
 
 **Funciones sin uso.** Las funciones que no abren ninguna página propia (socio, auditor, gestor de datos, soporte, moderador y reclamante de propiedad) ya no se dan. Si alguien tiene una, aparece un filtro con ese nombre para que pueda quitársela.
 

@@ -22,7 +22,8 @@
       "postal": "Postal",
       "administration": "Administration",
       "retired": "Unused roles",
-      "citizens": "Citizens"
+      "citizens": "Citizens",
+      "everyone": "All users"
     },
     "roles": {
       "postal_clerk": "Counter clerk",
@@ -58,7 +59,8 @@
       "phone": "Phone",
       "role": "Role",
       "area": "Area",
-      "password": "Password"
+      "password": "Password",
+      "since": "Registered on"
     },
     "passwordHint": "The system suggests a safe password. You can change it (at least 8 characters).",
     "continue": "Continue",
@@ -117,8 +119,24 @@
       "made_one": "{{count}} account created.",
       "made_other": "{{count}} accounts created."
     },
-    "findCitizen": "This list shows the staff. To find a citizen, type at least three letters of their name, email or phone.",
-    "typeToFind": "Type at least three letters of the citizen's name, email or phone above."
+    "findCitizen": "This list shows the staff. To see citizens, press “Citizens” or type at least three letters of their name, email or phone.",
+    "citizen": "Citizen",
+    "sameName_one": "There is already one person with this name. Check it is not the same one:",
+    "sameName_other": "There are already {{count}} people with this name. Check it is not one of them:",
+    "download": {
+      "title": "Download list",
+      "button": "Download",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "contents": "The file opens in Excel and has the name, email, phone, roles, area and registration date. It has no identity documents, dates of birth or homes.",
+      "reason": "What do you need it for?",
+      "example": "For example: yearly staff review",
+      "warning": "This is personal data. Keep the file somewhere safe and delete it when you no longer need it. The download is recorded with your name and the reason.",
+      "failed": "It could not be downloaded. Please try again.",
+      "done_one": "Downloaded: {{count}} person.",
+      "done_other": "Downloaded: {{count}} people.",
+      "file": "users"
+    }
   },
   "status": {
     "fine": "Everything works.",
@@ -175,6 +193,11 @@
       "title": "Ownership documents",
       "left_one": "{{count}} document is still in public storage.",
       "left_other": "{{count}} documents are still in public storage."
+    },
+    "downloads": {
+      "title": "Downloads of the list of users",
+      "none": "Nobody has downloaded the list.",
+      "failed": "The downloads could not be loaded."
     }
   }
 }

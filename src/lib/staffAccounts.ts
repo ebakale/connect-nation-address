@@ -9,7 +9,7 @@ import { CITIES_BY_REGION, REGIONS, canonicalCity, canonicalRegion, placeKey } f
 
 export interface Scope { id: string; scope_type: string; scope_value: string }
 export interface HeldRole { id: string; role: string; scopes: Scope[] }
-export interface Account { userId: string; name: string; email: string; phone: string; organization: string | null; roles: HeldRole[] }
+export interface Account { userId: string; name: string; email: string; phone: string; organization: string | null; since?: string; roles: HeldRole[] }
 
 /** The roles as people know them, by the area of work they belong to */
 export const ROLE_AREAS = {
@@ -118,13 +118,6 @@ const withProfiles = async (rows: RoleRow[], ids: string[]): Promise<Account[]> 
 };
 
 /** Everyone holding a staff role the reader looks after */
-/** Everyone with an account, staff included */
-export const countAccounts = async (): Promise<number> => {
-  const { count, error } = await supabase.from('profiles').select('user_id', { count: 'exact', head: true });
-  if (error) throw error;
-  return count ?? 0;
-};
-
 export const loadStaff = async (choices: RoleChoices, everyAccount: boolean): Promise<Account[]> => {
   const { data, error } = await supabase.from('user_roles').select(ROLE_COLUMNS).not('role', 'in', `(${EVERYONE.join(',')})`).limit(5000);
   if (error) throw error;
@@ -145,6 +138,39 @@ export const findAccounts = async (words: string): Promise<Account[]> => {
   const { data: roles, error: rolesError } = await supabase.from('user_roles').select(ROLE_COLUMNS).in('user_id', ids);
   if (rolesError) throw rolesError;
   return withProfiles(roles as unknown as RoleRow[], ids);
+};
+
+/** Which accounts: everyone, those without a staff role, all staff, or some roles (as stored) */
+export type AccountList = { show: 'everyone' | 'citizens' | 'staff' } | { show: 'roles'; roles: string[] };
+/** The stored roles behind the ones people know: a firefighter is stored as an officer of a service */
+export const storedRoles = (roles: readonly string[]) => [...new Set(roles.map((r) => storedRole(r).role))];
+
+interface ListedAccount { user_id: string; full_name: string | null; email: string | null; phone: string | null; organization: string | null; created_at: string; roles: RoleRow[] }
+const listed = (p: ListedAccount): Account => ({
+  userId: p.user_id, name: p.full_name?.trim() || p.email || '—', email: p.email ?? '', phone: p.phone ?? '', organization: p.organization, since: p.created_at,
+  roles: p.roles.map((r) => ({ id: r.id, role: shownRole(r.role, r.service), scopes: r.user_role_metadata ?? [] })),
+});
+
+/** Every account or every citizen, by name, with how many there are (system administrator) */
+export const listAccounts = async (show: 'everyone' | 'citizens', search: string, limit: number) => {
+  const { data, error } = await supabase.rpc('list_accounts', { p_show: show, p_search: search, p_limit: limit });
+  if (error) throw error;
+  const found = data as unknown as { total: number; everyone: number; citizens: number; accounts: ListedAccount[] };
+  return { ...found, accounts: found.accounts.map(listed) };
+};
+
+/** The whole list for a file. The database records who asked for it and why */
+export const downloadAccounts = async (list: AccountList, name: string, reason: string): Promise<Account[]> => {
+  const { data, error } = await supabase.rpc('download_accounts', { p_show: list.show, p_roles: list.show === 'roles' ? list.roles : [], p_list: name, p_reason: reason });
+  if (error) throw error;
+  return (data as unknown as ListedAccount[]).map(listed);
+};
+
+/** People already registered with this name, accents and capitals aside */
+export const accountsWithName = async (name: string) => {
+  const { data, error } = await supabase.rpc('accounts_with_name', { p_name: name });
+  if (error) throw error;
+  return data ?? [];
 };
 
 /** Calls the account function; its own explanation comes as the error */

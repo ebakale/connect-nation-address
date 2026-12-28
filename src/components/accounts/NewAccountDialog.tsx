@@ -1,13 +1,14 @@
 // A new staff account in three steps: the person, their role, and where they
 // work. At the end, the details to hand to the person.
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { areaChoice, createAccount, newPassword, useRoleText, type Area, type RoleChoices } from '@/lib/staffAccounts';
+import { accountsWithName, areaChoice, createAccount, newPassword, useRoleText, type Area, type RoleChoices } from '@/lib/staffAccounts';
 import { AreaPicker, RolePicker } from './RoleAndArea';
 import { Credentials } from './Credentials';
 
@@ -35,6 +36,15 @@ export const NewAccountDialog = ({ choices, onClose, onDone }: Props) => {
   const [area, setArea] = useState<Area | null>(null);
   const [state, setState] = useState<'editing' | 'saving' | 'done'>('editing');
   const [error, setError] = useState('');
+
+  // The same name does not stop the account: two people may share it. It is shown
+  // in case the person has an account already
+  const [settledName, setSettledName] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setSettledName(person.name.trim()), 400);
+    return () => clearTimeout(timer);
+  }, [person.name]);
+  const namesakes = useQuery({ queryKey: ['accounts', 'name', settledName], queryFn: () => accountsWithName(settledName), enabled: state === 'editing' && settledName.length >= 3 }).data ?? [];
 
   const ready = [
     !!person.name.trim() && /^\S+@\S+\.\S+$/.test(person.email.trim()) && person.password.length >= 8,
@@ -81,6 +91,12 @@ export const NewAccountDialog = ({ choices, onClose, onDone }: Props) => {
           <form onSubmit={next} className="space-y-4">
             {step === 0 && <>
               {field('name', 'text')}
+              {namesakes.length > 0 && settledName === person.name.trim() && (
+                <div role="status" className="space-y-1 rounded-md bg-warning/10 p-3 text-sm" data-testid="namesakes">
+                  <p>{t('accounts.sameName', { count: namesakes.length })}</p>
+                  <ul>{namesakes.map((n) => <li key={n.user_id} className="break-all font-medium">{[n.email, n.phone].filter(Boolean).join(' · ') || n.full_name}</li>)}</ul>
+                </div>
+              )}
               {field('email', 'email')}
               {field('phone', 'tel')}
               {field('password', 'text')}

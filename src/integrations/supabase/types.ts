@@ -18,6 +18,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_downloads: {
+        Row: {
+          downloaded_at: string
+          downloaded_by: string
+          downloaded_by_name: string | null
+          id: string
+          list: string
+          people: number
+          reason: string
+        }
+        Insert: {
+          downloaded_at?: string
+          downloaded_by: string
+          downloaded_by_name?: string | null
+          id?: string
+          list: string
+          people: number
+          reason: string
+        }
+        Update: {
+          downloaded_at?: string
+          downloaded_by?: string
+          downloaded_by_name?: string | null
+          id?: string
+          list?: string
+          people?: number
+          reason?: string
+        }
+        Relationships: []
+      }
       sms_outbox: {
         Row: {
           attempts: number
@@ -5806,6 +5836,28 @@ export type Database = {
       }
       sms_language: { Args: { p_text: string }; Returns: string }
       sms_plain: { Args: { p: string }; Returns: string }
+      accounts_with_name: {
+        Args: { p_name: string }
+        Returns: {
+          email: string
+          full_name: string
+          phone: string
+          user_id: string
+        }[]
+      }
+      download_accounts: {
+        Args: {
+          p_list: string
+          p_reason: string
+          p_roles: string[]
+          p_show: string
+        }
+        Returns: Json
+      }
+      list_accounts: {
+        Args: { p_limit?: number; p_search?: string; p_show: string }
+        Returns: Json
+      }
       system_status: { Args: never; Returns: Json }
       take_customs_duty: {
         Args: {

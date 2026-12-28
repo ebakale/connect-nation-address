@@ -31,6 +31,8 @@ export const PersonDialog = ({ account, choices, onClose, onChanged }: Props) =>
   const [area, setArea] = useState<Area | null>(null);
   const [details, setDetails] = useState({ name: account.name, email: account.email, phone: account.phone });
   const [password, setPassword] = useState('');
+  // With the email: another person may have the same name
+  const who = account.email && account.email !== account.name ? `${account.name} (${account.email})` : account.name;
   const itself = user?.id === account.userId;
   const mine = Object.values(choices).flat() as string[];
   const free = Object.fromEntries(Object.entries(choices).map(([a, roles]) => [a, roles.filter((r) => !holdsKind(account.roles, r))])) as RoleChoices;
@@ -92,7 +94,7 @@ export const PersonDialog = ({ account, choices, onClose, onChanged }: Props) =>
                     <Button className="w-full" disabled={!area || busy} onClick={() => area && run(() => changeArea(r, area))}>{t('accounts.save')}</Button>
                   </div>
                 )}
-                {asking === `remove:${r.id}` && confirm(t('accounts.takeAwaySure', { role: roleName(r.role), name: account.name }), t('accounts.takeAway'), () => run(() => removeRole(r.id)))}
+                {asking === `remove:${r.id}` && confirm(t('accounts.takeAwaySure', { role: roleName(r.role), name: who }), t('accounts.takeAway'), () => run(() => removeRole(r.id)))}
               </div>
             );
           })}
@@ -134,7 +136,7 @@ export const PersonDialog = ({ account, choices, onClose, onChanged }: Props) =>
 
         {!itself && (
           <Fold title={t('accounts.delete')}>
-            {asking === 'delete' ? confirm(t('accounts.deleteSure', { name: account.name }), t('accounts.deleteNow'), () => run(() => deleteAccount(account.userId), onClose)) : (
+            {asking === 'delete' ? confirm(t('accounts.deleteSure', { name: who }), t('accounts.deleteNow'), () => run(() => deleteAccount(account.userId), onClose)) : (
               <div className="space-y-2">
                 <p className="text-sm text-muted-foreground">{t('accounts.deleteHint')}</p>
                 <Button variant="outline" className="w-full text-destructive" onClick={() => ask('delete')}>{t('accounts.delete')}</Button>

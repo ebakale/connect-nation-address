@@ -22,7 +22,8 @@
       "postal": "Correos",
       "administration": "Administración",
       "retired": "Funciones sin uso",
-      "citizens": "Ciudadanos"
+      "citizens": "Ciudadanos",
+      "everyone": "Todos los usuarios"
     },
     "roles": {
       "postal_clerk": "Empleado de ventanilla",
@@ -58,7 +59,8 @@
       "phone": "Teléfono",
       "role": "Función",
       "area": "Zona",
-      "password": "Contraseña"
+      "password": "Contraseña",
+      "since": "Fecha de alta"
     },
     "passwordHint": "El sistema propone una contraseña segura. Puede cambiarla (mínimo 8 caracteres).",
     "continue": "Continuar",
@@ -117,8 +119,24 @@
       "made_one": "{{count}} cuenta creada.",
       "made_other": "{{count}} cuentas creadas."
     },
-    "findCitizen": "Aquí ve al personal. Para encontrar a un ciudadano, escriba al menos tres letras de su nombre, correo o teléfono.",
-    "typeToFind": "Escriba arriba al menos tres letras del nombre, correo o teléfono del ciudadano."
+    "findCitizen": "Aquí ve al personal. Para ver a los ciudadanos, pulse «Ciudadanos» o escriba al menos tres letras de su nombre, correo o teléfono.",
+    "citizen": "Ciudadano",
+    "sameName_one": "Ya hay una persona con este nombre. Compruebe que no es la misma:",
+    "sameName_other": "Ya hay {{count}} personas con este nombre. Compruebe que no es ninguna de ellas:",
+    "download": {
+      "title": "Descargar lista",
+      "button": "Descargar",
+      "people_one": "{{count}} persona",
+      "people_other": "{{count}} personas",
+      "contents": "El archivo se abre en Excel y contiene el nombre, el correo, el teléfono, las funciones, la zona y la fecha de alta. No incluye documentos de identidad, fechas de nacimiento ni domicilios.",
+      "reason": "¿Para qué la necesita?",
+      "example": "Por ejemplo: revisión anual del personal",
+      "warning": "Son datos personales. Guarde el archivo en un lugar seguro y bórrelo cuando ya no lo necesite. La descarga queda registrada con su nombre y el motivo.",
+      "failed": "No se pudo descargar. Inténtelo de nuevo.",
+      "done_one": "Descargada: {{count}} persona.",
+      "done_other": "Descargada: {{count}} personas.",
+      "file": "usuarios"
+    }
   },
   "status": {
     "fine": "Todo funciona.",
@@ -175,6 +193,11 @@
       "title": "Documentos de propiedad",
       "left_one": "{{count}} documento sigue en el almacenamiento público.",
       "left_other": "{{count}} documentos siguen en el almacenamiento público."
+    },
+    "downloads": {
+      "title": "Descargas de la lista de usuarios",
+      "none": "Nadie ha descargado la lista.",
+      "failed": "No se pudieron cargar las descargas."
     }
   }
 }

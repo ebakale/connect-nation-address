@@ -951,6 +951,9 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - **Roles that need an area**: field agent, verifier and registrar (region or town); emergency supervisors and the centre manager (whole country or one town); emergency and postal dispatchers and postal supervisors (one town).
 - **Change**: open the person to change an area, take a role away, give another, correct their details, make a new password, or delete the account. Nobody can delete their own account or take away their own administrator role.
 - **Several at once**: a CSV with name, email, phone, role, area and password (empty: one is made). It is checked before anything is created.
+- **Same name**: names may repeat; each account has its own id and email. The list shows email and phone under every name, the confirmations include the email, and creating an account shows who already has that name (`accounts_with_name()`, migration `20270121120000`).
+- **Everyone** (system administrator only): the filters Citizens and All users list every account page by page (`list_accounts()`).
+- **Download list** (system administrator only): the chosen filter as a CSV with name, email, phone, roles, area and registration date; no identity documents, dates of birth or homes. `download_accounts()` asks for a reason and records each download in `account_downloads`, which nobody can change from the app.
 
 #### System status
 **Location**: Administration → System status. Read from `system_status()` (administrators only, reads only; migration `20270119120000`).
@@ -960,6 +963,7 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - **SMS address lookups**: phones over the limit or with 10 or more wrong codes in 7 days.
 - **Archiving**: the last entry of `cleanup_audit_log`; late after 35 days.
 - **Ownership documents**: shown only while some are left in public storage, with the button that moves them.
+- **Downloads of the list of users**: the last 50, with who, when, which list, how many people and why.
 
 ### Monitoring and Maintenance
 

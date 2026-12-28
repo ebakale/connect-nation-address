@@ -8,6 +8,7 @@ import { AlertTriangle, CheckCircle, Loader2, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { MoveOwnershipDocuments } from '@/components/admin/MoveOwnershipDocuments';
+import { DownloadRecord } from '@/components/accounts/DownloadRecord';
 import { Fold } from '@/components/review/AddressReviews';
 import { SmsLookupLog } from '@/components/SmsLookupLog';
 import { Button } from '@/components/ui/button';
@@ -116,6 +117,7 @@ export const SystemStatus = () => {
           </li>
         ))}
       </ul>
+      <Fold title={t('status.downloads.title')}><DownloadRecord /></Fold>
     </div>
   );
 };

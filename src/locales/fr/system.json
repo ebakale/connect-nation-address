@@ -22,7 +22,8 @@
       "postal": "Poste",
       "administration": "Administration",
       "retired": "Fonctions inutilisées",
-      "citizens": "Citoyens"
+      "citizens": "Citoyens",
+      "everyone": "Tous les utilisateurs"
     },
     "roles": {
       "postal_clerk": "Agent de guichet",
@@ -58,7 +59,8 @@
       "phone": "Téléphone",
       "role": "Fonction",
       "area": "Zone",
-      "password": "Mot de passe"
+      "password": "Mot de passe",
+      "since": "Inscrit le"
     },
     "passwordHint": "Le système propose un mot de passe sûr. Vous pouvez le changer (8 caractères minimum).",
     "continue": "Continuer",
@@ -117,8 +119,24 @@
       "made_one": "{{count}} compte créé.",
       "made_other": "{{count}} comptes créés."
     },
-    "findCitizen": "Cette liste montre le personnel. Pour trouver un citoyen, saisissez au moins trois lettres de son nom, e-mail ou téléphone.",
-    "typeToFind": "Saisissez ci-dessus au moins trois lettres du nom, de l’e-mail ou du téléphone du citoyen."
+    "findCitizen": "Cette liste montre le personnel. Pour voir les citoyens, appuyez sur « Citoyens » ou saisissez au moins trois lettres de leur nom, e-mail ou téléphone.",
+    "citizen": "Citoyen",
+    "sameName_one": "Une personne porte déjà ce nom. Vérifiez que ce n’est pas la même :",
+    "sameName_other": "{{count}} personnes portent déjà ce nom. Vérifiez que ce n’est aucune d’elles :",
+    "download": {
+      "title": "Télécharger la liste",
+      "button": "Télécharger",
+      "people_one": "{{count}} personne",
+      "people_other": "{{count}} personnes",
+      "contents": "Le fichier s’ouvre dans Excel et contient le nom, l’e-mail, le téléphone, les fonctions, la zone et la date d’inscription. Il ne contient ni pièces d’identité, ni dates de naissance, ni domiciles.",
+      "reason": "Pourquoi en avez-vous besoin ?",
+      "example": "Par exemple : revue annuelle du personnel",
+      "warning": "Ce sont des données personnelles. Gardez le fichier en lieu sûr et supprimez-le quand vous n’en avez plus besoin. Le téléchargement est enregistré avec votre nom et le motif.",
+      "failed": "Le téléchargement a échoué. Réessayez.",
+      "done_one": "Téléchargée : {{count}} personne.",
+      "done_other": "Téléchargée : {{count}} personnes.",
+      "file": "utilisateurs"
+    }
   },
   "status": {
     "fine": "Tout fonctionne.",
@@ -175,6 +193,11 @@
       "title": "Documents de propriété",
       "left_one": "{{count}} document est encore dans le stockage public.",
       "left_other": "{{count}} documents sont encore dans le stockage public."
+    },
+    "downloads": {
+      "title": "Téléchargements de la liste des utilisateurs",
+      "none": "Personne n’a téléchargé la liste.",
+      "failed": "Impossible de charger les téléchargements."
     }
   }
 }

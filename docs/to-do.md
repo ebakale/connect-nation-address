@@ -52,6 +52,13 @@ Added 28 December 2026. Built, not yet live. On the 1st of each month at 3:00 UT
 - [ ] **1. Put it live.** In Supabase, run migration `20270120120000`. Then publish the app.
 - [ ] **2. Check the first run** in System status, after 3:00 UTC on the 1st of the month.
 
+### List of all users and its download
+
+Added 28 December 2026. Built, not yet live.
+
+- [ ] **1. Put it live.** In Supabase, run migration `20270121120000`. Then publish the app.
+- [ ] **2. Try it**: in Accounts, open All users, download the list, and check that System status shows the download.
+
 ### Deletion period for private documents
 
 Added 27 December 2026. Not started. Ownership and home documents are never deleted automatically. Reviewers can no longer open them once the case is decided, but the files stay in storage.

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { signInAs } from './helpers/fakeSession';
 
@@ -30,14 +31,28 @@ const staff = async (page: Page) => {
   });
   await page.route('**/rest/v1/profiles*', (route) => {
     const params = new URL(route.request().url()).searchParams;
-    // How many accounts there are
-    if (route.request().method() === 'HEAD') {
-      return route.fulfill({ status: 200, headers: { 'content-range': '0-2/3', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range' } });
-    }
     const ids = params.get('user_id');
     if (ids?.startsWith('eq.')) return route.fallback();
     const rows = params.has('or') ? [PEOPLE[2]] : PEOPLE.filter((p) => ids?.includes(p.user_id));
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(rows) });
+  });
+  // The whole list and the namesakes, as the database functions give them
+  const everyone = PEOPLE.map((p) => ({ ...p, created_at: '2026-05-04T10:00:00Z', roles: ROLES.filter((r) => r.user_id === p.user_id) }));
+  await page.route('**/rest/v1/rpc/list_accounts', (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fallback();
+    const { p_show, p_search } = route.request().postDataJSON();
+    const accounts = everyone.filter((p) => (p_show === 'everyone' || p.roles.length === 0) && p.full_name.includes(p_search));
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ total: accounts.length, everyone: 3, citizens: 1, accounts }) });
+  });
+  await page.route('**/rest/v1/rpc/accounts_with_name', (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fallback();
+    const { p_name } = route.request().postDataJSON();
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(PEOPLE.filter((p) => p.full_name === p_name)) });
+  });
+  await page.route('**/rest/v1/rpc/download_accounts', async (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fallback();
+    writes.push({ method: 'RPC', path: 'download_accounts', body: route.request().postDataJSON() });
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ ...everyone[0], full_name: '=Ana "Nsue"' }, everyone[2]]) });
   });
   return writes;
 };
@@ -115,7 +130,7 @@ test('roles are changed only after asking, and the new area goes in before the o
   let dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Take role away' }).click();
   expect(writes).toHaveLength(0);
-  await expect(dialog).toContainText('Luis Obono will no longer have the role “Auditor”');
+  await expect(dialog).toContainText('Luis Obono (luis@example.com) will no longer have the role “Auditor”');
   await dialog.getByRole('button', { name: 'Take role away' }).last().click();
   await expect.poll(() => writes.length).toBe(1);
   expect(writes[0]).toMatchObject({ method: 'DELETE', path: expect.stringContaining('id=eq.r2') });
@@ -151,17 +166,52 @@ test('someone without a staff role is found by name and gets a new password', as
   expect(sent[0]).toMatchObject({ operation: 'updateUser', userId: 'p3', data: { full_name: 'Marta Ela', email: 'marta@example.com' } });
 });
 
-test('citizens are counted, and listed only when looked for', async ({ page }) => {
+test('citizens and all users are listed and searched', async ({ page }) => {
   await signInAs(page, ['admin']);
   await staff(page);
   await page.goto('/dashboard?view=accounts');
-  await expect(page.getByText(/^This list shows the staff\. To find a citizen/)).toBeVisible();
+  await expect(page.getByText(/^This list shows the staff\. To see citizens/)).toBeVisible();
   await page.getByRole('button', { name: 'Citizens (1)' }).click();
-  await expect(page.getByText(/^Type at least three letters of the citizen/)).toBeVisible();
-  await expect(page.getByTestId('accounts')).toHaveCount(0);
-  await page.getByPlaceholder(/Search by name/).fill('Marta');
-  await expect(page.getByTestId('other-accounts')).toContainText('Marta Ela');
-  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  await expect(page.getByTestId('accounts').getByRole('listitem')).toHaveText([/Marta Ela/]);
+  await page.getByRole('button', { name: 'All users (3)' }).click();
+  await expect(page.getByTestId('accounts').getByRole('listitem')).toHaveCount(3);
+  await page.getByPlaceholder(/Search by name/).fill('Luis');
+  await expect(page.getByTestId('accounts').getByRole('listitem')).toHaveText([/Luis Obono/]);
+});
+
+test('the list is downloaded only with a reason', async ({ page }) => {
+  await signInAs(page, ['admin']);
+  const writes = await staff(page);
+  await page.goto('/dashboard?view=accounts');
+  await page.getByRole('button', { name: 'Registry (1)' }).click();
+  await page.getByRole('button', { name: 'Download list' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Registry · 1 person');
+  const button = dialog.getByRole('button', { name: 'Download', exact: true });
+  await expect(button).toBeDisabled();
+  await dialog.getByLabel('What do you need it for?').fill('Yearly review');
+  const file = page.waitForEvent('download');
+  await button.click();
+  const text = readFileSync((await (await file).path())!, 'utf8');
+  expect(writes).toEqual([{ method: 'RPC', path: 'download_accounts', body: { p_show: 'roles', p_roles: ['field_agent', 'verifier', 'registrar', 'ndaa_admin'], p_list: 'Registry', p_reason: 'Yearly review' } }]);
+  const lines = text.split('\r\n');
+  expect(lines[0]).toBe('\uFEFF"Full name";"Email";"Phone";"Role";"Area";"Registered on"');
+  // Never a formula, and the phone stays a phone
+  expect(lines[1]).toContain(`"'=Ana ""Nsue""";"ana@example.com";"(240) 222 000 111";"Verifier"`);
+  expect(lines[2]).toContain('"Marta Ela";"marta@example.com";"(240) 222 000 111";"Citizen"');
+});
+
+test('a name already registered is shown, without stopping the account', async ({ page }) => {
+  await signInAs(page, ['admin']);
+  await staff(page);
+  await page.goto('/dashboard?view=accounts');
+  // The email tells two people with the same name apart
+  await expect(page.getByTestId('accounts')).toContainText('ana@example.com');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByLabel('Full name').fill('Ana Nsue');
+  await expect(page.getByTestId('namesakes')).toContainText('ana@example.com · +240222000111');
+  await page.getByLabel('Email', { exact: true }).fill('ana2@example.com');
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled();
 });
 
 test('a file is checked before any account is created', async ({ page }) => {
