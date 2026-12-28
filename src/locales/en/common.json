@@ -549,15 +549,10 @@
     "accessSubtitle": "Staff • Citizens • All registered users",
     "addressPrefilled": "Address Pre-filled",
     "criticalService": "Critical Service",
-    "importantInfo": "Important Information",
-    "safetyTip1": "Call {{number}} for immediate life-threatening emergencies",
-    "safetyTip2": "This form notifies local police dispatch automatically",
-    "safetyTip3": "Your GPS location is shared with responders",
     "emergencyContacts": "Emergency Phone Numbers",
     "police": "Police",
     "fire": "Fire",
-    "medical": "Medical",
-    "callVsForm": "For immediate danger, always call directly. Use this form for non-critical reports."
+    "medical": "Medical"
   },
   "help": {
     "verificationTimeQuestion": "How long does address verification take?",
@@ -951,11 +946,6 @@
     "signIn": "Sign in",
     "searchTitle": "Find an address",
     "searchBody": "Look up an address code or a street in the national registry.",
-    "callNow": "Call the police · {{number}}",
-    "callHint": "Call first if someone is in danger.",
-    "reportOnline": "Report online",
-    "reportHint": "Send your exact location and what is happening.",
-    "emergencyNumbers": "Emergency numbers",
     "moveHome": "I moved",
     "moveHomeHint": "Set a new home address",
     "openApp": "My ConEG",
@@ -1278,10 +1268,7 @@
     },
     "emergency": {
       "eyebrow": "Emergency services",
-      "title": "Report an emergency",
-      "lead": "Send an alert to police and emergency services. Your location is shared with responders.",
-      "callFirst": "If a life is in danger, call first",
-      "prefilled": "Address from your search"
+      "title": "Report an emergency"
     },
     "help": {
       "eyebrow": "Help and support",

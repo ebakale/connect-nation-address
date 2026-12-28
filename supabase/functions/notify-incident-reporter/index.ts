@@ -42,6 +42,7 @@ serve(async (req) => {
         incident_number,
         emergency_type,
         priority_level,
+        language_code,
         status,
         reporter_id,
         reporter_contact_info,
@@ -67,70 +68,37 @@ serve(async (req) => {
       );
     }
 
-    // Generate notification content based on type
+    // In the reporter's language, and only what has really happened
+    const words = textsFor(incident.language_code);
+    const own = incident.incident_number;
+    const about = mainIncidentNumber && type !== 'merged' ? mainIncidentNumber : own;
+    const priority = type === 'resolution' ? 2 : incident.priority_level;
     let title: string;
     let notificationMessage: string;
-    let priority = incident.priority_level;
 
     switch (type) {
       case 'acknowledgment':
-        title = `Incident Report Received - ${incident.incident_number}`;
-        notificationMessage = `Your emergency report has been received and assigned incident number ${incident.incident_number}. 
-
-Emergency Type: ${incident.emergency_type.toUpperCase()}
-Priority Level: ${incident.priority_level}
-Location: ${incident.location_address || 'Location provided'}
-Reported At: ${new Date(incident.created_at).toLocaleString()}
-
-Emergency services have been notified and will respond according to priority level. You will receive updates as the situation progresses.
-
-For urgent updates, emergency services may contact you directly using the information you provided.`;
+        title = words.received(own);
+        notificationMessage = words.receivedText;
         break;
-
       case 'status_update':
-        title = `Incident Update - ${incident.incident_number}`;
-        notificationMessage = `Your incident ${incident.incident_number} status has been updated.
-
-Previous Status: ${oldStatus?.toUpperCase() || 'Unknown'}
-New Status: ${newStatus?.toUpperCase() || incident.status.toUpperCase()}
-
-${getStatusDescription(newStatus || incident.status)}
-
-${message ? `Additional Information: ${message}` : ''}
-
-Time: ${new Date().toLocaleString()}`;
+        title = words.update(about);
+        notificationMessage = words.steps[(newStatus || incident.status || '').toLowerCase()] ?? words.changed;
         break;
-
       case 'resolution':
-        title = `Incident Resolved - ${incident.incident_number}`;
-        notificationMessage = `Your incident ${incident.incident_number} has been resolved.
-
-Final Status: ${incident.status.toUpperCase()}
-Resolution Time: ${new Date().toLocaleString()}
-
-${message || 'The emergency response has been completed. Thank you for your report.'}
-
-If you have any follow-up questions or concerns about this incident, please contact emergency services with reference number ${incident.incident_number}.`;
-        priority = 2; // Higher priority for resolution notifications
+        title = words.finished(about);
+        notificationMessage = words.finishedText;
         break;
-
       case 'merged':
-        title = `Report Joined - ${incident.incident_number}`;
-        notificationMessage = `Several people reported the same emergency. Your report ${incident.incident_number} has been joined with incident ${mainIncidentNumber ?? ''}, which emergency services are already handling.
-
-You will receive the updates for incident ${mainIncidentNumber ?? ''}. Thank you for your report.`;
+        title = words.joined(own);
+        notificationMessage = words.joinedText(mainIncidentNumber ?? '');
         break;
-
       default:
         throw new Error(`Unknown notification type: ${type}`);
     }
-
+    if (message && type !== 'acknowledgment') notificationMessage += ` ${message}`;
     // A merged report: the update is about the incident it joined
-    if (mainIncidentNumber && type !== 'merged') {
-      notificationMessage = `Your report ${incident.incident_number} was joined with incident ${mainIncidentNumber}.
-
-${notificationMessage.replaceAll(incident.incident_number, mainIncidentNumber)}`;
-    }
+    if (about !== own) notificationMessage = `${words.joinedText(about)} ${notificationMessage}`;
 
     // Create in-app notification only for registered users
     if (incident.reporter_id) {
@@ -168,22 +136,7 @@ ${notificationMessage.replaceAll(incident.incident_number, mainIncidentNumber)}`
     if (incident.reporter_contact_info && incident.reporter_contact_info.includes('+')) {
       console.log(`Sending SMS to ${incident.reporter_contact_info}`);
       
-      const smsMessage = `${title}
-
-${type === 'merged'
-  ? `Your report #${incident.incident_number} was joined with incident #${mainIncidentNumber ?? ''}, already being handled. You will receive its updates.`
-  : mainIncidentNumber && type === 'status_update'
-  ? `Incident #${mainIncidentNumber} (your report #${incident.incident_number}) status: ${newStatus?.toUpperCase()}. ${getStatusDescription(newStatus || incident.status)}`
-  : mainIncidentNumber
-  ? `Incident #${mainIncidentNumber} (your report #${incident.incident_number}) has been resolved. Thank you for your report.`
-  : type === 'acknowledgment' 
-  ? `Your emergency report has been received. Incident #${incident.incident_number}. Emergency services are responding.`
-  : type === 'status_update'
-  ? `Incident #${incident.incident_number} status: ${newStatus?.toUpperCase()}. ${getStatusDescription(newStatus || incident.status)}`
-  : `Incident #${incident.incident_number} has been resolved. Thank you for your report.`
-}
-
-Time: ${new Date().toLocaleString()}`;
+      const smsMessage = `${title}. ${notificationMessage}`;
 
       const { error: smsError } = await supabase
         .from('sms_fallback_queue')
@@ -207,7 +160,7 @@ Time: ${new Date().toLocaleString()}`;
       .from('emergency_incident_logs')
       .insert({
         incident_id: incident.id,
-        user_id: incident.reporter_id || 'unregistered_reporter',
+        user_id: incident.reporter_id || '00000000-0000-0000-0000-000000000000',
         action: `reporter_notification_${type}`,
         details: {
           notification_type: type,
@@ -246,22 +199,71 @@ Time: ${new Date().toLocaleString()}`;
   }
 });
 
-function getStatusDescription(status: string): string {
-  switch (status?.toLowerCase()) {
-    case 'reported':
-      return 'Your report has been received and is being processed.';
-    case 'dispatched':
-      return 'Emergency units have been dispatched to your location.';
-    case 'in_progress':
-      return 'Emergency responders are actively working on your incident.';
-    case 'resolved':
-      return 'The emergency response has been completed.';
-    case 'closed':
-      return 'The incident has been officially closed.';
-    default:
-      return 'Status update received.';
-  }
+interface ReporterTexts {
+  received: (n: string) => string; receivedText: string;
+  update: (n: string) => string; changed: string; steps: Record<string, string>;
+  finished: (n: string) => string; finishedText: string;
+  joined: (n: string) => string; joinedText: (main: string) => string;
 }
+
+const TEXTS: Record<string, ReporterTexts> = {
+  es: {
+    received: (n) => `Aviso recibido · ${n}`,
+    receivedText: 'El centro de despacho tiene su aviso. Le diremos cuándo se envía una unidad. Si alguien está en peligro, llame también por teléfono.',
+    update: (n) => `Novedades de su aviso · ${n}`,
+    changed: 'Su aviso ha cambiado de estado.',
+    steps: {
+      reported: 'El centro de despacho tiene su aviso.',
+      dispatched: 'Se ha enviado una unidad.',
+      responding: 'La unidad está en camino.',
+      on_scene: 'La unidad ha llegado al lugar.',
+      resolved: 'La emergencia ha terminado.',
+      closed: 'La emergencia ha terminado.',
+    },
+    finished: (n) => `Emergencia terminada · ${n}`,
+    finishedText: 'La emergencia ha terminado. Gracias por avisar.',
+    joined: (n) => `Aviso unido a otro · ${n}`,
+    joinedText: (main) => `Varias personas avisaron de lo mismo: su aviso sigue en el incidente ${main}.`,
+  },
+  en: {
+    received: (n) => `Report received · ${n}`,
+    receivedText: 'The dispatch centre has your report. We will tell you when a unit is sent. If someone is in danger, telephone as well.',
+    update: (n) => `News of your report · ${n}`,
+    changed: 'The status of your report has changed.',
+    steps: {
+      reported: 'The dispatch centre has your report.',
+      dispatched: 'A unit has been sent.',
+      responding: 'The unit is on its way.',
+      on_scene: 'The unit has arrived.',
+      resolved: 'The emergency is over.',
+      closed: 'The emergency is over.',
+    },
+    finished: (n) => `Emergency over · ${n}`,
+    finishedText: 'The emergency is over. Thank you for reporting it.',
+    joined: (n) => `Report joined to another · ${n}`,
+    joinedText: (main) => `Several people reported the same thing: your report continues as incident ${main}.`,
+  },
+  fr: {
+    received: (n) => `Signalement reçu · ${n}`,
+    receivedText: "Le centre de répartition a votre signalement. Nous vous dirons quand une unité est envoyée. Si quelqu'un est en danger, téléphonez aussi.",
+    update: (n) => `Nouvelles de votre signalement · ${n}`,
+    changed: "L'état de votre signalement a changé.",
+    steps: {
+      reported: 'Le centre de répartition a votre signalement.',
+      dispatched: 'Une unité a été envoyée.',
+      responding: "L'unité est en route.",
+      on_scene: "L'unité est arrivée sur place.",
+      resolved: "L'urgence est terminée.",
+      closed: "L'urgence est terminée.",
+    },
+    finished: (n) => `Urgence terminée · ${n}`,
+    finishedText: "L'urgence est terminée. Merci de l'avoir signalée.",
+    joined: (n) => `Signalement joint à un autre · ${n}`,
+    joinedText: (main) => `Plusieurs personnes ont signalé la même chose : votre signalement continue dans l'incident ${main}.`,
+  },
+};
+
+const textsFor = (language: string | null): ReporterTexts => TEXTS[(language ?? '').slice(0, 2)] ?? TEXTS.es;
 
 // --- Caller check -----------------------------------------------------------
 // Verifies the caller's login (and role, when allowedRoles is given) before the

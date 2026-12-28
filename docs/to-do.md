@@ -38,16 +38,24 @@ Added 27 December 2026. Not started. Ownership and home documents are never dele
 - [ ] **3. Tell people.** State the period where they add a document, in the citizens' manual and in the [retention policy](retention-policy.md).
 - [ ] **4. Check that it runs** in Supabase, together with the existing clean-up of old data.
 
+### Emergency reports from citizens
+
+Added 28 December 2026. Built; not yet live. Until it is, people should telephone 114, 115 or 116.
+
+- [ ] **1. Put it live.** In Supabase, run migration `20270115120000`, then deploy `process-emergency-alert` and `notify-incident-reporter`. Then publish the app.
+- [ ] **2. Try it for real**: one report from Malabo and one from a town without a dispatcher; check who receives it and what the phone shows.
+
 ### Own roles for the fire brigade and ambulances
 
-Added 27 December 2026. Built in the code; not yet in use.
+Added 27 December 2026. Live since 28 December 2026; not yet in daily use.
 
 Decided: police, fire brigade and ambulances share one dispatch centre (confirmed by the project owner on 27 December 2026).
 
 - [ ] **1. Get the ministries' agreement** in writing: Interior (fire), Health (ambulances) and National Security (police). ConEG now follows the proposal of 27 December 2026 (who decides, who approves backup, who sees what); change it if they decide otherwise.
 - [x] **2. Build the roles.** Responder and supervisor per service, shared dispatcher, centre manager.
 - [x] **3. Adapt the screens, notices and manuals.** This includes the centre manager's own page (now, dispatchers, results, access), messages to dispatchers, calls and units step by step, and one page each for dispatchers, supervisors and field units, on the computer and the phone.
-- [ ] **4. Put it live**: run `20270108120000_5c9e2a74-81d3-4f6b-a0c7-3b7d1e94f258.sql`, `20270109120000_e3b17f60-9a42-4d85-b6c1-2f8d5a70c94e.sql`, `20270110120000_b84f1d6e-27c5-4a93-9e0b-61c8d3a7f250.sql`, `20270111120000_3d7a9c52-4be8-4f10-a6d3-92c5e0b18f47.sql`, `20270112120000_7e2b4c81-95d3-4a6f-b1e8-0c4d9f3a6b25.sql`, `20270113120000_a94c6f13-58e2-4b07-9d3a-e1f7205b8c46.sql` and `20270114120000_6b0f3d18-52c7-4a9e-9e41-c7d2a85f1b36.sql` in Supabase, in that order, deploy the nine functions they need (`process-emergency-alert`, `notify-emergency-operators`, `police-incident-actions`, `decrypt-incident-data`, `process-backup-request`, `admin-user-operations`, `police-analytics-api`, `notify-unit-assignment`, `unit-communications`) and publish the app.
+- [x] **4. Put it live.** Done on 28 December 2026: the seven migrations (`20270108120000` to `20270114120000`) were checked in Supabase, the owner deployed the functions, and the app is published.
+- [ ] **Try it for real** with a test unit: a call, a unit sent, backup approved, a message, and the incident closed.
 - [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
 - [ ] **6. Train** the dispatchers and the new staff.
 

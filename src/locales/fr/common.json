@@ -550,15 +550,10 @@
     "accessSubtitle": "Personnel • Citoyens • Tous les utilisateurs inscrits",
     "addressPrefilled": "Adresse Préremplie",
     "criticalService": "Service critique",
-    "importantInfo": "Informations importantes",
-    "safetyTip1": "Appelez le {{number}} pour les urgences vitales immédiates",
-    "safetyTip2": "Ce formulaire alerte automatiquement le central de police local",
-    "safetyTip3": "Votre position GPS est partagée avec les secours",
     "emergencyContacts": "Numéros d'urgence",
     "police": "Police",
     "fire": "Pompiers",
-    "medical": "Secours médical",
-    "callVsForm": "En cas de danger immédiat, appelez toujours directement. Utilisez ce formulaire pour les signalements non critiques."
+    "medical": "Secours médical"
   },
   "help": {
     "verificationTimeQuestion": "Combien de temps prend la vérification d'adresse ?",
@@ -951,11 +946,6 @@
     "signIn": "Se connecter",
     "searchTitle": "Trouver une adresse",
     "searchBody": "Recherchez un code d'adresse ou une rue dans le registre national.",
-    "callNow": "Appeler la police · {{number}}",
-    "callHint": "Appelez d'abord si quelqu'un est en danger.",
-    "reportOnline": "Signaler en ligne",
-    "reportHint": "Envoyez votre position exacte et ce qui se passe.",
-    "emergencyNumbers": "Numéros d'urgence",
     "moveHome": "J'ai déménagé",
     "moveHomeHint": "Définir un nouveau domicile",
     "openApp": "Mon ConEG",
@@ -1284,10 +1274,7 @@
     },
     "emergency": {
       "eyebrow": "Services d'urgence",
-      "title": "Signaler une urgence",
-      "lead": "Envoyez une alerte à la police et aux services d'urgence. Votre position est transmise aux équipes d'intervention.",
-      "callFirst": "Si une vie est en danger, appelez d'abord",
-      "prefilled": "Adresse issue de votre recherche"
+      "title": "Signaler une urgence"
     },
     "help": {
       "eyebrow": "Aide et assistance",

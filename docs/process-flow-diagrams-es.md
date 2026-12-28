@@ -377,7 +377,7 @@ Sistema crea registro emergency_incident
   ├── Establece status = "reported"
   └── Almacena detalles del reportante (encriptados)
   ↓
-Edge function notify-emergency-operators activada
+Aviso al despachador con announce_incident() (avisos de la app o la web)
   ├── Crea emergency_notifications para despachadores
   ├── Envía información de prioridad y tipo de emergencia
   └── Incluye número de incidente para seguimiento

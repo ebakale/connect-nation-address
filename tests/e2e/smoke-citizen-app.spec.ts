@@ -49,10 +49,11 @@ test.describe('Smoke: citizen app', () => {
     await expect(page).toHaveURL(/\/citizen\/deliveries$/);
   });
 
-  test('the emergency page puts the police call first', async ({ page }) => {
+  test('the emergency page has the three numbers to call at once', async ({ page }) => {
     await page.goto('/citizen/emergency');
-    const police = EMERGENCY_NUMBERS.police;
-    await expect(page.getByRole('link', { name: `Call the police · ${police}` })).toHaveAttribute('href', `tel:${police}`);
+    for (const [name, number] of [['Police', EMERGENCY_NUMBERS.police], ['Fire brigade', EMERGENCY_NUMBERS.fire], ['Ambulance', EMERGENCY_NUMBERS.medical]]) {
+      await expect(page.getByRole('link', { name: `${name} ${number}` })).toHaveAttribute('href', `tel:${number}`);
+    }
   });
 
   test('old citizen pages lead into the app', async ({ page }) => {

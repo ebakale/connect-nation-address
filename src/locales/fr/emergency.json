@@ -75,11 +75,11 @@
   "selectEmergencyType": "Sélectionner le type d'urgence",
   "types": {
     "fire": "Incendie",
-    "medical": "Urgence médicale",
-    "police": "Urgence policière",
-    "accident": "Accident de la route",
+    "medical": "Médicale",
+    "police": "Police",
+    "accident": "Accident",
     "naturalDisaster": "Catastrophe naturelle",
-    "other": "Autre urgence"
+    "other": "Autre"
   },
   "emergencyDescription": "Description de l'urgence",
   "describeEmergencyPlaceholder": "Décrivez la situation d'urgence...",
@@ -1950,5 +1950,56 @@
     "arrival": "Délai d'arrivée",
     "byUnit": "Par unité",
     "hint": "Le délai va de l'envoi de la première unité à l'arrivée de chacune. C'est la valeur médiane : la moitié est arrivée plus tôt. « — » signifie qu'il n'y a pas de données."
+  },
+  "sos": {
+    "what": "Que se passe-t-il ?",
+    "callDirectly": "Appeler directement",
+    "callService": "Appeler : {{service}} · {{number}}",
+    "services": {
+      "police": "Police",
+      "fire": "Pompiers",
+      "medical": "Ambulance"
+    },
+    "change": "Changer",
+    "callFirst": "Si quelqu'un est en danger, appelez d'abord.",
+    "orOnline": "Ou signaler par internet",
+    "where": "Où est l'urgence ?",
+    "here": "Je suis sur place",
+    "home": "Chez moi",
+    "searched": "À l'adresse que j'ai cherchée",
+    "elsewhere": "Ailleurs",
+    "locating": "Recherche de votre position…",
+    "located": "Position trouvée, à {{metres}} m près.",
+    "notLocated": "Votre position n'a pas été trouvée. Activez la localisation du téléphone ou choisissez « Ailleurs ».",
+    "locateAgain": "Chercher à nouveau",
+    "whereText": "Code d'adresse ou description du lieu",
+    "whereExample": "Ex. : MAL-4821-7, ou derrière le marché",
+    "checkCode": "Vérifiez le code : il semble incorrect.",
+    "town": "Localité",
+    "chooseTown": "Choisir la localité",
+    "onMap": "Choisir le point sur la carte",
+    "pointChosen": "Point choisi. Le changer",
+    "phone": "Votre téléphone, au cas où il faudrait vous appeler (facultatif)",
+    "details": "Autre chose à savoir (facultatif)",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "needPlace": "Il manque le lieu.",
+    "failed": "Nous ne savons pas si le signalement est arrivé. Appelez maintenant.",
+    "retry": "Réessayer l'envoi",
+    "sent": "Signalement reçu",
+    "over": "L'urgence est terminée",
+    "number": "Signalement {{number}}",
+    "nobodyOnDuty": "Personne n'est connecté au centre de répartition en ce moment. Téléphonez.",
+    "callIfWorse": "Si quelqu'un est en danger ou si la situation s'aggrave, appelez.",
+    "progress": {
+      "received": "Le centre a votre signalement",
+      "unit_sent": "Unité envoyée",
+      "on_the_way": "Unité en route",
+      "on_scene": "Unité sur place",
+      "finished": "Terminé"
+    },
+    "updatesAlone": "Cette page se met à jour toute seule.",
+    "noUpdates": "Pas de connexion : ceci n'est peut-être pas à jour.",
+    "another": "Signaler une autre urgence"
   }
 }

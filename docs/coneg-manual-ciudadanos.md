@@ -87,13 +87,13 @@ En una emergencia, llame primero:
 | Bomberos | 115 |
 | Emergencias médicas | 116 |
 
-Si no puede hablar, avise por internet: en la app pulse «Emergencia · llamar o avisar» y después «Avisar por internet», o use la página de emergencias de la web.
+Si no puede hablar, avise por internet: en la app pulse «Emergencia · llamar o avisar», o use la página de emergencias de la web. No necesita cuenta.
 
-1. Elija el tipo de emergencia.
-2. Deje que el teléfono tome su posición, o elija una dirección registrada.
-3. Describa en pocas palabras qué pasa y envíe el aviso.
+1. Pulse lo que ocurre: incendio, médica, policía, accidente u otra. Aparece también el botón para llamar al número correcto.
+2. Diga dónde es: «Estoy aquí», «En mi casa» (si tiene su domicilio en ConEG) o «En otro lugar», con un código, una descripción o un punto en el mapa.
+3. Pulse «Enviar aviso». El teléfono y la descripción son opcionales.
 
-El aviso llega al centro de despacho de su ciudad, que envía una unidad. Si varias personas avisan de lo mismo, los avisos se unen en un solo incidente.
+El aviso llega al centro de despacho que atiende su localidad. La página le da el número de su aviso y le muestra lo que ocurre de verdad: recibido, unidad enviada, en camino, en el lugar y terminado. Si no hay nadie conectado en el centro, o el aviso no se pudo enviar, se lo dice: llame por teléfono. Si varias personas avisan de lo mismo, los avisos se unen en un solo incidente.
 
 ## Correos
 

@@ -513,73 +513,43 @@
       "title": "Llamada de Emergencia Vinculada a una Dirección Digital",
       "context": "Juan Pérez presencia un accidente de tráfico cerca de la Avenida de la Independencia en Malabo. Usa la función de alerta de emergencia para reportar el incidente con su ubicación precisa.",
       "objective": "Reportar una emergencia con coordenadas GPS vinculadas al sistema de direcciones",
-      "presenterNotes": "El sistema de alerta de emergencia captura coordenadas GPS precisas y las enruta automáticamente al despachador apropiado según la ubicación. El sistema auto-asigna a un despachador disponible en el área geográfica. Los ciudadanos reciben actualizaciones en tiempo real sobre el progreso de la respuesta.",
+      "presenterNotes": "La app deduce la localidad de la posición y entrega el aviso al despachador que la cubre. La persona ve el estado real de su aviso, sin necesidad de cuenta.",
       "actors": {
         "reporter": { "role": "Ciudadano/Reportero", "name": "Juan Pérez" },
         "dispatcher": { "role": "Despachador de Emergencias", "name": "Auto-Asignado (Elena García)" }
       },
-      "modules": ["Panel del Ciudadano", "Contactos de Emergencia", "Sistema de Alerta de Emergencia"],
+      "modules": ["Página de Emergencia", "Seguimiento del aviso"],
       "steps": {
         "1": {
-          "action": "Juan abre la app (ya ha iniciado sesión como ciudadano)",
-          "screen": "UnifiedDashboard con vista de ciudadano",
-          "notes": "Explique el acceso rápido para emergencias."
+          "action": "Juan abre la app y pulsa «Emergencia · llamar o avisar»",
+          "screen": "Página de emergencia: ¿Qué ocurre?",
+          "notes": "Los tres números para llamar están a la vista. No hace falta cuenta."
         },
         "2": {
-          "action": "Hace clic en \"Contactos de Emergencia\" en la navegación",
-          "screen": "Componente EmergencyContacts con tarjetas de Policía y Emergencias",
-          "notes": "Muestre los botones prominentes de emergencia."
+          "action": "Pulsa «Accidente»",
+          "screen": "Botones para llamar a la ambulancia (116) y a la policía (114)",
+          "notes": "Llamar es siempre lo primero."
         },
         "3": {
-          "action": "Se muestran dos opciones: \"Policía\" y \"Servicios de Emergencia\"",
-          "screen": "Tarjetas de emergencia con botones de llamada y alerta de ubicación",
-          "notes": "Note ambas opciones: llamada directa Y alerta digital."
+          "action": "Deja «Estoy aquí» en ¿Dónde es la emergencia?",
+          "screen": "Posición encontrada, con su margen en metros",
+          "notes": "También puede elegir su casa u otro lugar, con un código, una descripción o el mapa."
         },
         "4": {
-          "action": "Juan hace clic en \"Enviar Alerta de Ubicación\" en la tarjeta de Policía",
-          "screen": "Se abre diálogo con solicitud de geolocalización",
-          "notes": "Explique que esto activa la captura de ubicación GPS."
+          "action": "Pulsa «Enviar aviso»",
+          "screen": "Aviso recibido, con su número",
+          "notes": "El teléfono y la descripción son opcionales."
         },
         "5": {
-          "action": "El sistema solicita permiso de ubicación y captura coordenadas",
-          "screen": "Indicador de carga con mensaje \"Obteniendo ubicación...\"",
-          "notes": "Muestre el indicador de precisión (precisión GPS)."
-        },
-        "6": {
-          "action": "Ubicación capturada: Lat 3.7523, Lng 8.7741 (± 5m de precisión)",
-          "screen": "Confirmación de ubicación con vista previa del mapa",
-          "notes": "Señale la alta precisión para respuesta de emergencia."
-        },
-        "7": {
-          "action": "Juan escribe mensaje: \"Accidente de tráfico, dos vehículos, posibles heridos\"",
-          "screen": "Área de texto para descripción de emergencia",
-          "notes": "Explique el texto libre para descripción de la situación."
-        },
-        "8": {
-          "action": "Hace clic en el botón \"Enviar Alerta\"",
-          "screen": "Diálogo de confirmación con advertencia sobre uso de emergencia",
-          "notes": "Muestre el paso de confirmación para prevenir alertas accidentales."
-        },
-        "9": {
-          "action": "Alerta enviada exitosamente",
-          "screen": "Pantalla de éxito con número de referencia",
-          "notes": "Note: Juan recibe número de referencia para seguimiento."
-        },
-        "10": {
-          "action": "El sistema busca automáticamente la dirección NAR más cercana",
-          "screen": "Proceso en segundo plano - vincula a UAC si está cerca",
-          "notes": "Explique la asociación automática de dirección."
-        },
-        "11": {
-          "action": "Juan ve el panel de notificaciones con actualizaciones de estado",
-          "screen": "Componente ReporterNotifications mostrando estado de alerta",
-          "notes": "Demuestre el seguimiento de estado en tiempo real para reporteros."
+          "action": "Sigue el aviso en la misma página",
+          "screen": "Recibido, unidad enviada, en camino, en el lugar",
+          "notes": "La página se actualiza sola con lo que hacen el despachador y la unidad."
         }
       },
       "outcomes": [
         "Alerta de emergencia creada con coordenadas GPS precisas",
         "Incidente auto-asignado a despachador disponible en Malabo",
-        "El reportero tiene número de referencia y puede seguir la respuesta",
+        "La persona ve el número y el estado real de su aviso",
         "El sistema vinculó la alerta a la dirección verificada más cercana (UAC)"
       ]
     },

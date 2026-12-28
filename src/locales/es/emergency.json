@@ -367,11 +367,11 @@
   "selectEmergencyType": "Selecciona el tipo de emergencia",
   "types": {
     "fire": "Incendio",
-    "medical": "Emergencia médica",
-    "police": "Emergencia policial",
-    "accident": "Accidente de tráfico",
+    "medical": "Médica",
+    "police": "Policía",
+    "accident": "Accidente",
     "naturalDisaster": "Desastre natural",
-    "other": "Otra emergencia"
+    "other": "Otra"
   },
   "emergencyDescription": "Descripción de la emergencia",
   "describeEmergencyPlaceholder": "Describe la situación de emergencia...",
@@ -2122,5 +2122,56 @@
     "arrival": "Tiempo de llegada",
     "byUnit": "Por unidad",
     "hint": "El tiempo va desde que se envió la primera unidad hasta que llegó cada una. Es el valor central: la mitad llegó antes. «—» significa que no hay datos."
+  },
+  "sos": {
+    "what": "¿Qué ocurre?",
+    "callDirectly": "Llamar directamente",
+    "callService": "Llamar: {{service}} · {{number}}",
+    "services": {
+      "police": "Policía",
+      "fire": "Bomberos",
+      "medical": "Ambulancia"
+    },
+    "change": "Cambiar",
+    "callFirst": "Si alguien está en peligro, llame primero.",
+    "orOnline": "O avisar por internet",
+    "where": "¿Dónde es la emergencia?",
+    "here": "Estoy aquí",
+    "home": "En mi casa",
+    "searched": "En la dirección que busqué",
+    "elsewhere": "En otro lugar",
+    "locating": "Buscando su posición…",
+    "located": "Posición encontrada, con un margen de {{metres}} m.",
+    "notLocated": "No se encontró su posición. Active la ubicación del teléfono o elija «En otro lugar».",
+    "locateAgain": "Buscar otra vez",
+    "whereText": "Código de dirección o descripción del lugar",
+    "whereExample": "Ej.: MAL-4821-7, o detrás del mercado",
+    "checkCode": "Revise el código: parece que falta o sobra algo.",
+    "town": "Localidad",
+    "chooseTown": "Elegir la localidad",
+    "onMap": "Elegir el punto en el mapa",
+    "pointChosen": "Punto elegido. Cambiarlo",
+    "phone": "Su teléfono, por si hay que llamarle (opcional)",
+    "details": "Algo más que deban saber (opcional)",
+    "send": "Enviar aviso",
+    "sending": "Enviando…",
+    "needPlace": "Falta indicar el lugar.",
+    "failed": "No sabemos si el aviso ha llegado. Llame ahora.",
+    "retry": "Intentar enviarlo otra vez",
+    "sent": "Aviso recibido",
+    "over": "La emergencia ha terminado",
+    "number": "Aviso {{number}}",
+    "nobodyOnDuty": "Ahora no hay nadie conectado en el centro de despacho. Llame por teléfono.",
+    "callIfWorse": "Si alguien está en peligro o la situación empeora, llame.",
+    "progress": {
+      "received": "El centro tiene su aviso",
+      "unit_sent": "Unidad enviada",
+      "on_the_way": "Unidad en camino",
+      "on_scene": "Unidad en el lugar",
+      "finished": "Terminado"
+    },
+    "updatesAlone": "Esta página se actualiza sola.",
+    "noUpdates": "Sin conexión: puede que esto no esté al día.",
+    "another": "Avisar de otra emergencia"
   }
 }

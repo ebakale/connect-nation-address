@@ -35,6 +35,19 @@ async function encryptAES256GCM(plaintext: string): Promise<string> {
 // Roles that may enter a phone call as an incident
 const CALL_TAKER_ROLES = ['police_dispatcher', 'police_supervisor', 'admin'];
 
+// How urgent each kind usually is, as in the call form; the dispatcher can change it
+const USUAL_PRIORITY: Record<string, number> = {
+  fire: 1, medical: 1, rescue: 1, natural_disaster: 1, police: 2, accident: 2, other: 3,
+};
+
+// The centre's notices are in Spanish, the language its staff work in
+const TYPE_IN_SPANISH: Record<string, string> = {
+  fire: 'Incendio', medical: 'Emergencia médica', rescue: 'Rescate', natural_disaster: 'Desastre natural',
+  police: 'Emergencia policial', accident: 'Accidente de tráfico', other: 'Otra emergencia',
+};
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 const validCoordinates = (lat: unknown, lng: unknown) =>
   typeof lat === 'number' && typeof lng === 'number' &&
   Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
@@ -56,10 +69,9 @@ serve(async (req) => {
     const body = await req.json();
     const {
       message,
-      emergencyType = 'general',
-      language = 'en'
+      language = 'es'
     } = body;
-    let { latitude, longitude, contactInfo } = body;
+    let { emergencyType = 'other', latitude, longitude, contactInfo } = body;
     // Positions may arrive as numeric strings (numeric columns from the address table)
     const asNumber = (v: unknown) => (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : v);
     latitude = asNumber(latitude);
@@ -82,7 +94,7 @@ serve(async (req) => {
     const isPhoneCall = body.source === 'phone_call';
     let callTakerId: string | null = null;
     let reporterId: string | null = signedInId;
-    let priority = 3; // App reports start at medium; operators set the final priority
+    let priority = 3;
     let placeDescription: string | null = null;
     let knownAddress: { uac: string; street: string | null; city: string | null; region: string | null; country: string | null } | null = null;
 
@@ -120,15 +132,41 @@ serve(async (req) => {
       if (latitude === null && !placeDescription && !body.city) {
         return badRequest('Give an address code, a map position or a description of the place');
       }
-    } else if (!validCoordinates(latitude, longitude) || typeof message !== 'string') {
-      return badRequest('A message and a valid position are required');
+    } else {
+      // A kind this list does not have would be taken for a police matter without
+      // the fire brigade or ambulances ever seeing it, so it is said to be "other"
+      if (!(typeof emergencyType === 'string' && emergencyType in USUAL_PRIORITY)) emergencyType = 'other';
+      priority = USUAL_PRIORITY[emergencyType];
+      placeDescription = typeof body.placeDescription === 'string' && body.placeDescription.trim()
+        ? body.placeDescription.trim().slice(0, 500) : null;
+      if (latitude === undefined || latitude === null || latitude === '') { latitude = null; longitude = null; }
+      if (latitude !== null && !validCoordinates(latitude, longitude)) { latitude = null; longitude = null; }
+
+      // Without a position, an address code gives the place. A code nobody knows
+      // does not stop the report: the dispatcher reads what was typed.
+      if (latitude === null && typeof body.uac === 'string' && body.uac.trim()) {
+        const { data: resolved } = await supabase.rpc('resolve_address_code', { p_text: body.uac.trim() });
+        const { data: address } = await supabase
+          .from('addresses')
+          .select('uac, latitude, longitude, street, city, region, country')
+          .eq('uac', typeof resolved === 'string' ? resolved : body.uac.trim().toUpperCase())
+          .maybeSingle();
+        if (address && validCoordinates(Number(address.latitude), Number(address.longitude))) {
+          knownAddress = address;
+          latitude = Number(address.latitude);
+          longitude = Number(address.longitude);
+        } else if (!placeDescription) {
+          placeDescription = body.uac.trim().slice(0, 100);
+        }
+      }
+      if (latitude === null && !placeDescription) return badRequest('Say where the emergency is');
     }
     const hasPosition = latitude !== null && latitude !== undefined;
 
     // Someone reporting from their registered home names its code. Where houses
     // stand close together the nearest address could be the neighbour's, so the
     // code is used as long as the position agrees with it.
-    if (!isPhoneCall && typeof body.uac === 'string' && body.uac.trim()) {
+    if (!isPhoneCall && !knownAddress && typeof body.uac === 'string' && body.uac.trim()) {
       const { data: address } = await supabase
         .from('addresses')
         .select('uac, latitude, longitude, street, city, region, country')
@@ -150,10 +188,10 @@ serve(async (req) => {
     console.log('Processing emergency alert:', { emergencyType, source: isPhoneCall ? 'phone_call' : 'citizen_app', hasPosition });
 
     // Encrypt sensitive data with real AES-256-GCM
-    const encryptedMessage = await encryptAES256GCM(message);
+    const encryptedMessage = await encryptAES256GCM(typeof message === 'string' && message.trim() ? message.trim().slice(0, 4000) : TYPE_IN_SPANISH[emergencyType] ?? '');
     const encryptedLatitude = hasPosition ? await encryptAES256GCM(latitude.toString()) : null;
     const encryptedLongitude = hasPosition ? await encryptAES256GCM(longitude.toString()) : null;
-    const encryptedContactInfo = contactInfo ? await encryptAES256GCM(contactInfo) : null;
+    const encryptedContactInfo = typeof contactInfo === 'string' && contactInfo.trim() ? await encryptAES256GCM(contactInfo.trim().slice(0, 200)) : null;
 
     // Check for nearby addresses within 25 meters and generate proper UAC
     const findNearbyAddressAndGenerateUAC = async (latitude: number, longitude: number, incidentId: string) => {
@@ -233,21 +271,37 @@ serve(async (req) => {
       }
     };
 
-    const tempIncidentId = crypto.randomUUID();
+    // The phone names its own report, so sending it again after a lost answer
+    // gives the same incident instead of a second one
+    const reportId: string = !isPhoneCall && typeof body.reportId === 'string' && UUID.test(body.reportId)
+      ? body.reportId.toLowerCase() : crypto.randomUUID();
+    const tempIncidentId = reportId;
     const uacResult = knownAddress
       ? { uac: knownAddress.uac, addressData: knownAddress }
       : hasPosition
         ? await findNearbyAddressAndGenerateUAC(latitude, longitude, tempIncidentId)
         : { uac: null, addressData: null };
-    const incidentCity: string | null = uacResult.addressData?.city || (isPhoneCall && typeof body.city === 'string' && body.city.trim() ? body.city.trim() : null);
-    const incidentRegion: string | null = uacResult.addressData?.region || (isPhoneCall && typeof body.region === 'string' && body.region.trim() ? body.region.trim() : null);
+    let incidentCity: string | null = uacResult.addressData?.city || (typeof body.city === 'string' && body.city.trim() ? body.city.trim() : null);
+    let incidentRegion: string | null = uacResult.addressData?.region || (typeof body.region === 'string' && body.region.trim() ? body.region.trim() : null);
     
     // The call-taker keeps a phone call. An app report goes to the dispatcher on
     // duty who covers the place and has the fewest open cases (pick_dispatcher,
     // migration 20270110120000); with nobody on duty it stays unassigned and
     // every dispatcher of the city sees it.
     let assignedDispatcherId: string | null = callTakerId;
+    // The town the report comes from, when another town's dispatchers deal with it
+    let realTown: string | null = null;
     if (!isPhoneCall) {
+      const { data: places, error: placeError } = await supabase.rpc('dispatch_place', {
+        p_latitude: latitude, p_longitude: longitude, p_city: incidentCity, p_region: incidentRegion,
+      });
+      if (placeError) console.error('Could not work out the town:', placeError);
+      const place = places?.[0];
+      if (place?.city) {
+        if (place.town && place.town !== place.city) realTown = place.town;
+        incidentCity = place.city;
+        incidentRegion = place.region ?? incidentRegion;
+      }
       const { data: pickedId, error: pickError } = await supabase
         .rpc('pick_dispatcher', { p_city: incidentCity, p_region: incidentRegion });
       if (pickError) console.error('Could not choose a dispatcher:', pickError);
@@ -258,6 +312,7 @@ serve(async (req) => {
     const { data: incident, error: incidentError } = await supabase
       .from('emergency_incidents')
       .insert({
+        id: reportId,
         reporter_id: reporterId,
         emergency_type: emergencyType,
         priority_level: priority,
@@ -272,8 +327,10 @@ serve(async (req) => {
         // Non-sensitive operational fields
         location_latitude: hasPosition ? latitude : null,
         location_longitude: hasPosition ? longitude : null,
-        location_address: placeDescription
-          ?? (hasPosition ? `Emergency Location: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}` : incidentCity),
+        location_address: [
+          placeDescription ?? (hasPosition ? `GPS: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}` : incidentCity),
+          realTown,
+        ].filter(Boolean).join(' · '),
         incident_uac: uacResult.uac,
         ...(incidentUnit ? { incident_unit: incidentUnit } : {}),
         // Structured address fields (non-sensitive public info)
@@ -284,6 +341,18 @@ serve(async (req) => {
       })
       .select()
       .single();
+
+    // Sent again: the first one arrived after all
+    if (incidentError?.code === '23505' && !isPhoneCall) {
+      const { data: first } = await supabase
+        .from('emergency_incidents').select('id, incident_number').eq('id', reportId).maybeSingle();
+      if (first) {
+        return new Response(
+          JSON.stringify({ success: true, incidentId: first.id, incidentNumber: first.incident_number }),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 },
+        );
+      }
+    }
 
     if (incidentError) {
       console.error('Error creating incident:', incidentError);
@@ -307,24 +376,21 @@ serve(async (req) => {
         }
       });
 
-    // For high-priority incidents, trigger immediate notifications
-    if (priority <= 2) {
-      console.log('High priority incident - triggering immediate notifications');
-      
-      const notificationResponse = await supabase.functions.invoke('notify-emergency-operators', {
-        body: {
-          incidentId: incident.id,
-          priority: priority,
-          emergencyType: emergencyType,
-          incidentNumber: incident.incident_number
-        }
+    // Every app report is announced, whatever its priority. A phone call is not:
+    // whoever took it is already dealing with it.
+    let onDuty: number | null = null;
+    if (!isPhoneCall) {
+      const { data: told, error: announceError } = await supabase.rpc('announce_incident', {
+        p_incident: incident.id,
+        p_title: `Nuevo aviso · ${TYPE_IN_SPANISH[emergencyType]} · ${incident.incident_number}`,
+        p_message: [incidentCity, realTown].filter(Boolean).join(' · ') || 'Lugar sin localidad',
       });
-
-      console.log('Notification response:', notificationResponse);
+      if (announceError) console.error('Could not tell the dispatchers:', announceError);
+      else onDuty = told?.[0]?.dispatchers_on_duty ?? null;
     }
 
-    // App reporters get an acknowledgment in the app; phone callers have no account
-    if (!isPhoneCall) {
+    // Reporters with an account get an acknowledgment in the app
+    if (!isPhoneCall && reporterId) {
       console.log('Sending acknowledgment notification to reporter');
 
       const acknowledgmentResponse = await supabase.functions.invoke('notify-incident-reporter', {
@@ -337,25 +403,14 @@ serve(async (req) => {
       console.log('Acknowledgment notification response:', acknowledgmentResponse);
     }
 
-    // SMS Fallback for offline scenarios (app reports; a phone caller hears it on the call)
-    if (!isPhoneCall && contactInfo && contactInfo.includes('+')) {
-      await supabase
-        .from('sms_fallback_queue')
-        .insert({
-          phone_number: contactInfo,
-          message_content: `Emergency alert received. Incident #${incident.incident_number}. Help is being dispatched.`,
-          location_data: `${latitude},${longitude}`,
-          priority: priority
-        });
-    }
-
     return new Response(
       JSON.stringify({ 
         success: true, 
         incidentId: incident.id,
         incidentNumber: incident.incident_number,
         priority: priority,
-        message: 'Emergency alert processed successfully. Help is on the way.'
+        // 0: nobody is at their desk, and the person is asked to telephone
+        dispatchersOnDuty: onDuty
       }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

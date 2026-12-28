@@ -5709,6 +5709,7 @@ export type Database = {
         Args: { p_question: string; p_request_id: string }
         Returns: undefined
       }
+      report_progress: { Args: { p_report: string }; Returns: { incident_number: string; step: string }[] }
       resolve_address_code: { Args: { p_text: string }; Returns: string }
       resubmit_address_request: {
         Args: {

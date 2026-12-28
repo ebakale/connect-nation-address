@@ -513,73 +513,43 @@
       "title": "Appel d'Urgence Lié à une Adresse Numérique",
       "context": "Juan Pérez est témoin d'un accident de la route près de l'Avenida de la Independencia à Malabo. Il utilise la fonction d'alerte d'urgence pour signaler l'incident avec sa localisation précise.",
       "objective": "Signaler une urgence avec des coordonnées GPS liées au système d'adresses",
-      "presenterNotes": "Le système d'alerte d'urgence capture des coordonnées GPS précises et les achemine automatiquement vers le répartiteur approprié en fonction de l'emplacement. Le système auto-affecte à un répartiteur disponible dans la zone géographique. Les citoyens reçoivent des mises à jour en temps réel sur la progression de la réponse.",
+      "presenterNotes": "L'application déduit la localité de la position et remet le signalement au répartiteur qui la couvre. La personne voit l'état réel de son signalement, sans compte.",
       "actors": {
         "reporter": { "role": "Citoyen/Signaleur", "name": "Juan Pérez" },
         "dispatcher": { "role": "Répartiteur d'Urgence", "name": "Auto-Affecté (Elena García)" }
       },
-      "modules": ["Tableau de Bord Citoyen", "Contacts d'Urgence", "Système d'Alerte d'Urgence"],
+      "modules": ["Page d'urgence", "Suivi du signalement"],
       "steps": {
         "1": {
-          "action": "Juan ouvre l'application (déjà connecté en tant que citoyen)",
-          "screen": "UnifiedDashboard avec vue citoyen",
-          "notes": "Expliquez l'accès rapide pour les urgences."
+          "action": "Juan ouvre l'application et touche « Urgence »",
+          "screen": "Page d'urgence : Que se passe-t-il ?",
+          "notes": "Les trois numéros à appeler sont visibles. Aucun compte n'est nécessaire."
         },
         "2": {
-          "action": "Il clique sur \"Contacts d'Urgence\" dans la navigation",
-          "screen": "Composant EmergencyContacts avec cartes Police et Urgences",
-          "notes": "Montrez les boutons d'urgence proéminents."
+          "action": "Il touche « Accident »",
+          "screen": "Boutons pour appeler l'ambulance (116) et la police (114)",
+          "notes": "Appeler passe toujours en premier."
         },
         "3": {
-          "action": "Deux options s'affichent: \"Police\" et \"Services d'Urgence\"",
-          "screen": "Cartes d'urgence avec boutons d'appel et d'alerte de localisation",
-          "notes": "Notez les deux options: appel direct ET alerte numérique."
+          "action": "Il laisse « Je suis sur place » sous Où est l'urgence ?",
+          "screen": "Position trouvée, avec sa marge en mètres",
+          "notes": "Il peut aussi choisir son domicile ou un autre lieu, par code, description ou carte."
         },
         "4": {
-          "action": "Juan clique sur \"Envoyer Alerte de Localisation\" sur la carte Police",
-          "screen": "Un dialogue s'ouvre avec demande de géolocalisation",
-          "notes": "Expliquez que cela déclenche la capture de localisation GPS."
+          "action": "Il touche « Envoyer le signalement »",
+          "screen": "Signalement reçu, avec son numéro",
+          "notes": "Le téléphone et la description sont facultatifs."
         },
         "5": {
-          "action": "Le système demande la permission de localisation et capture les coordonnées",
-          "screen": "Indicateur de chargement avec message \"Obtention de la localisation...\"",
-          "notes": "Montrez l'indicateur de précision (précision GPS)."
-        },
-        "6": {
-          "action": "Localisation capturée: Lat 3.7523, Lng 8.7741 (± 5m de précision)",
-          "screen": "Confirmation de localisation avec aperçu de carte",
-          "notes": "Soulignez la haute précision pour la réponse d'urgence."
-        },
-        "7": {
-          "action": "Juan tape le message: \"Accident de la route, deux véhicules, blessures possibles\"",
-          "screen": "Zone de texte pour la description de l'urgence",
-          "notes": "Expliquez le texte libre pour la description de la situation."
-        },
-        "8": {
-          "action": "Il clique sur le bouton \"Envoyer Alerte\"",
-          "screen": "Dialogue de confirmation avec avertissement sur l'utilisation d'urgence",
-          "notes": "Montrez l'étape de confirmation pour prévenir les alertes accidentelles."
-        },
-        "9": {
-          "action": "L'alerte est envoyée avec succès",
-          "screen": "Écran de succès avec numéro de référence",
-          "notes": "Note: Juan reçoit un numéro de référence pour le suivi."
-        },
-        "10": {
-          "action": "Le système recherche automatiquement l'adresse NAR la plus proche",
-          "screen": "Processus en arrière-plan - lie à l'UAC si à proximité",
-          "notes": "Expliquez l'association automatique d'adresse."
-        },
-        "11": {
-          "action": "Juan voit le panneau de notifications avec les mises à jour de statut",
-          "screen": "Composant ReporterNotifications montrant le statut de l'alerte",
-          "notes": "Démontrez le suivi de statut en temps réel pour les signaleurs."
+          "action": "Il suit le signalement sur la même page",
+          "screen": "Reçu, unité envoyée, en route, sur place",
+          "notes": "La page se met à jour selon ce que font le répartiteur et l'unité."
         }
       },
       "outcomes": [
         "Alerte d'urgence créée avec des coordonnées GPS précises",
         "Incident auto-assigné au répartiteur disponible à Malabo",
-        "Le signaleur a un numéro de référence et peut suivre la réponse",
+        "La personne voit le numéro et l'état réel de son signalement",
         "Le système a lié l'alerte à l'adresse vérifiée la plus proche (UAC)"
       ]
     },

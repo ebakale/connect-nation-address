@@ -173,7 +173,6 @@ The Biakam National Address System is hosted on Supabase, a managed Backend-as-a
 
 **Emergency Management** (11 functions):
 - `process-emergency-alert` - Alert processing
-- `notify-emergency-operators` - Dispatcher alerts
 - `notify-incident-reporter` - Citizen updates
 - `notify-unit-assignment` - Unit notifications
 - `decrypt-incident-data` - Secure data access

@@ -133,7 +133,7 @@ const ProcessFlowDiagramPDF: React.FC = () => {
       '↓',
       'ESTADO: REPORTED → Estado inicial en tabla emergency_incidents',
       '↓',
-      'NOTIFICACIÓN OPERADOR → notify-emergency-operators edge function',
+      'NOTIFICACIÓN OPERADOR → announce_incident() avisa al despachador',
       '↓',
       'ASIGNACIÓN OPERADOR → Despachador revisa y prepara asignación',
       '↓',

@@ -731,6 +731,7 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Shifts**: staff pages give a sign of life every minute (`duty_heartbeat()`); signing out ends the shift (`end_duty()`). After 5 minutes without one, a person counts as off duty. A new report goes to the dispatcher on duty who covers the city and has the fewest open cases (`pick_dispatcher()`); with nobody on duty it stays unassigned and every dispatcher of the city sees it.
 - **Emergency button** (`officer_alert()`): field staff press it twice; it opens a priority 1 incident (`is_officer_down`) at their position, or the unit's last one, and tells the dispatchers on duty who cover the place (all who cover it when none is on duty), the supervisors of their service and the centre manager. Pressed again within 30 minutes, it updates the same incident. Warnings reach open screens only: there are no push notifications.
 - **Taking a call**: three steps (what, where, which units). The incident is saved before the third, so a call that is cut is not lost. The type presets the priority; notes and the caller's details are optional.
+- **Reports from the app or website** (`src/components/emergency-report`, the same on `/citizen/emergency` and `/emergency`): what, where, send. `process-emergency-alert` presets the priority by type and works out the town with `dispatch_place()`: the report's own town, or the nearest one with a dispatcher; the real town is then added to the place text. `announce_incident()` notifies the dispatcher given the report, or every dispatcher and centre manager covering the town when nobody is on duty, and the page then asks the person to telephone. The phone names its report (`reportId`), so sending it again does not make a second incident. `report_progress()` gives the holder of that id the number and the step, for two days, without an account. `notify-emergency-operators` is no longer used.
 - **Unit steps** (`unit_step()`): the crew, or a dispatcher when they report by radio, moves a unit from on the way to on scene to finished. The function records the time and the log entry in `emergency_incidents.unit_progress`, only moves forward, and ignores a repeated step. The incident resolves when its last unit finishes. The reporter is told through the `notifyStatus` action.
 - **Unit status**: follows the incidents on its own (sent, on the way, on scene, free; `refresh_unit_status()`). Crews set only free, busy, out of service or off duty, and may change nothing else of their unit (`limit_crew_unit_changes()`). Their position is shared every minute while ConEG is open and they are on duty.
 - **Unit's page** (`/police?tab=field`, the same for crew and leads; `/field` on the phone): current incident with its next step, backup in two taps (`process-backup-request`), colleagues and messages with the centre (`unit-communications`). Unit status is shown to the lead, or to everyone when the unit has no lead. Someone in several units chooses one. Backup asked for with no open incident goes to the dispatcher as a priority 1 message.
@@ -1354,7 +1355,6 @@ auto_update_incident_status() → TRIGGER
 
 **Emergency Management**:
 - `process-emergency-alert` - Alert processing
-- `notify-emergency-operators` - Dispatcher alerts
 - `notify-incident-reporter` - Citizen updates
 - `notify-unit-assignment` - Unit notifications
 - `decrypt-incident-data` - Secure data access
@@ -1431,7 +1431,7 @@ auto_update_incident_status() → TRIGGER
 1. Verify dispatcher online status
 2. Check notification settings
 3. Confirm dispatcher role assigned correctly
-4. Review edge function logs for notify-emergency-operators
+4. Review edge function logs for process-emergency-alert
 
 #### Map Not Loading (Fallback Active)
 **Symptoms**: OpenStreetMap shown instead of Google Maps

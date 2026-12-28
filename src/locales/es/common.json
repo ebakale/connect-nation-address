@@ -549,15 +549,10 @@
     "accessSubtitle": "Personal • Ciudadanos • Todos los usuarios registrados",
     "addressPrefilled": "Dirección Precompletada",
     "criticalService": "Servicio crítico",
-    "importantInfo": "Información importante",
-    "safetyTip1": "Llame al {{number}} para emergencias con riesgo vital inmediato",
-    "safetyTip2": "Este formulario notifica automáticamente a la central de policía local",
-    "safetyTip3": "Su ubicación GPS se comparte con los equipos de respuesta",
     "emergencyContacts": "Números de teléfono de emergencia",
     "police": "Policía",
     "fire": "Bomberos",
-    "medical": "Sanitario",
-    "callVsForm": "En caso de peligro inmediato, llame siempre directamente. Use este formulario para reportes no críticos."
+    "medical": "Sanitario"
   },
   "help": {
     "verificationTimeQuestion": "¿Cuánto tiempo toma la verificación de direcciones?",
@@ -950,11 +945,6 @@
     "signIn": "Iniciar sesión",
     "searchTitle": "Buscar una dirección",
     "searchBody": "Busca un código de dirección o una calle en el registro nacional.",
-    "callNow": "Llamar a la policía · {{number}}",
-    "callHint": "Llama primero si alguien está en peligro.",
-    "reportOnline": "Avisar por internet",
-    "reportHint": "Envía tu ubicación exacta y lo que está pasando.",
-    "emergencyNumbers": "Números de emergencia",
     "moveHome": "Me he mudado",
     "moveHomeHint": "Fija un nuevo domicilio",
     "openApp": "Mi ConEG",
@@ -1278,10 +1268,7 @@
     },
     "emergency": {
       "eyebrow": "Servicios de emergencia",
-      "title": "Reportar una emergencia",
-      "lead": "Envíe una alerta a la policía y a los servicios de emergencia. Su ubicación se comparte con los equipos de respuesta.",
-      "callFirst": "Si hay una vida en peligro, llame primero",
-      "prefilled": "Dirección de su búsqueda"
+      "title": "Reportar una emergencia"
     },
     "help": {
       "eyebrow": "Ayuda y soporte",

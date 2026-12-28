@@ -377,7 +377,7 @@ System creates emergency_incident record
   ├── Sets status = "reported"
   └── Stores reporter details (encrypted)
   ↓
-notify-emergency-operators edge function triggered
+Dispatcher told by announce_incident() (reports from the app or website)
   ├── Creates emergency_notifications for dispatchers
   ├── Sends priority and emergency type info
   └── Includes incident number for tracking

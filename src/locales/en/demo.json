@@ -513,73 +513,43 @@
       "title": "Emergency Call Linked to a Digital Address",
       "context": "Juan Pérez witnesses a traffic accident near Avenida de la Independencia in Malabo. He uses the emergency alert feature to report the incident with his precise location.",
       "objective": "Report an emergency with GPS coordinates linked to the address system",
-      "presenterNotes": "The emergency alert system captures precise GPS coordinates and automatically routes to the appropriate dispatcher based on location. The system auto-assigns to an available dispatcher in the geographic area. Citizens receive real-time updates on response progress.",
+      "presenterNotes": "The app works out the town from the position and gives the report to the dispatcher who covers it. The person sees the real status of the report, with no account needed.",
       "actors": {
         "reporter": { "role": "Citizen/Reporter", "name": "Juan Pérez" },
         "dispatcher": { "role": "Emergency Dispatcher", "name": "Auto-Assigned (Elena García)" }
       },
-      "modules": ["Citizen Dashboard", "Emergency Contacts", "Emergency Alert System"],
+      "modules": ["Emergency page", "Report progress"],
       "steps": {
         "1": {
-          "action": "Juan opens the app (already logged in as citizen)",
-          "screen": "UnifiedDashboard with citizen view",
-          "notes": "Explain quick access for emergencies."
+          "action": "Juan opens the app and taps \"Emergency\"",
+          "screen": "Emergency page: What is happening?",
+          "notes": "The three numbers to call are in view. No account is needed."
         },
         "2": {
-          "action": "He clicks \"Emergency Contacts\" in the navigation",
-          "screen": "EmergencyContacts component with Police and Emergency cards",
-          "notes": "Show the prominent emergency buttons."
+          "action": "He taps \"Accident\"",
+          "screen": "Buttons to call the ambulance (116) and the police (114)",
+          "notes": "Calling always comes first."
         },
         "3": {
-          "action": "Two options display: \"Police\" and \"Emergency Services\"",
-          "screen": "Emergency cards with phone call and location alert buttons",
-          "notes": "Note both direct call AND digital alert options."
+          "action": "He leaves \"I am here\" under Where is the emergency?",
+          "screen": "Position found, with its margin in metres",
+          "notes": "He can also choose his home or another place, by code, description or map."
         },
         "4": {
-          "action": "Juan clicks \"Send Location Alert\" on Police card",
-          "screen": "Dialog opens with geolocation request",
-          "notes": "Explain this triggers GPS location capture."
+          "action": "He taps \"Send report\"",
+          "screen": "Report received, with its number",
+          "notes": "The phone and description are optional."
         },
         "5": {
-          "action": "System requests location permission and captures coordinates",
-          "screen": "Loading indicator with \"Obtaining location...\" message",
-          "notes": "Show accuracy indicator (GPS precision)."
-        },
-        "6": {
-          "action": "Location captured: Lat 3.7523, Lng 8.7741 (± 5m accuracy)",
-          "screen": "Location confirmation with map preview",
-          "notes": "Point out the high accuracy for emergency response."
-        },
-        "7": {
-          "action": "Juan types message: \"Traffic accident, two vehicles, possible injuries\"",
-          "screen": "Textarea for emergency description",
-          "notes": "Explain free-text for situation description."
-        },
-        "8": {
-          "action": "He clicks \"Send Alert\" button",
-          "screen": "Confirmation dialog with warning about emergency use",
-          "notes": "Show the confirmation step to prevent accidental alerts."
-        },
-        "9": {
-          "action": "Alert sends successfully",
-          "screen": "Success screen with reference number",
-          "notes": "Note: Juan receives reference number for tracking."
-        },
-        "10": {
-          "action": "System automatically looks up nearest NAR address",
-          "screen": "Background process - links to UAC if nearby",
-          "notes": "Explain automatic address association."
-        },
-        "11": {
-          "action": "Juan sees notifications panel with status updates",
-          "screen": "ReporterNotifications component showing alert status",
-          "notes": "Demonstrate real-time status tracking for reporters."
+          "action": "He follows the report on the same page",
+          "screen": "Received, unit sent, on the way, at the scene",
+          "notes": "The page updates itself with what the dispatcher and the unit do."
         }
       },
       "outcomes": [
         "Emergency alert created with precise GPS coordinates",
         "Incident auto-assigned to available dispatcher in Malabo",
-        "Reporter has reference number and can track response",
+        "The person sees the number and real status of the report",
         "System linked alert to nearest verified address (UAC)"
       ]
     },
