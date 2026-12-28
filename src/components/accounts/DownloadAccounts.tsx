@@ -1,4 +1,4 @@
-// The list on screen as a file for Excel. It holds personal data that ConEG can
+// The list on screen as an Excel workbook. It holds personal data that ConEG can
 // no longer protect once saved, so it asks why, and the database records it.
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,15 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useUnifiedAuth } from '@/hooks/useUnifiedAuth';
 import { downloadAccounts, useRoleText, type AccountList } from '@/lib/staffAccounts';
 
-/** One cell. Excel must read names as text, never as a formula */
-const cell = (text: string) => `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
-/** In groups, so Excel does not turn the number into 2.4E+11 */
+/** In groups, easy to read and dial */
 const phoneText = (phone: string) => {
   const digits = phone.replace(/[^\d+]/g, '');
   const local = digits.replace(/^(\+|00)240/, '');
-  return local.length === 9 ? `(240) ${local.replace(/(\d{3})(?=\d)/g, '$1 ')}` : phone;
+  return local.length === 9 && !local.startsWith('+') ? `+240 ${local.replace(/(\d{3})(?=\d)/g, '$1 ')}` : phone;
 };
 
 interface Props { list: AccountList; name: string; count: number | null; onClose: () => void; onDone: () => void }
@@ -24,6 +23,7 @@ interface Props { list: AccountList; name: string; count: number | null; onClose
 export const DownloadAccounts = ({ list, name, count, onClose, onDone }: Props) => {
   const { t, i18n } = useTranslation('system');
   const { roleName, scopeText } = useRoleText();
+  const { user } = useUnifiedAuth();
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -33,16 +33,30 @@ export const DownloadAccounts = ({ list, name, count, onClose, onDone }: Props) 
     setBusy(true);
     setFailed(false);
     try {
+      // Everything the file needs before asking for the list, which is recorded
+      const { excelFile, loadLogo } = await import('@/lib/excelList');
+      const logo = await loadLogo();
       const people = await downloadAccounts(list, name, reason.trim());
-      const head = (['name', 'email', 'phone', 'role', 'area', 'since'] as const).map((c) => t(`accounts.fields.${c}`));
-      const rows = people.map((p) => [
-        p.name, p.email, phoneText(p.phone), p.roles.map((r) => roleName(r.role)).join(', ') || t('accounts.citizen'),
-        p.roles.map(scopeText).filter(Boolean).join(', '), p.since ? new Date(p.since).toLocaleDateString(i18n.language) : '',
-      ]);
-      const url = URL.createObjectURL(new Blob([`\uFEFF${[head, ...rows].map((r) => r.map(cell).join(';')).join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' }));
+      const now = new Date();
+      const file = excelFile({
+        title: name === t('accounts.areas.everyone') ? t('accounts.download.sheetTitle') : `${t('accounts.download.sheetTitle')}: ${name}`,
+        details: [
+          [t('accounts.download.people', { count: people.length }), t('accounts.download.madeOn', { date: now.toLocaleString(i18n.language, { dateStyle: 'long', timeStyle: 'short' }) }), user?.profile?.full_name || user?.email].filter(Boolean).join('  ·  '),
+          `${t('accounts.download.reasonShort')}: ${reason.trim().replace(/\s+/g, ' ')}`,
+        ],
+        notice: t('accounts.download.confidential'),
+        sheet: name,
+        columns: (['name', 'email', 'phone', 'role', 'area', 'since'] as const).map((c) => t(`accounts.fields.${c}`)),
+        rows: people.map((p) => [
+          p.name, p.email, phoneText(p.phone), p.roles.map((r) => roleName(r.role)).join(', ') || t('accounts.citizen'),
+          p.roles.map(scopeText).filter(Boolean).join(', '), p.since ? new Date(p.since) : null,
+        ]),
+        footer: t('accounts.download.page', { page: '&P', pages: '&N' }),
+      }, logo);
+      const url = URL.createObjectURL(file);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `coneg-${t('accounts.download.file')}-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.download = `coneg-${t('accounts.download.file')}-${new Date().toISOString().slice(0, 10)}.xlsx`;
       link.click();
       URL.revokeObjectURL(url);
       toast.success(t('accounts.download.done', { count: people.length }));

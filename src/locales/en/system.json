@@ -135,7 +135,12 @@
       "failed": "It could not be downloaded. Please try again.",
       "done_one": "Downloaded: {{count}} person.",
       "done_other": "Downloaded: {{count}} people.",
-      "file": "users"
+      "file": "users",
+      "sheetTitle": "ConEG users",
+      "madeOn": "Downloaded on {{date}}",
+      "reasonShort": "Reason",
+      "confidential": "Personal data: keep this file somewhere safe and delete it when you no longer need it.",
+      "page": "Page {{page}} of {{pages}}"
     }
   },
   "status": {

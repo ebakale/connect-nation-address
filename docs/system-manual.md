@@ -953,7 +953,7 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 - **Several at once**: a CSV with name, email, phone, role, area and password (empty: one is made). It is checked before anything is created.
 - **Same name**: names may repeat; each account has its own id and email. The list shows email and phone under every name, the confirmations include the email, and creating an account shows who already has that name (`accounts_with_name()`, migration `20270121120000`).
 - **Everyone** (system administrator only): the filters Citizens and All users list every account page by page (`list_accounts()`).
-- **Download list** (system administrator only): the chosen filter as a CSV with name, email, phone, roles, area and registration date; no identity documents, dates of birth or homes. `download_accounts()` asks for a reason and records each download in `account_downloads`, which nobody can change from the app.
+- **Download list** (system administrator only): the chosen filter as an Excel workbook with the ConEG logo (`src/lib/excelList.ts`), with name, email, phone, roles, area and registration date; no identity documents, dates of birth or homes. `download_accounts()` asks for a reason and records each download in `account_downloads`, which nobody can change from the app.
 
 #### System status
 **Location**: Administration → System status. Read from `system_status()` (administrators only, reads only; migration `20270119120000`).

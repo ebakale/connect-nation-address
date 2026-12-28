@@ -135,7 +135,12 @@
       "failed": "Le téléchargement a échoué. Réessayez.",
       "done_one": "Téléchargée : {{count}} personne.",
       "done_other": "Téléchargée : {{count}} personnes.",
-      "file": "utilisateurs"
+      "file": "utilisateurs",
+      "sheetTitle": "Utilisateurs de ConEG",
+      "madeOn": "Téléchargée le {{date}}",
+      "reasonShort": "Motif",
+      "confidential": "Données personnelles : gardez ce fichier en lieu sûr et supprimez-le quand vous n’en avez plus besoin.",
+      "page": "Page {{page}} sur {{pages}}"
     }
   },
   "status": {

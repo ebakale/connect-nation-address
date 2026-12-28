@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { unzipSync } from 'fflate';
+import * as XLSX from 'xlsx';
 import { expect, test, type Page } from '@playwright/test';
 import { signInAs } from './helpers/fakeSession';
 
@@ -192,13 +194,23 @@ test('the list is downloaded only with a reason', async ({ page }) => {
   await dialog.getByLabel('What do you need it for?').fill('Yearly review');
   const file = page.waitForEvent('download');
   await button.click();
-  const text = readFileSync((await (await file).path())!, 'utf8');
+  const saved = await file;
+  expect(saved.suggestedFilename()).toMatch(/^coneg-users-.*\.xlsx$/);
+  if (process.env.SHOT) await saved.saveAs(`${process.env.SHOT}/users.xlsx`);
+  const bytes = readFileSync((await saved.path())!);
   expect(writes).toEqual([{ method: 'RPC', path: 'download_accounts', body: { p_show: 'roles', p_roles: ['field_agent', 'verifier', 'registrar', 'ndaa_admin'], p_list: 'Registry', p_reason: 'Yearly review' } }]);
-  const lines = text.split('\r\n');
-  expect(lines[0]).toBe('\uFEFF"Full name";"Email";"Phone";"Role";"Area";"Registered on"');
-  // Never a formula, and the phone stays a phone
-  expect(lines[1]).toContain(`"'=Ana ""Nsue""";"ana@example.com";"(240) 222 000 111";"Verifier"`);
-  expect(lines[2]).toContain('"Marta Ela";"marta@example.com";"(240) 222 000 111";"Citizen"');
+  const book = XLSX.read(bytes, { cellDates: true });
+  expect(book.SheetNames).toEqual(['Registry']);
+  const lines = XLSX.utils.sheet_to_json<string[]>(book.Sheets.Registry, { header: 1, raw: false });
+  const head = lines.findIndex((l) => l[0] === 'Full name');
+  expect(lines[head]).toEqual(['Full name', 'Email', 'Phone', 'Role', 'Area', 'Registered on']);
+  expect(lines.slice(0, head).flat().join(' ')).toMatch(/ConEG users: Registry.*2 people.*Reason: Yearly review.*Personal data/);
+  // Text, never a formula, and the phone stays a phone
+  expect(lines[head + 1].slice(0, 4)).toEqual(['=Ana "Nsue"', 'ana@example.com', '+240 222 000 111', 'Verifier']);
+  expect(book.Sheets.Registry[`A${head + 2}`]?.f).toBeUndefined();
+  expect(lines[head + 2].slice(0, 4)).toEqual(['Marta Ela', 'marta@example.com', '+240 222 000 111', 'Citizen']);
+  // The logo travels inside the file
+  expect(Object.keys(unzipSync(bytes))).toContain('xl/media/logo.png');
 });
 
 test('a name already registered is shown, without stopping the account', async ({ page }) => {
