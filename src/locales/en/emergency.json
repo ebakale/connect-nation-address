@@ -1984,7 +1984,9 @@
     "send_one": "Send {{count}} unit",
     "send_other": "Send {{count}} units",
     "sent": "Sent: {{units}}",
-    "useRadio": "The app could not warn {{units}}. Call them by radio."
+    "useRadio": "The app could not warn {{units}}. Call them by radio.",
+    "noCrew": "No crew in ConEG: call by radio",
+    "noCrewSent": "{{units}} has nobody registered as crew in ConEG, so the app had no one to warn. Call by radio, and ask their supervisor to add the crew."
   },
   "unitSteps": {
     "title": "Units sent",

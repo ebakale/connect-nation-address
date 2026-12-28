@@ -1817,7 +1817,9 @@
     "send_one": "Envoyer {{count}} unité",
     "send_other": "Envoyer {{count}} unités",
     "sent": "Envoyé : {{units}}",
-    "useRadio": "L'application n'a pas pu prévenir {{units}}. Appelez-les par radio."
+    "useRadio": "L'application n'a pas pu prévenir {{units}}. Appelez-les par radio.",
+    "noCrew": "Aucun équipage dans ConEG : appelez par radio",
+    "noCrewSent": "{{units}} n'a personne d'enregistré comme équipage dans ConEG : l'application n'a pu prévenir personne. Appelez par radio et demandez à son superviseur d'ajouter l'équipage."
   },
   "unitSteps": {
     "title": "Unités envoyées",

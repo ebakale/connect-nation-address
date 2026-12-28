@@ -46,7 +46,8 @@ serve(async (req) => {
     const { data: crew, error: crewError } = officers.length
       ? await supabase.from('profiles').select('user_id, phone').in('user_id', officers)
       : { data: [], error: null };
-    if (crewError) throw crewError;
+    // Without the phones there is no SMS, but the notice in the app still goes
+    if (crewError) console.error('Error reading the crew:', crewError);
 
     const place = [incident.incident_uac, incident.incident_unit, incident.street, incident.city].filter(Boolean).join(', ');
     const type = TYPES[incident.emergency_type] ?? incident.emergency_type.replace(/_/g, ' ');
@@ -58,6 +59,7 @@ serve(async (req) => {
 
     // Each member is told in the app, and by SMS when they have a phone
     let recipients = 0;
+    let problem: string | undefined;
     if (officers.length) {
       const { error: noticeError } = await supabase.from('emergency_notifications').insert(officers.map((user_id: string) => ({
         user_id,
@@ -69,7 +71,10 @@ serve(async (req) => {
         read: false,
         metadata: { unit_code: unit.unit_code, unit_name: unit.unit_name, incident_number: incident.incident_number, emergency_type: incident.emergency_type },
       })));
-      if (noticeError) console.error('Error creating notifications:', noticeError);
+      if (noticeError) {
+        console.error('Error creating notifications:', noticeError);
+        problem = noticeError.message;
+      }
       else recipients = officers.length;
     }
     const phones = (crew ?? []).map((p: { phone: string | null }) => p.phone).filter(Boolean);
@@ -80,7 +85,7 @@ serve(async (req) => {
       if (smsError) console.error('Error queuing SMS:', smsError);
     }
 
-    // How many were told, not who or on which phone
+    // How many were told (and how many belong to the unit), not who or on which phone
     if (caller.userId) {
       const { error: logError } = await supabase.from('emergency_incident_logs').insert({
         incident_id: incident.id,
@@ -92,7 +97,7 @@ serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ success: true, recipients }),
+      JSON.stringify({ success: true, recipients, crew: officers.length, problem }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
 

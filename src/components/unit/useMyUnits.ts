@@ -10,6 +10,9 @@ export interface MyUnit {
   status: string;
   service: string | null;
   radio_frequency: string | null;
+  /** The town the unit works in */
+  coverage_city: string | null;
+  coverage_region: string | null;
   /** Whether the person leads it */
   isLead: boolean;
 }
@@ -20,7 +23,7 @@ export const useMyUnits = (userId: string | undefined) => useQuery({
   queryFn: async (): Promise<MyUnit[]> => {
     const { data, error } = await supabase
       .from('emergency_unit_members')
-      .select('is_lead, emergency_units(id, unit_code, unit_name, status, service, radio_frequency)')
+      .select('is_lead, emergency_units(id, unit_code, unit_name, status, service, radio_frequency, coverage_city, coverage_region)')
       .eq('officer_id', userId!)
       .order('is_lead', { ascending: false });
     if (error) throw error;

@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle, XCircle, Shield, Clock, Truck, AlertTriangle, ArrowUpCircle, Siren } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { sendBackupNow } from '@/lib/dispatchUnits';
+import { sendBackupNow, showNotWarned } from '@/lib/dispatchUnits';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from 'react-i18next';
@@ -92,9 +92,9 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     if (!unitToSend) return;
     setLoading(true);
     try {
-      const warned = await sendBackupNow(incidentId, unitToSend, t('backupApproval.reviewTitle'), t('backupApproval.reviewMessage', { unit: unitToSend }));
+      const notWarned = await sendBackupNow(incidentId, unitToSend, t('backupApproval.reviewTitle'), t('backupApproval.reviewMessage', { unit: unitToSend }));
       toast.success(t('backupApproval.sentNow', { unit: unitToSend }));
-      if (!warned) toast.warning(t('dispatchUnits.useRadio', { units: unitToSend }), { duration: 15_000 });
+      showNotWarned(notWarned, t);
       setSendDialogOpen(false);
       setUnitToSend('');
       onStatusChange?.();

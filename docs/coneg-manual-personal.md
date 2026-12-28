@@ -99,7 +99,7 @@ El centro de despacho es común a la policía, los bomberos y las ambulancias. E
 1. Abra el incidente desde Mi trabajo (los controles de despacho salen arriba) o desde «Qué hacer ahora». La lista ya está en orden: agente en peligro, sin unidad, refuerzos por enviar y en curso.
 2. Si el sistema muestra avisos parecidos cerca (mismo tipo, a menos de 500 m, en 30 minutos), compruebe si son la misma emergencia y fusione el duplicado en el principal.
 3. Revise las unidades marcadas: el sistema propone la unidad libre más cercana de cada servicio que hace falta. Si no hay ninguna libre, lo dice; pulse «Ver unidades de otras localidades».
-4. Pulse «Enviar». El equipo recibe el aviso y el incidente pasa a despachado. Si la aplicación no pudo avisar a una unidad, se lo dice: llámela por radio.
+4. Pulse «Enviar». El equipo recibe el aviso y el incidente pasa a despachado. Si la aplicación no pudo avisar a una unidad, se lo dice: llámela por radio. Las unidades sin equipo registrado llevan la nota «Sin equipo en ConEG»: su supervisor debe añadir a las personas en «Unidades y personal».
 
 Si aparece un error, lea el motivo bajo el mensaje.
 

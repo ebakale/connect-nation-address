@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import { serviceOf } from '@/lib/emergencyServices';
-import { distanceKm, sendUnits, unitsFor, type DispatchableUnit, type DispatchIncident } from '@/lib/dispatchUnits';
+import { distanceKm, sendUnits, showNotWarned, unitsFor, type DispatchableUnit, type DispatchIncident } from '@/lib/dispatchUnits';
 
 export const DispatchUnits = ({ incidentId, onSent }: { incidentId: string; onSent: () => void }) => {
   const { t } = useTranslation('emergency');
@@ -32,7 +32,7 @@ export const DispatchUnits = ({ incidentId, onSent }: { incidentId: string; onSe
           .select('id, emergency_type, status, city, location_latitude, location_longitude, assigned_units, backup_requested, backup_request_status, backup_service')
           .eq('id', incidentId).single(),
         supabase.from('emergency_units')
-          .select('id, unit_code, unit_name, unit_type, service, status, coverage_city, location_latitude, location_longitude'),
+          .select('id, unit_code, unit_name, unit_type, service, status, coverage_city, location_latitude, location_longitude, emergency_unit_members(officer_id)'),
       ]);
       if (!current) return;
       if (i.error || u.error) { setState('failed'); return; }
@@ -76,7 +76,7 @@ export const DispatchUnits = ({ incidentId, onSent }: { incidentId: string; onSe
     try {
       const notWarned = await sendUnits(incident.id, selected, user?.id);
       toast.success(t('dispatchUnits.sent', { units: selected.map((u) => u.unit_code).join(', ') }));
-      if (notWarned.length) toast.warning(t('dispatchUnits.useRadio', { units: notWarned.join(', ') }), { duration: 15_000 });
+      showNotWarned(notWarned, t);
       onSent();
       setAttempt((n) => n + 1);
     } catch (error) {
@@ -123,6 +123,9 @@ export const DispatchUnits = ({ incidentId, onSent }: { incidentId: string; onSe
                       km !== null && t('dispatchUnits.distance', { km: km < 10 ? km.toFixed(1) : Math.round(km) }),
                     ].filter(Boolean).join(' · ')}
                   </span>
+                  {unit.emergency_unit_members?.length === 0 && (
+                    <span className="block text-xs font-medium text-destructive">{t('dispatchUnits.noCrew')}</span>
+                  )}
                 </span>
                 {suggested.includes(unit.unit_code) && <Badge variant="secondary" className="shrink-0">{t('dispatchUnits.suggested')}</Badge>}
               </button>

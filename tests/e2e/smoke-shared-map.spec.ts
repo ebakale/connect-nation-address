@@ -71,6 +71,21 @@ test.describe('Smoke: shared map', () => {
     await expect(page).toHaveURL(/\/police\?tab=dispatch&incident=inc-1$/);
   });
 
+  test("a crew's map opens on their unit's town, not on the area of their own role", async ({ page, context }) => {
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: 3.752, longitude: 8.774 });
+    const tiles: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('tile.openstreetmap.org')) tiles.push(r.url()); });
+    await signInAs(page, ['police_operator'], {
+      emergency_unit_members: [{ is_lead: false, emergency_units: { id: 'unit-1', unit_code: 'AMB-1', unit_name: 'Ambulance 1', status: 'available', service: 'ambulance', coverage_city: 'Bata', coverage_region: 'Litoral' } }],
+    }, { scopes: { police_operator: [{ scope_type: 'city', scope_value: 'Malabo' }] } });
+    await page.goto('/map');
+    await expect.poll(() => tiles.length).toBeGreaterThan(0);
+    // Bata (1.863, 9.767) at zoom 13 is tile 4318/4053; Malabo is 4295/4010
+    const rows = tiles.map((u) => Number(u.match(/\/13\/\d+\/(\d+)/)?.[1]));
+    expect(Math.min(...rows)).toBeGreaterThan(4040);
+  });
+
   test('a postal clerk sees no emergency layers', async ({ page }) => {
     await signInAs(page, ['postal_clerk'], {
       user_roles: [clerkAndDispatcher[0]],

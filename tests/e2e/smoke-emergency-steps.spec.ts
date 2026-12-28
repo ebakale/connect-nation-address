@@ -53,7 +53,14 @@ test.describe('Smoke: emergency steps', () => {
     await signInAs(page, ['police_dispatcher'], { emergency_units: UNITS, emergency_incidents: [INCIDENT] }, DISPATCHER);
     const alerts = await answer(page, 'functions/v1/process-emergency-alert', { success: true, incidentId: 'inc-1', incidentNumber: 'INC-0001' });
     const actions = await answer(page, 'functions/v1/police-incident-actions', { success: true });
-    const notices = await answer(page, 'functions/v1/notify-unit-assignment', { success: true, recipients: 0 });
+    // F2 has nobody in it; the notice to A9's crew fails
+    const notices: string[] = [];
+    await page.route('**/functions/v1/notify-unit-assignment', async (route) => {
+      if (route.request().method() === 'OPTIONS') return route.fallback();
+      const { unitCode } = route.request().postDataJSON();
+      notices.push(unitCode);
+      await route.fulfill({ json: { success: true, recipients: 0, crew: unitCode === 'A9' ? 2 : 0 } });
+    });
     await page.goto('/police?tab=dispatch');
     await page.getByRole('button', { name: 'New call' }).click();
     const dialog = page.getByRole('dialog');
@@ -81,8 +88,9 @@ test.describe('Smoke: emergency steps', () => {
     await expect.poll(() => notices.length).toBe(2);
     const assign = actions.find((a) => a.action === 'assignUnits') as { data: { units: string[] } };
     expect([...assign.data.units].sort()).toEqual(['A9', 'F2']);
-    // Nobody got the notice: the dispatcher is told to use the radio
-    await expect(page.getByText(/Call them by radio/)).toBeVisible();
+    // Nobody got the notice: the dispatcher is told to use the radio, and why
+    await expect(page.getByText('The app could not warn A9. Call them by radio.')).toBeVisible();
+    await expect(page.getByText(/F2 has nobody registered as crew/)).toBeVisible();
   });
 
   test('a call saved without sending a unit is not lost', async ({ page }) => {

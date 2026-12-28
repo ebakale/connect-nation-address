@@ -55,7 +55,8 @@ Decided: police, fire brigade and ambulances share one dispatch centre (confirme
 - [x] **2. Build the roles.** Responder and supervisor per service, shared dispatcher, centre manager.
 - [x] **3. Adapt the screens, notices and manuals.** This includes the centre manager's own page (now, dispatchers, results, access), messages to dispatchers, calls and units step by step, and one page each for dispatchers, supervisors and field units, on the computer and the phone.
 - [x] **4. Put it live.** Done on 28 December 2026: the seven migrations (`20270108120000` to `20270114120000`) were checked in Supabase, the owner deployed the functions, and the app is published.
-- [ ] **Put the backup correction live**: run migrations `20270116120000` and `20270117120000`, deploy `process-backup-request`, then publish the app. Only supervisors who cover the place can decide, and region or national dispatchers are told too.
+- [x] **Put the backup correction live**: run migrations `20270116120000` and `20270117120000`, deploy `process-backup-request`, then publish the app. Only supervisors who cover the place can decide, and region or national dispatchers are told too.
+- [ ] **Put the crew warning correction live**: deploy `notify-unit-assignment`, then publish the app.
 - [ ] **Try it for real** with a test unit: a call, a unit sent, backup approved, a message, and the incident closed.
 - [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
 - [ ] **6. Train** the dispatchers and the new staff.

@@ -1989,7 +1989,9 @@
     "send_one": "Enviar {{count}} unidad",
     "send_other": "Enviar {{count}} unidades",
     "sent": "Enviado: {{units}}",
-    "useRadio": "La aplicación no pudo avisar a {{units}}. Llámeles por radio."
+    "useRadio": "La aplicación no pudo avisar a {{units}}. Llámeles por radio.",
+    "noCrew": "Sin equipo en ConEG: llame por radio",
+    "noCrewSent": "{{units}} no tiene a nadie registrado como equipo en ConEG, así que la app no pudo avisar a nadie. Llame por radio y pida a su supervisor que añada el equipo."
   },
   "unitSteps": {
     "title": "Unidades enviadas",

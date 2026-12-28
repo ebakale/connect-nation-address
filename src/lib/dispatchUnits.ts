@@ -1,5 +1,7 @@
 // Sending units to an incident: assigns them, warns their crews, and makes the
 // incident the sender's. Which units to suggest is decided here too.
+import type { TFunction } from 'i18next';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { functionErrorMessage } from '@/lib/functionError';
 import { serviceOf, servicesFor, sortUnitsFor, type EmergencyService } from '@/lib/emergencyServices';
@@ -15,6 +17,8 @@ export interface DispatchableUnit {
   coverage_city: string | null;
   location_latitude: number | null;
   location_longitude: number | null;
+  /** Who is in it, when it was read: an empty list has nobody to warn */
+  emergency_unit_members?: { officer_id: string }[] | null;
 }
 
 export interface DispatchIncident {
@@ -76,10 +80,41 @@ export const unitsFor = (incident: DispatchIncident, units: DispatchableUnit[], 
   return { choices, suggested, missing };
 };
 
-/** Sends the units. Returns the codes of those whose crew could not be warned in the app: call them by radio. */
+/** A unit that was sent but whose crew heard nothing in the app: call them by radio */
+export interface NotWarned {
+  unitCode: string;
+  /** 'noCrew': nobody belongs to the unit in ConEG; 'failed': the notice could not be sent */
+  reason: 'noCrew' | 'failed';
+  detail?: string;
+}
+
+const warnCrew = async (incidentId: string, unitCode: string): Promise<NotWarned | null> => {
+  const { data, error } = await supabase.functions.invoke('notify-unit-assignment', { body: { incidentId, unitCode } });
+  if (error) {
+    const detail = (await functionErrorMessage(error)) ?? undefined;
+    console.error('Crew not warned:', unitCode, detail ?? error);
+    return { unitCode, reason: 'failed', detail };
+  }
+  if (data?.recipients !== 0) return null;
+  return data.crew > 0 ? { unitCode, reason: 'failed', detail: data.problem } : { unitCode, reason: 'noCrew' };
+};
+
+/** Tells the dispatcher which crews to call, and why the app did not reach them */
+export const showNotWarned = (list: NotWarned[], t: TFunction) => {
+  for (const reason of ['noCrew', 'failed'] as const) {
+    const some = list.filter((n) => n.reason === reason);
+    if (some.length === 0) continue;
+    const detail = [...new Set(some.map((n) => n.detail).filter(Boolean))].join(' · ');
+    toast.warning(t(reason === 'noCrew' ? 'emergency:dispatchUnits.noCrewSent' : 'emergency:dispatchUnits.useRadio', { units: some.map((n) => n.unitCode).join(', ') }), {
+      duration: 15_000, description: detail || undefined,
+    });
+  }
+};
+
+/** Sends the units. Returns those whose crew could not be warned in the app. */
 export const sendUnits = async (
   incidentId: string, units: Pick<DispatchableUnit, 'unit_code' | 'unit_name'>[], senderId: string | undefined,
-): Promise<string[]> => {
+): Promise<NotWarned[]> => {
   // Read again: someone else may have sent a unit meanwhile
   const { data: now, error: readError } = await supabase
     .from('emergency_incidents').select('assigned_units, status').eq('id', incidentId).single();
@@ -107,19 +142,14 @@ export const sendUnits = async (
     }).eq('id', incidentId);
     if (ownerError) console.error('The incident was not assigned to its sender:', ownerError);
   }
-  const warned = await Promise.all(codes.map(async (unitCode) => {
-    const { data, error: noticeError } = await supabase.functions.invoke('notify-unit-assignment', { body: { incidentId, unitCode } });
-    if (noticeError) console.error('Crew not warned:', unitCode, noticeError);
-    return !noticeError && data?.recipients !== 0;
-  }));
-  return codes.filter((_, i) => !warned[i]);
+  const results = await Promise.all(codes.map((unitCode) => warnCrew(incidentId, unitCode)));
+  return results.filter((r): r is NotWarned => r !== null);
 };
 
-/** Lives at risk: a unit of the service asked for backup leaves at once, and its supervisor reviews it later. Returns whether its crew was warned. */
-export const sendBackupNow = async (incidentId: string, unitCode: string, title: string, message: string): Promise<boolean> => {
+/** Lives at risk: a unit of the service asked for backup leaves at once, and its supervisor reviews it later. Returns it when its crew could not be warned. */
+export const sendBackupNow = async (incidentId: string, unitCode: string, title: string, message: string): Promise<NotWarned[]> => {
   const { error } = await supabase.rpc('send_backup_now', { p_incident: incidentId, p_unit_code: unitCode, p_title: title, p_message: message });
   if (error) throw error;
-  const { data, error: noticeError } = await supabase.functions.invoke('notify-unit-assignment', { body: { incidentId, unitCode } });
-  if (noticeError) console.error('Crew not warned:', unitCode, noticeError);
-  return !noticeError && data?.recipients !== 0;
+  const notWarned = await warnCrew(incidentId, unitCode);
+  return notWarned ? [notWarned] : [];
 };

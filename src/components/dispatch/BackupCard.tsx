@@ -6,7 +6,7 @@ import { Siren } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { backupToSend, sendBackupNow, unitsFor, type DispatchableUnit, type DispatchIncident } from '@/lib/dispatchUnits';
+import { backupToSend, sendBackupNow, showNotWarned, unitsFor, type DispatchableUnit, type DispatchIncident } from '@/lib/dispatchUnits';
 import { serviceOf } from '@/lib/emergencyServices';
 import { minutesSince } from '@/components/centre/useCentre';
 
@@ -48,7 +48,7 @@ export const BackupCard = ({ incident, unitNames, onChanged }: BackupCardProps) 
   const choose = async () => {
     const { data, error } = await supabase
       .from('emergency_units')
-      .select('id, unit_code, unit_name, unit_type, service, status, coverage_city, location_latitude, location_longitude');
+      .select('id, unit_code, unit_name, unit_type, service, status, coverage_city, location_latitude, location_longitude, emergency_unit_members(officer_id)');
     if (error) { console.error('Units not read:', error); toast.error(t('dispatchUnits.loadFailed')); return; }
     // The nearest first, wherever they are: this cannot wait
     setUnits(unitsFor(incident, data ?? [], true).choices.filter((u) => serviceOf(u) === service));
@@ -56,9 +56,9 @@ export const BackupCard = ({ incident, unitNames, onChanged }: BackupCardProps) 
   const send = async (unit: DispatchableUnit) => {
     setSending(true);
     try {
-      const warned = await sendBackupNow(incident.id, unit.unit_code, t('backupApproval.reviewTitle'), t('backupApproval.reviewMessage', { unit: unit.unit_code }));
+      const notWarned = await sendBackupNow(incident.id, unit.unit_code, t('backupApproval.reviewTitle'), t('backupApproval.reviewMessage', { unit: unit.unit_code }));
       toast.success(t('backupApproval.sentNow', { unit: unit.unit_code }));
-      if (!warned) toast.warning(t('dispatchUnits.useRadio', { units: unit.unit_code }), { duration: 15_000 });
+      showNotWarned(notWarned, t);
       setUnits(null);
     } catch (error) {
       console.error('Backup not sent:', error);
@@ -85,7 +85,7 @@ export const BackupCard = ({ incident, unitNames, onChanged }: BackupCardProps) 
           <p className="text-sm font-medium">{units.length ? t('supervisorPage.passTo') : t('supervisorPage.nobodyFree')}</p>
           {units.map((u) => (
             <Button key={u.id} variant="outline" className="h-12 w-full justify-start whitespace-normal" disabled={sending} onClick={() => void send(u)}>
-              {[u.unit_code, u.unit_name, u.coverage_city].filter(Boolean).join(' · ')}
+              {[u.unit_code, u.unit_name, u.coverage_city, u.emergency_unit_members?.length === 0 && t('dispatchUnits.noCrew')].filter(Boolean).join(' · ')}
             </Button>
           ))}
           <Button variant="ghost" className="w-full" onClick={() => setUnits(null)}>{t('supervisorPage.back')}</Button>
