@@ -592,11 +592,11 @@
         "dispatcher": { "role": "Police Dispatcher", "name": "Elena García" },
         "unit": { "role": "Field Unit", "name": "Patrol Unit Alpha-7" }
       },
-      "modules": ["PoliceDashboard", "IncidentList", "DispatcherCommunications", "Unit Assignment"],
+      "modules": ["PoliceDashboard", "IncidentList", "Messages with units", "Unit Assignment"],
       "steps": {
         "1": {
           "action": "Elena is logged in at police command center",
-          "screen": "PoliceDashboard with \"Command Center\" tab active",
+          "screen": "Dispatcher's page: “What to do now”, map and free units",
           "notes": "Show the dispatcher-specific interface."
         },
         "2": {
@@ -605,9 +605,9 @@
           "notes": "Demonstrate audio alerts - different tones for priority levels."
         },
         "3": {
-          "action": "New incident appears in incident list with \"PENDING\" status",
-          "screen": "IncidentList with new card highlighted in amber",
-          "notes": "Point out the priority badge (Critical/High/Standard)."
+          "action": "New incident appears in “What to do now”, under “Without a unit”",
+          "screen": "The list is in order: the most urgent and longest waiting first",
+          "notes": "Point out the priority (P1 is the most urgent) and the minutes waited."
         },
         "4": {
           "action": "Incident shows: Traffic Accident, Priority 2 (High)",
@@ -616,11 +616,11 @@
         },
         "5": {
           "action": "Elena clicks the incident to view full details",
-          "screen": "IncidentDetailDialog opens with tabs",
+          "screen": "The incident opens on the right",
           "notes": "Show comprehensive incident information."
         },
         "6": {
-          "action": "She reviews the Map tab showing exact incident location",
+          "action": "She looks at the map, which is always in view",
           "screen": "IncidentMap with incident marker and nearby units",
           "notes": "Point out unit positions on map for proximity assignment."
         },
@@ -630,34 +630,34 @@
           "notes": "Explain real-time unit status from GPS tracking."
         },
         "8": {
-          "action": "She clicks \"Assign Units\" button",
-          "screen": "Assignment dialog with available units checkbox list",
+          "action": "In the incident, the recommended units are already ticked",
+          "screen": "“Send units”, at the top of the incident",
           "notes": "Show unit selection interface."
         },
         "9": {
-          "action": "Elena selects \"Alpha-7\" and adds dispatch note",
-          "screen": "Assignment form with notes textarea",
-          "notes": "Note dispatcher can add context for field units."
+          "action": "Elena checks that “Alpha-7” is ticked",
+          "screen": "List of free units, nearest first",
+          "notes": "The system suggests and the dispatcher decides."
         },
         "10": {
-          "action": "She clicks \"Dispatch\"",
+          "action": "She presses “Send 1 unit”",
           "screen": "System sends assignment, updates incident status",
           "notes": "Show status change to \"DISPATCHED\"."
         },
         "11": {
-          "action": "Elena opens \"Communications\" tab (Inbox/Sent/History)",
-          "screen": "DispatcherCommunications with threaded messages",
-          "notes": "Demonstrate the three-tab communication structure."
+          "action": "Elena presses “Messages”",
+          "screen": "Messages panel with the units of her city",
+          "notes": "A number on the button shows the unread messages."
         },
         "12": {
-          "action": "She sends quick message using radio code \"10-23 En Route\"",
-          "screen": "Quick radio code buttons below compose area",
-          "notes": "Show how radio codes speed up communication."
+          "action": "She chooses “Alpha-7”, writes “Road closed from the north” and sends it",
+          "screen": "One box: to whom and what",
+          "notes": "She can also write to all units on duty at once."
         },
         "13": {
-          "action": "Message appears in Sent tab with timestamp",
-          "screen": "Sent messages list with delivery confirmation",
-          "notes": "Point out the message threading by unit."
+          "action": "The message appears in the list with its time",
+          "screen": "List of messages; it says which ones the unit has read",
+          "notes": "The unit also gets a notice."
         }
       },
       "outcomes": [
@@ -787,8 +787,8 @@
           "notes": "Point out real-time data from database."
         },
         "3": {
-          "action": "She clicks \"Units Overview\" to see all unit status",
-          "screen": "UnitsOverview component with unit cards and status",
+          "action": "She looks at her units to see the status of each",
+          "screen": "Supervisor's page with her units and their status",
           "notes": "Show unit distribution across statuses."
         },
         "4": {

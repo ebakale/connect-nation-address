@@ -12,12 +12,19 @@ import { UnitSteps } from '@/components/UnitSteps';
 import { IncidentActionButtons } from './incident-detail-dialog/IncidentActionButtons';
 import { TimelineCard } from './incident-detail-dialog/TimelineCard';
 import { ActivityLogCard } from './incident-detail-dialog/ActivityLogCard';
+import { BackupCard } from '@/components/dispatch/BackupCard';
+import { DispatcherView } from './incident-detail-dialog/DispatcherView';
 import { cn } from '@/lib/utils';
 
 // Incident details for emergency staff. State and actions live in useIncidentDetailDialog; each card is its own file in ./incident-detail-dialog.
 const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
   const view = useIncidentDetailDialog(props);
   const { incident, setEvidenceRefresh, setShowEvidenceCapture, showEvidenceCapture } = view;
+
+  // People who only dispatch get their own order; those with other roles too keep all their tools
+  if (view.isPoliceDispatcher && !view.isPoliceOperator && !view.isPoliceSupervisor && !view.isAdmin && !view.isResolved) {
+    return <DispatcherView view={view} onUpdate={props.onUpdate} />;
+  }
 
   return (
     <div className="space-y-6">
@@ -32,6 +39,7 @@ const IncidentDetailDialog = (props: IncidentDetailDialogProps) => {
           onChanged={() => { void view.loadIncidentLogs(); props.onUpdate?.(); }}
         />
       )}
+      {view.canAssignUnits && <BackupCard incident={incident} unitNames={view.unitNames} onChanged={() => props.onUpdate?.()} />}
       {/* Opened from My work to dispatch: the dispatch controls first */}
       {props.focusAction === 'dispatch' && view.canAssignUnits && (
         <div data-testid="incident-focus-action" className="rounded-lg border border-primary/40 bg-primary/5 p-3">

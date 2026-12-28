@@ -43,6 +43,12 @@ export interface EmergencyIncident {
   region?: string | null;
   country?: string | null;
   building?: string;
+  // Backup asked for at this incident
+  backup_requested?: boolean | null;
+  backup_request_status?: string | null;
+  backup_service?: string | null;
+  backup_requested_at?: string | null;
+  backup_requesting_unit?: string | null;
 }
 
 export interface DecryptedIncident {

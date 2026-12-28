@@ -43,7 +43,6 @@ export const usePoliceDashboard = () => {
   const activeTab = (requestedTab && LEGACY_SUPERVISOR_TABS.includes(requestedTab) ? 'supervision' : requestedTab) || defaultTab;
   const setActiveTab = useCallback((tab: string) => setSearchParams({ tab }), [setSearchParams]);
   const [showMap, setShowMap] = useState(false);
-  const [showUnitsOverview, setShowUnitsOverview] = useState(false);
   const [incidents, setIncidents] = useState<EmergencyIncident[]>([]);
   const [resolvedIncidents, setResolvedIncidents] = useState<EmergencyIncident[]>([]);
   const [areaIncidents, setAreaIncidents] = useState<EmergencyIncident[]>([]);
@@ -610,8 +609,7 @@ export const usePoliceDashboard = () => {
     setActiveTab,
     showMap,
     setShowMap,
-    showUnitsOverview,
-    setShowUnitsOverview,
+    dispatchCities,
     incidents,
     setIncidents,
     resolvedIncidents,

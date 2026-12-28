@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Tabs } from '@/components/ui/tabs';
 import { Shield, LogOut } from 'lucide-react';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
-import { UnitsOverview } from '@/components/UnitsOverview';
 import { StaffLayout } from '@/components/staff/StaffLayout';
 import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { usePoliceDashboard } from './police-dashboard/usePoliceDashboard';
@@ -23,10 +22,8 @@ const PoliceDashboard = () => {
     loading,
     setShortcutsOpen,
     setShowUnitLeadDashboard,
-    setShowUnitsOverview,
     shortcutsOpen,
     showUnitLeadDashboard,
-    showUnitsOverview,
     signOut,
     t,
   } = police;
@@ -72,26 +69,20 @@ const PoliceDashboard = () => {
   return (
     <StaffLayout title={current ? t(current.label) : t('policeCommandCenter')} activeItemId={current?.id}>
       <div className="mx-auto max-w-7xl">
-        {showUnitsOverview ? (
-          <UnitsOverview onClose={() => setShowUnitsOverview(false)} />
-        ) : (
-          <>
-            {showUnitLeadDashboard && tab === 'field' && (
-              <div className="mb-4 flex justify-start">
-                <Button variant="outline" onClick={() => setShowUnitLeadDashboard(false)}>
-                  {t('returnToFieldOperations')}
-                </Button>
-              </div>
-            )}
-
-            <Tabs value={tab} className="space-y-3">
-              <FieldOperationsTab police={police} />
-              <DispatchTab police={police} />
-              <CentreTab police={police} />
-              <SupervisionTab police={police} />
-            </Tabs>
-          </>
+        {showUnitLeadDashboard && tab === 'field' && (
+          <div className="mb-4 flex justify-start">
+            <Button variant="outline" onClick={() => setShowUnitLeadDashboard(false)}>
+              {t('returnToFieldOperations')}
+            </Button>
+          </div>
         )}
+
+        <Tabs value={tab} className="space-y-3">
+          <FieldOperationsTab police={police} />
+          <DispatchTab police={police} />
+          <CentreTab police={police} />
+          <SupervisionTab police={police} />
+        </Tabs>
       </div>
       <KeyboardShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </StaffLayout>

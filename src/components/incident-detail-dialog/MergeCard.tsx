@@ -26,7 +26,14 @@ interface PendingMerge {
 const time = (iso: string) => new Date(iso).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
 const OPEN = (status: string) => status !== 'resolved' && status !== 'closed';
 
-export const MergeCard = ({ incident, onChanged }: { incident: EmergencyIncident; onChanged?: () => void }) => {
+interface MergeCardProps {
+  incident: EmergencyIncident;
+  onChanged?: () => void;
+  /** Only when there are reports to compare or already merged, or only when there are none */
+  when?: 'found' | 'notFound';
+}
+
+export const MergeCard = ({ incident, onChanged, when }: MergeCardProps) => {
   const { t } = useTranslation('emergency');
   const merges = useIncidentMerges(incident);
   const { canMerge, mergedInto, mergedReports, suggestions } = merges;
@@ -41,6 +48,8 @@ export const MergeCard = ({ incident, onChanged }: { incident: EmergencyIncident
   const self = { id: incident.id, number: incident.incident_number };
   const showFind = canMerge && isOpen;
   if (!merges.loaded) return null;
+  const found = !!mergedInto || mergedReports.length > 0 || suggestions.length > 0;
+  if (when && found !== (when === 'found')) return null;
   if (!mergedInto && mergedReports.length === 0 && suggestions.length === 0 && !showFind) return null;
 
   const fail = (err: unknown) =>

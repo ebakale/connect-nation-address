@@ -592,11 +592,11 @@
         "dispatcher": { "role": "Répartiteur de Police", "name": "Elena García" },
         "unit": { "role": "Unité de Terrain", "name": "Unité de Patrouille Alpha-7" }
       },
-      "modules": ["PoliceDashboard", "Liste des Incidents", "Communications du Répartiteur", "Affectation d'Unités"],
+      "modules": ["PoliceDashboard", "Liste des Incidents", "Messages avec les unités", "Affectation d'Unités"],
       "steps": {
         "1": {
           "action": "Elena est connectée au centre de commandement de la police",
-          "screen": "PoliceDashboard avec l'onglet \"Centre de Commandement\" actif",
+          "screen": "Page du répartiteur : « À faire maintenant », carte et unités libres",
           "notes": "Montrez l'interface spécifique au répartiteur."
         },
         "2": {
@@ -605,9 +605,9 @@
           "notes": "Démontrez les alertes audio - différentes tonalités pour les niveaux de priorité."
         },
         "3": {
-          "action": "Un nouvel incident apparaît dans la liste des incidents avec le statut \"EN ATTENTE\"",
-          "screen": "Liste des incidents avec nouvelle carte surlignée en ambre",
-          "notes": "Soulignez le badge de priorité (Critique/Haute/Standard)."
+          "action": "Un nouvel incident apparaît dans « À faire maintenant », sous « Sans unité »",
+          "screen": "La liste est en ordre : le plus urgent et celui qui attend le plus d'abord",
+          "notes": "Montrez la priorité (P1 est la plus urgente) et les minutes d'attente."
         },
         "4": {
           "action": "L'incident affiche: Accident de la Route, Priorité 2 (Haute)",
@@ -616,11 +616,11 @@
         },
         "5": {
           "action": "Elena clique sur l'incident pour voir les détails complets",
-          "screen": "IncidentDetailDialog s'ouvre avec des onglets",
+          "screen": "La fiche de l'incident s'ouvre à droite",
           "notes": "Montrez les informations complètes de l'incident."
         },
         "6": {
-          "action": "Elle consulte l'onglet Carte montrant l'emplacement exact de l'incident",
+          "action": "Elle regarde la carte, toujours visible",
           "screen": "IncidentMap avec marqueur d'incident et unités à proximité",
           "notes": "Soulignez les positions des unités sur la carte pour l'affectation par proximité."
         },
@@ -630,34 +630,34 @@
           "notes": "Expliquez le statut des unités en temps réel depuis le suivi GPS."
         },
         "8": {
-          "action": "Elle clique sur le bouton \"Assigner Unités\"",
-          "screen": "Dialogue d'affectation avec liste de cases à cocher des unités disponibles",
+          "action": "Dans la fiche, les unités recommandées sont déjà cochées",
+          "screen": "« Envoyer des unités », en haut de la fiche",
           "notes": "Montrez l'interface de sélection des unités."
         },
         "9": {
-          "action": "Elena sélectionne \"Alpha-7\" et ajoute une note de répartition",
-          "screen": "Formulaire d'affectation avec zone de texte pour notes",
-          "notes": "Notez que le répartiteur peut ajouter du contexte pour les unités de terrain."
+          "action": "Elena vérifie que « Alpha-7 » est cochée",
+          "screen": "Liste des unités libres, la plus proche d'abord",
+          "notes": "Le système propose et la répartitrice décide."
         },
         "10": {
-          "action": "Elle clique sur \"Répartir\"",
+          "action": "Elle appuie sur « Envoyer 1 unité »",
           "screen": "Le système envoie l'affectation, met à jour le statut de l'incident",
           "notes": "Montrez le changement de statut à \"RÉPARTI\"."
         },
         "11": {
-          "action": "Elena ouvre l'onglet \"Communications\" (Boîte de réception/Envoyés/Historique)",
-          "screen": "Communications du Répartiteur avec messages en fils",
-          "notes": "Démontrez la structure de communication à trois onglets."
+          "action": "Elena appuie sur « Messages »",
+          "screen": "Panneau des messages avec les unités de sa ville",
+          "notes": "Un nombre sur le bouton indique les messages non lus."
         },
         "12": {
-          "action": "Elle envoie un message rapide en utilisant le code radio \"10-23 En Route\"",
-          "screen": "Boutons rapides de code radio sous la zone de composition",
-          "notes": "Montrez comment les codes radio accélèrent la communication."
+          "action": "Elle choisit « Alpha-7 », écrit « Route coupée au nord » et envoie",
+          "screen": "Un seul cadre : à qui et quoi",
+          "notes": "Elle peut aussi écrire à toutes les unités en service."
         },
         "13": {
-          "action": "Le message apparaît dans l'onglet Envoyés avec horodatage",
-          "screen": "Liste des messages envoyés avec confirmation de livraison",
-          "notes": "Soulignez le regroupement des messages par unité."
+          "action": "Le message apparaît dans la liste avec son heure",
+          "screen": "Liste des messages ; elle dit lesquels l'unité a lus",
+          "notes": "L'unité reçoit aussi un avis."
         }
       },
       "outcomes": [
@@ -787,8 +787,8 @@
           "notes": "Soulignez les données en temps réel de la base de données."
         },
         "3": {
-          "action": "Elle clique sur \"Aperçu des Unités\" pour voir le statut de toutes les unités",
-          "screen": "Composant UnitsOverview avec cartes d'unités et statuts",
+          "action": "Elle regarde ses unités pour voir le statut de chacune",
+          "screen": "Page du superviseur avec ses unités et leur statut",
           "notes": "Montrez la distribution des unités par statuts."
         },
         "4": {

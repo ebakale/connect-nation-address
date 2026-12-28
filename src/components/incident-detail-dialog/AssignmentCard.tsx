@@ -12,7 +12,43 @@ import { serviceOf, servicesFor, sortUnitsFor } from '@/lib/emergencyServices';
 // Notes of one's own service, and those shared with everyone attending
 const FIELD_NOTES = ['field_note_added', 'shared_note_added'];
 
-export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) => {
+/** What the crews wrote */
+export const FieldNotes = ({ view }: { view: IncidentDetailDialogContext }) => {
+  const { logs, t, userNames } = view;
+  return (
+    <div>
+      <label className="text-sm font-medium text-muted-foreground">{t('incidentDetails.fieldNotes')}</label>
+      <div className="mt-1 space-y-2 max-h-48 overflow-y-auto">
+        {logs.filter(log => FIELD_NOTES.includes(log.action)).length > 0 ? (
+          logs
+            .filter(log => FIELD_NOTES.includes(log.action))
+            .map((log, index) => (
+              <div key={log.id || index} className="p-3 bg-primary/5 border border-primary/20 rounded">
+                <div className="flex justify-between items-start mb-1">
+                  <span className="text-xs text-primary font-medium">
+                    {userNames[log.user_id] || t('incidentDetails.unknownOfficer')}
+                    {' · '}{t(log.action === 'shared_note_added' ? 'responseServices.sharedNote' : 'responseServices.privateNote')}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {new Date(log.timestamp).toLocaleString()}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-800">
+                  {log.details?.notes || log.details?.message || t('incidentDetails.noNoteContent')}
+                </p>
+              </div>
+            ))
+        ) : (
+          <p className="mt-1 p-3 bg-muted rounded text-sm text-muted-foreground">
+            {t('incidentDetails.noFieldNotesAvailable')}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const AssignmentCard = ({ view, fieldNotes = true }: { view: IncidentDetailDialogContext; fieldNotes?: boolean }) => {
   const {
     addUnit,
     availableOperators,
@@ -25,7 +61,6 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
     incident,
     isEditing,
     isPoliceDispatcher,
-    logs,
     newUnit,
     reassignDispatcher,
     removeUnit,
@@ -34,7 +69,6 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
     setNewUnit,
     t,
     unitNames,
-    userNames,
   } = view;
   // Fire units for fires, ambulances for medical calls: the services this emergency calls for come first
   const suggested = servicesFor(incident.emergency_type);
@@ -198,36 +232,7 @@ export const AssignmentCard = ({ view }: { view: IncidentDetailDialogContext }) 
           )}
         </div>
 
-        {/* Field Notes Section */}
-        <div>
-          <label className="text-sm font-medium text-muted-foreground">{t('incidentDetails.fieldNotes')}</label>
-          <div className="mt-1 space-y-2 max-h-48 overflow-y-auto">
-            {logs.filter(log => FIELD_NOTES.includes(log.action)).length > 0 ? (
-              logs
-                .filter(log => FIELD_NOTES.includes(log.action))
-                .map((log, index) => (
-                  <div key={log.id || index} className="p-3 bg-primary/5 border border-primary/20 rounded">
-                    <div className="flex justify-between items-start mb-1">
-                      <span className="text-xs text-primary font-medium">
-                        {userNames[log.user_id] || t('incidentDetails.unknownOfficer')}
-                        {' · '}{t(log.action === 'shared_note_added' ? 'responseServices.sharedNote' : 'responseServices.privateNote')}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {new Date(log.timestamp).toLocaleString()}
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-800">
-                      {log.details?.notes || log.details?.message || t('incidentDetails.noNoteContent')}
-                    </p>
-                  </div>
-                ))
-            ) : (
-              <p className="mt-1 p-3 bg-muted rounded text-sm text-muted-foreground">
-                {t('incidentDetails.noFieldNotesAvailable')}
-              </p>
-            )}
-          </div>
-        </div>
+        {fieldNotes && <FieldNotes view={view} />}
       </CardContent>
     </Card>
   );

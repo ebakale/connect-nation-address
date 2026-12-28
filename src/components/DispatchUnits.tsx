@@ -29,7 +29,7 @@ export const DispatchUnits = ({ incidentId, onSent }: { incidentId: string; onSe
     void (async () => {
       const [i, u] = await Promise.all([
         supabase.from('emergency_incidents')
-          .select('id, emergency_type, status, city, location_latitude, location_longitude, assigned_units')
+          .select('id, emergency_type, status, city, location_latitude, location_longitude, assigned_units, backup_requested, backup_request_status, backup_service')
           .eq('id', incidentId).single(),
         supabase.from('emergency_units')
           .select('id, unit_code, unit_name, unit_type, service, status, coverage_city, location_latitude, location_longitude'),

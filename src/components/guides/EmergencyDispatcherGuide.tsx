@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Radio, AlertTriangle, Users, ImageIcon, Navigation, PhoneIncoming, Flame, Copy } from "lucide-react";
+import { Radio, AlertTriangle, Users, Navigation, PhoneIncoming, Flame, Copy } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export function EmergencyDispatcherGuide() {
@@ -45,7 +45,6 @@ export function EmergencyDispatcherGuide() {
             <li><strong>{t('guides.emergencyDispatcher.navigateButton')}</strong>{' '}{t('guides.emergencyDispatcher.opensMapAppForField')}</li>
             <li><strong>{t('guides.emergencyDispatcher.reporterInfo')}</strong>{' '}{t('guides.emergencyDispatcher.contactDetailsEncrypted')}</li>
             <li><strong>{t('guides.emergencyDispatcher.fieldNotes')}</strong>{' '}{t('guides.emergencyDispatcher.updatesFromRespondingOfficers')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.evidenceTab')}</strong>{' '}{t('guides.emergencyDispatcher.photosCapturedByFieldOfficers')}</li>
           </ul>
         </div>
       </Card>
@@ -77,7 +76,6 @@ export function EmergencyDispatcherGuide() {
             <li>{t('guides.emergencyDispatcher.viewAvailableUnitsByLocation')}</li>
             <li>{t('guides.emergencyDispatcher.dispatchUnitsToIncidents')}</li>
             <li>{t('guides.emergencyDispatcher.sendMessagesToUnits')}</li>
-            <li>{t('guides.emergencyDispatcher.requestBackupWhenNeeded')}</li>
             <li>{t('guides.emergencyDispatcher.monitorUnitStatusInReal')}</li>
           </ul>
 
@@ -90,7 +88,7 @@ export function EmergencyDispatcherGuide() {
         </div>
       </Card>
 
-      {/* Backup Request Management - UPDATED for Tiered Approval */}
+      {/* Backup */}
       <Card className="p-6 border-amber-500/30">
         <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-amber-500" />
@@ -108,77 +106,14 @@ export function EmergencyDispatcherGuide() {
             </ul>
           </div>
 
-          <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-lg">
-            <h3 className="font-semibold text-amber-700 mb-2">{t('guides.emergencyDispatcher.dispatcherCapabilities')}</h3>
-            <p className="text-sm mb-2">{t('guides.emergencyDispatcher.asADispatcherYouCan')}</p>
-            <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
-              <li><strong>{t('guides.emergencyDispatcher.acknowledgeReceipt')}</strong>{' '}{t('guides.emergencyDispatcher.confirmYouVeReceivedThe')}</li>
-              <li><strong>{t('guides.emergencyDispatcher.markEnRoute')}</strong>{' '}{t('guides.emergencyDispatcher.indicateBackupUnitIsResponding')}</li>
-              <li><strong>{t('guides.emergencyDispatcher.markOnScene')}</strong>{' '}{t('guides.emergencyDispatcher.confirmBackupHasArrived')}</li>
-              <li><strong>{t('guides.emergencyDispatcher.escalateToSupervisor')}</strong>{' '}{t('guides.emergencyDispatcher.sendForApprovalWhenNeeded')}</li>
-            </ul>
-            <p className="text-sm mt-3 text-amber-700"><strong>{t('guides.emergencyDispatcher.note')}</strong>{' '}{t('guides.emergencyDispatcher.approvalAndDenialOfBackup')}</p>
-          </div>
-
-          <h3 className="font-semibold">{t('guides.emergencyDispatcher.handlingBackupRequests')}</h3>
-          <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li><strong>{t('guides.emergencyDispatcher.acknowledge')}</strong>{' '}{t('guides.emergencyDispatcher.confirmYouVeReceivedThe2')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.review')}</strong>{' '}{t('guides.emergencyDispatcher.checkIncidentDetailsUrgencyRequesting')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.coordinate')}</strong>{' '}{t('guides.emergencyDispatcher.identifyNearestAvailableBackupUnit')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.escalate')}</strong>{' '}{t('guides.emergencyDispatcher.ifApprovalNeededEscalateTo')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.track')}</strong>{' '}{t('guides.emergencyDispatcher.monitorBackupUnitAcknowledgmentsAnd')}</li>
-          </ol>
-
-          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.escalatingToSupervisor')}</h3>
           <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('guides.emergencyDispatcher.clickEscalateToSupervisorButton')}</li>
-            <li>{t('guides.emergencyDispatcher.addNotesExplainingUrgencyOr')}</li>
-            <li>{t('guides.emergencyDispatcher.allSupervisorsInTheArea')}</li>
-            <li>{t('guides.emergencyDispatcher.requestStatusChangesToEscalated')}</li>
-            <li>{t('guides.emergencyDispatcher.supervisorCanThenApproveModify')}</li>
-          </ul>
-
-          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.acknowledgmentSystem')}</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li><strong>{t('guides.emergencyDispatcher.receipt')}</strong>{' '}{t('guides.emergencyDispatcher.markRequestAsSeenReceived')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.enRoute')}</strong>{' '}{t('guides.emergencyDispatcher.backupUnitConfirmsResponseWith')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.onScene')}</strong>{' '}{t('guides.emergencyDispatcher.backupUnitArrived')}</li>
-            <li><strong>{t('guides.emergencyDispatcher.allClear')}</strong>{' '}{t('guides.emergencyDispatcher.situationResolved')}</li>
+            <li>{t('guides.emergencyDispatcher.backupAsked')}</li>
+            <li>{t('guides.emergencyDispatcher.backupLives')}</li>
+            <li>{t('guides.emergencyDispatcher.backupApproved')}</li>
           </ul>
 
           <div className="bg-muted p-4 rounded-lg mt-4">
             <p className="text-sm"><strong>{t('guides.emergencyDispatcher.priority')}</strong>{' '}{t('guides.emergencyDispatcher.officerDownAlertsShouldBe')}</p>
-          </div>
-        </div>
-      </Card>
-
-      {/* Evidence Viewing - NEW */}
-      <Card className="p-6">
-        <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
-          <ImageIcon className="h-5 w-5" />
-          {t('guides.emergencyDispatcher.fieldEvidence')}
-        </h2>
-        <div className="space-y-3">
-          <p>{t('guides.emergencyDispatcher.viewEvidenceCapturedByField')}</p>
-          
-          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.accessingEvidence')}</h3>
-          <ol className="list-decimal list-inside space-y-2 ml-4">
-            <li>{t('guides.emergencyDispatcher.openIncidentDetails')}</li>
-            <li>{t('guides.emergencyDispatcher.scrollToEvidenceSectionOr')}</li>
-            <li>{t('guides.emergencyDispatcher.viewPhotosWithDescriptions')}</li>
-            <li>{t('guides.emergencyDispatcher.seeCaptureLocationAndTimestamp')}</li>
-          </ol>
-
-          <h3 className="font-semibold mt-4">{t('guides.emergencyDispatcher.usingEvidence')}</h3>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>{t('guides.emergencyDispatcher.assessSituationSeverityFromPhotos')}</li>
-            <li>{t('guides.emergencyDispatcher.coordinateAdditionalResourcesIfNeeded')}</li>
-            <li>{t('guides.emergencyDispatcher.briefBackupUnitsOnScene')}</li>
-            <li>{t('guides.emergencyDispatcher.documentIncidentDetailsForRecords')}</li>
-          </ul>
-
-          <div className="bg-muted p-4 rounded-lg mt-4">
-            <p className="text-sm"><strong>{t('guides.emergencyDispatcher.tip')}</strong>{' '}{t('guides.emergencyDispatcher.checkEvidenceRegularlyDuringActive')}</p>
           </div>
         </div>
       </Card>

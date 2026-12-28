@@ -72,8 +72,8 @@ En una emergencia se llama a la **Policía (114)**, a los **Bomberos (115)** o a
 1. **Pulsa «Nueva llamada»** en el Centro de Despacho. Elige el tipo y la prioridad (1 es la más urgente).
 2. **Pide el código de la dirección.** Quien llama dice el código corto. Como es un edificio, Ana pregunta la planta y la puerta.
 3. **Comprueba si hay avisos parecidos** cerca y, si son la misma emergencia, los une.
-4. **Elige la unidad.** Para una emergencia médica salen primero las ambulancias. Pulsa «Despachar Unidad».
-5. **Sigue el caso** en el mapa y en la lista de su ciudad.
+4. **Elige la unidad.** Para una emergencia médica salen primero las ambulancias. Pulsa «Enviar».
+5. **Sigue el caso** en «Qué hacer ahora» y en el mapa de su ciudad.
 
 **Qué destacar:** el sistema propone y la despachadora decide. Si quien llama no conoce su código, Ana escribe la descripción del lugar. ConEG no reconoce la dirección por el número de teléfono.
 

@@ -1,324 +1,109 @@
-// Dispatch tab: incidents, map, units, communications, metrics and backup.
+// The dispatcher's page, without sections: new calls, what needs doing now, the
+// map with emergencies and units, the free units, messages, and closed cases.
 // Part of PoliceDashboard (../PoliceDashboard.tsx).
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useMemo, useState } from 'react';
+import { PhoneIncoming } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { FilterTabs, FilterList, FilterTrigger, FilterContent } from '@/components/ui/filter-tabs';
-import { Shield, AlertTriangle, MapPin, Bell, CheckCircle, Users, TrendingUp, MessageSquare, PhoneIncoming } from 'lucide-react';
-import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { TabsContent } from '@/components/ui/tabs';
 import CallIntakeDialog from '@/components/CallIntakeDialog';
-import { useDetailParam } from '@/hooks/useDetailParam';
-import IncidentMap from '@/components/IncidentMap';
+import IncidentDetailDialog from '@/components/IncidentDetailDialog';
 import IncidentList from '@/components/IncidentList';
-import OperatorStatusPanel from '@/components/OperatorStatusPanel';
-import { UnitStatusManager } from '@/components/UnitStatusManager';
-import { ResponseTimeTracker } from '@/components/ResponseTimeTracker';
-import { BackupRequestsSentPanel } from '@/components/BackupRequestsSentPanel';
-import { BackupNotificationsPanel } from '@/components/BackupNotificationsPanel';
-import DispatcherCommunications from '@/components/DispatcherCommunications';
+import IncidentMap from '@/components/IncidentMap';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import type { PoliceDashboardContext } from './usePoliceDashboard';
-
+import { DetailPanel } from '@/components/staff/DetailPanel';
+import { DispatchMessages } from '@/components/dispatch/DispatchMessages';
+import { DutySwitch } from '@/components/dispatch/DutySwitch';
+import { ToDoList } from '@/components/dispatch/ToDoList';
+import { UnitsList } from '@/components/dispatch/UnitsList';
+import { useAreaUnits, type Incident } from '@/components/supervision/useSupervision';
+import { useDetailParam } from '@/hooks/useDetailParam';
 import { useUserRole } from '@/hooks/useUserRole';
 import { POLICE_ROLES, areaOfRoles } from '@/lib/roleArea';
-export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) => {
+import { samePlace } from '@/lib/places';
+import type { PoliceDashboardContext } from './usePoliceDashboard';
+
+const DispatchBoard = ({ police }: { police: PoliceDashboardContext }) => {
   const {
-    dashboardStats,
-    fetchIncidents,
-    fetchResolvedIncidents,
-    fetchUserUnit,
-    incidents,
-    isAdmin,
-    isPoliceDispatcher,
-    isPoliceSupervisor,
-    navigate,
-    operatorSession,
-    resolvedIncidents,
-    selectedIncident,
-    setSelectedIncident,
-    setShowUnitsOverview,
-    t,
-    userCity,
-    userUnit,
+    dispatchCities, fetchIncidents, fetchResolvedIncidents, incidents, isAdmin, isPoliceDispatcher, operatorSession,
+    resolvedIncidents, selectedIncident, setOperatorSession, setSelectedIncident, t, user, userCity,
   } = police;
-  // Phone calls: most emergencies arrive by phone, so taking one is one click away
   const [callOpen, setCallOpen] = useState(false);
+  const detail = useDetailParam('incident');
   // A dispatcher with a region rather than a city: the map opens on the region
   const { scopesByRole } = useUserRole();
-  const policeArea = areaOfRoles(scopesByRole, POLICE_ROLES)?.scope_value ?? null;
-  // "View details" on the map opens the incident in the list's panel
-  const [subTab, setSubTab] = useState('incidents');
-  const incidentDetail = useDetailParam('incident');
-  // Refresh the list and open the new incident, ready to dispatch a unit
-  const openCreatedIncident = (incidentId: string) => {
-    fetchIncidents();
-    incidentDetail.open(incidentId);
-  };
+  const area = areaOfRoles(scopesByRole, POLICE_ROLES)?.scope_value ?? null;
+
+  const allUnits = useAreaUnits();
+  const units = useMemo(() => {
+    const cities = isAdmin ? null : userCity ? [userCity] : dispatchCities;
+    return (allUnits.data ?? []).filter((u) => !cities || cities.some((c) => samePlace(c, u.coverage_city)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dispatchCities is a new list every time, with the same towns
+  }, [allUnits.data, isAdmin, userCity, dispatchCities?.join()]);
+
+  const refresh = () => { void fetchIncidents(); void fetchResolvedIncidents(); void allUnits.refetch(); };
+  const opened = incidents.find((i) => i.id === detail.id);
+  const open = (incident: (typeof incidents)[number]) => { setSelectedIncident(incident); detail.open(incident.id); };
+
   return (
-    <>
-      {(isPoliceDispatcher || isAdmin) && (
-        <TabsContent value="dispatch" className="space-y-4">
-          {/* Header Section */}
-          <div className="flex items-center justify-between gap-3">
-             <p className="text-sm text-muted-foreground">
-               {userCity ? `${t('coverage')}: ${userCity}` : t('allAreas')}
-             </p>
-             {/* Taking calls is the dispatcher's work; admins watch the board */}
-             {isPoliceDispatcher && (
-               <Button variant="destructive" onClick={() => setCallOpen(true)}>
-                 <PhoneIncoming className="mr-2 h-4 w-4" />
-                 {t('emergency:callIntake.newCall')}
-               </Button>
-             )}
-          </div>
-          <CallIntakeDialog open={callOpen} onOpenChange={setCallOpen} onCreated={openCreatedIncident} defaultCity={userCity} />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        {/* Taking calls is the dispatcher's work; admins watch the board */}
+        {isPoliceDispatcher && (
+          <Button variant="destructive" className="h-14 px-8 text-lg font-bold" onClick={() => setCallOpen(true)}>
+            <PhoneIncoming className="mr-3 h-6 w-6" aria-hidden="true" />{t('emergency:callIntake.newCall')}
+          </Button>
+        )}
+        {user && <DispatchMessages units={units} userId={user.id} />}
+        <div className="ml-auto flex flex-wrap items-center gap-4">
+          <span className="text-sm text-muted-foreground">{userCity ?? area ?? t('allAreas')}</span>
+          {isPoliceDispatcher && <DutySwitch session={operatorSession} onChanged={(s) => setOperatorSession({ ...operatorSession, ...s })} />}
+        </div>
+      </div>
+      {/* The new incident opens, ready to send a unit */}
+      <CallIntakeDialog open={callOpen} onOpenChange={setCallOpen} onCreated={(id) => { refresh(); detail.open(id); }} defaultCity={userCity} />
 
-          {/* Compact Key Metrics - Improved styling */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-            <Card className="p-3 sm:p-4 border-l-4 border-l-destructive">
-              <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-destructive">{dashboardStats.activeIncidents}</p>
-                <p className="text-xs text-muted-foreground">{t('active')}</p>
-              </div>
-            </Card>
-            <Card className="p-3 sm:p-4 border-l-4 border-l-success">
-              <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-success">{dashboardStats.availableUnits ?? '—'}</p>
-                <p className="text-xs text-muted-foreground">{t('units')}</p>
-              </div>
-            </Card>
-            <Card className="p-3 sm:p-4 border-l-4 border-l-primary">
-              <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-info">{dashboardStats.avgResponseTime === null ? '—' : `${dashboardStats.avgResponseTime}m`}</p>
-                <p className="text-xs text-muted-foreground">{t('response')}</p>
-              </div>
-            </Card>
-            <Card className="p-3 sm:p-4 border-l-4 border-l-gold">
-              <div className="text-center">
-                <p className="text-lg sm:text-2xl font-bold text-gold">{dashboardStats.operatorsOnline ?? '—'}</p>
-                <p className="text-xs text-muted-foreground">{t('online')}</p>
-              </div>
-            </Card>
-          </div>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <ToDoList incidents={incidents as unknown as Incident[]} openId={detail.id} onOpen={(i) => open(i as unknown as (typeof incidents)[number])} />
+        <div className="space-y-4">
+          <Card>
+            <CardHeader className="pb-3"><CardTitle className="text-lg">{t('map')}</CardTitle></CardHeader>
+            <CardContent>
+              <MapErrorBoundary>
+                <IncidentMap
+                  incidents={incidents} units={units} selectedIncident={selectedIncident}
+                  onSelectIncident={setSelectedIncident} onOpenIncident={open} focusCity={userCity ?? area}
+                />
+              </MapErrorBoundary>
+            </CardContent>
+          </Card>
+          <UnitsList units={units} loading={allUnits.isLoading} failed={allUnits.isError} />
+        </div>
+      </div>
 
-          {/* Main Content Tabs */}
-          <Tabs value={subTab} onValueChange={setSubTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1">
-              <TabsTrigger value="incidents" className="flex items-center gap-1">
-                <AlertTriangle className="h-3 w-3" />
-                 {t('emergency:policeAnalytics.incidents')}
-              </TabsTrigger>
-              <TabsTrigger value="map" className="flex items-center gap-1">
-                <MapPin className="h-3 w-3" />
-                 {t('map')}
-              </TabsTrigger>
-              <TabsTrigger value="units" className="flex items-center gap-1">
-                <Shield className="h-3 w-3" />
-                 {t('units')}
-              </TabsTrigger>
-              <TabsTrigger value="communications" className="flex items-center gap-1">
-                <MessageSquare className="h-3 w-3" />
-                {t('comms')}
-              </TabsTrigger>
-              <TabsTrigger value="metrics" className="flex items-center gap-1">
-                <TrendingUp className="h-3 w-3" />
-                 {t('metrics')}
-              </TabsTrigger>
-              <TabsTrigger value="backup" className="flex items-center gap-1">
-                <Bell className="h-3 w-3" />
-                 {t('backup')}
-              </TabsTrigger>
-            </TabsList>
+      <details className="rounded-lg border bg-card p-4" data-testid="closed-incidents">
+        <summary className="cursor-pointer text-sm font-medium">{t('emergency:dispatchBoard.closed', { count: resolvedIncidents.length })}</summary>
+        <div className="mt-4">
+          <IncidentList
+            incidents={resolvedIncidents} onUpdate={refresh} selectedIncident={selectedIncident} onSelectIncident={setSelectedIncident}
+            showStatusFilter={false} isResolvedIncidents
+          />
+        </div>
+      </details>
 
-            <TabsContent value="incidents" className="mt-4">
-              <Card>
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="flex items-center gap-2">
-                      <AlertTriangle className="h-5 w-5" />
-                      {t('emergencyIncidentsTitle')}
-                    </CardTitle>
-                    <Badge variant="secondary" className="whitespace-nowrap">
-                      {incidents.length} {t('active')} • {resolvedIncidents.length} {t('resolved')}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <FilterTabs defaultValue="active" className="w-full">
-                    <FilterList>
-                      <FilterTrigger value="active" className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4" />
-                        {t('active')} ({incidents.length})
-                      </FilterTrigger>
-                      <FilterTrigger value="resolved" className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4" />
-                        {t('resolved')} ({resolvedIncidents.length})
-                      </FilterTrigger>
-                    </FilterList>
-
-                    <FilterContent value="active" className="mt-4">
-                      <IncidentList 
-                        incidents={incidents}
-                        onUpdate={() => {
-                          fetchIncidents();
-                          fetchResolvedIncidents();
-                        }}
-                        selectedIncident={selectedIncident}
-                        onSelectIncident={(incident) => setSelectedIncident(incident)}
-                        showStatusFilter={true}
-                        showPriorityFilter={true}
-                        isResolvedIncidents={false}
-                      />
-                    </FilterContent>
-
-                    <FilterContent value="resolved" className="mt-4">
-                      <IncidentList 
-                        incidents={resolvedIncidents}
-                        onUpdate={() => {
-                          fetchIncidents();
-                          fetchResolvedIncidents();
-                        }}
-                        selectedIncident={selectedIncident}
-                        onSelectIncident={(incident) => setSelectedIncident(incident)}
-                        showStatusFilter={false}
-                        showPriorityFilter={true}
-                        isResolvedIncidents={true}
-                      />
-                    </FilterContent>
-                  </FilterTabs>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="map" className="mt-4">
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5" />
-                    {t('liveIncidentMap')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <MapErrorBoundary>
-                    <IncidentMap
-                      incidents={incidents}
-                      selectedIncident={selectedIncident}
-                      onSelectIncident={(incident) => setSelectedIncident(incident)}
-                      onOpenIncident={(incident) => {
-                        setSelectedIncident(incident);
-                        setSubTab('incidents');
-                        incidentDetail.open(incident.id);
-                      }}
-                      focusCity={userCity ?? policeArea}
-                    />
-                  </MapErrorBoundary>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="units" className="mt-4">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base">{t('unitsOverview.title')}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <Button 
-                      onClick={() => setShowUnitsOverview(true)}
-                      variant="outline" 
-                      className="w-full mb-4"
-                    >
-                      <Shield className="h-4 w-4 mr-2" />
-                      {t('viewAllUnits')}
-                    </Button>
-                    {userUnit && (
-                      <div className="space-y-2">
-                        <h4 className="font-medium">{t('myUnit')}</h4>
-                        <p className="text-sm text-muted-foreground">
-                          {String(userUnit.unit_name || 'Unknown Unit')} ({String(userUnit.unit_code || 'Unknown Code')})
-                        </p>
-                        <UnitStatusManager 
-                          unit={userUnit} 
-                          onUpdate={() => fetchUserUnit()} 
-                        />
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base">{t('emergency:unitManagementLabel')}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {(isPoliceSupervisor || isAdmin) && (
-      <Button 
-        onClick={() => navigate('/units-profiles')}
-        variant="outline" 
-        className="w-full mb-4"
-      >
-        <Users className="h-4 w-4 mr-2" />
-        {t('manageUnitsProfiles')}
-      </Button>
-                    )}
-                    <OperatorStatusPanel 
-                      operatorSession={operatorSession}
-                      onCallCreated={openCreatedIncident}
-                    />
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="communications" className="mt-4">
-              <DispatcherCommunications />
-            </TabsContent>
-
-            <TabsContent value="metrics" className="mt-4">
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5" />
-                    {t('responseMetrics')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ResponseTimeTracker showRecentOnly={false} />
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="backup" className="mt-4">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base flex items-center gap-2">
-                      <Shield className="h-4 w-4" />
-                      {t('sentRequests')}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <BackupRequestsSentPanel />
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base flex items-center gap-2">
-                      <AlertTriangle className="h-4 w-4" />
-                      {t('receivedNotifications')}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <BackupNotificationsPanel />
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </TabsContent>
+      {opened && (
+        <DetailPanel open onOpenChange={(isOpen) => { if (!isOpen) detail.close(); }} title={t('emergency:incidentDetailsTitle')}>
+          <IncidentDetailDialog
+            key={opened.id} incident={opened} onUpdate={refresh} hideResolvedOption stacked
+            focusAction={!opened.assigned_units?.length ? 'dispatch' : undefined}
+          />
+        </DetailPanel>
       )}
-    </>
+    </div>
   );
 };
+
+export const DispatchTab = ({ police }: { police: PoliceDashboardContext }) =>
+  police.isPoliceDispatcher || police.isAdmin ? (
+    <TabsContent value="dispatch"><DispatchBoard police={police} /></TabsContent>
+  ) : null;

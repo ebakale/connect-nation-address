@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle, XCircle, Shield, Clock, Truck, AlertTriangle, ArrowUpCircle, Siren } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { sendBackupNow } from '@/lib/dispatchUnits';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from 'react-i18next';
@@ -91,32 +92,9 @@ export const BackupApprovalActions: React.FC<BackupApprovalActionsProps> = ({
     if (!unitToSend) return;
     setLoading(true);
     try {
-      const { error } = await supabase.rpc('send_backup_now', {
-        p_incident: incidentId,
-        p_unit_code: unitToSend,
-        p_title: t('backupApproval.reviewTitle'),
-        p_message: t('backupApproval.reviewMessage', { unit: unitToSend }),
-      });
-      if (error) throw error;
-      // Tell the crew, as when a dispatcher assigns a unit; the unit is already on the incident
-      const { data: incident } = await supabase
-        .from('emergency_incidents')
-        .select('incident_number, emergency_type, priority_level, location_address, location_latitude, location_longitude')
-        .eq('id', incidentId)
-        .maybeSingle();
-      const { error: notifyError } = await supabase.functions.invoke('notify-unit-assignment', {
-        body: {
-          incidentId,
-          unitCode: unitToSend,
-          unitName: units.find((u) => u.unit_code === unitToSend)?.unit_name,
-          incidentNumber: incident?.incident_number,
-          emergencyType: incident?.emergency_type,
-          priority: incident?.priority_level,
-          location: incident?.location_address || `${incident?.location_latitude}, ${incident?.location_longitude}`,
-        },
-      });
-      if (notifyError) console.error('The unit was sent but could not be notified:', notifyError);
+      const warned = await sendBackupNow(incidentId, unitToSend, t('backupApproval.reviewTitle'), t('backupApproval.reviewMessage', { unit: unitToSend }));
       toast.success(t('backupApproval.sentNow', { unit: unitToSend }));
+      if (!warned) toast.warning(t('dispatchUnits.useRadio', { units: unitToSend }), { duration: 15_000 });
       setSendDialogOpen(false);
       setUnitToSend('');
       onStatusChange?.();

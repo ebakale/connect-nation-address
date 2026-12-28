@@ -18,6 +18,10 @@ interface CommunicationRequest {
   to_user_id?: string;
   message_id?: string;
   unit_id?: string;
+  /** Units a dispatcher or supervisor writes to */
+  to_unit_ids?: string[];
+  /** The same, one unit: as older versions of the app send it */
+  to_unit_id?: string;
   alert_type?: string;
   subject?: string;
   message?: string;
@@ -93,6 +97,8 @@ const handler = async (req: Request): Promise<Response> => {
       to_user_id, 
       message_id, 
       unit_id,
+      to_unit_ids,
+      to_unit_id,
       alert_type,
       subject,
       message,
@@ -205,6 +211,47 @@ const handler = async (req: Request): Promise<Response> => {
           )
         }
 
+        // From the centre to one or more units: each gets the message, and its crew a notice
+        const targets = [...new Set([...(to_unit_ids ?? []), ...(to_unit_id ? [to_unit_id] : [])])]
+        if (targets.length > 0) {
+          if (!userRoles.some(r => ['police_dispatcher', 'police_supervisor', 'admin'].includes(r.role))) {
+            return new Response(
+              JSON.stringify({ error: 'Only the dispatch centre and supervisors write to units' }),
+              { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            )
+          }
+          const { data: sent, error: sendError } = await supabaseClient
+            .from('unit_communications')
+            .insert(targets.map(target => ({
+              from_user_id: user.id,
+              from_unit_id: null,
+              message_type: message_type || 'text',
+              message_content,
+              is_radio_code: is_radio_code || false,
+              radio_code: radio_code || null,
+              priority_level: priority_level || 2,
+              metadata: { target_unit_id: target, sent_from: 'dispatch' }
+            })))
+            .select()
+          if (sendError) throw sendError
+
+          const { data: crew, error: crewError } = await supabaseClient
+            .from('emergency_unit_members').select('officer_id').in('unit_id', targets)
+          if (crewError) console.error('Error reading the crews:', crewError)
+          const officers = [...new Set((crew ?? []).map(m => m.officer_id))].filter(id => id !== user.id)
+          if (officers.length > 0) {
+            const { error: noticeError } = await supabaseClient.from('emergency_notifications').insert(officers.map(id => ({
+              user_id: id, type: 'unit_message', title: 'Mensaje del centro de despacho', message: message_content,
+              priority_level: priority_level || 2, metadata: { sender_id: user.id }
+            })))
+            if (noticeError) console.error('Message sent, but the crews were not notified:', noticeError)
+          }
+          return new Response(
+            JSON.stringify({ success: true, communications: sent, recipients: officers.length }),
+            { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          )
+        }
+
         // Get user's unit information
         let fromUnitId = null;
         if (unit_id) {
@@ -214,7 +261,9 @@ const handler = async (req: Request): Promise<Response> => {
             .from('emergency_unit_members')
             .select('unit_id')
             .eq('officer_id', user.id)
-            .single();
+            .order('is_lead', { ascending: false })
+            .limit(1)
+            .maybeSingle();
           
           fromUnitId = unitMembership?.unit_id || null;
         }
@@ -400,7 +449,7 @@ const handler = async (req: Request): Promise<Response> => {
             // Build OR conditions safely
             const conditions: string[] = [
               `from_unit_id.in.(${unitIds.join(',')})`,
-              `and(message_type.eq.broadcast_alert,metadata->>target_unit_id.in.(${unitIds.join(',')}))`
+              `metadata->>target_unit_id.in.(${unitIds.join(',')})`
             ]
 
             if (memberIds.length > 0) {

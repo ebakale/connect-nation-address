@@ -592,11 +592,11 @@
         "dispatcher": { "role": "Despachador de Policía", "name": "Elena García" },
         "unit": { "role": "Unidad de Campo", "name": "Unidad de Patrulla Alpha-7" }
       },
-      "modules": ["PoliceDashboard", "Lista de Incidentes", "Comunicaciones del Despachador", "Asignación de Unidades"],
+      "modules": ["PoliceDashboard", "Lista de Incidentes", "Mensajes con las unidades", "Asignación de Unidades"],
       "steps": {
         "1": {
           "action": "Elena está conectada en el centro de comando policial",
-          "screen": "PoliceDashboard con pestaña \"Centro de Comando\" activa",
+          "screen": "Página del despachador: «Qué hacer ahora», mapa y unidades libres",
           "notes": "Muestre la interfaz específica del despachador."
         },
         "2": {
@@ -605,9 +605,9 @@
           "notes": "Demuestre alertas de audio - diferentes tonos para niveles de prioridad."
         },
         "3": {
-          "action": "Nuevo incidente aparece en lista de incidentes con estado \"PENDIENTE\"",
-          "screen": "Lista de incidentes con nueva tarjeta resaltada en ámbar",
-          "notes": "Señale la insignia de prioridad (Crítico/Alto/Estándar)."
+          "action": "Nuevo incidente aparece en «Qué hacer ahora», en el grupo «Sin unidad»",
+          "screen": "La lista va en orden: lo más urgente y lo que más espera, primero",
+          "notes": "Señale la prioridad (P1 es la más urgente) y los minutos de espera."
         },
         "4": {
           "action": "El incidente muestra: Accidente de Tráfico, Prioridad 2 (Alta)",
@@ -616,11 +616,11 @@
         },
         "5": {
           "action": "Elena hace clic en el incidente para ver detalles completos",
-          "screen": "IncidentDetailDialog se abre con pestañas",
+          "screen": "La ficha del incidente se abre a la derecha",
           "notes": "Muestre información completa del incidente."
         },
         "6": {
-          "action": "Revisa la pestaña Mapa mostrando ubicación exacta del incidente",
+          "action": "Mira el mapa, que está siempre a la vista",
           "screen": "IncidentMap con marcador de incidente y unidades cercanas",
           "notes": "Señale las posiciones de unidades en el mapa para asignación por proximidad."
         },
@@ -630,34 +630,34 @@
           "notes": "Explique el estado de unidades en tiempo real desde seguimiento GPS."
         },
         "8": {
-          "action": "Hace clic en el botón \"Asignar Unidades\"",
-          "screen": "Diálogo de asignación con lista de casillas de unidades disponibles",
+          "action": "En la ficha, las unidades recomendadas ya están marcadas",
+          "screen": "«Enviar unidades», al principio de la ficha",
           "notes": "Muestre la interfaz de selección de unidades."
         },
         "9": {
-          "action": "Elena selecciona \"Alpha-7\" y agrega nota de despacho",
-          "screen": "Formulario de asignación con área de texto para notas",
-          "notes": "Note que el despachador puede agregar contexto para unidades de campo."
+          "action": "Elena comprueba que «Alpha-7» está marcada",
+          "screen": "Lista de unidades libres, la más cercana primero",
+          "notes": "El sistema propone y la despachadora decide."
         },
         "10": {
-          "action": "Hace clic en \"Despachar\"",
+          "action": "Pulsa «Enviar 1 unidad»",
           "screen": "El sistema envía la asignación, actualiza estado del incidente",
           "notes": "Muestre el cambio de estado a \"DESPACHADO\"."
         },
         "11": {
-          "action": "Elena abre pestaña \"Comunicaciones\" (Entrada/Enviados/Historial)",
-          "screen": "Comunicaciones del Despachador con mensajes en hilos",
-          "notes": "Demuestre la estructura de comunicación de tres pestañas."
+          "action": "Elena pulsa «Mensajes»",
+          "screen": "Panel de mensajes con las unidades de su ciudad",
+          "notes": "Un número en el botón indica los mensajes sin leer."
         },
         "12": {
-          "action": "Envía mensaje rápido usando código de radio \"10-23 En Ruta\"",
-          "screen": "Botones rápidos de código de radio debajo del área de composición",
-          "notes": "Muestre cómo los códigos de radio aceleran la comunicación."
+          "action": "Elige «Alpha-7», escribe «Calle cortada por el norte» y envía",
+          "screen": "Un solo cuadro: para quién y qué",
+          "notes": "También puede escribir a todas las unidades de servicio a la vez."
         },
         "13": {
-          "action": "El mensaje aparece en pestaña Enviados con marca de tiempo",
-          "screen": "Lista de mensajes enviados con confirmación de entrega",
-          "notes": "Señale el agrupamiento de mensajes por unidad."
+          "action": "El mensaje aparece en la lista con su hora",
+          "screen": "Lista de mensajes; dice cuáles ha leído la unidad",
+          "notes": "La unidad recibe además un aviso."
         }
       },
       "outcomes": [
@@ -787,8 +787,8 @@
           "notes": "Señale los datos en tiempo real de la base de datos."
         },
         "3": {
-          "action": "Hace clic en \"Vista de Unidades\" para ver el estado de todas las unidades",
-          "screen": "Componente UnitsOverview con tarjetas de unidades y estados",
+          "action": "Mira «Sus unidades» para ver el estado de cada una",
+          "screen": "Página del supervisor con sus unidades y su estado",
           "notes": "Muestre la distribución de unidades por estados."
         },
         "4": {

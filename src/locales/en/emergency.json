@@ -2066,5 +2066,43 @@
     "passed": "{{incident}} goes to {{unit}}",
     "more": "Other options",
     "history": "Backup requests received"
+  },
+  "dispatchBoard": {
+    "toDo": "What to do now",
+    "nothing": "There are no open emergencies.",
+    "noPlace": "Place not given",
+    "groups": {
+      "danger": "Officer in danger",
+      "waiting": "Without a unit",
+      "backup": "Backup to send",
+      "underWay": "Under way"
+    },
+    "sendBackup": "Send backup: {{service}}",
+    "backupAsked": "Asks for backup: {{service}}",
+    "approvedHint": "Approved by the supervisor. Choose the unit and send it.",
+    "waitingHint": "Waiting for the supervisor, {{minutes}} min. If lives are at risk, do not wait.",
+    "sendMore": "Send more units",
+    "more": "More: history, centre notes, pass the case on",
+    "freeUnits": "Free units",
+    "otherUnits_one": "{{count}} busy or out of service",
+    "otherUnits_other": "{{count}} busy or out of service",
+    "messages": "Messages",
+    "to": "To",
+    "chooseUnit": "Choose the unit",
+    "allUnits_one": "All units on duty ({{count}})",
+    "allUnits_other": "All units on duty ({{count}})",
+    "message": "Message",
+    "messageSent": "Message sent: {{to}}",
+    "messageFailed": "Not saved. If it is urgent, call by radio.",
+    "toUnit": "To {{unit}}",
+    "reply": "Reply",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "onDuty": "On duty",
+    "onBreak": "On a break: no new cases",
+    "takeBreak": "Take a break",
+    "comeBack": "Back to work",
+    "dutyFailed": "Your status was not saved. Try again.",
+    "closed": "Closed emergencies ({{count}})"
   }
 }

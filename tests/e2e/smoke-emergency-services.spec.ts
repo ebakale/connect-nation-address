@@ -60,18 +60,16 @@ test('a fire supervisor decides backup of their service and manages only its sta
 
 test('a dispatcher sends backup at once where lives are at risk', async ({ page }) => {
   await signInAs(page, ['police_dispatcher'], {
-    emergency_incidents: [INCIDENT], emergency_notifications: [REQUEST], ...options({ can_send_now: true }), 'rpc/send_backup_now': [],
+    emergency_incidents: [{ ...INCIDENT, backup_requested: true, backup_request_status: 'pending', backup_service: 'fire' }], ...options({ can_send_now: true }), 'rpc/send_backup_now': [],
     emergency_units: [{ id: 'u1', unit_code: 'F2', unit_name: 'Engine 2', status: 'available', service: 'fire', coverage_city: 'Malabo' }],
   }, { scopes: { police_dispatcher: [{ scope_type: 'city', scope_value: 'Malabo' }] } });
   const sent = calls(page, 'rpc/send_backup_now');
   await page.goto('/police?tab=dispatch');
-  await page.getByRole('tab', { name: 'Backup' }).click();
-  await page.getByTestId('backup-received').getByText('More water needed').click();
+  await page.getByTestId('to-do').getByRole('button', { name: /Asks for backup: Fire/ }).click();
   await expect(page.getByRole('button', { name: /^Approve/ })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Lives at risk: send now' }).click();
-  await page.getByLabel('Unit to send').click();
-  await page.getByRole('option', { name: /F2/ }).click();
-  await page.getByRole('button', { name: 'Send unit' }).click();
+  const backup = page.getByTestId('incident-backup');
+  await backup.getByRole('button', { name: 'Lives at risk: send now' }).click();
+  await backup.getByRole('button', { name: /F2/ }).click();
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0]).toMatchObject({ p_incident: INCIDENT.id, p_unit_code: 'F2' });
 });

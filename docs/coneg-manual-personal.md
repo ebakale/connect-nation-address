@@ -86,7 +86,7 @@ Si una región acumula solicitudes, asigne más verificadores a esa región.
 
 ## Emergencias: despachador
 
-El centro de despacho es común a la policía, los bomberos y las ambulancias. El despachador recibe las llamadas y avisos de su ciudad y envía las unidades de los tres servicios. Trabaja en el **Centro de Despacho**. Su mapa de incidentes se abre en su ciudad o región.
+El centro de despacho es común a la policía, los bomberos y las ambulancias. El despachador recibe las llamadas y avisos de su ciudad y envía las unidades de los tres servicios. Trabaja en el **Centro de Despacho**, una sola página: a la izquierda, «Qué hacer ahora»; a la derecha, el mapa de su ciudad o región y las unidades libres, con el teléfono del jefe de cada una.
 
 **Registrar una llamada.** Pulse «Nueva llamada». Son tres pasos y uno lleva al siguiente.
 
@@ -96,14 +96,14 @@ El centro de despacho es común a la policía, los bomberos y las ambulancias. E
 
 **Despachar.**
 
-1. Abra el incidente desde Mi trabajo (los controles de despacho salen arriba) o desde la lista.
+1. Abra el incidente desde Mi trabajo (los controles de despacho salen arriba) o desde «Qué hacer ahora». La lista ya está en orden: agente en peligro, sin unidad, refuerzos por enviar y en curso.
 2. Si el sistema muestra avisos parecidos cerca (mismo tipo, a menos de 500 m, en 30 minutos), compruebe si son la misma emergencia y fusione el duplicado en el principal.
 3. Revise las unidades marcadas: el sistema propone la unidad libre más cercana de cada servicio que hace falta. Si no hay ninguna libre, lo dice; pulse «Ver unidades de otras localidades».
 4. Pulse «Enviar». El equipo recibe el aviso y el incidente pasa a despachado. Si la aplicación no pudo avisar a una unidad, se lo dice: llámela por radio.
 
 Si aparece un error, lea el motivo bajo el mensaje.
 
-**Seguir.** La pestaña Mapa muestra los incidentes de su ciudad; «Ver detalles» abre el incidente. En «Unidades enviadas» verá por dónde va cada unidad; si le informan por radio, pulse usted el paso por ellas. Desde el incidente puede añadir notas, cambiar el estado, reconocer peticiones de refuerzos y escribir a las unidades (Comunicaciones). En «Servicios y seguridad» verá qué servicios atienden y quién manda en el lugar; marque ahí los peligros para los equipos (arma, fuego, gas, contagio, personas atrapadas). Las notas del despachador las ven todos los que atienden. Las pruebas policiales no las ve. Si un refuerzo es de vida o muerte, pulse «Vidas en peligro: enviar ya» y elija la unidad: sale de inmediato y el supervisor lo revisa después.
+**Seguir.** En «Unidades enviadas» verá por dónde va cada unidad; si le informan por radio, pulse usted el paso por ellas. Desde el incidente puede añadir notas y enviar más unidades; en «Más» están el historial, el cambio de estado y pasar el caso a otro despachador. Para escribir a una unidad, o a todas las que están de servicio, pulse «Mensajes». Las emergencias cerradas están al final de la página. En «Servicios y seguridad» verá qué servicios atienden y quién manda en el lugar; marque ahí los peligros para los equipos (arma, fuego, gas, contagio, personas atrapadas). Las notas del despachador las ven todos los que atienden. Las pruebas policiales no las ve. Si un refuerzo es de vida o muerte, pulse «Vidas en peligro: enviar ya» y elija la unidad: sale de inmediato y el supervisor lo revisa después. Cuando el supervisor aprueba un refuerzo, el incidente sube a «Refuerzos por enviar» con una unidad ya marcada: pulse «Enviar».
 
 ## Emergencias: policía, bomberos y ambulancias en el campo
 
@@ -149,7 +149,7 @@ El jefe del centro dirige a los despachadores de su zona. Lo nombra el administr
 - **Resultados**: tiempo entre la llamada y el envío de la unidad, por despachador, ciudad y servicio; refuerzos fuera de plazo y emergencias cerradas.
 - **Accesos**: quién abrió los datos de una llamada y cuándo.
 
-**De turno.** Cuenta como de turno quien tiene ConEG abierto. Tras 5 minutos sin señal, o al cerrar la sesión, deja de estarlo y ya no recibe casos nuevos. Si hace una pausa, el despachador lo marca en «Tu Estado».
+**De turno.** Cuenta como de turno quien tiene ConEG abierto. Tras 5 minutos sin señal, o al cerrar la sesión, deja de estarlo y ya no recibe casos nuevos. Si hace una pausa, el despachador pulsa «Hacer una pausa», arriba en su página.
 
 Las cuentas de los despachadores se gestionan en **Unidades y personal**.
 

@@ -276,13 +276,9 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Monitor real-time unit status
 - ✅ Coordinate multi-unit response
 - ✅ Access verified address data
-- ✅ Send broadcast alerts
-- ✅ Track response times
+- ✅ Send messages to one unit or to all units on duty
 - ✅ **Backup Requests - Coordinator Actions**:
-  - Acknowledge receipt of backup requests
-  - Mark backup units as en route
-  - Mark backup units as on scene
-  - Escalate requests to the supervisors and the centre manager
+  - Send the unit once the supervisor approves
   - Send a unit at once when lives are at risk; the supervisor reviews it afterwards
 - ❌ Cannot approve or deny backup requests (supervisor only)
 - ❌ Cannot see police evidence or a service's private notes
@@ -739,6 +735,7 @@ Police, fire brigade and ambulance units are dispatched from the same dispatch c
 - **Unit steps** (`unit_step()`): the crew, or a dispatcher when they report by radio, moves a unit from on the way to on scene to finished. The function records the time and the log entry in `emergency_incidents.unit_progress`, only moves forward, and ignores a repeated step. The incident resolves when its last unit finishes. The reporter is told through the `notifyStatus` action.
 - **Unit status**: follows the incidents on its own (sent, on the way, on scene, free; `refresh_unit_status()`). Crews set only free, busy, out of service or off duty, and may change nothing else of their unit (`limit_crew_unit_changes()`). Their position is shared every minute while ConEG is open and they are on duty.
 - **Unit lead's page** (`/police?tab=field` for a member with `is_lead`): current incident with its next step, backup in two taps (`process-backup-request`), team, messages with the centre (`unit-communications`) and unit status. The general field dashboard is one button away.
+- **Dispatcher's page** (`/police?tab=dispatch`): one page with the incidents in the order they need attention (officer in danger, no unit, approved backup, under way), the map, free units and messages. Messages to units go through `unit-communications` with `to_unit_ids`. Approved backup becomes `fulfilled` when a unit of that service is added (`mark_backup_sent()`).
 - **Dispatch time**: `dispatched_at` is the time of the first unit sent and does not change when units change later (`keep_dispatch_time()`).
 
 #### Several Reports of One Emergency (Merging)
@@ -1222,7 +1219,7 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 4. **Coordinate response**
    - Track unit status
    - Facilitate communication
-   - Approve backup requests
+   - Send approved backup
    - Update incident progress
    - Close incident when resolved
 

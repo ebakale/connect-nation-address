@@ -322,7 +322,7 @@ export const useUnitFieldDashboard = ({
       setCommunicationLog(data.messages || []);
       
       // Count unread messages (not acknowledged)
-      const unread = (data.messages || []).filter((msg: any) => !msg.acknowledged).length;
+      const unread = (data.messages || []).filter((msg: any) => !msg.acknowledged && msg.type === 'incoming').length;
       setUnreadCount(unread);
     } catch (error) {
       console.error('Error fetching messages:', error);
@@ -386,25 +386,8 @@ export const useUnitFieldDashboard = ({
           schema: 'public',
           table: 'unit_communications'
         },
-        (payload) => {
-          const newMessage = {
-            ...payload.new,
-            type: payload.new.from_user_id === user.id ? 'outgoing' : 'incoming'
-          };
-          
-          setCommunicationLog(prev => [newMessage, ...prev]);
-          setRecentMessages(prev => [newMessage, ...prev]);
-          
-          // Increment unread count for incoming messages
-          if (payload.new.from_user_id !== user.id) {
-            setUnreadCount(prev => prev + 1);
-            toast({ 
-              title: i18n.t('common:notices.newMessageTitle'), 
-              description: i18n.t('common:notices.messageFrom', { unit: payload.new.emergency_units?.unit_code || i18n.t('common:notices.dispatchName'), text: payload.new.message_content.substring(0, 50) }),
-              duration: 5000
-            });
-          }
-        }
+        // Only that something came: which messages are for this unit is decided by the function
+        () => { void fetchRecentMessages(); }
       )
       .on(
         'postgres_changes',

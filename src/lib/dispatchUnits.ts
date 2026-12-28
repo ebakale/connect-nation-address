@@ -25,7 +25,14 @@ export interface DispatchIncident {
   location_latitude?: number | null;
   location_longitude?: number | null;
   assigned_units?: string[] | null;
+  backup_requested?: boolean | null;
+  backup_request_status?: string | null;
+  backup_service?: string | null;
 }
+
+/** The service whose backup was approved and still has to be sent */
+export const backupToSend = (i: Pick<DispatchIncident, 'backup_requested' | 'backup_request_status' | 'backup_service'>) =>
+  (i.backup_requested && i.backup_request_status === 'approved' ? serviceOf({ service: i.backup_service ?? 'police' }) : null);
 
 /** Straight-line kilometres from a unit to the incident; null when either position is unknown */
 export const distanceKm = (unit: DispatchableUnit, incident: DispatchIncident): number | null => {
@@ -40,7 +47,7 @@ export const distanceKm = (unit: DispatchableUnit, incident: DispatchIncident): 
 /**
  * The free units for an incident, best first: the services it calls for, then
  * the nearest. `suggested` holds one unit for each service it still needs, and
- * `missing` the needed services with no free unit.
+ * `missing` the needed services with no free unit. Approved backup comes first.
  */
 export const unitsFor = (incident: DispatchIncident, units: DispatchableUnit[], everywhere: boolean) => {
   const sent = incident.assigned_units ?? [];
@@ -50,10 +57,12 @@ export const unitsFor = (incident: DispatchIncident, units: DispatchableUnit[], 
     .filter((u) => u.status === 'available' && !isSent(u))
     .filter((u) => everywhere || !incident.city || samePlace(u.coverage_city, incident.city))
     .sort((a, b) => (near(a) === near(b) ? 0 : near(a) - near(b)));
-  const choices = sortUnitsFor(free, incident.emergency_type);
+  const backup = backupToSend(incident);
+  const sorted = sortUnitsFor(free, incident.emergency_type);
+  const choices = backup ? [...sorted.filter((u) => serviceOf(u) === backup), ...sorted.filter((u) => serviceOf(u) !== backup)] : sorted;
 
   const attending = units.filter(isSent).map(serviceOf);
-  const needed = servicesFor(incident.emergency_type).filter((s) => !attending.includes(s));
+  const needed = backup ? [backup] : servicesFor(incident.emergency_type).filter((s) => !attending.includes(s));
   const suggested: string[] = [];
   const missing: EmergencyService[] = [];
   for (const service of needed) {
@@ -100,4 +109,13 @@ export const sendUnits = async (
     return !noticeError && data?.recipients !== 0;
   }));
   return codes.filter((_, i) => !warned[i]);
+};
+
+/** Lives at risk: a unit of the service asked for backup leaves at once, and its supervisor reviews it later. Returns whether its crew was warned. */
+export const sendBackupNow = async (incidentId: string, unitCode: string, title: string, message: string): Promise<boolean> => {
+  const { error } = await supabase.rpc('send_backup_now', { p_incident: incidentId, p_unit_code: unitCode, p_title: title, p_message: message });
+  if (error) throw error;
+  const { data, error: noticeError } = await supabase.functions.invoke('notify-unit-assignment', { body: { incidentId, unitCode } });
+  if (noticeError) console.error('Crew not warned:', unitCode, noticeError);
+  return !noticeError && data?.recipients !== 0;
 };
