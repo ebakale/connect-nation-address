@@ -46,9 +46,9 @@ Una dirección entra en el registro solo cuando un verificador o registrador de 
 
 La comprobación automática solo ordena el trabajo del revisor; la decisión es siempre suya.
 
-**Cómo llega una solicitud.** Un ciudadano la envía desde la app (con la posición de su teléfono, la calle o un punto de referencia, la localidad y la región, una foto y el motivo), o un agente de campo la captura en el lugar. La solicitud es para el edificio: la planta y la puerta se dan al declarar el domicilio. Los negocios y las instituciones (escuelas, clínicas, ministerios) se registran con su propio formulario, en un edificio que ya tiene código o en un lugar nuevo, y sus solicitudes van a una pestaña aparte. Los documentos de propiedad o de representación son privados: los revisores del área solo pueden abrirlos mientras la solicitud está por decidir.
+**Cómo llega una solicitud.** Un ciudadano la envía desde la app (con la posición de su teléfono, la calle o un punto de referencia, la localidad y la región, una foto y el motivo), o un agente de campo la captura en el lugar. La solicitud es para el edificio: la planta y la puerta se dan al declarar el domicilio. Los negocios y las instituciones (escuelas, clínicas, ministerios) se registran con su propio formulario, en un edificio que ya tiene código o en un lugar nuevo, y sus solicitudes se revisan en la misma lista. Los documentos de propiedad o de representación son privados: los revisores del área solo pueden abrirlos mientras la solicitud está por decidir.
 
-**Comprobación automática.** Al revisar, el sistema comprueba la solicitud con reglas claras y la clasifica como «bien», «revisar» o «problema». Nunca aprueba ni rechaza:
+**Comprobación automática.** Cuando un revisor abre la solicitud, el sistema la comprueba con reglas claras y la clasifica como «bien», «revisar» o «problema». Nunca aprueba ni rechaza:
 
 - hay calle o punto de referencia, localidad, región y país;
 - la posición GPS está dentro del país y en la parte declarada (Bioko, la parte continental o Annobón);
@@ -60,14 +60,15 @@ La comprobación automática solo ordena el trabajo del revisor; la decisión es
 1. aprobar;
 2. corregir los datos y aprobar;
 3. rechazar con un motivo: el ciudadano ve el motivo, corrige y la vuelve a enviar;
-4. marcarla para revisión manual;
-5. pedir una visita de campo cuando duda (ver *Visitas de campo*).
+4. pedir una visita de campo cuando duda (ver *Visitas de campo*).
 
-**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones de viviendas, también en edificios mixtos, quedan privadas; las demás se publican. En el mapa para pedir una dirección, quien ha iniciado sesión ve las públicas y los edificios con viviendas o locales registrados por planta y puerta (solo nombre, lugar y código, nunca quién vive allí); las casas privadas no aparecen. El registrador gestiona después qué se publica o se retira de la búsqueda pública.
+**Al aprobar.** Se crea la dirección verificada con su UAC. Las direcciones de viviendas, también en edificios mixtos, quedan privadas; las demás se publican. En el mapa para pedir una dirección, quien ha iniciado sesión ve las públicas y los edificios con viviendas o locales registrados por planta y puerta (solo nombre, lugar y código, nunca quién vive allí); las casas privadas no aparecen. El registrador decide después qué se publica o se retira de la búsqueda pública; las viviendas nunca se publican.
 
 **Edificios y casas muy juntas.** Cada entrada de edificio tiene un solo código. Los apartamentos, locales y oficinas de dentro se distinguen por su planta y su puerta (por ejemplo, planta 3, puerta B), sin código propio. Una casa vecina tiene su propio código, por cerca que esté. Antes de aprobar, el sistema avisa de las direcciones a menos de 20 metros, o a menos de 50 en la misma calle; el revisor decide si es otro edificio, un duplicado o una vivienda de ese edificio.
 
 Las viviendas de un edificio las añade el personal o las propone un residente al declarar su domicilio, y las aprueba un revisor del área. Si otra persona está o estuvo registrada en la misma vivienda, quien la declare después espera a que un revisor lo confirme. El revisor ve quién declara vivir allí y puede pedir una visita de campo o un documento al residente. El documento es privado: el personal solo puede abrirlo mientras la vivienda está por decidir, y solo los revisores del área y los administradores. La lista de viviendas de un edificio no es pública. La planta y la puerta aparecen en los envíos, las etiquetas, los avisos de emergencia y la tarjeta impresa del propio residente. Un envío con planta y puerta solo lo ven los residentes confirmados de esa vivienda, y solo si se envió desde el día en que la declararon.
+
+**Correcciones.** Si un lugar se registró dos veces, el registrador compara las dos direcciones y decide si son la misma. Al unirlas, las personas, viviendas, envíos y organizaciones pasan a la que se conserva, y el código antiguo sigue llevando a ella. Una dirección que alguien usa no se puede eliminar.
 
 ## Direcciones ciudadanas (CAR)
 
@@ -81,15 +82,13 @@ El registro ciudadano dice quién vive dónde: cada persona declara su domicilio
 | Residencia o propiedad | La persona pide que se verifique que vive allí o que es propietaria, con un documento (contrato de alquiler, escritura, certificado) |
 | Personas a cargo | Menores u otras personas que dependen de alguien; su tutor declara dónde viven |
 
-**Verificación de residencia o propiedad.** La solicitud pasa por estas etapas, a cargo de un verificador del área de la dirección:
+**Verificación de residencia o propiedad.** La revisa un verificador o registrador del área de la dirección, en tres pasos:
 
-1. pendiente;
-2. revisión de documentos;
-3. verificación de campo, si hace falta;
-4. revisión legal, si hace falta;
-5. aprobada o rechazada con un motivo.
+1. el revisor mira quién la pide y para qué dirección;
+2. abre el documento y comprueba el nombre, la dirección y la fecha;
+3. decide: aprobar, pedir otro documento, pedir una visita de campo o rechazar con un motivo.
 
-Los administradores del registro ven todas las solicitudes, por etapa, pero no deciden.
+Los administradores del registro ven todas las solicitudes, pero no deciden.
 
 **Personas a cargo.** El tutor las añade desde su app. «Vive conmigo» les pone el domicilio del tutor; cuando el tutor cambia de domicilio, las personas a cargo que viven con él se mudan con él. Quien vive en otro lugar (un estudiante en otra ciudad) se queda donde está.
 
@@ -98,14 +97,14 @@ Los administradores del registro ven todas las solicitudes, por etapa, pero no d
 La mayoría de las solicitudes se comprueban desde la oficina: la posición viene del teléfono del solicitante y el revisor la ve en el mapa. Una visita de campo es para las dudosas: la descripción y el punto no coinciden, el lugar no se ve en el mapa o dos personas lo reclaman.
 
 1. El verificador o registrador del área pulsa «Pedir una visita de campo» en la solicitud y escribe qué hay que comprobar.
-2. Los agentes de campo de esa área la ven en Mi trabajo y en **Visitas de campo**, con el punto en el mapa y la foto del solicitante.
+2. Los agentes de campo de esa área la ven en Mi trabajo y en **Mi ronda**, con el punto en el mapa y la foto del solicitante.
 3. El agente va al lugar y elige: el lugar coincide, existe pero algo no coincide, o no se encontró. Si no coincide, explica por qué.
 4. Añade su posición (el sistema calcula a cuántos metros está del punto pedido) y, si quiere, una foto.
-5. El revisor ve el resultado en la tarjeta de la solicitud y decide. La visita nunca aprueba ni rechaza nada.
+5. El revisor ve el resultado en la solicitud y decide. La visita nunca aprueba ni rechaza nada.
 
-Los administradores del registro ven las visitas pendientes por región.
+Los administradores del registro ven en su página Equipo el trabajo pendiente de cada región y cuántas personas hay para hacerlo.
 
-Los agentes de campo también **capturan direcciones nuevas** en el lugar para quien no puede usar la app: la dirección capturada entra como una solicitud más y sigue el mismo camino de revisión. Tienen un mapa de su zona y una lista de sus envíos pendientes. Pueden capturar sin cobertura: la solicitud se guarda en el teléfono con su posición y su foto y se envía sola al volver la conexión, y el mapa de su zona se puede guardar antes en el teléfono, hasta el nivel de las calles.
+Los agentes de campo también **capturan direcciones nuevas** en el lugar para quien no puede usar la app: la dirección capturada entra como una solicitud más y sigue el mismo camino de revisión. En su ronda ven qué se decidió de cada una y, si se rechazó, por qué. Pueden capturar sin cobertura: la solicitud se guarda en el teléfono con su posición y su foto y se envía sola al volver la conexión, y el mapa de su zona se puede guardar antes en el teléfono, hasta el nivel de las calles.
 
 ## Emergencias y policía
 

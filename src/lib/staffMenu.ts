@@ -7,7 +7,7 @@
 import {
   Activity, BarChart3, Banknote, Building2, Globe, Headset, Camera, CheckCircle, Clock, Crown, Home, Inbox, Landmark,
   Map as MapIcon, MapPin, MapPinned, Navigation, Package, Radio, Search, Settings, Shield, ShieldCheck, Smartphone, Star, Truck,
-  Undo2, User, Users, Wallet, type LucideIcon,
+  Undo2, User, Users, Wallet, Wrench, type LucideIcon,
 } from 'lucide-react';
 import type { UserRole } from '@/hooks/useUserRole';
 import { ROUTE_ROLES } from './routeAccess';
@@ -89,17 +89,16 @@ export function buildStaffMenu({
       key: 'registry',
       label: 'common:staffMenu.registry',
       items: [
-        registrar && item('registry:registrar-dashboard', 'dashboard:registrarDashboard', Crown, view('registrar-dashboard')),
-        canVerifyNAR && !registrar && !adminAccess &&
-          item('registry:verification-queue', 'dashboard:verificationQueue', CheckCircle, view('verification-queue')),
+        // In the order of the work: decide what waits, then look after what is registered
+        (canVerifyNAR || registrar) && item('registry:verification-queue', 'registry:menu.requests', CheckCircle, view('verification-queue')),
         (carAdmin || canVerifyCAR || registrar) &&
-          item('registry:residency-verification', 'dashboard:residencyVerification', ShieldCheck, view('residency-verification')),
-        carAdmin && item('registry:car-admin', 'dashboard:carAdministration', Settings, view('car-admin')),
-        fieldAgent && item('registry:capture-address', 'dashboard:captureAddress', Camera, view('capture-address')),
-        fieldAgent && item('registry:field-visits', 'dashboard:fieldVisits.menu', MapPinned, view('field-visits')),
-        fieldAgent && item('registry:field-drafts', 'dashboard:myDrafts', Clock, view('field-drafts')),
+          item('registry:residency-verification', 'registry:menu.residency', ShieldCheck, view('residency-verification')),
+        registrar && item('registry:address-corrections', 'registry:menu.corrections', Wrench, view('address-corrections')),
+        registrar && item('registry:address-publishing', 'registry:menu.publishing', Globe, view('address-publishing')),
+        fieldAgent && item('registry:field-visits', 'registry:round.title', MapPinned, view('field-visits')),
+        (fieldAgent || registrar) && item('registry:capture-address', 'registry:round.newAddress', Camera, view('capture-address')),
         fieldAgent && item('registry:field-map', 'dashboard:fieldMap.fieldMap', MapPin, view('field-map')),
-        registrar && item('registry:unified-address-request', 'dashboard:registerAddress', Home, view('unified-address-request')),
+        carAdmin && item('registry:car-admin', 'dashboard:carAdministration', Users, view('car-admin')),
         // Everyone with address work can look an address up (this used to sit on the Overview page)
         item('registry:address-search', 'dashboard:addressSearch', Search, view('address-search')),
       ].filter(Boolean) as StaffMenuItem[],
@@ -112,9 +111,11 @@ export function buildStaffMenu({
       key: 'administration',
       label: 'common:staffMenu.administration',
       items: [
-        item('registry:admin-panel', 'dashboard:admin', Settings, view('admin-panel')),
-        item('registry:analytics', 'dashboard:analytics', BarChart3, view('analytics')),
-      ],
+        item('registry:registry-team', 'registry:menu.team', Users, view('registry-team')),
+        // The registry administrator finds the figures in the team page, and has no technical tools
+        admin && item('registry:admin-panel', 'dashboard:admin', Settings, view('admin-panel')),
+        admin && item('registry:analytics', 'dashboard:analytics', BarChart3, view('analytics')),
+      ].filter(Boolean) as StaffMenuItem[],
     });
   }
 

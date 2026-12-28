@@ -7,17 +7,20 @@ import { StaffLayout } from '@/components/staff/StaffLayout';
 import { showOnboarding } from '@/lib/tour';
 import { KeyboardShortcutsDialog } from '@/components/KeyboardShortcutsDialog';
 import { MapErrorBoundary } from '@/components/ErrorBoundary';
-import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, AddressCaptureForm, DraftManager, UniversalFieldMap, AddressVerificationQueue, AnalyticsReports, ProvinceManagement, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyVerificationManager, AdminPanel, RegistrarDashboardView, FieldVisits } from './unified-dashboard/components';
+import { SectionLoader, AddressMapViewer, AddressSearch, AddressDataManager, UnifiedAddressRequestFlow, AddressRequestStatus, CaptureSteps, FieldRound, UniversalFieldMap, AddressReviews, AddressCorrections, AddressPublishing, RegistryTeam, AnalyticsReports, ProvinceManagement, RecentSearchesManager, SavedLocationsManager, ProfileEditor, ResidencyReviews, ResidencyVerificationManager, AdminPanel } from './unified-dashboard/components';
 import { useUnifiedDashboard } from './unified-dashboard/useUnifiedDashboard';
+import { useWorkRoles } from '@/lib/workRoles';
 import { CarAdminView } from './unified-dashboard/CarAdminView';
 
 // Main dashboard for citizens, field agents, verifiers, registrars and admins. State and actions live in useUnifiedDashboard; larger views are their own files in ./unified-dashboard.
 const UnifiedDashboard = () => {
   const dashboard = useUnifiedDashboard();
+  const work = useWorkRoles();
   const {
     activeView,
     getViewTitle,
     goBack,
+    hasSystemAdminAccess,
     loading,
     selectedAddress,
     setActiveView,
@@ -91,6 +94,8 @@ const UnifiedDashboard = () => {
 
       case 'submit-request':
       case 'unified-address-request':
+        // Staff who capture addresses have their own steps for it
+        if (work.registrar || work.fieldVisits) return <Navigate to="/dashboard?view=capture-address" replace />;
         return (
           <div className="max-w-4xl">
             <UnifiedAddressRequestFlow
@@ -108,27 +113,11 @@ const UnifiedDashboard = () => {
         );
 
       case 'capture-address':
-        return (
-          <div className="max-w-4xl">
-            <AddressCaptureForm 
-              onCancel={goBack}
-            />
-          </div>
-        );
+        // A field agent goes back to the round, a registrar to where they were
+        return <div className="mx-auto max-w-2xl"><CaptureSteps onLeave={goBack} /></div>;
 
       case 'field-visits':
-        return (
-          <div className="max-w-4xl">
-            <FieldVisits />
-          </div>
-        );
-
-      case 'field-drafts':
-        return (
-          <div className="max-w-6xl">
-            <DraftManager />
-          </div>
-        );
+        return <div className="mx-auto max-w-2xl"><FieldRound /></div>;
 
       case 'field-map':
         return (
@@ -140,11 +129,16 @@ const UnifiedDashboard = () => {
         );
 
       case 'verification-queue':
-        return (
-          <div className="max-w-6xl">
-            <AddressVerificationQueue />
-          </div>
-        );
+        return <div className="mx-auto max-w-3xl"><AddressReviews /></div>;
+
+      case 'address-corrections':
+        return <div className="mx-auto max-w-4xl"><AddressCorrections /></div>;
+
+      case 'address-publishing':
+        return <div className="mx-auto max-w-4xl"><AddressPublishing /></div>;
+
+      case 'registry-team':
+        return <div className="mx-auto max-w-6xl"><RegistryTeam /></div>;
 
       case 'analytics':
         return (
@@ -198,6 +192,8 @@ const UnifiedDashboard = () => {
         );
 
       case 'residency-verification':
+        // Reviewers decide; who oversees them looks the requests up
+        if (work.reviewResidency) return <div className="mx-auto max-w-3xl"><ResidencyReviews /></div>;
         return (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
@@ -205,7 +201,6 @@ const UnifiedDashboard = () => {
                 <h2 className="text-2xl font-bold">{t('dashboard:residencyVerification')}</h2>
                 <p className="text-muted-foreground">{t('dashboard:manageResidencyVerifications')}</p>
               </div>
-              <Badge variant="outline">{t('dashboard:carVerifier')}</Badge>
             </div>
             <ResidencyVerificationManager />
           </div>
@@ -221,6 +216,8 @@ const UnifiedDashboard = () => {
         return <CarAdminView dashboard={dashboard} />;
 
       case 'admin-panel':
+        // The technical tools are the system administrator's
+        if (!hasSystemAdminAccess) return <Navigate to="/dashboard?view=registry-team" replace />;
         return (
           <div className="max-w-6xl space-y-6">
             <AdminPanel />
@@ -230,13 +227,6 @@ const UnifiedDashboard = () => {
       case 'integration':
         // Older links: integrations are managed in Admin › API & Webhooks
         return <Navigate to="/dashboard?view=admin-panel&tab=api-webhooks" replace />;
-
-      case 'registrar-dashboard':
-        return (
-          <div className="max-w-7xl">
-            <RegistrarDashboardView />
-          </div>
-        );
 
       default:
         return (

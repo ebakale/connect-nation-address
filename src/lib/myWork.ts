@@ -7,6 +7,7 @@
 // Row-level security still decides what each person may read.
 import { AlertTriangle, Building2, MapPin, Package, PackageCheck, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { OPEN_RESIDENCY } from '@/lib/residencyReview';
 import type { WorkRoles } from '@/lib/workRoles';
 import { formatPlace } from '@/lib/addressPlace';
 import { formatUnit } from '@/lib/units';
@@ -51,7 +52,6 @@ export interface WorkQueue {
 
 const SHOWN = 5;
 const ACTIVE_INCIDENT = ['reported', 'dispatched', 'responding', 'on_scene'];
-const OPEN_RESIDENCY = ['pending', 'document_review', 'field_verification', 'legal_review'] as const;
 
 const humanize = (value: string) => value.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
@@ -271,8 +271,7 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
   }
 
   if (work.reviewAddressRequests) {
-    // Registrars decide requests in their dashboard's approval tab, NAR verifiers in their queue
-    const to = work.registrar ? '/dashboard?view=registrar-dashboard&tab=approval' : '/dashboard?view=verification-queue';
+    const to = '/dashboard?view=verification-queue';
     queues.push({
       id: 'address-requests',
       title: 'myWork.addressRequests',
@@ -302,7 +301,7 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
   }
 
   if (work.reviewAddressRequests) {
-    const to = `${work.registrar ? '/dashboard?view=registrar-dashboard&tab=approval' : '/dashboard?view=verification-queue'}&units=1`;
+    const to = '/dashboard?view=verification-queue&units=1';
     queues.push({
       id: 'address-units',
       title: 'address:units.tab',
@@ -320,7 +319,7 @@ export const buildWorkQueues = (work: WorkRoles): WorkQueue[] => {
         return {
           count: data.length,
           items: data.slice(0, SHOWN).map((u) => ({
-            id: u.id, title: formatUnit(u.unit, i18n.t), detail: [formatPlace(u), u.city].filter(Boolean).join(', '), since: u.created_at, to,
+            id: u.id, title: formatUnit(u.unit, i18n.t), detail: [formatPlace(u), u.city].filter(Boolean).join(', '), since: u.created_at, to: `${to}&request=${u.id}`,
           })),
         };
       },

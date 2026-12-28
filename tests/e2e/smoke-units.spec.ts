@@ -63,6 +63,8 @@ test.describe('Smoke: homes in a building', () => {
     await signInAs(page, ['verifier'], { 'rpc/address_units_for_staff': [waiting], 'rpc/home_applicants_for_staff': [applicant] }, { scopes: verifier });
     const sent = await record(page, 'rest/v1/rpc/decide_address_unit', null);
     await page.goto('/dashboard?view=verification-queue&units=1');
+    await expect(page.getByTestId('review-list').getByRole('listitem')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Start with the oldest' }).click();
     const card = page.getByTestId('pending-unit');
     await expect(card.getByText('Floor 3, door B')).toBeVisible();
     await expect(card.getByText('1 person is waiting')).toBeVisible();
@@ -80,7 +82,7 @@ test.describe('Smoke: homes in a building', () => {
     const home = { ...applicant, unit_status: 'approved', living_there: 1 };
     await signInAs(page, ['verifier'], { 'rpc/address_units_for_staff': [], 'rpc/home_applicants_for_staff': [home] }, { scopes: verifier });
     const sent = await record(page, 'rest/v1/rpc/decide_home', null);
-    await page.goto('/dashboard?view=verification-queue&units=1');
+    await page.goto('/dashboard?view=verification-queue&units=1&request=home-1');
     const card = page.getByTestId('pending-home');
     await expect(card.getByText('Ana Nsue says they live or work here')).toBeVisible();
     await expect(card.getByText('1 other household is confirmed here')).toBeVisible();
@@ -98,7 +100,7 @@ test.describe('Smoke: homes in a building', () => {
     await signInAs(page, ['verifier'], { 'rpc/address_units_for_staff': [waiting], 'rpc/home_applicants_for_staff': [applicant, second], home_visits: [visit] }, { scopes: verifier });
     const visits = await record(page, 'rest/v1/rpc/request_home_visit', null);
     const documents = await record(page, 'rest/v1/rpc/request_home_document', null);
-    await page.goto('/dashboard?view=verification-queue&units=1');
+    await page.goto('/dashboard?view=verification-queue&units=1&request=unit-1');
     const card = page.getByTestId('pending-unit');
     await expect(card.getByText('Only two floors')).toBeVisible();
     await expect(card.getByRole('button', { name: "Agent's photo" })).toBeVisible();
@@ -124,7 +126,11 @@ test.describe('Smoke: homes in a building', () => {
     await page.goto('/dashboard?view=field-visits&request=visit-1');
     await expect(page.getByText('Floor 3, door B · Calle A')).toBeVisible();
     await expect(page.getByText('Ana Nsue says they live or work here')).toBeVisible();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    // The next step waits for an answer
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await page.getByRole('radio', { name: 'The place matches the request' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
     await page.locator('input[type="file"]').setInputFiles({ name: 'door.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('x') });
     await page.getByRole('button', { name: 'Send the visit' }).click();
     await expect.poll(() => sent.length).toBe(1);
@@ -163,8 +169,10 @@ test.describe('Smoke: homes in a building', () => {
     });
     const sent = await record(page, 'rest/v1/rpc/approve_request_as_unit', { success: true });
     await page.goto('/dashboard?view=verification-queue');
-    await page.getByRole('heading', { name: 'Address Request', exact: true }).click();
-    await page.getByRole('button', { name: /^Approve/ }).first().click();
+    await page.getByRole('button', { name: 'Start with the oldest' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Approve', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByText(/4m/)).toBeVisible();
     await dialog.getByRole('button', { name: 'It is in this building' }).click();

@@ -7,12 +7,12 @@
 import { AlertTriangle, MapPin, Package, PackageCheck, ShieldCheck, Truck, Users, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import type { WorkRoles } from '@/lib/workRoles';
+import { OPEN_RESIDENCY } from '@/lib/residencyReview';
 import { agentServes } from '@/hooks/usePostalAgents';
 
 /** At most this many records are read per group; enough for a team overview */
 const READ_LIMIT = 1000;
 const ACTIVE_INCIDENT = ['reported', 'dispatched', 'responding', 'on_scene'];
-const OPEN_RESIDENCY = ['pending', 'document_review', 'field_verification', 'legal_review'] as const;
 
 /** A record that a supervisor can hand to someone else */
 export interface TeamItem {

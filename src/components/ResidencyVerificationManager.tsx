@@ -21,7 +21,6 @@ import { VerificationReviewDialog } from './VerificationReviewDialog';
 import { useDetailParam } from '@/hooks/useDetailParam';
 import { cn } from '@/lib/utils';
 import { useUserRole } from '@/hooks/useUserRole';
-import { useWorkRoles } from '@/lib/workRoles';
 import { inReviewScope, reviewScopeFilter, useReviewScope } from '@/lib/reviewScope';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
@@ -51,26 +50,17 @@ interface VerificationRequest {
   } | null;
 }
 
+/** Every residency request with its state, to look at. Reviewers decide in ResidencyReviews */
 export const ResidencyVerificationManager = () => {
   const { t } = useTranslation(['admin', 'common']);
   const [verifications, setVerifications] = useState<VerificationRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [reviewNotes, setReviewNotes] = useState('');
-  const [reviewStatus, setReviewStatus] = useState('');
   // The request under review lives in the page address (?verification=<id>)
   const detail = useDetailParam('verification');
   const selectedVerification = detail.id ? verifications.find((v) => v.id === detail.id) ?? null : null;
-  // A new request starts with an empty review
-  useEffect(() => {
-    setReviewNotes('');
-    setReviewStatus('');
-  }, [detail.id]);
-  
   const { canVerifyAddresses, hasAdminAccess, isResidencyVerifier, loading: roleLoading } = useUserRole();
-  // Verifiers and registrars decide; registry admins see the requests (src/lib/workRoles.ts)
-  const work = useWorkRoles();
   const { toast } = useToast();
 
   // The reviewer's own area, from their verifier or registrar role (src/lib/reviewScope.ts)
@@ -216,37 +206,6 @@ export const ResidencyVerificationManager = () => {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- scope is followed through scopeKey
   }, [canVerifyAddresses, hasAdminAccess, statusFilter, scopeKey, toast]);
-
-  const updateVerificationStatus = async (verificationId: string, newStatus: string, notes?: string) => {
-    try {
-      const { error } = await supabase
-        .from('residency_ownership_verifications')
-        .update({
-          status: newStatus as any,
-          verification_notes: notes,
-          verified_by: newStatus !== 'pending' ? (await supabase.auth.getUser()).data.user?.id : null,
-          verified_at: newStatus !== 'pending' ? new Date().toISOString() : null
-        })
-        .eq('id', verificationId);
-
-      if (error) throw error;
-
-      toast({
-        title: t('admin:statusUpdated'),
-        description: t('admin:verificationStatusUpdated', { status: newStatus }),
-      });
-
-      await fetchVerifications();
-      detail.close();
-    } catch (error: any) {
-      console.error('Error updating verification:', error);
-      toast({
-        title: t('common:error', { defaultValue: 'Error' }),
-        description: error.message || t('admin:failedToUpdateVerificationStatus', { defaultValue: 'Failed to update verification status' }),
-        variant: 'destructive'
-      });
-    }
-  };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -451,12 +410,6 @@ export const ResidencyVerificationManager = () => {
         isOpen={!!selectedVerification}
         onClose={detail.close}
         verification={selectedVerification}
-        reviewStatus={reviewStatus}
-        reviewNotes={reviewNotes}
-        onReviewStatusChange={setReviewStatus}
-        onReviewNotesChange={setReviewNotes}
-        onUpdateStatus={updateVerificationStatus}
-        canDecide={work.reviewResidency}
       />
     </div>
   );

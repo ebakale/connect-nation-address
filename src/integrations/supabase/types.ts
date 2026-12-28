@@ -2475,7 +2475,8 @@ export type Database = {
       home_visits: {
         Row: {
           id: string
-          unit_id: string
+          unit_id: string | null
+          verification_id: string | null
           citizen_address_id: string | null
           question: string
           requested_by: string | null
@@ -5048,6 +5049,12 @@ export type Database = {
           longitude: number | null
         }[]
       }
+      request_residency_visit: { Args: { p_verification_id: string; p_question: string }; Returns: undefined }
+      possible_duplicate_addresses: { Args: Record<PropertyKey, never>; Returns: { first: Json; second: Json; metres: number }[] }
+      addresses_are_different: { Args: { p_first: string; p_second: string }; Returns: undefined }
+      merge_addresses: { Args: { p_keep: string; p_remove: string }; Returns: Json }
+      delete_unused_address: { Args: { p_id: string; p_reason: string }; Returns: undefined }
+      set_address_public: { Args: { p_id: string; p_public: boolean }; Returns: undefined }
       request_home_visit: { Args: { p_unit_id: string; p_address_id: string | null; p_question: string }; Returns: undefined }
       record_home_visit: {
         Args: { p_visit_id: string; p_result: string; p_report?: string; p_latitude?: number; p_longitude?: number; p_photo_path?: string }

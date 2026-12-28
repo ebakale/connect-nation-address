@@ -4,9 +4,6 @@ import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 // Sections below are downloaded only when they are opened.
 
-export const RegistrarDashboardView = lazyWithRetry(() =>
-  import("@/components/RegistrarDashboardView").then((m) => ({ default: m.RegistrarDashboardView })));
-
 export const BusinessDirectory = lazyWithRetry(() =>
   import("@/components/BusinessDirectory").then((m) => ({ default: m.BusinessDirectory })));
 
@@ -37,10 +34,6 @@ export const SavedLocationsManager = lazyWithRetry(() =>
 export const UniversalFieldMap = lazyWithRetry(() =>
   import("@/components/UniversalFieldMap").then((m) => ({ default: m.UniversalFieldMap })));
 
-export const DraftManager = lazyWithRetry(() => import("@/components/DraftManager"));
-export const FieldVisits = lazyWithRetry(() =>
-  import("@/components/FieldVisits").then((m) => ({ default: m.FieldVisits })));
-
 export const ProfileEditor = lazyWithRetry(() =>
   import("@/components/ProfileEditor").then((m) => ({ default: m.ProfileEditor })));
 
@@ -50,12 +43,6 @@ export const AnalyticsReports = lazyWithRetry(() =>
 
 export const ProvinceManagement = lazyWithRetry(() =>
   import("@/components/ProvinceManagement").then((m) => ({ default: m.ProvinceManagement })));
-
-export const AddressVerificationQueue = lazyWithRetry(() =>
-  import("@/components/AddressVerificationQueue").then((m) => ({ default: m.AddressVerificationQueue })));
-
-export const AddressCaptureForm = lazyWithRetry(() =>
-  import("@/components/AddressCaptureForm").then((m) => ({ default: m.AddressCaptureForm })));
 
 export const AddressRequestStatus = lazyWithRetry(() =>
   import("@/components/AddressRequestStatus").then((m) => ({ default: m.AddressRequestStatus })));
@@ -71,6 +58,21 @@ export const AddressDataManager = lazyWithRetry(() =>
   import("@/components/AddressDataManager").then((m) => ({ default: m.AddressDataManager })));
 
 export const AdminPanel = lazyWithRetry(() => import("@/components/AdminPanel"));
+
+export const AddressReviews = lazyWithRetry(() =>
+  import("@/components/review/AddressReviews").then((m) => ({ default: m.AddressReviews })));
+export const ResidencyReviews = lazyWithRetry(() =>
+  import("@/components/review/ResidencyReviews").then((m) => ({ default: m.ResidencyReviews })));
+export const AddressCorrections = lazyWithRetry(() =>
+  import("@/components/registry/AddressCorrections").then((m) => ({ default: m.AddressCorrections })));
+export const AddressPublishing = lazyWithRetry(() =>
+  import("@/components/registry/AddressPublishing").then((m) => ({ default: m.AddressPublishing })));
+export const RegistryTeam = lazyWithRetry(() =>
+  import("@/components/registry/RegistryTeam").then((m) => ({ default: m.RegistryTeam })));
+export const FieldRound = lazyWithRetry(() =>
+  import("@/components/field/FieldRound").then((m) => ({ default: m.FieldRound })));
+export const CaptureSteps = lazyWithRetry(() =>
+  import("@/components/field/CaptureSteps").then((m) => ({ default: m.CaptureSteps })));
 
 export const SectionLoader = () => (
   <div className="flex items-center justify-center py-16" role="status" aria-label="Loading">

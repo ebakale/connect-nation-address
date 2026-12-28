@@ -161,14 +161,14 @@ The system implements 20+ distinct roles organized by module with verification d
 **Permissions**:
 - ✅ Submit addresses via address_requests table (pending status)
 - ✅ Upload photos and supporting documents
-- ✅ View own submissions
+- ✅ View own submissions, with the decision and its reason
 - ✅ Access offline capture tools
 - ✅ View addresses within geographic scope
 - ❌ Cannot directly create verified addresses
 - ❌ Cannot verify or publish addresses
 
 **Geographic Scope**: District-level assignment
-**Primary Dashboard**: Unified Dashboard → Field Agent view
+**Primary Dashboard**: `/dashboard?view=field-visits` (My round) and `?view=capture-address` (New address)
 
 #### 2. Verifier (Unified)
 **Purpose**: Quality assurance and address/residency validation
@@ -181,11 +181,10 @@ The verifier role uses **verification domain scope** to determine capabilities:
 **Permissions (NAR Domain)**:
 - ✅ Review and verify draft addresses
 - ✅ Set verified=true via approve_address_request()
-- ✅ Detect and merge duplicates
 - ✅ Access photo evidence
 - ✅ Flag addresses for review
 - ✅ Create quality reports
-- ❌ Cannot set public=true (auto-handled by system)
+- ❌ Cannot publish, withdraw, merge or delete addresses
 
 **Permissions (CAR Domain)**:
 - ✅ Review citizen address declarations
@@ -195,37 +194,40 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Review supporting documentation
 
 **Geographic Scope**: Province-level access
-**Primary Dashboard**: Unified Dashboard → Verifier view
+**Primary Dashboard**: `/dashboard?view=verification-queue` and `?view=residency-verification`
 
 #### 3. Registrar
 **Purpose**: Final approval and publication authority
 
 **Permissions**:
 - ✅ All Verifier permissions (both NAR and CAR)
-- ✅ Override auto-publishing decisions
-- ✅ Unpublish addresses when needed (set public=false)
+- ✅ Publish and withdraw addresses (`set_address_public()`; never homes)
+- ✅ Merge two addresses of one place (`merge_addresses()`) and delete unused ones (`delete_unused_address()`)
 - ✅ Manage provincial address hierarchy
 - ✅ Override verification decisions
 - ✅ Generate official reports
 - ✅ Approve address requests (includes verification + auto-publication)
 
 **Geographic Scope**: Province-level authority
-**Primary Dashboard**: Unified Dashboard → Registrar view
+**Primary Dashboard**: the verifier's pages, plus `/dashboard?view=address-corrections` and `?view=address-publishing`
 
 #### 4. NAR Admin (NDAA Admin)
 **Purpose**: System administration and national oversight
 
 **Permissions**:
-- ✅ All system permissions for NAR module
-- ✅ Manage API integrations
-- ✅ Configure system settings
-- ✅ Access all audit logs
-- ✅ User management
-- ✅ Bulk operations
-- ✅ Quality dashboard access
+- ✅ See the waiting work of every region and who can do it
+- ✅ Manage the accounts of registry staff
+- ✅ See figures and quality of the registry
+- ❌ Does not decide requests, and has no technical tools (system administrator)
 
 **Geographic Scope**: National-level access
-**Primary Dashboard**: Unified Dashboard → Admin view
+**Primary Dashboard**: `/dashboard?view=registry-team`
+
+#### Registry corrections and residency visits (migration `20270118120000`)
+
+- **Merging** moves people, homes, businesses, mail and the rest to the address that stays, in one step, and records the removed code in `address_removals`; `resolve_address_code()` keeps leading the old code to the address that stays. Pairs marked as different places (`address_pairs_checked`) are not proposed again.
+- **An address in use cannot be deleted**: the trigger `keep_addresses_in_use` refuses it, also outside the app.
+- **Residency requests**: `request_residency_visit()` creates a `home_visits` row for the area's field agents. A refusal or a request for another document needs a reason (trigger `residency_needs_reason`).
 
 ### CAR (Citizen Address Repository) Roles
 
@@ -363,7 +365,7 @@ The verifier role uses **verification domain scope** to determine capabilities:
 - ✅ Backup and recovery operations
 
 **Geographic Scope**: National
-**Primary Dashboard**: Unified Dashboard → Admin view
+**Primary Dashboard**: `/dashboard?view=registry-team`
 
 #### 13. Data Steward
 **Purpose**: Data quality and governance
@@ -979,7 +981,7 @@ Anyone can text an address code, full (`GQ-BN-MAL-001A00-AB`) or short (`MAL 482
 
 Every figure shown comes from recorded data; nothing is estimated or made up.
 
-- **Registry (CAR) analytics**: CAR Administration → Analytics shows coverage, quality and privacy on one page. The registrar dashboard shows coverage and quality under Analytics → CAR Analytics.
+- **Registry (CAR) analytics**: CAR Administration → Analytics shows coverage, quality and privacy on one page. The registry administrator's Team page shows figures and quality under Figures.
 - **Processing trends** (Quality dashboard): confirmed and pending registry addresses day by day over the last four weeks, from the daily snapshots in `car_quality_metrics`. A snapshot is saved each day the dashboard is opened, so the chart appears from the second day.
 - **Police unit performance**: for each unit, the incidents it was assigned to and the share now resolved or closed. The ten busiest units are listed.
 - **Integration health**: current figures per endpoint from `integration_health_metrics`; there is no history chart.
@@ -1104,8 +1106,8 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
 #### Address Verification Process
 1. **Access verification queue**
    - Login to Dashboard
-   - Navigate to Verification Queue
-   - Filter by priority/date/district
+   - Open Address requests: one list, the oldest first
+   - Each request has three steps: the place, the proof, the decision
    - Note: Only addresses within your geographic scope appear
 
 2. **Review address details**
@@ -1124,10 +1126,8 @@ Every figure shown comes from recorded data; nothing is estimated or made up.
      - Sets verified=true
      - Auto-publishes based on address type
      - Generates UAC automatically
-   - **Flag for correction**: If issues found
-     - Specify correction needed
-     - Add reviewer notes
-     - Send back to submitter
+   - **Correct and approve**, **ask for a field visit**, or **refuse** with a
+     reason the applicant reads
    - **Reject**: If fundamental issues
      - Provide detailed reason
      - Document decision

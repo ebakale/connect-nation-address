@@ -1,3 +1,5 @@
+import { setDefaultOptions, type Locale } from 'date-fns';
+import { enUS, es, fr } from 'date-fns/locale';
 import i18n, { type BackendModule, type ReadCallback, type ResourceKey } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -8,7 +10,7 @@ type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 // Loaded at startup. Other files in locales/ (such as docs.json, used only by
 // the Documentation page) are loaded when a page first asks for them.
-const NAMESPACES = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo'];
+const NAMESPACES = ['common', 'auth', 'dashboard', 'address', 'emergency', 'admin', 'countries', 'car', 'business', 'postal', 'demo', 'registry'];
 
 // Translation files are downloaded per language, only when that language is
 // used (Vite builds each JSON file into its own small file). Previously all
@@ -146,6 +148,12 @@ export const i18nReady = i18n
   .catch((error) => {
     console.error('Error initializing translations:', error);
   });
+
+// "5 minutes ago" and written dates (date-fns) follow the app's language
+const DATE_LOCALES: Record<string, Locale> = { en: enUS, es, fr };
+const followLanguage = () => setDefaultOptions({ locale: DATE_LOCALES[i18n.resolvedLanguage ?? 'en'] ?? enUS });
+i18n.on('initialized', followLanguage);
+i18n.on('languageChanged', followLanguage);
 
 // Load translation fixes after initial setup
 void i18nReady.then(loadTranslationFixes);

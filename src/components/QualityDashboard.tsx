@@ -16,7 +16,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useToast } from "@/hooks/use-toast";
-import { QualityIssuesFixer } from './QualityIssuesFixer';
+import { AddressCorrections } from '@/components/registry/AddressCorrections';
 
 import { REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
 interface CoverageAnalytics {
@@ -70,7 +70,7 @@ interface CoverageAnalytics {
 
 export function QualityDashboard() {
   const { t, i18n } = useTranslation('admin');
-  const { loading: roleLoading, scopesByRole } = useUserRole();
+  const { loading: roleLoading, scopesByRole, isRegistrar, hasSystemAdminAccess } = useUserRole();
   const [analytics, setAnalytics] = useState<CoverageAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -328,13 +328,10 @@ export function QualityDashboard() {
   // Show Quality Issues Fixer if requested
   if (showQualityFixer) {
     return (
-      <QualityIssuesFixer 
-        onClose={() => setShowQualityFixer(false)}
-        onIssuesFixed={() => {
-          fetchAnalytics();
-          fetchQualityMetrics();
-        }}
-      />
+      <div className="space-y-4">
+        <Button variant="outline" onClick={() => { setShowQualityFixer(false); fetchAnalytics(); fetchQualityMetrics(); }}>{t('common:buttons.back')}</Button>
+        <AddressCorrections />
+      </div>
     );
   }
 
@@ -629,14 +626,15 @@ export function QualityDashboard() {
                     <Eye className="h-4 w-4 mr-2" />
                     {showQualityIssues ? t('admin:quality.hideQualityIssues') : t('admin:quality.viewQualityIssues')}
                   </Button>
-                  <Button 
+                  {/* Correcting is the registrar's; the registry administrator sees the figures */}
+                  {(isRegistrar || hasSystemAdminAccess) && <Button 
                     onClick={() => setShowQualityFixer(true)}
                     size="sm"
                     className="w-full mt-2 bg-orange-600 hover:bg-orange-700"
                   >
                     <Settings className="h-4 w-4 mr-2" />
                     {t('admin:quality.fixIssues')}
-                  </Button>
+                  </Button>}
                 </div>
                 
                 {showQualityIssues && (

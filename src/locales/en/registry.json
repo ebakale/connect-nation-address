@@ -1,0 +1,277 @@
+{
+  "steps": {
+    "back": "Back",
+    "next": "Continue",
+    "cancel": "Cancel",
+    "leave": "Leave"
+  },
+  "reason": {
+    "placeholder": "Write the reason",
+    "hint": "The person will read exactly this."
+  },
+  "queue": {
+    "failed": "It could not be loaded. Please try again.",
+    "retry": "Try again",
+    "loading": "Loading",
+    "remaining_zero": "This is the last one",
+    "remaining_one": "{{count}} more after this one",
+    "remaining_other": "{{count}} more after this one",
+    "gone": "This one is no longer waiting: someone has already dealt with it.",
+    "count_one": "{{count}} waiting",
+    "count_other": "{{count}} waiting",
+    "start": "Start with the oldest",
+    "more": "Show more",
+    "toList": "Back to the list",
+    "visitAsked": "Waiting for a visit",
+    "visitDone": "Visit done"
+  },
+  "place": {
+    "badPosition": "The position must be in the country: check latitude and longitude."
+  },
+  "menu": {
+    "requests": "Address requests",
+    "residency": "Residency requests",
+    "corrections": "Correct addresses",
+    "publishing": "Publish addresses",
+    "team": "Team"
+  },
+  "address": {
+    "steps": {
+      "place": "The place",
+      "proof": "The proof",
+      "decide": "Decide"
+    },
+    "none": "No requests are waiting in your area.",
+    "noName": "Organisation without a name",
+    "organization": "Organisation",
+    "newAddress": "New address",
+    "homeInBuilding": "Home in a building",
+    "secondHousehold": "Another household in a home",
+    "buildingHomes": "Homes in a building",
+    "refused": "Refused earlier",
+    "inBuilding": "In the registered building",
+    "nearby_one": "{{count}} address is already registered here or very close. Check that it is not the same place.",
+    "nearby_other": "{{count}} addresses are already registered here or very close. Check that it is not the same place.",
+    "noPosition": "No position was sent.",
+    "noPhoto": "No photo",
+    "checking": "Checking the place…",
+    "notChecked": "The automatic check is not available now. You can still decide.",
+    "phone": "Phone",
+    "email": "Email",
+    "why": "Reason given",
+    "fromAgent": "A field agent captured this address on the spot.",
+    "approve": "Approve",
+    "approved": "Approved.",
+    "approveFailed": "It could not be approved. Please try again.",
+    "correct": "Correct and approve",
+    "saveAndApprove": "Save and approve",
+    "refuse": "Refuse",
+    "refuseWhy": "Why is it refused?",
+    "refuseSend": "Refuse and send the reason",
+    "refusedDone": "Refused. The person can read the reason.",
+    "refuseFailed": "It could not be refused. Please try again.",
+    "refuseReasons": [
+      "This place already has an address.",
+      "The position on the map is not that of the place.",
+      "The document does not prove the right to this place.",
+      "The photo does not show the place."
+    ]
+  },
+  "residency": {
+    "steps": {
+      "who": "Person and address",
+      "document": "The document",
+      "decide": "Decide"
+    },
+    "none": "No residency requests are waiting in your area.",
+    "noName": "Person without a name",
+    "started": "Already started",
+    "says": "Asks to confirm: {{what}}. Says they are: {{as}}.",
+    "type": {
+      "residency": "Residence",
+      "ownership": "Ownership"
+    },
+    "as": {
+      "owner": "owner",
+      "tenant": "tenant",
+      "family_member": "family member",
+      "authorized_representative": "authorised representative",
+      "other": "other"
+    },
+    "noPlace": "The address of this request could not be found.",
+    "noDocument": "No document was sent.",
+    "documentFailed": "The document could not be opened.",
+    "checks": {
+      "name": "The name is that of the person asking.",
+      "address": "The address is the one of this request.",
+      "date": "It is complete, readable and not out of date."
+    },
+    "lastNote": "Note left before",
+    "askDocument": "Ask for another document",
+    "documentWhat": "Which document is needed?",
+    "documentSend": "Send",
+    "refuseWhy": "Why is it refused?",
+    "decideFailed": "The decision could not be saved. Please try again.",
+    "done": {
+      "approved": "Approved.",
+      "rejected": "Refused. The person can read the reason.",
+      "requires_additional_documents": "Sent. It comes back here when the person sends the document."
+    },
+    "documentReasons": [
+      "Send a photo in which the whole document can be read.",
+      "Send a recent document with your name and this address.",
+      "Send a document that has not expired."
+    ],
+    "refuseReasons": [
+      "The document is in another person’s name.",
+      "The document is for another address.",
+      "The document does not prove what is asked."
+    ]
+  },
+  "corrections": {
+    "intro": "Addresses of your area that need a correction.",
+    "twice": "Same place twice",
+    "incomplete": "Incomplete",
+    "uses": {
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "homes_one": "{{count}} home",
+      "homes_other": "{{count}} homes",
+      "businesses_one": "{{count}} organisation",
+      "businesses_other": "{{count}} organisations",
+      "parcels_one": "{{count}} parcel",
+      "parcels_other": "{{count}} parcels",
+      "none": "Nobody uses it"
+    },
+    "noPairs": "No place is registered twice in your area.",
+    "failed": "It could not be saved. Please try again.",
+    "question": "Are these the same place?",
+    "distance": "{{metres}} m apart",
+    "pairs_one": "{{count}} pair to check",
+    "pairs_other": "{{count}} pairs to check",
+    "registered": "Registered on {{date}}",
+    "unverified": "not verified",
+    "keep": "Same place: keep this one",
+    "different": "They are different places",
+    "differentSaved": "Noted. They will not be shown again.",
+    "confirmTitle": "Make them one address?",
+    "confirmKeep": "{{uac}} stays.",
+    "confirmMove": "{{uac}} is removed. What it has moves to the other: {{uses}}.",
+    "confirmOld": "Its old code keeps working and leads to the address that stays. This cannot be undone.",
+    "confirm": "Yes, make them one",
+    "merged": "Now it is one address.",
+    "noIncomplete": "No incomplete addresses in your area.",
+    "missing": {
+      "place": "No street or landmark",
+      "building": "No building or number",
+      "description": "No description",
+      "photo": "No photo"
+    },
+    "saved": "Saved.",
+    "save": "Save",
+    "inUse": "It cannot be deleted: someone lives there, or has mail or a business there.",
+    "deleted": "Address deleted.",
+    "mistake": "This address was registered by mistake",
+    "deleteWhy": "Why is it deleted?",
+    "delete": "Delete the address",
+    "deleteReasons": [
+      "The place does not exist.",
+      "It was a test."
+    ]
+  },
+  "publishing": {
+    "intro": "Published addresses can be found by everyone. Homes are never published.",
+    "search": "Search by street, landmark, town or code",
+    "private": "Not published",
+    "public": "Published",
+    "failed": "It could not be changed. Please try again.",
+    "publish": "Publish",
+    "withdraw": "Withdraw",
+    "published": "Published: everyone can find it.",
+    "withdrawn": "Withdrawn: it is no longer public.",
+    "notFound": "Nothing found.",
+    "nonePublic": "No published addresses in your area.",
+    "nonePrivate": "Nothing to publish in your area.",
+    "limit": "Only the first {{count}} are shown. Search to find others."
+  },
+  "round": {
+    "title": "My round",
+    "newAddress": "New address",
+    "visits": "Visits to make",
+    "noVisits": "No visits are waiting in your area.",
+    "sent": "Addresses I sent",
+    "noneSent": "You have not sent any address yet.",
+    "map": "Map of my area",
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "rejected": "Refused"
+    },
+    "why": "Reason: {{reason}}"
+  },
+  "capture": {
+    "steps": {
+      "position": "Position and photo",
+      "describe": "Describe the place",
+      "send": "Check and send"
+    },
+    "position": "Take my position",
+    "positionAgain": "Take it again",
+    "locating": "Looking for the position…",
+    "imprecise": "The position may be {{metres}} m off. Go outside, wait a moment and take it again.",
+    "onMap": "Or choose the point on the map",
+    "photo": "Take a photo",
+    "photoAgain": "Change the photo",
+    "photoHint": "A photo of the entrance helps to find the place.",
+    "badPhoto": "Use a photo in JPG, PNG or WebP of up to 5 MB.",
+    "note": "Anything else to help find it (optional)",
+    "send": "Send",
+    "register": "Register the address",
+    "failed": "It could not be sent. Nothing was lost: try again.",
+    "another": "Another address",
+    "done": {
+      "sent": "Sent. A reviewer will check it, and you will see the result in your round.",
+      "onPhone": "Saved on the phone. It will be sent by itself when the connection is back.",
+      "registered": "Address registered."
+    }
+  },
+  "visit": {
+    "steps": {
+      "go": "Get there",
+      "send": "Proof and send"
+    },
+    "route": "Show me the way"
+  },
+  "team": {
+    "tabs": {
+      "waiting": "Waiting work",
+      "people": "People",
+      "accounts": "Accounts",
+      "figures": "Figures"
+    },
+    "notForYou": "This page is for the registry administrator.",
+    "quality": "Quality of the registry",
+    "requests": "Address requests",
+    "residency": "Residency",
+    "visits": "Visits",
+    "nothing": "Nothing waiting",
+    "noRegion": "Region not known",
+    "oldest": "Oldest {{time}}",
+    "reviewers_one": "{{count}} reviewer",
+    "reviewers_other": "{{count}} reviewers",
+    "agents_one": "{{count}} field agent",
+    "agents_other": "{{count}} field agents",
+    "noReviewer": "Nobody here can decide these requests.",
+    "noAgent": "Nobody here can make these visits.",
+    "wholeCountry": "Whole country",
+    "search": "Search by name, role or area",
+    "nobody": "Nobody found.",
+    "call": "Call {{name}}",
+    "roles": {
+      "field_agent": "Field agent",
+      "verifier": "Verifier",
+      "registrar": "Registrar",
+      "ndaa_admin": "Registry administrator"
+    }
+  }
+}

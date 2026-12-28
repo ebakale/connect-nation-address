@@ -13,6 +13,12 @@ import { useStaffMenu } from '@/hooks/useStaffMenu';
 import { SHARED_DASHBOARD_VIEWS, firstWorkPlace, hasRegistryWork } from '@/lib/staffMenu';
 
 import { FIELD_AGENT_ROLES, REGISTRY_ROLES, areaOfRoles } from '@/lib/roleArea';
+const MOVED_VIEWS: Record<string, string> = {
+  'verification-tools': 'verification-queue',
+  'registrar-dashboard': 'verification-queue',
+  'field-drafts': 'field-visits',
+};
+
 export const useUnifiedDashboard = () => {
   const { role, loading, isAdmin, isCitizen, isFieldAgent, isVerifier, isRegistrar, isCarAdmin, isResidencyVerifier, hasAdminAccess, canCreateDraftAddress, canVerifyAddresses, canPublishAddresses, hasPoliceAccess, isPoliceRole, isPostalRole, hasNDAAAccess, hasSystemAdminAccess, scopesByRole } = useUserRole();
   const { user, signOut } = useAuth();
@@ -30,8 +36,9 @@ export const useUnifiedDashboard = () => {
   // and the back button works. Without one (or with the old Overview) the person's
   // home is My work, which lists what is waiting for them.
   const [searchParams, setSearchParams] = useSearchParams();
-  // Verification tools was removed: its old links open the verification queue
-  const requestedView = searchParams.get('view') === 'verification-tools' ? 'verification-queue' : searchParams.get('view');
+  // Pages that became part of another: their old links still open
+  const linkedView = searchParams.get('view');
+  const requestedView = (linkedView && MOVED_VIEWS[linkedView]) || linkedView;
   const goesHome = !requestedView || requestedView === 'overview';
   const activeView = goesHome ? 'home' : requestedView;
   const setActiveView = useCallback((view: string) => setSearchParams({ view }), [setSearchParams]);
@@ -167,7 +174,6 @@ export const useUnifiedDashboard = () => {
       case 'submit-request': return t('dashboard:submitRequest');
       case 'request-status': return t('dashboard:requestStatus');
       case 'capture-address': return t('dashboard:captureAddress');
-      case 'field-drafts': return t('dashboard:myDrafts');
       case 'field-map': return t('dashboard:fieldMapNav');
       case 'verification-queue': return t('dashboard:verificationQueue');
       case 'analytics': return t('dashboard:analytics');
@@ -177,7 +183,6 @@ export const useUnifiedDashboard = () => {
       case 'saved-locations': return t('dashboard:savedLocations');
       case 'saved-addresses': return t('dashboard:savedAddresses');
       case 'profile': return t('dashboard:title');
-      case 'registrar-dashboard': return t('dashboard:registrarDashboard');
       default: return t('dashboard:title');
     }
   };
@@ -189,7 +194,6 @@ export const useUnifiedDashboard = () => {
       case 'submit-request': return t('dashboard:submitRequestDescription');
       case 'request-status': return t('dashboard:requestStatusDescription');
       case 'capture-address': return t('dashboard:captureAddressDescription');
-      case 'field-drafts': return t('dashboard:reviewPendingDrafts');
       case 'field-map': return t('dashboard:viewAssignedAreas');
       case 'verification-queue': return t('dashboard:verificationQueueDescription');
       case 'analytics': return t('dashboard:analyticsDescription');

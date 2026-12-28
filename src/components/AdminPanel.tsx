@@ -80,7 +80,7 @@ const AdminPanel: React.FC = () => {
     { value: 'system-tools', label: t('systemTools') },
     { value: 'translations', label: t('admin:translations') },
     { value: 'documentation', label: t('admin:documentation') },
-    { value: 'api-webhooks', label: t('admin:apiWebhooks'), condition: hasNDAAAccess },
+    { value: 'api-webhooks', label: t('admin:apiWebhooks'), condition: hasSystemAdminAccess },
   ];
   const requestedTab = searchParams.get('tab');
   const activeTab = adminTabs.some((x) => x.value === requestedTab && x.condition !== false) ? requestedTab! : 'users';
@@ -192,7 +192,7 @@ const AdminPanel: React.FC = () => {
           </div>
         </TabsContent>
         
-        {hasNDAAAccess && (
+        {hasSystemAdminAccess && (
           // Connections with other systems, one section after another (these were on a
           // separate System Integration page that no menu led to)
           <TabsContent value="api-webhooks" className="space-y-10">

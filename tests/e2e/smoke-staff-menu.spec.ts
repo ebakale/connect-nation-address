@@ -33,8 +33,11 @@ test.describe('Smoke: staff menu', () => {
     await expect(page).toHaveURL(/\/postal\?tab=pickups$/);
     await expect(menuLink(page, 'Pickup Requests')).toHaveAttribute('aria-current', 'page');
 
-    await menuLink(page, 'Registrar Dashboard').click();
-    await expect(page).toHaveURL(/\/dashboard\?view=registrar-dashboard$/);
+    await menuLink(page, 'Address requests').click();
+    await expect(page).toHaveURL(/\/dashboard\?view=verification-queue$/);
+    // The page this replaced opens it too
+    await page.goto('/dashboard?view=registrar-dashboard');
+    await expect(menuLink(page, 'Address requests')).toHaveAttribute('aria-current', 'page');
   });
 
   test('staff with no registry work are sent from /dashboard to their own area', async ({ page }) => {

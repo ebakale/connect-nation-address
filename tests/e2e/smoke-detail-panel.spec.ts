@@ -106,9 +106,9 @@ test.describe('Smoke: detail panel', () => {
     await expect(panel(page)).toHaveCount(0);
   });
 
-  test('a residency request is reviewed in the panel', async ({ page }) => {
+  test('the registry administrator looks at a residency request in the panel', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await signInAs(page, ['registrar'], {
+    await signInAs(page, ['ndaa_admin'], {
       residency_ownership_verifications: [{
         id: 'ver-1',
         user_id: 'user-2',
@@ -125,8 +125,8 @@ test.describe('Smoke: detail panel', () => {
     await page.getByRole('button', { name: 'Review' }).click();
     await expect(page).toHaveURL(/verification=ver-1/);
     await expect(panel(page)).toContainText('Ana Nsue');
-    // Nothing to save until a new status is picked
-    await expect(panel(page).getByRole('button', { name: 'Update Status' })).toBeDisabled();
+    // Deciding it is the reviewers'
+    await expect(panel(page).getByRole('button', { name: 'Update Status' })).toHaveCount(0);
     await page.goBack();
     await expect(panel(page)).toHaveCount(0);
   });

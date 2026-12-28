@@ -121,3 +121,14 @@ export const placeCenter = (name: string | null | undefined): { lat: number; lng
     lng: towns.reduce((sum, p) => sum + p.lng, 0) / towns.length,
   };
 };
+
+/** The town nearest to a position, to suggest it; null when none on the list is within 40 km */
+export const nearestTown = (lat: number, lng: number): { city: string; region: Region } | null => {
+  let best: { city: string; km: number } | null = null;
+  for (const [city, at] of Object.entries(TOWN_CENTERS)) {
+    const km = 111 * Math.hypot(at.lat - lat, (at.lng - lng) * Math.cos((lat * Math.PI) / 180));
+    if (km <= 40 && (!best || km < best.km)) best = { city, km };
+  }
+  const region = best && regionOfCity(best.city);
+  return best && region ? { city: best.city, region } : null;
+};

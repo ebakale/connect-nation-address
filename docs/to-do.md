@@ -29,6 +29,13 @@ Proposal: five digits for a delivery zone, such as `20104` (region 2, town 01, z
 - [ ] **5. Pilot in Malabo for a month**, adjust, then extend to Bata and the other towns.
 - [ ] **6. Publish the codes** (map, search, free list) and register the format with the Universal Postal Union.
 
+### Registry screens step by step
+
+Added 28 December 2026. Built, not yet live.
+
+- [ ] **1. Put them live.** In Supabase, run migration `20270118120000`. Then publish the app.
+- [ ] **2. Try them for real**: a field agent sends an address, a verifier decides it, a registrar joins two codes of one place.
+
 ### Deletion period for private documents
 
 Added 27 December 2026. Not started. Ownership and home documents are never deleted automatically. Reviewers can no longer open them once the case is decided, but the files stay in storage.
@@ -56,7 +63,7 @@ Decided: police, fire brigade and ambulances share one dispatch centre (confirme
 - [x] **3. Adapt the screens, notices and manuals.** This includes the centre manager's own page (now, dispatchers, results, access), messages to dispatchers, calls and units step by step, and one page each for dispatchers, supervisors and field units, on the computer and the phone.
 - [x] **4. Put it live.** Done on 28 December 2026: the seven migrations (`20270108120000` to `20270114120000`) were checked in Supabase, the owner deployed the functions, and the app is published.
 - [x] **Put the backup correction live**: run migrations `20270116120000` and `20270117120000`, deploy `process-backup-request`, then publish the app. Only supervisors who cover the place can decide, and region or national dispatchers are told too.
-- [ ] **Put the crew warning correction live**: deploy `notify-unit-assignment`, then publish the app.
+- [x] **Put the crew warning correction live**: deploy `notify-unit-assignment`, then publish the app.
 - [ ] **Try it for real** with a test unit: a call, a unit sent, backup approved, a message, and the incident closed.
 - [ ] **5. Register the units and staff** of the fire brigade and ambulances, check the service of each existing account, and name a centre manager.
 - [ ] **6. Train** the dispatchers and the new staff.

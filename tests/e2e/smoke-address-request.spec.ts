@@ -176,13 +176,16 @@ test.describe('Smoke: address requests', () => {
     const sent = await record(page, 'rest/v1/rpc/approve_request_as_unit', { success: true });
     await page.goto('/dashboard?view=verification-queue');
     // A building of shops is an ordinary address request, not an organisation
-    await page.getByText('Edificio A, Calle A, Malabo').click();
+    await page.goto('/dashboard?view=verification-queue&request=req-1');
+    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByTestId('request-document').getByText('The person says they are: Property Owner')).toBeVisible();
-    await page.getByRole('tab', { name: /Business/ }).first().click();
-    await expect(page.getByText('Escuela Uno')).toBeVisible();
+    await page.goto('/dashboard?view=verification-queue&request=req-2');
+    await expect(page.getByRole('heading', { name: 'Escuela Uno' })).toBeVisible();
     await expect(page.getByText('Ground floor, door 2')).toBeVisible();
+    await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText('Make sure that this person may represent the institution.')).toBeVisible();
-    await page.getByRole('button', { name: /Approve/ }).first().click();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Approve', exact: true }).click();
     await expect.poll(() => sent.length).toBe(1);
     expect(sent[0]).toEqual({ p_request_id: 'req-2', p_uac: UAC, p_unit: '0-2' });
   });

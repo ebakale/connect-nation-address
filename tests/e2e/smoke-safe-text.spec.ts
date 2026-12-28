@@ -27,7 +27,7 @@ test("a reviewer's map shows a harmful building name as plain text", async ({ pa
   }] }, { scopes: { verifier: [{ scope_type: 'verification_domain', scope_value: 'both' }, { scope_type: 'city', scope_value: 'Malabo' }] } });
   await fakeGoogle(page);
   await page.goto('/dashboard?view=verification-queue');
-  await page.getByText(/^Casa </).first().click();
+  await page.getByRole('button', { name: 'Start with the oldest' }).click();
   await page.getByRole('button', { name: 'View on Map' }).click();
   const popup = page.getByTestId('map-popup').first();
   await expect(popup).toContainText(`Casa ${harmful}, Calle ${harmful}`);

@@ -18,27 +18,27 @@ Cada persona del personal ve solo lo que sus roles le permiten, y empieza cada d
 
 El agente de campo va a los lugares: comprueba los que un revisor le pide y captura direcciones nuevas para quien no puede hacerlo.
 
-**Visitas de campo** (menú Registro › Visitas de campo, o desde Mi trabajo):
+**Mi ronda** (menú Registro › Mi ronda) reúne su trabajo: las visitas por hacer, con la más antigua primero, el botón «Dirección nueva» y «Direcciones que envié», con el resultado de cada una y el motivo si se rechazó.
 
-1. Abra la visita. Arriba ve qué quiere comprobar el revisor.
-2. Pulse «Abrir el punto en un mapa» para llegar; mire la foto del solicitante si la hay.
-3. En el lugar, pulse «Registrar la visita» y elija lo que encontró: el lugar coincide, existe pero algo no coincide, o no se encontró.
-4. Si no coincide o no lo encontró, explique por qué («la casa azul está 200 m más allá, detrás de la escuela»).
-5. Pulse «Añadir mi posición» estando allí: verá a cuántos metros está del punto pedido. Añada una foto si ayuda.
-6. Pulse «Enviar la visita». El revisor ve el resultado y decide.
+**Hacer una visita.** Pulse «Empezar por la más antigua» o elija una. Al terminar se abre la siguiente.
 
-**Capturar una dirección** (Registro › Capturar Dirección):
+1. **Llegar al lugar.** Lea qué quiere comprobar el revisor y pulse «Mostrar el camino».
+2. **¿Qué encontró?** El lugar coincide, existe pero algo no coincide, o no se encontró. En los dos últimos casos explique por qué («la casa azul está 200 m más allá, detrás de la escuela»).
+3. **Prueba y envío.** Pulse «Tomar mi posición» estando allí, añada una foto si ayuda y pulse «Enviar la visita». El revisor ve el resultado y decide.
 
-1. En el lugar, pulse «Capturar Ubicación Actual».
-2. Elija la región y la localidad y escriba la calle, o cómo llegar si no tiene nombre.
-3. Añada el nombre del edificio, su uso y una foto. No ponga la planta ni la puerta.
-4. Pulse «Enviar para revisión». La dirección entra como solicitud y la ve en Mis Borradores hasta que se decide.
+La visita puede ser a una vivienda: verá la planta, la puerta y el nombre de quien declara vivir allí. La foto de esa visita solo pueden abrirla usted y los revisores de la zona.
 
-**Viviendas en un edificio.** Al final de Visitas de Campo busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un verificador las aprueba. Un verificador también puede pedirle que visite una vivienda: aparece entre sus visitas con la planta, la puerta y el nombre de quien declara vivir allí. La foto de esa visita solo pueden abrirla usted y los revisores de la zona.
+**Dirección nueva.**
+
+1. **Posición y foto.** Pulse «Tomar mi posición» delante de la entrada. Si el teléfono avisa de que la posición puede fallar muchos metros, salga al aire libre y tómela otra vez. Tome una foto.
+2. **Describa el lugar.** Escriba la calle o un punto de referencia. La localidad y la región ya están puestas según su posición: compruébelas. No ponga la planta ni la puerta.
+3. **Revise y envíe.** Si ya hay una dirección muy cerca, la verá aquí. Un revisor decide, y el resultado aparece en su ronda.
+
+**Viviendas en un edificio.** Al final de Mi ronda, abra «Viviendas de un edificio», busque el edificio por su código y añada sus viviendas y locales, con planta y puerta. Quedan pendientes hasta que un revisor las aprueba.
 
 El **Mapa de Campo** muestra su zona y sus envíos pendientes.
 
-**Sin cobertura.** Antes de salir, abra con conexión la página Capturar Dirección y el Mapa de Campo, acerque el mapa a su zona y pulse «Guardar el mapa de esta zona»: se guarda hasta el nivel de las calles. Sin conexión:
+**Sin cobertura.** Antes de salir, abra con conexión la página Dirección nueva y el Mapa de Campo, acerque el mapa a su zona y pulse «Guardar el mapa de esta zona»: se guarda hasta el nivel de las calles. Sin conexión:
 
 - Puede capturar direcciones: el GPS funciona y la solicitud, con su posición y su foto, se guarda en el teléfono y se envía sola al volver la conexión. Mientras espera, arriba aparece una nube con un número; ábrala para ver lo que falta por enviar o pulse «Enviar ahora».
 - El mapa muestra las zonas guardadas y su posición; las zonas sin guardar salen en blanco.
@@ -47,17 +47,17 @@ El **Mapa de Campo** muestra su zona y sus envíos pendientes.
 
 ## Registro: verificador y registrador
 
-El verificador y el registrador deciden las solicitudes de dirección de su área; el verificador también decide las verificaciones de residencia o propiedad si su rol lo incluye. El registrador, además, decide qué direcciones se publican.
+El verificador y el registrador deciden las solicitudes de dirección de su área y, si su rol lo incluye, las de residencia o propiedad. El registrador, además, corrige y publica las direcciones ya registradas.
 
-**Revisar una solicitud de dirección** (Mi trabajo, Cola de Verificación o Panel del Registrador › Aprobación):
+**Solicitudes de dirección.** Una sola lista reúne direcciones, organizaciones y viviendas en edificios, con la más antigua primero. Pulse «Empezar por la más antigua»; al decidir una, se abre la siguiente.
 
-1. Abra la tarjeta. Mire la ubicación en el mapa («Mapa»), la foto, el motivo y el documento: asegúrese de que se refiere a ese edificio y está a nombre de quien lo solicita.
-2. Pulse «Comprobar con las reglas»: verá si faltan datos, si la posición está en la parte del país declarada y si hay direcciones iguales cerca. El resultado ayuda; no decide.
-3. Decida:
+1. **El lugar.** Mire el mapa, la foto y las direcciones registradas cerca. El sistema ya ha comprobado los datos y la posición; el resultado ayuda, no decide.
+2. **La prueba.** Abra el documento: debe referirse a ese edificio y estar a nombre de quien lo solicita. Si es una institución, compruebe que la persona puede representarla.
+3. **Decidir:**
    - **Aprobar**: la dirección entra en el registro con su código.
-   - **Editar**: corrija los datos (región y localidad se eligen de la lista) y apruebe.
-   - **Rechazar**: escriba un motivo claro; el solicitante lo ve y puede corregir y reenviar.
-   - **Pedir una visita de campo**, si duda: escriba qué debe comprobar el agente. El resultado aparece en la misma tarjeta.
+   - **Corregir y aprobar**: cambie los datos equivocados y guarde.
+   - **Rechazar**: elija o escriba el motivo; el solicitante lo lee, puede corregir y volver a enviar.
+   - **Pedir una visita de campo**, si duda: escriba qué debe comprobar el agente. La solicitud queda en la lista como «Espera una visita» y, cuando se hace, como «Visita hecha».
 
 **Casas muy juntas y edificios.** Un código es de una entrada. Una casa vecina recibe el suyo, por cerca que esté; un apartamento o local usa el código de su edificio. Al aprobar, el sistema avisa si hay una dirección a menos de 20 metros, o en la misma calle a menos de 50:
 
@@ -65,22 +65,30 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 - si es otro edificio, proceda y recibirá su propio código;
 - si es la misma dirección repetida, rechácela como duplicada.
 
-En la pestaña «Viviendas en edificios» apruebe o rechace las viviendas que proponen residentes y agentes. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Cada tarjeta dice quién declara que vive allí y qué debe comprobar antes de aprobar. Si duda, pida una visita de campo o un documento, como un contrato de alquiler o un recibo del agua: el resultado de la visita y el documento aparecen en la misma tarjeta. No escriba en la petición quién más está registrado en la vivienda. Ahí también puede buscar un edificio y añadir sus viviendas.
+**Viviendas en edificios.** Están en la misma lista. Al aprobar una se confirma a la persona que la esperaba. Si otra persona está o estuvo registrada en la misma vivienda, la nueva aparece aparte, con su nombre: confírmela solo si ha comprobado que vive allí, porque verá los envíos de esa vivienda desde el día en que la declaró. Cada tarjeta dice qué debe comprobar. Si duda, pida una visita de campo o un documento, como un contrato de alquiler o un recibo del agua. No escriba en la petición quién más está registrado en la vivienda. Para añadir viviendas usted mismo, abra «Viviendas de un edificio», debajo de la lista.
 
-Las solicitudes de negocios e instituciones están en su propia pestaña. La tarjeta dice si está en un edificio registrado y en qué planta y puerta; al aprobarla se registra allí, sin código nuevo. Si es una institución, compruebe con el documento que la persona puede representarla. Las solicitudes que alguien marcó están en Revisión Manual.
+**Solicitudes de residencia.** También una por una:
 
-**Verificar residencia o propiedad** (Verificación de Residencia): abra la solicitud, revise el documento y elija el nuevo estado (revisión de documentos, verificación de campo, revisión legal, aprobada o rechazada) con una nota.
+1. **Persona y dirección**: quién lo pide, qué dice ser y dónde está la vivienda.
+2. **El documento**: ábralo y compruebe el nombre, la dirección y la fecha.
+3. **Decidir**: aprobar, pedir otro documento, pedir una visita de campo o rechazar. Para pedir un documento o rechazar hay que dar el motivo, que la persona leerá.
 
-**Publicar** (registrador): en el Panel del Registrador decide qué direcciones aprobadas se muestran en la búsqueda pública y cuáles se retiran.
+**Corregir direcciones** (registrador). En «Mismo lugar dos veces» verá dos direcciones que podrían ser la misma. Compárelas: si son dos casas vecinas, pulse «Son lugares distintos» y no volverán a salir. Si son la misma, elija cuál se conserva y confirme: las personas, viviendas, envíos y organizaciones pasan a ella, y el código antiguo sigue funcionando. No se puede deshacer. En «Incompletas» complete lo que falta. Una dirección registrada por error solo se puede eliminar si nadie la usa, y hay que decir por qué.
+
+**Publicar direcciones** (registrador). Decida qué direcciones encuentra cualquiera en la búsqueda pública y cuáles se retiran. Las viviendas nunca se publican.
+
+**Dirección nueva** (registrador). Los mismos tres pasos que el agente de campo, pero la dirección queda registrada al momento.
 
 ## Registro: administrador del registro
 
-El administrador del registro supervisa el registro: ve todo el trabajo y organiza a su equipo, pero no aprueba ni rechaza solicitudes.
+El administrador del registro supervisa el registro y organiza a su equipo, pero no aprueba ni rechaza solicitudes. Trabaja en la página **Equipo**:
 
-- **Mi trabajo › Su equipo**: solicitudes de dirección pendientes por región, verificaciones de residencia por etapa y visitas de campo pendientes por región, con lo que lleva más tiempo esperando.
-- **Administración CAR**: el registro ciudadano: personas, direcciones, verificadores, salud de los datos, análisis y operaciones en bloque.
-- **Analíticas**: direcciones por región, tipo y estado, y su evolución.
-- **Administrador › Gestión de Usuarios**: da y quita los roles del registro (agente de campo, verificador, registrador, administrador del registro) y elige su área de la lista de regiones y localidades. Un rol sin área cubre todo el país.
+- **Trabajo pendiente**: por región, las solicitudes de dirección, las de residencia y las visitas que esperan, y cuántos revisores y agentes de campo hay. Un aviso en rojo dice dónde no hay nadie que pueda hacerlo.
+- **Personas**: el personal del registro, con su función, su zona y su teléfono.
+- **Cuentas**: da y quita los roles del registro (agente de campo, verificador, registrador, administrador del registro) y elige su área de la lista. Un rol sin área cubre todo el país.
+- **Cifras**: direcciones por región, tipo y estado, su evolución y la calidad del registro.
+
+Además tiene **Solicitudes de residencia**, para consultarlas, y **Administración CAR**, el registro ciudadano. Las herramientas técnicas son del administrador del sistema.
 
 Si una región acumula solicitudes, asigne más verificadores a esa región.
 

@@ -30,7 +30,7 @@ const fetchUnits = async (uac?: string) => {
   if (error) throw error;
   return data ?? [];
 };
-type Unit = Awaited<ReturnType<typeof fetchUnits>>[number];
+export type Unit = Awaited<ReturnType<typeof fetchUnits>>[number];
 
 /** The units waiting for this reviewer */
 export const usePendingUnits = () => useQuery({ queryKey: ['address-units', 'pending'], queryFn: () => fetchUnits() });
@@ -40,7 +40,7 @@ const fetchApplicants = async () => {
   if (error) throw error;
   return data ?? [];
 };
-type Applicant = Awaited<ReturnType<typeof fetchApplicants>>[number];
+export type Applicant = Awaited<ReturnType<typeof fetchApplicants>>[number];
 
 /** The households waiting in this reviewer's area, also those in a home not approved yet */
 const useApplicants = <T,>(select: (rows: Applicant[]) => T) =>
@@ -53,7 +53,7 @@ export const useWaitingHomes = () => useApplicants(inApprovedHome);
 const inNewHome = (rows: Applicant[]) => rows.filter((a) => a.unit_status === 'pending');
 
 /** The field visits asked for homes in this reviewer's area */
-const useHomeVisits = () => useQuery({
+export const useHomeVisits = () => useQuery({
   queryKey: ['address-units', 'visits'],
   queryFn: async () => {
     const { data, error } = await supabase.from('home_visits')
@@ -64,34 +64,12 @@ const useHomeVisits = () => useQuery({
   },
 });
 
-export const PendingUnits = () => {
-  const { t } = useTranslation(['address', 'common']);
-  const pending = usePendingUnits();
-  const waiting = useWaitingHomes();
-  const units = pending.data ?? [];
-  const homes = waiting.data ?? [];
-  const isLoading = pending.isLoading || waiting.isLoading;
-  const isError = pending.isError || waiting.isError;
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">{t('address:units.reviewHint')}</p>
-      {isLoading && <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />}
-      {isError && <p className="text-sm text-destructive">{t('address:units.loadFailed')}</p>}
-      {!isLoading && !isError && units.length + homes.length === 0 && (
-        <p className="py-8 text-center text-muted-foreground">{t('address:units.nonePending')}</p>
-      )}
-      {units.map((u) => <PendingUnit key={u.id} unit={u} />)}
-      {homes.map((h) => <PendingHome key={h.id} home={h} />)}
-      <BuildingUnits />
-    </div>
-  );
-};
-
-const PendingUnit = ({ unit }: { unit: Unit }) => {
+/** A new home, shop or office someone proposed */
+export const PendingUnit = ({ unit, onDone }: { unit: Unit; onDone: () => void }) => {
   const { t } = useTranslation('address');
   const applicants = useApplicants(inNewHome).data?.filter((a) => a.unit_id === unit.id) ?? [];
   return (
-    <DecisionCard testId="pending-unit" place={unit}
+    <DecisionCard testId="pending-unit" place={unit} onDone={onDone}
       note={unit.waiting > 0 && <p>{t('units.waiting', { count: unit.waiting })}</p>}
       about={applicants.map((a) => <SaysLivesHere key={a.id} applicant={a} />)}
       checks={['floor', 'sameHome', 'inside']}
@@ -105,10 +83,11 @@ const PendingUnit = ({ unit }: { unit: Unit }) => {
   );
 };
 
-const PendingHome = ({ home }: { home: Applicant }) => {
+/** One more household in a home that is already registered */
+export const PendingHome = ({ home, onDone }: { home: Applicant; onDone: () => void }) => {
   const { t } = useTranslation('address');
   return (
-    <DecisionCard testId="pending-home" place={home}
+    <DecisionCard testId="pending-home" place={home} onDone={onDone}
       about={(
         <>
           <SaysLivesHere applicant={home} />
@@ -190,9 +169,10 @@ interface DecisionCardProps {
   /** Field visit and documents */
   evidence: ReactNode;
   decide: (approve: boolean, reason?: string) => PromiseLike<{ error: unknown }>;
+  onDone: () => void;
 }
 
-const DecisionCard = ({ testId, place, about, note, checks, evidence, decide: send }: DecisionCardProps) => {
+const DecisionCard = ({ testId, place, about, note, checks, evidence, decide: send, onDone }: DecisionCardProps) => {
   const { t } = useTranslation(['address', 'common']);
   const queryClient = useQueryClient();
   const [refusing, setRefusing] = useState(false);
@@ -209,6 +189,7 @@ const DecisionCard = ({ testId, place, about, note, checks, evidence, decide: se
       return;
     }
     toast.success(approve ? t('address:units.approved') : t('address:units.refused'));
+    onDone();
     queryClient.invalidateQueries({ queryKey: ['address-units'] });
   };
 

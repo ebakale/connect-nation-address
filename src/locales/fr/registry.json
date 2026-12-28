@@ -1,0 +1,277 @@
+{
+  "steps": {
+    "back": "Retour",
+    "next": "Continuer",
+    "cancel": "Annuler",
+    "leave": "Quitter"
+  },
+  "reason": {
+    "placeholder": "Écrivez le motif",
+    "hint": "La personne lira exactement ce texte."
+  },
+  "queue": {
+    "failed": "Impossible de charger. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "loading": "Chargement",
+    "remaining_zero": "C'est la dernière",
+    "remaining_one": "Encore {{count}} après celle-ci",
+    "remaining_other": "Encore {{count}} après celle-ci",
+    "gone": "Celle-ci n'attend plus : quelqu'un l'a déjà traitée.",
+    "count_one": "{{count}} en attente",
+    "count_other": "{{count}} en attente",
+    "start": "Commencer par la plus ancienne",
+    "more": "Afficher plus",
+    "toList": "Retour à la liste",
+    "visitAsked": "Attend une visite",
+    "visitDone": "Visite faite"
+  },
+  "place": {
+    "badPosition": "La position doit être dans le pays : vérifiez la latitude et la longitude."
+  },
+  "menu": {
+    "requests": "Demandes d'adresse",
+    "residency": "Demandes de résidence",
+    "corrections": "Corriger des adresses",
+    "publishing": "Publier des adresses",
+    "team": "Équipe"
+  },
+  "address": {
+    "steps": {
+      "place": "Le lieu",
+      "proof": "La preuve",
+      "decide": "Décider"
+    },
+    "none": "Aucune demande n'attend dans votre zone.",
+    "noName": "Organisation sans nom",
+    "organization": "Organisation",
+    "newAddress": "Nouvelle adresse",
+    "homeInBuilding": "Logement dans un immeuble",
+    "secondHousehold": "Un autre foyer dans un logement",
+    "buildingHomes": "Logements d'un immeuble",
+    "refused": "Refusées précédemment",
+    "inBuilding": "Dans l'immeuble enregistré",
+    "nearby_one": "{{count}} adresse est déjà enregistrée ici ou tout près. Vérifiez qu'il ne s'agit pas du même lieu.",
+    "nearby_other": "{{count}} adresses sont déjà enregistrées ici ou tout près. Vérifiez qu'il ne s'agit pas du même lieu.",
+    "noPosition": "Aucune position n'a été envoyée.",
+    "noPhoto": "Pas de photo",
+    "checking": "Vérification du lieu…",
+    "notChecked": "La vérification automatique n'est pas disponible. Vous pouvez tout de même décider.",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "why": "Motif indiqué",
+    "fromAgent": "Un agent de terrain a relevé cette adresse sur place.",
+    "approve": "Approuver",
+    "approved": "Approuvée.",
+    "approveFailed": "Impossible d'approuver. Veuillez réessayer.",
+    "correct": "Corriger et approuver",
+    "saveAndApprove": "Enregistrer et approuver",
+    "refuse": "Refuser",
+    "refuseWhy": "Pourquoi est-elle refusée ?",
+    "refuseSend": "Refuser et envoyer le motif",
+    "refusedDone": "Refusée. La personne peut lire le motif.",
+    "refuseFailed": "Impossible de refuser. Veuillez réessayer.",
+    "refuseReasons": [
+      "Ce lieu a déjà une adresse.",
+      "La position sur la carte n'est pas celle du lieu.",
+      "Le document ne prouve pas le droit sur ce lieu.",
+      "La photo ne montre pas le lieu."
+    ]
+  },
+  "residency": {
+    "steps": {
+      "who": "Personne et adresse",
+      "document": "Le document",
+      "decide": "Décider"
+    },
+    "none": "Aucune demande de résidence n'attend dans votre zone.",
+    "noName": "Personne sans nom",
+    "started": "Déjà commencée",
+    "says": "Demande à confirmer : {{what}}. Se déclare : {{as}}.",
+    "type": {
+      "residency": "Résidence",
+      "ownership": "Propriété"
+    },
+    "as": {
+      "owner": "propriétaire",
+      "tenant": "locataire",
+      "family_member": "membre de la famille",
+      "authorized_representative": "représentant autorisé",
+      "other": "autre"
+    },
+    "noPlace": "L'adresse de cette demande est introuvable.",
+    "noDocument": "Aucun document n'a été envoyé.",
+    "documentFailed": "Impossible d'ouvrir le document.",
+    "checks": {
+      "name": "Le nom est celui de la personne qui demande.",
+      "address": "L'adresse est celle de cette demande.",
+      "date": "Il est complet, lisible et encore valable."
+    },
+    "lastNote": "Note précédente",
+    "askDocument": "Demander un autre document",
+    "documentWhat": "Quel document faut-il ?",
+    "documentSend": "Envoyer",
+    "refuseWhy": "Pourquoi est-elle refusée ?",
+    "decideFailed": "Impossible d'enregistrer la décision. Veuillez réessayer.",
+    "done": {
+      "approved": "Approuvée.",
+      "rejected": "Refusée. La personne peut lire le motif.",
+      "requires_additional_documents": "Envoyé. Elle reviendra ici quand la personne enverra le document."
+    },
+    "documentReasons": [
+      "Envoyez une photo où tout le document est lisible.",
+      "Envoyez un document récent avec votre nom et cette adresse.",
+      "Envoyez un document encore valable."
+    ],
+    "refuseReasons": [
+      "Le document est au nom d'une autre personne.",
+      "Le document concerne une autre adresse.",
+      "Le document ne prouve pas ce qui est demandé."
+    ]
+  },
+  "corrections": {
+    "intro": "Adresses de votre zone à corriger.",
+    "twice": "Même lieu deux fois",
+    "incomplete": "Incomplètes",
+    "uses": {
+      "people_one": "{{count}} personne",
+      "people_other": "{{count}} personnes",
+      "homes_one": "{{count}} logement",
+      "homes_other": "{{count}} logements",
+      "businesses_one": "{{count}} organisation",
+      "businesses_other": "{{count}} organisations",
+      "parcels_one": "{{count}} colis",
+      "parcels_other": "{{count}} colis",
+      "none": "Personne ne l'utilise"
+    },
+    "noPairs": "Aucun lieu n'est enregistré deux fois dans votre zone.",
+    "failed": "Impossible d'enregistrer. Veuillez réessayer.",
+    "question": "Est-ce le même lieu ?",
+    "distance": "À {{metres}} m l’une de l’autre",
+    "pairs_one": "{{count}} paire à vérifier",
+    "pairs_other": "{{count}} paires à vérifier",
+    "registered": "Enregistrée le {{date}}",
+    "unverified": "non vérifiée",
+    "keep": "Même lieu : garder celle-ci",
+    "different": "Ce sont des lieux différents",
+    "differentSaved": "Noté. Elles ne seront plus proposées.",
+    "confirmTitle": "En faire une seule adresse ?",
+    "confirmKeep": "{{uac}} est conservée.",
+    "confirmMove": "{{uac}} est retirée. Ce qu'elle contient passe à l'autre : {{uses}}.",
+    "confirmOld": "Son ancien code continue de fonctionner et mène à l'adresse conservée. C'est irréversible.",
+    "confirm": "Oui, les réunir",
+    "merged": "C'est maintenant une seule adresse.",
+    "noIncomplete": "Aucune adresse incomplète dans votre zone.",
+    "missing": {
+      "place": "Ni rue ni repère",
+      "building": "Ni bâtiment ni numéro",
+      "description": "Pas de description",
+      "photo": "Pas de photo"
+    },
+    "saved": "Enregistré.",
+    "save": "Enregistrer",
+    "inUse": "Impossible de la supprimer : quelqu'un y habite, ou y a du courrier ou une entreprise.",
+    "deleted": "Adresse supprimée.",
+    "mistake": "Cette adresse a été enregistrée par erreur",
+    "deleteWhy": "Pourquoi la supprimer ?",
+    "delete": "Supprimer l'adresse",
+    "deleteReasons": [
+      "Le lieu n'existe pas.",
+      "C'était un essai."
+    ]
+  },
+  "publishing": {
+    "intro": "Tout le monde peut trouver les adresses publiées. Les logements ne sont jamais publiés.",
+    "search": "Rechercher par rue, repère, ville ou code",
+    "private": "Non publiées",
+    "public": "Publiées",
+    "failed": "Impossible de modifier. Veuillez réessayer.",
+    "publish": "Publier",
+    "withdraw": "Retirer",
+    "published": "Publiée : tout le monde peut la trouver.",
+    "withdrawn": "Retirée : elle n'est plus publique.",
+    "notFound": "Aucun résultat.",
+    "nonePublic": "Aucune adresse publiée dans votre zone.",
+    "nonePrivate": "Rien à publier dans votre zone.",
+    "limit": "Seules les {{count}} premières sont affichées. Recherchez pour en trouver d’autres."
+  },
+  "round": {
+    "title": "Ma tournée",
+    "newAddress": "Nouvelle adresse",
+    "visits": "Visites à faire",
+    "noVisits": "Aucune visite n'attend dans votre zone.",
+    "sent": "Adresses que j'ai envoyées",
+    "noneSent": "Vous n'avez encore envoyé aucune adresse.",
+    "map": "Carte de ma zone",
+    "status": {
+      "pending": "En attente",
+      "approved": "Approuvée",
+      "rejected": "Refusée"
+    },
+    "why": "Motif : {{reason}}"
+  },
+  "capture": {
+    "steps": {
+      "position": "Position et photo",
+      "describe": "Décrivez le lieu",
+      "send": "Vérifiez et envoyez"
+    },
+    "position": "Prendre ma position",
+    "positionAgain": "La reprendre",
+    "locating": "Recherche de la position…",
+    "imprecise": "La position peut être décalée de {{metres}} m. Sortez à l’air libre, attendez un instant et reprenez-la.",
+    "onMap": "Ou choisissez le point sur la carte",
+    "photo": "Prendre une photo",
+    "photoAgain": "Changer la photo",
+    "photoHint": "Une photo de l'entrée aide à trouver le lieu.",
+    "badPhoto": "Utilisez une photo JPG, PNG ou WebP de 5 Mo maximum.",
+    "note": "Autre indication utile (optionnel)",
+    "send": "Envoyer",
+    "register": "Enregistrer l'adresse",
+    "failed": "Envoi impossible. Rien n'est perdu : réessayez.",
+    "another": "Une autre adresse",
+    "done": {
+      "sent": "Envoyée. Un vérificateur la contrôlera et vous verrez le résultat dans votre tournée.",
+      "onPhone": "Enregistrée sur le téléphone. Elle sera envoyée automatiquement au retour de la connexion.",
+      "registered": "Adresse enregistrée."
+    }
+  },
+  "visit": {
+    "steps": {
+      "go": "S'y rendre",
+      "send": "Preuve et envoi"
+    },
+    "route": "Montrer le chemin"
+  },
+  "team": {
+    "tabs": {
+      "waiting": "Travail en attente",
+      "people": "Personnes",
+      "accounts": "Comptes",
+      "figures": "Chiffres"
+    },
+    "notForYou": "Cette page est réservée à l'administrateur du registre.",
+    "quality": "Qualité du registre",
+    "requests": "Demandes d'adresse",
+    "residency": "Résidence",
+    "visits": "Visites",
+    "nothing": "Rien en attente",
+    "noRegion": "Région inconnue",
+    "oldest": "La plus ancienne, {{time}}",
+    "reviewers_one": "{{count}} vérificateur",
+    "reviewers_other": "{{count}} vérificateurs",
+    "agents_one": "{{count}} agent de terrain",
+    "agents_other": "{{count}} agents de terrain",
+    "noReviewer": "Personne ici ne peut décider de ces demandes.",
+    "noAgent": "Personne ici ne peut faire ces visites.",
+    "wholeCountry": "Tout le pays",
+    "search": "Rechercher par nom, rôle ou zone",
+    "nobody": "Personne trouvée.",
+    "call": "Appeler {{name}}",
+    "roles": {
+      "field_agent": "Agent de terrain",
+      "verifier": "Vérificateur",
+      "registrar": "Registraire",
+      "ndaa_admin": "Administrateur du registre"
+    }
+  }
+}
