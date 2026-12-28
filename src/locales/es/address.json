@@ -1924,5 +1924,11 @@
     "approvedAsUnit": "Solicitud aprobada como parte del edificio",
     "orderLabel": "Planta y puerta (si es un edificio)",
     "orderNeeded": "Este edificio tiene varias viviendas o locales: indique la planta y la puerta para que el repartidor lo encuentre."
+  },
+  "photoSource": {
+    "take": "Tomar una foto ahora",
+    "choose": "Elegir una foto ya hecha",
+    "capture": "Tomar la foto",
+    "cancel": "Cancelar"
   }
 }

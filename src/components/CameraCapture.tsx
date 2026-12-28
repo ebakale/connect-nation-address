@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import i18n from '@/i18n/config';
+import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 
 interface CameraCaptureProps {
   onCapture: (file: File, dataUrl: string) => void;
@@ -11,18 +10,21 @@ interface CameraCaptureProps {
 export default function CameraCapture({ onCapture, onClose }: CameraCaptureProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const [error, setError] = useState<string>("");
-  const { toast } = useToast();
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const { t } = useTranslation(['address', 'common']);
 
   useEffect(() => {
+    let closed = false;
     const start = async () => {
-      setError("");
       try {
         const constraints: MediaStreamConstraints = {
           video: { facingMode: { ideal: "environment" } },
           audio: false,
         };
         const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        // Closed while the person was still being asked for permission
+        if (closed) { stream.getTracks().forEach((track) => track.stop()); return; }
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
@@ -30,22 +32,18 @@ export default function CameraCapture({ onCapture, onClose }: CameraCaptureProps
         }
       } catch (e) {
         console.error("Camera error", e);
-        setError("Unable to access camera. Please check permissions or use Upload.");
-        toast({
-          title: i18n.t('common:notices.cameraUnavailableTitle'),
-          description: i18n.t('common:notices.cameraUnavailable'),
-          variant: "destructive",
-        });
+        if (!closed) setFailed(true);
       }
     };
     start();
 
     return () => {
+      closed = true;
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current.getTracks().forEach((track) => track.stop());
       }
     };
-  }, [toast]);
+  }, []);
 
   const capture = () => {
     if (!videoRef.current) return;
@@ -73,13 +71,13 @@ export default function CameraCapture({ onCapture, onClose }: CameraCaptureProps
   return (
     <div className="space-y-4">
       <div className="relative aspect-[4/3] w-full bg-muted rounded-lg overflow-hidden">
-        <video ref={videoRef} playsInline className="w-full h-full object-cover" />
+        <video ref={videoRef} playsInline muted onLoadedData={() => setReady(true)} className="w-full h-full object-cover" />
       </div>
-      {error && <p className="text-destructive text-sm">{error}</p>}
+      {failed && <p role="alert" className="text-destructive text-sm">{t('common:notices.cameraUnavailable')}</p>}
       <div className="flex gap-2 justify-center">
-        <Button type="button" onClick={capture}>Capture</Button>
+        <Button type="button" onClick={capture} disabled={!ready}>{t('address:photoSource.capture')}</Button>
         {onClose && (
-          <Button type="button" variant="outline" onClick={onClose}>Close</Button>
+          <Button type="button" variant="outline" onClick={onClose}>{t('address:photoSource.cancel')}</Button>
         )}
       </div>
     </div>

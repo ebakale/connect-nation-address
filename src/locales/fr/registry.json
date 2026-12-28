@@ -220,8 +220,6 @@
     "locating": "Recherche de la position…",
     "imprecise": "La position peut être décalée de {{metres}} m. Sortez à l’air libre, attendez un instant et reprenez-la.",
     "onMap": "Ou choisissez le point sur la carte",
-    "photo": "Prendre une photo",
-    "photoAgain": "Changer la photo",
     "photoHint": "Une photo de l'entrée aide à trouver le lieu.",
     "badPhoto": "Utilisez une photo JPG, PNG ou WebP de 5 Mo maximum.",
     "note": "Autre indication utile (optionnel)",

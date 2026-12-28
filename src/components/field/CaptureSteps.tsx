@@ -2,15 +2,16 @@
 // what the place is, and a last look before sending. A field agent's capture
 // goes to the reviewers of the area, and waits on the phone when there is no
 // connection (src/lib/captureQueue.ts). A registrar's becomes an address at once.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Camera, CheckCircle2, Loader2, LocateFixed, MapPin } from 'lucide-react';
+import { CheckCircle2, Loader2, LocateFixed, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { AddressPlaceFields } from '@/components/AddressPlaceFields';
 import { BuildingTypeSelect } from '@/components/BuildingTypeSelect';
 import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
+import { PhotoPicker } from '@/components/PhotoPicker';
 import { UniversalLocationPicker } from '@/components/UniversalLocationPicker';
 import { NearbyList, useNearby } from '@/components/review/AddressReviews';
 import { Steps } from '@/components/review/ReviewSteps';
@@ -186,7 +187,7 @@ const PositionStep = ({ position, onPosition, photo, onPhoto }: PositionStepProp
       <Button type="button" variant="link" className="h-auto p-0" onClick={() => setPicking(true)}>{t('registry:capture.onMap')}</Button>
       <UniversalLocationPicker open={picking} onOpenChange={setPicking} onConfirm={(lat, lng) => { onPosition({ lat, lng }); setPicking(false); }}
         initialCenter={position ? [position.lat, position.lng] : undefined} />
-      <PhotoButton label={t(photo ? 'registry:capture.photoAgain' : 'registry:capture.photo')} onPhoto={(file) => {
+      <PhotoPicker onPhoto={(file) => {
         if (photoAllowed(file)) onPhoto(file);
         else toast.error(t('registry:capture.badPhoto'));
       }} />
@@ -223,20 +224,6 @@ export const PositionButton = ({ position, onPosition }: { position: Position | 
         </p>
       )}
     </div>
-  );
-};
-
-/** Opens the phone's camera; on a computer, the files */
-export const PhotoButton = ({ label, accept = 'image/*', onPhoto }: { label: string; accept?: string; onPhoto: (f: File) => void }) => {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <input ref={input} type="file" accept={accept} capture="environment" className="hidden" aria-label={label}
-        onChange={(e) => { const file = e.target.files?.[0]; if (file) onPhoto(file); e.target.value = ''; }} />
-      <Button type="button" size="lg" variant="outline" className="w-full" onClick={() => input.current?.click()}>
-        <Camera className="mr-2 h-5 w-5" aria-hidden="true" />{label}
-      </Button>
-    </>
   );
 };
 

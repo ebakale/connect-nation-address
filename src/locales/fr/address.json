@@ -1774,5 +1774,11 @@
     "approvedAsUnit": "Demande approuvée dans l'immeuble",
     "orderLabel": "Étage et porte (dans un immeuble)",
     "orderNeeded": "Cet immeuble compte plusieurs logements ou locaux : indiquez l'étage et la porte pour que le livreur le trouve."
+  },
+  "photoSource": {
+    "take": "Prendre une photo maintenant",
+    "choose": "Choisir une photo existante",
+    "capture": "Prendre la photo",
+    "cancel": "Annuler"
   }
 }

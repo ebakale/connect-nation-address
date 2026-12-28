@@ -107,6 +107,16 @@ test('a registrar publishes an address', async ({ page }) => {
 test('a field agent sees what became of an address and sends a new one', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: 1.8638, longitude: 9.7658, accuracy: 8 });
+  // A camera that films a grey canvas
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement('canvas');
+      const paint = () => { const c = canvas.getContext('2d')!; c.fillStyle = 'grey'; c.fillRect(0, 0, 300, 150); };
+      paint();
+      setInterval(paint, 50);
+      return canvas.captureStream(20);
+    };
+  });
   // The visits query and the agent's own requests read the same table
   await signInAs(page, ['field_agent'], {}, { scopes: { field_agent: [{ scope_type: 'city', scope_value: 'Bata' }] } });
   await page.route('**/rest/v1/address_requests*requester_id*', (route) => route.fulfill({
@@ -119,6 +129,14 @@ test('a field agent sees what became of an address and sends a new one', async (
   await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
   await press(page, 'Take my position');
   await expect(page.getByTestId('position')).toContainText('1.863800, 9.765800');
+  // On a computer the camera opens here, not the files; a photo taken before can be chosen instead
+  await press(page, 'Take a photo now');
+  await press(page, 'Take the photo');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: 'Photo' })).toBeVisible();
+  const files = page.waitForEvent('filechooser');
+  await press(page, 'Choose an existing photo');
+  await (await files).setFiles({ name: 'gate.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('x') });
   await press(page, 'Continue');
   await page.getByLabel('Landmark').fill('Behind the market');
   await press(page, 'Continue');
@@ -127,6 +145,19 @@ test('a field agent sees what became of an address and sends a new one', async (
   await press(page, 'Send');
   await expect(page.getByText(/Sent\. A reviewer will check it/)).toBeVisible();
   expect(sent[0]).toMatchObject({ city: 'Bata', region: 'Litoral', landmark: 'Behind the market', claimant_type: 'field_agent', requester_id: ME });
+});
+
+test.describe('on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('a photo is taken with the phone camera or chosen from the gallery', async ({ page }) => {
+    await signInAs(page, ['field_agent'], {}, { scopes: { field_agent: [{ scope_type: 'city', scope_value: 'Bata' }] } });
+    await page.goto('/dashboard?view=capture-address');
+    for (const [name, camera] of [['Take a photo now', 'environment'], ['Choose an existing photo', null]] as const) {
+      const chooser = page.waitForEvent('filechooser');
+      await press(page, name);
+      expect(await (await chooser).element().getAttribute('capture')).toBe(camera);
+    }
+  });
 });
 
 test('the registry administrator sees where nobody can do the waiting work', async ({ page }) => {

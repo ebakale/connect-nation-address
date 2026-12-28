@@ -24,13 +24,13 @@ El agente de campo va a los lugares: comprueba los que un revisor le pide y capt
 
 1. **Llegar al lugar.** Lea qué quiere comprobar el revisor y pulse «Mostrar el camino».
 2. **¿Qué encontró?** El lugar coincide, existe pero algo no coincide, o no se encontró. En los dos últimos casos explique por qué («la casa azul está 200 m más allá, detrás de la escuela»).
-3. **Prueba y envío.** Pulse «Tomar mi posición» estando allí, añada una foto si ayuda y pulse «Enviar la visita». El revisor ve el resultado y decide.
+3. **Prueba y envío.** Pulse «Tomar mi posición» estando allí, añada una foto si ayuda (tomada en ese momento o ya hecha) y pulse «Enviar la visita». El revisor ve el resultado y decide.
 
 La visita puede ser a una vivienda: verá la planta, la puerta y el nombre de quien declara vivir allí. La foto de esa visita solo pueden abrirla usted y los revisores de la zona.
 
 **Dirección nueva.**
 
-1. **Posición y foto.** Pulse «Tomar mi posición» delante de la entrada. Si el teléfono avisa de que la posición puede fallar muchos metros, salga al aire libre y tómela otra vez. Tome una foto.
+1. **Posición y foto.** Pulse «Tomar mi posición» delante de la entrada. Si el teléfono avisa de que la posición puede fallar muchos metros, salga al aire libre y tómela otra vez. Añada una foto: tómela en ese momento o elija una ya hecha.
 2. **Describa el lugar.** Escriba la calle o un punto de referencia. La localidad y la región ya están puestas según su posición: compruébelas. No ponga la planta ni la puerta.
 3. **Revise y envíe.** Si ya hay una dirección muy cerca, la verá aquí. Un revisor decide, y el resultado aparece en su ronda.
 

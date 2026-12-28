@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Camera, Upload, X, Loader2, MapPin, Image } from 'lucide-react';
+import { usePhotoSource } from '@/components/PhotoPicker';
 import { Geolocation } from '@capacitor/geolocation';
 
 interface EvidenceCaptureDialogProps {
@@ -32,25 +33,21 @@ export const EvidenceCaptureDialog = ({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const cameraInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      if (!file.type.startsWith('image/')) {
-        toast.error(t('evidence.invalidFileType'));
-        return;
-      }
-      if (file.size > 10 * 1024 * 1024) {
-        toast.error(t('evidence.fileTooLarge'));
-        return;
-      }
-      setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
-      captureLocation();
+  const handleFileSelect = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      toast.error(t('evidence.invalidFileType'));
+      return;
     }
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error(t('evidence.fileTooLarge'));
+      return;
+    }
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
+    captureLocation();
   };
+  const photoSource = usePhotoSource(handleFileSelect);
 
   const captureLocation = async () => {
     try {
@@ -140,8 +137,6 @@ export const EvidenceCaptureDialog = ({
   const clearSelection = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-    if (cameraInputRef.current) cameraInputRef.current.value = '';
   };
 
   return (
@@ -183,26 +178,11 @@ export const EvidenceCaptureDialog = ({
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3">
-              <input
-                ref={cameraInputRef}
-                type="file"
-                accept="image/*"
-                capture="environment"
-                onChange={handleFileSelect}
-                className="hidden"
-              />
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileSelect}
-                className="hidden"
-              />
-              
+              {photoSource.fields}
               <Button
                 variant="outline"
                 className="h-24 flex flex-col gap-2"
-                onClick={() => cameraInputRef.current?.click()}
+                onClick={photoSource.takePhoto}
               >
                 <Camera className="h-8 w-8" />
                 <span className="text-xs">{t('evidence.takePhoto')}</span>
@@ -211,7 +191,7 @@ export const EvidenceCaptureDialog = ({
               <Button
                 variant="outline"
                 className="h-24 flex flex-col gap-2"
-                onClick={() => fileInputRef.current?.click()}
+                onClick={photoSource.choosePhoto}
               >
                 <Image className="h-8 w-8" />
                 <span className="text-xs">{t('evidence.chooseFile')}</span>

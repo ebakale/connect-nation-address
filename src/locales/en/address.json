@@ -1446,5 +1446,11 @@
     "approvedAsUnit": "Request approved as part of the building",
     "orderLabel": "Floor and door (in a building)",
     "orderNeeded": "This building has several homes or premises: give the floor and door so the courier can find it."
+  },
+  "photoSource": {
+    "take": "Take a photo now",
+    "choose": "Choose an existing photo",
+    "capture": "Take the photo",
+    "cancel": "Cancel"
   }
 }

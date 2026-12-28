@@ -17,7 +17,8 @@ import { distanceMetres } from '@/lib/fieldVisit';
 import { HOME_PHOTO_ACCEPT, homeFileAllowed, uploadHomeFile } from '@/lib/homeFiles';
 import { webLink } from '@/lib/safeHtml';
 import { formatUnit } from '@/lib/units';
-import { PhotoButton, PositionButton } from './CaptureSteps';
+import { PhotoPicker } from '@/components/PhotoPicker';
+import { PositionButton } from './CaptureSteps';
 
 export interface VisitRequest {
   id: string;
@@ -150,7 +151,7 @@ export const VisitSteps = ({ request, onDone, onLeave }: { request: VisitRequest
             <>
               <PositionButton position={position} onPosition={setPosition} />
               {position && point && <p className="text-sm text-muted-foreground">{t('dashboard:fieldVisits.fromRequested', { metres: Math.round(distanceMetres(position, point)) })}</p>}
-              <PhotoButton label={t(photo ? 'registry:capture.photoAgain' : 'registry:capture.photo')} accept={home ? HOME_PHOTO_ACCEPT : 'image/*'} onPhoto={(file) => {
+              <PhotoPicker accept={home ? HOME_PHOTO_ACCEPT : 'image/*'} onPhoto={(file) => {
                 if (home && !homeFileAllowed(file)) toast.error(t('address:units.document.badFile'));
                 else setPhoto(file);
               }} />

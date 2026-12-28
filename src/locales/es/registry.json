@@ -220,8 +220,6 @@
     "locating": "Buscando la posición…",
     "imprecise": "La posición puede fallar {{metres}} m. Salga al aire libre, espere un momento y tómela de nuevo.",
     "onMap": "O elija el punto en el mapa",
-    "photo": "Tomar una foto",
-    "photoAgain": "Cambiar la foto",
     "photoHint": "Una foto de la entrada ayuda a encontrar el lugar.",
     "badPhoto": "Use una foto JPG, PNG o WebP de hasta 5 MB.",
     "note": "Algo más que ayude a encontrarlo (opcional)",
