@@ -116,7 +116,8 @@ export const OSMLocationPicker: React.FC<OSMLocationPickerProps> = ({
         <div className="h-[400px] rounded-lg overflow-hidden border">
           <MapContainer
             center={center}
-            zoom={14}
+            // Near a known place, close enough to point at one entrance
+            zoom={initialCenter ? 18 : 14}
             style={{ height: '100%', width: '100%' }}
             className="z-0"
           >

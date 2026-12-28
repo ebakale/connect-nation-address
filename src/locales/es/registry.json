@@ -32,7 +32,7 @@
     "requests": "Solicitudes de dirección",
     "residency": "Solicitudes de residencia",
     "corrections": "Corregir direcciones",
-    "publishing": "Publicar direcciones",
+    "publishing": "Direcciones registradas",
     "team": "Equipo"
   },
   "address": {
@@ -180,7 +180,7 @@
     ]
   },
   "publishing": {
-    "intro": "Las direcciones publicadas puede encontrarlas cualquiera. Las viviendas nunca se publican.",
+    "intro": "Todas las direcciones registradas de su zona, con la más reciente primero. Los comercios, oficinas y edificios públicos se pueden publicar para que cualquiera los encuentre. Las viviendas, nunca.",
     "search": "Buscar por calle, referencia, ciudad o código",
     "private": "Sin publicar",
     "public": "Publicadas",
@@ -190,9 +190,16 @@
     "published": "Publicada: cualquiera puede encontrarla.",
     "withdrawn": "Retirada: ya no es pública.",
     "notFound": "No se encontró nada.",
-    "nonePublic": "No hay direcciones publicadas en su zona.",
-    "nonePrivate": "No hay nada que publicar en su zona.",
-    "limit": "Solo se muestran las primeras {{count}}. Busque para encontrar otras."
+    "limit": "Solo se muestran las primeras {{count}}. Busque para encontrar otras.",
+    "all": "Todas",
+    "none": {
+      "all": "Aún no hay direcciones registradas en su zona.",
+      "private": "No hay nada que publicar en su zona.",
+      "public": "No hay direcciones publicadas en su zona."
+    },
+    "since": "registrada el {{date}}",
+    "map": "Mapa",
+    "home": "Vivienda: privada"
   },
   "round": {
     "title": "Mi ronda",
@@ -218,7 +225,6 @@
     "position": "Tomar mi posición",
     "positionAgain": "Tomarla de nuevo",
     "locating": "Buscando la posición…",
-    "imprecise": "La posición puede fallar {{metres}} m. Salga al aire libre, espere un momento y tómela de nuevo.",
     "onMap": "O elija el punto en el mapa",
     "photoHint": "Una foto de la entrada ayuda a encontrar el lugar.",
     "badPhoto": "Use una foto JPG, PNG o WebP de hasta 5 MB.",

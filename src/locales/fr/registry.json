@@ -32,7 +32,7 @@
     "requests": "Demandes d'adresse",
     "residency": "Demandes de résidence",
     "corrections": "Corriger des adresses",
-    "publishing": "Publier des adresses",
+    "publishing": "Adresses enregistrées",
     "team": "Équipe"
   },
   "address": {
@@ -180,7 +180,7 @@
     ]
   },
   "publishing": {
-    "intro": "Tout le monde peut trouver les adresses publiées. Les logements ne sont jamais publiés.",
+    "intro": "Toutes les adresses enregistrées de votre zone, la plus récente en premier. Les commerces, bureaux et bâtiments publics peuvent être publiés pour que chacun les trouve. Les logements, jamais.",
     "search": "Rechercher par rue, repère, ville ou code",
     "private": "Non publiées",
     "public": "Publiées",
@@ -190,9 +190,16 @@
     "published": "Publiée : tout le monde peut la trouver.",
     "withdrawn": "Retirée : elle n'est plus publique.",
     "notFound": "Aucun résultat.",
-    "nonePublic": "Aucune adresse publiée dans votre zone.",
-    "nonePrivate": "Rien à publier dans votre zone.",
-    "limit": "Seules les {{count}} premières sont affichées. Recherchez pour en trouver d’autres."
+    "limit": "Seules les {{count}} premières sont affichées. Recherchez pour en trouver d’autres.",
+    "all": "Toutes",
+    "none": {
+      "all": "Aucune adresse enregistrée dans votre zone pour le moment.",
+      "private": "Rien à publier dans votre zone.",
+      "public": "Aucune adresse publiée dans votre zone."
+    },
+    "since": "enregistrée le {{date}}",
+    "map": "Carte",
+    "home": "Logement : privé"
   },
   "round": {
     "title": "Ma tournée",
@@ -218,7 +225,6 @@
     "position": "Prendre ma position",
     "positionAgain": "La reprendre",
     "locating": "Recherche de la position…",
-    "imprecise": "La position peut être décalée de {{metres}} m. Sortez à l’air libre, attendez un instant et reprenez-la.",
     "onMap": "Ou choisissez le point sur la carte",
     "photoHint": "Une photo de l'entrée aide à trouver le lieu.",
     "badPhoto": "Utilisez une photo JPG, PNG ou WebP de 5 Mo maximum.",

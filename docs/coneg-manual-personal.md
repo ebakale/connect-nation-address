@@ -30,7 +30,7 @@ La visita puede ser a una vivienda: verá la planta, la puerta y el nombre de qu
 
 **Dirección nueva.**
 
-1. **Posición y foto.** Pulse «Tomar mi posición» delante de la entrada. Si el teléfono avisa de que la posición puede fallar muchos metros, salga al aire libre y tómela otra vez. Añada una foto: tómela en ese momento o elija una ya hecha.
+1. **Posición y foto.** Pulse «Tomar mi posición» delante de la entrada. Espere unos segundos al aire libre: la precisión mejora sola hasta unos 5 metros. Si se queda en más, pulse «Marcar la entrada en el mapa» y señálela. Use un teléfono: los ordenadores no tienen GPS. Añada una foto: tómela en ese momento o elija una ya hecha.
 2. **Describa el lugar.** Escriba la calle o un punto de referencia. La localidad y la región ya están puestas según su posición: compruébelas. No ponga la planta ni la puerta.
 3. **Revise y envíe.** Si ya hay una dirección muy cerca, la verá aquí. Un revisor decide, y el resultado aparece en su ronda.
 
@@ -75,7 +75,7 @@ El verificador y el registrador deciden las solicitudes de dirección de su áre
 
 **Corregir direcciones** (registrador). En «Mismo lugar dos veces» verá dos direcciones que podrían ser la misma. Compárelas: si son dos casas vecinas, pulse «Son lugares distintos» y no volverán a salir. Si son la misma, elija cuál se conserva y confirme: las personas, viviendas, envíos y organizaciones pasan a ella, y el código antiguo sigue funcionando. No se puede deshacer. En «Incompletas» complete lo que falta. Una dirección registrada por error solo se puede eliminar si nadie la usa, y hay que decir por qué.
 
-**Publicar direcciones** (registrador). Decida qué direcciones encuentra cualquiera en la búsqueda pública y cuáles se retiran. Las viviendas nunca se publican.
+**Direcciones registradas** (registrador). Todas las direcciones registradas de su zona, con la más reciente primero: ahí aparece lo que acaba de aprobar un verificador, también las viviendas. Decida qué direcciones encuentra cualquiera en la búsqueda pública y cuáles se retiran. Las viviendas nunca se publican.
 
 **Dirección nueva** (registrador). Los mismos tres pasos que el agente de campo, pero la dirección queda registrada al momento.
 

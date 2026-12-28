@@ -104,9 +104,44 @@ test('a registrar publishes an address', async ({ page }) => {
   expect(sent[0]).toEqual({ p_id: 'addr-1', p_public: true });
 });
 
+test('a home just approved is in the registrar\'s list of registered addresses', async ({ page }) => {
+  await signInAs(page, ['registrar'], { addresses: [{ ...address, address_type: 'residential', public: false }] }, { scopes: malabo('registrar') });
+  await page.goto('/dashboard?view=address-publishing');
+  const list = page.getByTestId('publishing-list');
+  await expect(list).toContainText(address.uac);
+  await expect(list).toContainText('Home: private');
+  await expect(list.getByRole('button', { name: 'Publish' })).toHaveCount(0);
+});
+
+test('the position gets better before it is taken, and a poor one can be marked on the map', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { better: (metres: number) => void };
+    navigator.geolocation.watchPosition = (ok) => {
+      w.better = (accuracy) => ok({ timestamp: Date.now(), coords: { latitude: 3.75, longitude: 8.78, accuracy } } as GeolocationPosition);
+      w.better(66);
+      return 1;
+    };
+  });
+  const better = (metres: number) => page.evaluate((m) => (window as unknown as { better: (metres: number) => void }).better(m), metres);
+  await signInAs(page, ['field_agent'], {}, { scopes: { field_agent: [{ scope_type: 'city', scope_value: 'Malabo' }] } });
+  await page.goto('/dashboard?view=capture-address');
+  await press(page, 'Take my position');
+  await expect(page.getByTestId('position-progress')).toContainText('±66 m');
+  await better(20);
+  await better(40);
+  await expect(page.getByTestId('position-progress')).toContainText('±20 m');
+  await press(page, 'Use this position');
+  await expect(page.getByRole('alert')).toContainText('may be 20 m off');
+  await expect(page.getByRole('button', { name: 'Mark the entrance on the map' })).toBeVisible();
+  await press(page, 'Take it again');
+  await better(4);
+  await expect(page.getByTestId('position')).toContainText('±4 m');
+  await expect(page.getByRole('button', { name: 'Mark the entrance on the map' })).toHaveCount(0);
+});
+
 test('a field agent sees what became of an address and sends a new one', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
-  await context.setGeolocation({ latitude: 1.8638, longitude: 9.7658, accuracy: 8 });
+  await context.setGeolocation({ latitude: 1.8638, longitude: 9.7658, accuracy: 4 });
   // A camera that films a grey canvas
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = async () => {

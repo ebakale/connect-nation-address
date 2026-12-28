@@ -12,6 +12,7 @@ import { AddressPlaceFields } from '@/components/AddressPlaceFields';
 import { BuildingTypeSelect } from '@/components/BuildingTypeSelect';
 import { CitySelect, RegionSelect } from '@/components/PlaceSelect';
 import { PhotoPicker } from '@/components/PhotoPicker';
+import { PositionProgress, PositionWarning } from '@/components/PrecisePositionStatus';
 import { UniversalLocationPicker } from '@/components/UniversalLocationPicker';
 import { NearbyList, useNearby } from '@/components/review/AddressReviews';
 import { Steps } from '@/components/review/ReviewSteps';
@@ -20,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/hooks/useAuth';
+import { usePrecisePosition } from '@/hooks/usePrecisePosition';
 import { formatPlace, hasStreetOrLandmark, placeForSaving } from '@/lib/addressPlace';
 import { isNetworkError, queueCapture, type CaptureInput } from '@/lib/captureQueue';
 import { nearestTown } from '@/lib/places';
@@ -27,8 +29,6 @@ import { photoAllowed, uploadAddressPhoto } from '@/lib/requestFiles';
 import { useWorkRoles } from '@/lib/workRoles';
 
 const COUNTRY = 'Equatorial Guinea';
-/** A position worse than this many metres may be the house next door */
-const GOOD_ENOUGH = 25;
 const EMPTY = { region: '', city: '', street: '', neighbourhood: '', landmark: '', building: '', address_type: 'residential', description: '' };
 
 interface Position { lat: number; lng: number; accuracy?: number }
@@ -181,9 +181,7 @@ const PositionStep = ({ position, onPosition, photo, onPhoto }: PositionStepProp
   return (
     <>
       <PositionButton position={position} onPosition={onPosition} />
-      {position?.accuracy !== undefined && position.accuracy > GOOD_ENOUGH && (
-        <p role="alert" className="rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">{t('registry:capture.imprecise', { metres: Math.round(position.accuracy) })}</p>
-      )}
+      <PositionWarning accuracy={position?.accuracy} onMap={() => setPicking(true)} />
       <Button type="button" variant="link" className="h-auto p-0" onClick={() => setPicking(true)}>{t('registry:capture.onMap')}</Button>
       <UniversalLocationPicker open={picking} onOpenChange={setPicking} onConfirm={(lat, lng) => { onPosition({ lat, lng }); setPicking(false); }}
         initialCenter={position ? [position.lat, position.lng] : undefined} />
@@ -200,24 +198,15 @@ const PositionStep = ({ position, onPosition, photo, onPhoto }: PositionStepProp
 /** Reads the phone's position. Also used when recording a visit */
 export const PositionButton = ({ position, onPosition }: { position: Position | null; onPosition: (p: Position) => void }) => {
   const { t } = useTranslation(['registry', 'common']);
-  const [locating, setLocating] = useState(false);
-  const locate = () => {
-    if (!navigator.geolocation) { toast.error(t('common:notices.locationUnsupported')); return; }
-    setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (p) => { onPosition({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }); setLocating(false); },
-      () => { toast.error(t('common:notices.gpsFailed')); setLocating(false); },
-      // Satellite GPS: it works without a connection
-      { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 },
-    );
-  };
+  const { locating, best, start, useNow } = usePrecisePosition(onPosition, () => toast.error(t('common:notices.gpsFailed')));
   return (
     <div className="space-y-2">
-      <Button type="button" size="lg" variant={position ? 'outline' : 'default'} className="w-full" onClick={locate} disabled={locating}>
+      <Button type="button" size="lg" variant={position ? 'outline' : 'default'} className="w-full" onClick={start} disabled={locating}>
         {locating ? <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" /> : <LocateFixed className="mr-2 h-5 w-5" aria-hidden="true" />}
         {t(locating ? 'registry:capture.locating' : position ? 'registry:capture.positionAgain' : 'registry:capture.position')}
       </Button>
-      {position && (
+      {locating && <PositionProgress best={best} onUse={useNow} />}
+      {position && !locating && (
         <p className="flex items-center gap-2 text-sm text-muted-foreground" data-testid="position">
           <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />
           {position.lat.toFixed(6)}, {position.lng.toFixed(6)}{position.accuracy !== undefined && ` · ±${Math.round(position.accuracy)} m`}

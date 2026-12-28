@@ -32,7 +32,7 @@
     "requests": "Address requests",
     "residency": "Residency requests",
     "corrections": "Correct addresses",
-    "publishing": "Publish addresses",
+    "publishing": "Registered addresses",
     "team": "Team"
   },
   "address": {
@@ -180,7 +180,7 @@
     ]
   },
   "publishing": {
-    "intro": "Published addresses can be found by everyone. Homes are never published.",
+    "intro": "Every registered address of your area, newest first. Shops, offices and public buildings can be published, so everyone finds them. Homes never are.",
     "search": "Search by street, landmark, town or code",
     "private": "Not published",
     "public": "Published",
@@ -190,9 +190,16 @@
     "published": "Published: everyone can find it.",
     "withdrawn": "Withdrawn: it is no longer public.",
     "notFound": "Nothing found.",
-    "nonePublic": "No published addresses in your area.",
-    "nonePrivate": "Nothing to publish in your area.",
-    "limit": "Only the first {{count}} are shown. Search to find others."
+    "limit": "Only the first {{count}} are shown. Search to find others.",
+    "all": "All",
+    "none": {
+      "all": "No registered addresses in your area yet.",
+      "private": "Nothing to publish in your area.",
+      "public": "No published addresses in your area."
+    },
+    "since": "registered {{date}}",
+    "map": "Map",
+    "home": "Home: private"
   },
   "round": {
     "title": "My round",
@@ -218,7 +225,6 @@
     "position": "Take my position",
     "positionAgain": "Take it again",
     "locating": "Looking for the position…",
-    "imprecise": "The position may be {{metres}} m off. Go outside, wait a moment and take it again.",
     "onMap": "Or choose the point on the map",
     "photoHint": "A photo of the entrance helps to find the place.",
     "badPhoto": "Use a photo in JPG, PNG or WebP of up to 5 MB.",

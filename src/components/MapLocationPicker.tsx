@@ -37,7 +37,9 @@ export default function MapLocationPicker({ open, onOpenChange, onConfirm, initi
     setSelected(null);
     setBuilding(null);
     const [lat, lng] = start.current ?? OSM_CONFIG.defaultCenter;
-    const map = new google.maps.Map(container, { center: { lat, lng }, zoom: 14, streetViewControl: false });
+    const map = new google.maps.Map(container, { center: { lat, lng }, streetViewControl: false,
+      // Near a known place: close, and from the air, to point at one entrance
+      ...(start.current ? { zoom: 19, mapTypeId: 'hybrid' } : { zoom: 14 }) });
     setMap(map);
     const choose = (event: google.maps.MapMouseEvent) => {
       if (!event.latLng) return;

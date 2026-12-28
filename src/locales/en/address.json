@@ -1452,5 +1452,12 @@
     "choose": "Choose an existing photo",
     "capture": "Take the photo",
     "cancel": "Cancel"
+  },
+  "precise": {
+    "waiting": "Looking for the position. Stand in the open, by the entrance.",
+    "improving": "Precision: ±{{metres}} m. Stay still by the entrance: it gets better in a few seconds.",
+    "useNow": "Use this position",
+    "imprecise": "The position may be {{metres}} m off. Mark the entrance on the map, or take it again in the open with a phone: computers have no GPS.",
+    "markOnMap": "Mark the entrance on the map"
   }
 }

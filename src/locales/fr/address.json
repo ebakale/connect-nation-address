@@ -1780,5 +1780,12 @@
     "choose": "Choisir une photo existante",
     "capture": "Prendre la photo",
     "cancel": "Annuler"
+  },
+  "precise": {
+    "waiting": "Recherche de la position. Placez-vous à l’air libre, près de l’entrée.",
+    "improving": "Précision : ±{{metres}} m. Restez immobile près de l’entrée : elle s’améliore en quelques secondes.",
+    "useNow": "Utiliser cette position",
+    "imprecise": "La position peut être décalée de {{metres}} m. Marquez l’entrée sur la carte, ou reprenez-la à l’air libre avec un téléphone : les ordinateurs n’ont pas de GPS.",
+    "markOnMap": "Marquer l’entrée sur la carte"
   }
 }

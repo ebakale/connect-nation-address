@@ -1930,5 +1930,12 @@
     "choose": "Elegir una foto ya hecha",
     "capture": "Tomar la foto",
     "cancel": "Cancelar"
+  },
+  "precise": {
+    "waiting": "Buscando la posición. Póngase al aire libre, junto a la entrada.",
+    "improving": "Precisión: ±{{metres}} m. Quédese quieto junto a la entrada: mejora en unos segundos.",
+    "useNow": "Usar esta posición",
+    "imprecise": "La posición puede fallar {{metres}} m. Marque la entrada en el mapa o tómela de nuevo al aire libre con un teléfono: los ordenadores no tienen GPS.",
+    "markOnMap": "Marcar la entrada en el mapa"
   }
 }
