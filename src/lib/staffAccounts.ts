@@ -118,6 +118,13 @@ const withProfiles = async (rows: RoleRow[], ids: string[]): Promise<Account[]> 
 };
 
 /** Everyone holding a staff role the reader looks after */
+/** Everyone with an account, staff included */
+export const countAccounts = async (): Promise<number> => {
+  const { count, error } = await supabase.from('profiles').select('user_id', { count: 'exact', head: true });
+  if (error) throw error;
+  return count ?? 0;
+};
+
 export const loadStaff = async (choices: RoleChoices, everyAccount: boolean): Promise<Account[]> => {
   const { data, error } = await supabase.from('user_roles').select(ROLE_COLUMNS).not('role', 'in', `(${EVERYONE.join(',')})`).limit(5000);
   if (error) throw error;

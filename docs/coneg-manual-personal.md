@@ -233,7 +233,7 @@ El administrador del sistema da a cada persona su cuenta y vigila que el sistema
 
 Al terminar, copie los datos y entrégueselos a la persona: la contraseña no se podrá ver después. Al personal de correos, destínelo además a su oficina en Oficinas de correos.
 
-**Cambiar una cuenta.** Busque a la persona y pulse su nombre. Puede cambiar su zona, quitarle la función o darle otra, corregir sus datos, crear una contraseña nueva o eliminar la cuenta. Para dar una función a un ciudadano que ya tiene cuenta, escriba al menos tres letras de su nombre o su correo.
+**Cambiar una cuenta.** Busque a la persona y pulse su nombre. Puede cambiar su zona, quitarle la función o darle otra, corregir sus datos, crear una contraseña nueva o eliminar la cuenta. La lista muestra al personal. Para encontrar a un ciudadano, por ejemplo para darle una función, escriba al menos tres letras de su nombre, correo o teléfono; el filtro «Ciudadanos» dice cuántos hay y busca solo entre ellos.
 
 **Funciones sin uso.** Las funciones que no abren ninguna página propia (socio, auditor, gestor de datos, soporte, moderador y reclamante de propiedad) ya no se dan. Si alguien tiene una, aparece un filtro con ese nombre para que pueda quitársela.
 

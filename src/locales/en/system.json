@@ -16,12 +16,13 @@
     "notForYou": "This page is for those who manage accounts.",
     "loadFailed": "The accounts could not be loaded.",
     "areas": {
-      "all": "Everyone",
+      "all": "All staff",
       "registry": "Registry",
       "emergency": "Emergency",
       "postal": "Postal",
       "administration": "Administration",
-      "retired": "Unused roles"
+      "retired": "Unused roles",
+      "citizens": "Citizens"
     },
     "roles": {
       "postal_clerk": "Counter clerk",
@@ -115,7 +116,9 @@
       "create_other": "Create {{count}} accounts",
       "made_one": "{{count}} account created.",
       "made_other": "{{count}} accounts created."
-    }
+    },
+    "findCitizen": "This list shows the staff. To find a citizen, type at least three letters of their name, email or phone.",
+    "typeToFind": "Type at least three letters of the citizen's name, email or phone above."
   },
   "status": {
     "fine": "Everything works.",

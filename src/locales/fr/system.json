@@ -16,12 +16,13 @@
     "notForYou": "Cette page est destinée aux personnes qui gèrent les comptes.",
     "loadFailed": "Les comptes n'ont pas pu être chargés.",
     "areas": {
-      "all": "Tous",
+      "all": "Tout le personnel",
       "registry": "Registre",
       "emergency": "Urgences",
       "postal": "Poste",
       "administration": "Administration",
-      "retired": "Fonctions inutilisées"
+      "retired": "Fonctions inutilisées",
+      "citizens": "Citoyens"
     },
     "roles": {
       "postal_clerk": "Agent de guichet",
@@ -115,7 +116,9 @@
       "create_other": "Créer {{count}} comptes",
       "made_one": "{{count}} compte créé.",
       "made_other": "{{count}} comptes créés."
-    }
+    },
+    "findCitizen": "Cette liste montre le personnel. Pour trouver un citoyen, saisissez au moins trois lettres de son nom, e-mail ou téléphone.",
+    "typeToFind": "Saisissez ci-dessus au moins trois lettres du nom, de l’e-mail ou du téléphone du citoyen."
   },
   "status": {
     "fine": "Tout fonctionne.",

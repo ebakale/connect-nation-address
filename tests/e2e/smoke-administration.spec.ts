@@ -30,6 +30,10 @@ const staff = async (page: Page) => {
   });
   await page.route('**/rest/v1/profiles*', (route) => {
     const params = new URL(route.request().url()).searchParams;
+    // How many accounts there are
+    if (route.request().method() === 'HEAD') {
+      return route.fulfill({ status: 200, headers: { 'content-range': '0-2/3', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range' } });
+    }
     const ids = params.get('user_id');
     if (ids?.startsWith('eq.')) return route.fallback();
     const rows = params.has('or') ? [PEOPLE[2]] : PEOPLE.filter((p) => ids?.includes(p.user_id));
@@ -120,7 +124,7 @@ test('roles are changed only after asking, and the new area goes in before the o
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
 
-  await page.getByRole('button', { name: /^Everyone/ }).click();
+  await page.getByRole('button', { name: /^All staff/ }).click();
   await page.getByRole('button', { name: /Ana Nsue/ }).click();
   dialog = page.getByRole('dialog');
   await expect(dialog.getByTestId('held-role')).toContainText('Litoral');
@@ -145,6 +149,19 @@ test('someone without a staff role is found by name and gets a new password', as
   await dialog.getByRole('button', { name: 'Make a new password' }).click();
   await expect(dialog.getByTestId('credentials')).toContainText('marta@example.com');
   expect(sent[0]).toMatchObject({ operation: 'updateUser', userId: 'p3', data: { full_name: 'Marta Ela', email: 'marta@example.com' } });
+});
+
+test('citizens are counted, and listed only when looked for', async ({ page }) => {
+  await signInAs(page, ['admin']);
+  await staff(page);
+  await page.goto('/dashboard?view=accounts');
+  await expect(page.getByText(/^This list shows the staff\. To find a citizen/)).toBeVisible();
+  await page.getByRole('button', { name: 'Citizens (1)' }).click();
+  await expect(page.getByText(/^Type at least three letters of the citizen/)).toBeVisible();
+  await expect(page.getByTestId('accounts')).toHaveCount(0);
+  await page.getByPlaceholder(/Search by name/).fill('Marta');
+  await expect(page.getByTestId('other-accounts')).toContainText('Marta Ela');
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
 });
 
 test('a file is checked before any account is created', async ({ page }) => {

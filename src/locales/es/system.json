@@ -16,12 +16,13 @@
     "notForYou": "Esta página es para quien gestiona cuentas.",
     "loadFailed": "No se pudieron cargar las cuentas.",
     "areas": {
-      "all": "Todos",
+      "all": "Todo el personal",
       "registry": "Registro",
       "emergency": "Emergencias",
       "postal": "Correos",
       "administration": "Administración",
-      "retired": "Funciones sin uso"
+      "retired": "Funciones sin uso",
+      "citizens": "Ciudadanos"
     },
     "roles": {
       "postal_clerk": "Empleado de ventanilla",
@@ -115,7 +116,9 @@
       "create_other": "Crear {{count}} cuentas",
       "made_one": "{{count}} cuenta creada.",
       "made_other": "{{count}} cuentas creadas."
-    }
+    },
+    "findCitizen": "Aquí ve al personal. Para encontrar a un ciudadano, escriba al menos tres letras de su nombre, correo o teléfono.",
+    "typeToFind": "Escriba arriba al menos tres letras del nombre, correo o teléfono del ciudadano."
   },
   "status": {
     "fine": "Todo funciona.",

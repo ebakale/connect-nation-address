@@ -6,12 +6,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronRight, Loader2, Upload, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { RETIRED_ROLES, areaOfRole, findAccounts, loadStaff, useRoleChoices, useRoleText, type Account, type RoleAreaKey } from '@/lib/staffAccounts';
+import { RETIRED_ROLES, areaOfRole, countAccounts, findAccounts, loadStaff, useRoleChoices, useRoleText, type Account, type RoleAreaKey } from '@/lib/staffAccounts';
 import { ImportAccounts } from './ImportAccounts';
 import { NewAccountDialog } from './NewAccountDialog';
 import { PersonDialog } from './PersonDialog';
 
-type Filter = 'all' | 'retired' | RoleAreaKey;
+type Filter = 'all' | 'citizens' | 'retired' | RoleAreaKey;
 const PAGE = 30;
 
 export const Accounts = () => {
@@ -35,6 +35,7 @@ export const Accounts = () => {
   const staff = useQuery({ queryKey: ['accounts', 'staff', everyAccount, choices], queryFn: () => loadStaff(choices, everyAccount), enabled: allowed });
   // People without a staff role: only found by looking for them
   const others = useQuery({ queryKey: ['accounts', 'find', settled], queryFn: () => findAccounts(settled), enabled: everyAccount && settled.length >= 3 });
+  const everyone = useQuery({ queryKey: ['accounts', 'count'], queryFn: countAccounts, enabled: everyAccount });
   const refresh = () => Promise.all([
     queryClient.invalidateQueries({ queryKey: ['accounts'] }),
     queryClient.invalidateQueries({ queryKey: ['registry-team'] }),
@@ -47,11 +48,13 @@ export const Accounts = () => {
   const inFilter = (a: Account, f: Filter) => f === 'all' || a.roles.some((r) => (f === 'retired' ? RETIRED_ROLES.includes(r.role) : areaOfRole(r.role) === f));
   const filters = (['all', 'registry', 'emergency', 'postal', 'administration', 'retired'] as const)
     .map((f) => ({ f, count: staff.data.filter((a) => inFilter(a, f)).length })).filter((x) => x.f === 'all' || x.count > 0);
+  // Citizens are counted, not listed: there are far more of them than staff
+  const citizens = everyone.data === undefined ? null : Math.max(0, everyone.data - staff.data.length);
   const words = search.trim().toLowerCase();
-  const found = staff.data.filter((a) => inFilter(a, filter) && (!words
+  const found = filter === 'citizens' ? [] : staff.data.filter((a) => inFilter(a, filter) && (!words
     || [a.name, a.email, a.phone, ...a.roles.flatMap((r) => [roleName(r.role), scopeText(r)])].some((x) => x.toLowerCase().includes(words))));
   const known = new Set(staff.data.map((a) => a.userId));
-  const extra = words.length >= 3 && filter === 'all' ? (others.data ?? []).filter((a) => !known.has(a.userId)) : [];
+  const extra = words.length >= 3 && (filter === 'all' || filter === 'citizens') ? (others.data ?? []).filter((a) => !known.has(a.userId)) : [];
   const person = [...staff.data, ...(others.data ?? [])].find((a) => a.userId === personId);
 
   const row = (a: Account) => (
@@ -73,16 +76,20 @@ export const Accounts = () => {
         <Input className="h-11 flex-1" value={search} onChange={(e) => { setSearch(e.target.value); setShown(PAGE); }} placeholder={t('accounts.search')} aria-label={t('accounts.search')} />
         <Button className="h-11" onClick={() => setOpen('new')}><UserPlus className="mr-2 h-4 w-4" />{t('accounts.new')}</Button>
       </div>
-      {filters.length > 2 && (
+      {everyAccount && <p className="text-sm text-muted-foreground">{t('accounts.findCitizen')}</p>}
+      {(everyAccount || filters.length > 2) && (
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('accounts.show')}>
           {filters.map(({ f, count }) => (
             <Button key={f} size="sm" variant={filter === f ? 'default' : 'outline'} aria-pressed={filter === f} onClick={() => { setFilter(f); setShown(PAGE); }}>{t(`accounts.areas.${f}`)} ({count})</Button>
           ))}
+          {everyAccount && (
+            <Button size="sm" variant={filter === 'citizens' ? 'default' : 'outline'} aria-pressed={filter === 'citizens'} onClick={() => setFilter('citizens')}>{t('accounts.areas.citizens')}{citizens !== null && ` (${citizens})`}</Button>
+          )}
         </div>
       )}
       {filter === 'retired' && <p className="text-sm text-muted-foreground">{t('accounts.retiredHint')}</p>}
       {found.length + extra.length === 0
-        ? <p className="text-sm text-muted-foreground">{others.isFetching ? t('accounts.searching') : t('accounts.nobody')}</p>
+        ? <p className="text-sm text-muted-foreground">{filter === 'citizens' && words.length < 3 ? t('accounts.typeToFind') : others.isFetching ? t('accounts.searching') : t('accounts.nobody')}</p>
         : found.length > 0 && <ul className="divide-y rounded-lg border bg-card" data-testid="accounts">{found.slice(0, shown).map(row)}</ul>}
       {found.length > shown && <Button variant="outline" className="w-full" onClick={() => setShown(shown + PAGE)}>{t('accounts.showMore', { count: found.length - shown })}</Button>}
       {extra.length > 0 && (
